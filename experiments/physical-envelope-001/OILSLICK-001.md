@@ -1,22 +1,34 @@
 # OILSLICK-001 — semantic-bitplane iridescence
 
-Draft/HOLD experiment derived from PHYSICAL-ENVELOPE-001.
+Draft/HOLD experiment stacked on PHYSICAL-ENVELOPE-001. It does **not** alter the qualified `cyd-lab-o2/o3` firmware environments; oil uses `cyd-oil-o2/o3`.
 
-## Intent
-Approximate the dark, sparse iridescent character of CyberSand oil using a cheap local base field plus 1/2/4 packed 1bpp modifier planes. This is deliberately not a claim of physically correct thin-film interference.
+## Rendering contract
+A fixed 320×240 dark RGB565 substrate is transformed by 1, 2 or 4 packed LSB-first semantic planes (9,600 bytes each). Plane count currently changes the active ordered operation set:
 
-## Pipeline
-1. Generate a low-luminance blue/black warped RGB565 substrate.
-2. Generate sparse independently phased packed masks (9,600 bytes each).
-3. Apply ordered cyan/green lift, channel permutation, highlight inversion and attenuation.
-4. Present through the existing tiled LCD path once integrated into the command harness.
+| layer | operation |
+|---|---|
+| 0 | bounded cyan/green/blue lift |
+| 1 | B/R/G channel remap |
+| 2 | XOR RGB565 with `0x8010` |
+| 3 | 3/4 per-channel attenuation |
 
-The four-plane structural state is 38,400 bytes. The experiment keeps generation and application separable so physical runs can report their costs independently.
+This is a perceptual approximation, not a physically correct thin-film solver and not a claim of CyberSand shader equivalence.
+
+## Commands
+- `OILCHECK`: independent per-pixel operator oracle plus full-frame/tiled equality.
+- `OILFRAMES`: 1/2/4 planes, regenerated and persistent-mask policies, 3 repetitions × 40 raw samples; emits base, mask, apply, submit/wait and total spans plus hashes.
+- `OILSTRESS [seconds]`: animated four-plane output with heap/free/largest/min-free integrity evidence.
+- `DEMO oil`: live four-plane animation.
+- `SNAP oil [frame]`: ILI9341 GRAM readback through the existing snapshot path.
+
+Persistent masks intentionally measure a frozen-mask lower bound while the substrate evolves; they are not equivalent to the fully animated effect.
+
+## Host qualification
+`tools/oil_check.cpp` independently reconstructs the four operators, checks full-frame == 8-row tiled output, zero-plane no-op and deterministic hashes. With `--preview evidence/preview-oil` it emits 1/2/4-plane PPM and RGB565LE native references.
+
+`tools/test_oil_validation.py` gates malformed/failed evidence. `tools/oil_report.py` summarizes complete raw timing captures. Screenshot tooling includes `oil`, and `compare_screenshots.py` compares GRAM RGB565 against `evidence/preview-oil-4.rgb565le`.
 
 ## Qualification boundary
-Current checkpoint supplies deterministic kernels, firmware compilation inclusion and a native smoke checker. It does not yet claim physical CYD appearance, FPS, CyberSand shader equivalence, or owner visual acceptance.
+CI builds isolated O2/O3 oil firmware and runs the native oracle/parser tests. Physical FPS, optical appearance, motion quality and owner acceptance remain HOLD until captured on the target CYD. GRAM equality is controller-memory evidence, not camera/scanout evidence.
 
-Native check example:
-`g++ -std=c++17 -O2 src/oil_kernels.cpp tools/oil_check.cpp -o oil_check && ./oil_check`
-
-Next checkpoint: expose OILCHECK/OILFRAMES/OILSTRESS and OIL demo commands in the physical lab, then record GRAM readback and timing at 1/2/4 planes.
+Current motion is deliberately simple phase evolution; it must not be described as fluid advection. Future work should measure per-plane occupancy, overlap and inter-frame churn before introducing more deforming flow fields.
