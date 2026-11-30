@@ -106,3 +106,8 @@ rows, worker policy and panel; it is not a universal FPS claim.
 GO.ps1 uses the preserved current image in evidence/core-masks-image by default, independent of ignored .pio build output. Its optional -Firmware selects an explicit separately reviewed binary; profile/runtime MD5 checks remain enforced. Final GO syntax and both default archived image SHA256 values were verified without opening serial.
 
 Final closeout: graphics-post-endurance rebooted the installed image, completed MODE5/ROWS8 SCENES (120 pipeline samples/scene near31.25FPS), STRESS240/7499frames across all4scenes and all final logical/heap checks. Released internal8bit heap248472B/largest110580B. tools/reproduce_reports.py completed successfully; audit-final.json verifies62 complete captures against11 preserved images, with no incomplete accepted capture. Hardware is idle and serial released; no waiter or automation remains.
+
+
+## OILSLICK-001 Draft/HOLD suite
+
+The oil extension uses separate `cyd-oil-o2/o3` environments so existing PHYSICAL-ENVELOPE evidence remains tied to the original `cyd-lab-*` source/image hashes. CI requires the independent native oil oracle, deterministic 1/2/4 previews, evidence-parser tests and both isolated firmware builds. Target commands are `OILCHECK`, `OILFRAMES`, `OILSTRESS`, `DEMO oil` and `SNAP oil`. No physical FPS, optical quality or owner acceptance is claimed until a complete oil capture is produced and the four-plane GRAM readback is compared with its native RGB565 reference.
