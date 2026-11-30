@@ -1103,7 +1103,7 @@ FrameTimes renderCompositeFrame(vl::CompositeScene scene, int variant, bool pipe
             out.submit_wait_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp);
         }
         stamp=esp_timer_get_time();
-        if(variant==2) lcd.pushImageDMA(0,y,kWidth,g_rows,reinterpret_cast<const lgfx::swap565_t *>(tile));
+        if(variant==2) lcd.pushImageDMA(0,y,kWidth,g_rows,tile);
         else lcd.pushImageDMA(0,y,kWidth,g_rows,tile);
         out.submit_wait_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp);
         pending=true;
@@ -1467,6 +1467,7 @@ void runMaskStress(uint32_t seconds) {
 bool ensureOilPlanes(int layers) {
     if (!(layers == 1 || layers == 2 || layers == 4)) return false;
     if (g_mask_layers == layers) return true;
+    g_oil_mask_frame=UINT32_MAX;
     return allocateMaskPlanes(layers);
 }
 void renderOilTile(uint16_t *dst, int y, int rows, uint32_t frame, int layers, bool wire) {
@@ -1557,7 +1558,7 @@ void runOilFrames() {
 void runOilStress(uint32_t seconds) {
     if(!seconds) seconds=240; seconds=std::min(seconds,7200U);
     Serial.printf("BEGIN,OILSTRESS,seconds=%lu,layers=4\n",static_cast<unsigned long>(seconds));
-    if(!ensureOilPlanes(4)) { Serial.println("ERROR,OILSTRESS,allocation"); return; }
+    if(!ensureOilPlanes(4)) { Serial.println("ERROR,OILSTRESS,allocation"); Serial.println("END,OILSTRESS"); return; }
     const uint32_t before=heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
     const int64_t start=esp_timer_get_time(); uint32_t frames=0; bool stopped=false;
     while(static_cast<uint64_t>(esp_timer_get_time()-start)<static_cast<uint64_t>(seconds)*1000000ULL && !stopped) {
