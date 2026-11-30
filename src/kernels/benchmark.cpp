@@ -28,7 +28,8 @@ struct Workspace {
 };
 enum Case { FloatOsc, LookupOsc, BranchlessOsc, UnrolledOsc, RotateOsc, DirectField, SeparableField,
             DiffuseReference, DiffuseRows, LifeReference, LifeRows, LifePacked,
-            DecayReference, DecayLanes, ParticleAoS, ParticleSoA, IndexedExpand, CaseCount };
+            DecayReference, DecayLanes, ParticleAoS, ParticleSoA, IndexedExpand,
+            BilinearScalar, BilinearCached, CaseCount };
 struct Description { const char* id; const char* workload; const char* equivalence; unsigned units; };
 constexpr Description cases[CaseCount] = {
   {"oscillator_float", "320 pixel oscillator", "Q15 double oracle <=1.1 code", 320},
@@ -47,7 +48,9 @@ constexpr Description cases[CaseCount] = {
   {"feedback_separated_lanes", "320x8 RGB565 decay strip", "exact RGB565 output", Strip},
   {"particles_aos", "512 particle positions", "exact float output", Particles},
   {"particles_soa", "512 particle positions", "exact float output", Particles},
-  {"indexed_expand", "320x8 indexed to RGB565", "exact palette mapping", Strip}
+  {"indexed_expand", "320x8 indexed to RGB565", "exact palette mapping", Strip},
+  {"reconstruct_bilinear_scalar", "81x61 to 320x8 intensity strip", "exact byte reconstruction", Strip},
+  {"reconstruct_bilinear_cached", "81x61 to 320x8 intensity strip", "exact byte reconstruction", Strip}
 };
 constexpr uint32_t Phase = 0x59a3d0c1u, Step = 43813331u;
 void oscillatorFloat(int16_t* output) {
@@ -112,12 +115,23 @@ void execute(Workspace& w, Case which) {
     case ParticleAoS: advectAoS(w.particles, Particles, 1.0f / 60.0f); break;
     case ParticleSoA: advectSoA(w.x, w.y, w.vx, w.vy, Particles, 1.0f / 60.0f); break;
     case IndexedExpand: paletteExpand(w.in, w.next_colors, Strip, w.palette); break;
+    case BilinearScalar:
+      for (int y = 0; y < 8; ++y) for (int x = 0; x < 320; ++x)
+        w.out[y * 320 + x] = bilinear8(w.in, 81, 61, x * 64, (y + 80) * 64);
+      break;
+    case BilinearCached:
+      for (int y = 0; y < 8; ++y) {
+        Bilinear8Row row(w.in, 81, 61, (y + 80) * 64);
+        for (int x = 0; x < 320; ++x) w.out[y * 320 + x] = row.sample(x * 64);
+      }
+      break;
     default: break;
   }
 }
 uint64_t outputHash(const Workspace& w, Case which) {
   if (which <= RotateOsc) return hashBytes(w.oscillator, 320 * sizeof(int16_t));
   if (which <= SeparableField) return hashBytes(w.out, Strip);
+  if (which == BilinearScalar || which == BilinearCached) return hashBytes(w.out, Strip);
   if (which <= LifeRows) return hashBytes(w.out, Cells);
   if (which == LifePacked) return hashBytes(w.next_bits, Cells / 8);
   if (which == ParticleAoS) return hashBytes(w.particles, Particles * sizeof(Particle));
@@ -173,6 +187,10 @@ bool runBenchmark(Arena& arena, const BenchmarkCallbacks& cb, unsigned repetitio
   bool particles_equal = true;
   for (int i = 0; i < Particles; ++i) particles_equal &= w.particles[i].x == w.x[i] && w.particles[i].y == w.y[i];
   gate("matched_particle_layout", particles_equal, !particles_equal, 0);
+  seedInput(w, BilinearScalar); execute(w, BilinearScalar);
+  const uint64_t reconstruction_hash = outputHash(w, BilinearScalar);
+  execute(w, BilinearCached);
+  gate("matched_bilinear_reconstruction", reconstruction_hash == outputHash(w, BilinearCached), reconstruction_hash != outputHash(w, BilinearCached), 0);
   if (!valid) return false;
   repetitions = std::max(3u, std::min(101u, repetitions));
   uint64_t raw[101] = {}, sorted[101] = {};

@@ -1,6 +1,6 @@
 # Graphical specimen population
 
-The population workstream supplies eleven independent engines and thirty-three
+The population workstream supplies twelve independent engines and thirty-six
 presets. The mathematical-kernel workstream supplies the other five engines;
 see [KERNELS.md](KERNELS.md). Every engine produces native 320×240 RGB565 spans
 through the same small lifecycle contract. Its persistent representation,
@@ -20,7 +20,9 @@ simulation grid, working precision and raster strategy remain its own choice.
 These are exact live Arena allocations for aligned storage. A single engine is
 resident on the embedded target. The application, scene object, display strips,
 driver, stacks and reserved unused Arena capacity are separate costs. The
-largest population allocation is **84,672 bytes**. Every population scene object
+largest population allocation is **84,672 bytes**, used by MORPHOGEN’s four
+112×84 Q12 planes and one byte appearance plane. RETICULUM fits below that
+existing ceiling at 53,088 bytes. Every population scene object
 contains only small scalar state and pointers; large arrays live in the Arena.
 
 | Engine | Persistent representation | Arena bytes | Default seed | Presets |
@@ -36,6 +38,7 @@ contains only small scalar state and pointers; large arrays live in the Arena.
 | ORGANISM | 160×120 one-bit occupancy; byte colour history; 450 four-byte walkers | 23,400 | `0x4f524741` | Coral colony; Root network; Electrode garden |
 | FEEDBACK | Two 160×120 RGB565 colour histories | 76,800 | `0x46454544` | Prism bloom; Orbit echoes; Pixel turbine |
 | VOXEL | 128×128 byte height map and 160×120 indexed projection | 35,584 | `0x564f5845` | Basalt sea; Dune planet; Neon citadel |
+| RETICULUM | Two 160×120 byte trail fields; one-bit occupancy; 2,048 six-byte particle slots | 53,088 | `0x52455449` | Living mesh; Foraging veins; Nomad colonies |
 
 Low-depth state reduces computation/storage according to the algorithm. All
 fullscreen presentations still transmit 153,600 RGB565 bytes. The historical
@@ -51,6 +54,7 @@ FLOWFIELD 32 updates, MORPHOGEN 180 chemical microsteps, EXCITABLE 20 automaton
 steps, ORGANISM 64 batches of 12×450 walker attempts, and FEEDBACK 42 recursions.
 GATE constructs its geometry cache; VOXEL constructs and projects its map.
 KALEIDO and GLYPHFALL initialise their compact geometry/entity state directly.
+RETICULUM prepares 80 chemotaxis steps.
 
 These preparation costs belong to **scene transition time**. Application frame
 zero is the reproducible prepared state. The preparation is repeated on reset.
@@ -107,6 +111,10 @@ sevenfold stars, Orbital loom uses elevenfold inter-ring links, and Crystal
 engine uses ninefold four-step star chords. The maximum command count is
 bounded by the 192-command admission. Output remains correct for arbitrary
 horizontal span partitions, including tiled presentation.
+
+Conservative geometry bounds include all line endpoints and the antialiased
+footprint. A spatially constant ground allows partial presentation. Old/new
+bounds must be united, with full refresh after palette or lifecycle changes.
 
 ### GLYPHFALL — generated symbolic streams
 
@@ -208,10 +216,11 @@ them through remaining open space as the cluster reaches the launch extent.
 Root network and Electrode garden add opposed vertical transport biases.
 
 X changes adhesion from 60/256 to 255/256. Y changes work from 1,350 to 9,000
-walker attempts per update. Growth becomes quiescent after reaching the
-bounded population gate; reset begins a new colony. The field is finite and
+walker attempts per update. Growth becomes quiescent at exactly 4,500 occupied
+cells; reset begins a new colony. The field is finite and
 there is no claim of an unbounded or biologically accurate growth process.
-The bright edge shading and age-derived colour are computed from this actual
+Tracked occupancy extrema plus a one-cell glow margin provide conservative
+partial-presentation bounds. The bright edge shading and age-derived colour are computed from this actual
 occupancy, not from a separately drawn plant silhouette.
 
 ### FEEDBACK — actual RGB565 temporal surfaces
@@ -244,14 +253,52 @@ to avoid entering the near terrain and turning most of the image into flat
 vertical walls. A toroidal map repeats in world space. This is a heightfield
 renderer; it cannot represent overhangs or general volumetric geometry.
 
+### RETICULUM — networks from particle chemotaxis
+
+A population senses and deposits the same diffusing trail field. Each agent
+retains Q8 position and a 16-bit heading, samples three forward sensors, turns
+toward stronger local signals, and attempts a bounded movement. A one-bit map
+prevents two agents from occupying the same simulation cell. Failed movement
+changes heading; successful movement deposits intensity. All sensors read one
+immutable trail field, while a separate destination receives diffusion and
+deposition before the update barrier.
+
+X changes sensor reach from 3–14 cells, or 6–17 for Foraging veins. Y changes
+fractional trail retention from 232/256 to 252/256. Living mesh uses 1,536 agents,
+45-degree sensors and 45-degree turns, producing contracting connected meshes.
+Foraging veins uses 1,280 agents with narrower approximately 15-degree sensors,
+retaining exploratory branches and streaming particles. Nomad colonies uses
+2,048 agents with 90-degree sensors and 22.5-degree turns, producing separate
+mobile clusters. These are coupled agent/field dynamics; FLOWFIELD instead
+advects particles through a prescribed velocity field.
+
+The trail diffusion is an exact periodic 3×3 mean multiplied by fractional
+retention with one final integer truncation. It has an independent 64-bit
+accumulator oracle, including degenerate dimensions and exact payload guards.
+An odd index stride and a changing seeded origin visit each agent slot once
+without allocating a shuffle array. A bounded spawn search has a finite scan
+fallback. No extra colour framebuffer is used; a rational exposure shoulder
+and interpolation reconstruct the actual byte trail into RGB565 spans.
+
+The model is an independent artistic interpretation of particle chemotaxis
+research, including [Jeff Jones's author preprint](https://arxiv.org/abs/1503.06579v1).
+It does not claim biological fidelity, optimal transport networks, or numerical
+equivalence to the paper's simulator. The fixed particle budget, Q8 positions,
+byte trails and immutable sensing phase are deliberate embedded choices.
+
 ## Numerical and visual qualification
 
-`tests/population/test_population.cpp` qualifies all 33 presets using their
-declared Arena budget, zero-capacity admission failures, fixed-seed replay,
+`tests/population/test_population.cpp` qualifies all 36 presets using their
+declared Arena budget, zero/half/one-byte-short admission failures, fixed-seed replay,
 exact frame/state hashes, temporal change, all four parameter corners and
 arbitrary output span partitions with guard words. Rendering in reverse row
 order leaves the state hash unchanged. An independent packed/byte cellular
-oracle and Q12 concentration-bound tests complement the full-engine checks.
+oracle, independent trail-diffusion oracle and Q12 concentration-bound tests
+complement the full-engine checks.
+The kernels suite adds an independent 64-bit integer stencil oracle for
+Gray–Scott and a double-precision numerical comparison, including the diffusion
+coefficients used by these visual presets. These are separate from the population
+suite's deterministic replay gate; see `tests/kernels/test_kernels.cpp`.
 
 The population sine table is generated from 256 samples of
 `32767*sin(2*pi*i/256)` rounded to the nearest integer, followed by linear
@@ -261,18 +308,39 @@ double-precision sine. The asserted local tolerance is four units. This is a
 scalar-function bound; evolving nonlinear systems require their own longer-run
 comparisons.
 
-The first host qualification used GCC 14.2.0 on Linux. The same 33-preset suite
+The host qualification uses GCC 14.2.0 on Linux. The population suite
 passed AddressSanitizer and UndefinedBehaviorSanitizer with leak detection
 disabled for this ptrace-based host. The first attempt retained an explicit
 LeakSanitizer runtime failure because that detector cannot run under this
 host's process tracing. Leak detection is therefore a separate CI/host gate,
 not a passed local result.
 
+The focused suite is registered as `population_qualification` in CTest. After
+the normal repository build, run it and generate the preset images with:
+
+```sh
+ctest --test-dir build -R population_qualification --output-on-failure
+mkdir -p artifacts/population-ppm
+build/population_tests --gallery artifacts/population-ppm
+```
+
+On a Visual Studio multi-configuration build, use `ctest -C Release` and
+`build/Release/population_tests.exe`. The checked-in
+[native qualification receipt](../tests/population/evidence/native-qualification.json)
+records the focused host compiler, sanitizer scope, source hashes, exact
+admitted bytes and the preset frame/state hashes. The release integration receipts
+remain the authority for the complete packaged firmware revision.
+
 Native images and sequences are generated by the integrated `visions render`
 and `visions sequence` commands. The focused population executable also accepts
-`--gallery EXISTING_DIRECTORY` to emit all 33 reference PPM images after 180
+`--gallery EXISTING_DIRECTORY` to emit all 36 reference PPM images after 180
 application updates. The evaluator's shared gallery provides portable PNG/GIF
 views. Images show renderer output, rather than a photograph or display capture.
+Longer inspected host snapshots at 0, 600 and 1,200 application updates cover all
+three presets of MORPHOGEN, EXCITABLE, ORGANISM, FEEDBACK and VOXEL. They expose
+the intended settled chemical/growth states as well as continuing cellular,
+feedback and camera motion; temporal change is not interpreted as mandatory
+for a finite growth process after its population cap.
 
 Per-engine update timings need careful interpretation: an update may include
 simulation, field generation, exposure accumulation or VOXEL's indexed
@@ -313,6 +381,11 @@ The gallery review produced concrete implementation changes:
   changes produce sustained activity more reliably than the first synchronous
   source pattern.
 
+- **Chemotaxis initialisation:** a densely seeded central disc contracted into
+  one bright blob with little spatial interest. Uniform seeding and separately
+  tuned sensor/rotation angles retain connected meshes, exploratory veins and
+  multiple mobile colonies as three distinct dynamics.
+
 These are host-observed visual improvements. Display brightness, physical
 aliasing, motion smoothness and target timing remain owner evaluation gates.
 
@@ -329,6 +402,11 @@ sprite, scene asset, runtime or copied source module is included.
 | [Xenovection](https://github.com/techrote/xenovection/tree/a2ef77814e857b1a9e08680e3d1ab43e1eba3de0) | `a2ef77814e857b1a9e08680e3d1ab43e1eba3de0`, README, presets, `app/core/source_model.gd` | No project-root source licence found in the inspected tree. Conceptual inspiration from synthetic streamlines and the separation of source state from visual materialisation. No source/assets imported. |
 | [Xenocean](https://github.com/techrote/xenocean/tree/3f3f004fae46531e0566cec6fd6111bcaf650e57) | `3f3f004fae46531e0566cec6fd6111bcaf650e57`, `xenocean.html`, plant modules | No project-root source licence found. Conceptual inspiration from local growth, currents and bounded populations. No source/assets imported. |
 | [CyberSand](https://github.com/techrote/cybersand/tree/2e8d81dd9510657e537e52a6e9e493e9576bf89c) | `2e8d81dd9510657e537e52a6e9e493e9576bf89c`, `LICENSE_STATUS.md`, material rules and appearance headers | Explicitly no public licence for original source. Inspected compact state/appearance separation and local rule organisation; no code/assets imported. |
+
+RETICULUM additionally uses algorithmic concepts from [Jeff Jones’s author
+preprint arXiv:1503.06579v1](https://arxiv.org/abs/1503.06579v1). The paper’s text,
+figures and pseudocode are not distributed in this repository. Its C++ agent/field
+implementation and resulting images were written and generated for CYD-VISI0NS.
 
 ## Next experiments
 

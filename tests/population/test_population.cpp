@@ -2,6 +2,7 @@
 #include "visions/population/common.h"
 #include "visions/population/reaction_diffusion.h"
 #include "visions/population/cellular.h"
+#include "visions/population/chemotaxis.h"
 #include <array>
 #include <fstream>
 #include <iomanip>
@@ -41,6 +42,39 @@ void testChemistry() {
     population::grayScottQ12(u.data(), v.data(), nu.data(), nv.data(), w, h, 100 + step % 80, 220 + step % 60);
     for (int i = 0; i < n; ++i) require(nu[i] <= 4096 && nv[i] <= 4096, "Chemistry escaped declared Q12 bounds");
     u.swap(nu); v.swap(nv);
+  }
+}
+void testHighPrecisionChemistry() {
+  constexpr int width = 13, height = 11, size = width * height;
+  std::array<uint16_t, size> u{}, v{}, next_u{}, next_v{};
+  uint32_t rng = 0x513135u;
+  for (bool rounding : {false, true}) for (int diffusion : {0, 96, 128, 256}) {
+    for (int trial = 0; trial < 20; ++trial) {
+      for (int i = 0; i < size; ++i) { u[i] = uint16_t(random32(rng) % 32769u); v[i] = uint16_t(random32(rng) % 32769u); }
+      u[0] = v[0] = 32768; u[1] = v[1] = 0;
+      const int feed = trial == 0 ? 4096 : int(random32(rng) % 4097u);
+      const int kill = trial == 0 ? 4096 : int(random32(rng) % 4097u);
+      if (rounding) population::grayScottQ15Rounded(u.data(), v.data(), next_u.data(), next_v.data(), width, height, feed, kill, diffusion);
+      else population::grayScottQ15(u.data(), v.data(), next_u.data(), next_v.data(), width, height, feed, kill, diffusion);
+      const auto divide = [rounding](int64_t value, int64_t denominator) {
+        if (rounding) value += value < 0 ? -(denominator / 2) : denominator / 2;
+        return value / denominator;
+      };
+      for (int y = 0; y < height; ++y) for (int x = 0; x < width; ++x) {
+        int64_t lu = 0, lv = 0;
+        for (int dy = -1; dy <= 1; ++dy) for (int dx = -1; dx <= 1; ++dx) {
+          const int weight = !dx && !dy ? -20 : (!dx || !dy ? 4 : 1);
+          const int at = ((y + dy + height) % height) * width + (x + dx + width) % width;
+          lu += int64_t(weight) * u[at]; lv += int64_t(weight) * v[at];
+        }
+        const int at = y * width + x; const int64_t a = u[at], b = v[at];
+        const int64_t reaction = divide(divide(a * b, 32768) * b, 32768);
+        const int64_t na = a + divide(divide(lu, 20) * diffusion, 256) - reaction + divide(feed * (32768 - a), 4096);
+        const int64_t nb = b + divide(divide(lv, 20) * diffusion, 512) + reaction - divide((feed + kill) * b, 4096);
+        const auto bounded = [](int64_t value) { return uint16_t(std::max(int64_t(0), std::min(int64_t(32768), value))); };
+        require(next_u[at] == bounded(na) && next_v[at] == bounded(nb), "Q15 chemistry differs from independent int64 stencil oracle");
+      }
+    }
   }
 }
 void testPackedCellular() {
@@ -88,18 +122,45 @@ void testSineApproximation() {
     maximum = std::max(maximum, std::abs(double(population::sine(phase)) - reference));
   }
   require(maximum <= 4.0, "Population LUT exceeded four Q15 units of absolute error");
-  std::cout << "Population sine: exhaustive65536 phases, maximum absolute Q15 error=" << maximum << '\n';
+  std::cout << "Population sine: exhaustive 65536 phases, maximum absolute Q15 error=" << maximum << '\n';
+}
+void testTrailDiffusion() {
+  for (const int width : {1, 3, 13, 160}) for (const int height : {1, 2, 17, 120}) {
+    const size_t size = size_t(width * height);
+    std::vector<uint8_t> input(size), next(size + 1);
+    uint32_t rng = uint32_t(width * 7541 + height * 1233);
+    for (auto& v : input) v = uint8_t(random32(rng));
+    for (const uint8_t retention : {uint8_t(0), uint8_t(232), uint8_t(242), uint8_t(252), uint8_t(255)}) {
+      next[size] = 0xa5;
+      population::diffuseTrail8(input.data(), next.data(), width, height, retention);
+      for (int y = 0; y < height; ++y) for (int x = 0; x < width; ++x) {
+        uint64_t sum = 0;
+        for (int dy = -1; dy <= 1; ++dy) for (int dx = -1; dx <= 1; ++dx) {
+          const int sx = (x + dx + width) % width, sy = (y + dy + height) % height;
+          sum += input[size_t(sy * width + sx)];
+        }
+        require(next[size_t(y * width + x)] == sum * retention / (9u * 256u), "Trail diffusion differs from independent wide-accumulator oracle");
+      }
+      require(next[size] == 0xa5, "Trail diffusion exceeded payload");
+    }
+  }
 }
 void testScene(size_t index, unsigned preset, const std::string& gallery) {
   size_t count = 0;
   const SceneInfo& info = populationSceneInfo(count)[index];
   std::unique_ptr<Scene> scene(createPopulationScene(index));
   require(bool(scene), "Factory failed");
-  // Admission failures leave the object destructible, with no rendering.
-  uint8_t tiny[1]{}; Arena too_small(tiny, 0);
-  require(!scene->init(too_small, info.default_seed, preset), "Zero-capacity admission unexpectedly succeeded");
-  scene.reset(createPopulationScene(index));
   std::vector<uint64_t> memory((info.state_bytes + 7u) / 8u + 2u, 0x123456789abcdef0ull);
+  // Exercise both first-allocation and partial-admission failures. No failed
+  // scene is rendered; its destructor must remain safe after any prefix of
+  // successful Arena allocations.
+  for (const size_t capacity : {size_t(0), info.state_bytes / 2u, info.state_bytes - 1u}) {
+    Arena too_small(memory.data(), capacity);
+    require(!scene->init(too_small, info.default_seed, preset), "Insufficient-capacity admission unexpectedly succeeded");
+    require(too_small.failed(), "Rejected admission did not set Arena failure");
+    scene.reset(createPopulationScene(index));
+    require(bool(scene), "Factory failed after rejected admission");
+  }
   Arena arena(memory.data(), info.state_bytes);
   require(scene->init(arena, info.default_seed, preset), "Declared scene resource budget insufficient");
   require(!arena.failed() && arena.used() <= info.state_bytes, "Arena admission failed");
@@ -150,16 +211,16 @@ int main(int argc, char** argv) {
     std::string gallery;
     if (argc == 3 && std::string(argv[1]) == "--gallery") gallery = argv[2];
     else if (argc != 1) throw std::runtime_error("Usage: population_tests [--gallery EXISTING_DIRECTORY]");
-    testChemistry(); testPackedCellular(); testSineApproximation();
+    testChemistry(); testHighPrecisionChemistry(); testPackedCellular(); testSineApproximation(); testTrailDiffusion();
     size_t count = 0; const SceneInfo* info = populationSceneInfo(count);
-    require(count == 11, "Unexpected population count");
+    require(count == 12, "Unexpected population count");
     std::set<std::string> ids;
     for (size_t i = 0; i < count; ++i) {
       require(ids.insert(info[i].id).second, "Duplicate scene ID");
       for (unsigned preset = 0; preset < 3; ++preset) testScene(i, preset, gallery);
     }
     require(createPopulationScene(count) == nullptr, "Out-of-range factory accepted");
-    std::cout << "Population qualification: PASS (33 presets, replay, bounds, spans, admission, parameter corners, Q12 bounds, packed-byte oracle, sine tolerance)\n";
+    std::cout << "Population qualification: PASS (36 presets, replay, bounds, spans, admission, parameter corners, Q12 bounds, packed-byte oracle, trail-diffusion oracle, sine tolerance)\n";
     return 0;
   } catch (const std::exception& error) { std::cerr << "FAIL: " << error.what() << '\n'; return 1; }
 }

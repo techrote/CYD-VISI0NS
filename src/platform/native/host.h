@@ -38,5 +38,5 @@ inline uint64_t percentile(std::vector<uint64_t> samples,unsigned p) {
   const size_t index=std::min(samples.size()-1,(samples.size()*p+99)/100-1);
   return samples[index];
 }
-int window(App& app);
+int window(App& app,const std::string& smoke_capture="");
 } // namespace visions::host

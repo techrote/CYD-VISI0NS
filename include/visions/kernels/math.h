@@ -60,6 +60,37 @@ void decay565Packed(const uint16_t* input, uint16_t* output, size_t count, unsig
 // Coordinates use Q8 pixels, clamped exterior; width and height > 0.
 uint8_t bilinear8(const uint8_t* field, int width, int height, int x_q8, int y_q8);
 uint8_t bilinear8Reference(const uint8_t* field, int width, int height, int x_q8, int y_q8);
+// Exact row alternative: reuse vertically interpolated columns across enlarged
+// pixels. Cache is span-local. Positive dimensions, products/Q8 extents fit int.
+class Bilinear8Row {
+ public:
+  Bilinear8Row(const uint8_t* field, int width, int height, int y_q8)
+      : width_(width), maximum_x_((width - 1) * 256) {
+    const int maximum_y = (height - 1) * 256;
+    const int clamped = y_q8 < 0 ? 0 : (y_q8 > maximum_y ? maximum_y : y_q8);
+    const int row = clamped / 256;
+    const int next = row + 1 < height ? row + 1 : row;
+    top_ = field + row * width; bottom_ = field + next * width;
+    fraction_y_ = static_cast<unsigned>(clamped & 255);
+  }
+  uint8_t sample(int x_q8) {
+    const int clamped = x_q8 < 0 ? 0 : (x_q8 > maximum_x_ ? maximum_x_ : x_q8);
+    const int column = clamped / 256;
+    if (column != cached_column_) {
+      left_ = column == cached_column_ + 1 ? right_ : vertical(column);
+      right_ = vertical(column + 1 < width_ ? column + 1 : column);
+      cached_column_ = column;
+    }
+    const unsigned fraction_x = static_cast<unsigned>(clamped & 255);
+    return static_cast<uint8_t>((left_ * (256u - fraction_x) + right_ * fraction_x + 32768u) >> 16);
+  }
+ private:
+  unsigned vertical(int column) const { return top_[column] * (256u - fraction_y_) + bottom_[column] * fraction_y_; }
+  const uint8_t* top_;
+  const uint8_t* bottom_;
+  int width_, maximum_x_, cached_column_ = -2;
+  unsigned fraction_y_, left_ = 0, right_ = 0;
+};
 void paletteExpand(const uint8_t* indices, uint16_t* output, size_t count, const uint16_t* palette);
 // Jacobi four-neighbour diffusion: (4*C+N+S+E+W)/8, zero exterior.
 // Disjoint input/output. Supports 1xN and Nx1.

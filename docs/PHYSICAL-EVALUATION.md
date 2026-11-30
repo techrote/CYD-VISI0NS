@@ -4,7 +4,7 @@ The candidate remains **Draft/HOLD**. Native correctness and target compilation 
 
 ## Start with the native viewer
 
-Download the Windows evaluator from the source-matched **Foundation qualification** Actions run. Extract it completely, then double-click `Open-Visions.cmd`. The executable is a native Win32 program and requires no Python or SDL installation for viewing.
+Download the combined owner evaluator from the source-matched **Foundation qualification** Actions run. Extract both the Actions artifact wrapper and the contained CYD-VISI0NS ZIP completely, then double-click `Open-Visions.cmd`. The executable is a native Win32 program and requires no Python or SDL installation for viewing. `Open-Gallery.cmd` opens the local gallery. The package includes corresponding firmware, source, dependency notices and qualification receipts.
 
 | Input | Action |
 |---|---|
@@ -19,7 +19,7 @@ Download the Windows evaluator from the source-matched **Foundation qualificatio
 | S | Save `visions-screenshot.ppm` in the current folder |
 | Escape | Close |
 
-The gallery artifact contains `index.html`, all 48 preset PNGs, 16 animated previews, a contact sheet and exact seeds/frame hashes. Open `index.html` locally. The GIF playback cadence is a preview convention; it is not measured CYD FPS.
+The gallery artifact contains `index.html`, all 51 preset PNGs, 17 animated previews, a contact sheet and exact seeds/frame hashes. Open `index.html` locally. The GIF playback cadence is a preview convention; it is not measured CYD FPS.
 
 The Windows command-line executable also supports:
 
@@ -97,16 +97,28 @@ Close other serial monitors. These commands operate on already installed firmwar
 | Plan | Matched workload windows |
 |---|---|
 | `quick` | Six representative scenes, preset 0, eight-row serial strips |
-| `portfolio` | All 16 scenes × three presets |
+| `portfolio` | All 17 scenes × three presets |
 | `display` | Four representative scenes × seven scanline/strip/core configurations |
+| `transport` | Three scenes × three strip sizes × both core modes × window/continuous streaming |
+| `damage` | KALEIDO, ORGANISM and ATTRACTOR × three presets × full/conservative partial transfer |
 
 Every window has 30 excluded warmups, the requested exact number of samples, a reset deterministic seed, fixed parameters and one model step per presentation. The cap is removed, but a cooperative scheduling yield remains. No claims about 60 real simulation steps per second follow from the model timestep.
 
 After collection, the target dumps samples from fixed storage. This can take several seconds at 115200 baud. Do not press controls during a timed window. Benchmark boundaries cancel queued gestures and require a release before touch is rearmed. Failed, incomplete or malformed streams remain failures; raw serial bytes and every complete retained window stay in the capture directory.
 
-The analyser reports p50/p95/p99/max phase times, actual interval-derived present rate, heap minima, largest contiguous block, and tick-sampled per-core occupancy when available. Submission, DMA wait and parallel render durations overlap in specific ways: do not simply add every column. These are software timings, not measured LCD scanout or physical contact-to-photon latency.
+The analyser reports p50/p95/p99/max phase times, actual interval-derived present rate, generated/transmitted pixel counts, submission counts, heap minima, largest contiguous block, and tick-sampled per-core occupancy when available. It validates the authoritative benchmark-start configuration, exact request IDs and raw sample count, rejects telemetry loss or intervening commands, and checks fullscreen pixel workloads. Submission, DMA ownership, DMA wait and parallel render durations overlap in specific ways: do not simply add every column. These are software timings, not measured LCD scanout or physical contact-to-photon latency.
 
 ## Kernel laboratory and direct control
+
+Capture the numerical and timing cohort with the same board/source checks:
+
+```powershell
+.\.venv\Scripts\python.exe tools\evaluate.py kernels `
+  --port COM7 --expected-mac aa:bb:cc:dd:ee:ff `
+  --repetitions 31 --out captures\kernels-01
+```
+
+This retains every named numerical gate, all 19 matched workloads and every chronological observation. Validation recomputes the upper median, nearest-rank p95 and maximum from the raw samples. `kernels.json` preserves success/failure and scene restoration separately; `serial.raw` retains the received stream. Zero-duration samples can be valid at the declared one-microsecond timer resolution.
 
 A serial terminal at 115200 baud can send one command per line:
 
@@ -120,6 +132,8 @@ hud 0
 cap 0
 pipeline 8
 parallel 0
+transport window
+damage 0
 bench 96
 kernels 31
 pause 1
@@ -129,7 +143,11 @@ help
 
 `pipeline` accepts 1, 4, 8 or 16 rows; 1 is the blocking scanline reference. `parallel 1` enables the persistent second-core row worker; allocation failure retains serial operation and emits an error. The worker remains allocated when disabled, so compare actual heap receipts rather than assuming its reservation disappears.
 
-`kernels 31` releases the active scene, runs numerical gates and portable reference/optimised cases using the same workspace, emits chronological samples after each case, then reconstructs the previous scene from its seed. It is an explicit laboratory operation and restarts visual history. The timer has microsecond resolution even though output values are expressed in nanoseconds. This suite includes negative alternatives; a host advantage does not imply an ESP32 advantage.
+`transport stream` sets one full-screen LCD address window and sends contiguous bands. `transport window` submits independent rectangles and is the default. `damage 1` enables conservative partial updates for scenes that explicitly supply changed bounds and skips unchanged paused images; other scenes still refresh fully. Damage requires window transport and 4/8/16-row strips. Incompatible combinations return an error. Compare transmitted pixels as well as presentation time.
+
+`kernels 31` releases the active scene, runs numerical gates and portable reference/optimised cases using the same workspace, emits chronological samples after each case, then reconstructs the previous scene from its seed. It is a finite synchronous laboratory operation: display/simulation and touch interaction pause, and `stop` is not processed until the operation returns. It restarts visual history while retaining preset, seed, controls and pause state. UART driver buffering is disabled and an explicit bounded TX-completion barrier separates output from timed work. A barrier or scene-restoration failure remains a failed capture. This suite includes negative alternatives; a host advantage does not imply an ESP32 advantage.
+
+Direct commands can use an optional decimal request prefix such as `@123 status`. The finite evaluator uses these IDs to reject stale replies. The parser rejects overflowing numbers, nonfinite parameters, embedded control bytes and extra tokens. `status` also emits a `touch_status` record with software acquisition/dispatch observations. No firmware status field establishes a measured physical touch latency.
 
 ## Endurance and owner gate
 

@@ -17,7 +17,7 @@ def git(*args: str) -> str:
 
 def manifest_for(folder: Path) -> dict:
     return {p.relative_to(folder).as_posix(): {"sha256": digest(p), "bytes": p.stat().st_size}
-            for p in sorted(folder.rglob("*")) if p.is_file() and p.name != "manifest.json"}
+            for p in sorted(folder.rglob("*")) if p.is_file() and p != folder/"manifest.json"}
 
 def verify(folder: Path, manifest: dict) -> None:
     for name, record in manifest["files"].items():
@@ -40,6 +40,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--native", type=Path)
     parser.add_argument("--firmware", type=Path)
+    parser.add_argument("--window-proof", type=Path)
+    parser.add_argument("--rebuild-proof", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--allow-dirty", action="store_true")
     args = parser.parse_args()
@@ -51,6 +53,9 @@ def main() -> None:
     if out.exists() and any(out.iterdir()): raise SystemExit("Output directory must be empty to prevent stale files")
     out.mkdir(parents=True, exist_ok=True)
     sha = git("rev-parse", "HEAD")
+    expected_identity=("VISIONS_BUILD:"+sha[:12]+(":dirty" if dirty else ":clean")).encode("ascii")
+    for binary in ([args.native] if args.native else [])+([args.firmware/"firmware.bin"] if args.firmware else []):
+        if expected_identity not in binary.read_bytes():raise ValueError(f"Build identity is stale or unqualified: {binary}. Rebuild this exact source before packaging.")
     for name in ("README.md", "platformio.ini", "partitions.csv", "LICENSE_STATUS.md", "THIRD_PARTY_NOTICES.md"):
         if (ROOT / name).is_file(): shutil.copy2(ROOT / name, out / name)
     shutil.copytree(ROOT / "docs", out / "docs", ignore=shutil.ignore_patterns("gallery", "*.png", "*.gif"))
@@ -63,6 +68,17 @@ def main() -> None:
     if args.native:
         shutil.copy2(args.native, out / args.native.name)
         (out / "Open-Visions.cmd").write_text('@echo off\r\ncd /d "%~dp0"\r\n"visions.exe" window\r\nif errorlevel 1 pause\r\n', encoding="ascii")
+    if args.window_proof:
+        proof=json.loads(args.window_proof.read_text())
+        if proof.get("pass") is not True or proof.get("source")!=sha[:12]: raise ValueError("Windows proof does not qualify this source")
+        folder=out/"qualification";folder.mkdir(exist_ok=True)
+        shutil.copy2(args.window_proof,folder/"windows-window.bmp.json")
+        shutil.copy2(args.window_proof.with_suffix(""),folder/"windows-window.bmp")
+    if args.rebuild_proof:
+        proof=json.loads(args.rebuild_proof.read_text())
+        if proof.get("pass") is not True or proof.get("source")!=sha: raise ValueError("Rebuild proof does not qualify this source")
+        folder=out/"qualification";folder.mkdir(exist_ok=True)
+        shutil.copy2(args.rebuild_proof,folder/"firmware-reproducibility.json")
     resources = None
     if args.firmware:
         firmware = out / "firmware"

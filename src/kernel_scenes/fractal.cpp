@@ -35,9 +35,11 @@ class Fractal final : public Scene {
   void renderSpan(int x, int y, int count, uint16_t* dst, const RenderContext& render) const override {
     const uint8_t* complete = fields_ + active_ * W * H;
     const uint8_t* previous = fields_ + previous_ * W * H;
+    kernels::Bilinear8Row current_row(complete, W, H, y * 128);
+    kernels::Bilinear8Row previous_row(previous, W, H, y * 128);
     for (int i = 0; i < count; ++i) {
-      const unsigned index = kernels::bilinear8(complete, W, H, (x + i) * 128, y * 128);
-      const unsigned old_index = kernels::bilinear8(previous, W, H, (x + i) * 128, y * 128);
+      const unsigned index = current_row.sample((x + i) * 128);
+      const unsigned old_index = previous_row.sample((x + i) * 128);
       const uint16_t a = old_index ? kernels::scale565(render.palette[old_index], std::min(256u, old_index * 8u)) : 0;
       const uint16_t b = index ? kernels::scale565(render.palette[index], std::min(256u, index * 8u)) : 0;
       dst[i] = kernels::blend565(a, b, blend_);

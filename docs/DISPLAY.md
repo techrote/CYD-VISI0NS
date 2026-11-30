@@ -76,7 +76,7 @@ The optional service hook runs between blocks. It can poll and enqueue input or 
 
 The display suite passed GCC warning-clean native compilation, AddressSanitizer/UndefinedBehaviorSanitizer with leak detection disabled, and ThreadSanitizer. LeakSanitizer could not run under this local executor's ptrace environment; its failure is not a leak finding and is retained as an execution limitation. CI may run ordinary leak checking on its own supported host.
 
-The independent [actual-scene integration test](../tests/display/test_scenes.cpp) additionally covers all 16 specimens and 48 presets, including overlays and unusual partial-block dimensions. Optimized, ASan/UBSan/float-cast-overflow and ThreadSanitizer runs each passed 1,056 exact frame comparisons, 1,152 state/arena purity checks and 48 failed-submission/reinitialization recoveries. [The scoped receipt](../tests/display/evidence/actual-scenes.json) pins the source snapshot; future source edits require the relevant integration gate to run again.
+The independent [actual-scene integration test](../tests/display/test_scenes.cpp) additionally covers all 17 specimens and 51 presets, including overlays and unusual partial-block dimensions. Optimized, ASan/UBSan/float-cast-overflow and ThreadSanitizer runs each passed 1,122 exact full-mode frame comparisons, 1,224 state/arena purity checks and 51 failed-submission/reinitialization recoveries. The same runs add 639 exact source-owned damage presentations for KALEIDO, ATTRACTOR and ORGANISM, plus 550 exact presentations through the application's `PresentationDamage` policy: **2,311 exact frames per run in total**. Damage tests include palette/UI/lifecycle invalidation, paused unchanged frames and partially transferred failures whose attempted bounds must not be forgotten. [The scoped receipt](../tests/display/evidence/actual-scenes.json) pins source snapshots and detailed counts; future source edits require the relevant integration gate to run again.
 
 The [target-adapter source test](../tests/display/test_esp32_adapter.cpp) executes `esp32.cpp` itself with native RTOS/LCD doubles. It passed byte-order and rejected-buffer checks, task/semaphore allocation-failure recovery, 40 worker lifecycles and 60 exact frames across both submission architectures under optimized, address/undefined and thread sanitizer builds. This strengthens source-level ownership qualification while leaving actual hardware and FreeRTOS implementation behaviour unmeasured; see [the audit and reproduction command](DISPLAY-REVIEW.md).
 
@@ -110,6 +110,28 @@ g++ -std=c++17 -O2 -fno-fast-math -ffp-contract=off -pthread -Iinclude \
 ./display-bench --frames 60
 ./display-bench --model
 ```
+
+### Interleaved actual-scene comparison
+
+[`bench_scenes.cpp`](../tests/display/bench_scenes.cpp) adds a matched comparison using the actual portfolio. The [raw samples](../tests/display/evidence/actual-scene-benchmark.csv) and [pinned-source receipt with summaries](../tests/display/evidence/actual-scene-benchmark.json) cover **16 scenes, 48 presets, seven pipeline choices and 11,760 exact measured presentations**. Each case has seven warmup samples and 35 measured samples. A sample advances the simulation once, then every path renders the same immutable state. The first path rotates through all seven positions, balancing ordering over the measured window. Reference rendering, comparison and CSV output occur outside measured presentation.
+
+That retained cohort predates RETICULUM and later specimen refinements. The CI gallery job reruns the same executable against the current complete scene registry; keep its source revision distinct from this earlier checked-in snapshot.
+
+Selected preset-zero median presentation durations in this **native memory-sink cohort**:
+
+| Scene | Serial, 8 rows | Two host threads, 8 rows | Two host threads, 16 rows |
+|---|---:|---:|---:|
+| PLASMA | 1,001 µs | 1,123 µs | 836 µs |
+| SPECTRAL | 1,616 µs | 1,389 µs | 1,147 µs |
+| FRACTAL | 1,668 µs | 1,507 µs | 1,222 µs |
+| GATE | 1,761 µs | 1,678 µs | 1,415 µs |
+| MORPHOGEN | 1,995 µs | 1,603 µs | 1,375 µs |
+| FEEDBACK | 328 µs | 904 µs | 529 µs |
+| VOXEL | 206 µs | 632 µs | 379 µs |
+
+The heavier field reconstruction and iterative workloads recover time from parallel generation on this host. The lightweight feedback and precomputed heightfield spans spend more time on worker synchronization than they recover. Increasing the band from eight to sixteen rows reduces dispatch frequency, with a doubled strip reservation. These findings justify keeping granularity and core mode independently selectable and qualifying their benefit per workload. This is a single shared-host cohort; it establishes neither FreeRTOS scheduling costs nor a target speedup. The complete receipt retains p95 and observed maximum durations as well as medians.
+
+Build this additional executable from `tests/display/bench_scenes.cpp` linked with `visions_core`, then run `display_scene_benchmark --frames 35 --warmup 7`. Optional `--scene gate` limits the comparison to one scene's three presets. The raw CSV labels every observation `host-scene-memory-sink` and carries its simulation step, deterministic seed, pixel hash, memory accounting and exactness result.
 
 ## Display-controller opportunities and boundaries
 

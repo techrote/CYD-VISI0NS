@@ -7,7 +7,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
-from evaluate import validate_window
+from evaluate import validate_begin, validate_window
 
 def nearest_rank(values: list[int], percentile: int) -> int:
     if not values: raise ValueError("No samples")
@@ -16,6 +16,7 @@ def nearest_rank(values: list[int], percentile: int) -> int:
 
 def summarize(window: dict) -> dict:
     begin, samples, end = window["begin"], window["samples"], window["end"]
+    validate_begin(begin,window["case"],window["before"])
     validate_window(begin, samples, end, begin["samples"])
     if end.get("telemetry_drops") != window["before"].get("telemetry_drops"):
         raise ValueError("Telemetry loss occurred during the window")
@@ -25,14 +26,22 @@ def summarize(window: dict) -> dict:
                   present_fps=len(samples)*1_000_000/sum(s["interval_us"] for s in samples),
                   heap_free_min=min(s["heap_free"] for s in samples), largest_block_min=min(s["largest_block"] for s in samples),
                   state_hash=end["state_hash"])
+    result.update(transport=begin["transport"],damage=begin["damage"],
+                  generated_pixels=sum(s["generated_pixels"] for s in samples),
+                  transmitted_pixels=sum(s["transmitted_pixels"] for s in samples),
+                  submissions=sum(s["submissions"] for s in samples),
+                  fullscreen_pixel_fraction=sum(s["transmitted_pixels"] for s in samples)/(len(samples)*76800))
     for field in ("sim_us", "raster_us", "compose_us", "submit_us", "wait_us", "present_us", "interval_us",
-                  "main_render_us", "worker_render_us", "join_us", "service_gap_us"):
+                  "main_render_us", "worker_render_us", "join_us", "service_gap_us", "service_us", "compare_us",
+                  "transfer_ownership_us", "completion_observed_us"):
         values = [s[field] for s in samples]
         for suffix, value in (("p50", nearest_rank(values,50)), ("p95",nearest_rank(values,95)),
                               ("p99",nearest_rank(values,99)), ("max",max(values))):
             result[f"{field}_{suffix}"] = value
     if end.get("cpu_sampler"):
         a, b = end["cpu_begin"], end["cpu_end"]
+        if any(not isinstance(v,list) or len(v)!=4 or any(type(n) is not int or not 0<=n<=0xffffffff for n in v) for v in (a,b)):
+            raise ValueError("Malformed CPU tick counters")
         for core in range(2):
             total = (b[2*core]-a[2*core]) & 0xffffffff
             busy = (b[2*core+1]-a[2*core+1]) & 0xffffffff
@@ -56,6 +65,8 @@ def main() -> None:
                "source":capture["source_expected"],"complete_windows":len(rows),"windows":rows,
                "limits":["Software present completion is not panel scanout or contact-to-photon latency.",
                          "Main and worker render times overlap; phase totals must not be added indiscriminately.",
+                         "Transfer ownership includes queued and in-flight time until a wait observes release; it overlaps rasterization.",
+                         "Pixel counts describe accepted driver submissions, not optically verified panel output.",
                          "CPU occupancy is tick-sampled task attribution, not cycle-exact utilization.",
                          "Warmup, fixed-step-per-present timing and serial dump are separate intervals."]}
     (folder/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")

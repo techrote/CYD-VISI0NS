@@ -1,0 +1,62 @@
+{
+  "utc": "2026-11-30T17:23:06.704669+00:00",
+  "status": "PASS",
+  "physical": "NOT-RUN",
+  "scope": "Retained exact byte-order alternatives; default target adapter remains scalar",
+  "native": {
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "flags": [
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "batch_iterations": 2048,
+    "batches": 7,
+    "warmup_calls": 64,
+    "asan_ubsan": "PASS with ASAN_OPTIONS=detect_leaks=0"
+  },
+  "qualification": [
+    "All 65536 RGB565 code values",
+    "Odd pixel counts and untouched guard words",
+    "Involution",
+    "Null/empty input",
+    "Four-byte aligned buffers and two-byte-offset fallback"
+  ],
+  "target_compilation": {
+    "compiler": "Xtensa GCC 8.4.0+2021r2-patch5",
+    "flags": [
+      "-std=gnu++17",
+      "-O2",
+      "-mlongcalls",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-DVISIONS_BYTE_ORDER_COMPILE_ONLY"
+    ],
+    "scalar_function_bytes": 39,
+    "packed_function_bytes": 102,
+    "packed_literal_bytes": 12,
+    "scalar_loop_instructions_per_pixel": 6,
+    "packed_loop_instructions_per_two_pixels": 8,
+    "notes": [
+      "Packed source uses memcpy and an alignment-checked compiler assumption, avoiding uint32_t aliasing of uint16_t objects.",
+      "The target compiler emits L32I/S32I pairs with no memcpy call.",
+      "Loop instruction counts exclude setup, tail and memory latency; they are not measured cycle counts."
+    ]
+  },
+  "source_sha256": {
+    "tests/display/bench_byte_order.cpp": "732f3602f297d79191afc8671dbacedc8a8bcafd7ae449ae2f5b00acb06a54b1"
+  },
+  "artifact": {
+    "file": "byte-order-host.csv",
+    "sha256": "1b695c75cdb582bdaad1ec8511443960491932caf26e2c4eb88c47d16f3b0756"
+  },
+  "target_object_sha256": "1e294a1ce99fd63dbba7973f07281412b2bd5fc1b26f8972bff2438d08d3cbd0",
+  "target_disassembly_sha256": "8c38b6a5b5d7be2f0d83a834db6d00dacca3307bbdf1b7fb31d4a11d326b58dc",
+  "limitations": [
+    "Host timings cover byte swapping alone; they exclude SPI, DMA and whole-frame scheduling.",
+    "Target assembly is compiled evidence, not physical throughput.",
+    "Both alternatives are retained in this standalone lab; no default firmware behaviour changed."
+  ]
+}

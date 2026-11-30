@@ -11,6 +11,7 @@ class Interference final : public Scene {
     if (!maps_ || !field_) return false;
     seed_ = seed; phase_ = seed; slow_phase_ = seed / 3u; preset_ = preset;
     sources_ = preset == 0 ? 3 : (preset == 1 ? 5 : 2);
+    std::fill_n(source_phases_, 5, 0u);
     uint32_t rng = seed;
     for (int source = 0; source < sources_; ++source) {
       source_phases_[source] = seed + uint32_t(source) * 679093861u;
@@ -61,8 +62,9 @@ class Interference final : public Scene {
     }
   }
   void renderSpan(int x, int y, int count, uint16_t* dst, const RenderContext& render) const override {
+    kernels::Bilinear8Row reconstructed(field_, W, H, y * 64);
     for (int i = 0; i < count; ++i) {
-      const int wave = int(kernels::bilinear8(field_, W, H, (x + i) * 64, y * 64)) - 128;
+      const int wave = int(reconstructed.sample((x + i) * 64)) - 128;
       int index = 128 + wave * contrast_gain_ / 524288;
       if (preset_ == 1) index = 24 + std::abs(index - 128) * 2;
       dst[i] = render.palette[kernels::saturate8(index)];

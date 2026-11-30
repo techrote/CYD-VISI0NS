@@ -1,11 +1,15 @@
 #include "visions/kernels/math.h"
 #include "visions/kernels/fractal.h"
+#include "visions/kernels/benchmark.h"
 #include "visions/population/reaction_diffusion.h"
 #include "visions/scene.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
+#include <filesystem>
+#include <fstream>
 #include <limits>
 #include <memory>
 #include <vector>
@@ -75,7 +79,7 @@ void pixelTests() {
   check(colors, "all 65536 RGB565 colors at all 257 Q8 gains exactly match channel oracle");
   check(blend565(0x1234, 0x9876, 0) == 0x1234 && blend565(0x1234, 0x9876, 255) == 0x9876, "blend endpoints");
   uint32_t rng = 0x6789u;
-  bool interpolation = true;
+  bool interpolation = true, cached_interpolation = true;
   for (const int w : {1, 2, 3, 17, 81}) for (const int h : {1, 2, 3, 11, 61}) {
     std::vector<uint8_t> field(w * h);
     for (auto& pixel : field) pixel = static_cast<uint8_t>(random32(rng));
@@ -84,8 +88,19 @@ void pixelTests() {
       const int y = static_cast<int>(random32(rng) % (h * 512 + 1)) - h * 128;
       interpolation &= bilinear8(field.data(), w, h, x, y) == bilinear8Reference(field.data(), w, h, x, y);
     }
+    for (int row = -1; row <= h; ++row) {
+      const int y = row * 256 + 111;
+      Bilinear8Row cached(field.data(), w, h, y);
+      for (int x = -512; x < (w + 2) * 256; x += 17)
+        cached_interpolation &= cached.sample(x) == bilinear8Reference(field.data(), w, h, x, y);
+      for (int i = 0; i < 64; ++i) {
+        const int x = static_cast<int>(random32(rng) % (w * 512 + 1)) - w * 128;
+        cached_interpolation &= cached.sample(x) == bilinear8Reference(field.data(), w, h, x, y);
+      }
+    }
   }
   check(interpolation, "fixed bilinear agrees exactly with double oracle including exterior and degenerate axes");
+  check(cached_interpolation, "column-cached bilinear exactly matches double oracle for sequential and arbitrary coordinates");
   double correction_error = 0;
   for (unsigned i = 0; i <= 131072; ++i) {
     const float magnitude = 4.0f + 28.0f * float(i) / 131072.0f;
@@ -316,6 +331,14 @@ void sceneTests() {
       }
     }
     check(preset_hashes[0] != preset_hashes[1] && preset_hashes[0] != preset_hashes[2] && preset_hashes[1] != preset_hashes[2], "each preset has distinct visual output");
+    std::vector<uint8_t> reusable_storage(infos[scene_index].state_bytes), fresh_storage(infos[scene_index].state_bytes);
+    Arena reusable_arena(reusable_storage.data(), reusable_storage.size()), fresh_arena(fresh_storage.data(), fresh_storage.size());
+    std::unique_ptr<Scene> reusable(createKernelScene(scene_index)), fresh(createKernelScene(scene_index));
+    check(reusable->init(reusable_arena, 0x12345678u, 1), "reused lifecycle fixture initializes");
+    reusable_arena.reset();
+    check(reusable->init(reusable_arena, infos[scene_index].default_seed, 0), "scene supports clean arena reinitialization");
+    check(fresh->init(fresh_arena, infos[scene_index].default_seed, 0), "fresh lifecycle fixture initializes");
+    check(reusable->stateHash() == fresh->stateHash(), "reinit clears previous preset state completely");
     std::unique_ptr<Scene> failure(createKernelScene(scene_index));
     Arena none(nullptr, 0);
     check(!failure->init(none, infos[scene_index].default_seed, 0), "scene rejects unavailable arena");
@@ -353,6 +376,10 @@ void interferenceReferenceTests() {
   size_t count = 0; const SceneInfo* infos = kernelSceneInfo(count);
   Palette identity; for (unsigned i = 0; i < 256; ++i) identity.colors[i] = static_cast<uint16_t>(i);
   std::vector<uint16_t> image(kWidth * kHeight);
+  std::vector<uint8_t> reference_image(kWidth * kHeight), actual_image(kWidth * kHeight);
+  std::vector<uint8_t> nonlinear_image(kWidth * kHeight), uncompensated_image(kWidth * kHeight);
+  const char* output_directory = std::getenv("VISIONS_KERNEL_REFERENCE_DIR");
+  if (output_directory) std::filesystem::create_directories(output_directory);
   for (unsigned preset = 0; preset < 3; ++preset) for (const float parameter : {0.5f, 1.0f}) {
     std::vector<uint8_t> memory(infos[1].state_bytes);
     Arena arena(memory.data(), memory.size());
@@ -381,7 +408,27 @@ void interferenceReferenceTests() {
     }
     const uint32_t scale = static_cast<uint32_t>((0.012 + 0.032 * parameter) * 33554432.0);
     const int contrast = 192 + static_cast<int>(parameter * 320);
-    double squared = 0, bias = 0; int maximum = 0;
+    // Retain the rejected presentation order and the uncompensated alternative
+    // as executable reference models, using the same quantized source maps.
+    std::vector<uint8_t> coarse_linear(81 * 61), coarse_nonlinear(81 * 61);
+    for (int y = 0; y < 61; ++y) for (int x = 0; x < 81; ++x) {
+      int sum = 0;
+      for (int source = 0; source < sources; ++source) {
+        const uint32_t distance = static_cast<uint32_t>(std::lround(std::hypot(x * 4 - sx[source], y * 4 - sy[source]) * 128));
+        sum += sineQ15(distance * scale - phases[source]) * amplitude[source];
+      }
+      const int wave = sum / (sources * 256);
+      coarse_linear[y * 81 + x] = saturate8(128 + wave / 256);
+      int value = 128 + (wave / 128) * contrast / 256;
+      if (preset == 1) value = 24 + std::abs(value - 128) * 2;
+      coarse_nonlinear[y * 81 + x] = saturate8(value);
+    }
+    const double omega = kTau * (0.012 + 0.032 * parameter) * 4;
+    const int compensation = static_cast<int>(std::lround(4096 * (1 + omega * omega / 12 + omega * omega * omega * omega / 240)));
+    bool model_exact = true;
+    double nonlinear_squared = 0, uncompensated_squared = 0;
+    int nonlinear_maximum = 0, uncompensated_maximum = 0;
+    double squared = 0, bias = 0; int maximum = 0, maximum_x = 0, maximum_y = 0;
     for (int y = 0; y < kHeight; ++y) for (int x = 0; x < kWidth; ++x) {
       double sum = 0;
       for (int source = 0; source < sources; ++source) {
@@ -394,17 +441,119 @@ void interferenceReferenceTests() {
       int reference = 128 + (wave / 128) * contrast / 256;
       if (preset == 1) reference = 24 + std::abs(reference - 128) * 2;
       reference = saturate8(reference);
+      const int linear_sample = int(bilinear8(coarse_linear.data(), 81, 61, x * 64, y * 64)) - 128;
+      int uncompensated = 128 + linear_sample * contrast / 128;
+      int modeled = 128 + linear_sample * contrast * compensation / 524288;
+      if (preset == 1) {
+        uncompensated = 24 + std::abs(uncompensated - 128) * 2;
+        modeled = 24 + std::abs(modeled - 128) * 2;
+      }
+      uncompensated = saturate8(uncompensated);
+      model_exact &= saturate8(modeled) == image[y * kWidth + x];
+      const int nonlinear = bilinear8(coarse_nonlinear.data(), 81, 61, x * 64, y * 64);
+      const int nonlinear_difference = nonlinear - reference, uncompensated_difference = uncompensated - reference;
+      nonlinear_squared += nonlinear_difference * nonlinear_difference;
+      uncompensated_squared += uncompensated_difference * uncompensated_difference;
+      nonlinear_maximum = std::max(nonlinear_maximum, std::abs(nonlinear_difference));
+      uncompensated_maximum = std::max(uncompensated_maximum, std::abs(uncompensated_difference));
       const int difference = int(image[y * kWidth + x]) - reference;
-      squared += difference * difference; bias += difference; maximum = std::max(maximum, std::abs(difference));
+      squared += difference * difference; bias += difference;
+      if (std::abs(difference) > maximum) { maximum = std::abs(difference); maximum_x = x; maximum_y = y; }
+      reference_image[y * kWidth + x] = static_cast<uint8_t>(reference);
+      actual_image[y * kWidth + x] = static_cast<uint8_t>(image[y * kWidth + x]);
+      nonlinear_image[y * kWidth + x] = static_cast<uint8_t>(nonlinear);
+      uncompensated_image[y * kWidth + x] = static_cast<uint8_t>(uncompensated);
     }
-    std::printf("QUALITY interference_reconstruction preset=%u parameter=%.1f grid=81x61 reference=320x240_double rms_intensity=%.9g max_intensity=%d bias_intensity=%.9g\n", preset, double(parameter), std::sqrt(squared / (kWidth * kHeight)), maximum, bias / (kWidth * kHeight));
+    double nearest_source = 1000;
+    for (int source = 0; source < sources; ++source)
+      nearest_source = std::min(nearest_source, std::hypot(maximum_x - sx[source], maximum_y - sy[source]));
+    std::printf("QUALITY interference_reconstruction preset=%u parameter=%.1f grid=81x61 reference=320x240_double rms_intensity=%.9g max_intensity=%d bias_intensity=%.9g max_x=%d max_y=%d max_nearest_source_px=%.9g\n", preset, double(parameter), std::sqrt(squared / (kWidth * kHeight)), maximum, bias / (kWidth * kHeight), maximum_x, maximum_y, nearest_source);
+    std::printf("QUALITY interference_retained preset=%u parameter=%.1f nonlinear_before_rms=%.9g nonlinear_before_max=%d uncompensated_rms=%.9g uncompensated_max=%d\n", preset, double(parameter), std::sqrt(nonlinear_squared / (kWidth * kHeight)), nonlinear_maximum, std::sqrt(uncompensated_squared / (kWidth * kHeight)), uncompensated_maximum);
+    check(model_exact, "live interference agrees exactly with independently reconstructed selected pipeline model");
+    if (output_directory) {
+      for (unsigned variant = 0; variant < 4; ++variant) {
+        char name[96];
+        const char* names[] = {"selected", "reference", "nonlinear-before", "uncompensated"};
+        std::snprintf(name, sizeof(name), "interference-p%u-%s-%s.pgm", preset, parameter == 0.5f ? "default" : "stress", names[variant]);
+        std::ofstream file(std::filesystem::path(output_directory) / name, std::ios::binary);
+        file << "P5\n" << kWidth << ' ' << kHeight << "\n255\n";
+        const auto& pixels = variant == 0 ? actual_image : (variant == 1 ? reference_image : (variant == 2 ? nonlinear_image : uncompensated_image));
+        file.write(reinterpret_cast<const char*>(pixels.data()), static_cast<std::streamsize>(pixels.size()));
+        check(bool(file), "independent interference reference image written");
+      }
+    }
   }
   // Grid reconstruction is a deliberate spatial approximation; report actual
   // degradation instead of labeling it equivalent to a native-resolution field.
 }
+
+void benchmarkProtocolTests() {
+  struct State {
+    unsigned requested = 0, repetitions = 0, clock_calls = 0, yields = 0, results = 0, gates = 0;
+    bool all_gates = true, correct_results = true, backwards = false, zero_resolution = false;
+  };
+  static constexpr const char* ids[] = {
+    "oscillator_float", "oscillator_lut", "oscillator_branchless", "oscillator_unrolled", "oscillator_rotation",
+    "field_direct_float", "field_separable_lut", "diffusion_scalar", "diffusion_rows", "life_scalar",
+    "life_rolling_columns", "life_native_bits", "feedback_scalar", "feedback_separated_lanes",
+    "particles_aos", "particles_soa", "indexed_expand", "reconstruct_bilinear_scalar", "reconstruct_bilinear_cached"
+  };
+  static constexpr uint64_t durations[] = {9, 1, 7, 3, 5};
+  BenchmarkCallbacks callbacks{};
+  callbacks.now_ns = [](void* context) -> uint64_t {
+    auto& state = *static_cast<State*>(context);
+    const unsigned call = state.clock_calls++;
+    const uint64_t base = 1000u + uint64_t(call / 2u) * 100u;
+    if (!(call & 1u)) return base;
+    if (state.backwards) return base - 1u;
+    return base + (state.zero_resolution ? 0u : durations[(call / 2u % state.repetitions) % 5u]);
+  };
+  callbacks.yield = [](void* context) { ++static_cast<State*>(context)->yields; };
+  callbacks.check = [](void* context, const char* name, bool pass, double observed, double limit) {
+    auto& state = *static_cast<State*>(context);
+    ++state.gates;
+    state.all_gates &= name && *name && pass && std::isfinite(observed) && std::isfinite(limit);
+  };
+  callbacks.result = [](void* context, const BenchmarkResult& result) {
+    auto& state = *static_cast<State*>(context);
+    bool valid = state.results < 19 && result.id && result.workload && result.equivalence && result.raw_ns && result.work_units > 0;
+    if (valid) valid &= std::strcmp(result.id, ids[state.results]) == 0 && result.repetitions == state.repetitions;
+    std::vector<uint64_t> expected;
+    for (unsigned i = 0; i < state.repetitions; ++i) {
+      const uint64_t sample = state.zero_resolution ? 0u : durations[i % 5u];
+      expected.push_back(sample);
+      if (valid) valid &= result.raw_ns[i] == sample;
+    }
+    std::sort(expected.begin(), expected.end());
+    const size_t p95 = static_cast<size_t>(std::ceil(double(expected.size()) * 0.95)) - 1;
+    valid &= result.median_ns == expected[expected.size() / 2] && result.p95_ns == expected[p95] && result.maximum_ns == expected.back();
+    state.correct_results &= valid; ++state.results;
+  };
+  std::vector<uint8_t> memory(kBenchmarkArenaBytes);
+  for (const unsigned requested : {0u, 4u, 102u}) {
+    State state; state.requested = requested; state.repetitions = std::max(3u, std::min(101u, requested));
+    callbacks.context = &state;
+    Arena arena(memory.data(), memory.size());
+    check(runBenchmark(arena, callbacks, requested), "benchmark accepts complete callback protocol and clamps API cohort size");
+    check(state.gates == 12 && state.all_gates, "benchmark emits all twelve finite numerical gates");
+    check(state.results == 19 && state.correct_results, "benchmark raw sample ordering and upper median nearest-rank p95 summaries");
+    check(state.clock_calls == 19u * state.repetitions * 2u && state.yields == 19u * (state.repetitions + 4u), "benchmark warmups and timer callback counts match contract");
+    check(arena.used() == 56080, "benchmark actual workspace remains within declared reservation");
+  }
+  State state; state.repetitions = 3; state.zero_resolution = true; callbacks.context = &state;
+  Arena arena(memory.data(), memory.size());
+  check(runBenchmark(arena, callbacks, 3) && state.results == 19 && state.correct_results, "benchmark preserves valid zero-duration quantized observations");
+  state = {}; state.repetitions = 3; state.backwards = true; arena.reset();
+  check(!runBenchmark(arena, callbacks, 3) && state.results == 0 && state.gates == 13 && !state.all_gates, "benchmark rejects backward timer without unsigned underflow or partial result");
+  state = {}; state.repetitions = 3;
+  Arena unavailable(nullptr, 0);
+  check(!runBenchmark(unavailable, callbacks, 3) && state.gates == 1 && !state.all_gates && state.clock_calls == 0, "benchmark reports workspace admission failure before timing");
+  arena.reset(); callbacks.now_ns = nullptr;
+  check(!runBenchmark(arena, callbacks, 3) && arena.used() == 0, "benchmark rejects absent timer without allocation");
+}
 }
 int main() {
-  oscillatorTests(); pixelTests(); cellularTests(); particleTests(); juliaTests(); reactionDiffusionTests(); sceneTests(); phaseWrapTests(); interferenceReferenceTests();
+  oscillatorTests(); pixelTests(); cellularTests(); particleTests(); juliaTests(); reactionDiffusionTests(); sceneTests(); phaseWrapTests(); interferenceReferenceTests(); benchmarkProtocolTests();
   std::printf("SUMMARY kernel_checks=%u failures=%u\n", checks, failures);
   return failures ? 1 : 0;
 }

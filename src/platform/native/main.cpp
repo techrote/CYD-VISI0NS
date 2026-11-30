@@ -49,7 +49,7 @@ Options parse(int argc,char** argv) {
 }
 std::string hex(uint64_t h) { std::ostringstream s;s<<std::hex<<std::setfill('0')<<std::setw(16)<<h;return s.str(); }
 void list() {
-  std::cout<<"{\"schema\":1,\"source\":\""<<VISIONS_SOURCE_SHA<<"\",\"scenes\":[";
+  std::cout<<"{\"schema\":1,\"source\":\""<<VISIONS_SOURCE_SHA<<"\",\"source_dirty\":"<<(VISIONS_SOURCE_DIRTY?"true":"false")<<",\"build_identity\":\""<<kBuildIdentity<<"\",\"scenes\":[";
   for(size_t i=0;i<sceneCount();++i) {
     const auto& s=sceneInfo(i);if(i)std::cout<<',';
     std::cout<<"{\"id\":\""<<s.id<<"\",\"name\":\""<<s.name<<"\",\"family\":\""<<s.family
@@ -70,6 +70,7 @@ int main(int argc,char** argv) {
       "visions sequence --scene morphogen --frames 48 --stride 4 --out sequence\n"
       "visions benchmark --samples 120 --warmup 30 --out benchmark.csv\n"
       "visions window (Windows interactive viewer)\n"
+      "visions window-smoke --out window.bmp (Windows GDI execution check)\n"
       "Options: --preset 0..2 --palette 0..7 --seed N --x 0..1 --y 0..1 --hud\n";
     return 0;
   }
@@ -79,9 +80,9 @@ int main(int argc,char** argv) {
   if(!app.select(static_cast<size_t>(found),o.preset,o.seed))throw std::runtime_error(app.error());
   app.setParameters(o.x,o.y);app.setPalette(o.palette);app.setHud(o.hud);
   std::vector<uint16_t> frame(kWidth*kHeight);
-  if(o.mode=="window") {
+  if(o.mode=="window"||o.mode=="window-smoke") {
 #ifdef _WIN32
-    return host::window(app);
+    return host::window(app,o.mode=="window-smoke"?o.out:"");
 #else
     throw std::runtime_error("Interactive Win32 viewer is included in the Windows evaluator. Use render/sequence here.");
 #endif

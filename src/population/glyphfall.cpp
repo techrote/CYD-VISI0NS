@@ -45,18 +45,29 @@ class Glyphfall final : public Scene {
   void renderSpan(int x, int y, int count, uint16_t* dst, const RenderContext& r) const override {
     const unsigned persistence = 4u + unsigned(unit(r.params.y) * 15.0f);
     for (int k = 0; k < count; ++k) {
-      const int px = x + k, lane = px / 8, gx = px & 7, cell = y / 10, gy = y % 10;
-      const Lane& l = lanes_[lane];
-      const int distance = (l.head / 256 - y) * l.direction;
-      const int tail = int(std::min(23u, unsigned(l.length) + persistence)) * 10;
-      if (distance < 0 || distance > tail || !glyph(l.seed ^ mix(uint32_t(cell + l.cycle * 29u)), gx, gy)) {
-        dst[k] = 0; continue;
-      }
-      const unsigned brightness = unsigned(std::max(62, 255 - distance * 190 / tail));
-      if (distance < 10) dst[k] = rgb565(190 + brightness / 4, 210 + brightness / 6, 220 + brightness / 8);
-      else dst[k] = dim565(r.palette[145u + (lane * 7u + l.seed) % 80u], brightness);
+      const int px = x + k, column = px / 16;
+      auto ink = [&](unsigned lane, int gx, int gy, int cell, bool foreground) -> uint16_t {
+        const Lane& l = lanes_[lane];
+        const int distance = (l.head / 256 - y) * l.direction;
+        const int tail = int(std::min(23u, unsigned(l.length) + persistence)) * 10;
+        if (distance < 0 || distance > tail || !glyph(l.seed ^ mix(uint32_t(cell + l.cycle * 29u)), gx, gy)) return 0;
+        if (foreground) {
+          const unsigned brightness = unsigned(120 + (tail - distance) * 135 / tail);
+          if (distance < 18) return rgb565(224 + brightness / 12, 232 + brightness / 14, 225 + brightness / 11);
+          return dim565(r.palette[190u + (lane * 7u + l.seed) % 55u], brightness);
+        }
+        const unsigned brightness = unsigned(28 + (tail - distance) * 70 / tail);
+        return dim565(r.palette[140u + (lane * 7u + l.seed) % 60u], brightness);
+      };
+      // Twenty double-size foreground streams and twenty independently moving
+      // fine background streams keep the glyphs legible on the physical panel.
+      // Trail extents remain in output pixels so the wrap occurs offscreen.
+      const uint16_t background = ink(unsigned(column + 20), (px & 15) - 4, y % 10, y / 10, false);
+      const uint16_t foreground = ink(unsigned(column), (px & 15) / 2, (y % 20) / 2, y / 20, true);
+      dst[k] = foreground ? foreground : background;
     }
   }
+
   uint64_t stateHash() const override {
     return hashWord(hashBytes(lanes_, sizeof(Lane) * 40), frame_);
   }

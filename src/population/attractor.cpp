@@ -59,6 +59,12 @@ class Attractor final : public Scene {
     h = hashBytes(&px_, sizeof(px_), h); h = hashBytes(&py_, sizeof(py_), h);
     return hashWord(h, phase_);
   }
+  bool contentBounds(ContentBounds& out) const override {
+    // Both trigonometric differences are in [-2,2]. Mapped field samples lie
+    // in x=6..152/y=5..113; include reconstruction's neighbouring half pixels.
+    out = {8, 6, 304, 226};
+    return true;
+  }
 };
 }
 Scene* makeAttractor() { return new(std::nothrow) Attractor; }

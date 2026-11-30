@@ -6,6 +6,8 @@
 #include <array>
 #include <cstdio>
 #include <cstring>
+#include <iomanip>
+#include <iostream>
 
 namespace visions::host {
 namespace {
@@ -15,7 +17,52 @@ struct WindowState {
   RECT image{0,0,kWidth,kHeight};
   uint64_t previous_us=0,accumulator_us=0,last_present_us=0;
   bool mouse_down=false;
+  const std::string* smoke_capture=nullptr;
+  unsigned timer_count=0,paints=0;
+  bool gdi_ok=true,interaction_ok=true;
+  int exit_code=0;
 };
+bool captureClient(HWND hwnd,WindowState& state) {
+  RECT client;GetClientRect(hwnd,&client);
+  const int width=client.right,height=client.bottom;
+  BITMAPINFO info{};info.bmiHeader.biSize=sizeof(BITMAPINFOHEADER);
+  info.bmiHeader.biWidth=width;info.bmiHeader.biHeight=-height;
+  info.bmiHeader.biPlanes=1;info.bmiHeader.biBitCount=32;info.bmiHeader.biCompression=BI_RGB;
+  HDC source=GetDC(hwnd);if(!source)return false;
+  HDC memory=CreateCompatibleDC(source);void* pixels=nullptr;
+  HBITMAP bitmap=CreateDIBSection(source,&info,DIB_RGB_COLORS,&pixels,nullptr,0);
+  if(!memory||!bitmap){if(memory)DeleteDC(memory);if(bitmap)DeleteObject(bitmap);ReleaseDC(hwnd,source);return false;}
+  const auto old=SelectObject(memory,bitmap);
+  bool ok=BitBlt(memory,0,0,width,height,source,0,0,SRCCOPY)!=FALSE;
+  GdiFlush();unsigned probes=0,mismatches=0;
+  if(state.image.right-state.image.left!=kWidth||state.image.bottom-state.image.top!=kHeight)ok=false;
+  if(ok) {
+    const auto* actual=static_cast<const uint32_t*>(pixels);
+    for(int y=3;y<kHeight;y+=11)for(int x=3;x<kWidth;x+=11) {
+      const uint16_t expected=state.pixels[y*kWidth+x];
+      const uint32_t observed=actual[(y+state.image.top)*width+x+state.image.left];
+      const int er=(expected>>11)*255/31,eg=((expected>>5)&63)*255/63,eb=(expected&31)*255/31;
+      if(std::abs(er-static_cast<int>((observed>>16)&255))>8||std::abs(eg-static_cast<int>((observed>>8)&255))>8||std::abs(eb-static_cast<int>(observed&255))>8)++mismatches;
+      ++probes;
+    }
+    BITMAPFILEHEADER header{};header.bfType=0x4d42;header.bfOffBits=sizeof(header)+sizeof(BITMAPINFOHEADER);
+    header.bfSize=header.bfOffBits+static_cast<DWORD>(width*height*4);
+    std::ofstream out(*state.smoke_capture,std::ios::binary);
+    out.write(reinterpret_cast<const char*>(&header),sizeof(header));
+    out.write(reinterpret_cast<const char*>(&info.bmiHeader),sizeof(BITMAPINFOHEADER));
+    out.write(static_cast<const char*>(pixels),static_cast<std::streamsize>(width)*height*4);
+    ok=out.good()&&probes>100&&mismatches==0&&state.gdi_ok&&state.interaction_ok&&state.paints>=2;
+  }
+  std::ofstream receipt(*state.smoke_capture+".json");
+  receipt<<"{\"schema\":1,\"evidence\":\"native-Windows-GDI-execution\",\"source\":\""<<VISIONS_SOURCE_SHA
+    <<"\",\"pass\":"<<(ok?"true":"false")<<",\"paint_calls\":"<<state.paints<<",\"pixel_probes\":"<<probes
+    <<",\"mismatches\":"<<mismatches<<",\"channel_tolerance\":8,\"interaction_pass\":"<<(state.interaction_ok?"true":"false")
+    <<",\"scene\":\""<<state.app.scene()->info().id<<"\",\"frame_hash\":\""<<std::hex<<std::setw(16)<<std::setfill('0')
+    <<hashBytes(state.pixels.data(),state.pixels.size()*sizeof(uint16_t))<<"\",\"physical_cyd\":\"NOT-RUN\"}\n";
+  ok=ok&&receipt.good();
+  SelectObject(memory,old);DeleteObject(bitmap);DeleteDC(memory);ReleaseDC(hwnd,source);
+  return ok;
+}
 void touch(WindowState& s,int mx,int my,bool down) {
   const int w=s.image.right-s.image.left,h=s.image.bottom-s.image.top;
   if(w<1||h<1) return;
@@ -35,6 +82,27 @@ LRESULT CALLBACK proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp) {
    case WM_CREATE: SetTimer(hwnd,1,8,nullptr);s->previous_us=micros();return 0;
    case WM_ERASEBKGND:return 1;
    case WM_TIMER: {
+    if(s->smoke_capture) {
+      ++s->timer_count;s->app.step();
+      if(s->timer_count==3) {
+        const size_t next=(s->app.index()+1)%sceneCount();
+        SendMessage(hwnd,WM_KEYDOWN,VK_RIGHT,0);SendMessage(hwnd,WM_KEYDOWN,'P',0);
+        SendMessage(hwnd,WM_KEYDOWN,'C',0);SendMessage(hwnd,WM_KEYDOWN,VK_SPACE,0);
+        s->app.setHud(false);SendMessage(hwnd,WM_KEYDOWN,'H',0);
+        s->interaction_ok=s->app.index()==next&&s->app.preset()==1&&s->app.paletteIndex()==1&&s->app.paused()&&s->app.hud();
+        const int x=s->image.left,y=s->image.top;
+        SendMessage(hwnd,WM_LBUTTONDOWN,MK_LBUTTON,MAKELPARAM(x+160,y+120));
+        SendMessage(hwnd,WM_MOUSEMOVE,MK_LBUTTON,MAKELPARAM(x+220,y+150));
+        SendMessage(hwnd,WM_LBUTTONUP,0,MAKELPARAM(x+220,y+150));
+        const auto parameters=s->app.parameters();
+        s->interaction_ok=s->interaction_ok&&std::abs(parameters.x-220.0f/319)<0.01f&&std::abs(parameters.y-89.0f/239)<0.01f;
+        SendMessage(hwnd,WM_KEYDOWN,'H',0);SendMessage(hwnd,WM_KEYDOWN,VK_SPACE,0);SendMessage(hwnd,WM_KEYDOWN,'R',0);
+        s->interaction_ok=s->interaction_ok&&!s->app.hud()&&!s->app.paused()&&s->app.frame()==0;
+      }
+      render(s->app,s->pixels.data());InvalidateRect(hwnd,nullptr,FALSE);UpdateWindow(hwnd);
+      if(s->timer_count==7){s->exit_code=captureClient(hwnd,*s)?0:1;DestroyWindow(hwnd);}
+      return 0;
+    }
     const uint64_t now=micros();
     s->accumulator_us+=std::min<uint64_t>(now-s->previous_us,100000);s->previous_us=now;
     unsigned updates=0;
@@ -75,7 +143,8 @@ LRESULT CALLBACK proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp) {
     bmp.header.biPlanes=1;bmp.header.biBitCount=16;bmp.header.biCompression=BI_BITFIELDS;
     bmp.masks[0]=0xf800;bmp.masks[1]=0x07e0;bmp.masks[2]=0x001f;
     SetStretchBltMode(dc,COLORONCOLOR);
-    StretchDIBits(dc,x,y,w,h,0,0,kWidth,kHeight,s->pixels.data(),reinterpret_cast<BITMAPINFO*>(&bmp),DIB_RGB_COLORS,SRCCOPY);
+    const int copied=StretchDIBits(dc,x,y,w,h,0,0,kWidth,kHeight,s->pixels.data(),reinterpret_cast<BITMAPINFO*>(&bmp),DIB_RGB_COLORS,SRCCOPY);
+    s->gdi_ok=s->gdi_ok&&copied!=0&&copied!=static_cast<int>(GDI_ERROR);++s->paints;
     SetBkMode(dc,TRANSPARENT);SetTextColor(dc,RGB(94,223,205));
     const HFONT font=static_cast<HFONT>(GetStockObject(DEFAULT_GUI_FONT));auto old=SelectObject(dc,font);
     char title[256];std::snprintf(title,sizeof(title),"CYD-VISI0NS   /   %s   /   %s   /   %s%s",s->app.scene()->info().name,
@@ -95,15 +164,18 @@ LRESULT CALLBACK proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp) {
   return DefWindowProc(hwnd,message,wp,lp);
 }
 }
-int window(App& app) {
+int window(App& app,const std::string& smoke_capture) {
   SetProcessDPIAware();const HINSTANCE instance=GetModuleHandle(nullptr);
   WNDCLASSA wc{};wc.lpfnWndProc=proc;wc.hInstance=instance;wc.lpszClassName="CYDVISI0NS";wc.hCursor=LoadCursor(nullptr,IDC_ARROW);
   if(!RegisterClassA(&wc))throw std::runtime_error("Cannot register preview window");
   WindowState state{app};render(app,state.pixels.data());
-  HWND hwnd=CreateWindowA(wc.lpszClassName,"CYD-VISI0NS | Visual laboratory",WS_OVERLAPPEDWINDOW,CW_USEDEFAULT,CW_USEDEFAULT,1000,880,nullptr,nullptr,instance,&state);
+  RECT bounds{0,0,1000,880};
+  if(!smoke_capture.empty()){state.smoke_capture=&smoke_capture;state.exit_code=1;bounds={0,0,352,360};AdjustWindowRect(&bounds,WS_OVERLAPPEDWINDOW,FALSE);}
+  HWND hwnd=CreateWindowA(wc.lpszClassName,"CYD-VISI0NS | Visual laboratory",WS_OVERLAPPEDWINDOW,CW_USEDEFAULT,CW_USEDEFAULT,bounds.right-bounds.left,bounds.bottom-bounds.top,nullptr,nullptr,instance,&state);
   if(!hwnd)throw std::runtime_error("Cannot create preview window");
   ShowWindow(hwnd,SW_SHOW);MSG msg;
   while(GetMessage(&msg,nullptr,0,0)>0){TranslateMessage(&msg);DispatchMessage(&msg);}
-  return 0;
+  if(state.smoke_capture)std::cout<<"Windows GDI smoke "<<(state.exit_code?"FAIL":"PASS")<<": "<<smoke_capture<<'\n';
+  return state.exit_code;
 }
 } // namespace visions::host

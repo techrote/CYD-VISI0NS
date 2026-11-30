@@ -1,0 +1,347 @@
+{
+  "schema": "visions.population.qualification.v1",
+  "recorded_utc": "2026-11-30T16:46:04.655684+00:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "physical_qualification": "NOT-RUN",
+  "normal": {
+    "status": "PASS",
+    "flags": [
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wconversion",
+      "-Wshadow"
+    ]
+  },
+  "sanitizers": {
+    "status": "PASS",
+    "flags": [
+      "-std=c++17",
+      "-O1",
+      "-g",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-sanitize-recover=all"
+    ],
+    "environment": {
+      "ASAN_OPTIONS": "detect_leaks=0"
+    },
+    "leak_detector": "NOT-RUN: LeakSanitizer cannot operate under this host process tracer"
+  },
+  "o2_o1_sanitizer_frame_and_state_hashes": "EXACT_MATCH_ALL_33_PRESETS",
+  "gates": [
+    "exact aligned Arena admission",
+    "rejected zero/half/one-byte-short Arena capacities",
+    "constant Arena use after initialisation",
+    "180-update fixed-seed frame/state replay",
+    "visible initial-to-180 temporal change",
+    "arbitrary 1..37-pixel spans and reverse row order",
+    "span guard words",
+    "rendering leaves state hash unchanged",
+    "four parameter corners",
+    "Q12 homogeneous equilibrium and random concentration bounds",
+    "native two-bit cellular step versus independent byte oracle",
+    "exhaustive 65536-phase sine comparison"
+  ],
+  "sine": {
+    "maximum_absolute_q15_error": 3.64609,
+    "asserted_tolerance_q15": 4.0,
+    "phase_count": 65536
+  },
+  "presets": [
+    {
+      "scene": "gate",
+      "preset": 0,
+      "arena_bytes": 76800,
+      "frame_hash": "b4cf828e73c6f984",
+      "state_hash": "28af1fe939f5bc65",
+      "status": "PASS"
+    },
+    {
+      "scene": "gate",
+      "preset": 1,
+      "arena_bytes": 76800,
+      "frame_hash": "398f6c2a837d7db5",
+      "state_hash": "9b458e02f067244",
+      "status": "PASS"
+    },
+    {
+      "scene": "gate",
+      "preset": 2,
+      "arena_bytes": 76800,
+      "frame_hash": "5cee41feed60e49c",
+      "state_hash": "66a4adfb4fd450a7",
+      "status": "PASS"
+    },
+    {
+      "scene": "ashfire",
+      "preset": 0,
+      "arena_bytes": 19360,
+      "frame_hash": "516732ceec91c604",
+      "state_hash": "c08012e5ad28a981",
+      "status": "PASS"
+    },
+    {
+      "scene": "ashfire",
+      "preset": 1,
+      "arena_bytes": 19360,
+      "frame_hash": "9f1e255169863d5d",
+      "state_hash": "c37c5fcbff7de4c7",
+      "status": "PASS"
+    },
+    {
+      "scene": "ashfire",
+      "preset": 2,
+      "arena_bytes": 19360,
+      "frame_hash": "ecba225693cac36c",
+      "state_hash": "d6ef9aaa6492a20d",
+      "status": "PASS"
+    },
+    {
+      "scene": "kaleido",
+      "preset": 0,
+      "arena_bytes": 2304,
+      "frame_hash": "68d5736c56e7d2f2",
+      "state_hash": "c8aaf0ec6cabb7bb",
+      "status": "PASS"
+    },
+    {
+      "scene": "kaleido",
+      "preset": 1,
+      "arena_bytes": 2304,
+      "frame_hash": "7b7b0ea7d712eb67",
+      "state_hash": "42216c6e5e610373",
+      "status": "PASS"
+    },
+    {
+      "scene": "kaleido",
+      "preset": 2,
+      "arena_bytes": 2304,
+      "frame_hash": "9f3ad889c996d8d4",
+      "state_hash": "3170784d1aaa04fe",
+      "status": "PASS"
+    },
+    {
+      "scene": "glyphfall",
+      "preset": 0,
+      "arena_bytes": 640,
+      "frame_hash": "2298da11f76c4f18",
+      "state_hash": "6df3cae037fb5991",
+      "status": "PASS"
+    },
+    {
+      "scene": "glyphfall",
+      "preset": 1,
+      "arena_bytes": 640,
+      "frame_hash": "69c46bf54bceebc1",
+      "state_hash": "d105955c773f19bd",
+      "status": "PASS"
+    },
+    {
+      "scene": "glyphfall",
+      "preset": 2,
+      "arena_bytes": 640,
+      "frame_hash": "7643d300475c18cc",
+      "state_hash": "2b9e81914ea2f645",
+      "status": "PASS"
+    },
+    {
+      "scene": "attractor",
+      "preset": 0,
+      "arena_bytes": 57600,
+      "frame_hash": "6237ea1fc50ac0ee",
+      "state_hash": "4fa9812395401aa",
+      "status": "PASS"
+    },
+    {
+      "scene": "attractor",
+      "preset": 1,
+      "arena_bytes": 57600,
+      "frame_hash": "174274c3a699ab7d",
+      "state_hash": "8b8471580e33e65e",
+      "status": "PASS"
+    },
+    {
+      "scene": "attractor",
+      "preset": 2,
+      "arena_bytes": 57600,
+      "frame_hash": "3b17b7f9d1ea6cea",
+      "state_hash": "1ee83bbcec3909f0",
+      "status": "PASS"
+    },
+    {
+      "scene": "flowfield",
+      "preset": 0,
+      "arena_bytes": 25440,
+      "frame_hash": "e48db90cfb2bd295",
+      "state_hash": "6a2aae4a8640aa9",
+      "status": "PASS"
+    },
+    {
+      "scene": "flowfield",
+      "preset": 1,
+      "arena_bytes": 25440,
+      "frame_hash": "6ed76433d042c2b9",
+      "state_hash": "df39924328ca5db0",
+      "status": "PASS"
+    },
+    {
+      "scene": "flowfield",
+      "preset": 2,
+      "arena_bytes": 25440,
+      "frame_hash": "573e77f12db2319c",
+      "state_hash": "13db51a1e7ff24a6",
+      "status": "PASS"
+    },
+    {
+      "scene": "morphogen",
+      "preset": 0,
+      "arena_bytes": 84672,
+      "frame_hash": "7a39f78bff60da70",
+      "state_hash": "fbe595372f93619",
+      "status": "PASS"
+    },
+    {
+      "scene": "morphogen",
+      "preset": 1,
+      "arena_bytes": 84672,
+      "frame_hash": "20a68840020b9e37",
+      "state_hash": "f266b1e4542561c2",
+      "status": "PASS"
+    },
+    {
+      "scene": "morphogen",
+      "preset": 2,
+      "arena_bytes": 84672,
+      "frame_hash": "842bdce44f6e9587",
+      "state_hash": "fd678f48f293b486",
+      "status": "PASS"
+    },
+    {
+      "scene": "excitable",
+      "preset": 0,
+      "arena_bytes": 28800,
+      "frame_hash": "816c044286d290b9",
+      "state_hash": "30aa440c3525a22e",
+      "status": "PASS"
+    },
+    {
+      "scene": "excitable",
+      "preset": 1,
+      "arena_bytes": 28800,
+      "frame_hash": "b1e042b3469c6d6c",
+      "state_hash": "77deb2ef50a9a904",
+      "status": "PASS"
+    },
+    {
+      "scene": "excitable",
+      "preset": 2,
+      "arena_bytes": 28800,
+      "frame_hash": "7ee4caa2e4e1d314",
+      "state_hash": "3ebcfd712c894694",
+      "status": "PASS"
+    },
+    {
+      "scene": "organism",
+      "preset": 0,
+      "arena_bytes": 23400,
+      "frame_hash": "507dd4271b27bf75",
+      "state_hash": "4ffb5ab16ea63f40",
+      "status": "PASS"
+    },
+    {
+      "scene": "organism",
+      "preset": 1,
+      "arena_bytes": 23400,
+      "frame_hash": "a07be7c56eda6b75",
+      "state_hash": "d3fe561cafb9e4ff",
+      "status": "PASS"
+    },
+    {
+      "scene": "organism",
+      "preset": 2,
+      "arena_bytes": 23400,
+      "frame_hash": "6f9a03caeff9f5b5",
+      "state_hash": "8a6f5c7586435869",
+      "status": "PASS"
+    },
+    {
+      "scene": "feedback",
+      "preset": 0,
+      "arena_bytes": 76800,
+      "frame_hash": "4fdca4c4aab2a17",
+      "state_hash": "18d44bc61bd5b526",
+      "status": "PASS"
+    },
+    {
+      "scene": "feedback",
+      "preset": 1,
+      "arena_bytes": 76800,
+      "frame_hash": "cfbe6ae36fb9c2a6",
+      "state_hash": "f23372c00878b0b7",
+      "status": "PASS"
+    },
+    {
+      "scene": "feedback",
+      "preset": 2,
+      "arena_bytes": 76800,
+      "frame_hash": "700bb98e01e8747d",
+      "state_hash": "ff484517c9deacca",
+      "status": "PASS"
+    },
+    {
+      "scene": "voxel",
+      "preset": 0,
+      "arena_bytes": 35584,
+      "frame_hash": "f4da11b16e5a0d05",
+      "state_hash": "708f882c7f94bcf4",
+      "status": "PASS"
+    },
+    {
+      "scene": "voxel",
+      "preset": 1,
+      "arena_bytes": 35584,
+      "frame_hash": "c2e979ea6377004e",
+      "state_hash": "26480c5ad825ea93",
+      "status": "PASS"
+    },
+    {
+      "scene": "voxel",
+      "preset": 2,
+      "arena_bytes": 35584,
+      "frame_hash": "7fab5d7e0d57a0f2",
+      "state_hash": "34976f0e2c43aeb0",
+      "status": "PASS"
+    }
+  ],
+  "source_sha256": {
+    "include/visions/app.h": "d89f4447067c6d7f8a5ddca57e6692f681a642c11db225ac44acee57e4f19660",
+    "include/visions/population/cellular.h": "4f55539207ca01fc8ec30ec638cbf64c220414a5751e551d415169443e98e1b9",
+    "include/visions/population/common.h": "ecf6108901926e5e09c4d4fbc84025327142901c3b19751cdc1abbb8234b6a1b",
+    "include/visions/population/reaction_diffusion.h": "84dc460fad4adf150a0fdc76cab0abe04c1af37eaafa170d2d2c6b5d699c7ed9",
+    "include/visions/scene.h": "f92a5d7c540eb096e9d6a6f6b989401794422cd4ceebfd032c1fff54f880afed",
+    "src/app/palette.cpp": "bc55aaf08f07e9af1049ac0cd9c23b49491bc490c607a6ac125f0e4b3047f21b",
+    "src/population/ashfire.cpp": "02f96ee428459f5d5b44722a265353d220c3eda77ae2bb099a7ab2ad1e16b3dd",
+    "src/population/attractor.cpp": "5e7ceda5d236e918874dc2a8dd375841505d3284b2179f6503ea8e2fd07d31ca",
+    "src/population/excitable.cpp": "0900c48abd0ea0031470929687afc9c39ab28e28beb0ba46cad9881d5f0b3724",
+    "src/population/feedback.cpp": "5cf5d638ea1574616adab3365018cf9bd259f4292e425020f251d4a8e8619dea",
+    "src/population/flowfield.cpp": "b41de473ea45f32c31946441a1b8164edc3bf890745baeb70f0c4a10f1118568",
+    "src/population/gate.cpp": "c6198ad07913e44af621abecbb610e253ebc59efcf8f42859b54201a3b5bfbaf",
+    "src/population/glyphfall.cpp": "38723d154eb7440edb3a4ac9e43e376ccd04335ca24dd6d6f669971760294477",
+    "src/population/kaleido.cpp": "a038d19f56561c1efffb5ea8baca019cdd76edc60cf04c208b99678aa67fefbf",
+    "src/population/morphogen.cpp": "9276556bfe891e1e9f3baaa3d6b5042211a936e4fb24b833a55fa1cc3be1037b",
+    "src/population/organism.cpp": "8e1fcdbf493655fbeeadea9fb98b50fdadcf4bf941ff560bfa6fa73372344bdc",
+    "src/population/population.cpp": "2a214324a901bc79f98dae0d6f0df7c69881c53b1d3b35e84b9fa9e9aab8cc5d",
+    "src/population/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+    "src/population/voxel.cpp": "4f338d73aa44eb39db3f8c8b30487d3ea37e568517dee6ea9a2f0427bc4faaaf",
+    "tests/population/test_population.cpp": "e1d6f462136b460bfff3c50e08c7712e41199b2529a75e4acefc059637d1fbe2"
+  },
+  "scope_notes": [
+    "Native host evidence, not physical ESP32 timing or physical visual validation.",
+    "Hashes describe this compiler/configuration cohort; no cross-toolchain trajectory identity is claimed.",
+    "Generated gallery pixels are renderer output rather than photographs.",
+    "Source receipt includes comment-only contract clarification made after the successful compilation; compiled algorithm text is unchanged."
+  ]
+}

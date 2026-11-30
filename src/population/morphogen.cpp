@@ -23,6 +23,80 @@ void grayScottQ12(const uint16_t* u, const uint16_t* v, uint16_t* out_u,
     }
   }
 }
+void grayScottQ15(const uint16_t* u, const uint16_t* v, uint16_t* out_u,
+                  uint16_t* out_v, int width, int height, int feed, int kill, int diffusion_q8) {
+  for (int y = 0; y < height; ++y) {
+    const int ym = (y ? y - 1 : height - 1) * width;
+    const int yp = (y + 1 == height ? 0 : y + 1) * width;
+    const int row = y * width;
+    for (int x = 0; x < width; ++x) {
+      const int xm = x ? x - 1 : width - 1, xp = x + 1 == width ? 0 : x + 1;
+      const int i = row + x, a = u[i], b = v[i];
+      const int lap_u = (4 * (int(u[ym + x]) + u[yp + x] + u[row + xm] + u[row + xp])
+                       + u[ym + xm] + u[ym + xp] + u[yp + xm] + u[yp + xp] - 20 * a) / 20;
+      const int lap_v = (4 * (int(v[ym + x]) + v[yp + x] + v[row + xm] + v[row + xp])
+                       + v[ym + xm] + v[ym + xp] + v[yp + xm] + v[yp + xp] - 20 * b) / 20;
+      const int reaction = (a * b / 32768) * b / 32768;
+      const int na = a + lap_u * diffusion_q8 / 256 - reaction + feed * (32768 - a) / 4096;
+      const int nb = b + lap_v * diffusion_q8 / 512 + reaction - (feed + kill) * b / 4096;
+      out_u[i] = uint16_t(std::max(0, std::min(32768, na)));
+      out_v[i] = uint16_t(std::max(0, std::min(32768, nb)));
+    }
+  }
+}
+void grayScottQ15Rounded(const uint16_t* u, const uint16_t* v, uint16_t* out_u,
+                  uint16_t* out_v, int width, int height, int feed, int kill, int diffusion_q8) {
+  const auto rounded = [](int value, int divisor) {
+    return (value + (value < 0 ? -(divisor / 2) : divisor / 2)) / divisor;
+  };
+  for (int y = 0; y < height; ++y) {
+    const int ym = (y ? y - 1 : height - 1) * width;
+    const int yp = (y + 1 == height ? 0 : y + 1) * width;
+    const int row = y * width;
+    for (int x = 0; x < width; ++x) {
+      const int xm = x ? x - 1 : width - 1, xp = x + 1 == width ? 0 : x + 1;
+      const int i = row + x, a = u[i], b = v[i];
+      const int lap_u = rounded(4 * (int(u[ym + x]) + u[yp + x] + u[row + xm] + u[row + xp])
+                       + u[ym + xm] + u[ym + xp] + u[yp + xm] + u[yp + xp] - 20 * a, 20);
+      const int lap_v = rounded(4 * (int(v[ym + x]) + v[yp + x] + v[row + xm] + v[row + xp])
+                       + v[ym + xm] + v[ym + xp] + v[yp + xm] + v[yp + xp] - 20 * b, 20);
+      const int reaction = rounded(rounded(a * b, 32768) * b, 32768);
+      const int na = a + rounded(lap_u * diffusion_q8, 256) - reaction + rounded(feed * (32768 - a), 4096);
+      const int nb = b + rounded(lap_v * diffusion_q8, 512) + reaction - rounded((feed + kill) * b, 4096);
+      out_u[i] = uint16_t(std::max(0, std::min(32768, na)));
+      out_v[i] = uint16_t(std::max(0, std::min(32768, nb)));
+    }
+  }
+}
+void seedMorphogenQ12(uint16_t* u, uint16_t* v, int width, int height, uint32_t seed, unsigned preset) {
+  preset %= 3;
+  std::fill(v, v + width * height, uint16_t(0));
+    std::fill(u, u + (width * height), uint16_t(4096));
+    uint32_t rng = seed;
+    if (preset != 2) {
+      for (int cy = 7; cy < height - 5; cy += 12) for (int cx = 7; cx < width - 5; cx += 12) {
+        const int jx = int(random32(rng) % 5u) - 2, jy = int(random32(rng) % 5u) - 2;
+        const int radius = preset == 0 ? 3 : 2;
+        for (int dy = -radius; dy <= radius; ++dy) for (int dx = -radius; dx <= radius; ++dx) {
+          if (dx * dx + dy * dy > radius * radius + 1) continue;
+          const int i = (cy + jy + dy) * width + cx + jx + dx;
+          u[i] = uint16_t(2000u + random32(rng) % 300u); v[i] = uint16_t(1400u + random32(rng) % 300u);
+        }
+      }
+    } else {
+      // Seed broad curved bands throughout the domain. These are initial
+      // concentrations, not a cosmetic pattern layered over the simulation.
+      // Narrow high-frequency seeds were rejected: diffusion extinguished
+      // them before they could develop a self-sustaining reaction front.
+      for (int y = 0; y < height; ++y) for (int x = 0; x < width; ++x) {
+        const int offset = sine(uint32_t(y * 900) + seed) / 4500;
+        const int band = (x + offset + 224) % 14;
+        if (band < 4 || band > 9 || (((y / 11) & 3) == 0 && ((x / 14) & 1) == 0 && y % 11 < 2)) continue;
+        const int i = y * width + x;
+        u[i] = uint16_t(2000u + random32(rng) % 300u); v[i] = uint16_t(1400u + random32(rng) % 300u);
+      }
+    }
+}
 namespace {
 constexpr int MW = 112, MH = 84, MN = MW * MH;
 unsigned sampleMorph(const uint8_t* field, int x, int y) {
@@ -45,10 +119,10 @@ class Morphogen final : public Scene {
     const int feed = feeds[preset_] + int((feed_parameter - 0.5f) * 90.0f);
     const int kill = kills[preset_] + int((kill_parameter - 0.5f) * 45.0f);
     for (unsigned n = 0; n < iterations; ++n) {
-      grayScottQ12(u_, v_, next_u_, next_v_, MW, MH, feed, kill, preset_ == 2 ? 96 : 128);
+      grayScottQ15Rounded(u_, v_, next_u_, next_v_, MW, MH, feed, kill, preset_ == 2 ? 96 : 128);
       std::swap(u_, next_u_); std::swap(v_, next_v_); ++steps_;
     }
-    for (int i = 0; i < MN; ++i) image_[i] = uint8_t(std::min(255, int(v_[i]) * 255 / 1700));
+    for (int i = 0; i < MN; ++i) image_[i] = uint8_t(std::min(255, int(v_[i]) * 255 / 13600));
   }
  public:
   const SceneInfo& info() const override { return kInfo[MorphogenIndex]; }
@@ -58,31 +132,8 @@ class Morphogen final : public Scene {
     image_ = arena.array<uint8_t>(MN);
     if (!u_ || !v_ || !next_u_ || !next_v_ || !image_) return false;
     preset_ = preset % 3; steps_ = 0;
-    std::fill(u_, u_ + MN, uint16_t(4096));
-    uint32_t rng = seed;
-    if (preset_ != 2) {
-      for (int cy = 7; cy < MH - 5; cy += 12) for (int cx = 7; cx < MW - 5; cx += 12) {
-        const int jx = int(random32(rng) % 5u) - 2, jy = int(random32(rng) % 5u) - 2;
-        const int radius = preset_ == 0 ? 3 : 2;
-        for (int dy = -radius; dy <= radius; ++dy) for (int dx = -radius; dx <= radius; ++dx) {
-          if (dx * dx + dy * dy > radius * radius + 1) continue;
-          const int i = (cy + jy + dy) * MW + cx + jx + dx;
-          u_[i] = uint16_t(2000u + random32(rng) % 300u); v_[i] = uint16_t(1400u + random32(rng) % 300u);
-        }
-      }
-    } else {
-      // Seed broad curved bands throughout the domain. These are initial
-      // concentrations, not a cosmetic pattern layered over the simulation.
-      // Narrow high-frequency seeds were rejected: diffusion extinguished
-      // them before they could develop a self-sustaining reaction front.
-      for (int y = 0; y < MH; ++y) for (int x = 0; x < MW; ++x) {
-        const int offset = sine(uint32_t(y * 900) + seed) / 4500;
-        const int band = (x + offset + 224) % 14;
-        if (band < 4 || band > 9 || (((y / 11) & 3) == 0 && ((x / 14) & 1) == 0 && y % 11 < 2)) continue;
-        const int i = y * MW + x;
-        u_[i] = uint16_t(2000u + random32(rng) % 300u); v_[i] = uint16_t(1400u + random32(rng) % 300u);
-      }
-    }
+    seedMorphogenQ12(u_, v_, MW, MH, seed, preset_);
+    for (int i = 0; i < MN; ++i) { u_[i] = uint16_t(u_[i] * 8u); v_[i] = uint16_t(v_[i] * 8u); }
     chemistry(0.5f, 0.5f, 180); return true;
   }
   void update(const FrameContext& f) override { chemistry(unit(f.params.x), unit(f.params.y), 4); }

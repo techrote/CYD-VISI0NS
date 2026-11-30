@@ -1,6 +1,8 @@
 #include "visions/app.h"
+#include "visions/presentation.h"
 #include "visions/display/pipeline.h"
 #include "visions/display/native_rows.h"
+#include "visions/display/damage.h"
 #include <algorithm>
 #include <array>
 #include <cstdio>
@@ -83,8 +85,102 @@ void replayTo37(App& app) {
   app.setParameters(0.5f,0.5f);app.step();
   app.setParameters(1,1);for(unsigned n=1;n<37;++n)app.step();
 }
+void testContentDamage(App& app,GuardedBuffers& buffers,std::vector<uint16_t>& expected,NativeRows& parallel) {
+  size_t supported_presets=0,exact_frames=0,sparse_frames=0,retained_failures=0;
+  BorrowedSink sink;Pipeline pipeline;TileDamage damage;AppOverlay overlay(app);
+  CHECK(pipeline.configure({Mode::Damage,7,16,16},buffers.first(),buffers.second(),Capacity));
+  for(size_t scene=0;scene<sceneCount();++scene)for(unsigned preset=0;preset<kPresetCount;++preset) {
+    current_scene=sceneInfo(scene).id;current_preset=preset;
+    CHECK(app.select(scene,preset,0x89abcdefu));app.setHud(false);app.setPalette(0);
+    ContentBounds initial;
+    if(!app.scene()->contentBounds(initial))continue;
+    ++supported_presets;damage.clear();damage.markAll();
+    ContentBounds previous{};bool previous_valid=false;
+    for(unsigned frame=0;frame<72;++frame) {
+      if(frame==48) {
+        CHECK(app.select(scene,preset,0x89abcdefu));previous_valid=false;damage.markAll();
+      }
+      if(frame==24||frame==56) {app.setPalette((frame/8)%kPaletteCount);damage.markAll();}
+      if(frame==12||frame==36||frame==60) {app.setHud(!app.hud());damage.markAll();}
+      const Parameters before=app.parameters();
+      app.setParameters(((frame/16)%3)*0.5f,((frame/8)%3)*0.5f);
+      if(app.hud()&&(before.x!=app.parameters().x||before.y!=app.parameters().y))damage.markAll();
+      app.step();
+      ContentBounds current{};
+      if(!app.scene()->contentBounds(current)) {damage.markAll();previous_valid=false;}
+      else {
+        if(previous_valid)damage.mark({previous.x,previous.y,previous.width,previous.height});
+        damage.mark({current.x,current.y,current.width,current.height});
+      }
+      std::array<Rect,8> rectangles{};size_t count=0;bool fallback=false;
+      CHECK(damage.rectangles(rectangles.data(),rectangles.size(),count,fallback));
+      reference(app,expected);const uint64_t state=app.scene()->stateHash();FrameStats stats;
+      if(frame==40&&count) {
+        sink.reject_after=sink.accepted;
+        CHECK(!pipeline.present(*app.scene(),app.renderContext(),sink,parallel,stats,{},&overlay,{},rectangles.data(),count));
+        sink.reject_after=-1;CHECK(!damage.empty());++retained_failures;
+        // Retain all marked work and the last successfully displayed bounds.
+        continue;
+      }
+      CHECK(pipeline.present(*app.scene(),app.renderContext(),sink,parallel,stats,{},&overlay,{},rectangles.data(),count));
+      CHECK(stats.completed&&sink.image==expected&&app.scene()->stateHash()==state);
+      CHECK(stats.generated_pixels<=FramePixels&&stats.transmitted_pixels<=FramePixels);
+      ++exact_frames;if(stats.transmitted_pixels<FramePixels)++sparse_frames;
+      previous=current;previous_valid=app.scene()->contentBounds(previous);damage.clear();buffers.check();
+    }
+  }
+  std::printf("PASS scene-owned damage eligible_presets=%zu exact_frames=%zu sparse_frames=%zu retained_failure_masks=%zu\n",
+              supported_presets,exact_frames,sparse_frames,retained_failures);
+}
+void testPresentationPolicy(App& app,GuardedBuffers& buffers,std::vector<uint16_t>& expected,NativeRows& parallel) {
+  BorrowedSink sink;Pipeline pipeline;AppOverlay overlay(app);
+  CHECK(pipeline.configure({Mode::Damage,7,16,16},buffers.first(),buffers.second(),Capacity));
+  size_t presets=0,exact_frames=0,unchanged=0,failed=0;
+  for(size_t scene=0;scene<sceneCount();++scene)for(unsigned preset=0;preset<kPresetCount;++preset) {
+    current_scene=sceneInfo(scene).id;current_preset=preset;
+    CHECK(app.select(scene,preset,0x89abcdefu));app.setHud(false);app.setPalette(0);app.setPaused(false);
+    ContentBounds bounds{};
+    if(!app.scene()->contentBounds(bounds)&&!(scene==0&&preset==0))continue;
+    ++presets;PresentationDamage damage;
+    for(unsigned frame=0;frame<56;++frame) {
+      if(frame==8||frame==30)app.setPaused(true);
+      if(frame==16||frame==34)app.setPaused(false);
+      if(frame==10)app.setParameters(1,1); // paused render-context mutation.
+      if(frame==12||frame==24)app.setHud(true);
+      if(frame==13||frame==36)app.setHud(false);
+      if(frame==14||frame==42)app.setPalette(frame%kPaletteCount);
+      if(frame==15||frame==48)CHECK(app.select(scene,preset,0x89abcdefu));
+      if(frame==17||frame==19)app.setParameters(0,0);
+      if(frame==18)app.setParameters(1,1); // large intermediate geometry.
+      if(frame==32)damage.invalidate();
+      app.step();reference(app,expected);
+      const auto list=damage.prepare(app);FrameStats stats;
+      unsigned blocks=list.rectangles?0u:static_cast<unsigned>((kHeight+6)/7);
+      for(size_t i=0;i<list.count;++i)blocks+=static_cast<unsigned>((list.rectangles[i].height+6)/7);
+      if(frame==18&&blocks) {
+        // Some bands reach the panel before failure. The next state shrinks;
+        // a successful-old/current union alone cannot erase that partial image.
+        sink.reject_after=sink.accepted+static_cast<int>(std::min(8u,blocks-1));
+        CHECK(!pipeline.present(*app.scene(),app.renderContext(),sink,parallel,stats,{},&overlay,{},list.rectangles,list.count));
+        sink.reject_after=-1;++failed;continue; // deliberately no commit.
+      }
+      CHECK(pipeline.present(*app.scene(),app.renderContext(),sink,parallel,stats,{},&overlay,{},list.rectangles,list.count));
+      if(sink.image!=expected) {
+        const auto mismatch=std::mismatch(sink.image.begin(),sink.image.end(),expected.begin()).first-sink.image.begin();
+        std::fprintf(stderr,"PresentationDamage frame=%u pixel=(%zu,%zu) list_count=%zu full=%d\n",frame,
+                     static_cast<size_t>(mismatch)%kWidth,static_cast<size_t>(mismatch)/kWidth,list.count,list.rectangles==nullptr);
+      }
+      CHECK(sink.image==expected);++exact_frames;
+      if(list.rectangles&&list.count==0){CHECK(stats.generated_pixels==0&&stats.transmitted_pixels==0);++unchanged;}
+      damage.commit();buffers.check();
+    }
+  }
+  std::printf("PASS application presentation policy presets=%zu exact_frames=%zu unchanged_skips=%zu partial_failure_recoveries=%zu object_bytes=%zu\n",
+              presets,exact_frames,unchanged,failed,sizeof(PresentationDamage));
+}
 }
 int main() {
+  std::setvbuf(stdout,nullptr,_IOLBF,0);
   std::vector<uint8_t> storage(kSceneArenaCapacity+32,0xd9);
   uint8_t* arena=storage.data()+16;
   App app(arena,kSceneArenaCapacity);AppOverlay overlay(app);
@@ -148,7 +244,9 @@ int main() {
     if(preset==2){parallel.end();CHECK(parallel.begin());}
     std::printf("PASS display-scene %s preset=%u seed=%u\n",current_scene,preset,seed);
   }
-  parallel.end();
   std::printf("PASS actual-scene display qualification scenes=%zu presets=%zu exact_frames=%zu purity_checks=%zu fault_recoveries=%zu\n",
               sceneCount(),sceneCount()*kPresetCount,comparisons,purity_checks,fault_recoveries);
+  testContentDamage(app,buffers,expected,parallel);
+  testPresentationPolicy(app,buffers,expected,parallel);
+  parallel.end();
 }

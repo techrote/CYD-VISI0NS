@@ -22,14 +22,16 @@ The kernel laboratory reclaims the scene arena, runs numerical gates and matched
 
 | Reservation | Ownership and accounting |
 |---|---|
-| Scene arena | Maximum declared scene budget, allocated once in internal byte-capable SRAM; actual used bytes reported per scene |
+| Scene arena | 84,672 bytes for the current maximum declared scene budget, allocated once in internal byte-capable SRAM; actual used bytes reported per scene |
 | Two 320×16 RGB565 buffers | 20,480 actual reserved bytes, allowing 4/8/16-row switching without reallocating; eight-row active payload is 10,240 bytes |
 | Benchmark samples | 128 fixed records; retained outside the scene arena |
-| UART output | 4,096-byte bounded application ring plus UART driver TX buffer |
+| UART output | 4,096-byte bounded application ring; driver TX buffering is disabled so fitting writes enter the hardware FIFO |
 | Render worker | Optional persistent core-0 task; stack high-water reported independently |
 | Driver/RTOS | Additional stacks, DMA descriptors, UART/SPI objects and allocator overhead; native scene budgets do not include these |
 
-The optional exact dirty-tile implementation needs a 153,600-byte comparison cache. It is exercised natively and is not admitted by the default target configuration. Damage rectangles need no full-frame cache but require complete changed-pixel knowledge from the caller. The target exposes native scanline and strip paths; its default remains serial eight-row generation until physical comparisons justify a change.
+The optional exact dirty-tile implementation needs a 153,600-byte comparison cache. It is exercised natively and is not admitted by the default target configuration. Damage rectangles need no full-frame cache but require complete changed-pixel knowledge from the caller. The target exposes blocking scanline, pipelined strips, continuous-window streaming and conservative source-owned damage. Its default remains window submission with serial eight-row generation until physical comparisons justify a change.
+
+`PresentationDamage` uses the optional `contentBounds` contract, unions previous/current bounds and forces complete refresh on lifecycle, palette or overlay changes. Unbounded scenes retain full updates; an unchanged paused image can transmit no pixels. A failed uncommitted attempt invalidates history because a partial transfer may have changed the panel. The policy uses fixed rectangle/mask storage, with no colour framebuffer. Streaming and damage are incompatible and are rejected explicitly.
 
 ## Interaction
 
@@ -42,5 +44,11 @@ The initial calibration maps XPT rotation-0 raw coordinates 200–3900 using the
 Frame statistics distinguish simulation, raster wall time, per-core render work, worker join, composition, comparison, submission, explicit DMA waiting and full software present completion. Main/worker work overlaps. Explicit DMA waiting is not total transfer duration. Software present completion is not LCD scanout, vertical synchronisation or contact-to-photon latency.
 
 CPU occupancy uses registered RTOS tick callbacks and current-task-versus-idle attribution. It is sampled scheduling evidence, not a cycle-exact CPU meter; interrupts and sampling aliasing remain limitations. Largest available internal block is separate from total free heap. A successful build does not establish available heap on a particular powered board.
+
+The unbuffered UART configuration closes a source-audited measurement problem: the pinned driver's buffered `availableForWrite()` and hardware-idle check cannot establish total software-ring emptiness. The application drains its own ring and uses bounded `uart_wait_tx_done` before a timed cohort, outside its measured interval. Kernel output is drained through that barrier after each case. Unexpected commands invalidate a finite frame cohort; pending input or a failed UART barrier invalidates a kernel cohort. Kernel numerical success and successful scene reconstruction have separate receipts.
+
+Interactive touch receipts report maximum acquisition spacing, acquisition cost, event queue delay and queue occupancy. These are software observations, with intentional laboratory pauses excluded from the acquisition-spacing cohort. They do not establish physical contact-to-photon latency.
+
+Native and firmware binaries carry a build-identity marker containing the source revision and clean/dirty state. Packaging rejects a stale marker even if the surrounding checkout was committed afterward. CI's firmware rebuild gate compares application, ELF, partition and bootloader bytes from an independent checkout path. Compiler path mappings and commit-derived `SOURCE_DATE_EPOCH` keep checkout location and wall-clock compilation time out of the intended reproducible inputs.
 
 The underlying display library can allocate DMA descriptors lazily and does not expose a transfer-error return through this API. Warmups exercise selected strip sizes before timed samples. Project-level no-allocation checks do not claim that every dependency allocates nothing or that unreported physical SPI faults are detectable in software.

@@ -52,12 +52,9 @@ class Kaleido final : public Scene {
     phase_ += uint32_t(18.0f + 130.0f * unit(frame.params.x)); build(unit(frame.params.y));
   }
   void renderSpan(int x, int y, int count, uint16_t* dst, const RenderContext& r) const override {
-    const int dy = y - 120;
-    for (int k = 0; k < count; ++k) {
-      const int dx = x + k - 160;
-      const int glow = std::max(0, 36 - (dx * dx + dy * dy) / 650);
-      dst[k] = dim565(r.palette[18], unsigned(glow));
-    }
+    // A constant dark ground permits geometry-bounded presentation while the
+    // luminous line weights carry the depth. It is independent of X/Y.
+    std::fill(dst, dst + count, dim565(r.palette[18], 10u));
     const int row = y * 16;
     for (unsigned i = 0; i < count_; ++i) {
       const Segment& s = lines_[i];
@@ -84,6 +81,23 @@ class Kaleido final : public Scene {
   }
   uint64_t stateHash() const override {
     return hashWord(hashBytes(lines_, count_ * sizeof(Segment)), phase_);
+  }
+  bool contentBounds(ContentBounds& out) const override {
+    if (!count_) { out = {}; return true; }
+    int min_x = 32767, min_y = 32767, max_x = -32768, max_y = -32768;
+    for (unsigned i = 0; i < count_; ++i) {
+      const Segment& s = lines_[i];
+      min_x = std::min(min_x, int(std::min(s.x0, s.x1))); max_x = std::max(max_x, int(std::max(s.x0, s.x1)));
+      min_y = std::min(min_y, int(std::min(s.y0, s.y1))); max_y = std::max(max_y, int(std::max(s.y0, s.y1)));
+    }
+    // Endpoints are Q4. Forty Q4 units conservatively include the renderer's
+    // 22-unit horizontal footprint, 18-unit row selection and rounding.
+    const int x0 = std::max(0, std::min(320, (min_x - 40) / 16));
+    const int y0 = std::max(0, std::min(240, (min_y - 40) / 16));
+    const int x1 = std::max(0, std::min(320, (max_x + 55) / 16));
+    const int y1 = std::max(0, std::min(240, (max_y + 55) / 16));
+    out = {x0, y0, std::max(0, x1 - x0), std::max(0, y1 - y0)};
+    return true;
   }
 };
 }

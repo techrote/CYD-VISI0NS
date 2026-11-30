@@ -1,4 +1,5 @@
 #pragma once
+#include "visions/build.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -50,6 +51,7 @@ struct FrameContext {
   Parameters params;
 };
 struct RenderContext { const Palette& palette; Parameters params; };
+struct ContentBounds { int x=0; int y=0; int width=0; int height=0; };
 struct SceneInfo {
   const char* id;
   const char* name;
@@ -71,6 +73,12 @@ class Scene {
   // dst is host-endian RGB565. Output ownership belongs to the pipeline.
   virtual void renderSpan(int x, int y, int count, uint16_t* dst, const RenderContext& render) const = 0;
   virtual uint64_t stateHash() const = 0;
+  // Optional geometry hook. True promises that every non-background pixel is
+  // inside this conservative rectangle. Outside it the output is spatially and
+  // temporally constant for a fixed palette/lifecycle. The presenter must union
+  // previous/current bounds, and force a full refresh after palette/UI/lifecycle
+  // changes. Most scenes intentionally retain the default full-frame path.
+  virtual bool contentBounds(ContentBounds&) const { return false; }
 };
 inline uint32_t random32(uint32_t& state) {
   if (!state) state = 0x6d2b79f5u;
