@@ -1,0 +1,40 @@
+#include "../src/lab_kernels.h"
+#include <cassert>
+#include <cstdio>
+#include <cstring>
+#include <cstdlib>
+#include <vector>
+int main() {
+    vl::initTables();
+    for (int width : {8, 64, 128}) {
+        const int height = 48, n = width * height;
+        std::vector<uint8_t> a(n), b(n), pa(n/8), pb(n/8);
+        for (int i=0; i<n; ++i) { a[i] = ((i*13+i/width*7)%11)<4; pa[i/8] |= a[i] << (i%8); }
+        for (int step=0; step<32; ++step) {
+            vl::lifeByteStep(a.data(),b.data(),width,height);
+            vl::lifePackedStep(pa.data(),pb.data(),width,height);
+            for (int i=0;i<n;++i) assert(b[i] == ((pb[i/8]>>(i%8))&1));
+            a.swap(b); pa.swap(pb);
+        }
+    }
+    int16_t f[512], q[512]; int max_error=0;
+    for (unsigned phase=0;phase<4096;phase+=17) {
+        vl::oscillatorFloat(f,512,phase); vl::oscillatorQ15(q,512,phase);
+        for (int i=0;i<512;++i) { int e=std::abs(int(f[i])-int(q[i])); if(e>max_error) max_error=e; }
+    }
+    assert(max_error<=4);
+    uint16_t a[]={0xf800,0x07e0,0x001f,0xffff}, b[]={0,0,0,0}, o[4];
+    vl::blend565(a,b,o,4,0); assert(!memcmp(a,o,sizeof(a)));
+    vl::blend565(a,b,o,4,16); assert(!memcmp(b,o,sizeof(b)));
+    for (auto scene : {vl::Scene::Plasma,vl::Scene::Interference,vl::Scene::Cellular,vl::Scene::Feedback}) {
+        vl::DemoState state{}; assert(vl::allocateDemoState(&state,scene));
+        std::vector<uint16_t> image(320*240);
+        vl::renderRgb565(image.data(),0,0,320,240,scene,&state,17);
+        char path[128]; snprintf(path,sizeof(path),"evidence/preview-%s.ppm",vl::sceneName(scene));
+        FILE *fp=fopen(path,"wb"); assert(fp); fprintf(fp,"P6\n320 240\n255\n");
+        for(auto v:image) { unsigned char c[]={static_cast<unsigned char>(((v>>11)&31)*255/31),static_cast<unsigned char>(((v>>5)&63)*255/63),static_cast<unsigned char>((v&31)*255/31)}; fwrite(c,1,3,fp); } fclose(fp);
+        for(int i=0;i<10;++i) vl::advanceDemoState(&state,scene);
+        vl::releaseDemoState(&state);
+    }
+    printf("PASS: Life equivalence, oscillator max error %d LSB, blend endpoints, four native previews, state lifecycle\n",max_error);
+}

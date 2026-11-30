@@ -1,0 +1,942 @@
+#include <Arduino.h>
+#include <esp_chip_info.h>
+#include <esp_heap_caps.h>
+#include <esp_system.h>
+#include <esp_timer.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/task.h>
+
+#include <lgfx/v1/panel/Panel_ILI9341.hpp>
+#include <lgfx/v1/platforms/esp32/Bus_SPI.hpp>
+#include <LovyanGFX.hpp>
+
+#include <algorithm>
+#include <atomic>
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "lab_kernels.h"
+
+namespace {
+constexpr int kWidth = 320;
+constexpr int kHeight = 240;
+constexpr int kTileRows = 16;
+constexpr int kKernelSamples = 256;
+constexpr int kKernelReps = 3;
+constexpr int kFrameSamples = 20;
+constexpr uint32_t kWriteHz = 40000000;
+constexpr uint32_t kReadHz = 4000000; // Conservative readback; writes stay at 40 MHz.
+constexpr uint32_t kKernelSeed = 0x56495331U;
+constexpr size_t kTilePixels = static_cast<size_t>(kWidth) * kTileRows;
+
+class CydDisplay final : public lgfx::LGFX_Device {
+    lgfx::Bus_SPI bus_;
+    lgfx::Panel_ILI9341_2 panel_;
+
+public:
+    CydDisplay() {
+        auto bus = bus_.config();
+        bus.spi_host = SPI2_HOST;
+        bus.freq_write = kWriteHz;
+        bus.freq_read = kReadHz;
+        bus.spi_3wire = false;
+        bus.pin_sclk = 14;
+        bus.pin_mosi = 13;
+        bus.pin_miso = 12;
+        bus.pin_dc = 2;
+        bus_.config(bus);
+        panel_.setBus(&bus_);
+
+        auto panel = panel_.config();
+        panel.pin_cs = 15;
+        panel.pin_rst = -1;
+        panel.invert = true;
+        panel.bus_shared = false;
+        panel_.config(panel);
+        setPanel(&panel_);
+    }
+};
+
+CydDisplay lcd;
+uint16_t *g_tiles[2] = {nullptr, nullptr};
+uint8_t g_tile_count = 0;
+vl::Scene g_live_scene = vl::Scene::Plasma;
+vl::DemoState g_live_state;
+bool g_live_state_ready = false;
+uint32_t g_live_frame = 0;
+char g_command[96];
+size_t g_command_len = 0;
+bool g_live_enabled = false;
+
+#if defined(VLAB_OPT_O3)
+constexpr const char *kOptimization = "O3";
+#else
+constexpr const char *kOptimization = "O2";
+#endif
+
+struct Stats {
+    uint32_t min_us = 0;
+    uint32_t median_us = 0;
+    uint32_t p95_us = 0;
+    uint32_t p99_us = 0;
+    uint32_t max_us = 0;
+    uint64_t sum_us = 0;
+};
+
+struct FrameTimes {
+    uint32_t total_us = 0;
+    uint32_t compute_us = 0;
+    uint32_t submit_wait_us = 0;
+    uint32_t checksum = 0;
+};
+
+uint32_t nearestRank(const uint32_t *sorted, size_t n, uint32_t numerator, uint32_t denominator) {
+    if (!n) return 0;
+    size_t rank = (n * numerator + denominator - 1U) / denominator;
+    if (!rank) rank = 1;
+    if (rank > n) rank = n;
+    return sorted[rank - 1U];
+}
+
+Stats summarize(const uint32_t *values, size_t n) {
+    Stats out;
+    if (!n) return out;
+    uint32_t sorted[256];
+    const size_t count = n > 256 ? 256 : n;
+    memcpy(sorted, values, count * sizeof(uint32_t));
+    std::sort(sorted, sorted + count);
+    out.min_us = sorted[0];
+    out.median_us = nearestRank(sorted, count, 50, 100);
+    out.p95_us = nearestRank(sorted, count, 95, 100);
+    out.p99_us = nearestRank(sorted, count, 99, 100);
+    out.max_us = sorted[count - 1];
+    for (size_t i = 0; i < count; ++i) out.sum_us += values[i];
+    return out;
+}
+
+void printRaw(const char *prefix, const char *name, int a, int b,
+              int rep, const uint32_t *values, size_t n) {
+    Serial.printf("%s,%s,%d,%d,%d,%u", prefix, name, a, b, rep,
+                  static_cast<unsigned>(n));
+    for (size_t i = 0; i < n; ++i) Serial.printf(",%lu", static_cast<unsigned long>(values[i]));
+    Serial.println();
+}
+
+void printIdentity() {
+    esp_chip_info_t chip{};
+    esp_chip_info(&chip);
+    const uint64_t flash_bytes = ESP.getFlashChipSize();
+    const uint64_t psram_bytes = ESP.getPsramSize();
+    Serial.printf("IDENTITY,model=%s,revision=%u,cores=%u,cpu_mhz=%u,flash_bytes=%llu,flash_hz=%u,psram_api_bytes=%llu,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=%u,read_hz=%u,profile=graphics-only,opt=%s,idf=%s\n",
+                  ESP.getChipModel(), static_cast<unsigned>(chip.revision),
+                  static_cast<unsigned>(chip.cores), static_cast<unsigned>(ESP.getCpuFreqMHz()),
+                  static_cast<unsigned long long>(flash_bytes),
+                  static_cast<unsigned>(ESP.getFlashChipSpeed()),
+                  static_cast<unsigned long long>(psram_bytes), kWriteHz, kReadHz,
+                  kOptimization, esp_get_idf_version());
+    Serial.printf("PROVENANCE,source_digest=%s,sketch_md5=%s,build=%s %s\n", VLAB_SOURCE_DIGEST, ESP.getSketchMD5().c_str(), __DATE__, __TIME__);
+    Serial.flush();
+}
+
+void printCaps(const char *name, uint32_t caps, bool test_alloc) {
+    const uint32_t free_now = heap_caps_get_free_size(caps);
+    const uint32_t largest = heap_caps_get_largest_free_block(caps);
+    const uint32_t low_water = heap_caps_get_minimum_free_size(caps);
+    const uint32_t want = (largest > 65536U) ? 65536U : largest;
+    void *probe = nullptr;
+    if (test_alloc && want) probe = heap_caps_malloc(want, caps);
+    const bool dma = probe && esp_ptr_dma_capable(probe);
+    const bool external = probe && esp_ptr_external_ram(probe);
+    Serial.printf("HEAP,%s,caps=0x%08lx,free=%lu,largest=%lu,min_free=%lu,probe_bytes=%lu,probe_ok=%u,probe_dma=%u,probe_external=%u\n",
+                  name, static_cast<unsigned long>(caps), static_cast<unsigned long>(free_now),
+                  static_cast<unsigned long>(largest), static_cast<unsigned long>(low_water),
+                  static_cast<unsigned long>(probe ? want : 0U), probe ? 1U : 0U,
+                  dma ? 1U : 0U, external ? 1U : 0U);
+    if (probe) heap_caps_free(probe);
+}
+
+void runFragmentationProbe() {
+    constexpr size_t kBlockBytes = 512;
+    constexpr size_t kBlockCount = 64;
+    void *blocks[kBlockCount] = {};
+    const uint32_t before_free = heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    const uint32_t before_largest = heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    size_t allocated = 0;
+    for (; allocated < kBlockCount; ++allocated) {
+        blocks[allocated] = heap_caps_malloc(kBlockBytes, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+        if (!blocks[allocated]) break;
+        memset(blocks[allocated], static_cast<int>(allocated), kBlockBytes);
+    }
+    size_t freed = 0;
+    for (size_t i = 0; i < allocated; i += 2) {
+        heap_caps_free(blocks[i]);
+        blocks[i] = nullptr;
+        ++freed;
+    }
+    const uint32_t fragmented_free = heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    const uint32_t fragmented_largest = heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    const uint32_t probe_bytes = fragmented_largest > 8192U ? 8192U : fragmented_largest;
+    void *probe = probe_bytes ? heap_caps_malloc(probe_bytes, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT) : nullptr;
+    for (size_t i = 0; i < allocated; ++i) if (blocks[i]) heap_caps_free(blocks[i]);
+    if (probe) heap_caps_free(probe);
+    Serial.printf("FRAGMENT,cap=internal-8bit,block_bytes=%u,requested_blocks=%u,allocated_blocks=%u,freed_blocks=%u,before_free=%lu,before_largest=%lu,fragmented_free=%lu,fragmented_largest=%lu,probe_bytes=%lu,probe_ok=%u,restored_free=%lu,restored_largest=%lu\n",
+                  static_cast<unsigned>(kBlockBytes), static_cast<unsigned>(kBlockCount),
+                  static_cast<unsigned>(allocated), static_cast<unsigned>(freed),
+                  static_cast<unsigned long>(before_free), static_cast<unsigned long>(before_largest),
+                  static_cast<unsigned long>(fragmented_free), static_cast<unsigned long>(fragmented_largest),
+                  static_cast<unsigned long>(probe ? probe_bytes : 0U), probe ? 1U : 0U,
+                  static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),
+                  static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)));
+}
+
+void runMemory() {
+    Serial.println("BEGIN,MEMORY");
+    Serial.printf("MEM_CONTEXT,cpufreq_mhz=%u,display_tile_rows=%d,display_tiles=%u,display_tile_bytes=%lu,radio=disabled,audio=disabled,network=disabled\n",
+                  static_cast<unsigned>(ESP.getCpuFreqMHz()), kTileRows,
+                  static_cast<unsigned>(g_tile_count), static_cast<unsigned long>(kTilePixels * sizeof(uint16_t) * g_tile_count));
+    printCaps("default", MALLOC_CAP_DEFAULT, true);
+    printCaps("internal-8bit", MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT, true);
+    printCaps("internal-dma", MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA, true);
+    printCaps("8bit", MALLOC_CAP_8BIT, true);
+    printCaps("dma", MALLOC_CAP_DMA, true);
+    printCaps("32bit", MALLOC_CAP_32BIT, true);
+    printCaps("spiram-8bit", MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT, true);
+    runFragmentationProbe();
+    const bool integrity = heap_caps_check_integrity_all(true);
+    Serial.printf("HEAP_INTEGRITY,all=%u\n", integrity ? 1U : 0U);
+    Serial.println("END,MEMORY");
+}
+
+bool allocateTiles() {
+    const size_t bytes = kTilePixels * sizeof(uint16_t);
+    g_tiles[0] = static_cast<uint16_t *>(heap_caps_malloc(bytes, MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA | MALLOC_CAP_8BIT));
+    if (g_tiles[0]) {
+        g_tile_count = 1;
+        g_tiles[1] = static_cast<uint16_t *>(heap_caps_malloc(bytes, MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA | MALLOC_CAP_8BIT));
+        if (g_tiles[1]) g_tile_count = 2;
+    }
+    if (!g_tile_count) return false;
+    for (uint8_t tile = 0; tile < g_tile_count; ++tile) {
+        for (size_t i = 0; i < kTilePixels; ++i) {
+            const uint32_t x = static_cast<uint32_t>(i % kWidth);
+            const uint32_t y = static_cast<uint32_t>(i / kWidth);
+            const uint8_t r = static_cast<uint8_t>((x + tile * 47U) & 31U);
+            const uint8_t g = static_cast<uint8_t>((y * 2U + tile * 13U) & 63U);
+            const uint8_t b = static_cast<uint8_t>((x + y + tile * 71U) & 31U);
+            g_tiles[tile][i] = static_cast<uint16_t>((r << 11) | (g << 5) | b);
+        }
+    }
+    return true;
+}
+
+void releaseTiles() {
+    for (auto &tile : g_tiles) {
+        if (tile) heap_caps_free(tile);
+        tile = nullptr;
+    }
+    g_tile_count = 0;
+}
+
+bool setLiveScene(vl::Scene scene, uint32_t seed = 0x51a7e123U) {
+    if (scene == vl::Scene::Cellular || scene == vl::Scene::Feedback) {
+        if (!vl::allocateDemoState(&g_live_state, scene)) return false;
+        g_live_state_ready = true;
+        vl::resetDemoState(&g_live_state, seed);
+    } else {
+        vl::releaseDemoState(&g_live_state);
+        g_live_state_ready = false;
+    }
+    g_live_scene = scene;
+    g_live_frame = 0;
+    return true;
+}
+
+FrameTimes renderFrame(vl::Scene scene, bool pipeline, const vl::DemoState *state,
+                       uint32_t frame, uint16_t **buffers) {
+    pipeline = pipeline && g_tile_count > 1;
+    FrameTimes result;
+    const int64_t frame_start = esp_timer_get_time();
+    const int64_t compute_start = esp_timer_get_time();
+    if (state && state->allocated && (scene == vl::Scene::Cellular || scene == vl::Scene::Feedback)) {
+        vl::advanceDemoState(const_cast<vl::DemoState *>(state), scene);
+    }
+    result.compute_us += static_cast<uint32_t>(esp_timer_get_time() - compute_start);
+
+    lcd.startWrite();
+    bool pending = false;
+    for (int y = 0; y < kHeight; y += kTileRows) {
+        const uint8_t index = g_tile_count > 1 ? static_cast<uint8_t>((y / kTileRows) & 1) : 0;
+        const int64_t gen_start = esp_timer_get_time();
+        vl::renderRgb565(buffers[index], 0, y, kWidth, kTileRows, scene, state, frame);
+        result.compute_us += static_cast<uint32_t>(esp_timer_get_time() - gen_start);
+
+        if (pending) {
+            const int64_t wait_start = esp_timer_get_time();
+            lcd.waitDMA();
+            result.submit_wait_us += static_cast<uint32_t>(esp_timer_get_time() - wait_start);
+        }
+        const int64_t submit_start = esp_timer_get_time();
+        lcd.pushImageDMA(0, y, kWidth, kTileRows, buffers[index]);
+        result.submit_wait_us += static_cast<uint32_t>(esp_timer_get_time() - submit_start);
+        pending = true;
+
+        if (!pipeline) {
+            const int64_t wait_start = esp_timer_get_time();
+            lcd.waitDMA();
+            result.submit_wait_us += static_cast<uint32_t>(esp_timer_get_time() - wait_start);
+            pending = false;
+        }
+    }
+    if (pending) {
+        const int64_t wait_start = esp_timer_get_time();
+        lcd.waitDMA();
+        result.submit_wait_us += static_cast<uint32_t>(esp_timer_get_time() - wait_start);
+    }
+    lcd.endWrite();
+    result.total_us = static_cast<uint32_t>(esp_timer_get_time() - frame_start);
+    result.checksum = vl::checksum32(buffers[g_tile_count > 1 ? ((kHeight - kTileRows) / kTileRows & 1) : 0], kTilePixels * sizeof(uint16_t));
+    return result;
+}
+
+void fillPattern(uint16_t *buffer, int width, int height, uint32_t seed) {
+    for (int y = 0; y < height; ++y) {
+        for (int x = 0; x < width; ++x) {
+            const uint32_t n = static_cast<uint32_t>(x * 31 + y * 17) ^ seed;
+            const uint16_t r = static_cast<uint16_t>((n >> 1) & 31U);
+            const uint16_t g = static_cast<uint16_t>((n >> 3) & 63U);
+            const uint16_t b = static_cast<uint16_t>((n >> 7) & 31U);
+            buffer[y * width + x] = static_cast<uint16_t>((r << 11) | (g << 5) | b);
+        }
+    }
+}
+
+void pushFullFrame(uint16_t *buffer, int rows, bool dma) {
+    lcd.startWrite();
+    for (int y = 0; y < kHeight; y += rows) {
+        const int h = (y + rows > kHeight) ? kHeight - y : rows;
+        if (dma) lcd.pushImageDMA(0, y, kWidth, h, buffer);
+        else lcd.pushImage(0, y, kWidth, h, buffer);
+    }
+    lcd.waitDMA();
+    lcd.endWrite();
+}
+
+void runLcdSweep() {
+    static constexpr int rows_list[] = {1, 2, 4, 8, 12, 16, 24, 32, 48, 60, 80, 120, 240};
+    constexpr size_t n = 12;
+    uint32_t samples[n];
+    Serial.println("BEGIN,LCD");
+    for (const char *strategy : {"push-sync", "push-dma"}) {
+        const bool dma = strcmp(strategy, "push-dma") == 0;
+        for (int rows : rows_list) {
+            const size_t bytes = static_cast<size_t>(kWidth) * rows * sizeof(uint16_t);
+            const uint32_t caps = dma ? (MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA | MALLOC_CAP_8BIT)
+                                      : (MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+            uint16_t *buffer = static_cast<uint16_t *>(heap_caps_malloc(bytes, caps));
+            if (!buffer) {
+                Serial.printf("LCD_SKIP,%s,%d,bytes=%lu,largest=%lu,caps=0x%08lx\n", strategy, rows,
+                              static_cast<unsigned long>(bytes),
+                              static_cast<unsigned long>(heap_caps_get_largest_free_block(caps)),
+                              static_cast<unsigned long>(caps));
+                continue;
+            }
+            fillPattern(buffer, kWidth, rows, static_cast<uint32_t>(rows * 17));
+            for (int warm = 0; warm < 2; ++warm) pushFullFrame(buffer, rows, dma);
+            for (int rep = 0; rep < 3; ++rep) {
+                for (size_t s = 0; s < n; ++s) {
+                    const int64_t start = esp_timer_get_time();
+                    pushFullFrame(buffer, rows, dma);
+                    samples[s] = static_cast<uint32_t>(esp_timer_get_time() - start);
+                    delay(1);
+                }
+                const Stats st = summarize(samples, n);
+                const uint32_t mbps_x100 = st.median_us ? static_cast<uint32_t>((15360000ULL / st.median_us)) : 0;
+                Serial.printf("LCD,%s,%d,%d,%u,%lu,%lu,%lu,%lu,%lu,%lu\n", strategy, rows, rep,
+                              static_cast<unsigned>(n), static_cast<unsigned long>(st.median_us),
+                              static_cast<unsigned long>(st.p95_us), static_cast<unsigned long>(st.p99_us),
+                              static_cast<unsigned long>(st.max_us), static_cast<unsigned long>(mbps_x100),
+                              static_cast<unsigned long>(153600U));
+                printRaw("LCR", strategy, rows, static_cast<int>(bytes), rep, samples, n);
+            }
+            heap_caps_free(buffer);
+        }
+    }
+    Serial.println("END,LCD");
+}
+
+void runPartialSweep() {
+    struct Rect { int w; int h; };
+    static constexpr Rect rects[] = {{320, 1}, {320, 8}, {320, 16}, {160, 120}, {80, 60}, {40, 30}};
+    constexpr size_t n = 40;
+    uint32_t samples[n];
+    Serial.println("BEGIN,PARTIAL");
+    for (size_t r = 0; r < sizeof(rects) / sizeof(rects[0]); ++r) {
+        const int w = rects[r].w, h = rects[r].h;
+        const size_t bytes = static_cast<size_t>(w) * h * sizeof(uint16_t);
+        uint16_t *buffer = static_cast<uint16_t *>(heap_caps_malloc(bytes, MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA | MALLOC_CAP_8BIT));
+        if (!buffer) {
+            Serial.printf("PARTIAL_SKIP,%d,%d,bytes=%lu,largest=%lu\n", w, h,
+                          static_cast<unsigned long>(bytes),
+                          static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA | MALLOC_CAP_8BIT)));
+            continue;
+        }
+        fillPattern(buffer, w, h, static_cast<uint32_t>(r * 73U));
+        const int x = (kWidth - w) / 2;
+        const int y = (kHeight - h) / 2;
+        for (int warm = 0; warm < 2; ++warm) {
+            lcd.startWrite();
+            lcd.pushImageDMA(x, y, w, h, buffer);
+            lcd.waitDMA();
+            lcd.endWrite();
+        }
+        for (size_t i = 0; i < n; ++i) {
+            const int64_t start = esp_timer_get_time();
+            lcd.startWrite();
+            lcd.pushImageDMA(x, y, w, h, buffer);
+            lcd.waitDMA();
+            lcd.endWrite();
+            samples[i] = static_cast<uint32_t>(esp_timer_get_time() - start);
+            delay(1);
+        }
+        const Stats st = summarize(samples, n);
+        const uint32_t bytes_changed = static_cast<uint32_t>(w * h * 2);
+        const uint32_t rate_kbs = st.median_us ? static_cast<uint32_t>((static_cast<uint64_t>(bytes_changed) * 1000ULL) / st.median_us) : 0;
+        Serial.printf("PARTIAL,%d,%d,%u,%lu,%lu,%lu,%lu,%lu,%lu\n", w, h,
+                      static_cast<unsigned>(n), static_cast<unsigned long>(st.median_us),
+                      static_cast<unsigned long>(st.p95_us), static_cast<unsigned long>(st.p99_us),
+                      static_cast<unsigned long>(st.max_us), static_cast<unsigned long>(bytes_changed),
+                      static_cast<unsigned long>(rate_kbs));
+        printRaw("PRAW", "push-dma", w, h, 0, samples, n);
+        heap_caps_free(buffer);
+    }
+    Serial.println("END,PARTIAL");
+}
+
+void resetKernelInputs(uint8_t *byte_a, uint8_t *byte_b, size_t byte_count,
+                       uint8_t *packed_a, uint8_t *packed_b, size_t packed_count,
+                       uint32_t seed) {
+    memset(byte_a, 0, byte_count);
+    memset(byte_b, 0, byte_count);
+    memset(packed_a, 0, packed_count);
+    memset(packed_b, 0, packed_count);
+    uint32_t s = seed ? seed : 0x6d2b79f5U;
+    for (size_t i = 0; i < byte_count; ++i) {
+        s ^= s << 13; s ^= s >> 17; s ^= s << 5;
+        byte_a[i] = static_cast<uint8_t>((s >> 30) & 1U);
+    }
+    for (size_t i = 0; i < packed_count; ++i) {
+        s ^= s << 13; s ^= s >> 17; s ^= s << 5;
+        packed_a[i] = 0;
+        for (int bit = 0; bit < 8; ++bit) {
+            const size_t cell = i * 8 + bit;
+            if (cell < byte_count) packed_a[i] |= byte_a[cell] << bit;
+        }
+    }
+}
+
+void runKernels() {
+    constexpr int max_w = kWidth;
+    constexpr int max_h = kTileRows;
+    constexpr size_t max_pixels = static_cast<size_t>(max_w) * max_h;
+    const int cell_widths[2] = {64, 128};
+    const int cell_heights[2] = {48, 96};
+    const size_t max_cells = static_cast<size_t>(128) * 96;
+    const size_t max_packed = (max_cells + 7U) / 8U;
+
+    uint16_t *out = static_cast<uint16_t *>(heap_caps_malloc(max_pixels * sizeof(uint16_t), MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA | MALLOC_CAP_8BIT));
+    uint16_t *a565 = static_cast<uint16_t *>(heap_caps_malloc(max_pixels * sizeof(uint16_t), MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
+    uint16_t *b565 = static_cast<uint16_t *>(heap_caps_malloc(max_pixels * sizeof(uint16_t), MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
+    uint8_t *indices = static_cast<uint8_t *>(heap_caps_malloc(max_pixels, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
+    uint8_t *packed4 = static_cast<uint8_t *>(heap_caps_malloc((max_pixels + 1U) / 2U, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
+    uint8_t *cells_a = static_cast<uint8_t *>(heap_caps_malloc(max_cells, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
+    uint8_t *cells_b = static_cast<uint8_t *>(heap_caps_malloc(max_cells, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
+    uint8_t *life_a = static_cast<uint8_t *>(heap_caps_malloc(max_packed, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
+    uint8_t *life_b = static_cast<uint8_t *>(heap_caps_malloc(max_packed, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
+    int16_t *osc = static_cast<int16_t *>(heap_caps_malloc(512U * sizeof(int16_t), MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
+    if (!out || !a565 || !b565 || !indices || !packed4 || !cells_a || !cells_b || !life_a || !life_b || !osc) {
+        Serial.printf("ERROR,KERNELS,allocation_failed,free=%lu,largest=%lu\n",
+                      static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),
+                      static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)));
+        if (out) heap_caps_free(out); if (a565) heap_caps_free(a565); if (b565) heap_caps_free(b565);
+        if (indices) heap_caps_free(indices); if (packed4) heap_caps_free(packed4);
+        if (cells_a) heap_caps_free(cells_a); if (cells_b) heap_caps_free(cells_b);
+        if (life_a) heap_caps_free(life_a); if (life_b) heap_caps_free(life_b); if (osc) heap_caps_free(osc);
+        Serial.println("END,KERNELS");
+        return;
+    }
+    for (size_t i = 0; i < max_pixels; ++i) {
+        indices[i] = static_cast<uint8_t>((i * 37U + (i >> 4) * 13U) & 255U);
+        packed4[i >> 1] = static_cast<uint8_t>((i * 11U) & 255U);
+        a565[i] = static_cast<uint16_t>((i * 31U) & 0xffffU);
+        b565[i] = static_cast<uint16_t>((i * 73U + 0x5610U) & 0xffffU);
+    }
+    constexpr size_t sample_count = kKernelSamples;
+    uint32_t samples[sample_count];
+    Serial.println("BEGIN,KERNELS");
+    Serial.printf("KERNEL_CONTEXT,seed=%lu,samples_per_case=%d,repetitions=%d,warmups=3,delay_outside_us=1000,allocator=internal,workspace_bytes=%lu,opt=%s\n",
+                  static_cast<unsigned long>(kKernelSeed), kKernelSamples, kKernelReps,
+                  static_cast<unsigned long>(max_pixels * (sizeof(uint16_t) * 3U) + max_pixels + (max_pixels + 1U) / 2U + max_cells * 2U + max_packed * 2U + 512U * sizeof(int16_t)),
+                  kOptimization);
+    for (int size = 0; size < 2; ++size) {
+        const int rows = size ? 16 : 4;
+        const size_t pixels = static_cast<size_t>(max_w) * rows;
+        const int cw = cell_widths[size], ch = cell_heights[size];
+        const size_t cells = static_cast<size_t>(cw) * ch;
+        const size_t packed = (cells + 7U) / 8U;
+        for (int rep = 0; rep < kKernelReps; ++rep) {
+            const uint32_t seed = kKernelSeed + static_cast<uint32_t>(size * 101);
+            const char *names[] = {"rgb565-direct-trig", "rgb565-lut-q15", "interference-lut",
+                                   "palette-expand-8", "palette-expand-4-interp", "blend-rgb565-4bit",
+                                   "oscillator-float", "oscillator-q15", "cellular-byte", "cellular-packed",
+                                   "feedback-stencil"};
+            for (int kernel_id = 0; kernel_id < 11; ++kernel_id) {
+                const char *name = names[kernel_id];
+                resetKernelInputs(cells_a, cells_b, cells, life_a, life_b, packed, seed);
+                for (int warm = 0; warm < 3; ++warm) {
+                    if (kernel_id == 0) vl::renderDirectMath(out, 0, 0, max_w, rows, warm);
+                    else if (kernel_id == 1) vl::renderLutQ15(out, 0, 0, max_w, rows, warm);
+                    else if (kernel_id == 2) vl::renderInterference(out, 0, 0, max_w, rows, warm);
+                    else if (kernel_id == 3) vl::expandIndexed(indices, out, pixels);
+                    else if (kernel_id == 4) vl::expandPacked4(packed4, out, pixels);
+                    else if (kernel_id == 5) vl::blend565(a565, b565, out, pixels, 7);
+                    else if (kernel_id == 6) vl::oscillatorFloat(osc, size ? 512U : 128U, warm);
+                    else if (kernel_id == 7) vl::oscillatorQ15(osc, size ? 512U : 128U, warm);
+                    else if (kernel_id == 8) vl::lifeByteStep(cells_a, cells_b, cw, ch);
+                    else if (kernel_id == 9) vl::lifePackedStep(life_a, life_b, cw, ch);
+                    else vl::feedbackStep(cells_a, cells_b, cw, ch, warm);
+                }
+                resetKernelInputs(cells_a, cells_b, cells, life_a, life_b, packed, seed);
+                uint32_t last_hash = 0;
+                for (size_t s = 0; s < sample_count; ++s) {
+                    const int64_t start = esp_timer_get_time();
+                    if (kernel_id == 0) vl::renderDirectMath(out, 0, 0, max_w, rows, static_cast<uint32_t>(s));
+                    else if (kernel_id == 1) vl::renderLutQ15(out, 0, 0, max_w, rows, static_cast<uint32_t>(s));
+                    else if (kernel_id == 2) vl::renderInterference(out, 0, 0, max_w, rows, static_cast<uint32_t>(s));
+                    else if (kernel_id == 3) vl::expandIndexed(indices, out, pixels);
+                    else if (kernel_id == 4) vl::expandPacked4(packed4, out, pixels);
+                    else if (kernel_id == 5) vl::blend565(a565, b565, out, pixels, 7);
+                    else if (kernel_id == 6) vl::oscillatorFloat(osc, size ? 512U : 128U, static_cast<uint32_t>(s));
+                    else if (kernel_id == 7) vl::oscillatorQ15(osc, size ? 512U : 128U, static_cast<uint32_t>(s));
+                    else if (kernel_id == 8) {
+                        vl::lifeByteStep(cells_a, cells_b, cw, ch);
+                        uint8_t *tmp = cells_a; cells_a = cells_b; cells_b = tmp;
+                    } else if (kernel_id == 9) {
+                        vl::lifePackedStep(life_a, life_b, cw, ch);
+                        uint8_t *tmp = life_a; life_a = life_b; life_b = tmp;
+                    } else {
+                        vl::feedbackStep(cells_a, cells_b, cw, ch, static_cast<uint32_t>(s));
+                        uint8_t *tmp = cells_a; cells_a = cells_b; cells_b = tmp;
+                    }
+                    samples[s] = static_cast<uint32_t>(esp_timer_get_time() - start);
+                    delay(1);
+                }
+                if (kernel_id == 6 || kernel_id == 7)
+                    last_hash = vl::checksum32(osc, (size ? 512U : 128U) * sizeof(int16_t));
+                else if (kernel_id == 8 || kernel_id == 10)
+                    last_hash = vl::checksum32(cells_a, cells);
+                else if (kernel_id == 9)
+                    last_hash = vl::checksum32(life_a, packed);
+                else last_hash = vl::checksum32(out, pixels * sizeof(uint16_t));
+                const Stats st = summarize(samples, sample_count);
+                Serial.printf("KERNEL,%s,%d,%d,%u,%lu,%lu,%lu,%lu,%08lx\n", name, size, rep,
+                              static_cast<unsigned>(sample_count), static_cast<unsigned long>(st.median_us),
+                              static_cast<unsigned long>(st.p95_us), static_cast<unsigned long>(st.p99_us),
+                              static_cast<unsigned long>(st.max_us), static_cast<unsigned long>(last_hash));
+                printRaw("KR", name, size, 0, rep, samples, sample_count);
+            }
+        }
+    }
+    heap_caps_free(out); heap_caps_free(a565); heap_caps_free(b565); heap_caps_free(indices);
+    heap_caps_free(packed4); heap_caps_free(cells_a); heap_caps_free(cells_b);
+    heap_caps_free(life_a); heap_caps_free(life_b); heap_caps_free(osc);
+    Serial.println("END,KERNELS");
+}
+
+void runSceneSweep() {
+    static const vl::Scene scenes[] = {vl::Scene::Plasma, vl::Scene::Interference, vl::Scene::Cellular, vl::Scene::Feedback};
+    if (g_tile_count < 2) {
+        Serial.println("ERROR,SCENES,two_dma_tiles_required");
+        Serial.println("END,SCENES");
+        return;
+    }
+    uint32_t total[kFrameSamples], compute[kFrameSamples], wait[kFrameSamples];
+    Serial.println("BEGIN,SCENES");
+    Serial.printf("SCENE_CONTEXT,frame=320x240,rgb565_bytes=153600,rows=%d,warmups=3,samples=%d,repetitions=3,strategies=wait-each,pipeline,write_hz=%u\n",
+                  kTileRows, kFrameSamples, kWriteHz);
+    for (vl::Scene scene : scenes) {
+        for (int strategy = 0; strategy < 2; ++strategy) {
+            const bool pipeline = strategy != 0;
+            for (int rep = 0; rep < 3; ++rep) {
+                vl::DemoState state{};
+                const bool needs_state = scene == vl::Scene::Cellular || scene == vl::Scene::Feedback;
+                if (needs_state && !vl::allocateDemoState(&state, scene)) {
+                    Serial.printf("SCENE_SKIP,%s,%s,allocation_failed\n", vl::sceneName(scene), pipeline ? "pipeline" : "wait-each");
+                    break;
+                }
+                vl::resetDemoState(&state, kKernelSeed + static_cast<uint32_t>(rep));
+                for (int w = 0; w < 3; ++w) renderFrame(scene, pipeline, &state, static_cast<uint32_t>(w), g_tiles);
+                FrameTimes t;
+                for (size_t i = 0; i < kFrameSamples; ++i) {
+                    t = renderFrame(scene, pipeline, &state, static_cast<uint32_t>(i + rep * 17), g_tiles);
+                    total[i] = t.total_us;
+                    compute[i] = t.compute_us;
+                    wait[i] = t.submit_wait_us;
+                    delay(1);
+                }
+                const Stats st = summarize(total, kFrameSamples);
+                const Stats sc = summarize(compute, kFrameSamples);
+                const Stats sw = summarize(wait, kFrameSamples);
+                const uint32_t fps_x100 = st.median_us ? static_cast<uint32_t>(100000000ULL / st.median_us) : 0;
+                Serial.printf("SCENE,%s,%s,%d,%u,%lu,%lu,%lu,%lu,%lu,%lu,%lu,%u,%08lx\n",
+                              vl::sceneName(scene), pipeline ? "pipeline" : "wait-each", rep,
+                              static_cast<unsigned>(kFrameSamples), static_cast<unsigned long>(st.median_us),
+                              static_cast<unsigned long>(st.p95_us), static_cast<unsigned long>(st.p99_us),
+                              static_cast<unsigned long>(st.max_us), static_cast<unsigned long>(sc.median_us),
+                              static_cast<unsigned long>(sw.median_us), static_cast<unsigned long>(st.sum_us / kFrameSamples),
+                              fps_x100, t.checksum);
+                printRaw("FR", vl::sceneName(scene), pipeline ? 1 : 0, rep, 0, total, kFrameSamples);
+                printRaw("FRC", vl::sceneName(scene), pipeline ? 1 : 0, rep, 0, compute, kFrameSamples);
+                printRaw("FRW", vl::sceneName(scene), pipeline ? 1 : 0, rep, 0, wait, kFrameSamples);
+                vl::releaseDemoState(&state);
+            }
+        }
+    }
+    Serial.println("END,SCENES");
+}
+
+uint16_t *g_core_output = nullptr;
+TaskHandle_t g_core_worker = nullptr;
+TaskHandle_t g_core_main = nullptr;
+uint32_t g_core_phase = 0;
+std::atomic<bool> g_core_stop{false};
+
+void coreWorker(void *) {
+    for (;;) {
+        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+        if (g_core_stop.load(std::memory_order_acquire)) {
+            xTaskNotifyGive(g_core_main);
+            vTaskDelete(nullptr);
+            return;
+        }
+        vl::renderLutQ15(g_core_output + kWidth * 32, 0, 32, kWidth, 32, g_core_phase);
+        xTaskNotifyGive(g_core_main);
+    }
+}
+
+void runCoreSweep() {
+    constexpr int rows = 64;
+    constexpr size_t pixels = static_cast<size_t>(kWidth) * rows;
+    constexpr size_t n = 48;
+    uint32_t single[n], dual[n];
+    g_core_output = static_cast<uint16_t *>(heap_caps_malloc(pixels * sizeof(uint16_t), MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA | MALLOC_CAP_8BIT));
+    if (!g_core_output) {
+        Serial.printf("ERROR,CORES,allocation_failed,bytes=%lu,largest=%lu\n", static_cast<unsigned long>(pixels * sizeof(uint16_t)),
+                      static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA | MALLOC_CAP_8BIT)));
+        Serial.println("END,CORES");
+        return;
+    }
+    g_core_main = xTaskGetCurrentTaskHandle();
+    g_core_stop.store(false, std::memory_order_release);
+    const BaseType_t created = xTaskCreatePinnedToCore(coreWorker, "vl-core0", 3072, nullptr, 2, &g_core_worker, 0);
+    if (created != pdPASS) {
+        Serial.println("ERROR,CORES,worker_create_failed");
+        heap_caps_free(g_core_output);
+        g_core_output = nullptr;
+        Serial.println("END,CORES");
+        return;
+    }
+    Serial.println("BEGIN,CORES");
+    Serial.printf("CORE_CONTEXT,workload=lut-q15-rgb565,width=%d,height=%d,pixels=%lu,clock_mhz=%u,main_core=%d,worker_core=0,worker_stack_bytes=3072,samples=%u,repetitions=3\n",
+                  kWidth, rows, static_cast<unsigned long>(pixels), static_cast<unsigned>(ESP.getCpuFreqMHz()),
+                  xPortGetCoreID(), static_cast<unsigned>(n));
+    for (int warm = 0; warm < 5; ++warm) {
+        g_core_phase = static_cast<uint32_t>(warm);
+        vl::renderLutQ15(g_core_output, 0, 0, kWidth, rows, g_core_phase);
+        xTaskNotifyGive(g_core_worker);
+        vl::renderLutQ15(g_core_output, 0, 0, kWidth, 32, g_core_phase);
+        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+    }
+    for (int rep = 0; rep < 3; ++rep) {
+        for (size_t i = 0; i < n; ++i) {
+            g_core_phase = static_cast<uint32_t>(i + rep * 37);
+            int64_t start = esp_timer_get_time();
+            vl::renderLutQ15(g_core_output, 0, 0, kWidth, rows, g_core_phase);
+            single[i] = static_cast<uint32_t>(esp_timer_get_time() - start);
+            delay(1);
+
+            start = esp_timer_get_time();
+            xTaskNotifyGive(g_core_worker);
+            vl::renderLutQ15(g_core_output, 0, 0, kWidth, 32, g_core_phase);
+            ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+            dual[i] = static_cast<uint32_t>(esp_timer_get_time() - start);
+            delay(1);
+        }
+        const Stats ss = summarize(single, n), sd = summarize(dual, n);
+        const uint32_t speedup_x100 = sd.median_us ? static_cast<uint32_t>((static_cast<uint64_t>(ss.median_us) * 100U) / sd.median_us) : 0;
+        Serial.printf("CORE,%d,%d,%u,%lu,%lu,%lu,%lu,%lu,%lu,%u,%08lx\n", rep, 1, static_cast<unsigned>(n),
+                      static_cast<unsigned long>(ss.median_us), static_cast<unsigned long>(ss.p95_us),
+                      static_cast<unsigned long>(ss.p99_us), static_cast<unsigned long>(ss.max_us),
+                      static_cast<unsigned long>(sd.median_us), static_cast<unsigned long>(sd.p95_us), speedup_x100,
+                      vl::checksum32(g_core_output, pixels * sizeof(uint16_t)));
+        printRaw("COR", "single", rep, 0, 0, single, n);
+        printRaw("COR", "dual", rep, 0, 0, dual, n);
+    }
+    g_core_stop.store(true, std::memory_order_release);
+    TaskHandle_t worker_to_stop = g_core_worker;
+    xTaskNotifyGive(worker_to_stop);
+    ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+    g_core_worker = nullptr;
+    heap_caps_free(g_core_output);
+    g_core_output = nullptr;
+    g_core_main = nullptr;
+    Serial.println("END,CORES");
+}
+
+void rawScrollCommand(uint8_t command, const uint16_t *values, size_t count) {
+    lcd.startWrite();
+    lcd.writeCommand(command);
+    for (size_t i = 0; i < count; ++i) {
+        lcd.writeData(static_cast<uint8_t>(values[i] >> 8));
+        lcd.writeData(static_cast<uint8_t>(values[i]));
+    }
+    lcd.endWrite();
+}
+
+void runHardwareScroll() {
+    Serial.println("BEGIN,SCROLL");
+    lcd.waitDMA();
+    lcd.setRotation(6);
+    lcd.fillScreen(0x0000);
+    const int width = lcd.width();
+    const int height = lcd.height();
+    for (int y = 0; y < height; y += 8) {
+        const uint16_t color = static_cast<uint16_t>(((y / 8) & 31) << 11 |
+                                                      ((y * 2 / 8) & 63) << 5 |
+                                                      ((y / 8 * 3) & 31));
+        lcd.fillRect(0, y, width, 7, color);
+    }
+    const uint16_t def[] = {0, static_cast<uint16_t>(height), 0};
+    rawScrollCommand(0x33, def, 3); // ILI9341 VSCRDEF: top, scroll, bottom fixed rows.
+    const size_t n = 160;
+    uint32_t samples[n];
+    uint32_t offset = 0;
+    for (size_t i = 0; i < n; ++i) {
+        offset = static_cast<uint32_t>((offset + 2U) % height);
+        const uint16_t start[] = {static_cast<uint16_t>(offset)};
+        const int64_t begin = esp_timer_get_time();
+        rawScrollCommand(0x37, start, 1); // ILI9341 VSCRSADD.
+        samples[i] = static_cast<uint32_t>(esp_timer_get_time() - begin);
+        delay(10);
+    }
+    const Stats st = summarize(samples, n);
+    Serial.printf("SCROLL,driver=ILI9341,api=VSCRDEF+VSCRSADD,rotation=portrait-6,width=%d,height=%d,samples=%u,median_us=%lu,p95_us=%lu,p99_us=%lu,max_us=%lu,final_start=%lu,software_lgfx_scroll=copyRect\n",
+                  width, height, static_cast<unsigned>(n), static_cast<unsigned long>(st.median_us),
+                  static_cast<unsigned long>(st.p95_us), static_cast<unsigned long>(st.p99_us),
+                  static_cast<unsigned long>(st.max_us), static_cast<unsigned long>(offset));
+    printRaw("SCR", "VSCRSADD", height, 2, 0, samples, n);
+    const uint16_t zero[] = {0};
+    delay(1000);
+    rawScrollCommand(0x37, zero, 1);
+    const uint16_t clear_def[] = {0, static_cast<uint16_t>(height), 0};
+    rawScrollCommand(0x33, clear_def, 3);
+    lcd.setRotation(5);
+    lcd.fillScreen(0x0000);
+    Serial.println("END,SCROLL");
+}
+
+void runStress(uint32_t seconds) {
+    if (!seconds) seconds = 600;
+    if (seconds > 7200) seconds = 7200;
+    Serial.printf("BEGIN,STRESS,seconds=%lu\n", static_cast<unsigned long>(seconds));
+    const int64_t start = esp_timer_get_time();
+    int64_t last_report = start;
+    uint32_t frames = 0;
+    uint32_t minute = UINT32_MAX;
+    bool stopped = false;
+    while (!stopped) {
+        const uint32_t elapsed_s = static_cast<uint32_t>((esp_timer_get_time() - start) / 1000000);
+        if (elapsed_s >= seconds) break;
+        const uint32_t current_minute = elapsed_s / 60U;
+        const vl::Scene scene = static_cast<vl::Scene>(current_minute % 4U);
+        if (current_minute != minute) {
+            minute = current_minute;
+            if (!setLiveScene(scene, kKernelSeed + minute * 101U)) {
+                Serial.printf("STRESS_ERROR,scene_alloc=%s,free=%lu,largest=%lu\n", vl::sceneName(scene),
+                              static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),
+                              static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)));
+                break;
+            }
+        }
+        renderFrame(scene, true, g_live_state_ready ? &g_live_state : nullptr, frames, g_tiles);
+        delay(1); // Scheduler service included in sustained wall-clock FPS.
+        ++frames;
+        if (Serial.available()) {
+            String stop = Serial.readStringUntil('\n');
+            stop.trim();
+            if (stop.equalsIgnoreCase("STOP")) stopped = true;
+        }
+        const int64_t now = esp_timer_get_time();
+        if (now - last_report >= 60000000LL || stopped) {
+            const uint32_t run_s = static_cast<uint32_t>((now - start) / 1000000);
+            const uint32_t used_frames = frames;
+            const uint32_t fps_x100 = run_s ? static_cast<uint32_t>((static_cast<uint64_t>(used_frames) * 100U) / run_s) : 0;
+            const UBaseType_t stack_words = uxTaskGetStackHighWaterMark(nullptr);
+            Serial.printf("STRESS,elapsed_s=%lu,frames=%lu,avg_fps_x100=%u,free=%lu,largest=%lu,lowwater=%lu,stack_free_bytes=%lu,scene=%s\n",
+                          static_cast<unsigned long>(run_s), static_cast<unsigned long>(used_frames), fps_x100,
+                          static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),
+                          static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),
+                          static_cast<unsigned long>(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),
+                          static_cast<unsigned long>(stack_words), vl::sceneName(scene));
+            last_report = now;
+        }
+    }
+    const uint32_t elapsed = static_cast<uint32_t>((esp_timer_get_time() - start) / 1000000);
+    const uint32_t fps_x100 = elapsed ? static_cast<uint32_t>((static_cast<uint64_t>(frames) * 100U) / elapsed) : 0;
+    Serial.printf("STRESS_END,elapsed_s=%lu,frames=%lu,avg_fps_x100=%u,stopped=%u,heap_free=%lu,heap_largest=%lu,heap_lowwater=%lu\n",
+                  static_cast<unsigned long>(elapsed), static_cast<unsigned long>(frames), fps_x100, stopped ? 1U : 0U,
+                  static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),
+                  static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),
+                  static_cast<unsigned long>(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)));
+    vl::releaseDemoState(&g_live_state);
+    g_live_state_ready = false;
+    Serial.println("END,STRESS");
+}
+
+void runSelfTest() {
+    Serial.println("BEGIN,SELFTEST");
+    uint8_t a[64], b[64], pa[8] = {}, pb[8] = {};
+    for (int i = 0; i < 64; ++i) {
+        a[i] = ((i * 13 + i / 8 * 7) % 11) < 4;
+        pa[i >> 3] |= a[i] << (i & 7);
+    }
+    bool life_ok = true;
+    for (int step = 0; step < 20; ++step) {
+        vl::lifeByteStep(a, b, 8, 8);
+        vl::lifePackedStep(pa, pb, 8, 8);
+        for (int i = 0; i < 64; ++i) if (b[i] != ((pb[i >> 3] >> (i & 7)) & 1)) life_ok = false;
+        memcpy(a, b, sizeof(a)); memcpy(pa, pb, sizeof(pa));
+    }
+    int16_t f[128], q[128];
+    vl::oscillatorFloat(f, 128, 17); vl::oscillatorQ15(q, 128, 17);
+    int max_error = 0;
+    for (int i = 0; i < 128; ++i) max_error = std::max(max_error, abs(int(f[i]) - int(q[i])));
+    const uint16_t colors[] = {0xf800, 0x07e0, 0x001f, 0xffff};
+    bool readback_ok = g_tile_count == 2;
+    for (int i = 0; i < 4 && g_tile_count; ++i) {
+        for (int pixel = 0; pixel < 64; ++pixel) g_tiles[0][pixel] = colors[i];
+        lcd.startWrite(); lcd.pushImageDMA(i * 12, 0, 8, 8, g_tiles[0]); lcd.waitDMA(); lcd.endWrite();
+        uint16_t observed = lcd.readPixel(i * 12 + 4, 4);
+        Serial.printf("PIXEL,expected=%04x,observed=%04x\n", colors[i], observed);
+        if (observed != colors[i]) readback_ok = false;
+    }
+    const bool heap_ok = heap_caps_check_integrity_all(true);
+    Serial.printf("SELFTEST,life_equivalent=%u,osc_max_lsb=%d,osc_ok=%u,lcd_readback=%u,heap_ok=%u\n",
+                  life_ok, max_error, max_error <= 4, readback_ok, heap_ok);
+    Serial.printf("SELFTEST_RESULT,%s\n", life_ok && max_error <= 4 && readback_ok && heap_ok ? "PASS" : "FAIL");
+    Serial.println("END,SELFTEST");
+}
+
+void printHelp() {
+    Serial.println("COMMANDS,ID,SELFTEST,STOP,MEM,KERNELS,LCD,PARTIAL,SCENES,CORES,SCROLL,STRESS seconds,DEMO plasma|interference|cellular|feedback,HELP");
+    Serial.println("NOTE,graphics-only,no radios,no audio,no overclocking,RGB565 320x240,ILI9341 SPI2 40MHz");
+}
+
+void handleCommand(char *line) {
+    while (*line == ' ' || *line == '\t') ++line;
+    if (!*line) return;
+    if (strcasecmp(line, "STOP") == 0) {
+        g_live_enabled = false;
+        vl::releaseDemoState(&g_live_state);
+        g_live_state_ready = false;
+        Serial.println("OK,STOP,idle");
+        return;
+    }
+    // Every measurement runs from idle with no retained demo allocation.
+    g_live_enabled = false;
+    vl::releaseDemoState(&g_live_state);
+    g_live_state_ready = false;
+    if (strcasecmp(line, "SELFTEST") == 0) runSelfTest();
+    else if (strcasecmp(line, "ID") == 0) printIdentity();
+    else if (strcasecmp(line, "MEM") == 0) runMemory();
+    else if (strcasecmp(line, "KERNELS") == 0) runKernels();
+    else if (strcasecmp(line, "LCD") == 0) runLcdSweep();
+    else if (strcasecmp(line, "PARTIAL") == 0) runPartialSweep();
+    else if (strcasecmp(line, "SCENES") == 0) runSceneSweep();
+    else if (strcasecmp(line, "CORES") == 0) runCoreSweep();
+    else if (strcasecmp(line, "SCROLL") == 0) runHardwareScroll();
+    else if (strncasecmp(line, "STRESS", 6) == 0) {
+        uint32_t seconds = 600;
+        if (line[6]) seconds = static_cast<uint32_t>(strtoul(line + 6, nullptr, 10));
+        runStress(seconds);
+    } else if (strncasecmp(line, "DEMO", 4) == 0) {
+        char *name = line + 4;
+        while (*name == ' ' || *name == '\t') ++name;
+        vl::Scene scene;
+        if (vl::parseScene(name, &scene) && setLiveScene(scene)) {
+            g_live_enabled = true;
+            Serial.printf("OK,DEMO,%s\n", vl::sceneName(scene));
+        } else {
+            Serial.printf("ERROR,DEMO,unknown_or_allocation_failed,%s\n", name);
+        }
+    } else if (strcasecmp(line, "HELP") == 0) printHelp();
+    else Serial.printf("ERROR,unknown_command,%s\n", line);
+    Serial.flush();
+}
+
+void readCommands() {
+    while (Serial.available()) {
+        const int ch = Serial.read();
+        if (ch == '\r') continue;
+        if (ch == '\n') {
+            g_command[g_command_len] = '\0';
+            handleCommand(g_command);
+            g_command_len = 0;
+        } else if (g_command_len + 1 < sizeof(g_command)) {
+            g_command[g_command_len++] = static_cast<char>(ch);
+        }
+    }
+}
+
+void liveDraw() {
+    if (!g_live_enabled || !g_tile_count) { delay(1); return; }
+    if ((g_live_scene == vl::Scene::Cellular || g_live_scene == vl::Scene::Feedback) && !g_live_state_ready) {
+        if (!setLiveScene(g_live_scene)) return;
+    }
+    renderFrame(g_live_scene, g_tile_count > 1, g_live_state_ready ? &g_live_state : nullptr,
+                g_live_frame++, g_tiles);
+    delay(1);
+}
+
+} // namespace
+
+void setup() {
+    pinMode(21, OUTPUT);
+    digitalWrite(21, HIGH);
+    Serial.begin(115200);
+    Serial.setTimeout(5);
+    delay(100);
+    vl::initTables();
+    lcd.init();
+    lcd.initDMA();
+    lcd.setSwapBytes(true);
+    lcd.setColorDepth(16);
+    lcd.setRotation(5);
+    lcd.setBrightness(255);
+    lcd.fillScreen(0x0000);
+    allocateTiles();
+    Serial.println("VISION_LAB,version=2,profile=graphics-only,network=0,audio=0");
+    printIdentity();
+    Serial.printf("DISPLAY_READY,width=%d,height=%d,tile_count=%u,tile_rows=%d,tile_bytes=%lu,probe=ILI9341\n",
+                  lcd.width(), lcd.height(), static_cast<unsigned>(g_tile_count), kTileRows,
+                  static_cast<unsigned long>(kTilePixels * sizeof(uint16_t)));
+    Serial.println("READY");
+    lcd.drawString("CYD VISION LAB", 8, 8);
+}
+
+void loop() {
+    readCommands();
+    liveDraw();
+}
+

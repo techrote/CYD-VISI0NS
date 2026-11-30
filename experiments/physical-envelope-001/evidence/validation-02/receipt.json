@@ -1,0 +1,27 @@
+{
+  "port": "COM28",
+  "commands": [
+    "KERNELS",
+    "LCD",
+    "SCENES",
+    "SCROLL",
+    "STRESS 10",
+    "SELFTEST",
+    "MEM"
+  ],
+  "firmware_sha256": "dd7e9f6a410167241db8bf806e4d60c2d4a3c44272f5ee96075d40477f7933e9",
+  "start_unix": 1796056816.2558243,
+  "completed": [
+    "KERNELS",
+    "LCD",
+    "SCENES",
+    "SCROLL",
+    "STRESS 10"
+  ],
+  "status": "incomplete",
+  "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=8000000,profile=graphics-only,opt=O2,idf=v4.4.7-dirty",
+  "provenance": "PROVENANCE,source_digest=41d4525b15392eb38d5b663a65395e4c539e4cc13e54c3da760c6a4563b4d71c,sketch_md5=3bd2db3b85bb481213703e7ee9c35fdb,build=Nov 30 2026 16:38:52",
+  "error": "SELFTEST_RESULT,FAIL",
+  "end_unix": 1796057115.8973105,
+  "serial_rx_sha256": "40081ff2aad51fcd232be162573c6f29a9f9bfef638c2bee00a31100efc4b157"
+}
