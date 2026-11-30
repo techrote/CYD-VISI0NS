@@ -23,7 +23,7 @@ jobs:
           /tmp/oil_check
       - name: Validate oil evidence parser
         working-directory: experiments/physical-envelope-001
-        run: python -m unittest tools/test_oil_validation.py -v
+        run: PYTHONPATH=tools python -m unittest tools/test_oil_validation.py -v
   firmware:
     runs-on: ubuntu-24.04
     strategy:
