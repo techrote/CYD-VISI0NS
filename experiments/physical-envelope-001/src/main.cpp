@@ -1624,8 +1624,10 @@ void runSnapshot(char *args) {
     for(int i=0;i<4;++i) if(g_tiles[0][i]!=probe[i] || lcd.readPixel(i,0)!=probe[i]) {
         releaseMaskPlanes(); Serial.println("ERROR,SNAP,lcd_rgb565_readback_probe_failed"); return;
     }
-    if(layers) renderMaskFrame(layers,true,true,frame);
-    else renderCompositeFrame(static_cast<vl::CompositeScene>(scene),2,true,frame);
+    if(oil) { g_oil_mask_frame=UINT32_MAX; renderOilFrame(4,frame,true); }
+    else if(layers) renderMaskFrame(layers,true,true,frame);
+    else if(scene>=0 && scene<vl::kCompositeSceneCount) renderCompositeFrame(static_cast<vl::CompositeScene>(scene),2,true,frame);
+    else { releaseMaskPlanes(); Serial.println("ERROR,SNAP,invalid_scene"); return; }
     lcd.waitDMA();
     Serial.printf("BEGIN,SNAP,scene=%s,frame=%lu,width=320,height=240,format=rgb565,source=lcd-gram\n",name,static_cast<unsigned long>(frame));
     uint32_t hash=2166136261U; bool consistent=true;
@@ -1666,6 +1668,8 @@ void handleCommand(char *line) {
     if (!*line) return;
     if (strcasecmp(line, "STOP") == 0) {
         g_live_enabled = false;
+        g_live_oil = false;
+        releaseMaskPlanes(); g_oil_mask_frame=UINT32_MAX;
         vl::releaseDemoState(&g_live_state);
         g_live_state_ready = false;
         Serial.println("OK,STOP,idle");
@@ -1673,6 +1677,7 @@ void handleCommand(char *line) {
     }
     // Every measurement runs from idle with no retained demo allocation.
     g_live_enabled = false;
+    g_live_oil = false;
     vl::releaseDemoState(&g_live_state);
     g_live_state_ready = false;
     if(g_tile_count<2 && (strcasecmp(line,"SELFTEST")==0 || strcasecmp(line,"VERIFY")==0 ||
@@ -1722,6 +1727,14 @@ void handleCommand(char *line) {
     } else if (strncasecmp(line, "DEMO", 4) == 0) {
         char *name = line + 4;
         while (*name == ' ' || *name == '\t') ++name;
+        if (strcasecmp(name,"oil")==0) {
+            if(ensureOilPlanes(4)) {
+                g_live_oil=true; g_live_enabled=true; g_live_frame=0; g_oil_mask_frame=UINT32_MAX;
+                renderOilFrame(4,0,true);
+                Serial.println("OK,DEMO,oil");
+            } else Serial.println("ERROR,DEMO,oil_allocation_failed");
+            Serial.flush(); return;
+        }
         vl::Scene scene;
         if (vl::parseScene(name, &scene) && setLiveScene(scene)) {
             g_live_enabled = true;
