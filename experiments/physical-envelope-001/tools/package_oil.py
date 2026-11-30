@@ -1,5 +1,6 @@
 """Archive reviewed oil builds and exact sources without replacing lab manifests."""
 import hashlib
+import argparse
 import json
 from pathlib import Path
 import subprocess
@@ -9,11 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=ROOT / 'evidence/oil-physical-image')
+    args=parser.parse_args()
     paths = [ROOT / 'platformio.ini', *sorted((ROOT / 'src').glob('*')), ROOT / 'tools/identity.py']
     digest = hashlib.sha256()
     for path in paths:
         digest.update(path.relative_to(ROOT).as_posix().encode() + b'\0' + path.read_bytes())
-    destination = ROOT / 'evidence/oil-physical-image'
+    destination = args.output
     destination.mkdir(exist_ok=False)
     builds = []
     for environment in ('cyd-oil-o2', 'cyd-oil-o3', 'cyd-lab-o2', 'cyd-lab-o3'):
