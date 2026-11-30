@@ -116,3 +116,8 @@ ILI9341 scroll registers directly for the hardware-scroll experiment.
   cohort's command order; these minima are not application steady-state budgets.
 - Long endurance, physical visual acceptance and primary-renderer recommendations
   remain the Luna campaign's work. Readback and finite smoke checks do not replace it.
+
+
+## OILSLICK-001 Draft/HOLD extension
+
+Oil experimentation is isolated in `cyd-oil-o2` / `cyd-oil-o3`; the qualified `cyd-lab-*` image identities remain unchanged. Commands: `OILCHECK`, `OILFRAMES`, `OILSTRESS [seconds]`, `DEMO oil`, and `SNAP oil [frame]`. See [OILSLICK-001.md](OILSLICK-001.md). Physical/visual acceptance remains open.
