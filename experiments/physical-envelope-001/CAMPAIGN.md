@@ -78,3 +78,44 @@ and object disassembly when attributing compiler effects.
 Physical variant results and longer endurance are pending until represented
 by complete receipts. Owner visual acceptance, true panel cadence, calibrated
 temperature, and cycle-accurate CPU occupancy are separate from these timers.
+
+## First optimization iteration completed
+
+All five `sweep-a-o2-m*-r0` cohorts completed with fresh normal reboots and
+passing checks before/after. In the matched 128x96 packed Life experiment,
+scalar packed median was 5,965 us and bit-parallel median 292 us (768 samples
+per case per cohort), with identical final state fingerprints. The 16-row
+transfer-only sweep measured native-call median 31,201 us versus 30,797 us
+for pre-swapped direct DMA, each n=36. All 240-row allocations skipped as
+explicit negative evidence.
+
+The first generic fast generator regressed plasma generation: about 601 us
+versus the original specialized reference's roughly 472 us per 320x16 tile.
+That negative result remains in the first-iteration report. Its direct-DMA
+pipeline still benefited frame time because conversion no longer blocked
+submission. These are different mechanisms, not a claim that all fast kernels
+are faster.
+
+## Second optimization iteration
+
+Source digest `c1af05aaf88c8bd44cbb6f02746c1804ba1cc9f6fbd93e68fb1d3208cd4803bc`
+adds independent paired RGB565 blending and rolling feedback stencil kernels,
+removes the per-pixel scene decision from field loops, and reuses doubled
+state pixels/rows. O2/O3 sanitizer tests compare all byte outputs against the
+references, including feedback torus sizes 1/2/3, multiple dimensions/phases,
+and 2,048 RGB565 sample pairs across all 256 input blend weights (weights
+above 16 clamp consistently).
+
+The second iteration performs its final-tile fingerprint once per scene
+window. Its FRI timing therefore excludes the former per-frame fingerprint
+cost. Warmup frames also yield before the first measured interval, making
+all captured FRI samples include the scheduler yield. Do not pool FRI between
+iterations or attribute all inter-iteration FPS change to computation alone.
+Within the second image, every mode has identical observer boundaries.
+
+The first O2 cohort measured large-case medians: reference/packed blending
+619/470 us, reference/rolling feedback 2,532/1,738 us, scalar/word-parallel
+Life 5,965/292 us. Their paired final fingerprints match. Plasma generic
+fast/wire generation is still 515 us versus 472 us for the specialized
+reference: retain the specialized mathematical reference where wire output
+is not needed. Repeated physical qualification is in progress.

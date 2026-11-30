@@ -347,7 +347,7 @@ FrameTimes renderFrame(vl::Scene scene, bool pipeline, const vl::DemoState *stat
     const int64_t presented = esp_timer_get_time();
     result.present_us = previous_present ? static_cast<uint32_t>(presented - previous_present) : 0;
     previous_present = presented;
-    result.checksum = vl::checksum32(buffers[g_tile_count > 1 ? ((kHeight - g_rows) / g_rows & 1) : 0], kWidth * g_rows * sizeof(uint16_t));
+    // Inspect one final tile per measured window, outside all frame/cadence samples.
     return result;
 }
 
@@ -631,7 +631,7 @@ void runSceneSweep() {
                     break;
                 }
                 vl::resetDemoState(&state, kKernelSeed + static_cast<uint32_t>(rep));
-                for (int w = 0; w < 3; ++w) renderFrame(scene, pipeline, &state, static_cast<uint32_t>(w), g_tiles);
+                for (int w = 0; w < 3; ++w) { renderFrame(scene, pipeline, &state, static_cast<uint32_t>(w), g_tiles); delay(1); }
                 FrameTimes t;
                 for (size_t i = 0; i < kFrameSamples; ++i) {
                     t = renderFrame(scene, pipeline, &state, static_cast<uint32_t>(i + rep * 17), g_tiles);
@@ -641,6 +641,7 @@ void runSceneSweep() {
                     cadence[i] = t.present_us;
                     delay(1);
                 }
+                t.checksum=vl::checksum32(g_tiles[((kHeight-g_rows)/g_rows)&1],kWidth*g_rows*2);
                 const Stats st = summarize(total, kFrameSamples);
                 const Stats sc = summarize(compute, kFrameSamples);
                 const Stats sw = summarize(wait, kFrameSamples);
@@ -867,36 +868,55 @@ void runStress(uint32_t seconds) {
 }
 
 void runOptimizationKernels() {
-    Serial.println("BEGIN,OPT");
-    printMode();
+    Serial.println("BEGIN,OPT"); printMode();
     uint32_t samples[256];
     uint8_t *a = static_cast<uint8_t *>(heap_caps_malloc(1536, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
     uint8_t *b = static_cast<uint8_t *>(heap_caps_malloc(1536, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
-    if (!a || !b) { if(a) heap_caps_free(a); if(b) heap_caps_free(b); Serial.println("ERROR,OPT,alloc"); return; }
+    uint16_t *colors_a = static_cast<uint16_t *>(heap_caps_malloc(10240,MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
+    uint16_t *colors_b = static_cast<uint16_t *>(heap_caps_malloc(10240,MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
+    uint8_t *fa=static_cast<uint8_t *>(heap_caps_malloc(12288,MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
+    uint8_t *fb=static_cast<uint8_t *>(heap_caps_malloc(12288,MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
+    if(!a || !b || !colors_a || !colors_b || !fa || !fb || g_tile_count<2) {
+        if(a) heap_caps_free(a); if(b) heap_caps_free(b);
+        if(colors_a) heap_caps_free(colors_a); if(colors_b) heap_caps_free(colors_b);
+        if(fa) heap_caps_free(fa); if(fb) heap_caps_free(fb);
+        Serial.println("ERROR,OPT,alloc"); return;
+    }
+    for(int i=0;i<5120;++i) { colors_a[i]=static_cast<uint16_t>(i*7919); colors_b[i]=static_cast<uint16_t>(i*4153+12345); }
+    vl::blend565(colors_a,colors_b,g_tiles[0],5120,7);
+    vl::blendPacked565(colors_a,colors_b,g_tiles[1],5120,7);
+    if(memcmp(g_tiles[0],g_tiles[1],10240)) { Serial.println("ERROR,OPT,blend_mismatch"); }
+    const char *names[]={"rgb565-reference","rgb565-fast","rgb565-wire","cellular-packed-matched","cellular-bits","blend-reference","blend-packed","feedback-reference","feedback-rolling"};
     for (int size=0; size<2; ++size) {
-        const int rows = size ? 16 : 4;
-        const int cw = size ? 128 : 64, ch = size ? 96 : 48;
-        const int bytes = cw*ch/8;
-        for(int kernel=0; kernel<4; ++kernel) for(int rep=0; rep<3; ++rep) {
+        const int rows = size ? 16 : 4, pixels=kWidth*rows;
+        const int cw = size ? 128 : 64, ch = size ? 96 : 48, bytes=cw*ch/8;
+        for(int kernel=0; kernel<9; ++kernel) for(int rep=0; rep<3; ++rep) {
             for(int i=0;i<bytes;++i) a[i] = static_cast<uint8_t>(i*37+17);
-            const char *name = kernel==0 ? "rgb565-fast" : kernel==1 ? "rgb565-wire" : kernel==2 ? "cellular-packed-matched" : "cellular-bits";
-            for(int warm=0;warm<3;++warm) {
-                if(kernel<2) vl::renderFast(g_tiles[0],0,0,kWidth,rows,vl::Scene::Plasma,nullptr,warm,kernel==1);
-                else if(kernel==2) vl::lifePackedStep(a,b,cw,ch);
-                else vl::lifeBitsStep(a,b,cw,ch);
-            }
+            for(int i=0;i<cw*ch;++i) fa[i]=static_cast<uint8_t>(i*73+i/cw*37);
+            auto step = [&](int phase, bool advance) {
+                if(kernel==0) vl::renderLutQ15(g_tiles[0],0,0,kWidth,rows,phase);
+                else if(kernel<3) vl::renderFast(g_tiles[0],0,0,kWidth,rows,vl::Scene::Plasma,nullptr,phase,kernel==2);
+                else if(kernel<5) {
+                    if(kernel==3) vl::lifePackedStep(a,b,cw,ch); else vl::lifeBitsStep(a,b,cw,ch);
+                    if(advance) {uint8_t *t=a;a=b;b=t;}
+                } else if(kernel==5) vl::blend565(colors_a,colors_b,g_tiles[0],pixels,7);
+                else if(kernel==6) vl::blendPacked565(colors_a,colors_b,g_tiles[0],pixels,7);
+                else {
+                    if(kernel==7) vl::feedbackStep(fa,fb,cw,ch,phase);
+                    else vl::feedbackFastStep(fa,fb,cw,ch,phase);
+                    if(advance) { uint8_t *t=fa;fa=fb;fb=t; }
+                }
+            };
+            for(int warm=0;warm<3;++warm) step(warm,false);
             for(int i=0;i<256;++i) {
-                int64_t start=esp_timer_get_time();
-                if(kernel<2) vl::renderFast(g_tiles[0],0,0,kWidth,rows,vl::Scene::Plasma,nullptr,i,kernel==1);
-                else { if(kernel==2) vl::lifePackedStep(a,b,cw,ch); else vl::lifeBitsStep(a,b,cw,ch); uint8_t *t=a;a=b;b=t; }
-                samples[i]=static_cast<uint32_t>(esp_timer_get_time()-start);
-                delay(1);
+                int64_t start=esp_timer_get_time(); step(i,true);
+                samples[i]=static_cast<uint32_t>(esp_timer_get_time()-start); delay(1);
             }
-            printRaw("KR",name,size,0,rep,samples,256);
-            Serial.printf("OPT_HASH,%s,%d,%d,%08lx\n",name,size,rep,vl::checksum32(kernel<2 ? static_cast<void *>(g_tiles[0]) : static_cast<void *>(a), kernel<2 ? kWidth*rows*2 : bytes));
+            printRaw("KR",names[kernel],size,0,rep,samples,256);
+            Serial.printf("OPT_HASH,%s,%d,%d,%08lx\n",names[kernel],size,rep,vl::checksum32(kernel>=7 ? static_cast<void *>(fa) : kernel==3 || kernel==4 ? static_cast<void *>(a) : static_cast<void *>(g_tiles[0]),kernel>=7 ? cw*ch : kernel==3 || kernel==4 ? bytes : pixels*2));
         }
     }
-    heap_caps_free(a);heap_caps_free(b);
+    heap_caps_free(a);heap_caps_free(b);heap_caps_free(colors_a);heap_caps_free(colors_b);heap_caps_free(fa);heap_caps_free(fb);
     Serial.println("END,OPT");
 }
 
@@ -939,6 +959,14 @@ void runSelfTest() {
         memcpy(bits_a,bits_b,16);
     }
     if(g_tile_count<2) fast_ok=false;
+    uint8_t feedback_input[64],feedback_ref[64],feedback_fast[64];
+    for(int i=0;i<64;++i) feedback_input[i]=static_cast<uint8_t>(i*73+17);
+    for(int step=0;step<20;++step) {
+        vl::feedbackStep(feedback_input,feedback_ref,8,8,step*7919U);
+        vl::feedbackFastStep(feedback_input,feedback_fast,8,8,step*7919U);
+        if(memcmp(feedback_ref,feedback_fast,64)) fast_ok=false;
+        memcpy(feedback_input,feedback_ref,64);
+    }
     for (vl::Scene scene : {vl::Scene::Plasma,vl::Scene::Interference,vl::Scene::Cellular,vl::Scene::Feedback}) {
         if(g_tile_count<2) break;
         vl::DemoState state{};

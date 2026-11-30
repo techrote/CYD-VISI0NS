@@ -39,9 +39,12 @@ void expandIndexed(const uint8_t *src, uint16_t *dst, size_t pixels);
 void expandPacked4(const uint8_t *src, uint16_t *dst, size_t pixels);
 void blend565(const uint16_t *a, const uint16_t *b, uint16_t *dst,
               size_t pixels, uint8_t weight_0_to_16);
+void blendPacked565(const uint16_t *a, const uint16_t *b, uint16_t *dst,
+                    size_t pixels, uint8_t weight_0_to_16);
 void lifeByteStep(const uint8_t *src, uint8_t *dst, int w, int h);
 void lifePackedStep(const uint8_t *src, uint8_t *dst, int w, int h);
 void feedbackStep(const uint8_t *src, uint8_t *dst, int w, int h, uint32_t phase);
+void feedbackFastStep(const uint8_t *src, uint8_t *dst, int w, int h, uint32_t phase);
 void oscillatorFloat(int16_t *dst, size_t n, uint32_t phase);
 void oscillatorQ15(int16_t *dst, size_t n, uint32_t phase);
 uint32_t checksum32(const void *data, size_t bytes);

@@ -212,7 +212,8 @@ void advanceDemoState(DemoState *state, Scene scene) {
         state->cell_a = state->cell_b;
         state->cell_b = tmp;
     } else if (scene == Scene::Feedback && state->feedback_a && state->feedback_b) {
-        feedbackStep(state->feedback_a, state->feedback_b, kFeedbackW, kFeedbackH, state->frame);
+        if(g_fast_simulation) feedbackFastStep(state->feedback_a, state->feedback_b, kFeedbackW, kFeedbackH, state->frame);
+        else feedbackStep(state->feedback_a, state->feedback_b, kFeedbackW, kFeedbackH, state->frame);
         uint8_t *tmp = state->feedback_a;
         state->feedback_a = state->feedback_b;
         state->feedback_b = tmp;
@@ -299,28 +300,43 @@ void renderFast(uint16_t *dst, int x, int y, int w, int h, Scene scene,
         uint16_t *out = dst + row * w;
         const int yy = y + row;
         if (scene == Scene::Cellular || scene == Scene::Feedback) {
+            if ((yy & 1) && row > 0) { memcpy(out, out - w, w * sizeof(uint16_t)); continue; }
             const uint8_t *field = scene == Scene::Cellular
                 ? state->cell_a + (yy >> 1) * 20
                 : state->feedback_a + (yy >> 1) * 160;
-            for (int col = 0; col < w; ++col) {
-                const int cx = (x + col) >> 1;
-                const uint8_t index = scene == Scene::Cellular
-                    ? (((field[cx >> 3] >> (cx & 7)) & 1U) ? 220 : 3)
-                    : field[cx];
-                out[col] = palette[index];
+            int col = 0;
+            if(scene == Scene::Cellular) {
+                while(col < w) {
+                    const int cx = (x + col) >> 1;
+                    const uint16_t color = palette[((field[cx >> 3] >> (cx & 7)) & 1U) ? 220 : 3];
+                    out[col] = color;
+                    if(((x+col)&1)==0 && col+1<w) out[++col] = color;
+                    ++col;
+                }
+            } else {
+                while(col < w) {
+                    const uint16_t color = palette[field[(x+col)>>1]];
+                    out[col] = color;
+                    if(((x+col)&1)==0 && col+1<w) out[++col] = color;
+                    ++col;
+                }
             }
         } else {
             const int py = (yy + phase) & 255;
             const int sy = g_sin_q15[py];
-            const int offset = scene == Scene::Plasma ? int(phase * 3U) : -int(phase * 2U);
-            for (int col = 0; col < w; ++col) {
-                const int px = (x + col + offset) & 255;
-                int value;
-                if (scene == Scene::Plasma)
-                    value = 128 + ((int(g_sin_q15[px]) + sy + int(g_sin_q15[(px + py) >> 1])) >> 10);
-                else
-                    value = 128 + ((int(g_sin_q15[px]) + sy + (int(g_sin_q15[(px * 3 + py * 5 + phase) & 255]) >> 1)) >> 9);
-                out[col] = palette[static_cast<uint8_t>(value)];
+            if(scene == Scene::Plasma) {
+                uint8_t px = static_cast<uint8_t>(x + phase * 3U);
+                for(int col=0;col<w;++col,++px) {
+                    const int value = 128 + ((int(g_sin_q15[px]) + sy + int(g_sin_q15[(int(px)+py)>>1])) >> 10);
+                    out[col] = palette[static_cast<uint8_t>(value)];
+                }
+            } else {
+                uint8_t px = static_cast<uint8_t>(x - phase * 2U);
+                uint8_t diag = static_cast<uint8_t>(px * 3 + py * 5 + phase);
+                for(int col=0;col<w;++col,++px,diag=static_cast<uint8_t>(diag+3)) {
+                    const int value = 128 + ((int(g_sin_q15[px]) + sy + (int(g_sin_q15[diag]) >> 1)) >> 9);
+                    out[col] = palette[static_cast<uint8_t>(value)];
+                }
             }
         }
     }
@@ -348,6 +364,18 @@ void blend565(const uint16_t *a, const uint16_t *b, uint16_t *dst,
         const uint32_t g = ((((ca >> 5) & 63U) * wa + ((cb >> 5) & 63U) * wb) >> 4) & 63U;
         const uint32_t blue = (( (ca & 31U) * wa + (cb & 31U) * wb) >> 4) & 31U;
         dst[i] = static_cast<uint16_t>((r << 11) | (g << 5) | blue);
+    }
+}
+
+void blendPacked565(const uint16_t *a, const uint16_t *b, uint16_t *dst,
+                    size_t pixels, uint8_t weight_0_to_16) {
+    const uint32_t wb = weight_0_to_16 > 16 ? 16 : weight_0_to_16;
+    const uint32_t wa = 16U - wb;
+    for(size_t i=0;i<pixels;++i) {
+        const uint32_t ca=a[i], cb=b[i];
+        const uint32_t rb=(((ca&0xf81fU)*wa+(cb&0xf81fU)*wb)>>4)&0xf81fU;
+        const uint32_t g=(((ca&0x07e0U)*wa+(cb&0x07e0U)*wb)>>4)&0x07e0U;
+        dst[i]=static_cast<uint16_t>(rb|g);
     }
 }
 
@@ -401,6 +429,34 @@ void feedbackStep(const uint8_t *src, uint8_t *dst, int w, int h, uint32_t phase
             if (((static_cast<uint32_t>(x * 17 + y * 31) + phase * 13U) & 4095U) < 5U) value += 128;
             dst[y * w + x] = sat8(value - 1);
         }
+    }
+}
+
+void feedbackFastStep(const uint8_t *src, uint8_t *dst, int w, int h, uint32_t phase) {
+    if(w<3) { feedbackStep(src,dst,w,h,phase); return; }
+    for(int y=0;y<h;++y) {
+        const uint8_t *up=src+(y==0 ? h-1 : y-1)*w;
+        const uint8_t *mid=src+y*w;
+        const uint8_t *down=src+(y+1==h ? 0 : y+1)*w;
+        uint8_t *out=dst+y*w;
+        auto edge = [&](int x,int left,int right) {
+            const int sum=mid[x]*4+up[x]+down[x]+mid[left]+mid[right];
+            int value=(sum>>3)-1;
+            if(((static_cast<uint32_t>(x*17+y*31)+phase*13U)&4095U)<5U) value+=128;
+            out[x]=sat8(value);
+        };
+        edge(0,w-1,1);
+        uint32_t noise=static_cast<uint32_t>(y*31+17)+phase*13U;
+        int left=mid[0],center=mid[1];
+        for(int x=1;x<w-1;++x,noise+=17U) {
+            const int right=mid[x+1];
+            const int sum=center*4+up[x]+down[x]+left+right;
+            int value=(sum>>3)-1;
+            if((noise&4095U)<5U) value+=128;
+            out[x]=sat8(value);
+            left=center;center=right;
+        }
+        edge(w-1,w-2,0);
     }
 }
 

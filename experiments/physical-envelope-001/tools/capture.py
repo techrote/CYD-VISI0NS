@@ -74,7 +74,9 @@ def main():
                 marker = 'MEMORY' if name == 'MEM' else name
                 done = lambda s, m=marker: s == 'END,' + m
             read_until(done, a.timeout)
-            expected = {'KERNELS': ('KR,', 66), 'OPT': ('KR,', 24), 'SCENES': ('FR,', 24), 'CORES': ('COR,', 6), 'PARTIAL': ('PRAW,', 6), 'SCROLL': ('SCR,', 1)}
+            expected = {'KERNELS': ('KR,', 66), 'OPT': ('KR,', 54), 'SCENES': ('FR,', 24), 'CORES': ('COR,', 6), 'PARTIAL': ('PRAW,', 6), 'SCROLL': ('SCR,', 1)}
+            if name == 'OPT' and not any(s.startswith('KR,rgb565-reference,') for s in records):
+                expected['OPT'] = ('KR,', 24)  # Pinned first optimization image.
             if name in expected:
                 prefix, count = expected[name]
                 actual = sum(s.startswith(prefix) for s in records)
@@ -83,6 +85,18 @@ def main():
                 cells = line.split(',')
                 if cells[0] in RAW_TAGS and len(cells) != 6 + int(cells[5]):
                     raise RuntimeError('Truncated raw sample record')
+            if name == 'OPT':
+                hashes = {}
+                for line in records:
+                    parts = line.split(',')
+                    if parts[0] == 'OPT_HASH': hashes[(parts[1], parts[2], parts[3])] = parts[4]
+                pairs = [('rgb565-reference', 'rgb565-fast'), ('cellular-packed-matched', 'cellular-bits'), ('blend-reference', 'blend-packed'), ('feedback-reference', 'feedback-rolling')]
+                for reference, optimized in pairs:
+                    if not any(key[0] == reference for key in hashes): continue
+                    for size in ('0','1'):
+                        for rep in ('0','1','2'):
+                            if hashes.get((reference,size,rep)) != hashes.get((optimized,size,rep)):
+                                raise RuntimeError(f'Physical output mismatch: {reference}/{optimized} size {size} rep {rep}')
             receipt['completed'].append(command); save()
             print('Completed:', command, flush=True)
         send('STOP'); read_until(lambda s: s == 'OK,STOP,idle', 10)

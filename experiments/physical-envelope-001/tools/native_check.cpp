@@ -23,9 +23,25 @@ int main() {
         for (int i=0;i<512;++i) { int e=std::abs(int(f[i])-int(q[i])); if(e>max_error) max_error=e; }
     }
     assert(max_error<=4);
+    for(int width : {1,2,3,64,128,160}) for(int height : {1,2,48,120}) {
+        std::vector<uint8_t> src(width*height),ref(src.size()),fast(src.size());
+        for(size_t i=0;i<src.size();++i) src[i]=static_cast<uint8_t>(i*73+i/width*37);
+        for(unsigned phase=0;phase<32;++phase) {
+            vl::feedbackStep(src.data(),ref.data(),width,height,phase*7919U);
+            vl::feedbackFastStep(src.data(),fast.data(),width,height,phase*7919U);
+            assert(ref==fast); src=ref;
+        }
+    }
     uint16_t a[]={0xf800,0x07e0,0x001f,0xffff}, b[]={0,0,0,0}, o[4];
     vl::blend565(a,b,o,4,0); assert(!memcmp(a,o,sizeof(a)));
     vl::blend565(a,b,o,4,16); assert(!memcmp(b,o,sizeof(b)));
+    std::vector<uint16_t> ba(2048),bb(2048),br(2048),bf(2048);
+    for(int i=0;i<2048;++i) { ba[i]=static_cast<uint16_t>(i*7919); bb[i]=static_cast<uint16_t>(i*4153+12345); }
+    for(int weight=0;weight<256;++weight) {
+        vl::blend565(ba.data(),bb.data(),br.data(),ba.size(),weight);
+        vl::blendPacked565(ba.data(),bb.data(),bf.data(),ba.size(),weight);
+        assert(br==bf);
+    }
     for (auto scene : {vl::Scene::Plasma,vl::Scene::Interference,vl::Scene::Cellular,vl::Scene::Feedback}) {
         vl::DemoState state{}; assert(vl::allocateDemoState(&state,scene));
         std::vector<uint16_t> image(320*240);
