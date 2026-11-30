@@ -1464,6 +1464,7 @@ void runMaskStress(uint32_t seconds) {
 }
 
 
+#ifdef VLAB_OILSLICK
 bool ensureOilPlanes(int layers) {
     if (!(layers == 1 || layers == 2 || layers == 4)) return false;
     if (g_mask_layers == layers) return true;
@@ -1503,7 +1504,7 @@ OilFrameTimes renderOilFrame(int layers, uint32_t frame, bool regenerate=true) {
         if(pending) { t=esp_timer_get_time(); lcd.waitDMA();
             out.lcd_wait_us+=static_cast<uint32_t>(esp_timer_get_time()-t); }
         t=esp_timer_get_time();
-        lcd.pushImageDMA(0,y,kWidth,g_rows,reinterpret_cast<const lgfx::swap565_t *>(tile));
+        lcd.pushImageDMA(0,y,kWidth,g_rows,tile);
         out.lcd_wait_us+=static_cast<uint32_t>(esp_timer_get_time()-t);
         pending=true;
     }
@@ -1513,43 +1514,69 @@ OilFrameTimes renderOilFrame(int layers, uint32_t frame, bool regenerate=true) {
     out.total_us=static_cast<uint32_t>(esp_timer_get_time()-begin);
     return out;
 }
+uint16_t oilOracleOp(uint16_t p, int layer) {
+    unsigned r=p>>11, g=(p>>5)&63U, b=p&31U;
+    switch(layer) {
+        case 0: return static_cast<uint16_t>((std::min(r+2U,31U)<<11) |
+                    (std::min(g+10U,63U)<<5) | std::min(b+5U,31U));
+        case 1: return static_cast<uint16_t>((b<<11) | ((r*2U)<<5) | (g/2U));
+        case 2: return p^0x8010U;
+        default: return static_cast<uint16_t>(((r*3U/4U)<<11) | ((g*3U/4U)<<5) | (b*3U/4U));
+    }
+}
 void runOilCheck() {
     Serial.println("BEGIN,OILCHECK");
+    Serial.printf("OILCHECK_CONTEXT,width=320,height=240,rows=%d,mode=%d,layers=1:2:4,phases=0:1:17:255,oracle=independent_pixel_ops\n",g_rows,g_mode);
     bool okay=true; uint32_t checked=0;
     for(int layers:{1,2,4}) {
         if(!ensureOilPlanes(layers)) { Serial.println("ERROR,OILCHECK,allocation"); Serial.println("END,OILCHECK"); return; }
         for(uint32_t frame:{0U,1U,17U,255U}) {
             vl::fillOilPlanes(g_mask_planes,layers,frame);
-            // Independent full-frame reference is evaluated pixel-by-pixel from a full native base.
+            uint32_t hash=2166136261U;
+            // The reference generates base pixels individually and applies an independent
+            // operator implementation; production generates and applies an entire tile.
             for(int y=0;y<kHeight;y+=g_rows) {
-                vl::renderOilBase(g_tiles[0],0,y,kWidth,g_rows,frame);
-                memcpy(g_tiles[1],g_tiles[0],kWidth*g_rows*sizeof(uint16_t));
-                vl::applyOilPlanes(g_tiles[0],g_mask_read,(size_t)y*kWidth,(size_t)g_rows*kWidth,layers);
-                // Tiled production path.
+                for(int i=0;i<kWidth*g_rows;++i) {
+                    uint16_t p;
+                    vl::renderOilBase(&p,i%kWidth,y+i/kWidth,1,1,frame);
+                    const size_t bit=static_cast<size_t>(y)*kWidth+i;
+                    for(int l=0;l<layers;++l)
+                        if((g_mask_read[l][bit>>3]>>(bit&7U))&1U) p=oilOracleOp(p,l);
+                    g_tiles[0][i]=p;
+                }
                 renderOilTile(g_tiles[1],y,g_rows,frame,layers,false);
                 if(memcmp(g_tiles[0],g_tiles[1],kWidth*g_rows*sizeof(uint16_t))) okay=false;
+                for(int i=0;i<kWidth*g_rows;++i) {
+                    const uint16_t p=g_tiles[1][i];
+                    hash=(hash^(p&255U))*16777619U; hash=(hash^(p>>8))*16777619U;
+                }
                 checked+=kWidth*g_rows;
             }
+            Serial.printf("OIL_CHECK_HASH,%d,%lu,%08lx\n",layers,(unsigned long)frame,(unsigned long)hash);
         }
         releaseMaskPlanes(); g_oil_mask_frame=UINT32_MAX;
     }
     const bool heap_ok=heap_caps_check_integrity_all(true);
-    Serial.printf("OILCHECK_RESULT,%s,pixels=%lu,scope=full_frame_vs_tiled,heap_ok=%u\n",
+    Serial.printf("OILCHECK_RESULT,%s,pixels=%lu,scope=independent_operator_oracle_and_tile_partitions,heap_ok=%u\n",
                   okay&&heap_ok?"PASS":"FAIL",(unsigned long)checked,heap_ok);
     Serial.println("END,OILCHECK");
 }
 void runOilFrames() {
     Serial.println("BEGIN,OILFRAMES");
-    Serial.printf("OIL_CONTEXT,width=320,height=240,plane_bytes=%u,layers=1:2:4,rows=%d,mode=%d,samples=%d,repetitions=%d,mask_policies=regenerated:persistent,timing=base|mask|apply|submit_wait|total\n",
+    const uint32_t free_before=heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
+    const uint32_t largest_before=heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
+    Serial.printf("OIL_CONTEXT,width=320,height=240,plane_bytes=%u,layers=1:2:4,rows=%d,mode=%d,samples=%d,repetitions=%d,mask_policies=regenerated:persistent,timing=base|mask|apply|submit_wait|total|interval,warmups=3,interval_scope=completion_including_yield,worker=0,output=native_rgb565,strategy=pingpong\n",
                   (unsigned)vl::kOilPlaneBytes,g_rows,g_mode,kFrameSamples,kKernelReps);
-    uint32_t total[kFrameSamples],basev[kFrameSamples],maskv[kFrameSamples],applyv[kFrameSamples],waitv[kFrameSamples];
+    uint32_t total[kFrameSamples],basev[kFrameSamples],maskv[kFrameSamples],applyv[kFrameSamples],waitv[kFrameSamples],interval[kFrameSamples];
     for(int layers:{1,2,4}) {
         if(!ensureOilPlanes(layers)) { Serial.println("ERROR,OILFRAMES,allocation"); break; }
         for(int persistent=0;persistent<2;++persistent) for(int rep=0;rep<kKernelReps;++rep) {
             g_oil_mask_frame=UINT32_MAX;
             for(int warm=0;warm<3;++warm) renderOilFrame(layers,(uint32_t)warm,persistent==0);
+            int64_t previous=esp_timer_get_time(); delay(1);
             for(int i=0;i<kFrameSamples;++i) {
                 const OilFrameTimes t=renderOilFrame(layers,(uint32_t)(17+i+rep*43),persistent==0);
+                const int64_t now=esp_timer_get_time(); interval[i]=static_cast<uint32_t>(now-previous); previous=now;
                 total[i]=t.total_us;basev[i]=t.base_us;maskv[i]=t.mask_us;applyv[i]=t.apply_us;waitv[i]=t.lcd_wait_us;delay(1);
             }
             const char* policy=persistent?"persistent":"regenerated";
@@ -1558,23 +1585,26 @@ void runOilFrames() {
             printRaw("OFM",policy,layers,0,rep,maskv,kFrameSamples);
             printRaw("OFA",policy,layers,0,rep,applyv,kFrameSamples);
             printRaw("OFW",policy,layers,0,rep,waitv,kFrameSamples);
-            uint32_t h=2166136261U;for(int i=0;i<g_rows*kWidth;++i){h=(h^(g_tiles[0][i]&255U))*16777619U;h=(h^(g_tiles[0][i]>>8))*16777619U;}
+            printRaw("OFI",policy,layers,0,rep,interval,kFrameSamples);
+            const uint16_t *last=g_tiles[((kHeight/g_rows)-1)&1];
+            uint32_t h=2166136261U;for(int i=0;i<g_rows*kWidth;++i){h=(h^(last[i]&255U))*16777619U;h=(h^(last[i]>>8))*16777619U;}
             Serial.printf("OIL_FRAME_HASH,%s,%d,0,%d,%08lx\n",policy,layers,rep,(unsigned long)h);
         }
     }
     releaseMaskPlanes(); g_oil_mask_frame=UINT32_MAX;
-    Serial.printf("OIL_HEAP,integrity=%u,free=%lu,largest=%lu,min_free=%lu\n",heap_caps_check_integrity_all(true),
+    Serial.printf("OIL_HEAP,integrity=%u,free=%lu,largest=%lu,min_free=%lu,free_before=%lu,largest_before=%lu\n",heap_caps_check_integrity_all(true),
                   (unsigned long)heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT),
                   (unsigned long)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT),
-                  (unsigned long)heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT));
+                  (unsigned long)heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT),
+                  (unsigned long)free_before,(unsigned long)largest_before);
     Serial.println("END,OILFRAMES");
 }
 void runOilStress(uint32_t seconds) {
     if(!seconds) seconds=240; seconds=std::min(seconds,7200U);
-    Serial.printf("BEGIN,OILSTRESS,seconds=%lu,layers=4\n",static_cast<unsigned long>(seconds));
-    if(!ensureOilPlanes(4)) { Serial.println("ERROR,OILSTRESS,allocation"); Serial.println("END,OILSTRESS"); return; }
+    Serial.printf("BEGIN,OILSTRESS,seconds=%lu,layers=4,mode=%d,rows=%d\n",static_cast<unsigned long>(seconds),g_mode,g_rows);
     const uint32_t before=heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
     const uint32_t before_largest=heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
+    if(!ensureOilPlanes(4)) { Serial.println("ERROR,OILSTRESS,allocation"); Serial.println("END,OILSTRESS"); return; }
     const int64_t start=esp_timer_get_time(); uint32_t frames=0; bool stopped=false;
     while(static_cast<uint64_t>(esp_timer_get_time()-start)<static_cast<uint64_t>(seconds)*1000000ULL && !stopped) {
         renderOilFrame(4,frames++,true); delay(1);
@@ -1584,13 +1614,14 @@ void runOilStress(uint32_t seconds) {
     const uint32_t after=heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
     const uint32_t after_largest=heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
     const uint32_t min_free=heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
-    Serial.printf("OILSTRESS_END,frames=%lu,stopped=%u,heap_before=%lu,heap_after=%lu,largest_before=%lu,largest_after=%lu,min_free=%lu,heap_ok=%u\n",
-        static_cast<unsigned long>(frames),stopped,static_cast<unsigned long>(before),
+    Serial.printf("OILSTRESS_END,frames=%lu,elapsed_us=%llu,stopped=%u,heap_before=%lu,heap_after=%lu,largest_before=%lu,largest_after=%lu,min_free=%lu,heap_ok=%u\n",
+        static_cast<unsigned long>(frames),static_cast<unsigned long long>(esp_timer_get_time()-start),stopped,static_cast<unsigned long>(before),
         static_cast<unsigned long>(after),static_cast<unsigned long>(before_largest),
         static_cast<unsigned long>(after_largest),static_cast<unsigned long>(min_free),
         heap_caps_check_integrity_all(true));
     Serial.println("END,OILSTRESS");
 }
+#endif
 
 void runSnapshot(char *args) {
     while(*args==' ' || *args=='\t') ++args;
@@ -1614,18 +1645,25 @@ void runSnapshot(char *args) {
         char candidate[16]; snprintf(candidate,sizeof(candidate),"mask-%d",count);
         if(strcmp(name,candidate)==0) layers=count;
     }
+#ifdef VLAB_OILSLICK
     if(strcmp(name,"oil")==0) oil=true;
+#endif
     if(scene<0 && !layers && !oil) { Serial.println("ERROR,SNAP,unknown_effect"); return; }
     if(layers && !allocateMaskPlanes(layers)) return;
+#ifdef VLAB_OILSLICK
     if(oil && !ensureOilPlanes(4)) return;
+#endif
     const uint16_t probe[4]={0xf800,0x07e0,0x001f,0xffff};
     for(int i=0;i<4;++i) lcd.drawPixel(i,0,probe[i]);
     lcd.readRect(0,0,4,1,g_tiles[0]);
     for(int i=0;i<4;++i) if(g_tiles[0][i]!=probe[i] || lcd.readPixel(i,0)!=probe[i]) {
         releaseMaskPlanes(); Serial.println("ERROR,SNAP,lcd_rgb565_readback_probe_failed"); return;
     }
+#ifdef VLAB_OILSLICK
     if(oil) { g_oil_mask_frame=UINT32_MAX; renderOilFrame(4,frame,true); }
-    else if(layers) renderMaskFrame(layers,true,true,frame);
+    else
+#endif
+    if(layers) renderMaskFrame(layers,true,true,frame);
     else if(scene>=0 && scene<vl::kCompositeSceneCount) renderCompositeFrame(static_cast<vl::CompositeScene>(scene),2,true,frame);
     else { releaseMaskPlanes(); Serial.println("ERROR,SNAP,invalid_scene"); return; }
     lcd.waitDMA();
@@ -1659,7 +1697,9 @@ void printHelp() {
     Serial.println("NOTE,graphics-only,no radios,no audio,no overclocking,RGB565 320x240,ILI9341 SPI2 40MHz");
     Serial.println("COMPOSITING,COMPCHECK,COMPBLEND,COMPKERNELS,COMPOSITE,COMPSTRESS seconds");
     Serial.println("MASKS,MASKCHECK,MASKKERNELS,MASKFRAMES,MASKSTRESS seconds");
+#ifdef VLAB_OILSLICK
     Serial.println("OILSLICK,OILCHECK,OILFRAMES,OILSTRESS seconds,DEMO oil");
+#endif
     Serial.println("SNAPSHOT,SNAP composite-name|mask-1|mask-2|mask-4|mask-8|oil [frame_uint32]");
 }
 
@@ -1677,6 +1717,7 @@ void handleCommand(char *line) {
     }
     // Every measurement runs from idle with no retained demo allocation.
     g_live_enabled = false;
+    if(g_live_oil) { releaseMaskPlanes(); g_oil_mask_frame=UINT32_MAX; }
     g_live_oil = false;
     vl::releaseDemoState(&g_live_state);
     g_live_state_ready = false;
@@ -1714,9 +1755,17 @@ void handleCommand(char *line) {
     else if (strcasecmp(line,"MASKKERNELS")==0) runMaskKernels();
     else if (strcasecmp(line,"MASKFRAMES")==0) runMaskFrames();
     else if (strncasecmp(line,"MASKSTRESS",10)==0) runMaskStress(static_cast<uint32_t>(strtoul(line+10,nullptr,10)));
+#ifdef VLAB_OILSLICK
     else if (strcasecmp(line,"OILCHECK")==0) runOilCheck();
     else if (strcasecmp(line,"OILFRAMES")==0) runOilFrames();
-    else if (strncasecmp(line,"OILSTRESS",9)==0) runOilStress(static_cast<uint32_t>(strtoul(line+9,nullptr,10)));
+    else if (strncasecmp(line,"OILSTRESS",9)==0 && (line[9]=='\0' || line[9]==' ')) {
+        char *arg=line+9; while(*arg==' ') ++arg;
+        char *end=nullptr; const unsigned long seconds=*arg?strtoul(arg,&end,10):240;
+        if((*arg && (end==arg || *end)) || seconds<1 || seconds>7200)
+            Serial.println("ERROR,OILSTRESS,seconds_1_to_7200");
+        else runOilStress(static_cast<uint32_t>(seconds));
+    }
+#endif
     else if (strncasecmp(line,"SNAP ",5)==0) runSnapshot(line+5);
     else if (strcasecmp(line, "CORES") == 0) runCoreSweep();
     else if (strcasecmp(line, "SCROLL") == 0) runHardwareScroll();
@@ -1727,14 +1776,16 @@ void handleCommand(char *line) {
     } else if (strncasecmp(line, "DEMO", 4) == 0) {
         char *name = line + 4;
         while (*name == ' ' || *name == '\t') ++name;
+#ifdef VLAB_OILSLICK
         if (strcasecmp(name,"oil")==0) {
             if(ensureOilPlanes(4)) {
-                g_live_oil=true; g_live_enabled=true; g_live_frame=0; g_oil_mask_frame=UINT32_MAX;
+                g_live_oil=true; g_live_enabled=true; g_live_frame=1; g_oil_mask_frame=UINT32_MAX;
                 renderOilFrame(4,0,true);
                 Serial.println("OK,DEMO,oil");
             } else Serial.println("ERROR,DEMO,oil_allocation_failed");
             Serial.flush(); return;
         }
+#endif
         vl::Scene scene;
         if (vl::parseScene(name, &scene) && setLiveScene(scene)) {
             g_live_enabled = true;
@@ -1763,7 +1814,9 @@ void readCommands() {
 
 void liveDraw() {
     if (!g_live_enabled || !g_tile_count) { delay(1); return; }
+#ifdef VLAB_OILSLICK
     if (g_live_oil) { renderOilFrame(g_live_oil_layers,g_live_frame++,true); delay(1); return; }
+#endif
     if ((g_live_scene == vl::Scene::Cellular || g_live_scene == vl::Scene::Feedback) && !g_live_state_ready) {
         if (!setLiveScene(g_live_scene)) return;
     }

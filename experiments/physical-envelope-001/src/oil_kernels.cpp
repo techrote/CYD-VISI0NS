@@ -15,7 +15,7 @@ inline uint16_t oilOp(uint16_t p,unsigned op){
 }
 }
 void renderOilBase(uint16_t *dst,int x0,int y0,int width,int rows,uint32_t frame){
- if(!dst||width<=0||rows<=0)return;
+ if(!dst||x0<0||y0<0||width<=0||rows<=0||x0>kOilWidth||y0>kOilHeight||width>kOilWidth-x0||rows>kOilHeight-y0)return;
  for(int y=0;y<rows;++y)for(int x=0;x<width;++x){
   uint32_t X=(uint32_t)(x+x0),Y=(uint32_t)(y+y0);
   uint32_t warp=((X*3U+Y*5U+frame*2U)^((X*Y)>>4))+((mix((X>>3)+(Y>>3)*41U+frame/3U)>>27)&31U);
@@ -42,7 +42,9 @@ void fillOilPlanes(uint8_t *const planes[],int layers,uint32_t frame){
  }
 }
 void applyOilPlanes(uint16_t *pixels,const uint8_t *const planes[],size_t bit_offset,size_t count,int layers){
- if(!pixels||!planes||!(layers==1||layers==2||layers==4)||count>static_cast<size_t>(kOilWidth)*kOilHeight-bit_offset)return;
+ constexpr size_t frame_pixels=static_cast<size_t>(kOilWidth)*kOilHeight;
+ if(!pixels||!planes||!(layers==1||layers==2||layers==4)||bit_offset>frame_pixels||count>frame_pixels-bit_offset)return;
+ for(int l=0;l<layers;++l)if(!planes[l])return;
  for(size_t i=0;i<count;++i){uint16_t p=pixels[i];size_t bit=bit_offset+i;for(int l=0;l<layers;++l)if(planes[l]&&(planes[l][bit>>3]&(1U<<(bit&7U))))p=oilOp(p,(unsigned)l);pixels[i]=p;}
 }
 }
