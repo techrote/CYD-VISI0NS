@@ -31,8 +31,6 @@ void fillOilPlanes(uint8_t *const planes[],int layers,uint32_t frame){
  for(int l=0;l<layers;++l)if(!planes[l])return;
  for(int l=0;l<layers;++l)for(size_t i=0;i<kMaskFrameBytes;++i)planes[l][i]=0;
  for(unsigned y=0;y<240U;++y)for(unsigned x=0;x<320U;++x){
-  uint32_t a=x*5U+y*3U+frame*(3U+(unsigned)l);
-  (void)a;
   for(int l=0;l<layers;++l){
    uint32_t q=x*(3U+l*2U)+y*(5U+l*4U)+frame*(2U+l*3U);
    q += ((x*y)>>(5U+(l&1))) + ((mix((x>>4)+(y>>4)*23U+frame/5U+l*97U)>>26)&63U);
