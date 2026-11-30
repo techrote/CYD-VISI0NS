@@ -97,6 +97,13 @@ bool parseCommand(std::string_view text,Command& output,const char*& error) {
   }else if(name=="transport"&&arguments==1) {
     if(tokens[first+1]!="window"&&tokens[first+1]!="stream")return false;
     command.kind=CommandKind::Transport;command.value=tokens[first+1]=="stream";
+  }else if(name=="model"&&arguments==1) {
+    const auto model=tokens[first+1];
+    if(model!="default"&&model!="q15"&&model!="float"&&model!="first-order"&&model!="maccormack")return false;
+    // Preserve explicit aliases so the target can reject a model belonging to
+    // a different specimen instead of silently treating it as the default.
+    command.kind=CommandKind::Model;
+    command.value=model=="float"?1:model=="first-order"?2:model=="q15"?3:model=="maccormack"?4:0;
   }else return false;
   output=command;error="";return true;
 }

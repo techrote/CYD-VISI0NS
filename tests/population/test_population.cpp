@@ -361,7 +361,7 @@ int main(int argc, char** argv) {
     else if (argc != 1) throw std::runtime_error("Usage: population_tests [--gallery EXISTING_DIRECTORY]");
     testChemistry(); testHighPrecisionChemistry(); testRollingFloatChemistry(); testMorphogenRaster(); testMorphogenSeedPrecision(); testComputePartitions(); testRawRowKernels(); testPackedCellular(); testSineApproximation(); testTrailDiffusion();
     size_t count = 0; const SceneInfo* info = populationSceneInfo(count);
-    require(count == 12, "Unexpected population count");
+    require(count == 13, "Unexpected population count");
     std::set<std::string> ids;
     for (size_t i = 0; i < count; ++i) {
       require(ids.insert(info[i].id).second, "Duplicate scene ID");
@@ -369,7 +369,7 @@ int main(int argc, char** argv) {
     }
     for (unsigned preset = 0; preset < 3; ++preset) testScene(population::MorphogenIndex, preset, gallery, true);
     require(createPopulationScene(count) == nullptr, "Out-of-range factory accepted");
-    std::cout << "Population qualification: PASS (36 presets plus 3 FP32 variants, replay, bounds, spans, admission, parameter corners, Q12 bounds, packed-byte oracle, trail-diffusion oracle, sine tolerance)\n";
+    std::cout << "Population qualification: PASS (39 presets plus 3 FP32 variants, replay, bounds, spans, admission, parameter corners, Q12 bounds, packed-byte oracle, trail-diffusion oracle, sine tolerance)\n";
     return 0;
   } catch (const std::exception& error) { std::cerr << "FAIL: " << error.what() << '\n'; return 1; }
 }

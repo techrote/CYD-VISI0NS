@@ -32,6 +32,7 @@ uint16_t* strips[2]={nullptr,nullptr};
 constexpr unsigned kMaxRows=16,kBenchMax=128;
 size_t arena_capacity=0;
 bool ready=false,parallel=false,touch_ready=false,cpu_sampler=false;
+const char* failure_reason="";
 bool stream_transport=false,damage_enabled=false,compute_enabled=false;
 unsigned cap_fps=30;
 uint64_t previous_loop_us=0,accumulator_us=0,last_present_us=0,last_touch_us=0;
@@ -69,7 +70,7 @@ board::CpuTicks bench_cpu_begin{},bench_cpu_end{};
 uint32_t heapFree(){return heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);}
 uint32_t heapLargest(){return heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);}
 void fail(const char* reason) {
-  ready=false;lcd.fillScreen(TFT_BLACK);lcd.setTextColor(TFT_ORANGE);lcd.setCursor(8,20);lcd.setTextSize(1);
+  ready=false;failure_reason=reason;lcd.fillScreen(TFT_BLACK);lcd.setTextColor(TFT_ORANGE);lcd.setCursor(8,20);lcd.setTextSize(1);
   lcd.println("CYD-VISI0NS");lcd.println(reason);lcd.println("Inspect serial status at 115200.");
   telemetry.line("{\"type\":\"error\",\"message\":\"%s\"}",reason);
 }
@@ -78,18 +79,18 @@ void status() {
   snprintf(mac,sizeof(mac),"%02x:%02x:%02x:%02x:%02x:%02x",address[0],address[1],address[2],address[3],address[4],address[5]);
   const auto cpu=board::cpuTicks();const auto params=app?app->parameters():Parameters{};
   telemetry.line("{\"type\":\"status\",\"schema\":1,\"request_id\":%u,\"source\":\"%s\","
-    "\"source_dirty\":%s,\"build_identity\":\"%s\","
+    "\"source_dirty\":%s,\"build_identity\":\"%s\",\"ready\":%s,\"failure\":\"%s\","
     "\"board\":\"ESP32-2432S028R-ILI9341\",\"chip\":\"%s\",\"mac\":\"%s\","
     "\"cores\":%u,\"cpu_mhz\":%u,\"flash_hz\":%u,\"flash_bytes\":%u,\"psram_bytes\":%u,\"lcd_hz\":%u,"
-    "\"width\":320,\"height\":240,\"rotation\":5,\"scene\":\"%s\",\"preset\":%u,\"palette\":%u,"
+    "\"width\":320,\"height\":240,\"rotation\":5,\"scene\":\"%s\",\"preset\":%u,\"model\":\"%s\",\"palette\":%u,"
     "\"seed\":%u,\"step\":%u,\"x\":%.5f,\"y\":%.5f,\"paused\":%s,\"hud\":%s,"
     "\"arena_capacity\":%u,\"arena_used\":%u,\"strip_bytes\":%u,\"heap_free\":%u,\"heap_min\":%u,"
     "\"largest_block\":%u,\"loop_stack_hwm_bytes\":%u,\"worker_stack_hwm_bytes\":%u,"
     "\"parallel\":%s,\"compute\":%s,\"strip_rows\":%u,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u,\"touch_ready\":%s,"
     "\"dropped_steps\":%u,\"clamped_simulation_us\":%llu,\"input_drops\":%u,\"telemetry_drops\":%u,"
     "\"transition_us\":%u,\"cpu_sampler\":%s,\"cpu_ticks\":[%u,%u,%u,%u]}",
-    request_id,VISIONS_SOURCE_SHA,VISIONS_SOURCE_DIRTY?"true":"false",kBuildIdentity,ESP.getChipModel(),mac,static_cast<unsigned>(ESP.getChipCores()),ESP.getCpuFreqMHz(),ESP.getFlashChipSpeed(),ESP.getFlashChipSize(),ESP.getPsramSize(),VISIONS_LCD_HZ,
-    app&&app->scene()?app->scene()->info().id:"none",app?app->preset():0,app?app->paletteIndex():0,app?app->seed():0,app?app->frame():0,
+    request_id,VISIONS_SOURCE_SHA,VISIONS_SOURCE_DIRTY?"true":"false",kBuildIdentity,ready&&app&&app->scene()?"true":"false",failure_reason,ESP.getChipModel(),mac,static_cast<unsigned>(ESP.getChipCores()),ESP.getCpuFreqMHz(),ESP.getFlashChipSpeed(),ESP.getFlashChipSize(),ESP.getPsramSize(),VISIONS_LCD_HZ,
+    app&&app->scene()?app->scene()->info().id:"none",app?app->preset():0,app?app->modelName():"default",app?app->paletteIndex():0,app?app->seed():0,app?app->frame():0,
     params.x,params.y,app&&app->paused()?"true":"false",app&&app->hud()?"true":"false",
     static_cast<unsigned>(arena_capacity),app?static_cast<unsigned>(app->arenaUsed()):0,static_cast<unsigned>(2*kWidth*kMaxRows*sizeof(uint16_t)),heapFree(),
     heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT),heapLargest(),static_cast<unsigned>(uxTaskGetStackHighWaterMark(nullptr)),
@@ -132,9 +133,9 @@ bool configurePipeline(unsigned rows,bool damage) {
   if(!pipeline.configure(config,strips[0],strips[1],kWidth*kMaxRows)){fail("Pipeline configuration failed");return false;}
   invalidateDisplay();return true;
 }
-bool select(size_t index,unsigned preset,uint32_t seed=0) {
+bool select(size_t index,unsigned preset,uint32_t seed=0,SceneModel model=SceneModel::Default) {
   cancelGestures();
-  const uint64_t start=esp_timer_get_time();const bool ok=app->select(index,preset,seed);
+  const uint64_t start=esp_timer_get_time();const bool ok=app->select(index,preset,seed,model);
   transition_us=static_cast<uint32_t>(esp_timer_get_time()-start);invalidateDisplay();
   accumulator_us=0;previous_loop_us=esp_timer_get_time();
   if(!ok)telemetry.line("{\"type\":\"error\",\"message\":\"%s\"}",app->error());
@@ -144,15 +145,15 @@ void startBench(unsigned count) {
   if(count<1||count>kBenchMax){telemetry.line("{\"type\":\"error\",\"message\":\"bench count must be 1..128\"}");return;}
   if(telemetry.free()<1600){telemetry.line("{\"type\":\"busy\",\"message\":\"wait for queued telemetry to drain\"}");return;}
   const auto params=app->parameters();bench_previous_pause=app->paused();
-  if(!select(app->index(),app->preset(),app->seed()))return;
+  if(!select(app->index(),app->preset(),app->seed(),app->model()))return;
   app->setParameters(params.x,params.y);app->setPaused(false);
   bench_requested=count;bench_count=0;bench_warmup=30;bench_dump=0;bench_previous_us=0;bench_hash_ready=false;
   bench_request_id=request_id;
   bench_external_commands=0;
   bench=BenchState::Warmup;
   cancelGestures();
-  telemetry.line("{\"type\":\"bench_begin\",\"request_id\":%u,\"source\":\"%s\",\"scene\":\"%s\",\"preset\":%u,\"palette\":%u,\"seed\":%u,\"x\":%.6f,\"y\":%.6f,\"hud\":%s,\"samples\":%u,\"warmup\":30,\"simulation\":\"one-fixed-step-per-present\",\"dt\":0.016666667,\"strip_rows\":%u,\"parallel\":%s,\"compute\":%s,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u}",
-    bench_request_id,VISIONS_SOURCE_SHA,app->scene()->info().id,app->preset(),app->paletteIndex(),app->seed(),params.x,params.y,app->hud()?"true":"false",count,pipeline.config().strip_rows,parallel?"true":"false",compute_enabled?"true":"false",stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps);
+  telemetry.line("{\"type\":\"bench_begin\",\"request_id\":%u,\"source\":\"%s\",\"scene\":\"%s\",\"preset\":%u,\"model\":\"%s\",\"palette\":%u,\"seed\":%u,\"x\":%.6f,\"y\":%.6f,\"hud\":%s,\"samples\":%u,\"warmup\":30,\"simulation\":\"one-fixed-step-per-present\",\"dt\":0.016666667,\"strip_rows\":%u,\"parallel\":%s,\"compute\":%s,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u}",
+    bench_request_id,VISIONS_SOURCE_SHA,app->scene()->info().id,app->preset(),app->modelName(),app->paletteIndex(),app->seed(),params.x,params.y,app->hud()?"true":"false",count,pipeline.config().strip_rows,parallel?"true":"false",compute_enabled?"true":"false",stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps);
 }
 bool drainTelemetry() {
   // Serial has no software TX buffer. Fitting service writes enter the FIFO;
@@ -168,7 +169,7 @@ bool drainTelemetry() {
 void runKernels(unsigned repetitions) {
   if(repetitions<3||repetitions>101){telemetry.line("{\"type\":\"error\",\"message\":\"kernel repetitions must be 3..101\"}");return;}
   const size_t old_index=app->index();const unsigned old_preset=app->preset();const uint32_t old_seed=app->seed();
-  const auto old_params=app->parameters();const bool old_pause=app->paused();
+  const auto old_params=app->parameters();const auto old_model=app->model();const bool old_pause=app->paused();
   cancelGestures();
   if(!drainTelemetry()){fail("Kernel UART completion barrier failed");return;}
   app->release();
@@ -196,7 +197,7 @@ void runKernels(unsigned repetitions) {
   const bool passed=kernels::runBenchmark(workspace,callbacks,repetitions);
   telemetry.line("{\"type\":\"kernels_end\",\"request_id\":%u,\"pass\":%s,\"numerical_pass\":%s,\"uart_completion_pass\":%s,\"checks\":%u,\"cases\":%u,\"rx_pending_bytes\":%u,\"arena_used\":%u,\"telemetry_drops\":%u,\"scene_restore\":\"pending\"}",
     request_id,passed&&context.tx_ok&&Serial.available()==0?"true":"false",passed?"true":"false",context.tx_ok?"true":"false",context.checks,context.cases,static_cast<unsigned>(Serial.available()),static_cast<unsigned>(workspace.used()),telemetry.dropped());
-  const bool restored=select(old_index,old_preset,old_seed);
+  const bool restored=select(old_index,old_preset,old_seed,old_model);
   telemetry.line("{\"type\":\"kernels_restore\",\"request_id\":%u,\"pass\":%s,\"history\":\"reset-to-seed\"}",request_id,restored?"true":"false");
   if(!restored){fail("Kernel scene restoration failed");return;}
   app->setParameters(old_params.x,old_params.y);app->setPaused(old_pause);
@@ -207,9 +208,15 @@ void commandLine(std::string_view text) {
   if(!parseCommand(text,parsed,error)){telemetry.line("{\"type\":\"error\",\"message\":\"%s\"}",error);return;}
   request_id=parsed.request_id;const auto value=parsed.value;
   if(parsed.kind==CommandKind::Status){status();return;}
+  if(parsed.kind==CommandKind::Help){
+    telemetry.line("{\"type\":\"help\",\"request_id\":%u,\"commands\":\"status | scene ID | preset 0..2 | palette 0..7 | params X Y | pause 0/1 | hud 0/1 | reset | next | previous | cap 0..60 | pipeline 1/4/8/16 | parallel 0/1 | compute 0/1 | model default/q15/float/maccormack/first-order | transport window/stream | damage 0/1 | bench 1..128 | kernels 3..101 | stop\"}",request_id);return;
+  }
   if(parsed.kind==CommandKind::Stop){
-    if(bench!=BenchState::Idle){bench=BenchState::Idle;app->setPaused(bench_previous_pause);cancelGestures();accumulator_us=0;previous_loop_us=esp_timer_get_time();}
+    if(bench!=BenchState::Idle){bench=BenchState::Idle;if(app)app->setPaused(bench_previous_pause);cancelGestures();accumulator_us=0;previous_loop_us=esp_timer_get_time();}
     telemetry.line("{\"type\":\"stopped\",\"request_id\":%u}",request_id);return;
+  }
+  if(!ready||!app||!app->scene()){
+    telemetry.line("{\"type\":\"error\",\"request_id\":%u,\"message\":\"application unavailable; inspect status and restart\"}",request_id);return;
   }
   if(bench!=BenchState::Idle){telemetry.line("{\"type\":\"busy\",\"request_id\":%u,\"message\":\"benchmark active; use stop\"}",request_id);return;}
   switch(parsed.kind) {
@@ -218,7 +225,7 @@ void commandLine(std::string_view text) {
       if(index<0){telemetry.line("{\"type\":\"error\",\"message\":\"unknown scene\"}");return;}
       if(!select(static_cast<size_t>(index),0))return;break;
     }
-    case CommandKind::Preset:if(!select(app->index(),value,app->seed()))return;break;
+    case CommandKind::Preset:if(!select(app->index(),value,app->seed(),app->model()))return;break;
     case CommandKind::Palette:app->setPalette(value);break;
     case CommandKind::Parameters:app->setParameters(parsed.x,parsed.y);break;
     case CommandKind::Cap:cap_fps=value;break;
@@ -228,6 +235,17 @@ void commandLine(std::string_view text) {
     case CommandKind::Parallel:
       if(value&&!parallel_rows.ready()&&!parallel_rows.begin()){telemetry.line("{\"type\":\"error\",\"message\":\"worker allocation failed; serial retained\"}");return;}
       parallel=value==1;break;
+    case CommandKind::Model: {
+      const bool chemistry=std::strcmp(app->scene()->info().id,"morphogen")==0;
+      const bool fluid=std::strcmp(app->scene()->info().id,"fluid")==0;
+      if((!chemistry&&!fluid)||((value==1||value==3)&&!chemistry)||((value==2||value==4)&&!fluid)){
+        telemetry.line("{\"type\":\"error\",\"message\":\"numerical model unavailable for selected scene\"}");return;
+      }
+      const auto params=app->parameters();
+      const auto model=value==1?SceneModel::Float:value==2?SceneModel::FirstOrder:SceneModel::Default;
+      if(!select(app->index(),app->preset(),app->seed(),model))return;
+      app->setParameters(params.x,params.y);break;
+    }
     case CommandKind::Compute:
       if(value&&!parallel_rows.ready()&&!parallel_rows.begin()){telemetry.line("{\"type\":\"error\",\"message\":\"worker allocation failed; serial simulation retained\"}");return;}
       compute_enabled=value==1;app->setComputeExecutor(compute_enabled?&parallel_rows:nullptr);break;
@@ -241,12 +259,10 @@ void commandLine(std::string_view text) {
     case CommandKind::Kernels:runKernels(value);return;
     case CommandKind::Hud:app->setHud(value!=0);break;
     case CommandKind::Pause:app->setPaused(value!=0);break;
-    case CommandKind::Reset:if(!select(app->index(),app->preset(),app->seed()))return;break;
+    case CommandKind::Reset:if(!select(app->index(),app->preset(),app->seed(),app->model()))return;break;
     case CommandKind::Next:if(!select((app->index()+1)%sceneCount(),0))return;break;
     case CommandKind::Previous:if(!select((app->index()+sceneCount()-1)%sceneCount(),0))return;break;
-    case CommandKind::Help:
-      telemetry.line("{\"type\":\"help\",\"request_id\":%u,\"commands\":\"status | scene ID | preset 0..2 | palette 0..7 | params X Y | pause 0/1 | hud 0/1 | reset | next | previous | cap 0..60 | pipeline 1/4/8/16 | parallel 0/1 | compute 0/1 | transport window/stream | damage 0/1 | bench 1..128 | kernels 3..101 | stop\"}",request_id);return;
-    case CommandKind::Status:case CommandKind::Stop:break;
+    case CommandKind::Help:case CommandKind::Status:case CommandKind::Stop:break;
   }
   status();
 }
@@ -259,7 +275,7 @@ void serialInput() {
       if(bench!=BenchState::Idle&&(command_size||command_overflow||command_invalid))++bench_external_commands;
       if(command_overflow)telemetry.line("{\"type\":\"error\",\"message\":\"command too long\"}");
       else if(command_invalid)telemetry.line("{\"type\":\"error\",\"message\":\"command must be printable ASCII\"}");
-      else if(command_size&&app)commandLine(std::string_view(command,command_size));
+      else if(command_size)commandLine(std::string_view(command,command_size));
       command_size=0;command_overflow=false;command_invalid=false;
     }else if((static_cast<unsigned char>(c)<32&&c!='\t')||static_cast<unsigned char>(c)>126)command_invalid=true;
     else if(command_size<sizeof(command)-1)command[command_size++]=c;
@@ -299,7 +315,7 @@ void dumpBench() {
 void setup() {
   Serial.setTxBufferSize(0);Serial.begin(115200);pinMode(0,INPUT_PULLUP);
   pinMode(21,OUTPUT);digitalWrite(21,LOW);
-  if(!lcd.init()){telemetry.line("{\"type\":\"error\",\"message\":\"LCD initialization failed\"}");return;}
+  if(!lcd.init()){failure_reason="LCD initialization failed";telemetry.line("{\"type\":\"error\",\"message\":\"LCD initialization failed\"}");return;}
   lcd.setRotation(5);lcd.setColorDepth(16);lcd.setSwapBytes(false);lcd.fillScreen(TFT_BLACK);digitalWrite(21,HIGH);
   if(lcd.width()!=kWidth||lcd.height()!=kHeight){fail("Unexpected display dimensions");return;}
   // LovyanGFX 1.2.32 exposes initDMA as void; driver failures cannot be

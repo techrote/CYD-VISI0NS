@@ -109,8 +109,50 @@ void input() {
   app.setPalette(100);require(app.paletteIndex()<kPaletteCount,"palette bounds");
   app.setHud(true);std::array<uint16_t,320> row{};app.overlaySpan(0,0,320,row.data());require(row.front()!=0,"HUD rendering");
 }
+void models() {
+  std::vector<uint8_t> memory(kSceneArenaCapacity);App app(memory.data(),memory.size());
+  const auto morph=static_cast<size_t>(findScene("morphogen"));
+  for(unsigned preset=0;preset<kPresetCount;++preset) {
+    require(app.select(morph,preset,23063,SceneModel::Float),"FP32 model admission");
+    require(app.model()==SceneModel::Float&&std::strcmp(app.modelName(),"float")==0,"FP32 model identity");
+    require(app.arenaUsed()==sceneInfo(morph).state_bytes&&!app.scene()->supportsParallelUpdate(),"FP32 model memory and serial contract");
+    app.setParameters(.25f,.75f);for(unsigned step=0;step<80;++step)app.step();
+    const auto state=app.scene()->stateHash();const auto pixels=render(app);
+    const auto* previous=app.scene();
+    require(!app.select(0,0,0,SceneModel::Float)&&app.scene()==previous&&state==app.scene()->stateHash(),"unsupported model damaged scene");
+    require(!app.select(morph,preset,23063,static_cast<SceneModel>(255))&&app.scene()==previous,"invalid model accepted");
+    require(app.action(Action::Reset)&&app.model()==SceneModel::Float,"reset lost model");
+    app.setParameters(.25f,.75f);for(unsigned step=0;step<80;++step)app.step();
+    require(state==app.scene()->stateHash()&&pixels==render(app),"FP32 App replay");
+    require(app.action(Action::Preset)&&app.model()==SceneModel::Float,"preset lost model");
+    app.setParameters(.25f,.75f);
+    require(app.action(Action::Model)&&app.model()==SceneModel::Default&&app.scene()->supportsParallelUpdate(),"Q15 model toggle");
+    require(app.parameters().x==.25f&&app.parameters().y==.75f,"model toggle lost coefficients");
+    require(std::strcmp(app.modelName(),"q15")==0,"Q15 model identity");
+    require(app.action(Action::Model)&&app.model()==SceneModel::Float,"FP32 model toggle");
+    require(app.action(Action::Next)&&app.model()==SceneModel::Default&&std::strcmp(app.modelName(),"default")==0,"model leaked to next scene");
+  }
+  const auto fluid=static_cast<size_t>(findScene("fluid"));
+  for(unsigned preset=0;preset<kPresetCount;++preset) {
+    require(app.select(fluid,preset,23063,SceneModel::FirstOrder),"first-order fluid admission");
+    require(app.model()==SceneModel::FirstOrder&&std::strcmp(app.modelName(),"first-order")==0,"first-order identity");
+    require(app.arenaUsed()==79872,"fluid alternative memory budget");
+    app.setParameters(.25f,.75f);for(unsigned step=0;step<80;++step)app.step();
+    const auto state=app.scene()->stateHash();const auto pixels=render(app);const auto* previous=app.scene();
+    require(!app.select(fluid,preset,23063,SceneModel::Float)&&app.scene()==previous,"chemical model admitted for fluid");
+    require(!app.select(morph,preset,23063,SceneModel::FirstOrder)&&app.scene()==previous,"fluid model admitted for chemistry");
+    require(app.action(Action::Reset)&&app.model()==SceneModel::FirstOrder,"fluid reset lost model");
+    app.setParameters(.25f,.75f);for(unsigned step=0;step<80;++step)app.step();
+    require(state==app.scene()->stateHash()&&pixels==render(app),"first-order App replay");
+    require(app.action(Action::Preset)&&app.model()==SceneModel::FirstOrder,"fluid preset lost model");
+    app.setParameters(.25f,.75f);
+    require(app.action(Action::Model)&&app.model()==SceneModel::Default&&std::strcmp(app.modelName(),"maccormack")==0,"corrected dye toggle");
+    require(app.parameters().x==.25f&&app.parameters().y==.75f,"fluid toggle lost controls");
+    require(app.action(Action::Next)&&app.model()==SceneModel::Default&&std::strcmp(app.modelName(),"default")==0,"fluid model leaked to next scene");
+  }
+}
 }
 int main() {
-  try{arenas();lifecycle();input();std::cout<<"PASS app qualification checks="<<checks<<'\n';return 0;}
+  try{arenas();lifecycle();input();models();std::cout<<"PASS app qualification checks="<<checks<<'\n';return 0;}
   catch(const std::exception& e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}
 }

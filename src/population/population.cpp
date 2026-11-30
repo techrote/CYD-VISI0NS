@@ -1,4 +1,5 @@
 #include "visions/population/common.h"
+#include "visions/population/fluid.h"
 
 namespace visions { namespace population {
 const SceneInfo kInfo[SceneCount] = {
@@ -13,7 +14,8 @@ const SceneInfo kInfo[SceneCount] = {
   {"organism", "ORGANISM", "Stochastic growth", "Diffusion-limited branching with bit-packed occupancy and bounded walkers", "Adhesion", "Growth rate", {"Coral colony", "Root network", "Electrode garden"}, 23400, 0x4f524741u},
   {"feedback", "FEEDBACK", "RGB565 image recursion", "Colour-preserving affine feedback with bounded bilinear reconstruction", "Recursion", "Rotation", {"Prism bloom", "Orbit echoes", "Pixel turbine"}, 76800, 0x46454544u},
   {"voxel", "VOXEL", "Heightfield projection", "Front-to-back voxel-space terrain with a compact height map", "Steering", "Altitude", {"Basalt sea", "Dune planet", "Neon citadel"}, 35584, 0x564f5845u},
-  {"reticulum", "RETICULUM", "Particle chemotaxis", "Sensing and depositing agents form evolving transport meshes in their own trail field", "Sensor reach", "Trail memory", {"Living mesh", "Foraging veins", "Nomad colonies"}, 53088, 0x52455449u}
+  {"reticulum", "RETICULUM", "Particle chemotaxis", "Sensing and depositing agents form evolving transport meshes in their own trail field", "Sensor reach", "Trail memory", {"Living mesh", "Foraging veins", "Nomad colonies"}, 53088, 0x52455449u},
+  {"fluid", "FLUID", "Pressure-projected flow", "Staggered fluid velocities advect dye through a periodic pressure-projected domain", "Drive", "Dye life", {"Thermal plumes", "Counter-rotors", "Shear tapestry"}, 79872, 0x464c5549u}
 };
 } // namespace population
 const SceneInfo* populationSceneInfo(size_t& count) { count = population::SceneCount; return population::kInfo; }
@@ -25,7 +27,8 @@ Scene* createPopulationScene(size_t index) {
     case AttractorIndex: return makeAttractor(); case FlowfieldIndex: return makeFlowfield();
     case MorphogenIndex: return makeMorphogen(); case ExcitableIndex: return makeExcitable();
     case OrganismIndex: return makeOrganism(); case FeedbackIndex: return makeFeedback();
-    case VoxelIndex: return makeVoxel(); case ReticulumIndex: return makeReticulum(); default: return nullptr;
+    case VoxelIndex: return makeVoxel(); case ReticulumIndex: return makeReticulum();
+    case FluidIndex: return makeFluid(); default: return nullptr;
   }
 }
 } // namespace visions

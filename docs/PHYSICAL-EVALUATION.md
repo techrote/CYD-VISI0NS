@@ -14,13 +14,16 @@ Download the combined owner evaluator from the source-matched **Foundation quali
 | Space | Pause / resume |
 | R | Reset selected deterministic seed |
 | H | Show / hide the compact CYD controls |
+| M | Switch MORPHOGEN precision or FLUID dye transport, restarting the same seed |
 | Mouse drag in the visual | Adjust the two named scene parameters |
 | Stationary hold and release | Pause / resume |
 | S | Save a pixel-exact `visions-screenshot.bmp` in the current folder |
 | F11 | Enter / leave fullscreen |
 | Escape | Close |
 
-The gallery artifact contains `index.html`, all 51 preset PNGs, 17 lossless animated WebP previews, a contact sheet and exact seeds/frame hashes. Open `index.html` locally. Animation preserves the renderer’s RGB colours exactly. Its 66/67/67 ms cadence represents four model steps at 60 Hz; it is not measured CYD FPS.
+The gallery artifact contains `index.html`, all 54 preset PNGs, 18 lossless animated WebP previews, a contact sheet and exact seeds/frame hashes. Open `index.html` locally. Animation preserves the renderer’s RGB colours exactly. Each clip records its warmup and stride: ordinary clips sample four 60 Hz model steps with a 66/67/67 ms cadence; EXCITABLE samples five steps to avoid aliasing its four-state cycle. ORGANISM shows early growth before its finite population cap. These are model-time samples, not measured CYD FPS.
+
+The gallery respects reduced-motion preferences and offers a motion/stills switch. CI opens the extracted HTML directly in Chromium, checks that local images load, exercises that switch and records desktop/mobile screenshots. `experiments/temporal/` contains chronological thumbnails and successive-frame RGB differences from actual recorded clips. Those statistics exclude the loop reset and help direct visual review; they do not grade aesthetic quality or establish physical flicker freedom.
 
 The Windows command-line executable also supports:
 
@@ -28,7 +31,10 @@ The Windows command-line executable also supports:
 .\visions.exe list
 .\visions.exe render --scene gate --preset 1 --frames 240 --out gate.ppm
 .\visions.exe render --scene morphogen --preset 2 --frames 600 --compute 1 --out morphogen.bmp
+.\visions.exe render --scene morphogen --model float --preset 2 --frames 600 --out morphogen-float.bmp
+.\visions.exe render --scene fluid --model first-order --preset 1 --frames 600 --out fluid-first-order.bmp
 .\visions.exe benchmark --samples 120 --warmup 30 --out host-benchmark.csv
+.\visions.exe benchmark --scene morphogen --model float --samples 120 --out morphogen-float.csv
 ```
 
 ## Hardware profile
@@ -86,7 +92,7 @@ For a first installation from a different layout, the owner can explicitly selec
 
 This deliberately replaces the bootloader at `0x1000`, partition table at `0x8000`, OTA-selection metadata at `0xe000` and application at `0x10000`. The different layout can make previous applications/data inaccessible, so the tool requires the explicit `--allow-system-images` flag, verifies all image hashes/regions, records the chip identity, saves and hashes a complete 4 MiB backup, and rechecks identity before writing. It verifies every selected image afterward. It never writes eFuses or requests a global flash erase. `installation.json` records the exact operation and whether verification succeeded; a failed operation remains a failure with its backup retained. These owner-operated paths have source-level tests with fake devices; physical installation remains NOT-RUN in mission evidence.
 
-Press RESET after a successful verified application write. The instrument opens GATE with controls visible. Allow a few seconds for its geometry initialization. A fatal startup allocation/display error is shown on the LCD and serial output; it is not silently downgraded to an incomplete scene.
+Press RESET after a successful verified application write. The instrument opens GATE with controls visible. Allow a few seconds for its geometry initialization. A fatal startup allocation error is shown on the LCD when available and on serial output. `status`, `help` and `stop` remain responsive after an early display or allocation failure; status retains `ready:false` and its failure reason. The capture tool rejects that state before attempting a performance window.
 
 ## Physical interaction pass
 
@@ -110,11 +116,13 @@ Close other serial monitors. These commands operate on already installed firmwar
 | Plan | Matched workload windows |
 |---|---|
 | `quick` | Six representative scenes, preset 0, eight-row serial strips |
-| `portfolio` | All 17 scenes × three presets |
+| `portfolio` | All 18 scenes × three presets |
+| `endurance` | Three complete portfolio cycles with identical eight-row serial workloads; compare replay and memory on every revisit |
 | `display` | Four representative scenes × seven scanline/strip/core configurations |
 | `transport` | Three scenes × three strip sizes × both core modes × window/continuous streaming |
 | `damage` | KALEIDO, ORGANISM and ATTRACTOR × three presets × full/conservative partial transfer |
 | `compute` | MORPHOGEN and RETICULUM × three presets × serial/parallel simulation × serial/parallel rendering; 24 windows |
+| `models` | MORPHOGEN Q15/FP32 and FLUID corrected/first-order × three presets × serial/parallel rendering; 24 windows, serial simulation |
 
 Every window has 30 excluded warmups, the requested exact number of samples, a reset deterministic seed, fixed parameters and one model step per presentation. The cap is removed, but a cooperative scheduling yield remains. No claims about 60 real simulation steps per second follow from the model timestep.
 
@@ -122,7 +130,9 @@ After collection, the target dumps samples from fixed storage. This can take sev
 
 The analyser reports p50/p95/p99/max phase times, actual interval-derived present rate, generated/transmitted pixel counts, submission counts, heap minima, largest contiguous block, and tick-sampled per-core occupancy when available. It validates the authoritative benchmark-start configuration, exact request IDs and raw sample count, rejects telemetry loss or intervening commands, and checks fullscreen pixel workloads. Submission, DMA ownership, DMA wait and parallel render durations overlap in specific ways: do not simply add every column. These are software timings, not measured LCD scanout or physical contact-to-photon latency.
 
-Each completed window also supplies state and complete software-frame hashes. The frame oracle rerenders into an existing strip after timed samples and DMA completion, so its cost is excluded from performance and CPU occupancy. It is a software expectation, not a readback of LCD memory or an optical capture. Within one capture, matched workloads must retain exactly the same state and frame across pipeline, transport and worker choices; a mismatch preserves its window and fails the cohort. Cross-compiler floating-point agreement is a separate question.
+The `endurance` plan also exercises scene reconstruction repeatedly. Its analyser groups matching post-window states and reports first/last/minimum free heap, largest block, stack high-water marks and observed decreases, including intermediate dips that later recover. Review decreases against lazy driver/worker allocation and fragmentation; the tool does not label every decrease a leak or claim that a finite stable run proves leak freedom. Transition costs are retained per window. This is a finite automated companion to longer visual endurance review.
+
+Each completed window also supplies state and complete software-frame hashes. The frame oracle rerenders into an existing strip after timed samples and DMA completion, so its cost is excluded from performance and CPU occupancy. It is a software expectation, not a readback of LCD memory or an optical capture. Within one numerical model, matched workloads must retain exactly the same state and frame across pipeline, transport and worker choices; a mismatch preserves its window and fails the cohort. Q15/FP32 trajectories and cross-compiler floating-point agreement use separate numerical/visual comparisons rather than identical-state assertions.
 
 ## Kernel laboratory and direct control
 
@@ -161,6 +171,10 @@ help
 `pipeline` accepts 1, 4, 8 or 16 rows; 1 is the blocking scanline reference. `parallel 1` enables the persistent second-core row worker; allocation failure retains serial operation and emits an error. The worker remains allocated when disabled, so compare actual heap receipts rather than assuming its reservation disappears.
 
 `compute 1` shares simulation rows across that same worker for MORPHOGEN's chemical microsteps and RETICULUM's trail diffusion. It is independent of `parallel`, which controls rendering. The updates finish before rendering begins, use the same persistent arrays, and preserve exact serial state and pixels. RETICULUM's interacting particles retain their deterministic update order. Other scenes use their existing serial update. Both controls default to 0 pending physical comparisons. Native commands accept `--compute 1` for the corresponding host experiment; host timings do not establish target benefit.
+
+After `scene morphogen`, `model q15` selects the rounded fixed-point engine and `model float` selects the complete FP32 alternative. Both retain the same 112×84 grid and 84,672-byte arena. The float engine reuses its appearance storage as temporary rows during chemistry and runs that dependent update serially; `parallel 1` can still share its later rasterisation. `model default` returns to Q15. Selection restarts the current seed, while preset/reset and the kernel laboratory preserve the selected model. The native viewer's M key offers the same comparison. This is one specimen with two numerical implementations, not an extra portfolio entry.
+
+After `scene fluid`, `model maccormack` selects the bounded corrected dye transport and `model first-order` selects the retained semi-Lagrangian method. Both use 79,872 bytes with identical velocity/pressure resolution. Corrected dye reuses an existing work plane and limits overshoot to the original departure neighbourhood. In the Thermal plumes preset, dye also drives buoyancy, so changes in transported dye can change later velocity; the other two presets isolate transport quality with matching velocity. Both update serially, support parallel rasterisation, preserve selection through reset/preset/laboratory reconstruction, and are selectable with M in the Windows viewer. Model aliases belonging to a different specimen are rejected.
 
 `transport stream` sets one full-screen LCD address window and sends contiguous bands. `transport window` submits independent rectangles and is the default. `damage 1` enables conservative partial updates for scenes that explicitly supply changed bounds and skips unchanged paused images; other scenes still refresh fully. Damage requires window transport and 4/8/16-row strips. Incompatible combinations return an error. Compare transmitted pixels as well as presentation time.
 

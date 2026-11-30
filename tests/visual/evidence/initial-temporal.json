@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "evidence": "native-rendered-sequence-observations",
+  "source": "5962aeb0d6a5",
+  "source_dirty": true,
+  "physical_qualification": "NOT-RUN",
+  "scenes": [
+    {
+      "scene": "plasma",
+      "source_samples": 36,
+      "successive_pairs": 35,
+      "unchanged_pairs": 0,
+      "mean_rgb_absolute_change": 1.2043825644841268,
+      "max_rgb_absolute_change": 1.2358767361111112,
+      "max_changed_pixel_fraction": 0.4480598958333334,
+      "max_channel_change": 17
+    },
+    {
+      "scene": "interference",
+      "source_samples": 36,
+      "successive_pairs": 35,
+      "unchanged_pairs": 0,
+      "mean_rgb_absolute_change": 6.721152033730159,
+      "max_rgb_absolute_change": 6.828454861111111,
+      "max_changed_pixel_fraction": 0.7206770833333334,
+      "max_channel_change": 74
+    },
+    {
+      "scene": "warp",
+      "source_samples": 36,
+      "successive_pairs": 35,
+      "unchanged_pairs": 0,
+      "mean_rgb_absolute_change": 6.576908110119048,
+      "max_rgb_absolute_change": 6.712699652777777,
+      "max_changed_pixel_fraction": 0.79875,
+      "max_channel_change": 66
+    },
+    {
+      "scene": "spectral",
+      "source_samples": 36,
+      "successive_pairs": 35,
+      "unchanged_pairs": 0,
+      "mean_rgb_absolute_change": 0.8881419890873016,
+      "max_rgb_absolute_change": 1.0786805555555556,
+      "max_changed_pixel_fraction": 0.3175,
+      "max_channel_change": 25
+    },
+    {
+      "scene": "fractal",
+      "source_samples": 36,
+      "successive_pairs": 35,
+      "unchanged_pairs": 0,
+      "mean_rgb_absolute_change": 0.16446788194444445,
+      "max_rgb_absolute_change": 0.2610807291666667,
+      "max_changed_pixel_fraction": 0.02269531250000001,
+      "max_channel_change": 107
+    },
+    {
+      "scene": "gate",
+      "source_samples": 36,
+      "successive_pairs": 35,
+      "unchanged_pairs": 0,
+      "mean_rgb_absolute_change": 20.948602802579366,
+      "max_rgb_absolute_change": 22.595863715277776,
+      "max_changed_pixel_fraction": 0.888828125,
+      "max_channel_change": 231
+    },
+    {
+      "scene": "ashfire",
+      "source_samples": 36,
+      "successive_pairs": 35,
+      "unchanged_pairs": 0,
+      "mean_rgb_absolute_change": 10.572735987103174,
+      "max_rgb_absolute_change": 11.41640625,
+      "max_changed_pixel_fraction": 0.8022265625,
+      "max_channel_change": 242
+    },
+    {
+      "scene": "kaleido",
+      "source_samples": 36,
+      "successive_pairs": 35,
+      "unchanged_pairs": 0,
+      "mean_rgb_absolute_change": 13.427260912698413,
+      "max_rgb_absolute_change": 13.889618055555555,
+      "max_changed_pixel_fraction": 0.1538411458333333,
+      "max_channel_change": 213
+    },
+    {
+      "scene": "glyphfall",
+      "source_samples": 36,
+      "successive_pairs": 35,
+      "unchanged_pairs": 0,
+      "mean_rgb_absolute_change": 0.5942746775793651,
+      "max_rgb_absolute_change": 0.7520486111111111,
+      "max_changed_pixel_fraction": 0.05630208333333331,
+      "max_channel_change": 255
+    },
+    {
+      "scene": "attractor",
+      "source_samples": 36,
+      "successive_pairs": 35,
+      "unchanged_pairs": 0,
+      "mean_rgb_absolute_change": 1.0088962053571429,
+      "max_rgb_absolute_change": 1.0429210069444443,
+      "max_changed_pixel_fraction": 0.21252604166666667,
+      "max_channel_change": 91
+    },
+    {
+      "scene": "flowfield",
+      "source_samples": 36,
+      "successive_pairs": 35,
+      "unchanged_pairs": 0,
+      "mean_rgb_absolute_change": 3.768077380952381,
+      "max_rgb_absolute_change": 4.108880208333333,
+      "max_changed_pixel_fraction": 0.41300781249999996,
+      "max_channel_change": 226
+    },
+    {
+      "scene": "morphogen",
+      "source_samples": 36,
+      "successive_pairs": 35,
+      "unchanged_pairs": 0,
+      "mean_rgb_absolute_change": 0.3184164186507936,
+      "max_rgb_absolute_change": 0.34362413194444447,
+      "max_changed_pixel_fraction": 0.13561197916666667,
+      "max_channel_change": 25
+    },
+    {
+      "scene": "excitable",
+      "source_samples": 36,
+      "successive_pairs": 35,
+      "unchanged_pairs": 29,
+      "mean_rgb_absolute_change": 0.023759920634920634,
+      "max_rgb_absolute_change": 0.29051649305555555,
+      "max_changed_pixel_fraction": 0.003242187500000049,
+      "max_channel_change": 247
+    },
+    {
+      "scene": "organism",
+      "source_samples": 36,
+      "successive_pairs": 35,
+      "unchanged_pairs": 35,
+      "mean_rgb_absolute_change": 0.0,
+      "max_rgb_absolute_change": 0.0,
+      "max_changed_pixel_fraction": 0.0,
+      "max_channel_change": 0
+    },
+    {
+      "scene": "feedback",
+      "source_samples": 36,
+      "successive_pairs": 35,
+      "unchanged_pairs": 0,
+      "mean_rgb_absolute_change": 1.8695989583333332,
+      "max_rgb_absolute_change": 2.1431119791666666,
+      "max_changed_pixel_fraction": 0.28453125,
+      "max_channel_change": 255
+    },
+    {
+      "scene": "voxel",
+      "source_samples": 36,
+      "successive_pairs": 35,
+      "unchanged_pairs": 0,
+      "mean_rgb_absolute_change": 2.680141617063492,
+      "max_rgb_absolute_change": 3.0012413194444445,
+      "max_changed_pixel_fraction": 0.4148697916666667,
+      "max_channel_change": 142
+    },
+    {
+      "scene": "reticulum",
+      "source_samples": 36,
+      "successive_pairs": 35,
+      "unchanged_pairs": 0,
+      "mean_rgb_absolute_change": 2.897398313492064,
+      "max_rgb_absolute_change": 3.1665104166666667,
+      "max_changed_pixel_fraction": 0.4102604166666667,
+      "max_channel_change": 156
+    }
+  ],
+  "scope": [
+    "All chronological pairs of the gallery's first-preset sequences; sampled motion, not every model step.",
+    "Statistics operate on gamma-encoded 8-bit RGB expanded from RGB565; they are not photometric luminance.",
+    "The jump from a clip's end back to its start is deliberately excluded.",
+    "High or low frame differences can both be intentional; these observations do not certify aesthetics, flicker freedom, target cadence or physical panel quality.",
+    "Retained preliminary observation: four-step sampling aliases EXCITABLE; late ORGANISM capture follows its finite growth cap. This is not evidence of a stalled application."
+  ],
+  "gallery_manifest_sha256": "0be4983195bab2717f34612c7ae0854a7521971a2df0532555a4eeca25dbfaf1",
+  "recipe": {
+    "frames": 36,
+    "stride": 4,
+    "warmup": {
+      "default": 240,
+      "morphogen": 600,
+      "organism": 600
+    },
+    "preset": 0
+  },
+  "animation_records": [
+    {
+      "scene": "excitable",
+      "file": "excitable.webp",
+      "frames_generated": 36,
+      "frames_encoded": 7,
+      "simulation_stride": 4,
+      "durations_ms": [
+        66,
+        67,
+        800,
+        67,
+        800,
+        66,
+        534
+      ],
+      "lossless_rgb_verified": true,
+      "frame_rgb_sha256": [
+        "c2fa02e85f6f2220420055dd5af6408e9ff6dfc81d647f15cf6fce87d24d1a3f",
+        "08f594a07ebc98bc54fdf2f6d69eca92e395a01a9166f9f3e2415b00490f0c33",
+        "bb88078eefeedb8be7bc6eac6ba21f5e005d5040e7f5c6364277f91e70a04f54",
+        "bb88078eefeedb8be7bc6eac6ba21f5e005d5040e7f5c6364277f91e70a04f54",
+        "bb88078eefeedb8be7bc6eac6ba21f5e005d5040e7f5c6364277f91e70a04f54",
+        "bb88078eefeedb8be7bc6eac6ba21f5e005d5040e7f5c6364277f91e70a04f54",
+        "bb88078eefeedb8be7bc6eac6ba21f5e005d5040e7f5c6364277f91e70a04f54",
+        "bb88078eefeedb8be7bc6eac6ba21f5e005d5040e7f5c6364277f91e70a04f54",
+        "bb88078eefeedb8be7bc6eac6ba21f5e005d5040e7f5c6364277f91e70a04f54",
+        "bb88078eefeedb8be7bc6eac6ba21f5e005d5040e7f5c6364277f91e70a04f54",
+        "bb88078eefeedb8be7bc6eac6ba21f5e005d5040e7f5c6364277f91e70a04f54",
+        "bb88078eefeedb8be7bc6eac6ba21f5e005d5040e7f5c6364277f91e70a04f54",
+        "bb88078eefeedb8be7bc6eac6ba21f5e005d5040e7f5c6364277f91e70a04f54",
+        "bb88078eefeedb8be7bc6eac6ba21f5e005d5040e7f5c6364277f91e70a04f54",
+        "a7275df6d0008bb3eafb76dbebe46173fd3267eb9cf4a4ea3cf1d6a7879b3dc0",
+        "df0fe94d6f6fa92fef5041f56638252e64c53f97e563b836875241b75c8e4df9",
+        "df0fe94d6f6fa92fef5041f56638252e64c53f97e563b836875241b75c8e4df9",
+        "df0fe94d6f6fa92fef5041f56638252e64c53f97e563b836875241b75c8e4df9",
+        "df0fe94d6f6fa92fef5041f56638252e64c53f97e563b836875241b75c8e4df9",
+        "df0fe94d6f6fa92fef5041f56638252e64c53f97e563b836875241b75c8e4df9",
+        "df0fe94d6f6fa92fef5041f56638252e64c53f97e563b836875241b75c8e4df9",
+        "df0fe94d6f6fa92fef5041f56638252e64c53f97e563b836875241b75c8e4df9",
+        "df0fe94d6f6fa92fef5041f56638252e64c53f97e563b836875241b75c8e4df9",
+        "df0fe94d6f6fa92fef5041f56638252e64c53f97e563b836875241b75c8e4df9",
+        "df0fe94d6f6fa92fef5041f56638252e64c53f97e563b836875241b75c8e4df9",
+        "df0fe94d6f6fa92fef5041f56638252e64c53f97e563b836875241b75c8e4df9",
+        "df0fe94d6f6fa92fef5041f56638252e64c53f97e563b836875241b75c8e4df9",
+        "6a10cae0c58c73a984fd3919ee6fc39db5b92d6cd71cfbe1cf5b1fa8064fb894",
+        "869867908eee4290abcd4fb51ce7e443c7fbc6781d3587dcd16935688a58dd60",
+        "869867908eee4290abcd4fb51ce7e443c7fbc6781d3587dcd16935688a58dd60",
+        "869867908eee4290abcd4fb51ce7e443c7fbc6781d3587dcd16935688a58dd60",
+        "869867908eee4290abcd4fb51ce7e443c7fbc6781d3587dcd16935688a58dd60",
+        "869867908eee4290abcd4fb51ce7e443c7fbc6781d3587dcd16935688a58dd60",
+        "869867908eee4290abcd4fb51ce7e443c7fbc6781d3587dcd16935688a58dd60",
+        "869867908eee4290abcd4fb51ce7e443c7fbc6781d3587dcd16935688a58dd60",
+        "869867908eee4290abcd4fb51ce7e443c7fbc6781d3587dcd16935688a58dd60"
+      ],
+      "sha256": "f20902ad25f9b1fabca693388f020a0e862106d5f563eda00134f0f8f217d982"
+    },
+    {
+      "scene": "organism",
+      "file": "organism.webp",
+      "frames_generated": 36,
+      "frames_encoded": 1,
+      "simulation_stride": 4,
+      "durations_ms": [
+        2400
+      ],
+      "lossless_rgb_verified": true,
+      "frame_rgb_sha256": [
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1",
+        "b6f0c8fea4a8d95ccaec20ab9bac9b36a8488779f74c665346cdaffeb7423ff1"
+      ],
+      "sha256": "7cdd268b7bb6634789e2bed30c90307040f04ec3971952c43b6a5b3a824ecffd"
+    }
+  ],
+  "source_files": {
+    "src/population/organism.cpp": "e1ed27aa01ab0d865934d871b615f7567917451d8ad20daa682aa7454481bccd",
+    "src/population/excitable.cpp": "0900c48abd0ea0031470929687afc9c39ab28e28beb0ba46cad9881d5f0b3724"
+  }
+}

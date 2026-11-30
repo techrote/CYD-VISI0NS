@@ -1,6 +1,8 @@
 #pragma once
 #include "visions/scene.h"
 namespace visions::kernels {
+// Includes 1,616 bytes for chronological and sorted timing samples. Aligned
+// payload is 57,696 bytes; this reservation also covers input alignment.
 constexpr size_t kBenchmarkArenaBytes = 65536;
 struct BenchmarkResult {
   const char* id;

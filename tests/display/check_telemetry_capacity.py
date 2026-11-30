@@ -26,6 +26,11 @@ def main():
     registries = [ROOT / "src/population/population.cpp", ROOT / "src/kernel_scenes/registry.cpp"]
     scene_ids = [name for path in registries for name in re.findall(r'^\s*\{"([a-z][a-z0-9-]*)",', path.read_text(), re.M)]
     assert scene_ids
+    fatal_formats = re.findall(r'\bfail\(\s*((?:' + LITERAL + r'\s*)+)\)', source)
+    assert len(fatal_formats) == len(re.findall(r'\bfail\(', source)) - 1, "A dynamic fatal reason needs an explicit bound"
+    fatal_reasons = ["".join(json.loads(part) for part in re.findall(LITERAL, text)) for text in fatal_formats]
+    fatal_reasons.extend(json.loads(text) for text in re.findall(r'failure_reason\s*=\s*(' + LITERAL + r')', source))
+    assert fatal_reasons
     strings = {
         "source": "a" * 40, "source_dirty": "false",
         "build_identity": "VISIONS_BUILD:" + "a" * 40 + ":clean",
@@ -33,6 +38,8 @@ def main():
         # part of this board contract. Unknown future strings fail the check.
         "chip": "ESP32-PICO-V3-02", "mac": "ff:ff:ff:ff:ff:ff",
         "scene": max(scene_ids, key=len), "transport": "window",
+        "model": max(("default", "q15", "float", "maccormack", "first-order"), key=len),
+        "failure": max(fatal_reasons, key=len), "ready": "false",
         **{key: "false" for key in ("paused", "hud", "parallel", "compute", "damage", "touch_ready", "cpu_sampler", "compute_supported")},
     }
     status_source = source[source.index("void status()"):source.index("void pollTouch()")]

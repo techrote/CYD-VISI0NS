@@ -49,6 +49,8 @@ Both workers also implement [`ComputeExecutor`](../include/visions/compute.h). `
 
 MORPHOGEN shares its chemical stencil rows and joins before each buffer swap. RETICULUM shares diffusion rows, then preserves sequential particle ordering. Simulation work and raster work are separate synchronous calls on the same worker. The independent `compute 0|1` experiment keeps simulation sharing disabled at startup; render sharing remains separately selectable. Neither native throughput nor source-level synchronization tests establish physical CYD performance or stack headroom.
 
+Once either target worker option successfully admits the persistent task, turning both options off leaves that task and its 4,096-byte stack resident until shutdown. This avoids repeated worker allocation and preserves the other option's independent lifecycle. A cold serial boot and a serial run after worker admission can therefore have different free-heap baselines; compare their actual resource receipts rather than assuming that `parallel 0` and `compute 0` reclaim the task.
+
 The optional service hook runs between blocks. It can poll and enqueue input or yield; it cannot apply parameter changes, modify the scene/palette, issue LCD commands, or enter a second frame. This keeps touchscreen acquisition serviced without changing a frame midway through transmission. Actual action application remains a frame-boundary operation.
 
 ## Timing semantics

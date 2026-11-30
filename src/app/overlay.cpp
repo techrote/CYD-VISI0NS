@@ -48,7 +48,7 @@ void App::overlaySpan(int x,int y,int count,uint16_t* out) const {
   const uint16_t white=rgb565(218,234,238),accent=rgb565(80,220,200),muted=rgb565(128,154,168);
   textSpan(x,y,count,out,15,12,"<",accent);
   textSpan(x,y,count,out,300,12,">",accent);
-  const char* name=scene_->info().name;
+  const char* name=model_==SceneModel::Float?"MORPHOGEN FP32":model_==SceneModel::FirstOrder?"FLUID FIRST-ORDER":scene_->info().name;
   textSpan(x,y,count,out,(kWidth-static_cast<int>(std::strlen(name))*6)/2,5,name,white);
   const char* preset_name=scene_->info().presets[preset_];
   textSpan(x,y,count,out,(kWidth-static_cast<int>(std::strlen(preset_name))*6)/2,20,preset_name,muted);

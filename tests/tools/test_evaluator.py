@@ -6,16 +6,18 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 TOOLS = Path(__file__).resolve().parents[2]/"tools"
 sys.path.insert(0,str(TOOLS))
-from evaluate import normalize_mac, require_status, validate_begin, validate_window, validate_kernels, matched_oracle, KERNEL_CASES, KERNEL_CHECKS, Link, plan
-from analyse_capture import nearest_rank, summarize
+from evaluate import normalize_mac, require_status, validate_begin, validate_window, validate_kernels, capture_kernels, matched_oracle, KERNEL_CASES, KERNEL_CHECKS, Link, plan
+from analyse_capture import nearest_rank, summarize, lifecycle_summary
 from package import manifest_for, verify
 
 def fixture():
     begin={"type":"bench_begin","request_id":12,"samples":3,"seed":1,"palette":0,"x":0.5,"y":0.5,"cap_fps":0,"simulation":"one-fixed-step-per-present",
-           "scene":"gate","preset":0,"strip_rows":8,"parallel":False,"compute":False,"transport":"window","damage":False,"hud":False,"warmup":30,"dt":0.016666667,"source":"123456789abc"}
+           "scene":"gate","preset":0,"model":"default","strip_rows":8,"parallel":False,"compute":False,"transport":"window","damage":False,"hud":False,"warmup":30,"dt":0.016666667,"source":"123456789abc"}
     samples=[]
     for i in range(3):
         record={k:10 for k in ("sim_us","raster_us","compose_us","submit_us","wait_us","present_us",
@@ -46,11 +48,11 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(status["touch"]["queue_high_water"],2)
         self.assertEqual(status["resources"]["arena_heap_bytes"],84672)
     def test_identity(self):
-        s={"type":"status","schema":1,"board":"ESP32-2432S028R-ILI9341","chip":"ESP32-D0WD-V3",
+        s={"type":"status","schema":1,"ready":True,"failure":"","board":"ESP32-2432S028R-ILI9341","chip":"ESP32-D0WD-V3",
            "mac":"aa:bb:cc:00:11:22","width":320,"height":240,"flash_bytes":4194304,"psram_bytes":0,"source":"123456789abc",
            "source_dirty":False,"build_identity":"VISIONS_BUILD:123456789abc:clean","cores":2,"cpu_mhz":240,"lcd_hz":40000000,"flash_hz":40000000}
         require_status(s,s["mac"],"123456789abcdef")
-        for key,value in (("chip","ESP32-S3"),("chip","ESP32-C3"),("chip","ESP32-S2"),("chip","ESP32-C6"),("chip","ESP32-unknown"),("width",240),("flash_bytes",8388608),("psram_bytes",2097152),("source","000000000000")):
+        for key,value in (("ready",False),("ready",1),("ready",None),("chip","ESP32-S3"),("chip","ESP32-C3"),("chip","ESP32-S2"),("chip","ESP32-C6"),("chip","ESP32-unknown"),("width",240),("flash_bytes",8388608),("psram_bytes",2097152),("source","000000000000")):
             wrong=dict(s);wrong[key]=value
             with self.assertRaises(ValueError):require_status(wrong,s["mac"],"123456789abcdef")
     def test_exact_samples(self):
@@ -67,7 +69,7 @@ class CaptureTests(unittest.TestCase):
         w=fixture();validate_begin(w["begin"],w["case"],w["before"])
         for key,value in (("scene","plasma"),("preset",1),("seed",2),("palette",1),("x",0.6),("y",0.6),("hud",True),
                           ("warmup",0),("dt",0.0333),("transport","stream"),("damage",True),("parallel",True),("compute",True),("strip_rows",16),
-                          ("cap_fps",30),("source","wrong"),("simulation","wall-clock")):
+                          ("cap_fps",30),("source","wrong"),("simulation","wall-clock"),("model","float")):
             begin=dict(w["begin"]);begin[key]=value
             with self.assertRaises(ValueError):validate_begin(begin,w["case"],w["before"])
     def test_partial_window(self):
@@ -84,6 +86,8 @@ class CaptureTests(unittest.TestCase):
             with self.assertRaises(ValueError):matched_oracle(w["begin"],end,references)
         w["begin"]["preset"]=1
         self.assertEqual(matched_oracle(w["begin"],w["end"],references),"reference")
+        w["begin"].update(scene="morphogen",model="float")
+        self.assertEqual(matched_oracle(w["begin"],w["end"],references),"reference")
     def test_summary(self):
         s=summarize(fixture())
         self.assertEqual(s["present_fps"],500)
@@ -99,12 +103,34 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(nearest_rank([1],99),1)
         with self.assertRaises(ValueError):nearest_rank([],99)
     def test_plans(self):
-        self.assertEqual(len(plan("portfolio")),51)
+        self.assertEqual(len(plan("portfolio")),54)
+        self.assertEqual(len(plan("endurance")),3*len(plan("portfolio")))
+        self.assertEqual({c["cycle"] for c in plan("endurance")},{0,1,2})
         self.assertEqual(len(plan("display")),28)
         self.assertEqual(len(plan("quick")),6)
         self.assertEqual(len(plan("transport")),36)
         self.assertEqual(len(plan("damage")),18)
         self.assertEqual(len(plan("compute")),24)
+        self.assertEqual(len(plan("models")),24)
+
+    def test_lifecycle_revisits_compare_only_matching_workloads(self):
+        windows=[]
+        for heap,largest in ((10000,8000),(9990,7000),(10000,8000)):
+            w=fixture();w["after"]={"heap_free":heap,"largest_block":largest,"loop_stack_hwm_bytes":3000,"worker_stack_hwm_bytes":0}
+            windows.append(w)
+        result=lifecycle_summary(windows)
+        self.assertEqual(result["repeated_cohorts"],1)
+        cohort=result["cohorts"][0]
+        self.assertEqual(cohort["visits"],3)
+        self.assertEqual(cohort["heap_free_delta"],0)
+        self.assertEqual(cohort["heap_free_min"],9990)
+        self.assertTrue(cohort["decrease_observed"])
+        windows[1]["begin"]["parallel"]=True
+        result=lifecycle_summary(windows)
+        self.assertEqual(result["cohorts"][0]["visits"],2)
+        self.assertFalse(result["cohorts"][0]["decrease_observed"])
+        windows[2]["after"]["largest_block"]=20000
+        with self.assertRaises(ValueError):lifecycle_summary(windows)
     def test_package_checksum_and_paths(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp);(p/"file.bin").write_bytes(b"actual output")
@@ -118,7 +144,7 @@ class CaptureTests(unittest.TestCase):
                  "begin":{"type":"kernels_begin","request_id":3,"source":"123456789abc","repetitions":3,
                           "timer_resolution_ns":1000,"clock":"esp_timer_get_time_us_times_1000","arena_capacity":84672,
                           "uart_driver_tx_bytes":0,"uart_barrier":"uart_wait_tx_done_after_unbuffered_writes","display_active":False,"simulation_active":False,"core":1},
-                 "end":{"type":"kernels_end","request_id":3,"pass":True,"arena_used":56080,"telemetry_drops":0,
+                 "end":{"type":"kernels_end","request_id":3,"pass":True,"arena_used":57696,"telemetry_drops":0,
                         "uart_completion_pass":True,"numerical_pass":True,"rx_pending_bytes":0,"checks":len(KERNEL_CHECKS),"cases":len(KERNEL_CASES)},
                  "checks":[{"name":name,"pass":True,"observed":0,"limit":1} for name in KERNEL_CHECKS],
                  "results":[],"samples":[]}
@@ -133,5 +159,26 @@ class CaptureTests(unittest.TestCase):
                        lambda w:w["checks"].pop(),lambda w:w["results"][0].update(output_hash="oops")):
             changed=copy.deepcopy(fixture);mutate(changed)
             with self.assertRaises(ValueError):validate_kernels(changed,3)
+    def test_failed_kernel_cohort_still_observes_restore(self):
+        class FakeLink:
+            def __init__(self):self.observed=[];self.closed=False
+            def send(self,text):self.observed.append(text)
+            def status_bundle(self):return {"telemetry_drops":0}
+            def until(self,kind,*args):self.observed.append(kind);return {"type":kind,"pass":True}
+            def record(self,*args):return {"type":"kernels_end","telemetry_drops":0}
+            def close(self):self.closed=True
+        link=FakeLink()
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp)/"failed-cohort"
+            args=SimpleNamespace(expected_source="a"*40,out=folder,expected_mac="aa:bb:cc:00:11:22",port="FAKE",repetitions=3,timeout=1)
+            with patch("evaluate.Link",return_value=link),patch("evaluate.require_status"),patch("evaluate.validate_kernels",side_effect=ValueError("numerical gate failed")):
+                with self.assertRaisesRegex(ValueError,"numerical gate failed"):capture_kernels(args)
+            receipt=json.loads((folder/"kernels.json").read_text())
+            self.assertEqual(receipt["status"],"FAIL")
+            self.assertFalse(receipt["cohort_validation"]["pass"])
+            self.assertTrue(receipt["restore"]["pass"])
+            self.assertIn("after",receipt)
+            self.assertIn("kernels_restore",link.observed)
+            self.assertTrue(link.closed)
 
 if __name__=="__main__":unittest.main()

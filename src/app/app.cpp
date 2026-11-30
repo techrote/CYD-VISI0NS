@@ -1,4 +1,6 @@
 #include "visions/app.h"
+#include "visions/population/reaction_diffusion.h"
+#include "visions/population/fluid.h"
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -24,11 +26,16 @@ int findScene(const char* id) {
 }
 App::~App() { delete scene_; }
 void App::release() { delete scene_; scene_=nullptr; arena_.reset(); cancelInput(); ++generation_; }
-bool App::select(size_t index,unsigned preset,uint32_t seed) {
+bool App::select(size_t index,unsigned preset,uint32_t seed,SceneModel model) {
   if(index>=sceneCount() || preset>=kPresetCount) { error_="Invalid scene or preset"; return false; }
   const auto& meta=sceneInfo(index);
+  const bool allowed=model==SceneModel::Default||
+    (model==SceneModel::Float&&std::strcmp(meta.id,"morphogen")==0)||
+    (model==SceneModel::FirstOrder&&std::strcmp(meta.id,"fluid")==0);
+  if(!allowed){error_="Numerical model unavailable for scene";return false;}
   if(meta.state_bytes>arena_.capacity()) { error_="Scene exceeds arena capacity"; return false; }
-  Scene* next=createScene(index);
+  Scene* next=model==SceneModel::Float?population::makeMorphogenFloat():
+    model==SceneModel::FirstOrder?population::makeFluid(false):createScene(index);
   if(!next) { error_="Scene object allocation failed"; return false; }
   // Once admission succeeds the old arena contents can be released. On unexpected
   // init failure leave a coherent error state rather than a dangling old scene.
@@ -37,21 +44,35 @@ bool App::select(size_t index,unsigned preset,uint32_t seed) {
   if(!next->init(arena_,chosen_seed,preset) || arena_.failed() || arena_.used()>meta.state_bytes) {
     delete next; arena_.reset(); error_="Scene initialization failed"; return false;
   }
-  scene_=next; index_=index; preset_=preset; seed_=chosen_seed; frame_=0;
+  scene_=next; index_=index; preset_=preset; seed_=chosen_seed; frame_=0;model_=model;
   ++generation_;
   params_={0.5f,0.5f}; touch_down_=false; touch_drag_=false; error_="";
   makePalette(palette_index_,palette_);
   return true;
 }
+const char* App::modelName() const {
+  if(scene_&&std::strcmp(scene_->info().id,"morphogen")==0)return model_==SceneModel::Float?"float":"q15";
+  if(scene_&&std::strcmp(scene_->info().id,"fluid")==0)return model_==SceneModel::FirstOrder?"first-order":"maccormack";
+  return "default";
+}
 bool App::action(Action a) {
   switch(a) {
     case Action::Previous: return select((index_+sceneCount()-1)%sceneCount());
     case Action::Next: return select((index_+1)%sceneCount());
-    case Action::Preset: return select(index_,(preset_+1)%kPresetCount,seed_);
+    case Action::Preset: return select(index_,(preset_+1)%kPresetCount,seed_,model_);
     case Action::Palette: setPalette(palette_index_+1); return true;
     case Action::Pause: paused_=!paused_; return true;
-    case Action::Reset: return select(index_,preset_,seed_);
+    case Action::Reset: return select(index_,preset_,seed_,model_);
     case Action::Hud: hud_=!hud_; return true;
+    case Action::Model: {
+      if(!scene_)return false;
+      const bool chemistry=std::strcmp(scene_->info().id,"morphogen")==0;
+      if(!chemistry&&std::strcmp(scene_->info().id,"fluid")!=0)return false;
+      const auto alternative=chemistry?SceneModel::Float:SceneModel::FirstOrder;
+      const auto parameters=params_;
+      if(!select(index_,preset_,seed_,model_==alternative?SceneModel::Default:alternative))return false;
+      params_=parameters;return true;
+    }
   }
   return false;
 }

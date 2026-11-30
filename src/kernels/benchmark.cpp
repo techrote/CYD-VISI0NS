@@ -8,6 +8,7 @@
 namespace visions::kernels {
 namespace {
 constexpr int W = 128, H = 96, Cells = W * H, Strip = 320 * 8, Particles = 512;
+constexpr unsigned MaxRepetitions = 101;
 struct Workspace {
   uint8_t *in, *out;
   uint32_t *bits, *next_bits;
@@ -15,6 +16,7 @@ struct Workspace {
   int16_t *oscillator, *axis_x, *axis_y;
   Particle* particles;
   float *x, *y, *vx, *vy;
+  uint64_t *raw, *sorted;
   bool allocate(Arena& a) {
     in = a.array<uint8_t>(Cells); out = a.array<uint8_t>(Cells);
     bits = a.array<uint32_t>(Cells / 32); next_bits = a.array<uint32_t>(Cells / 32);
@@ -24,6 +26,10 @@ struct Workspace {
     particles = a.array<Particle>(Particles);
     x = a.array<float>(Particles); y = a.array<float>(Particles);
     vx = a.array<float>(Particles); vy = a.array<float>(Particles);
+    // Reuse the reclaimed scene arena rather than the command-task stack.
+    // Admission and zero initialization precede all gates and timed intervals.
+    raw = a.array<uint64_t>(MaxRepetitions);
+    sorted = a.array<uint64_t>(MaxRepetitions);
     return !a.failed();
   }
 };
@@ -225,8 +231,7 @@ bool runBenchmark(Arena& arena, const BenchmarkCallbacks& cb, unsigned repetitio
   for (int i = 0; i < Strip; ++i) blend_exact &= w.next_colors[i] == blend565(w.colors[i], w.palette[w.in[i]], 91);
   gate("matched_rgb565_blend", blend_exact, !blend_exact, 0);
   if (!valid) return false;
-  repetitions = std::max(3u, std::min(101u, repetitions));
-  uint64_t raw[101] = {}, sorted[101] = {};
+  repetitions = std::max(3u, std::min(MaxRepetitions, repetitions));
   for (unsigned id = 0; id < CaseCount; ++id) {
     const Case which = static_cast<Case>(id);
     seedInput(w, which);
@@ -242,17 +247,17 @@ bool runBenchmark(Arena& arena, const BenchmarkCallbacks& cb, unsigned repetitio
       execute(w, which);
       const uint64_t end = cb.now_ns(cb.context);
       if (end < begin) { gate("monotonic_benchmark_clock", false, 1, 0); return false; }
-      raw[repetition] = end - begin;
+      w.raw[repetition] = end - begin;
       // Observing the output after each interval prevents dead-code elimination.
       // Hashing, reset, callbacks and yielding are excluded from reported costs.
       hash = outputHash(w, which);
       if (cb.yield) cb.yield(cb.context);
     }
-    std::copy_n(raw, repetitions, sorted);
-    std::sort(sorted, sorted + repetitions);
+    std::copy_n(w.raw, repetitions, w.sorted);
+    std::sort(w.sorted, w.sorted + repetitions);
     const unsigned p95 = (repetitions * 95u + 99u) / 100u - 1u;
     const BenchmarkResult result{cases[id].id, cases[id].workload, cases[id].equivalence, cases[id].units,
-      repetitions, sorted[repetitions / 2], sorted[p95], sorted[repetitions - 1], hash, raw};
+      repetitions, w.sorted[repetitions / 2], w.sorted[p95], w.sorted[repetitions - 1], hash, w.raw};
     if (cb.result) cb.result(cb.context, result);
   }
   return true;

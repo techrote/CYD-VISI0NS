@@ -14,6 +14,41 @@ def nearest_rank(values: list[int], percentile: int) -> int:
     if not 1 <= percentile <= 100: raise ValueError("Invalid percentile")
     return sorted(values)[math.ceil(len(values)*percentile/100)-1]
 
+def lifecycle_summary(windows: list[dict]) -> dict:
+    """Compare repeated *matching* post-window states without declaring a leak."""
+    groups = {}
+    fields = ("source", "scene", "preset", "model", "seed", "palette", "x", "y", "hud",
+              "strip_rows", "parallel", "compute", "transport", "damage", "samples", "warmup")
+    for window in windows:
+        begin, after = window["begin"], window["after"]
+        for name in ("heap_free", "largest_block", "loop_stack_hwm_bytes", "worker_stack_hwm_bytes"):
+            if type(after.get(name)) is not int or after[name] < 0:
+                raise ValueError("Incomplete lifecycle memory observation: " + name)
+        if after["largest_block"] > after["heap_free"]:
+            raise ValueError("Inconsistent lifecycle heap observation")
+        key = tuple(begin[name] for name in fields)
+        groups.setdefault(key, []).append(after)
+    cohorts = []
+    for key, observations in groups.items():
+        if len(observations) < 2: continue
+        first, last = observations[0], observations[-1]
+        cohort = dict(zip(fields, key))
+        cohort.update(visits=len(observations),
+                      heap_free_first=first["heap_free"], heap_free_last=last["heap_free"],
+                      heap_free_delta=last["heap_free"]-first["heap_free"],
+                      largest_block_first=first["largest_block"], largest_block_last=last["largest_block"],
+                      largest_block_delta=last["largest_block"]-first["largest_block"],
+                      heap_free_min=min(o["heap_free"] for o in observations),
+                      largest_block_min=min(o["largest_block"] for o in observations),
+                      loop_stack_hwm_min=min(o["loop_stack_hwm_bytes"] for o in observations),
+                      worker_stack_hwm_min=min(o["worker_stack_hwm_bytes"] for o in observations))
+        # Preserve intermediate dips too; a later recovery must remain visible.
+        cohort["decrease_observed"] = (cohort["heap_free_min"] < cohort["heap_free_first"] or
+                                        cohort["largest_block_min"] < cohort["largest_block_first"])
+        cohorts.append(cohort)
+    return {"repeated_cohorts": len(cohorts), "cohorts": cohorts,
+            "scope": "Post-window allocator observations for identical workloads; a decrease requires review, and a finite stable cohort does not prove absence of leaks. Lazy driver/worker allocation and fragmentation remain separate explanations."}
+
 def summarize(window: dict) -> dict:
     begin, samples, end = window["begin"], window["samples"], window["end"]
     validate_begin(begin,window["case"],window["before"])
@@ -27,11 +62,16 @@ def summarize(window: dict) -> dict:
                   present_fps=len(samples)*1_000_000/sum(s["interval_us"] for s in samples),
                   heap_free_min=min(s["heap_free"] for s in samples), largest_block_min=min(s["largest_block"] for s in samples),
                   state_hash=end["state_hash"],frame_hash=end["frame_hash"],matched_oracle=window.get("matched_oracle","unchecked"))
-    result.update(transport=begin["transport"],damage=begin["damage"],compute=begin["compute"],
+    result.update(transport=begin["transport"],damage=begin["damage"],compute=begin["compute"],model=begin["model"],
                   generated_pixels=sum(s["generated_pixels"] for s in samples),
                   transmitted_pixels=sum(s["transmitted_pixels"] for s in samples),
                   submissions=sum(s["submissions"] for s in samples),
                   fullscreen_pixel_fraction=sum(s["transmitted_pixels"] for s in samples)/(len(samples)*76800))
+    if "after" in window:
+        after = window["after"]
+        result.update(transition_us=after["transition_us"],
+                      loop_stack_hwm_bytes=after["loop_stack_hwm_bytes"],
+                      worker_stack_hwm_bytes=after["worker_stack_hwm_bytes"])
     for field in ("sim_us", "raster_us", "compose_us", "submit_us", "wait_us", "present_us", "interval_us",
                   "main_render_us", "worker_render_us", "join_us", "service_gap_us", "service_us", "compare_us",
                   "transfer_ownership_us", "completion_observed_us"):
@@ -56,14 +96,16 @@ def main() -> None:
     args = parser.parse_args()
     folder = args.folder.resolve()
     capture = json.loads((folder/"capture.json").read_text())
-    rows = []
+    rows, windows = [], []
     for entry in capture["windows"]:
         path = (folder/entry["file"]).resolve()
         if not path.is_relative_to(folder): raise ValueError("Invalid capture file path")
         if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]: raise ValueError("Capture checksum mismatch")
-        rows.append(summarize(json.loads(path.read_text())))
+        window = json.loads(path.read_text())
+        rows.append(summarize(window)); windows.append(window)
     summary = {"schema":1,"evidence":"physical-firmware-capture", "capture_status":capture["status"],
                "source":capture["source_expected"],"complete_windows":len(rows),"windows":rows,
+               "lifecycle":lifecycle_summary(windows),
                "limits":["Software present completion is not panel scanout or contact-to-photon latency.",
                          "Main and worker render times overlap; phase totals must not be added indiscriminately.",
                          "Transfer ownership includes queued and in-flight time until a wait observes release; it overlaps rasterization.",

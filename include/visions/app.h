@@ -13,7 +13,8 @@ const SceneInfo& sceneInfo(size_t index);
 Scene* createScene(size_t index);
 int findScene(const char* id);
 
-enum class Action : uint8_t { Previous, Next, Preset, Palette, Pause, Reset, Hud };
+enum class SceneModel : uint8_t { Default, Float, FirstOrder };
+enum class Action : uint8_t { Previous, Next, Preset, Palette, Pause, Reset, Hud, Model };
 struct InputSample {
   bool valid = false;
   bool down = false;
@@ -29,7 +30,7 @@ class App {
   ~App();
   App(const App&) = delete;
   App& operator=(const App&) = delete;
-  bool select(size_t index, unsigned preset = 0, uint32_t seed = 0);
+  bool select(size_t index, unsigned preset = 0, uint32_t seed = 0, SceneModel model = SceneModel::Default);
   void release();
   bool action(Action action);
   void step();
@@ -47,6 +48,8 @@ class App {
   Parameters parameters() const { return params_; }
   size_t index() const { return index_; }
   unsigned preset() const { return preset_; }
+  SceneModel model() const {return model_;}
+  const char* modelName() const;
   unsigned paletteIndex() const { return palette_index_; }
   uint32_t seed() const { return seed_; }
   uint32_t frame() const { return frame_; }
@@ -65,6 +68,7 @@ class App {
   Parameters params_{};
   size_t index_ = 0;
   unsigned preset_ = 0;
+  SceneModel model_=SceneModel::Default;
   unsigned palette_index_ = 0;
   uint32_t seed_ = 1;
   uint32_t frame_ = 0;

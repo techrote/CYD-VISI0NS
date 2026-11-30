@@ -11,6 +11,9 @@
     "mac": "ff:ff:ff:ff:ff:ff",
     "scene": "interference",
     "transport": "window",
+    "model": "first-order",
+    "failure": "Scene resource budget exceeds target limit",
+    "ready": "false",
     "paused": "false",
     "hud": "false",
     "parallel": "false",
@@ -22,9 +25,9 @@
   },
   "records": {
     "status": {
-      "payload_bytes": 1196,
-      "ring_bytes": 1197,
-      "format_sha256": "7e192e36efae60976fa146321ea0b603fb663af65afc636a4066eca4f47c1613"
+      "payload_bytes": 1287,
+      "ring_bytes": 1288,
+      "format_sha256": "17cf3aa00a27d10561f877efe88db88957ece2b48a32f2b1d8d7ed56550d98c7"
     },
     "touch_status": {
       "payload_bytes": 272,
@@ -45,13 +48,13 @@
   "format_buffer_bytes": 1536,
   "ring_usable_bytes": 4095,
   "finish_free_greater_than": 3000,
-  "finish_batch_bytes": 2219,
-  "minimum_remaining_ring_bytes": 782,
+  "finish_batch_bytes": 2310,
+  "minimum_remaining_ring_bytes": 691,
   "source_sha256": {
-    "src/platform/esp32/main.cpp": "524111cd6feb7a198c093bd88b4c2dd0250341e2f7de55a818206b941ce12d08",
+    "src/platform/esp32/main.cpp": "5f5fbe5b64ca76dbf29365eeaf84e1f1e040354c953d81ae0f13b5ab28e4b1c7",
     "src/platform/esp32/telemetry.h": "17b2f5d56903dcaa1a2d06a334d252961cc89849c58137efe42723a73a9a7bec",
     "include/visions/build.h": "b3df4645ee2b713e24c492f876a4b9d7fdc1246a5879f432faeb0614754c9191",
-    "src/population/population.cpp": "21d5f60bfd608bc1e03bb334c82281b96e3dfc35de1814bbf3ff55779c207e52",
+    "src/population/population.cpp": "8ac333b6b9d4ab8a09403b7ae2e74bc163640b12d3d1912a04a67cd7447cc7fd",
     "src/kernel_scenes/registry.cpp": "c1ecd5ee30120a8c085dca02bdb3d1cf3eb5306eb1f0fb1a3a6b186e7231514d"
   }
 }

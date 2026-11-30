@@ -38,7 +38,7 @@ No mandatory dependency on these repositories is intended. Inspect licensing and
 
 ## Status
 
-VISIONS-FOUNDATION-001 implements a standalone graphical instrument with **17 independent specimens and 51 presets**, eight palettes, fullscreen interaction, a native Windows preview and deterministic headless rendering. The same portable C++ scene code builds for the classic CYD. The implementation remains **Draft/HOLD** pending owner physical evaluation; native execution and successful compilation do not establish physical display quality or frame rate.
+VISIONS-FOUNDATION-001 implements a standalone graphical instrument with **18 independent specimens and 54 presets**, eight palettes, fullscreen interaction, a native Windows preview and deterministic headless rendering. The same portable C++ scene code builds for the classic CYD. The implementation remains **Draft/HOLD** pending owner physical evaluation; native execution and successful compilation do not establish physical display quality or frame rate.
 
 ## Run and evaluate
 
@@ -48,7 +48,7 @@ VISIONS-FOUNDATION-001 implements a standalone graphical instrument with **17 in
 - [Source and dependency provenance](docs/PROVENANCE.md) and [license status](LICENSE_STATUS.md).
 - [CI artifacts](https://github.com/techrote/CYD-VISI0NS/actions/workflows/qualification.yml): Windows executable, firmware images, source archive, gallery and timing receipts.
 
-The opening collection covers PLASMA, INTERFERENCE, WARP, SPECTRAL, FRACTAL, GATE, ASHFIRE, KALEIDO, GLYPHFALL, ATTRACTOR, FLOWFIELD, MORPHOGEN, EXCITABLE, ORGANISM, FEEDBACK, VOXEL and RETICULUM. Their state ranges from direct mathematical generation to packed cellular grids, particles, colour-preserving history and heightfield projection. These are distinct algorithms rather than palette variants.
+The opening collection covers PLASMA, INTERFERENCE, WARP, SPECTRAL, FRACTAL, GATE, ASHFIRE, KALEIDO, GLYPHFALL, ATTRACTOR, FLOWFIELD, MORPHOGEN, EXCITABLE, ORGANISM, FEEDBACK, VOXEL, RETICULUM and FLUID. Their state ranges from direct mathematical generation to packed cellular grids, particles, colour-preserving history and heightfield projection. These are distinct algorithms rather than palette variants.
 
 ### Native build
 
@@ -62,7 +62,7 @@ build/visions render --scene gate --preset 0 --frames 240 --out gate.ppm
 python tools/gallery.py --exe build/visions --out artifacts/gallery
 ```
 
-On Windows use the packaged `Open-Visions.cmd`, or build with Visual Studio 2022 and run `build/Release/visions.exe window`. Left/right selects scenes, **P** changes preset, **C** changes palette, **Space** pauses, **R** resets, **H** toggles controls, and dragging changes the scene's two named parameters. The console renderer works on Linux, macOS and Windows; the dependency-free interactive window currently uses Win32 GDI.
+On Windows use the packaged `Open-Visions.cmd`, or build with Visual Studio 2022 and run `build/Release/visions.exe window`. Left/right selects scenes, **P** changes preset, **C** changes palette, **Space** pauses, **R** resets, **H** toggles controls, and dragging changes the scene's two named parameters. **M** switches MORPHOGEN's Q15/FP32 or FLUID's dye models, **F11** toggles fullscreen and **S** saves an exact BMP. The console renderer works on Linux, macOS and Windows; the dependency-free interactive window currently uses Win32 GDI.
 
 ### Classic CYD build
 

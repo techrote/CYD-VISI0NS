@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Explicit owner-operated CYD identification, capture and application-only install."""
+"""Explicit owner-operated CYD identification, capture and selected installation."""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 SCENES = ["plasma", "interference", "warp", "spectral", "fractal", "gate", "ashfire", "kaleido",
-          "glyphfall", "attractor", "flowfield", "morphogen", "excitable", "organism", "feedback", "voxel", "reticulum"]
+          "glyphfall", "attractor", "flowfield", "morphogen", "excitable", "organism", "feedback", "voxel", "reticulum", "fluid"]
 # Exact classic-family model strings returned by the pinned Arduino core's
 # Esp.cpp. An ESP32 prefix alone would also admit S2/C6 and future families.
 CLASSIC_CHIPS = {"ESP32-D0WDQ6-V3", "ESP32-D0WDQ6", "ESP32-D0WD-V3", "ESP32-D0WD",
@@ -27,6 +27,8 @@ KERNEL_CHECKS = {"oscillator_float", "oscillator_lut", "oscillator_branchless", 
 ROOT = Path(__file__).resolve().parents[1]
 def utc() -> str: return datetime.now(timezone.utc).isoformat()
 def reject_json_constant(value: str): raise ValueError("Nonfinite JSON constant: "+value)
+def default_model(scene: str) -> str:
+    return "q15" if scene=="morphogen" else "maccormack" if scene=="fluid" else "default"
 def normalize_mac(value: str) -> str:
     value = value.lower().replace("-", ":")
     if not re.fullmatch(r"(?:[0-9a-f]{2}:){5}[0-9a-f]{2}", value): raise ValueError("Expected a six-byte board MAC")
@@ -34,6 +36,8 @@ def normalize_mac(value: str) -> str:
 
 def require_status(status: dict, mac: str | None, source: str | None) -> None:
     if status.get("type") != "status" or status.get("schema") != 1: raise ValueError("Not a VISI0NS status receipt")
+    if status.get("ready") is not True:
+        raise ValueError("Firmware application is unavailable: " + str(status.get("failure", "inspect serial boot log")))
     if status.get("board") != "ESP32-2432S028R-ILI9341": raise ValueError("Wrong firmware hardware profile")
     if status.get("chip") not in CLASSIC_CHIPS:
         raise ValueError("Classic ESP32 required")
@@ -49,6 +53,7 @@ def require_status(status: dict, mac: str | None, source: str | None) -> None:
 
 def validate_begin(begin: dict, case: dict, before: dict) -> None:
     expected = {"scene": case["scene"], "preset": case["preset"], "strip_rows": case["rows"],
+                "model": case.get("model", default_model(case["scene"])),
                 "parallel": bool(case["parallel"]), "compute": bool(case.get("compute", 0)), "transport": case.get("transport", "window"),
                 "damage": bool(case.get("damage", 0)), "palette": 0, "x": 0.5, "y": 0.5,
                 "cap_fps": 0, "hud": False, "warmup": 30, "simulation": "one-fixed-step-per-present",
@@ -92,7 +97,7 @@ def validate_window(begin: dict, samples: list[dict], end: dict, requested: int)
 def matched_oracle(begin: dict, end: dict, references: dict) -> str:
     # Pipeline, transport and worker choices must not alter a matched model.
     # Cross-compiler and cross-chip floating-point agreement is a separate gate.
-    key=tuple(begin[name] for name in ("source","scene","preset","seed","palette","x","y","hud","warmup","samples","simulation","dt"))
+    key=tuple(begin[name] for name in ("source","scene","preset","model","seed","palette","x","y","hud","warmup","samples","simulation","dt"))
     observed=(end["state_hash"],end["frame_hash"])
     if key not in references:
         references[key]=observed
@@ -152,6 +157,11 @@ def plan(name: str) -> list[dict]:
     quick = ["plasma", "gate", "ashfire", "flowfield", "morphogen", "feedback"]
     if name == "quick": return [dict(scene=s, preset=0, rows=8, parallel=0) for s in quick]
     if name == "portfolio": return [dict(scene=s, preset=p, rows=8, parallel=0) for s in SCENES for p in range(3)]
+    if name == "endurance":
+        # Revisit every allocation/lifecycle cohort after a complete portfolio
+        # cycle. Identical state/frame oracles apply across visits too.
+        return [dict(scene=s,preset=p,rows=8,parallel=0,cycle=cycle)
+                for cycle in range(3) for s in SCENES for p in range(3)]
     if name == "display":
         return [dict(scene=s, preset=0, rows=r, parallel=p) for s in ("plasma", "gate", "flowfield", "morphogen")
                 for r, p in ((1, 0), (4, 0), (8, 0), (16, 0), (4, 1), (8, 1), (16, 1))]
@@ -164,6 +174,10 @@ def plan(name: str) -> list[dict]:
     if name == "compute":
         return [dict(scene=s, preset=p, rows=8, parallel=r, compute=c)
                 for s in ("morphogen", "reticulum") for p in range(3) for r in (0, 1) for c in (0, 1)]
+    if name == "models":
+        return [dict(scene=scene,preset=p,rows=8,parallel=r,compute=0,model=m)
+                for scene,models in (("morphogen",("q15","float")),("fluid",("maccormack","first-order")))
+                for p in range(3) for m in models for r in (0,1)]
     raise ValueError("Unknown plan")
 
 def expected_source(args) -> str | None:
@@ -185,14 +199,19 @@ def capture(args) -> None:
         for setting in ("cap 0", "hud 0", "pause 0", "palette 0", "params 0.5 0.5", "damage 0", "compute 0", "transport window"):
             require_status(link.configure(setting), args.expected_mac, source)
         for index, case in enumerate(plan(args.plan)):
-            for setting in ("damage 0", f'transport {case.get("transport", "window")}', f'scene {case["scene"]}',
-                            f'preset {case["preset"]}', f'pipeline {case["rows"]}', f'parallel {case["parallel"]}',
-                            f'compute {case.get("compute", 0)}', f'damage {case.get("damage", 0)}'):
+            settings=["damage 0", f'transport {case.get("transport", "window")}', f'scene {case["scene"]}', f'preset {case["preset"]}']
+            if case["scene"] in ("morphogen","fluid"):
+                settings.append(f'model {case.get("model",default_model(case["scene"]))}')
+            settings.extend([f'pipeline {case["rows"]}', f'parallel {case["parallel"]}',
+                             f'compute {case.get("compute", 0)}', f'damage {case.get("damage", 0)}'])
+            for setting in settings:
                 status = link.configure(setting); require_status(status, args.expected_mac, source)
             if status["scene"] != case["scene"] or status["preset"] != case["preset"] or status["strip_rows"] != case["rows"] or int(status["parallel"]) != case["parallel"] or int(status["compute"]) != case.get("compute", 0):
                 raise ValueError("Device did not apply requested workload")
             if case.get("compute") and status["resources"].get("compute_supported") is not True:
                 raise ValueError("Requested scene has no parallel simulation implementation")
+            if status.get("model")!=case.get("model",default_model(case["scene"])):
+                raise ValueError("Device did not apply requested numerical model")
             link.send(f"bench {args.samples}"); begin = link.until("bench_begin")
             validate_begin(begin, case, status)
             samples = []; deadline = time.monotonic() + args.timeout
@@ -205,7 +224,7 @@ def capture(args) -> None:
             after = link.status_bundle(); require_status(after, args.expected_mac, source)
             if status.get("telemetry_drops") != end.get("telemetry_drops") or end.get("telemetry_drops") != after.get("telemetry_drops"):
                 raise ValueError("Telemetry loss occurred during the window")
-            name = f'{index:03d}-{case["scene"]}-p{case["preset"]}-r{case["rows"]}-c{case["parallel"]}-s{case.get("compute", 0)}-{case.get("transport", "window")}-d{case.get("damage", 0)}.json'
+            name = f'{index:03d}-{case["scene"]}-p{case["preset"]}-m{status["model"]}-r{case["rows"]}-c{case["parallel"]}-s{case.get("compute", 0)}-{case.get("transport", "window")}-d{case.get("damage", 0)}.json'
             window = {"status": "PASS", "case": case, "before": status, "begin": begin, "samples": samples, "end": end, "after": after}
             mismatch=None
             try:window["matched_oracle"]=matched_oracle(begin,end,matched)
@@ -286,11 +305,24 @@ def capture_kernels(args) -> None:
             elif kind=="kernel_sample":receipt["samples"].append(record)
             elif kind=="kernels_end":receipt["end"]=record;break
             if len(receipt["samples"])>len(KERNEL_CASES)*args.repetitions: raise ValueError("Unexpected extra kernel observations")
-        validate_kernels(receipt,args.repetitions)
-        receipt["restore"]=link.until("kernels_restore")
-        if receipt["restore"].get("pass") is not True:raise ValueError("Scene restoration failed after kernel campaign")
-        receipt["after"]=link.status_bundle();require_status(receipt["after"],args.expected_mac,source)
-        if receipt["after"].get("telemetry_drops")!=receipt["end"]["telemetry_drops"]: raise ValueError("Lost kernel completion receipt")
+        validation_error=None;restoration_error=None
+        try:
+            validate_kernels(receipt,args.repetitions)
+            receipt["cohort_validation"]={"pass":True}
+        except Exception as error:
+            validation_error=error;receipt["cohort_validation"]={"pass":False,"error":repr(error)}
+        # A failed numerical/timing cohort still has a meaningful restoration
+        # outcome. Observe it before closing the link, without converting the
+        # original cohort failure into success.
+        try:
+            receipt["restore"]=link.until("kernels_restore",min(args.timeout,30))
+            if receipt["restore"].get("pass") is not True:raise ValueError("Scene restoration failed after kernel campaign")
+            receipt["after"]=link.status_bundle();require_status(receipt["after"],args.expected_mac,source)
+            if receipt["after"].get("telemetry_drops")!=receipt["end"]["telemetry_drops"]:raise ValueError("Lost kernel completion receipt")
+        except Exception as error:
+            restoration_error=error;receipt["restoration_error"]=repr(error)
+        if validation_error:raise validation_error
+        if restoration_error:raise restoration_error
         receipt["status"]="PASS"
         print(f"PASS: {len(receipt['checks'])} numerical gates, {len(receipt['results'])} workloads, {len(receipt['samples'])} raw target samples")
     except Exception as error:
@@ -387,7 +419,7 @@ def main() -> None:
     cap = sub.add_parser("capture", help="Capture finite benchmarks from already installed VISI0NS firmware")
     cap.add_argument("--port", required=True); cap.add_argument("--expected-mac", required=True)
     cap.add_argument("--expected-source"); cap.add_argument("--out", type=Path, required=True)
-    cap.add_argument("--plan", choices=("quick", "portfolio", "display", "transport", "damage", "compute"), default="quick")
+    cap.add_argument("--plan", choices=("quick", "portfolio", "endurance", "display", "transport", "damage", "compute", "models"), default="quick")
     cap.add_argument("--samples", type=int, choices=range(1,129), default=96, metavar="1..128")
     cap.add_argument("--timeout", type=float, default=180)
     kernels=sub.add_parser("kernels",help="Capture finite numerical gates and matched target kernel timings")

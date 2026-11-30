@@ -32,6 +32,7 @@ No S3 SIMD instructions, PSRAM, wireless offload, auxiliary MCU or hardware over
 | XPT2046_Touchscreen | `d57f64c8b5f2bc5b8d10d121550806eeff7b06d9` (v1.4) |
 | Native CMake / Ninja setup | 3.31.6 / 1.11.1.4 |
 | Gallery Pillow | 11.1.0 in CI |
+| Offline gallery browser check | [Playwright 1.62.0](https://pypi.org/project/playwright/1.62.0/) and its pinned Chromium headless shell; CI-only Apache-2.0 tooling, not a firmware/viewer dependency |
 | Owner capture pyserial / esptool | 3.5 / 4.11.0 |
 
 PlatformIO telemetry is disabled in supplied build/CI commands. The target receipt records the source commit, hardware configuration and artifact hashes. Native compiler/OS and physical board conditions remain separate evidence dimensions. A compiler change can affect floating-point frame hashes; replay assertions are within the selected build, with independent numeric tolerances for approximations.

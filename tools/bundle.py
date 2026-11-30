@@ -11,7 +11,7 @@ from package import manifest_for, verify
 def load_package(folder: Path) -> dict:
     manifest=json.loads((folder/"manifest.json").read_text())
     verify(folder,manifest)
-    if manifest.get("source_dirty") or manifest.get("disposition")!="DRAFT/HOLD":
+    if manifest.get("source_dirty") is not False or manifest.get("local_unqualified") is not False or manifest.get("disposition")!="DRAFT/HOLD":
         raise ValueError("Only clean Draft/HOLD packages may enter the evaluator bundle")
     return manifest
 

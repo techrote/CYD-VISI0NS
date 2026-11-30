@@ -20,6 +20,7 @@ struct WindowState {
   const std::string* smoke_capture=nullptr;
   unsigned timer_count=0,paints=0;
   bool gdi_ok=true,interaction_ok=true;
+  bool model_controls_ok=false,fullscreen_restore_ok=false;
   bool fullscreen=false;
   WINDOWPLACEMENT placement{sizeof(WINDOWPLACEMENT)};
   int exit_code=0;
@@ -75,7 +76,8 @@ bool captureClient(HWND hwnd,WindowState& state) {
   receipt<<"{\"schema\":1,\"evidence\":\"native-Windows-GDI-execution\",\"source\":\""<<VISIONS_SOURCE_SHA
     <<"\",\"pass\":"<<(ok?"true":"false")<<",\"paint_calls\":"<<state.paints<<",\"pixel_probes\":"<<probes
     <<",\"mismatches\":"<<mismatches<<",\"channel_tolerance\":8,\"interaction_pass\":"<<(state.interaction_ok?"true":"false")
-    <<",\"scene\":\""<<state.app.scene()->info().id<<"\",\"frame_hash\":\""<<std::hex<<std::setw(16)<<std::setfill('0')
+    <<",\"model_controls_pass\":"<<(state.model_controls_ok?"true":"false")<<",\"fullscreen_restore_pass\":"<<(state.fullscreen_restore_ok?"true":"false")
+    <<",\"scene\":\""<<state.app.scene()->info().id<<"\",\"model\":\""<<state.app.modelName()<<"\",\"frame_hash\":\""<<std::hex<<std::setw(16)<<std::setfill('0')
     <<hashBytes(state.pixels.data(),state.pixels.size()*sizeof(uint16_t))<<"\",\"physical_cyd\":\"NOT-RUN\"}\n";
   ok=ok&&receipt.good();
   SelectObject(memory,old);DeleteObject(bitmap);DeleteDC(memory);ReleaseDC(hwnd,source);
@@ -117,6 +119,49 @@ LRESULT CALLBACK proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp) {
         SendMessage(hwnd,WM_KEYDOWN,'H',0);SendMessage(hwnd,WM_KEYDOWN,VK_SPACE,0);SendMessage(hwnd,WM_KEYDOWN,'R',0);
         s->interaction_ok=s->interaction_ok&&!s->app.hud()&&!s->app.paused()&&s->app.frame()==0;
       }
+      if(s->timer_count==4) {
+        const int index=findScene("morphogen");
+        const bool selected=index>=0&&s->app.select(static_cast<size_t>(index),2);
+        s->model_controls_ok=selected;
+        if(selected) {
+          s->app.setParameters(0.27f,0.81f);
+          SendMessage(hwnd,WM_KEYDOWN,'M',0);
+          const auto parameters=s->app.parameters();
+          s->model_controls_ok=s->app.model()==SceneModel::Float&&s->app.frame()==0&&
+            std::abs(parameters.x-0.27f)<0.001f&&std::abs(parameters.y-0.81f)<0.001f;
+          SendMessage(hwnd,WM_KEYDOWN,'P',0);SendMessage(hwnd,WM_KEYDOWN,'R',0);
+          s->model_controls_ok=s->model_controls_ok&&s->app.model()==SceneModel::Float&&s->app.preset()==0&&s->app.frame()==0;
+          SendMessage(hwnd,WM_KEYDOWN,'M',0);
+          s->model_controls_ok=s->model_controls_ok&&s->app.model()==SceneModel::Default;
+          SendMessage(hwnd,WM_KEYDOWN,'M',0);
+          s->model_controls_ok=s->model_controls_ok&&s->app.model()==SceneModel::Float;
+        }
+        s->interaction_ok=s->interaction_ok&&s->model_controls_ok;
+      }
+      if(s->timer_count==5) {
+        RECT before{},after{};GetClientRect(hwnd,&before);
+        SendMessage(hwnd,WM_KEYDOWN,VK_F11,0);
+        s->fullscreen_restore_ok=s->fullscreen;
+        SendMessage(hwnd,WM_KEYDOWN,VK_F11,0);GetClientRect(hwnd,&after);
+        s->fullscreen_restore_ok=s->fullscreen_restore_ok&&!s->fullscreen&&
+          before.left==after.left&&before.right==after.right&&before.top==after.top&&before.bottom==after.bottom;
+        s->interaction_ok=s->interaction_ok&&s->fullscreen_restore_ok;
+      }
+      if(s->timer_count==6) {
+        const int index=findScene("fluid");
+        bool checked=index>=0&&s->app.select(static_cast<size_t>(index),1);
+        if(checked) {
+          s->app.setParameters(0.31f,0.72f);SendMessage(hwnd,WM_KEYDOWN,'M',0);
+          const auto parameters=s->app.parameters();
+          checked=s->app.model()==SceneModel::FirstOrder&&s->app.frame()==0&&
+            std::abs(parameters.x-0.31f)<0.001f&&std::abs(parameters.y-0.72f)<0.001f;
+          SendMessage(hwnd,WM_KEYDOWN,'P',0);SendMessage(hwnd,WM_KEYDOWN,'R',0);
+          checked=checked&&s->app.model()==SceneModel::FirstOrder&&s->app.preset()==2&&s->app.frame()==0;
+          SendMessage(hwnd,WM_KEYDOWN,'M',0);checked=checked&&s->app.model()==SceneModel::Default;
+        }
+        s->model_controls_ok=s->model_controls_ok&&checked;
+        s->interaction_ok=s->interaction_ok&&checked;
+      }
       render(s->app,s->pixels.data());InvalidateRect(hwnd,nullptr,FALSE);UpdateWindow(hwnd);
       if(s->timer_count==7){s->exit_code=captureClient(hwnd,*s)?0:1;DestroyWindow(hwnd);}
       return 0;
@@ -140,6 +185,7 @@ LRESULT CALLBACK proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp) {
       case 'C':s->app.action(Action::Palette);break;
       case 'R':s->app.action(Action::Reset);break;
       case 'H':s->app.action(Action::Hud);break;
+      case 'M':s->app.action(Action::Model);break;
       case 'S':try {render(s->app,s->pixels.data());writeBMP("visions-screenshot.bmp",s->pixels.data());}catch(const std::exception& e){MessageBoxA(hwnd,e.what(),"Screenshot",MB_ICONERROR);}break;
       case VK_F11:toggleFullscreen(hwnd,*s);break;
       case VK_ESCAPE:DestroyWindow(hwnd);break;
@@ -166,13 +212,13 @@ LRESULT CALLBACK proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp) {
     s->gdi_ok=s->gdi_ok&&copied!=0&&copied!=static_cast<int>(GDI_ERROR);++s->paints;
     SetBkMode(dc,TRANSPARENT);SetTextColor(dc,RGB(94,223,205));
     const HFONT font=static_cast<HFONT>(GetStockObject(DEFAULT_GUI_FONT));auto old=SelectObject(dc,font);
-    char title[256];std::snprintf(title,sizeof(title),"CYD-VISI0NS   /   %s   /   %s   /   %s%s",s->app.scene()->info().name,
-      s->app.scene()->info().presets[s->app.preset()],paletteName(s->app.paletteIndex()),s->app.paused()?"   PAUSED":"");
+    char title[256];std::snprintf(title,sizeof(title),"CYD-VISI0NS   /   %s   /   %s   /   %s   /   %s%s",s->app.scene()->info().name,
+      s->app.scene()->info().presets[s->app.preset()],paletteName(s->app.paletteIndex()),s->app.modelName(),s->app.paused()?"   PAUSED":"");
     TextOutA(dc,16,14,title,static_cast<int>(std::strlen(title)));
     SetTextColor(dc,RGB(156,176,190));char param[256];const auto p=s->app.parameters();
     std::snprintf(param,sizeof(param),"%s %.2f    %s %.2f    |    320 x 240 RGB565    |    Native preview, physical performance NOT-RUN",s->app.scene()->info().param_x,p.x,s->app.scene()->info().param_y,p.y);
     TextOutA(dc,16,34,param,static_cast<int>(std::strlen(param)));
-    const char* keys="LEFT/RIGHT Scene    P Preset    C Palette    SPACE Pause    R Reset    H Controls    S Screenshot    F11 Fullscreen";
+    const char* keys="LEFT/RIGHT Scene  P Preset  C Palette  SPACE Pause  R Reset  H Controls  M Model  S Screenshot  F11 Fullscreen";
     TextOutA(dc,16,client.bottom-43,keys,static_cast<int>(std::strlen(keys)));
     const char* mouse="Drag in the image to shape both parameters. Click for the CYD controls. Hold to pause.";
     TextOutA(dc,16,client.bottom-23,mouse,static_cast<int>(std::strlen(mouse)));

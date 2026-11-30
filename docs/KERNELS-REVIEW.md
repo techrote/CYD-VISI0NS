@@ -42,7 +42,7 @@ This removes the unobservable driver queue from the proof, also removes its SRAM
 
 ## Confirmed behavior
 
-The command executes between completed calls to `Pipeline::present()`. That presenter joins row work and drains its final transfer before returning. Consequently no active render worker or DMA submission retains the scene when `App::release()` deletes it and resets the arena. The common arena is then reused for the laboratory's 56,080 bytes, with no extra full-screen buffer allocation.
+The command executes between completed calls to `Pipeline::present()`. That presenter joins row work and drains its final transfer before returning. Consequently no active render worker or DMA submission retains the scene when `App::release()` deletes it and resets the arena. The common arena is then reused for the laboratory, with no extra full-screen buffer allocation. The original aligned payload was 56,080 bytes; the timing-array relocation below raises it to 57,696 within the unchanged reservation.
 
 The timer callback reads `esp_timer_get_time()` and multiplies its nonnegative microsecond count by 1,000 into a `uint64_t`. Its unit conversion is correct. Output must still be interpreted at **1,000 ns resolution**; small cases can legitimately quantize to zero. The runner checks for a backward clock before subtraction. It reports chronological raw observations, the upper middle sample for an even-sized cohort, nearest-rank p95, and maximum. All values are wall-clock durations, including preemption and timer-call overhead.
 
@@ -52,7 +52,17 @@ The `raw_ns` pointer is consumed synchronously inside the result callback, satis
 
 Gesture cancellation clears queued UI actions before and after the laboratory and requires a release before accepting a new gesture. `select()` resets simulation timing debt and invalidates the display pipeline. Restoring the selection **reinitializes its deterministic seed**: it does not restore the old evolving field or frame counter. Preset, seed, normalized controls and pause state are reinstated; palette/HUD remain application settings. Documentation should state this reset explicitly.
 
-The two 101-element `uint64_t` timing arrays occupy 1,616 bytes together. A result callback's 1,536-byte formatting buffer and ordinary call frames can be live on the same task stack. The final status already reports task high-water marks; actual classic hardware must establish their remaining margin. Native arena accounting does not establish target stack sufficiency.
+The original two 101-element `uint64_t` timing arrays occupied 1,616 stack bytes together. A result callback's 1,536-byte formatting buffer and ordinary call frames can be live on the same task stack. This motivated the later relocation below. The final status reports task high-water marks; actual classic hardware must establish their remaining margin. Native arena accounting does not establish target stack sufficiency.
+
+A separate GCC 8.4.0 classic-Xtensa `-O2 -fno-fast-math -ffp-contract=off -fstack-usage` compilation originally reported a **1,856-byte static frame** for `runBenchmark`, including its local timing arrays and other locals. The dispatcher frame was 64 bytes; the separable field frame was 48 bytes. The same compiler reported 48 bytes for INTERFERENCE's cached `renderSpan` and 96 bytes for FRACTAL's two-cache renderer. These are individual function frames, not complete call-chain or interrupt-inclusive stack bounds. In particular, library transcendental calls, recursive sorting, caller telemetry and RTOS context must be accounted separately; hardware high-water observations remain necessary.
+
+### Timing-array relocation closure
+
+The display workstream's broader task-stack audit identified the benchmark's nested telemetry path as a useful target for reduction. Both 101-entry timing arrays now belong to `Workspace` in the already-reclaimed arena. Allocation and zeroing complete before numerical checks, warmups or clock reads. The aligned arena payload rises by exactly 1,616 bytes to **57,696**, within the existing **65,536-byte reservation** and the application's larger common arena. Workload inputs retain their previous offsets. The raw chronological buffer remains separate from its sorted copy and retains callback lifetime semantics.
+
+The pinned Xtensa compilation now reports a **256-byte `runBenchmark` frame**, an actual compiler-frame reduction of **1,600 bytes**; pointer and alignment changes explain why this is 16 bytes less than the relocated arrays. The named kernel-to-telemetry-to-newlib subtotal falls from 5,184 to 3,584 bytes in the display audit. These remain incomplete static call-chain observations, not physical stack bounds; see the [display review](DISPLAY-REVIEW.md) and its before/after evidence.
+
+The [source-pinned relocation receipt](../tests/kernels/evidence/timing-arena-qualification.json) records **565 passing kernel checks** under optimized execution and ASan/UBSan/float-cast-overflow. New tests verify arena-backed and aligned callback samples, fixed arena usage at every clock callback, failures at capacities 56,080, 56,887, 56,888 and 57,695, intact bytes beyond each failed capacity, exact 57,696-byte admission and a misaligned input base. Failed admission invokes no timer, warmup, result or yield callback. The suite remains **23 cases /14 gates**; all 23 output fingerprints match the previous source-pinned cohort, and raw-order/upper-median/nearest-rank-p95 behavior remains independently checked.
 
 ## Capture acceptance contract
 
@@ -74,7 +84,7 @@ The kernel callbacks now retain a shared completion flag, report numerical and U
 
 The evaluator's `kernels` command now validates the fixed **23-case / 14-gate** set, all chronological observations, microsecond clock quantization, independently recomputed median/p95/maximum, source/board identity and unchanged loss counts. A passing capture additionally requires a successful restoration receipt and healthy post-run status. These are executable capture checks, separate from the target numerical tests.
 
-Two evidence distinctions remain in the inspected evaluator and should be preserved when interpreting a capture. Work-unit counts are checked for positive integers and comparison descriptions for presence, rather than against a second complete per-case schema. A numerical or timing validation failure exits before awaiting restoration, so a failed capture does not establish whether subsequent scene restoration succeeded. Neither path can turn a failed numerical campaign into a passing capture; the latter constrains recovery evidence. The raw stream and failed receipt remain available. Restoration request correlation is enforced by `Link.until()`, whose default correlated mode accepts only the current request ID; it does not require another local comparison in `capture_kernels()`.
+One evidence distinction remains: work-unit counts are checked for positive integers and comparison descriptions for presence, rather than against a second complete per-case schema. The earlier failed-cohort restoration gap is resolved: after a complete end receipt, the evaluator records any cohort-validation failure, still awaits the correlated restoration and post-status, then preserves the original failure. A fake-link test verifies that successful restoration cannot promote a failed numerical cohort to PASS. Incomplete streams still cannot establish a restoration outcome they never received. Restoration request correlation is enforced by `Link.until()`, whose default correlated mode accepts only the current request ID.
 
 The retained packed RGB565 swap and blend candidates now each receive a direct per-pixel comparison outside timing. Matching hashes are supplementary and do not replace the independent equality gate. The shared byte-order routines remain display-owned; the display adapter retains its scalar baseline pending physical comparison.
 
@@ -98,3 +108,80 @@ Hashes below identify the files actually inspected. They are not assertions that
 | Framework classic `driver/uart.h` | `a26e896eee98ec017ed5fb8f8cc7403e67cca2b78067ba4ae5b9463e2c36226a` |
 
 The framework files are primary installed dependency sources under `.platformio/packages/framework-arduinoespressif32`. No donor code was imported during this review.
+
+## Independent installer, package and linked-artifact audit
+
+This follow-up read the complete owner installation path, packaging/bundling scripts, version generators, independent rebuild tool and CI job sequence. Every device operation in the exercised installer tests was replaced with a fake. No serial device was opened and no physical identification, read or write command was issued. The 20 evaluator/installation unit tests passed. Local checks of the existing firmware and ELF below establish file consistency and placement only.
+
+### Confirmed installation and identity behavior
+
+`checked_installation()` requires a clean 40-character source commit, the classic 4 MiB/no-PSRAM hardware profile, the exact four-image offset list, file lengths/hashes, admitted image regions and the application build marker. The application-only path compares the existing partition table before writing. Both installation modes identify the selected MAC, require detected 4 MiB flash, save and hash a complete 4 MiB backup, identify the MAC again, then write and verify only the selected images. Full installation additionally requires the explicit system-image flag. These are concrete owner CLI actions; package extraction, native launch, capture and build do not invoke them.
+
+The finite tests establish that a different app-only partition layout, incomplete backup, changed identity or missing full-install flag prevents a write. Successful fake runs verify that the backup and WRITING receipt exist before the write call and that verification follows it. They do not establish electrical reliability, USB/serial behavior or flash endurance. The full installation intentionally replaces bootloader, partition and OTA-selection regions; its guide states that previous layouts may become inaccessible.
+
+Native and firmware markers include the short source revision and clean/dirty state. The package tool compares that marker with the checkout identity, preventing a binary built before the most recent commit from acquiring the newer manifest identity merely by being copied. The inspected local firmware still said `VISIONS_BUILD:0397aca107e2:dirty`; attempting an ordinary package from clean commit `0db077d5eaa4b4707ff7491a4793347ef5bce159` correctly rejected that stale/unqualified image before copying a package. This is a negative qualification check, not a failed candidate build.
+
+CI checks out the explicit pull-request head revision for all jobs, uses commit-derived `SOURCE_DATE_EPOCH`, normalizes project/PlatformIO paths and performs an independent-path firmware rebuild. The rebuild receipt compares exact bytes for the application, ELF, partition table, bootloader and OTA-selection seed. The combined bundle requires matching native/firmware source commits and gallery identity, verifies input file manifests and retains the source archive and qualification receipts.
+
+### Follow-up packaging findings
+
+| Priority | Finding in inspected source | Concrete closure |
+|---|---|---|
+| Medium for retained evidence | `package.py` accepts a rebuild proof when its source and top-level pass match, but does not compare that proof's recorded reference SHA-256/size for each of the five files with the files being packaged. The current CI creates the proof immediately before packaging, which narrows the practical risk, but the retained proof is not independently bound to those delivered bytes by the packager. | Require all five named records, both matching hashes, exact byte counts and equality flags; compare their reference hashes/sizes with the current build outputs before admitting the proof. This also prevents a stale ELF/partition from being paired with a newer application under one source label. |
+| Low for retained evidence | The Windows execution proof records source, painting/input checks and a frame hash, but not the executable's SHA-256. The CI sequence executes and packages the same named binary; the receipt itself cannot establish that file binding independently of the job ordering. | Add an executable digest to the execution receipt through the CI/test wrapper and verify it in packaging, or state explicitly that execution-to-file attribution relies on the CI job sequence. |
+| Documentation | `source.zip` contains committed files without Git metadata. The PlatformIO version hook deliberately labels such a build `source-archive:dirty` with epoch zero; CMake labels it unversioned/dirty. It can compile, but it is not the same identity or byte-reproducibility cohort as the clean Git checkout. | Tell owners who need an independently qualified rebuild to clone and check out the manifest's full commit. Treat the included archive as corresponding review/build source unless a separately validated archive identity mechanism is added. |
+
+These were source-level evidence findings, without an observed mismatched hosted package, defective flash image or physical installation failure. The first two are closed by the implementation below; the archive identity distinction remains explicit.
+
+### Proof-binding implementation and validation
+
+`package.py` now requires the exact five-file rebuild record set, positive integer lengths, matching valid reference/rebuild SHA-256 values, and true per-file equality flags. It compares every record with the actual inputs and repeats validation against the copied output files before writing the package manifest. The packaged ELF supplies resource accounting, so reporting and proof validation refer to the same delivered file.
+
+`tools/qualify_window.py` hashes the EXE before querying its `list` identity and running its real `window-smoke` command, then hashes it again after execution. It requires the native receipt's source to match `list`, checks drawing/input success and BMP completeness, and binds the EXE, BMP and original native receipt by exact byte count and SHA-256. The original receipt is preserved as `.bmp.raw.json`; the augmented `.bmp.json` contains those bindings. Each invocation uses a fresh private output directory and invalidates any old passing receipt first, so a failed command cannot reuse an earlier capture. Current failure diagnostics are retained with an explicit failed wrapper result.
+
+The packager validates that augmented proof against both the incoming and copied EXE/capture/raw receipt, including the unchanged before/after executable digest and the declared source state. Default native/firmware packaging now requires its corresponding proof. `--allow-dirty` explicitly permits an unqualified local package and records `local_unqualified: true`; it does not invent a successful rebuild or Windows execution. Dirty Windows test execution likewise requires an explicit local flag. The combined owner bundle rejects dirty or explicitly unqualified packages.
+
+Reproduce the Windows execution wrapper with:
+
+```text
+python tools/qualify_window.py --exe build/Release/visions.exe --out build/windows-window.bmp
+```
+
+The complete Python suite passed **41 tests** after these changes, including all five missing/changed firmware files, same-length corruption, wrong hashes/sizes/equality flags, altered EXE/BMP/raw receipt, inconsistent drawing/source results, timeout/failure retention, stale output rejection, normal/local package paths, and corruption introduced during package copying. These tests use deliberately non-executable/non-flashable files and fake native subprocesses. The actual previous hosted BMP and original receipt also pass the stricter format checks. Execution of the new wrapper on Windows remains the independent hosted Windows gate; these Python tests do not simulate a physical GDI pass.
+
+### Inspected image and ELF constraints
+
+The read-only inspection decoded the installed esptool package's documented header/segment/checksum structures and compared the application's embedded ELF hash with the actual ELF. Both application and bootloader have valid segment XOR checksums and appended SHA-256 digests, classic chip ID 0, DIO mode and the 4 MiB/40 MHz header value `0x20`. The partition table's MD5 is valid and its decoded entries match `partitions.csv`, including the 3 MiB application region at `0x10000`.
+
+| Artifact or accounting item | Observed value for this local snapshot |
+|---|---|
+| Application image | 502,224 bytes; fits its 3,145,728-byte region |
+| Application SHA-256 | `ffdd20b7fccb998795fe440572bd1ecf80437cd4eb4f610cdca7fb1a9c1b1b29` |
+| Matching ELF SHA-256 | `7eb948efec341fb50116a72bb63d2d9dedb782d6aad5741d8d130638ef332975` |
+| ELF architecture | Little-endian `EM_XTENSA` |
+| Static DRAM | 40,732 bytes in `.dram0.data` plus `.dram0.bss` |
+| RTC retained data | 16 bytes in `.rtc_noinit` |
+| Allocated IRAM sections | 62,327 bytes including vectors and the end marker; the serialized load segment includes one padding byte |
+| Scene arena, additional dynamic allocation | Current maximum 84,672 internal byte-capable bytes |
+| Display strips, additional dynamic allocation | Two 320×16 RGB565 buffers, 20,480 internal DMA-capable bytes reserved |
+| Optional shared worker | 4,096 requested stack bytes plus task/semaphore/allocator overhead |
+
+The fixed benchmark records and telemetry ring are already included in static DRAM; adding them again would double-count them. Task/driver allocations and allocator overhead are additional. None of the file-level totals establishes available contiguous SRAM, successful scene transitions or stack margin on powered hardware.
+
+All six sampler symbols required by the packager were present in the appropriate internal sections: `tick`, `tick0`, `tick1` and `xTaskGetCurrentTaskHandle` in `.iram0.text`; idle handles and counters in `.dram0.bss`. This confirms placement for the identified ELF. The application requests the large arena with `MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT` and the strips with `MALLOC_CAP_INTERNAL|MALLOC_CAP_DMA`; it does not fall back to external RAM.
+
+The image is explicitly a local dirty-build snapshot and must not be substituted for the source-matched clean CI package. Final delivery needs its own exact artifact hashes and successful independent rebuild receipt.
+
+### Follow-up source identity
+
+| Reviewed file | SHA-256 |
+|---|---|
+| `tools/package.py` | `0a3a975a1f0a92df60675390015ec2fb848b7c6ff0a598c738b65f2d99d2f593` |
+| `tools/bundle.py` | `8c9ba4ee34d1c4140eeab6c90f01ac7c83ad0d029e0c050120736ac84d963db8` |
+| `tools/reproducibility.py` | `d1697a148f309057b45d4a294bfd2744e472bd6cf48a8506fa8f3f04a1ac637d` |
+| `tools/pio_version.py` | `9743c84d1e5464b7654bbcd58901448c3102fb511bbd783007624929522cdb66` |
+| `tools/evaluate.py` | `a170c56ffcf0e0077a12e0c2849171b43c7683713513cb891d55d2184008de09` |
+| `cmake/SourceIdentity.cmake` | `f80c705f5c6b6d80b45304a1e151772bf7cb883ad0c70b4d28e52f9568eca34c` |
+| `.github/workflows/qualification.yml` | `ffc2bbea3d1815db3b5e625c4588d9dacac6af1199463e1012c5fbb8a537791f` |
+
+Primary binary-format interpretation came from the installed pinned esptool sources: `bin_image.py` SHA-256 `bd150606f530073465c7e98363dc83f02de76121a504ffebadf4370b22140481`, `cmds.py` SHA-256 `3471115b836b24dacb08534d613067c1e2535cb3c312e36e7749d24747939372`, and classic `targets/esp32.py` SHA-256 `32b5e7f8b3e971705f57bb9cdf54e847eefd96e2168baa6120d3643beb224bb5`. The audit used local file decoding rather than issuing any esptool device command.

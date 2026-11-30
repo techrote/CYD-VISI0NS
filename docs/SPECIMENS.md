@@ -1,6 +1,6 @@
 # Graphical specimen population
 
-The population workstream supplies twelve independent engines and thirty-six
+The population workstream supplies thirteen independent engines and thirty-nine
 presets. The mathematical-kernel workstream supplies the other five engines;
 see [KERNELS.md](KERNELS.md). Every engine produces native 320×240 RGB565 spans
 through the same small lifecycle contract. Its persistent representation,
@@ -39,6 +39,7 @@ contains only small scalar state and pointers; large arrays live in the Arena.
 | FEEDBACK | Two 160×120 RGB565 colour histories | 76,800 | `0x46454544` | Prism bloom; Orbit echoes; Pixel turbine |
 | VOXEL | 128×128 byte height map and 160×120 indexed projection | 35,584 | `0x564f5845` | Basalt sea; Dune planet; Neon citadel |
 | RETICULUM | Two 160×120 byte trail fields; one-bit occupancy; 2,048 six-byte particle slots | 53,088 | `0x52455449` | Living mesh; Foraging veins; Nomad colonies |
+| FLUID | Six 64×48 FP32 planes; two byte dye/appearance planes with phase-shared pressure and predictor scratch | 79,872 | `0x464c5549` | Thermal plumes; Counter-rotors; Shear tapestry |
 
 Low-depth state reduces computation/storage according to the algorithm. All
 fullscreen presentations still transmit 153,600 RGB565 bytes. The historical
@@ -55,6 +56,8 @@ steps, ORGANISM 64 batches of 12×450 walker attempts, and FEEDBACK 42 recursion
 GATE constructs its geometry cache; VOXEL constructs and projects its map.
 KALEIDO and GLYPHFALL initialise their compact geometry/entity state directly.
 RETICULUM prepares 80 chemotaxis steps.
+FLUID constructs analytic fields in fixed linear passes and performs **zero**
+hidden simulation updates or pressure solves during initialisation.
 
 These preparation costs belong to **scene transition time**. Application frame
 zero is the reproducible prepared state. The preparation is repeated on reset.
@@ -328,9 +331,51 @@ loop deposits into the destination field. Particle ordering, RNG consumption
 and occupancy updates remain unchanged, so the serial and partitioned paths
 produce identical state and pixels without another field allocation.
 
+### FLUID — evolving velocities and pressure-projected dye
+
+Two staggered FP32 velocity components evolve on a periodic 64×48 grid. They
+advect themselves with a semi-Lagrangian step, then undergo twenty synchronous
+weighted-Jacobi pressure iterations. Backward face divergence and forward
+pressure gradients compose the same discrete Laplacian. The finite iteration
+count leaves a measured residual; this artistic model does not claim exact
+incompressibility, physical units or conservative mass transport.
+
+The selected dye path uses a bounded MacCormack correction, clamped to its
+original departure neighbourhood before byte quantisation. It reuses a dead
+velocity work plane as a float predictor. The complete first-order dye Scene
+remains available as `makeFluid(false)` for comparison. Both use exactly
+79,872 Arena bytes. The corrected path's independent smooth-transport fixture
+reduces twenty-step byte-density RMS error from 18.4441 to 11.1318. This result
+describes the tested cohort, not all possible flows.
+
+X scales forcing from 0.4 to 1.8; Y changes dye retention from 0.975 to 0.999.
+Thermal plumes couples density to buoyancy, Counter-rotors applies opposed
+moving rotational forces, and Shear tapestry uses opposed jets and distributed
+dye injection. Solar palette 5 exposes signed-vorticity colours. Initial fields
+are analytic, including a discrete-curl rotor field, and require no hidden
+simulation warm-up. Rendering smoothly reconstructs actual density and derived
+vorticity colour into 320×240 RGB565 spans.
+
+The [fluid study](../tests/population/FLUID-EXPERIMENT.md),
+[numerical receipt](../tests/population/evidence/fluid-qualification.json) and
+[comparison contact sheet](../tests/population/evidence/fluid-comparison.png)
+record full details. Independent double stencils, departure-neighbourhood
+bounds, manufactured gradients, a checkerboard mode, exact payload guards,
+1,200-update replay, 512 endpoint updates, ASan/UBSan and Xtensa compile-only
+checks pass. Physical performance and LCD quality remain NOT-RUN. Generate
+the complete two-model gallery with:
+
+```sh
+python tests/population/render_fluid.py --exe build/population_fluid_tests --out artifacts/fluid
+```
+
+Its 72 PNGs and six lossless WebP sequences are actual renderer output. Three
+updates per captured motion frame correspond to 50 ms at the gallery's nominal
+60 model updates per second. Decoded pixels and durations are checked exactly.
+
 ## Numerical and visual qualification
 
-`tests/population/test_population.cpp` qualifies all 36 presets using their
+`tests/population/test_population.cpp` qualifies all 39 presets using their
 declared Arena budget, zero/half/one-byte-short admission failures, fixed-seed replay,
 exact frame/state hashes, temporal change, all four parameter corners and
 arbitrary output span partitions with guard words. Rendering in reverse row
@@ -340,7 +385,7 @@ Q15 rounding/truncation oracles
 complement the full-engine checks.
 The retained FP32 MORPHOGEN Scene has the same admission, replay, parameter and
 span checks for its three presets. These three numerical variants do not raise
-the twelve-engine/thirty-six-preset population count. Independent reverse and
+the thirteen-engine/thirty-nine-preset population count. Independent reverse and
 irregular row partitions cover both parallel-capable scenes; reverse single-row
 kernel dispatch also checks the raw chemistry and diffusion contracts. The
 integrated compute suite additionally exercises the actual shared worker.
@@ -456,7 +501,7 @@ remain the authority for the complete packaged firmware revision.
 
 Native images and sequences are generated by the integrated `visions render`
 and `visions sequence` commands. The focused population executable also accepts
-`--gallery EXISTING_DIRECTORY` to emit all 36 preset PPM images and the three
+`--gallery EXISTING_DIRECTORY` to emit all 39 preset PPM images and the three
 FP32 numerical variants after 180
 application updates. The evaluator's shared gallery provides portable PNG/GIF
 views. Images show renderer output, rather than a photograph or display capture.
@@ -465,6 +510,17 @@ three presets of MORPHOGEN, EXCITABLE, ORGANISM, FEEDBACK and VOXEL. They expose
 the intended settled chemical/growth states as well as continuing cellular,
 feedback and camera motion; temporal change is not interpreted as mandatory
 for a finite growth process after its population cap.
+
+The [temporal sampling probe](../tests/population/evidence/temporal-sampling.json)
+separately checks gallery cadence. ORGANISM sampled for 36 frames at stride four
+from zero additional warm-up has 36 distinct frames for every preset. At 600
+warm-up updates it has reached its intended cap and every adjacent frame is
+identical. A mature still and a growth animation therefore need different
+capture windows. EXCITABLE's Spiral tissue has 29 identical adjacent pairs out
+of 35 at stride four, but zero at stride five: the former cadence aliases its
+four-state evolution. Stride five retains periodic behaviour without hiding it.
+The other two excitable presets have 36 distinct frames at either tested stride.
+`tests/population/probe_temporal.cpp` reproduces all thirty cohorts.
 
 Per-engine update timings need careful interpretation: an update may include
 simulation, field generation, exposure accumulation or VOXEL's indexed
@@ -515,6 +571,11 @@ The gallery review produced concrete implementation changes:
   one bright blob with little spatial interest. Uniform seeding and separately
   tuned sensor/rotation angles retain connected meshes, exploratory veins and
   multiple mobile colonies as three distinct dynamics.
+- **Fluid transport and transition cost:** first-order dye excessively softened
+  thin folds. Bounded correction preserves finer structures at the same Arena
+  budget, while its lower-compute alternative remains available. The first
+  prototype ran 96 hidden updates during init; it now constructs analytic fields
+  in fixed passes and advances velocity and pressure only during normal updates.
 
 These are host-observed visual improvements. Display brightness, physical
 aliasing, motion smoothness and target timing remain owner evaluation gates.
@@ -538,6 +599,12 @@ preprint arXiv:1503.06579v1](https://arxiv.org/abs/1503.06579v1). The paper’s 
 figures and pseudocode are not distributed in this repository. Its C++ agent/field
 implementation and resulting images were written and generated for CYD-VISI0NS.
 
+FLUID uses numerical ideas from [Stam, *Stable Fluids* (1999)](https://doi.org/10.1145/311535.311548)
+and [Selle et al., *An Unconditionally Stable MacCormack Method* (2008)](https://doi.org/10.1007/s10915-007-9166-4).
+Their papers were inspected as mathematical references; no text, figure,
+source code or pseudocode is distributed. The embedded grid, phase reuse,
+forcing, dye sources and presets are original implementations.
+
 ## Next experiments
 
 1. Profile the largest update costs on the classic CYD before selecting more
@@ -560,6 +627,10 @@ implementation and resulting images were written and generated for CYD-VISI0NS.
 6. Extend ORGANISM with finite nutrient replenishment, pruning or interacting
    colonies after physical performance is known. Its bounded occupancy and
    explicit supply mechanism already provide a concrete foundation.
+7. Characterise FLUID's projection quality across spatial wavelengths and
+   compare pressure-iteration budgets on the target. The current twenty-step
+   solver has a measured residual; lower-frequency pressure modes can require
+   substantially more iterations than the tested random-field cohort.
 
 These experiments preserve the standalone classic-CYD scope. Auxiliary compute
 and external memory remain separate future architecture decisions.

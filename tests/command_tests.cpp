@@ -12,11 +12,11 @@ bool parse(std::string_view line,visions::Command& c){const char* error=nullptr;
 int main(){
  using namespace visions;
  Command c;
- for(const char* text:{"status","stop","reset","next","previous","help","scene gate","preset 2","palette 7","params .5 1e-1","cap 60","pipeline 1","pipeline 4","pipeline 8","pipeline 16","parallel 1","compute 0","compute 1","bench 128","kernels 101","hud 0","pause 1","damage 1","transport stream","transport window"})require(parse(text,c),text);
+ for(const char* text:{"status","stop","reset","next","previous","help","scene gate","preset 2","palette 7","params .5 1e-1","cap 60","pipeline 1","pipeline 4","pipeline 8","pipeline 16","parallel 1","compute 0","compute 1","model default","model q15","model float","model maccormack","model first-order","bench 128","kernels 101","hud 0","pause 1","damage 1","transport stream","transport window"})require(parse(text,c),text);
  require(parse(" \t@4294967295\tparams 0.250 1.0e-1  ",c),"max request id and decimal grammar");
  require(c.request_id==UINT32_MAX&&c.kind==CommandKind::Parameters&&std::abs(c.x-.25f)<1e-6f&&std::abs(c.y-.1f)<1e-6f,"parsed values");
  require(parse("@0 scene reaction-diffusion",c)&&std::strcmp(c.scene,"reaction-diffusion")==0,"scene storage");
- for(const char* text:{""," ","@","@-1 status","@+1 status","@4294967296 status","@18446744073709551616 status","@1status","@1","status extra","stop 1","unknown","scene","scene gate extra","scene GATE","scene ga\"te","preset -1","preset 3","palette 8","params nan 0","params inf 0","params -0 0","params 0x1p-1 0","params 1.00001 0","params 0 2","params 0e999 0","params . 0","params 1e 0","params 0.5 0.5 extra","cap 61","pipeline 2","parallel 2","compute 2","compute -1","bench 0","bench 129","bench 4294967297","kernels 2","kernels 102","hud +1","pause 1x","damage 2","transport dma","status\nreset"}) {
+ for(const char* text:{""," ","@","@-1 status","@+1 status","@4294967296 status","@18446744073709551616 status","@1status","@1","status extra","stop 1","unknown","scene","scene gate extra","scene GATE","scene ga\"te","preset -1","preset 3","palette 8","params nan 0","params inf 0","params -0 0","params 0x1p-1 0","params 1.00001 0","params 0 2","params 0e999 0","params . 0","params 1e 0","params 0.5 0.5 extra","cap 61","pipeline 2","parallel 2","compute 2","compute -1","model Q15","model double","model 0","bench 0","bench 129","bench 4294967297","kernels 2","kernels 102","hud +1","pause 1x","damage 2","transport dma","status\nreset"}) {
    c.request_id=123;c.value=987;c.kind=CommandKind::Help;require(!parse(text,c),text);
    require(c.request_id==123&&c.value==987&&c.kind==CommandKind::Help,"failure leaves output unchanged");
  }

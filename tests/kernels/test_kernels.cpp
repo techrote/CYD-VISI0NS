@@ -496,6 +496,10 @@ void benchmarkProtocolTests() {
   struct State {
     unsigned requested = 0, repetitions = 0, clock_calls = 0, yields = 0, results = 0, gates = 0;
     bool all_gates = true, correct_results = true, backwards = false, zero_resolution = false;
+    Arena* arena = nullptr;
+    uintptr_t memory_begin = 0;
+    size_t required_usage = 57696;
+    bool allocation_stable = true;
   };
   static constexpr const char* ids[] = {
     "oscillator_float", "oscillator_lut", "oscillator_branchless", "oscillator_unrolled", "oscillator_rotation",
@@ -508,6 +512,7 @@ void benchmarkProtocolTests() {
   BenchmarkCallbacks callbacks{};
   callbacks.now_ns = [](void* context) -> uint64_t {
     auto& state = *static_cast<State*>(context);
+    state.allocation_stable &= state.arena && state.arena->used() == state.required_usage;
     const unsigned call = state.clock_calls++;
     const uint64_t base = 1000u + uint64_t(call / 2u) * 100u;
     if (!(call & 1u)) return base;
@@ -523,6 +528,10 @@ void benchmarkProtocolTests() {
   callbacks.result = [](void* context, const BenchmarkResult& result) {
     auto& state = *static_cast<State*>(context);
     bool valid = state.results < 23 && result.id && result.workload && result.equivalence && result.raw_ns && result.work_units > 0;
+    const uintptr_t raw = reinterpret_cast<uintptr_t>(result.raw_ns);
+    valid &= state.allocation_stable && raw >= state.memory_begin &&
+      raw + state.repetitions * sizeof(uint64_t) <= state.memory_begin + state.required_usage &&
+      raw % alignof(uint64_t) == 0;
     if (valid) valid &= std::strcmp(result.id, ids[state.results]) == 0 && result.repetitions == state.repetitions;
     std::vector<uint64_t> expected;
     for (unsigned i = 0; i < state.repetitions; ++i) {
@@ -540,20 +549,46 @@ void benchmarkProtocolTests() {
     State state; state.requested = requested; state.repetitions = std::max(3u, std::min(101u, requested));
     callbacks.context = &state;
     Arena arena(memory.data(), memory.size());
+    state.arena = &arena; state.memory_begin = reinterpret_cast<uintptr_t>(memory.data());
     check(runBenchmark(arena, callbacks, requested), "benchmark accepts complete callback protocol and clamps API cohort size");
     check(state.gates == 14 && state.all_gates, "benchmark emits all fourteen finite numerical gates");
     check(state.results == 23 && state.correct_results, "benchmark raw sample ordering and upper median nearest-rank p95 summaries");
     check(state.clock_calls == 23u * state.repetitions * 2u && state.yields == 23u * (state.repetitions + 4u), "benchmark warmups and timer callback counts match contract");
-    check(arena.used() == 56080, "benchmark actual workspace remains within declared reservation");
+    check(arena.used() == 57696 && state.allocation_stable, "benchmark timing arrays admitted in arena before first timed interval");
   }
   State state; state.repetitions = 3; state.zero_resolution = true; callbacks.context = &state;
   Arena arena(memory.data(), memory.size());
+  state.arena = &arena; state.memory_begin = reinterpret_cast<uintptr_t>(memory.data());
   check(runBenchmark(arena, callbacks, 3) && state.results == 23 && state.correct_results, "benchmark preserves valid zero-duration quantized observations");
   state = {}; state.repetitions = 3; state.backwards = true; arena.reset();
+  state.arena = &arena; state.memory_begin = reinterpret_cast<uintptr_t>(memory.data());
   check(!runBenchmark(arena, callbacks, 3) && state.results == 0 && state.gates == 15 && !state.all_gates, "benchmark rejects backward timer without unsigned underflow or partial result");
   state = {}; state.repetitions = 3;
   Arena unavailable(nullptr, 0);
   check(!runBenchmark(unavailable, callbacks, 3) && state.gates == 1 && !state.all_gates && state.clock_calls == 0, "benchmark reports workspace admission failure before timing");
+  for (const size_t capacity : {size_t(56080), size_t(56887), size_t(56888), size_t(57695)}) {
+    std::fill(memory.begin(), memory.end(), uint8_t(0xa7));
+    Arena constrained(memory.data(), capacity);
+    state = {}; state.repetitions = 3;
+    state.arena = &constrained; state.memory_begin = reinterpret_cast<uintptr_t>(memory.data());
+    check(!runBenchmark(constrained, callbacks, 3) && constrained.failed() && constrained.used() <= capacity &&
+      state.gates == 1 && !state.all_gates && state.clock_calls == 0 && state.yields == 0 && state.results == 0,
+      "timing-array allocation failure is reported before gates, warmups or samples");
+    check(std::all_of(memory.begin() + capacity, memory.end(), [](uint8_t byte) { return byte == 0xa7; }),
+      "failed timing-array admission preserves bytes beyond supplied capacity");
+  }
+  Arena exact(memory.data(), 57696);
+  state = {}; state.repetitions = 3; state.arena = &exact;
+  state.memory_begin = reinterpret_cast<uintptr_t>(memory.data());
+  check(runBenchmark(exact, callbacks, 3) && exact.used() == exact.capacity() &&
+    state.correct_results && state.gates == 14 && state.results == 23,
+    "exact complete workspace admits both arrays and preserves sample protocol");
+  Arena unaligned(memory.data() + 1, memory.size() - 1);
+  state = {}; state.repetitions = 3; state.arena = &unaligned;
+  state.memory_begin = reinterpret_cast<uintptr_t>(memory.data() + 1);
+  state.required_usage += (alignof(uint64_t) - (state.memory_begin % alignof(uint64_t))) % alignof(uint64_t);
+  check(runBenchmark(unaligned, callbacks, 3) && state.correct_results && state.results == 23 &&
+    unaligned.used() == state.required_usage, "misaligned arena safely aligns timing storage within reservation");
   arena.reset(); callbacks.now_ns = nullptr;
   check(!runBenchmark(arena, callbacks, 3) && arena.used() == 0, "benchmark rejects absent timer without allocation");
 }
