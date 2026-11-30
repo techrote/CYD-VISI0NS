@@ -20,6 +20,7 @@
 #include "lab_kernels.h"
 #include "life_bits.h"
 #include "composite_kernels.h"
+#include "mask_kernels.h"
 
 namespace {
 constexpr int kWidth = 320;
@@ -75,6 +76,17 @@ bool g_live_enabled = false;
 int g_mode = 0;
 int g_rows = 16;
 TaskHandle_t g_render_worker = nullptr, g_render_main = nullptr;
+constexpr int kMaskLayerCounts[] = {1, 2, 4, 8};
+uint8_t *g_mask_planes[vl::kMaskMaxLayers] = {};
+const uint8_t *g_mask_read[vl::kMaskMaxLayers] = {};
+int g_mask_layers = 0;
+void renderMaskTileDirect(uint16_t *dst, int y, int rows, uint32_t frame, int layers, bool fast, bool wire) {
+    vl::renderFast(dst,0,y,kWidth,rows,vl::Scene::Plasma,nullptr,frame,false);
+    const size_t pixels=static_cast<size_t>(kWidth)*rows;
+    if(fast) vl::applyMaskPlanesFast(dst,dst,g_mask_read,static_cast<size_t>(y)*kWidth,pixels,layers);
+    else vl::applyMaskPlanesReference(dst,dst,g_mask_read,static_cast<size_t>(y)*kWidth,pixels,layers);
+    if(wire) for(size_t i=0;i<pixels;++i) dst[i]=static_cast<uint16_t>((dst[i]>>8)|(dst[i]<<8));
+}
 struct RenderJob {
     uint16_t *dst;
     int y, rows;
@@ -82,6 +94,10 @@ struct RenderJob {
     const vl::DemoState *state;
     uint32_t frame;
     bool wire;
+    bool composite = false;
+    vl::CompositeScene composite_scene = vl::CompositeScene::DualField;
+    bool mask = false;
+    int mask_layers = 0;
 } g_render_job;
 struct SimulationJob {
     const uint8_t *src;
@@ -99,7 +115,11 @@ void renderWorker(void *) {
                 vl::lifeBitsStep(g_simulation_job.src,g_simulation_job.dst,160,120);
             else vl::feedbackFastStep(g_simulation_job.src,g_simulation_job.dst,160,120,g_simulation_job.phase);
             g_background_us=static_cast<uint32_t>(esp_timer_get_time()-begin);
-        } else vl::renderFast(g_render_job.dst, 0, g_render_job.y, kWidth, g_render_job.rows,
+        } else if(g_render_job.mask) renderMaskTileDirect(g_render_job.dst,g_render_job.y,g_render_job.rows,
+                       g_render_job.frame,g_render_job.mask_layers,true,g_render_job.wire);
+        else if(g_render_job.composite) vl::renderCompositeFast(g_render_job.dst,0,g_render_job.y,kWidth,
+                       g_render_job.rows,g_render_job.composite_scene,g_render_job.frame,g_render_job.wire);
+        else vl::renderFast(g_render_job.dst, 0, g_render_job.y, kWidth, g_render_job.rows,
                        g_render_job.scene, g_render_job.state, g_render_job.frame, g_render_job.wire);
         xTaskNotifyGive(g_render_main);
     }
@@ -1052,8 +1072,18 @@ void runPipelineCheck() {
     Serial.println("END,VERIFY");
 }
 
-// Compositing uses a single foreground producer; MODE's background worker, if
-// present, is parked. Geometry follows ROWS. All variants draw identical pixels.
+// MODE3 splits only the optimized wire producer across disjoint half-tiles.
+// The other variants keep the worker parked. All draw identical logical pixels.
+void generateCompositeTile(uint16_t *tile,int y,int rows,vl::CompositeScene scene,uint32_t frame,int variant) {
+    if(!variant) vl::renderCompositeReference(tile,0,y,kWidth,rows,scene,frame);
+    else if(variant==2 && g_mode==3 && g_render_worker) {
+        g_render_job={tile+kWidth*(rows/2),y+rows/2,rows/2,vl::Scene::Plasma,nullptr,frame,true,true,scene};
+        xTaskNotifyGive(g_render_worker);
+        vl::renderCompositeFast(tile,0,y,kWidth,rows/2,scene,frame,true);
+        ulTaskNotifyTake(pdTRUE,portMAX_DELAY);
+    } else vl::renderCompositeFast(tile,0,y,kWidth,rows,scene,frame,variant==2);
+}
+
 FrameTimes renderCompositeFrame(vl::CompositeScene scene, int variant, bool pipeline, uint32_t frame) {
     FrameTimes out;
     const int64_t begin=esp_timer_get_time();
@@ -1062,8 +1092,7 @@ FrameTimes renderCompositeFrame(vl::CompositeScene scene, int variant, bool pipe
     for(int y=0;y<kHeight;y+=g_rows) {
         uint16_t *tile=g_tiles[(y/g_rows)&1];
         int64_t stamp=esp_timer_get_time();
-        if(!variant) vl::renderCompositeReference(tile,0,y,kWidth,g_rows,scene,frame);
-        else vl::renderCompositeFast(tile,0,y,kWidth,g_rows,scene,frame,variant==2);
+        generateCompositeTile(tile,y,g_rows,scene,frame,variant);
         out.compute_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp);
         if(pending) {
             stamp=esp_timer_get_time(); lcd.waitDMA();
@@ -1095,6 +1124,7 @@ FrameTimes renderCompositeFrame(vl::CompositeScene scene, int variant, bool pipe
 
 void runCompositeCheck() {
     Serial.println("BEGIN,COMPCHECK");
+    Serial.printf("COMPCHECK_CONFIG,mode=%d,dual_wire=%u\n",g_mode,g_mode==3 && g_render_worker);
     bool okay=true;
     uint32_t checked=0;
     for(int scene=0;scene<kCompositeSceneCount;++scene) for(uint32_t frame : {0U,1U,17U,255U,65535U}) {
@@ -1103,7 +1133,7 @@ void runCompositeCheck() {
             vl::renderCompositeReference(g_tiles[0],0,y,kWidth,kTileRows,s,frame);
             vl::renderCompositeFast(g_tiles[1],0,y,kWidth,kTileRows,s,frame,false);
             if(memcmp(g_tiles[0],g_tiles[1],kTilePixels*2)) okay=false;
-            vl::renderCompositeFast(g_tiles[1],0,y,kWidth,kTileRows,s,frame,true);
+            generateCompositeTile(g_tiles[1],y,kTileRows,s,frame,2);
             for(size_t i=0;i<kTilePixels;++i)
                 if(g_tiles[0][i]!=static_cast<uint16_t>((g_tiles[1][i]>>8)|(g_tiles[1][i]<<8))) okay=false;
             checked+=kTilePixels; delay(1);
@@ -1182,7 +1212,7 @@ void runCompositeBlend() {
 
 void runCompositeSweep() {
     Serial.println("BEGIN,COMPOSITE");
-    Serial.printf("COMP_CONTEXT,width=320,height=240,bytes=153600,scenes=%d,rows=%d,mode=%d,worker_stack_bytes=%u,variants=scalar_native:packed_native:packed_wire,foreground_core=%d,worker_policy=parked,samples=40,repetitions=3,warmups=3\n",kCompositeSceneCount,g_rows,g_mode,g_render_worker ? 3072U : 0U,xPortGetCoreID());
+    Serial.printf("COMP_CONTEXT,width=320,height=240,bytes=153600,scenes=%d,rows=%d,mode=%d,worker_stack_bytes=%u,variants=scalar_native:packed_native:packed_wire,foreground_core=%d,worker_policy=%s,samples=40,repetitions=3,warmups=3\n",kCompositeSceneCount,g_rows,g_mode,g_render_worker ? 3072U : 0U,xPortGetCoreID(),g_mode==3 ? "split-wire" : "parked");
     uint32_t total[kFrameSamples],compute[kFrameSamples],wait[kFrameSamples],interval[kFrameSamples];
     for(int scene=0;scene<kCompositeSceneCount;++scene) for(int variant=0;variant<3;++variant) for(int strategy=0;strategy<2;++strategy) for(int rep=0;rep<3;++rep) {
         const auto s=static_cast<vl::CompositeScene>(scene);
@@ -1202,6 +1232,7 @@ void runCompositeSweep() {
         printRaw("CFW",vl::compositeName(s),variant,strategy,rep,wait,kFrameSamples);
         printRaw("CFI",vl::compositeName(s),variant,strategy,rep,interval,kFrameSamples);
     }
+    Serial.printf("COMP_WORKER,stack_free_bytes=%lu\n",g_render_worker ? static_cast<unsigned long>(uxTaskGetStackHighWaterMark(g_render_worker)) : 0UL);
     Serial.println("END,COMPOSITE");
 }
 
@@ -1233,10 +1264,265 @@ void runCompositeStress(uint32_t seconds) {
     Serial.println("END,COMPSTRESS");
 }
 
+void logMaskMemory(const char *stage,int layers,size_t payload) {
+    Serial.printf("MASK_MEMORY,stage=%s,layers=%d,plane_bytes=%u,payload_bytes=%lu,free=%lu,largest=%lu\n",
+                  stage,layers,static_cast<unsigned>(vl::kMaskFrameBytes),static_cast<unsigned long>(payload),
+                  static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+                  static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)));
+}
+void releaseMaskPlanes() {
+    const int old=g_mask_layers;
+    for(int i=0;i<vl::kMaskMaxLayers;++i) {
+        if(g_mask_planes[i]) heap_caps_free(g_mask_planes[i]);
+        g_mask_planes[i]=nullptr; g_mask_read[i]=nullptr;
+    }
+    g_mask_layers=0;
+    if(old) logMaskMemory("released",old,0);
+}
+bool allocateMaskPlanes(int layers) {
+    releaseMaskPlanes();
+    if(layers!=1 && layers!=2 && layers!=4 && layers!=8) return false;
+    g_mask_layers=layers;
+    for(int i=0;i<layers;++i) {
+        g_mask_planes[i]=static_cast<uint8_t *>(heap_caps_malloc(vl::kMaskFrameBytes,MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT));
+        if(!g_mask_planes[i]) { releaseMaskPlanes(); Serial.println("ERROR,MASK,allocation"); return false; }
+        g_mask_read[i]=g_mask_planes[i];
+    }
+    logMaskMemory("allocated",layers,static_cast<size_t>(layers)*vl::kMaskFrameBytes);
+    return true;
+}
+uint32_t maskPlanesHash(int layers) {
+    uint32_t hash=2166136261U;
+    for(int layer=0;layer<layers;++layer) for(size_t i=0;i<vl::kMaskFrameBytes;++i)
+        hash=(hash^g_mask_planes[layer][i])*16777619U;
+    return hash;
+}
+void generateMaskTile(uint16_t *tile,int y,int rows,uint32_t frame,int layers,bool fast,bool wire) {
+    if(fast && wire && g_mode==3 && g_render_worker) {
+        g_render_job={tile+kWidth*(rows/2),y+rows/2,rows/2,vl::Scene::Plasma,nullptr,frame,true,
+                      false,vl::CompositeScene::DualField,true,layers};
+        xTaskNotifyGive(g_render_worker);
+        renderMaskTileDirect(tile,y,rows/2,frame,layers,true,true);
+        ulTaskNotifyTake(pdTRUE,portMAX_DELAY);
+    } else renderMaskTileDirect(tile,y,rows,frame,layers,fast,wire);
+}
+struct MaskFrameTimes { FrameTimes frame; uint32_t fill_us=0; };
+MaskFrameTimes renderMaskFrame(int layers,bool fast,bool pipeline,uint32_t frame) {
+    MaskFrameTimes out;
+    const int64_t begin=esp_timer_get_time();
+    vl::fillMaskPlanes(g_mask_planes,layers,frame);
+    out.fill_us=static_cast<uint32_t>(esp_timer_get_time()-begin);
+    out.frame.compute_us=out.fill_us;
+    lcd.startWrite();
+    bool pending=false;
+    for(int y=0;y<kHeight;y+=g_rows) {
+        uint16_t *tile=g_tiles[(y/g_rows)&1];
+        int64_t stamp=esp_timer_get_time();
+        generateMaskTile(tile,y,g_rows,frame,layers,fast,true);
+        out.frame.compute_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp);
+        if(pending) { stamp=esp_timer_get_time(); lcd.waitDMA();
+            out.frame.submit_wait_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp); }
+        stamp=esp_timer_get_time();
+        lcd.pushImageDMA(0,y,kWidth,g_rows,reinterpret_cast<const lgfx::swap565_t *>(tile));
+        out.frame.submit_wait_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp);
+        pending=true;
+        if(!pipeline) { stamp=esp_timer_get_time(); lcd.waitDMA();
+            out.frame.submit_wait_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp); pending=false; }
+    }
+    if(pending) { const int64_t stamp=esp_timer_get_time(); lcd.waitDMA();
+        out.frame.submit_wait_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp); }
+    lcd.endWrite();
+    const int64_t end=esp_timer_get_time();
+    out.frame.total_us=static_cast<uint32_t>(end-begin);
+    static int64_t previous=0;
+    out.frame.present_us=previous ? static_cast<uint32_t>(end-previous) : 0;
+    previous=end;
+    return out;
+}
+void runMaskCheck() {
+    Serial.println("BEGIN,MASKCHECK");
+    Serial.printf("MASKCHECK_CONFIG,mode=%d,dual_wire=%u,rows=%d\n",g_mode,g_mode==3 && g_render_worker,g_rows);
+    bool okay=true; uint32_t checked=0;
+    for(int layers:kMaskLayerCounts) {
+        if(!allocateMaskPlanes(layers)) { Serial.println("END,MASKCHECK"); return; }
+        for(uint32_t frame:{0U,1U,17U,255U,65535U}) {
+            vl::fillMaskPlanes(g_mask_planes,layers,frame);
+            for(int y=0;y<kHeight;y+=g_rows) {
+                renderMaskTileDirect(g_tiles[0],y,g_rows,frame,layers,false,false);
+                renderMaskTileDirect(g_tiles[1],y,g_rows,frame,layers,true,false);
+                if(memcmp(g_tiles[0],g_tiles[1],kWidth*g_rows*2)) okay=false;
+                generateMaskTile(g_tiles[1],y,g_rows,frame,layers,true,true);
+                for(int i=0;i<kWidth*g_rows;++i)
+                    if(g_tiles[0][i]!=static_cast<uint16_t>((g_tiles[1][i]>>8)|(g_tiles[1][i]<<8))) okay=false;
+                checked+=kWidth*g_rows; delay(1);
+            }
+        }
+        releaseMaskPlanes();
+    }
+    Serial.printf("MASKCHECK_RESULT,%s,pixels=%lu,scope=full_logical_frames_before_dma\n",okay ? "PASS" : "FAIL",static_cast<unsigned long>(checked));
+    Serial.println("END,MASKCHECK");
+}
+
+void runMaskKernels() {
+    Serial.println("BEGIN,MASKKERNELS");
+    Serial.println("MASK_KERNEL_CONTEXT,tile_x=0,tile_y=112,sizes=8:16,mask_frame_bytes=9600,generation=full_planes,apply=precomputed_base_and_planes,samples=256,repetitions=3,warmups=3");
+    uint32_t samples[kKernelSamples];
+    for(int layers:kMaskLayerCounts) {
+        if(!allocateMaskPlanes(layers)) { Serial.println("END,MASKKERNELS"); return; }
+        for(int rep=0;rep<kKernelReps;++rep) {
+            for(int warm=0;warm<3;++warm) vl::fillMaskPlanes(g_mask_planes,layers,warm);
+            for(int i=0;i<kKernelSamples;++i) {
+                const int64_t start=esp_timer_get_time();
+                vl::fillMaskPlanes(g_mask_planes,layers,i+rep*17);
+                samples[i]=static_cast<uint32_t>(esp_timer_get_time()-start); delay(1);
+            }
+            printRaw("MGR","mask-fill",layers,0,rep,samples,kKernelSamples);
+            Serial.printf("MASK_GEN_HASH,mask-fill,%d,0,%d,%08lx\n",layers,rep,static_cast<unsigned long>(maskPlanesHash(layers)));
+        }
+        for(int size=0;size<2;++size) for(int method=0;method<2;++method) for(int rep=0;rep<kKernelReps;++rep) {
+            const int rows=size ? 16 : 8; const size_t pixels=kWidth*rows;
+            vl::fillMaskPlanes(g_mask_planes,layers,17U+rep);
+            vl::renderFast(g_tiles[1],0,112,kWidth,rows,vl::Scene::Plasma,nullptr,17U+rep,false);
+            auto apply=[&]() {
+                if(method) vl::applyMaskPlanesFast(g_tiles[1],g_tiles[0],g_mask_read,112U*kWidth,pixels,layers);
+                else vl::applyMaskPlanesReference(g_tiles[1],g_tiles[0],g_mask_read,112U*kWidth,pixels,layers);
+            };
+            for(int warm=0;warm<3;++warm) apply();
+            for(int i=0;i<kKernelSamples;++i) {
+                const int64_t start=esp_timer_get_time(); apply();
+                samples[i]=static_cast<uint32_t>(esp_timer_get_time()-start); delay(1);
+            }
+            const char *name=method ? "mask-fast" : "mask-reference";
+            printRaw("MKR",name,layers,size,rep,samples,kKernelSamples);
+            Serial.printf("MASK_KERNEL_HASH,%s,%d,%d,%d,%08lx\n",name,layers,size,rep,
+                          static_cast<unsigned long>(vl::checksum32(g_tiles[0],pixels*2)));
+        }
+        releaseMaskPlanes();
+    }
+    Serial.println("END,MASKKERNELS");
+}
+void runMaskFrames() {
+    Serial.println("BEGIN,MASKFRAMES");
+    Serial.printf("MASK_CONTEXT,width=320,height=240,bytes=153600,mask_frame_bytes=9600,layer_counts=1:2:4:8,rows=%d,mode=%d,worker_stack_bytes=%u,worker_policy=%s,foreground_core=%d,methods=reference_wire:fast_wire,fill=included,samples=40,repetitions=3,warmups=3\n",
+                  g_rows,g_mode,g_render_worker ? 3072U : 0U,g_mode==3 ? "split-fastwire" : "parked",xPortGetCoreID());
+    uint32_t total[kFrameSamples],compute[kFrameSamples],fill[kFrameSamples],wait[kFrameSamples],interval[kFrameSamples];
+    for(int layers:kMaskLayerCounts) {
+        if(!allocateMaskPlanes(layers)) { Serial.println("END,MASKFRAMES"); return; }
+        for(int method=0;method<2;++method) for(int strategy=0;strategy<2;++strategy) for(int rep=0;rep<kKernelReps;++rep) {
+            for(int warm=0;warm<3;++warm) { renderMaskFrame(layers,method,strategy,warm); delay(1); }
+            for(int i=0;i<kFrameSamples;++i) {
+                const MaskFrameTimes t=renderMaskFrame(layers,method,strategy,i+rep*17);
+                total[i]=t.frame.total_us; compute[i]=t.frame.compute_us; fill[i]=t.fill_us;
+                wait[i]=t.frame.submit_wait_us; interval[i]=t.frame.present_us; delay(1);
+            }
+            uint16_t *last=g_tiles[((kHeight-g_rows)/g_rows)&1];
+            for(int i=0;i<kWidth*g_rows;++i) last[i]=static_cast<uint16_t>((last[i]>>8)|(last[i]<<8));
+            const char *name=method ? "mask-fast" : "mask-reference";
+            Serial.printf("MASK_FRAME_HASH,%s,%d,%d,%d,%08lx\n",name,layers,strategy,rep,
+                          static_cast<unsigned long>(vl::checksum32(last,kWidth*g_rows*2)));
+            printRaw("MFR",name,layers,strategy,rep,total,kFrameSamples);
+            printRaw("MFC",name,layers,strategy,rep,compute,kFrameSamples);
+            printRaw("MFU",name,layers,strategy,rep,fill,kFrameSamples);
+            printRaw("MFW",name,layers,strategy,rep,wait,kFrameSamples);
+            printRaw("MFI",name,layers,strategy,rep,interval,kFrameSamples);
+        }
+        releaseMaskPlanes();
+    }
+    Serial.printf("MASK_WORKER,stack_free_bytes=%lu\n",g_render_worker ? static_cast<unsigned long>(uxTaskGetStackHighWaterMark(g_render_worker)) : 0UL);
+    Serial.println("END,MASKFRAMES");
+}
+void runMaskStress(uint32_t seconds) {
+    if(!seconds) seconds=240;
+    seconds=std::min(seconds,7200U);
+    Serial.printf("BEGIN,MASKSTRESS,seconds=%lu,rows=%d,method=fast_wire\n",static_cast<unsigned long>(seconds),g_rows);
+    const int64_t start=esp_timer_get_time(); int64_t report=start;
+    uint32_t frames=0,counts[4]={}; bool stopped=false;
+    while(static_cast<uint64_t>(esp_timer_get_time()-start)<static_cast<uint64_t>(seconds)*1000000ULL && !stopped) {
+        const int index=static_cast<int>(((esp_timer_get_time()-start)/60000000)%4);
+        const int layers=kMaskLayerCounts[index];
+        if(g_mask_layers!=layers && !allocateMaskPlanes(layers)) { Serial.println("END,MASKSTRESS"); return; }
+        renderMaskFrame(layers,true,true,frames++); ++counts[index]; delay(1);
+        if(Serial.available()) { String command=Serial.readStringUntil('\n'); command.trim(); stopped=command.equalsIgnoreCase("STOP"); }
+        const int64_t now=esp_timer_get_time();
+        if(now-report>=60000000LL) {
+            Serial.printf("MASKSTRESS,elapsed_ms=%lu,frames=%lu,layers=%d,free=%lu,largest=%lu\n",
+                          static_cast<unsigned long>((now-start)/1000),static_cast<unsigned long>(frames),layers,
+                          static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+                          static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)));
+            report=now;
+        }
+    }
+    releaseMaskPlanes();
+    Serial.printf("MASKSTRESS_END,elapsed_us=%llu,frames=%lu,stopped=%u,heap_ok=%u\n",
+                  static_cast<unsigned long long>(esp_timer_get_time()-start),static_cast<unsigned long>(frames),stopped,heap_caps_check_integrity_all(true));
+    for(int i=0;i<4;++i) Serial.printf("MASKSTRESS_LAYER,layers=%d,frames=%lu\n",kMaskLayerCounts[i],static_cast<unsigned long>(counts[i]));
+    Serial.println("END,MASKSTRESS");
+}
+
+void runSnapshot(char *args) {
+    while(*args==' ' || *args=='\t') ++args;
+    char *name=args;
+    while(*args && *args!=' ' && *args!='\t') ++args;
+    uint32_t frame=17;
+    if(*args) {
+        *args++='\0'; while(*args==' ' || *args=='\t') ++args;
+        if(*args) {
+            if(*args<'0' || *args>'9') { Serial.println("ERROR,SNAP,frame_uint32_required"); return; }
+            char *end=nullptr; const unsigned long long value=strtoull(args,&end,10);
+            while(*end==' ' || *end=='\t') ++end;
+            if(*end || value>UINT32_MAX) { Serial.println("ERROR,SNAP,frame_uint32_required"); return; }
+            frame=static_cast<uint32_t>(value);
+        }
+    }
+    int scene=-1,layers=0;
+    for(int i=0;i<vl::kCompositeSceneCount;++i)
+        if(strcmp(name,vl::compositeName(static_cast<vl::CompositeScene>(i)))==0) scene=i;
+    for(int count:kMaskLayerCounts) {
+        char candidate[16]; snprintf(candidate,sizeof(candidate),"mask-%d",count);
+        if(strcmp(name,candidate)==0) layers=count;
+    }
+    if(scene<0 && !layers) { Serial.println("ERROR,SNAP,unknown_effect"); return; }
+    if(layers && !allocateMaskPlanes(layers)) return;
+    const uint16_t probe[4]={0xf800,0x07e0,0x001f,0xffff};
+    for(int i=0;i<4;++i) lcd.drawPixel(i,0,probe[i]);
+    lcd.readRect(0,0,4,1,g_tiles[0]);
+    for(int i=0;i<4;++i) if(g_tiles[0][i]!=probe[i] || lcd.readPixel(i,0)!=probe[i]) {
+        releaseMaskPlanes(); Serial.println("ERROR,SNAP,lcd_rgb565_readback_probe_failed"); return;
+    }
+    if(layers) renderMaskFrame(layers,true,true,frame);
+    else renderCompositeFrame(static_cast<vl::CompositeScene>(scene),2,true,frame);
+    lcd.waitDMA();
+    Serial.printf("BEGIN,SNAP,scene=%s,frame=%lu,width=320,height=240,format=rgb565,source=lcd-gram\n",name,static_cast<unsigned long>(frame));
+    uint32_t hash=2166136261U; bool consistent=true;
+    const char hex[]="0123456789abcdef";
+    // No framebuffer: one existing DMA row and a bounded 1281-byte serial line.
+    char row[1281];
+    for(int y=0;y<kHeight;++y) {
+        lcd.readRect(0,y,kWidth,1,g_tiles[0]);
+        // Verify the typed native RGB565 read path against readPixel at four corners.
+        if(y==0 || y==kHeight-1) {
+            consistent &= g_tiles[0][0]==lcd.readPixel(0,y);
+            consistent &= g_tiles[0][kWidth-1]==lcd.readPixel(kWidth-1,y);
+        }
+        for(int x=0;x<kWidth;++x) {
+            const uint16_t pixel=g_tiles[0][x];
+            hash=(hash ^ static_cast<uint8_t>(pixel))*16777619U;
+            hash=(hash ^ static_cast<uint8_t>(pixel>>8))*16777619U;
+            for(int nibble=0;nibble<4;++nibble) row[x*4+nibble]=hex[(pixel>>(12-4*nibble))&15];
+        }
+        row[1280]='\0'; Serial.printf("LCDROW,%d,%s\n",y,row); delay(1);
+    }
+    releaseMaskPlanes();
+    Serial.printf("SNAP_RESULT,%s,rows=240,pixels=76800,fnv32=%08lx\n",consistent ? "PASS" : "FAIL",static_cast<unsigned long>(hash));
+    Serial.println("END,SNAP");
+}
+
 void printHelp() {
     Serial.println("COMMANDS,ID,SELFTEST,VERIFY,STOP,REBOOT,MODE 0..5,ROWS 4|8|16,MEM,KERNELS,OPT,LCD,PARTIAL,SCENES,CORES,SCROLL,STRESS seconds,DEMO plasma|interference|cellular|feedback,HELP");
     Serial.println("NOTE,graphics-only,no radios,no audio,no overclocking,RGB565 320x240,ILI9341 SPI2 40MHz");
     Serial.println("COMPOSITING,COMPCHECK,COMPBLEND,COMPKERNELS,COMPOSITE,COMPSTRESS seconds");
+    Serial.println("MASKS,MASKCHECK,MASKKERNELS,MASKFRAMES,MASKSTRESS seconds");
+    Serial.println("SNAPSHOT,SNAP composite-name|mask-1|mask-2|mask-4|mask-8 [frame_uint32]");
 }
 
 void handleCommand(char *line) {
@@ -1254,8 +1540,8 @@ void handleCommand(char *line) {
     vl::releaseDemoState(&g_live_state);
     g_live_state_ready = false;
     if(g_tile_count<2 && (strcasecmp(line,"SELFTEST")==0 || strcasecmp(line,"VERIFY")==0 ||
-        strcasecmp(line,"OPT")==0 || strcasecmp(line,"SCENES")==0 || strncasecmp(line,"COMP",4)==0 ||
-        strncasecmp(line,"STRESS",6)==0 || strncasecmp(line,"DEMO",4)==0)) {
+        strcasecmp(line,"OPT")==0 || strcasecmp(line,"SCENES")==0 || strncasecmp(line,"COMP",4)==0 || strncasecmp(line,"MASK",4)==0 ||
+        strncasecmp(line,"STRESS",6)==0 || strncasecmp(line,"DEMO",4)==0 || strncasecmp(line,"SNAP",4)==0)) {
         Serial.println("ERROR,display,two_dma_tiles_required"); return;
     }
     if (strncasecmp(line, "MODE ", 5) == 0) {
@@ -1283,6 +1569,11 @@ void handleCommand(char *line) {
     else if (strcasecmp(line,"COMPBLEND")==0) runCompositeBlend();
     else if (strcasecmp(line,"COMPOSITE")==0) runCompositeSweep();
     else if (strncasecmp(line,"COMPSTRESS",10)==0) runCompositeStress(static_cast<uint32_t>(strtoul(line+10,nullptr,10)));
+    else if (strcasecmp(line,"MASKCHECK")==0) runMaskCheck();
+    else if (strcasecmp(line,"MASKKERNELS")==0) runMaskKernels();
+    else if (strcasecmp(line,"MASKFRAMES")==0) runMaskFrames();
+    else if (strncasecmp(line,"MASKSTRESS",10)==0) runMaskStress(static_cast<uint32_t>(strtoul(line+10,nullptr,10)));
+    else if (strncasecmp(line,"SNAP ",5)==0) runSnapshot(line+5);
     else if (strcasecmp(line, "CORES") == 0) runCoreSweep();
     else if (strcasecmp(line, "SCROLL") == 0) runHardwareScroll();
     else if (strncasecmp(line, "STRESS", 6) == 0) {

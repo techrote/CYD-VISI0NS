@@ -91,16 +91,16 @@ inline uint16_t expandRgb222(uint8_t source) {
 template <bool Packed>
 inline uint16_t composite2222Pixel(uint16_t base, uint8_t source) {
     const uint8_t alpha = static_cast<uint8_t>(source & 3U);
-    const uint16_t color = expandRgb222(source);
     if (Packed) {
-        const uint16_t half = blendPixelPacked(base, color, 8);
-        const uint32_t half_mask = 0U - static_cast<uint32_t>(alpha == 1U);
-        const uint32_t color_mask = 0U - static_cast<uint32_t>(alpha == 2U);
-        const uint32_t base_mask = 0U - static_cast<uint32_t>(alpha == 0U);
-        return static_cast<uint16_t>((static_cast<uint32_t>(base) & base_mask) |
-                                     (static_cast<uint32_t>(half) & half_mask) |
-                                     (static_cast<uint32_t>(color) & color_mask));
+        // The first physical cohort found unconditional blending/select masks
+        // slower than branches. Decode/blend only when coverage needs it.
+        if(alpha==0U) return base;
+        if(alpha==3U) return 0;
+        const uint16_t color=expandRgb222(source);
+        if(alpha==2U) return color;
+        return static_cast<uint16_t>((base & color) + (((base ^ color) & 0xf7deU) >> 1));
     }
+    const uint16_t color = expandRgb222(source);
     if (alpha == 0U) return base;
     if (alpha == 1U) return blendPixelReference(base, color, 8);
     if (alpha == 2U) return color;
@@ -113,8 +113,6 @@ inline uint16_t composite2222FourPixel(uint16_t base, uint8_t source) {
     if (alpha == 0U) return base;
     const uint16_t color = expandRgb222(source);
     if (alpha == 3U) return color;
-    const uint32_t weight_source = alpha;
-    const uint32_t weight_base = 3U - weight_source;
     const uint32_t base_red = (base >> 11) & 31U;
     const uint32_t base_green = (base >> 5) & 63U;
     const uint32_t base_blue = base & 31U;
@@ -122,11 +120,10 @@ inline uint16_t composite2222FourPixel(uint16_t base, uint8_t source) {
     const uint32_t color_green = (color >> 5) & 63U;
     const uint32_t color_blue = color & 31U;
     uint32_t red, green, blue;
-    if (Fast) {
-        red = (base_red * weight_base + color_red * weight_source) / 3U;
-        green = (base_green * weight_base + color_green * weight_source) / 3U;
-        blue = (base_blue * weight_base + color_blue * weight_source) / 3U;
-    } else if (alpha == 1U) {
+    // Variable-weight products lost to these constant-weight branches on LX6.
+    // Retain the proven equation for both entry points; Fast still controls
+    // scene-level transparent culling in the surrounding renderer.
+    if (alpha == 1U) {
         red = (base_red * 2U + color_red) / 3U;
         green = (base_green * 2U + color_green) / 3U;
         blue = (base_blue * 2U + color_blue) / 3U;
