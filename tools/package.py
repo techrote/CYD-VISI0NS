@@ -184,7 +184,7 @@ def main() -> None:
     shutil.copytree(ROOT / "third_party" / "notices", out / "third_party" / "notices")
     tools = out / "tools"
     tools.mkdir()
-    for name in ("evaluate.py", "analyse_capture.py", "requirements-evaluator.txt"):
+    for name in ("evaluate.py", "analyse_capture.py", "verify_delivery.py", "package.py", "requirements-evaluator.txt"):
         path = ROOT / "tools" / name
         if path.exists(): shutil.copy2(path, tools / name)
     if args.native:

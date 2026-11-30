@@ -142,17 +142,20 @@ def main() -> None:
     document = '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CYD-VISI0NS gallery</title><style>
 body{margin:0;background:#080d17;color:#e5f2f5;font:16px system-ui;line-height:1.6}
-main{max-width:1420px;margin:auto;padding:32px}h1{font-size:clamp(36px,6vw,72px);letter-spacing:-.04em;color:#a5f2d5;margin-bottom:0}
+main{max-width:1420px;margin:auto;padding:24px 32px}h1{font-size:clamp(36px,6vw,72px);letter-spacing:-.04em;color:#a5f2d5;margin:0}
 h2{margin:0}p{color:#9cb1c4}.intro{max-width:970px}section{padding:26px 0;border-top:1px solid #203044}
 .variants{display:flex;gap:16px;flex-wrap:wrap}figure{margin:0;width:320px;max-width:100%}
 img{width:320px;max-width:100%;height:auto;image-rendering:pixelated;border-radius:4px}
 figcaption{font-size:13px;color:#b8c9d6}a{color:#a5f2d5}.motion{outline:1px solid #477b70}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}nav a,button{border:1px solid #365763;background:#101f2d;border-radius:5px;padding:5px 10px;text-decoration:none}
 nav a{font-size:13px}button{color:#a5f2d5;font:inherit;cursor:pointer}.identity{font-size:13px;color:#8ca6b9}
+details{max-width:970px;color:#9cb1c4;font-size:14px}summary{color:#a5f2d5;cursor:pointer}details p{margin:8px 0}
+@media(max-width:600px){main{padding:20px}nav{flex-wrap:nowrap;overflow-x:auto;margin:16px 0;padding-bottom:6px}nav a{flex:none}section{padding:20px 0}}
 </style><main><h1>CYD-VISI0NS</h1><p class="intro">Distinct small worlds for a 320 × 240 screen.
-These are deterministic images from the actual portable C++ renderer. Each lossless animation records its model-step stride and warmup;
-each loop returns to its recorded beginning. The interactive native viewer continues evolving without that loop reset.
-Classic ESP32 performance and physical display quality await owner evaluation.</p>'''
+Deterministic captures from the portable C++ renderer.</p><details><summary>About these previews</summary><p>
+Each lossless animation records its model-step stride and warmup, then loops back to its recorded beginning.
+The interactive native viewer continues evolving without that reset. Classic ESP32 performance and physical display
+quality await owner evaluation.</p></details>'''
     document += f'<p class="identity">{identity} · physical qualification NOT-RUN</p><p><a href="contact-sheet.png">Contact sheet</a> · <a href="manifest.json">Exact seeds, hashes and resource receipts</a></p>'
     document += motion_control + '<nav aria-label="Specimens">' + navigation + '</nav>' + ''.join(cards)
     document += '''</main><script>

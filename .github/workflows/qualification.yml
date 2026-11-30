@@ -160,6 +160,7 @@ jobs:
           name: visual-gallery-${{ env.VISIONS_CANDIDATE_SHA }}
           path: inputs/visual
       - run: python tools/bundle.py --windows inputs/windows --firmware inputs/cyd --gallery inputs/visual/gallery --experiments inputs/visual --out artifacts/owner --archive artifacts/CYD-VISI0NS-${{ env.VISIONS_CANDIDATE_SHA }}-Windows-CYD.zip
+      - run: python tools/verify_delivery.py --folder artifacts/owner
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: CYD-VISI0NS-owner-evaluator-${{ env.VISIONS_CANDIDATE_SHA }}

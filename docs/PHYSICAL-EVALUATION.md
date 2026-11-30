@@ -6,6 +6,8 @@ The candidate remains **Draft/HOLD**. Native correctness and target compilation 
 
 Download the combined owner evaluator from the source-matched **Foundation qualification** Actions run. Extract both the Actions artifact wrapper and the contained CYD-VISI0NS ZIP completely, then double-click `Open-Visions.cmd`. The executable is a native Win32 program and requires no Python or SDL installation for viewing. `Open-Gallery.cmd` opens the local gallery. The package includes corresponding firmware, source, dependency notices and qualification receipts.
 
+Before creating a virtual environment, screenshots or captures in that folder, you can verify the pristine extraction with `python tools/verify_delivery.py` using Python 3.10 or newer. This offline command uses only the standard library, hashes every delivered file and checks the Windows execution, five-file rebuild and gallery/browser receipt bindings. It does not execute a binary or contact hardware. It checks consistency with the supplied source and receipts; use the source-matched repository CI run as the artifact's provenance. Later added files are intentionally reported as an inventory mismatch, so retain an untouched extraction for repeat verification.
+
 | Input | Action |
 |---|---|
 | Left / right | Previous / next scene |

@@ -46,6 +46,7 @@ VISIONS-FOUNDATION-001 implements a standalone graphical instrument with **18 in
 - [Architecture and resource admission](docs/ARCHITECTURE.md): one active scene, independent representations, immutable rendering and simulation/presentation clocks.
 - [Specimen catalogue](docs/SPECIMENS.md), [mathematical kernels](docs/KERNELS.md) and [competing display paths](docs/DISPLAY.md).
 - [Source and dependency provenance](docs/PROVENANCE.md) and [license status](LICENSE_STATUS.md).
+- [Mission findings](docs/MISSION-FINDINGS.md): implemented results, resource budgets, retained negative experiments and evidence-based follow-up work.
 - [CI artifacts](https://github.com/techrote/CYD-VISI0NS/actions/workflows/qualification.yml): Windows executable, firmware images, source archive, gallery and timing receipts.
 
 The opening collection covers PLASMA, INTERFERENCE, WARP, SPECTRAL, FRACTAL, GATE, ASHFIRE, KALEIDO, GLYPHFALL, ATTRACTOR, FLOWFIELD, MORPHOGEN, EXCITABLE, ORGANISM, FEEDBACK, VOXEL, RETICULUM and FLUID. Their state ranges from direct mathematical generation to packed cellular grids, particles, colour-preserving history and heightfield projection. These are distinct algorithms rather than palette variants.

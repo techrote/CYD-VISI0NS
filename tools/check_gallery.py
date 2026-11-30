@@ -44,11 +44,13 @@ def main() -> None:
             page.locator("#motion").click()
             page.set_viewport_size({"width":390,"height":900})
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            first_preview=page.locator("section img").first.bounding_box()
+            assert first_preview is not None and first_preview["y"] < 750
             page.screenshot(path=str(output/"gallery-mobile.png"))
             assert not errors,errors
             receipt.update({"pass":True,"scenes":len(manifest["scenes"]),"offline_images_loaded":True,
                             "reduced_motion_default":"stills","motion_toggle":"PASS","mobile_overflow":False,
-                            "javascript_errors":errors})
+                            "mobile_first_preview_top":first_preview["y"],"javascript_errors":errors})
             browser.close()
         receipt["files"]={name:{"sha256":hashlib.sha256((output/name).read_bytes()).hexdigest(),
                                 "bytes":(output/name).stat().st_size}

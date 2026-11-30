@@ -59,7 +59,7 @@ def main():
         "1. Extract this entire ZIP into one folder. Open `Open-Gallery.cmd` for all specimens and presets.\n"
         "2. Open `Open-Visions.cmd` for the interactive Windows instrument. Arrow keys change scenes; P changes presets; C changes palette; Space pauses; drag changes the two parameters.\n"
         "3. Read `docs/PHYSICAL-EVALUATION.md` before connecting a CYD. The guide separates identity checks, explicit installation and finite measurements.\n"
-        "4. `manifest.json` identifies the source, dependencies and SHA-256 of every delivered file. `qualification/` holds the Windows drawing test and independent firmware rebuild receipts.\n"
+        "4. With Python 3.10 or newer, run `python tools/verify_delivery.py` in this pristine extracted folder to verify every delivered file and its execution/rebuild/gallery bindings. This offline command needs no third-party Python packages and does not connect hardware. Keep later captures outside this folder so its inventory remains unchanged. `manifest.json` records the source, dependencies and file hashes; `qualification/` holds the execution receipts.\n"
         "5. Preserve full failed captures as well as successful ones. Visual acceptance and physical display/touch/memory/endurance gates remain for the owner.\n\n"
         "`firmware/firmware.bin` is the application image for address 0x10000 with the included partition layout. The guide offers app-only installation for a matching layout and an explicitly selected full installation for a different layout. No script runs an installation automatically.\n\n"
         "`source.zip` contains the complete corresponding source. Host benchmark observations in `experiments/` are not target performance measurements.\n",encoding="utf-8")
