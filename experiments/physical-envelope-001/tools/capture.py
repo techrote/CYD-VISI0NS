@@ -7,7 +7,7 @@ import time
 import serial
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW_TAGS = {'KR', 'LCR', 'PRAW', 'FR', 'FRC', 'FRW', 'FRI', 'COR', 'SCR'}
+RAW_TAGS = {'KR', 'LCR', 'PRAW', 'FR', 'FRC', 'FRW', 'FRI', 'FRB', 'COR', 'SCR'}
 
 def main():
     p = argparse.ArgumentParser()
@@ -40,7 +40,7 @@ def main():
             line = data.decode('utf-8', errors='replace').strip()
             records.append(line)
             events.write(json.dumps({'unix': time.time(), 'rx': line}) + '\n'); events.flush()
-            if line.startswith(('ERROR', 'STRESS_ERROR')) or 'Guru Meditation' in line or 'SELFTEST_RESULT,FAIL' in line:
+            if line.startswith(('ERROR', 'STRESS_ERROR')) or 'Guru Meditation' in line or 'SELFTEST_RESULT,FAIL' in line or 'VERIFY_RESULT,FAIL' in line:
                 raise RuntimeError(line)
             if predicate(line): return line
         raise TimeoutError('No expected completion within timeout')

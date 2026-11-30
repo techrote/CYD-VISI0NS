@@ -16,6 +16,7 @@ struct DemoState {
     uint32_t frame = 0;
     bool cellular_packed = true;
     bool allocated = false;
+    bool prefetched = false; // Next displayed state already prepared by background simulation.
 };
 
 void initTables();
@@ -25,6 +26,9 @@ bool allocateDemoState(DemoState *state, Scene scene);
 void releaseDemoState(DemoState *state);
 void resetDemoState(DemoState *state, uint32_t seed);
 void advanceDemoState(DemoState *state, Scene scene);
+void prepareStateForRender(DemoState *state, Scene scene, bool background);
+// Caller must finish the worker writing b before committing; a stays immutable until then.
+void commitPrefetchedState(DemoState *state, Scene scene);
 void renderRgb565(uint16_t *dst, int x, int y, int w, int h, Scene scene,
                   const DemoState *state, uint32_t frame);
 // Pixel-exact reference equivalent; optional output already in LCD byte order.

@@ -119,3 +119,26 @@ Life 5,965/292 us. Their paired final fingerprints match. Plasma generic
 fast/wire generation is still 515 us versus 472 us for the specialized
 reference: retain the specialized mathematical reference where wire output
 is not needed. Repeated physical qualification is in progress.
+
+## Final pipeline competitor (pre-qualification)
+
+MODE 5 uses core 0 for the *next* state step while core 1 streams the current
+field. It preserves two state buffers: core 0 reads immutable a and writes b;
+main joins before swapping, then marks the next state as prefetched. The first
+frame primes synchronously. Native O2/O3 tests compare the full displayed
+state against the scalar canonical evolution for both simulations across 32
+generations and repeated resets. A read-only concurrency review found no
+notification or buffer lifetime defect.
+
+The `VERIFY` command renders eight frames per scene under MODE 2 and MODE 5,
+comparing each final tile (not the entire framebuffer) on the device. It
+preserves the selected strip height and restores the prior mode. The final
+`ROWS 4|8|16` control changes actual generation and transfer geometry; the
+fixed two-buffer reservation remains sized for 16 rows. FRB measures the
+background next-state worker span, overlapping current rendering and DMA;
+it is not additive with FRC or FR and is not scheduler CPU occupancy.
+
+Final source/image provenance is recorded in the current build manifest and
+subsequent complete capture receipts. Previous image snapshots are retained
+under baseline-image, iteration1-image and iteration2-image. No firmware from
+a later iteration is to be silently substituted for those physical cohorts.

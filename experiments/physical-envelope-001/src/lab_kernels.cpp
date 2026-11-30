@@ -201,6 +201,7 @@ void resetDemoState(DemoState *state, uint32_t seed) {
         }
     }
     state->frame = 0;
+    state->prefetched = false;
 }
 
 void advanceDemoState(DemoState *state, Scene scene) {
@@ -219,6 +220,17 @@ void advanceDemoState(DemoState *state, Scene scene) {
         state->feedback_b = tmp;
     }
     ++state->frame;
+}
+
+void prepareStateForRender(DemoState *state, Scene scene, bool background) {
+    if(!background || !state->prefetched) advanceDemoState(state,scene);
+}
+
+void commitPrefetchedState(DemoState *state, Scene scene) {
+    if(scene==Scene::Cellular) { uint8_t *t=state->cell_a;state->cell_a=state->cell_b;state->cell_b=t; }
+    else { uint8_t *t=state->feedback_a;state->feedback_a=state->feedback_b;state->feedback_b=t; }
+    ++state->frame;
+    state->prefetched=true;
 }
 
 void renderDirectMath(uint16_t *dst, int x, int y, int w, int h, uint32_t phase) {

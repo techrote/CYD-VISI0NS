@@ -12,12 +12,12 @@ groups = defaultdict(list)
 with (a.capture / 'serial-rx.bin').open(encoding='utf-8', errors='replace') as f:
     for line in f:
         row = line.strip().split(',')
-        if row[0] not in {'KR', 'LCR', 'PRAW', 'FR', 'FRC', 'FRW', 'FRI', 'COR', 'SCR'}: continue
+        if row[0] not in {'KR', 'LCR', 'PRAW', 'FR', 'FRC', 'FRW', 'FRI', 'FRB', 'COR', 'SCR'}: continue
         n = int(row[5])
         values = list(map(int, row[6:]))
         if len(values) != n: raise ValueError('Truncated sample record')
         # Third metadata cell is repetition for scene/core records, not size.
-        key = tuple(row[:3]) if row[0] in {'FR', 'FRC', 'FRW', 'FRI'} else tuple(row[:2]) if row[0] == 'COR' else tuple(row[:4])
+        key = tuple(row[:3]) if row[0] in {'FR', 'FRC', 'FRW', 'FRI', 'FRB'} else tuple(row[:2]) if row[0] == 'COR' else tuple(row[:4])
         groups[key].extend(values)
 with (a.capture / 'summary.csv').open('w', newline='') as f:
     out = csv.writer(f)

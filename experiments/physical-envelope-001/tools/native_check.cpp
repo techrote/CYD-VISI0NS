@@ -1,4 +1,5 @@
 #include "../src/lab_kernels.h"
+#include "../src/life_bits.h"
 #include <cassert>
 #include <cstdio>
 #include <cstring>
@@ -6,6 +7,25 @@
 #include <vector>
 int main() {
     vl::initTables();
+    for(auto scene : {vl::Scene::Cellular,vl::Scene::Feedback}) {
+        vl::DemoState expected{},candidate{};
+        assert(vl::allocateDemoState(&expected,scene)); assert(vl::allocateDemoState(&candidate,scene));
+        for(int reset=0;reset<2;++reset) {
+            vl::resetDemoState(&expected,17+reset); vl::resetDemoState(&candidate,17+reset);
+            for(int frame=0;frame<32;++frame) {
+                vl::setFastSimulation(false); vl::prepareStateForRender(&expected,scene,false);
+                vl::setFastSimulation(true); vl::prepareStateForRender(&candidate,scene,true);
+                const int bytes=scene==vl::Scene::Cellular ? 2400 : 19200;
+                assert(!memcmp(scene==vl::Scene::Cellular ? expected.cell_a : expected.feedback_a,scene==vl::Scene::Cellular ? candidate.cell_a : candidate.feedback_a,bytes));
+                assert(candidate.frame==expected.frame);
+                if(scene==vl::Scene::Cellular) assert(vl::lifeBitsStep(candidate.cell_a,candidate.cell_b,160,120));
+                else vl::feedbackFastStep(candidate.feedback_a,candidate.feedback_b,160,120,candidate.frame);
+                vl::commitPrefetchedState(&candidate,scene);
+            }
+        }
+        vl::releaseDemoState(&expected); vl::releaseDemoState(&candidate);
+    }
+    vl::setFastSimulation(false);
     for (int width : {8, 64, 128}) {
         const int height = 48, n = width * height;
         std::vector<uint8_t> a(n), b(n), pa(n/8), pb(n/8);

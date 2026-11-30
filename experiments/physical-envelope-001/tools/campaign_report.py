@@ -19,8 +19,8 @@ import sys
 from typing import Any, Iterable, Mapping, Sequence
 
 
-RAW_TAGS = {"KR", "LCR", "PRAW", "FR", "FRC", "FRW", "FRI", "COR", "SCR"}
-SCENE_TAGS = ("FR", "FRC", "FRW", "FRI")
+RAW_TAGS = {"KR", "LCR", "PRAW", "FR", "FRC", "FRB", "FRW", "FRI", "COR", "SCR"}
+SCENE_TAGS = ("FR", "FRC", "FRB", "FRW", "FRI")
 RESOURCE_TAGS = {"HEAP", "FRAGMENT", "HEAP_INTEGRITY", "MEM_CONTEXT"}
 STRESS_TAGS = {"STRESS", "STRESS_END", "STRESS_SCENE"}
 
@@ -226,6 +226,7 @@ def make_scene_rows(cohorts: Sequence[Cohort]) -> list[dict[str, Any]]:
             # its own key, e.g. FR|plasma|0 and FRC|plasma|0.
             frame = summarize(groups.get(("FR", f"FR|{scene}|{strategy}"), []))
             compute = summarize(groups.get(("FRC", f"FRC|{scene}|{strategy}"), []))
+            background = summarize(groups.get(("FRB", f"FRB|{scene}|{strategy}"), []))
             submit_wait = summarize(groups.get(("FRW", f"FRW|{scene}|{strategy}"), []))
             present = summarize(groups.get(("FRI", f"FRI|{scene}|{strategy}"), []))
             present_mean = present["mean_us"]
@@ -243,6 +244,7 @@ def make_scene_rows(cohorts: Sequence[Cohort]) -> list[dict[str, Any]]:
                     "frame_max_us": frame["max_us"],
                     "frame_mean_us": frame["mean_us"],
                     "compute_median_us": compute["median_us"],
+                    "background_median_us": background["median_us"],
                     "submit_wait_median_us": submit_wait["median_us"],
                     "interpresent_n": present["n"],
                     "interpresent_min_us": present["min_us"],
@@ -261,7 +263,7 @@ def make_scene_frame_rows(scene_rows: Sequence[Mapping[str, Any]]) -> list[dict[
     columns = (
         "cohort", "scene", "strategy", "frame_n", "frame_min_us", "frame_median_us",
         "frame_p95_us", "frame_p99_us", "frame_max_us", "frame_mean_us",
-        "compute_median_us", "submit_wait_median_us",
+        "compute_median_us", "background_median_us", "submit_wait_median_us",
     )
     return [{key: row.get(key, "") for key in columns} for row in scene_rows if row.get("frame_n", 0)]
 
@@ -511,7 +513,7 @@ def create_markdown(
     parts = [
         "# Physical envelope campaign report",
         "",
-        "Raw timings are parsed from SHA-256-verified `serial-rx.bin` captures whose receipt status is `complete`. Repetitions are pooled only within the same cohort and workload scope. The raw timing summary covers the capture analyzer scopes `KR`, `LCR`, `FR`, `FRC`, `FRW`, `FRI`, `COR`, `SCR`, and `PRAW`; p99 is reported only when pooled n ≥ 100.",
+        "Raw timings are parsed from SHA-256-verified `serial-rx.bin` captures whose receipt status is `complete`. Repetitions are pooled only within the same cohort and workload scope. The raw timing summary covers the capture analyzer scopes `KR`, `LCR`, `FR`, `FRC`, `FRB`, `FRW`, `FRI`, `COR`, `SCR`, and `PRAW`; p99 is reported only when pooled n ≥ 100.",
         "",
         "## Cohorts",
         "",
@@ -519,9 +521,9 @@ def create_markdown(
         "",
         "## Scene frame-call timings",
         "",
-        markdown_table(["cohort", "scene", "strategy", "frame_n", "frame_min_us", "frame_median_us", "frame_p95_us", "frame_p99_us", "frame_max_us", "frame_mean_us", "compute_median_us", "submit_wait_median_us"], make_scene_frame_rows(scene_rows)),
+        markdown_table(["cohort", "scene", "strategy", "frame_n", "frame_min_us", "frame_median_us", "frame_p95_us", "frame_p99_us", "frame_max_us", "frame_mean_us", "compute_median_us", "background_median_us", "submit_wait_median_us"], make_scene_frame_rows(scene_rows)),
         "",
-        "`FR` measures the frame call as timed by the firmware. `FRC` is the firmware's simulation-plus-generation interval, and `FRW` is its API-submission-plus-explicit-wait interval; their exact boundaries, checksum work, and any yield handling are build-specific. `FRI` is the firmware-reported interval between completed presents. It may include scheduler yield and instrumentation according to that source revision, so compare source identities before comparing cadence. End-to-end FPS is calculated as 1,000,000 / mean raw `FRI` interval; it is not the reciprocal of the median. `FRW` is not pure wire time, and these records do not measure CPU occupancy.",
+        "`FR` is the retained frame-call time and includes the worker join in the next-state prefetch variant. `FRC` measures main-thread generation plus initial preparation in that variant. `FRB` is the measured background-worker span per frame (zero for non-state modes); it overlaps `FR` and is not additive to `FR` or `FRC`, and a worker span is not a CPU-occupancy measurement. `FRW` is the firmware's API-submission-plus-explicit-wait interval. Exact timing boundaries, checksum work, and yield handling are build-specific; compare source identities before comparing timings. `FRI` is the firmware-reported interval between completed presents and may include scheduler yield and instrumentation according to that source revision. End-to-end FPS is calculated as 1,000,000 / mean raw `FRI` interval; it is not the reciprocal of the median. `FRW` is not pure wire time, and these records do not measure CPU occupancy.",
         "",
         "## Inter-present intervals",
         "",
@@ -699,9 +701,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         cohort_rows = make_cohort_rows(cohorts)
 
         write_csv(output / "timing_summary.csv", ["cohort", "tag", "scope", "n", "min_us", "median_us", "p95_us", "p99_us", "max_us", "mean_us"], timing_rows)
-        write_csv(output / "scene_frames.csv", ["cohort", "scene", "strategy", "frame_n", "frame_min_us", "frame_median_us", "frame_p95_us", "frame_p99_us", "frame_max_us", "frame_mean_us", "compute_median_us", "submit_wait_median_us"], scene_frame_rows)
+        write_csv(output / "scene_frames.csv", ["cohort", "scene", "strategy", "frame_n", "frame_min_us", "frame_median_us", "frame_p95_us", "frame_p99_us", "frame_max_us", "frame_mean_us", "compute_median_us", "background_median_us", "submit_wait_median_us"], scene_frame_rows)
         write_csv(output / "interpresent.csv", ["cohort", "scene", "strategy", "interpresent_n", "interpresent_min_us", "interpresent_median_us", "interpresent_p95_us", "interpresent_p99_us", "interpresent_max_us", "interpresent_mean_us", "end_to_end_fps_mean_interval"], interpresent_rows)
-        write_csv(output / "scenes.csv", ["cohort", "scene", "strategy", "frame_n", "frame_min_us", "frame_median_us", "frame_p95_us", "frame_p99_us", "frame_max_us", "frame_mean_us", "compute_median_us", "submit_wait_median_us", "interpresent_n", "interpresent_mean_us", "end_to_end_fps_mean_interval"], scene_rows)
+        write_csv(output / "scenes.csv", ["cohort", "scene", "strategy", "frame_n", "frame_min_us", "frame_median_us", "frame_p95_us", "frame_p99_us", "frame_max_us", "frame_mean_us", "compute_median_us", "background_median_us", "submit_wait_median_us", "interpresent_n", "interpresent_mean_us", "end_to_end_fps_mean_interval"], scene_rows)
         write_csv(output / "kernels.csv", ["cohort", "kernel", "size_index", "scope", "n", "min_us", "median_us", "p95_us", "p99_us", "max_us", "mean_us"], kernel_rows)
         write_csv(output / "cores.csv", ["cohort", "mode", "scope", "n", "min_us", "median_us", "p95_us", "p99_us", "max_us", "mean_us"], core_rows)
         write_csv(output / "lcd.csv", ["cohort", "strategy", "strip_rows", "strip_bytes", "full_frame_bytes", "scope", "n", "min_us", "median_us", "p95_us", "p99_us", "max_us", "mean_us", "effective_payload_MB_s"], lcd_rows)
