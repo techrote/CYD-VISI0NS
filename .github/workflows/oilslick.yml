@@ -23,7 +23,14 @@ jobs:
           /tmp/oil_check
       - name: Validate oil evidence parser
         working-directory: experiments/physical-envelope-001
-        run: PYTHONPATH=tools python -m unittest tools/test_oil_validation.py -v
+        run: python -m unittest discover -s tools -v
+      - name: Qualify portable oil flow at O2 and O3
+        working-directory: experiments/physical-envelope-001
+        run: |
+          for opt in 2 3; do
+            g++ -std=c++17 -O${opt} -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/oil_flow.cpp tools/oil_flow_check.cpp -o /tmp/oil_flow_check
+            /tmp/oil_flow_check
+          done
   firmware:
     runs-on: ubuntu-24.04
     strategy:
