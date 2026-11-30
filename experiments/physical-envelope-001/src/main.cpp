@@ -1517,22 +1517,25 @@ void runOilCheck() {
     Serial.println("BEGIN,OILCHECK");
     bool okay=true; uint32_t checked=0;
     for(int layers:{1,2,4}) {
-        if(!ensureOilPlanes(layers)) { Serial.println("ERROR,OILCHECK,allocation"); break; }
+        if(!ensureOilPlanes(layers)) { Serial.println("ERROR,OILCHECK,allocation"); Serial.println("END,OILCHECK"); return; }
         for(uint32_t frame:{0U,1U,17U,255U}) {
             vl::fillOilPlanes(g_mask_planes,layers,frame);
+            // Independent full-frame reference is evaluated pixel-by-pixel from a full native base.
             for(int y=0;y<kHeight;y+=g_rows) {
                 vl::renderOilBase(g_tiles[0],0,y,kWidth,g_rows,frame);
                 memcpy(g_tiles[1],g_tiles[0],kWidth*g_rows*sizeof(uint16_t));
-                vl::applyOilPlanes(g_tiles[0],g_mask_read,static_cast<size_t>(y)*kWidth,
-                                   static_cast<size_t>(g_rows)*kWidth,layers);
+                vl::applyOilPlanes(g_tiles[0],g_mask_read,(size_t)y*kWidth,(size_t)g_rows*kWidth,layers);
+                // Tiled production path.
                 renderOilTile(g_tiles[1],y,g_rows,frame,layers,false);
                 if(memcmp(g_tiles[0],g_tiles[1],kWidth*g_rows*sizeof(uint16_t))) okay=false;
                 checked+=kWidth*g_rows;
             }
         }
+        releaseMaskPlanes(); g_oil_mask_frame=UINT32_MAX;
     }
-    releaseMaskPlanes(); g_oil_mask_frame=UINT32_MAX;
-    Serial.printf("OILCHECK_RESULT,%s,pixels=%lu\n",okay?"PASS":"FAIL",static_cast<unsigned long>(checked));
+    const bool heap_ok=heap_caps_check_integrity_all(true);
+    Serial.printf("OILCHECK_RESULT,%s,pixels=%lu,scope=full_frame_vs_tiled,heap_ok=%u\n",
+                  okay&&heap_ok?"PASS":"FAIL",(unsigned long)checked,heap_ok);
     Serial.println("END,OILCHECK");
 }
 void runOilFrames() {
