@@ -2,7 +2,7 @@
   "schema": 1,
   "status": "PASS",
   "physical": "NOT-RUN",
-  "scope": "Actual main.cpp/board.h/telemetry.h and display adapter source executed under narrow native hardware doubles",
+  "scope": "Actual main.cpp/board.h/telemetry.h and display adapter executed against native hardware API doubles; 18-scene registry and matched FLUID/MORPHOGEN serial/shared model controls",
   "not_measured": [
     "ESP32 execution time",
     "physical LCD output or transport",
@@ -11,7 +11,7 @@
     "CPU sampler ISR execution"
   ],
   "source_sha256": {
-    "include/visions/app.h": "9da55d96ae1445db353ea5d347c1c578a7949661abee7ca21aef4d20b7e06b42",
+    "include/visions/app.h": "c6b530e8fce45ca84fd0fc5fea0eec6ab03b8c87c8f048d928da3e43f729250f",
     "include/visions/build.h": "b3df4645ee2b713e24c492f876a4b9d7fdc1246a5879f432faeb0614754c9191",
     "include/visions/command.h": "d698d106b2ebdbeee79c811c8c4eb246fd9a06f23edbb5d9b98525e5957a0875",
     "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
@@ -20,20 +20,20 @@
     "include/visions/display/esp32.h": "fd5b22dada00cd0314133c0a3b3a57276af23e0e39f8275195bb5ec01fcc199f",
     "include/visions/display/native_rows.h": "fc0769db0a863c03dd07db6a301260fb82712401df07a2662ed1053997480a3c",
     "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
-    "include/visions/kernels/benchmark.h": "f8be1bd81dc51618be59f1216669e11f238a9979b078c556fc71cacb6870b9d4",
+    "include/visions/kernels/benchmark.h": "52d29c3e2e14ead94aeca8852b3de49c6866585ded0966f0d2073bb033916bdb",
     "include/visions/kernels/fractal.h": "b7ff041999e49a6b14af61c9825f512f727fb224f8fa59a384897e8a3c05de6f",
     "include/visions/kernels/math.h": "a5ac32d2c6f583aa5d15c968aa80c87a19c02fd5e55a78f78502079984b28e5e",
     "include/visions/population/cellular.h": "4f55539207ca01fc8ec30ec638cbf64c220414a5751e551d415169443e98e1b9",
     "include/visions/population/chemotaxis.h": "2dede8fb26ee373c8bb36192338dc00923578f3008202d54091b8d3c445fe82b",
-    "include/visions/population/common.h": "a7607ff6fb4c5624f43c3373ee7252fd7eb0ef80f656e049d5257f5b37341e60",
-    "include/visions/population/fluid.h": "27d6513c5173ff0719837948b096a41454828eab9dd16bac22df9b541efb124a",
+    "include/visions/population/common.h": "bc7504d3bf04c6217bb23ecbfe018536b5ba655d410c0a300f38ca3e2225f634",
+    "include/visions/population/fluid.h": "0f4ad40a283646ae74504ea81989c896a970f27dddc7092910e8c8763b0c4c29",
     "include/visions/population/morphogen_raster.h": "04fce674076fe7ac54c6ccce1da79446da96032dd7ee15e144138ec6c453579a",
     "include/visions/population/reaction_diffusion.h": "b9a3f94b5f7b1f87da4128a3eba861611e2201a9329fa346adcb8216d4921a29",
     "include/visions/presentation.h": "003eae40ab6fb66bc39a986b070ab7316da8f43e034a05ad56f266837813ef4f",
     "include/visions/scene.h": "fadd57f4d1bea70f2ef516ad45d172550b4fa2c9b660ee73c4176bfcc4ce880b",
-    "src/app/app.cpp": "17aefe7acc65aa0a5cbaae6b20a92f75aece284541d3fdb2918c5e92e1db9df7",
-    "src/app/command.cpp": "246be6b0a406ef91ccc0b3e45362b6d7f59a303037200a3bef8b2bfa1bcf55ab",
-    "src/app/overlay.cpp": "11cd92b85f4dd99a9daf69b31230f8c0aca2a8402d52f9fcdf4fae22bd049bb9",
+    "src/app/app.cpp": "65c54934a736c540c8d6d06ab49e62feb838aadea04e8a9fb0a98061eb5b8086",
+    "src/app/command.cpp": "38cf7a19bd67f749a9c6d160e286bce4142fe0de6cc01ca9378cff71cb87184b",
+    "src/app/overlay.cpp": "3370726253e2885a7974f1cb92a2d6f5cdb069bce68c529b56f64c33ee10c02b",
     "src/app/palette.cpp": "bc55aaf08f07e9af1049ac0cd9c23b49491bc490c607a6ac125f0e4b3047f21b",
     "src/app/presentation.cpp": "b00c9cf5bffdb40f8c36a973f546efa6f9d15e6dbbb998a2e82f05540b767c8d",
     "src/display/byte_order.cpp": "bdd712c5c579dbccbec42b26b6bfcd8d7a85684ff60baf2c53ca2d0b20d8e5a9",
@@ -47,12 +47,12 @@
     "src/kernel_scenes/registry.cpp": "c1ecd5ee30120a8c085dca02bdb3d1cf3eb5306eb1f0fb1a3a6b186e7231514d",
     "src/kernel_scenes/spectral.cpp": "4babf3f59bb388163485979f648d85096eee78313120f2786f25716cdad0547d",
     "src/kernel_scenes/warp.cpp": "5c1e6041a213f216fbf4683ff9f14a527cb1093cb7d0d0c2b3611c7fdca45f6f",
-    "src/kernels/benchmark.cpp": "883faba110139f844076cfec3309c377f78d704a1d10eae44c9d42ac39213b31",
+    "src/kernels/benchmark.cpp": "d534d1cb26a50b2a8a40071c254f71fad19d8e0c54055fcaca9dc0998a1e6842",
     "src/kernels/fractal.cpp": "636d839635ce699e4f49dc09b0decdd3fb2e13bad6db63acc6be9cc0665f3dc7",
     "src/kernels/math.cpp": "3f186687fd4a6123eea3623257d91a3a26d42cb12b8340a48c1f8e1adef7026a",
     "src/kernels/sine_table.cpp": "787ae41b86d4de43ee8c25121eb08c1c5f2b5e5ce2bb217f5ff171df373cceb9",
     "src/platform/esp32/board.h": "e16beda06aa8fe66cca2bb7c53ce88fb876ad8568d7c7b8c695b798877fc7d20",
-    "src/platform/esp32/main.cpp": "48521e9f5cd4953853ab43b85d87907d6ddb4c8e127d88e9066a88d6237c3d5d",
+    "src/platform/esp32/main.cpp": "5f5fbe5b64ca76dbf29365eeaf84e1f1e040354c953d81ae0f13b5ab28e4b1c7",
     "src/platform/esp32/profiler.h": "058d4cde781e6e0b69f500d72d992d14497fa6d8dba83c960371010d1ecfbc52",
     "src/platform/esp32/telemetry.h": "17b2f5d56903dcaa1a2d06a334d252961cc89849c58137efe42723a73a9a7bec",
     "src/population/ashfire.cpp": "02f96ee428459f5d5b44722a265353d220c3eda77ae2bb099a7ab2ad1e16b3dd",
@@ -60,13 +60,15 @@
     "src/population/excitable.cpp": "0900c48abd0ea0031470929687afc9c39ab28e28beb0ba46cad9881d5f0b3724",
     "src/population/feedback.cpp": "5cf5d638ea1574616adab3365018cf9bd259f4292e425020f251d4a8e8619dea",
     "src/population/flowfield.cpp": "b41de473ea45f32c31946441a1b8164edc3bf890745baeb70f0c4a10f1118568",
+    "src/population/fluid.cpp": "d5a46efcd451a8e2ab3cfaae8a3f8b0ac37e6b9ed95e4663e638ec6cfcbd1ce6",
+    "src/population/fluid_kernels.cpp": "34d476d0a1439f1f4c95a82bbd1ba4d1f80cd612af5a9815a4b43c78239b3952",
     "src/population/gate.cpp": "c6198ad07913e44af621abecbb610e253ebc59efcf8f42859b54201a3b5bfbaf",
     "src/population/glyphfall.cpp": "a2879d79c288c45c5bdf30cccfe402958f19052f83ca4817c960fb728e01cc79",
     "src/population/kaleido.cpp": "1a68d3faac5995e9d84125ac6ca09da60fa2c78bb3562d0cb98ae6241270c7e1",
     "src/population/morphogen.cpp": "21754f9946a206525c506013ab6dffd987fb2f53215bfc2cf589db3664a2ba3d",
     "src/population/morphogen_raster.cpp": "d42113dc328643765274715ccfc4db32379c28b7e16de0cbf51c440e66ff34ec",
     "src/population/organism.cpp": "e1ed27aa01ab0d865934d871b615f7567917451d8ad20daa682aa7454481bccd",
-    "src/population/population.cpp": "21d5f60bfd608bc1e03bb334c82281b96e3dfc35de1814bbf3ff55779c207e52",
+    "src/population/population.cpp": "8ac333b6b9d4ab8a09403b7ae2e74bc163640b12d3d1912a04a67cd7447cc7fd",
     "src/population/reticulum.cpp": "4f6af28ff3602446ca4516f046a7c6e31d8b16b0229195651806bede745fc042",
     "src/population/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
     "src/population/voxel.cpp": "4f338d73aa44eb39db3f8c8b30487d3ea37e568517dee6ea9a2f0427bc4faaaf",
@@ -90,7 +92,7 @@
     "tests/firmware/model.cpp": "8ab7ec74fb021f054e51b9dc20ef216ac54b1fa453de3ebeb2eb9249f6d16423",
     "tests/firmware/model.h": "cd5e3a680f70a8abfc8625de828f23b7db35872c8778ded7aac13e867464e777",
     "tests/firmware/rtos_model.cpp": "238924ba314707e549c90249dcc468fed3c31094095107faab3f073f0628d5c5",
-    "tests/firmware/test_main.cpp": "b8ffc5aa1172060adfdb9e008bcbd0d58767b7375f7fab41a2a388e715557dec"
+    "tests/firmware/test_main.cpp": "2625bffcfcf216a5e575a1dc2b29eff54bcf54aa5334990891906674a5d70837"
   },
   "runs": [
     {
@@ -141,6 +143,8 @@
         "src/population/excitable.cpp",
         "src/population/feedback.cpp",
         "src/population/flowfield.cpp",
+        "src/population/fluid.cpp",
+        "src/population/fluid_kernels.cpp",
         "src/population/gate.cpp",
         "src/population/glyphfall.cpp",
         "src/population/kaleido.cpp",
@@ -166,16 +170,16 @@
             "/home/agent/visions-display-work/firmware-optimized-normal.json"
           ],
           "returncode": 0,
-          "output": "PASS actual firmware source model: 5 groups, 421 protocol records; physical NOT-RUN\n",
-          "elapsed_seconds": 0.811,
-          "report_sha256": "7209e22d0a38e3b576eb77da8969e436625ad95ef46c19fd8c68318f027da182",
-          "record_count": 421,
+          "output": "PASS actual firmware source model: 5 groups, 629 protocol records; physical NOT-RUN\n",
+          "elapsed_seconds": 1.318,
+          "report_sha256": "c257383324532678edb7c830720974b2d4d40e9863b7694040a4352caa9611b7",
+          "record_count": 629,
           "groups": [
             "actual board constructor and setup configuration",
             "UART framing, correlated configuration, rejected combinations and worker admission failure",
             "actual warmup/collection/dump, matched compute/render/transport images, sparse damage, post-window hash and UART backpressure",
             "warmup/collect/dump stop, queued gesture cancellation, held-contact rearm and invalid acquisition",
-            "default/Q15/FP32 controls, kernel protocol and scene/model restoration, UART barrier failure"
+            "scene-gated Q15/FP32/MacCormack/first-order controls, kernel restoration and persistent UART-failure diagnostics"
           ],
           "json_records_valid": true
         },
@@ -188,8 +192,8 @@
           ],
           "returncode": 0,
           "output": "PASS actual firmware source model: 1 groups, 9 protocol records; physical NOT-RUN\n",
-          "elapsed_seconds": 0.003,
-          "report_sha256": "3d1eeca1e5cbde921e61d99df4b89f72f92643e6ef733c96acfb59d7e93339a7",
+          "elapsed_seconds": 0.004,
+          "report_sha256": "b95dce97d28e1bacb8b2f181cb1bbc1058c820b908e1e4aa0a8f750c2e0953a6",
           "record_count": 9,
           "groups": [
             "failed boot remains available for serial identity/status diagnostics"
@@ -205,8 +209,8 @@
           ],
           "returncode": 0,
           "output": "PASS actual firmware source model: 1 groups, 9 protocol records; physical NOT-RUN\n",
-          "elapsed_seconds": 0.003,
-          "report_sha256": "5a2ef0e20418ee087b136fbaa4f53fb2949968e4f5f8fd8aebb622f0cb815f73",
+          "elapsed_seconds": 0.002,
+          "report_sha256": "de8adff80671aa40b9fee7686c690dbf8f63b8fbc8c28024b9d29ef8696683f0",
           "record_count": 9,
           "groups": [
             "failed boot remains available for serial identity/status diagnostics"
@@ -222,7 +226,7 @@
           ],
           "returncode": 0,
           "output": "PASS actual firmware source model: 1 groups, 3 protocol records; physical NOT-RUN\n",
-          "elapsed_seconds": 0.012,
+          "elapsed_seconds": 0.014,
           "report_sha256": "93fb2e44158b3f16bec33837948f3b407fa3a97088fcfeb8153f94f08ac89af8",
           "record_count": 3,
           "groups": [
@@ -232,7 +236,7 @@
         }
       ],
       "compile_returncode": 0,
-      "compile_elapsed_seconds": 14.23,
+      "compile_elapsed_seconds": 15.316,
       "sanitizer_environment": {},
       "status": "PASS",
       "source_unchanged_during_run": true
@@ -288,6 +292,8 @@
         "src/population/excitable.cpp",
         "src/population/feedback.cpp",
         "src/population/flowfield.cpp",
+        "src/population/fluid.cpp",
+        "src/population/fluid_kernels.cpp",
         "src/population/gate.cpp",
         "src/population/glyphfall.cpp",
         "src/population/kaleido.cpp",
@@ -313,16 +319,16 @@
             "/home/agent/visions-display-work/firmware-asan-normal.json"
           ],
           "returncode": 0,
-          "output": "PASS actual firmware source model: 5 groups, 421 protocol records; physical NOT-RUN\n",
-          "elapsed_seconds": 4.535,
-          "report_sha256": "7209e22d0a38e3b576eb77da8969e436625ad95ef46c19fd8c68318f027da182",
-          "record_count": 421,
+          "output": "PASS actual firmware source model: 5 groups, 629 protocol records; physical NOT-RUN\n",
+          "elapsed_seconds": 5.685,
+          "report_sha256": "c257383324532678edb7c830720974b2d4d40e9863b7694040a4352caa9611b7",
+          "record_count": 629,
           "groups": [
             "actual board constructor and setup configuration",
             "UART framing, correlated configuration, rejected combinations and worker admission failure",
             "actual warmup/collection/dump, matched compute/render/transport images, sparse damage, post-window hash and UART backpressure",
             "warmup/collect/dump stop, queued gesture cancellation, held-contact rearm and invalid acquisition",
-            "default/Q15/FP32 controls, kernel protocol and scene/model restoration, UART barrier failure"
+            "scene-gated Q15/FP32/MacCormack/first-order controls, kernel restoration and persistent UART-failure diagnostics"
           ],
           "json_records_valid": true
         },
@@ -335,8 +341,8 @@
           ],
           "returncode": 0,
           "output": "PASS actual firmware source model: 1 groups, 9 protocol records; physical NOT-RUN\n",
-          "elapsed_seconds": 0.033,
-          "report_sha256": "3d1eeca1e5cbde921e61d99df4b89f72f92643e6ef733c96acfb59d7e93339a7",
+          "elapsed_seconds": 0.196,
+          "report_sha256": "b95dce97d28e1bacb8b2f181cb1bbc1058c820b908e1e4aa0a8f750c2e0953a6",
           "record_count": 9,
           "groups": [
             "failed boot remains available for serial identity/status diagnostics"
@@ -352,8 +358,8 @@
           ],
           "returncode": 0,
           "output": "PASS actual firmware source model: 1 groups, 9 protocol records; physical NOT-RUN\n",
-          "elapsed_seconds": 0.018,
-          "report_sha256": "5a2ef0e20418ee087b136fbaa4f53fb2949968e4f5f8fd8aebb622f0cb815f73",
+          "elapsed_seconds": 0.055,
+          "report_sha256": "de8adff80671aa40b9fee7686c690dbf8f63b8fbc8c28024b9d29ef8696683f0",
           "record_count": 9,
           "groups": [
             "failed boot remains available for serial identity/status diagnostics"
@@ -369,7 +375,7 @@
           ],
           "returncode": 0,
           "output": "PASS actual firmware source model: 1 groups, 3 protocol records; physical NOT-RUN\n",
-          "elapsed_seconds": 0.03,
+          "elapsed_seconds": 0.048,
           "report_sha256": "93fb2e44158b3f16bec33837948f3b407fa3a97088fcfeb8153f94f08ac89af8",
           "record_count": 3,
           "groups": [
@@ -379,7 +385,7 @@
         }
       ],
       "compile_returncode": 0,
-      "compile_elapsed_seconds": 26.294,
+      "compile_elapsed_seconds": 28.551,
       "sanitizer_environment": {
         "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
         "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
@@ -438,6 +444,8 @@
         "src/population/excitable.cpp",
         "src/population/feedback.cpp",
         "src/population/flowfield.cpp",
+        "src/population/fluid.cpp",
+        "src/population/fluid_kernels.cpp",
         "src/population/gate.cpp",
         "src/population/glyphfall.cpp",
         "src/population/kaleido.cpp",
@@ -463,16 +471,16 @@
             "/home/agent/visions-display-work/firmware-tsan-normal.json"
           ],
           "returncode": 0,
-          "output": "PASS actual firmware source model: 5 groups, 421 protocol records; physical NOT-RUN\n",
-          "elapsed_seconds": 11.861,
-          "report_sha256": "7209e22d0a38e3b576eb77da8969e436625ad95ef46c19fd8c68318f027da182",
-          "record_count": 421,
+          "output": "PASS actual firmware source model: 5 groups, 629 protocol records; physical NOT-RUN\n",
+          "elapsed_seconds": 15.403,
+          "report_sha256": "c257383324532678edb7c830720974b2d4d40e9863b7694040a4352caa9611b7",
+          "record_count": 629,
           "groups": [
             "actual board constructor and setup configuration",
             "UART framing, correlated configuration, rejected combinations and worker admission failure",
             "actual warmup/collection/dump, matched compute/render/transport images, sparse damage, post-window hash and UART backpressure",
             "warmup/collect/dump stop, queued gesture cancellation, held-contact rearm and invalid acquisition",
-            "default/Q15/FP32 controls, kernel protocol and scene/model restoration, UART barrier failure"
+            "scene-gated Q15/FP32/MacCormack/first-order controls, kernel restoration and persistent UART-failure diagnostics"
           ],
           "json_records_valid": true
         },
@@ -485,8 +493,8 @@
           ],
           "returncode": 0,
           "output": "PASS actual firmware source model: 1 groups, 9 protocol records; physical NOT-RUN\n",
-          "elapsed_seconds": 0.018,
-          "report_sha256": "3d1eeca1e5cbde921e61d99df4b89f72f92643e6ef733c96acfb59d7e93339a7",
+          "elapsed_seconds": 0.03,
+          "report_sha256": "b95dce97d28e1bacb8b2f181cb1bbc1058c820b908e1e4aa0a8f750c2e0953a6",
           "record_count": 9,
           "groups": [
             "failed boot remains available for serial identity/status diagnostics"
@@ -502,8 +510,8 @@
           ],
           "returncode": 0,
           "output": "PASS actual firmware source model: 1 groups, 9 protocol records; physical NOT-RUN\n",
-          "elapsed_seconds": 0.016,
-          "report_sha256": "5a2ef0e20418ee087b136fbaa4f53fb2949968e4f5f8fd8aebb622f0cb815f73",
+          "elapsed_seconds": 0.027,
+          "report_sha256": "de8adff80671aa40b9fee7686c690dbf8f63b8fbc8c28024b9d29ef8696683f0",
           "record_count": 9,
           "groups": [
             "failed boot remains available for serial identity/status diagnostics"
@@ -519,7 +527,7 @@
           ],
           "returncode": 0,
           "output": "PASS actual firmware source model: 1 groups, 3 protocol records; physical NOT-RUN\n",
-          "elapsed_seconds": 0.062,
+          "elapsed_seconds": 0.063,
           "report_sha256": "93fb2e44158b3f16bec33837948f3b407fa3a97088fcfeb8153f94f08ac89af8",
           "record_count": 3,
           "groups": [
@@ -529,7 +537,7 @@
         }
       ],
       "compile_returncode": 0,
-      "compile_elapsed_seconds": 14.1,
+      "compile_elapsed_seconds": 15.05,
       "sanitizer_environment": {
         "TSAN_OPTIONS": "halt_on_error=1"
       },
@@ -538,9 +546,9 @@
     }
   ],
   "reports": {
-    "source-model-heap-fail.json": "7f467438aa6e2f5c84100d1e472484e04dcf0edc58a354bba3d4b2017e6645da",
-    "source-model-lcd-fail.json": "024ed127ce42ad28c70f7849c1d01b11f868dad573ead72bb8525df1de7b297e",
-    "source-model-normal.json": "a5366f67a8b39b06d2ffb11de40ae6a680db3480cbecf4cd76e15a9381a87402",
+    "source-model-heap-fail.json": "aea151cca5e9fbacbbd07ebd5c12fa4777815e3c45296f1af07f1e795cacbd6c",
+    "source-model-lcd-fail.json": "b5f55bbe86e1c76abe08e744c5c1e142dd70af7485aa4cc62023e223bebc49f0",
+    "source-model-normal.json": "900421644827279fd6b4ac8570ab35740d4c61bb7719a2795b1e4f6356fe9f62",
     "source-model-touch-fail.json": "ef839f42ca30ac2ae09197a5675450c59665621d9dd4084171ceb5e7c230d6c7"
   }
 }

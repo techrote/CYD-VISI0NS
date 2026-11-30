@@ -12,13 +12,13 @@
     "include/visions/display/esp32.h": "fd5b22dada00cd0314133c0a3b3a57276af23e0e39f8275195bb5ec01fcc199f",
     "include/visions/display/native_rows.h": "fc0769db0a863c03dd07db6a301260fb82712401df07a2662ed1053997480a3c",
     "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
-    "include/visions/kernels/benchmark.h": "f8be1bd81dc51618be59f1216669e11f238a9979b078c556fc71cacb6870b9d4",
+    "include/visions/kernels/benchmark.h": "52d29c3e2e14ead94aeca8852b3de49c6866585ded0966f0d2073bb033916bdb",
     "include/visions/kernels/fractal.h": "b7ff041999e49a6b14af61c9825f512f727fb224f8fa59a384897e8a3c05de6f",
     "include/visions/kernels/math.h": "a5ac32d2c6f583aa5d15c968aa80c87a19c02fd5e55a78f78502079984b28e5e",
     "include/visions/population/cellular.h": "4f55539207ca01fc8ec30ec638cbf64c220414a5751e551d415169443e98e1b9",
     "include/visions/population/chemotaxis.h": "2dede8fb26ee373c8bb36192338dc00923578f3008202d54091b8d3c445fe82b",
     "include/visions/population/common.h": "bc7504d3bf04c6217bb23ecbfe018536b5ba655d410c0a300f38ca3e2225f634",
-    "include/visions/population/fluid.h": "0b4d19f18d8ba7e0f47455d2a47dbbe0c46ceee5e8a4d1ab6c8dc4300fd58568",
+    "include/visions/population/fluid.h": "0f4ad40a283646ae74504ea81989c896a970f27dddc7092910e8c8763b0c4c29",
     "include/visions/population/morphogen_raster.h": "04fce674076fe7ac54c6ccce1da79446da96032dd7ee15e144138ec6c453579a",
     "include/visions/population/reaction_diffusion.h": "b9a3f94b5f7b1f87da4128a3eba861611e2201a9329fa346adcb8216d4921a29",
     "include/visions/presentation.h": "003eae40ab6fb66bc39a986b070ab7316da8f43e034a05ad56f266837813ef4f",
@@ -39,7 +39,7 @@
     "src/kernel_scenes/registry.cpp": "c1ecd5ee30120a8c085dca02bdb3d1cf3eb5306eb1f0fb1a3a6b186e7231514d",
     "src/kernel_scenes/spectral.cpp": "4babf3f59bb388163485979f648d85096eee78313120f2786f25716cdad0547d",
     "src/kernel_scenes/warp.cpp": "5c1e6041a213f216fbf4683ff9f14a527cb1093cb7d0d0c2b3611c7fdca45f6f",
-    "src/kernels/benchmark.cpp": "883faba110139f844076cfec3309c377f78d704a1d10eae44c9d42ac39213b31",
+    "src/kernels/benchmark.cpp": "d534d1cb26a50b2a8a40071c254f71fad19d8e0c54055fcaca9dc0998a1e6842",
     "src/kernels/fractal.cpp": "636d839635ce699e4f49dc09b0decdd3fb2e13bad6db63acc6be9cc0665f3dc7",
     "src/kernels/math.cpp": "3f186687fd4a6123eea3623257d91a3a26d42cb12b8340a48c1f8e1adef7026a",
     "src/kernels/sine_table.cpp": "787ae41b86d4de43ee8c25121eb08c1c5f2b5e5ce2bb217f5ff171df373cceb9",
@@ -48,8 +48,8 @@
     "src/population/excitable.cpp": "0900c48abd0ea0031470929687afc9c39ab28e28beb0ba46cad9881d5f0b3724",
     "src/population/feedback.cpp": "5cf5d638ea1574616adab3365018cf9bd259f4292e425020f251d4a8e8619dea",
     "src/population/flowfield.cpp": "b41de473ea45f32c31946441a1b8164edc3bf890745baeb70f0c4a10f1118568",
-    "src/population/fluid.cpp": "2d9f80f4f2b497fc0d319f279e93f889c291b5c02a52cba7b30dd6d54b99ed8a",
-    "src/population/fluid_kernels.cpp": "0c4293e652a3118e35307309e378c6fe973c1be238a139eb1575c81b31c41361",
+    "src/population/fluid.cpp": "d5a46efcd451a8e2ab3cfaae8a3f8b0ac37e6b9ed95e4663e638ec6cfcbd1ce6",
+    "src/population/fluid_kernels.cpp": "34d476d0a1439f1f4c95a82bbd1ba4d1f80cd612af5a9815a4b43c78239b3952",
     "src/population/gate.cpp": "c6198ad07913e44af621abecbb610e253ebc59efcf8f42859b54201a3b5bfbaf",
     "src/population/glyphfall.cpp": "a2879d79c288c45c5bdf30cccfe402958f19052f83ca4817c960fb728e01cc79",
     "src/population/kaleido.cpp": "1a68d3faac5995e9d84125ac6ca09da60fa2c78bb3562d0cb98ae6241270c7e1",
@@ -60,13 +60,13 @@
     "src/population/reticulum.cpp": "4f6af28ff3602446ca4516f046a7c6e31d8b16b0229195651806bede745fc042",
     "src/population/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
     "src/population/voxel.cpp": "4f338d73aa44eb39db3f8c8b30487d3ea37e568517dee6ea9a2f0427bc4faaaf",
-    "tests/compute_integration.cpp": "ef87e10c87969e960fd029be7bfc8c78625c15f8c6a7d894f157a92d78d17ca3"
+    "tests/compute_integration.cpp": "582e63830b87f71dd3f3bfdcd3cfbf0cf69f93bbf03ae3e6b6a269440ff76aec"
   },
-  "previous_receipt": "compute-integration-17.json",
+  "previous_receipt": "compute-integration-18-serial-fluid.json",
   "limitations": [
-    "Local LeakSanitizer disabled under the process supervisor; ASan/UBSan/float-cast-overflow and separate ThreadSanitizer enabled.",
-    "Source snapshot copied before compilation; later shared edits require exact-head integrated CI.",
-    "All registered scenes and presets use their default numerical model; separate model-switch coverage belongs to the App and population tests."
+    "Local LeakSanitizer disabled under process supervisor; ASan/UBSan/float-cast-overflow and separate ThreadSanitizer enabled.",
+    "Source copied before compilation; later shared edits require current-head integrated CI.",
+    "Coverage includes default models and all three presets of FP32 MORPHOGEN and first-order FLUID, with model switching/reset and shared-render lifecycle."
   ],
   "runs": [
     {
@@ -128,10 +128,10 @@
       "compile_exit_code": 0,
       "environment": {},
       "exit_code": 0,
-      "elapsed_s": 3.432487076999678,
-      "binary_sha256": "c074667042cde9dbc4e3d9d8e519c32a5d0706ab8c524ddfa09909659589ad1b",
-      "log_sha256": "cc8f36a705225ae250f476e80e3890a84d07b654ffef20c0061436ef64c7b0d4",
-      "summary": "PASS shared compute integration: 18 scenes, 54 presets, 6 parallel-update presets; 2892 state/arena comparisons, 444 exact frame comparisons, 60 lifecycle checks; 651 executor calls, 59091 rows, 648 caller callbacks, 610 worker callbacks. Evidence scope: native implementation; physical ESP32 NOT-RUN."
+      "elapsed_s": 4.891296058995067,
+      "binary_sha256": "b758161db7bc2b88b5d86860590a74ac52ca5d5542073531f57fedead5445045",
+      "log_sha256": "7d1915689467a1d14a3a562fcbc24dacbee1fd7ddcb4734ad2cfb81064275a96",
+      "summary": "PASS shared compute integration: 18 scenes, 54 presets, 9 parallel-update presets; 6 additional model presets (3 parallel); 3312 state/arena comparisons, 540 exact frame comparisons, 84 lifecycle checks; 6765 executor calls, 352995 rows, 6762 caller callbacks, 6577 worker callbacks. Evidence scope: native implementation; physical ESP32 NOT-RUN."
     },
     {
       "name": "compute-sanitized",
@@ -197,10 +197,10 @@
         "ASAN_OPTIONS": "detect_leaks=0"
       },
       "exit_code": 0,
-      "elapsed_s": 9.61574863599526,
-      "binary_sha256": "ced417f0f3f5eb226a58a2882d8c82364774c9d18d6f061636f0e0828905a128",
-      "log_sha256": "cc8f36a705225ae250f476e80e3890a84d07b654ffef20c0061436ef64c7b0d4",
-      "summary": "PASS shared compute integration: 18 scenes, 54 presets, 6 parallel-update presets; 2892 state/arena comparisons, 444 exact frame comparisons, 60 lifecycle checks; 651 executor calls, 59091 rows, 648 caller callbacks, 610 worker callbacks. Evidence scope: native implementation; physical ESP32 NOT-RUN."
+      "elapsed_s": 13.886644131001958,
+      "binary_sha256": "ff4fbdd7dc410e65b77d1ae331b78188d3d367afe6f730eff26e3861ae0c2b0b",
+      "log_sha256": "7d1915689467a1d14a3a562fcbc24dacbee1fd7ddcb4734ad2cfb81064275a96",
+      "summary": "PASS shared compute integration: 18 scenes, 54 presets, 9 parallel-update presets; 6 additional model presets (3 parallel); 3312 state/arena comparisons, 540 exact frame comparisons, 84 lifecycle checks; 6765 executor calls, 352995 rows, 6762 caller callbacks, 6577 worker callbacks. Evidence scope: native implementation; physical ESP32 NOT-RUN."
     },
     {
       "name": "compute-tsan",
@@ -264,21 +264,25 @@
       "compile_exit_code": 0,
       "environment": {},
       "exit_code": 0,
-      "elapsed_s": 38.92373583799781,
-      "binary_sha256": "885bd1f0efd9c2a2318cb4afde0b62e292993e75e9baf2899b386cd73dbfcd95",
-      "log_sha256": "cc8f36a705225ae250f476e80e3890a84d07b654ffef20c0061436ef64c7b0d4",
-      "summary": "PASS shared compute integration: 18 scenes, 54 presets, 6 parallel-update presets; 2892 state/arena comparisons, 444 exact frame comparisons, 60 lifecycle checks; 651 executor calls, 59091 rows, 648 caller callbacks, 610 worker callbacks. Evidence scope: native implementation; physical ESP32 NOT-RUN."
+      "elapsed_s": 58.821418968000216,
+      "binary_sha256": "0dea3eaaad9f50e4d1a34573044aad8d18b87e63efe889369d3515cd37140942",
+      "log_sha256": "7d1915689467a1d14a3a562fcbc24dacbee1fd7ddcb4734ad2cfb81064275a96",
+      "summary": "PASS shared compute integration: 18 scenes, 54 presets, 9 parallel-update presets; 6 additional model presets (3 parallel); 3312 state/arena comparisons, 540 exact frame comparisons, 84 lifecycle checks; 6765 executor calls, 352995 rows, 6762 caller callbacks, 6577 worker callbacks. Evidence scope: native implementation; physical ESP32 NOT-RUN."
     }
   ],
   "coverage": {
     "scenes": 18,
     "presets": 54,
-    "parallel_update_presets": 6,
-    "state_and_arena_comparisons": 2892,
-    "exact_full_frames": 444,
-    "lifecycle_checks": 60,
-    "audited_compute_calls": 651,
-    "audited_rows": 59091
+    "parallel_update_presets": 9,
+    "additional_model_presets": 6,
+    "parallel_additional_model_presets": 3,
+    "state_and_arena_comparisons": 3312,
+    "exact_full_frames": 540,
+    "lifecycle_checks": 84,
+    "audited_compute_calls": 6765,
+    "audited_rows": 352995,
+    "caller_callbacks": 6762,
+    "worker_callbacks": 6577
   },
   "log_files": [
     "compute-integration-native.txt",

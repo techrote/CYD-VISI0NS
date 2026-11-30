@@ -42,14 +42,18 @@ int main(int argc,char** argv) {
   const std::array<App*,2> apps={&serial,&shared};shared.setComputeExecutor(&worker);
   std::array<std::vector<uint16_t>,2> images={std::vector<uint16_t>(Pixels),std::vector<uint16_t>(Pixels)};
   std::vector<Observation> observations;observations.reserve(static_cast<size_t>(frames)*2);
-  std::puts("evidence,scene,preset,seed,x,y,warmup,sample,simulation_step,compute,parallel_update_supported,order,update_ns,arena_bytes,frame_hash,state_hash,exact");
+  std::puts("evidence,scene,model,preset,seed,x,y,warmup,sample,simulation_step,compute,parallel_update_supported,order,update_ns,arena_bytes,frame_hash,state_hash,exact");
   for(size_t scene=0;scene<sceneCount();++scene) {
     if(selected_scene>=0&&scene!=static_cast<size_t>(selected_scene))continue;
     if(!serial.select(scene,0,sceneInfo(scene).default_seed))return 2;
     if(selected_scene<0&&!serial.scene()->supportsParallelUpdate())continue;
-    for(unsigned preset=0;preset<kPresetCount;++preset)for(float parameter:{0.0f,0.5f,1.0f}) {
+    // FLUID retains both corrected and first-order advection. Their arithmetic
+    // differs, so each model receives its own exact serial/shared comparison.
+    for(SceneModel model:{SceneModel::Default,SceneModel::FirstOrder}) {
+      if(model==SceneModel::FirstOrder&&std::strcmp(sceneInfo(scene).id,"fluid"))continue;
+      for(unsigned preset=0;preset<kPresetCount;++preset)for(float parameter:{0.0f,0.5f,1.0f}) {
       for(App* app:apps) {
-        if(!app->select(scene,preset,sceneInfo(scene).default_seed))return 2;
+        if(!app->select(scene,preset,sceneInfo(scene).default_seed,model))return 2;
         app->setParameters(parameter,parameter);app->setPalette(0);app->setHud(false);
       }
       observations.clear();
@@ -76,10 +80,11 @@ int main(int argc,char** argv) {
           observations.push_back({sample-warmup,serial.frame(),mode,order_by_mode[mode],durations[mode],frame_hash,state});
       }
       for(const auto& o:observations)
-        std::printf("host-shared-worker-update,%s,%u,%u,%.1f,%.1f,%u,%u,%u,%u,%u,%u,%llu,%zu,%016llx,%016llx,1\n",
-          serial.scene()->info().id,preset,serial.seed(),double(parameter),double(parameter),warmup,o.sample,o.step,o.compute,
+        std::printf("host-shared-worker-update,%s,%s,%u,%u,%.1f,%.1f,%u,%u,%u,%u,%u,%u,%llu,%zu,%016llx,%016llx,1\n",
+          serial.scene()->info().id,serial.modelName(),preset,serial.seed(),double(parameter),double(parameter),warmup,o.sample,o.step,o.compute,
           serial.scene()->supportsParallelUpdate()?1u:0u,o.order,static_cast<unsigned long long>(o.update_ns),serial.arenaUsed(),
           static_cast<unsigned long long>(o.frame_hash),static_cast<unsigned long long>(o.state_hash));
+      }
     }
   }
 }

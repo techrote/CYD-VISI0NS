@@ -205,8 +205,13 @@ void checkModelsAndKernels(){
   configure("model maccormack");const auto corrected=runWindow(3);
   configure("model default");const auto default_fluid=runWindow(3);
   CHECK(corrected.state_hash==default_fluid.state_hash&&corrected.frame_hash==default_fluid.frame_hash);
+  configure("compute 1");const auto corrected_shared=runWindow(3);
+  CHECK(corrected.state_hash==corrected_shared.state_hash&&corrected.frame_hash==corrected_shared.frame_hash);
+  configure("compute 0");
   configure("model first-order");const auto first_order=runWindow(3);
   CHECK(corrected.state_hash!=first_order.state_hash&&corrected.frame_hash!=first_order.frame_hash);
+  configure("compute 1");const auto first_shared=runWindow(3);
+  CHECK(first_order.state_hash==first_shared.state_hash&&first_order.frame_hash==first_shared.frame_hash);
   configure("preset 2");CHECK(std::string(app->modelName())=="first-order");
   configure("reset");CHECK(std::string(app->modelName())=="first-order");
   configure("params 0.7 0.3");configure("pause 1");configure("palette 4");configure("compute 1");

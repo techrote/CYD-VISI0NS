@@ -373,6 +373,24 @@ Its 72 PNGs and six lossless WebP sequences are actual renderer output. Three
 updates per captured motion frame correspond to 50 ms at the gallery's nominal
 60 model updates per second. Decoded pixels and durations are checked exactly.
 
+An optional `ComputeExecutor` splits immutable-source/disjoint-output rows for
+velocity advection, divergence, each pressure iteration, the final gradient and
+dye transport. All swaps follow completed synchronous barriers. First-order dye
+uses 24 dispatches per update, corrected dye 25, with the same 79,872-byte Arena
+and no extra task. The default stays serial. Complete old/new Arena replay and
+shared simulation/render worker checks are exact. The retained
+[parallel study](../tests/population/FLUID-EXPERIMENT.md#optional-shared-worker-experiment)
+records a negative host result: the many small handoffs cost more than the
+saved computation. Native timing is not an ESP32 prediction.
+
+The [projection spectrum study](../tests/population/PROJECTION-SPECTRUM.md)
+shows why the finite solver remains approximate: twenty sweeps leave 96.8383%
+of the lowest horizontal mode's initial divergence, even though checkerboards
+reach the FP32 floor and the selected random fixture falls to 2.07117%. Forty
+independent double/Fourier comparisons preserve pressure warm starts and
+constant modes. A future coarse-grid solver could exploit the velocity work
+plane that is already dead during projection; no such solver is selected yet.
+
 ## Numerical and visual qualification
 
 `tests/population/test_population.cpp` qualifies all 39 presets using their
@@ -386,9 +404,11 @@ complement the full-engine checks.
 The retained FP32 MORPHOGEN Scene has the same admission, replay, parameter and
 span checks for its three presets. These three numerical variants do not raise
 the thirteen-engine/thirty-nine-preset population count. Independent reverse and
-irregular row partitions cover both parallel-capable scenes; reverse single-row
-kernel dispatch also checks the raw chemistry and diffusion contracts. The
-integrated compute suite additionally exercises the actual shared worker.
+irregular row partitions cover MORPHOGEN chemistry and RETICULUM diffusion;
+reverse single-row kernel dispatch also checks their raw contracts. FLUID's
+separate qualification covers both dye models against retained serial sources,
+including warm pressure and zero/odd/even iteration counts. The integrated
+compute suite additionally exercises the actual shared worker.
 The kernels suite adds an independent 64-bit integer stencil oracle for
 Gray–Scott and a double-precision numerical comparison, including the diffusion
 coefficients used by these visual presets. These are separate from the population

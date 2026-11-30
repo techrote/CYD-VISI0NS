@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <array>
 #include <chrono>
+#include <cerrno>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -11,6 +12,7 @@
 #include <fstream>
 #include <memory>
 #include <string>
+#include <utility>
 #include <vector>
 using namespace visions;
 using namespace visions::kernels;
@@ -21,9 +23,9 @@ void require(bool condition,const char* text){if(!condition){std::fprintf(stderr
 uint64_t now(){return static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count());}
 struct Source {double x=0,y=0;};
 struct Geometry {
-  unsigned preset;int count;std::array<Source,5> sources{};
-  explicit Geometry(unsigned p):preset(p),count(p==0?3:p==1?5:2){
-    uint32_t rng=Seed;
+  unsigned preset;int count;uint32_t seed;std::array<Source,5> sources{};
+  explicit Geometry(unsigned p,uint32_t initial_seed=Seed):preset(p),count(p==0?3:p==1?5:2),seed(initial_seed){
+    uint32_t rng=seed;
     for(int s=0;s<count;++s){
       if(p==2)sources[s]={142.0,90.0+s*60.0};
       else {const double a=kTau*s/count-kTau/4;sources[s]={160+std::cos(a)*(p==1?84:68),120+std::sin(a)*(p==1?72:60)};}
@@ -39,11 +41,11 @@ struct Phase {
   std::array<uint32_t,5> phase{};std::array<int,5> amplitude{};uint32_t scale;int contrast;
   Phase(const Geometry& g,Parameters controls,unsigned steps){
     const double dt=double(1.0f/60.0f);
-    const uint32_t slow=Seed/3u+phaseFromTurns(dt*.06)*steps;
+    const uint32_t slow=g.seed/3u+phaseFromTurns(dt*.06)*steps;
     scale=static_cast<uint32_t>((.012+.032*controls.x)*33554432.0);
     contrast=192+int(controls.y*320);
     for(int s=0;s<g.count;++s){
-      phase[s]=Seed+uint32_t(s)*679093861u+phaseFromTurns(dt*(.18*double(s+3)/3.0))*steps;
+      phase[s]=g.seed+uint32_t(s)*679093861u+phaseFromTurns(dt*(.18*double(s+3)/3.0))*steps;
       amplitude[s]=192+sineQ15(slow+uint32_t(s)*858993459u)/512;
     }
   }
@@ -156,13 +158,20 @@ void printSamples(const char* name,const std::vector<uint64_t>& values){
   for(size_t i=0;i<values.size();++i){std::printf("%s%llu",i?",":"",(unsigned long long)values[i]);}
   std::printf("]");
 }
+#include "interference_motion.inc"
 } // namespace
 
 int main(int argc,char** argv){
-  require(argc==2||(argc==3&&std::string(argv[2])=="--no-timing"),
-    "usage compare_interference OUTPUT_DIRECTORY [--no-timing]");
+  if(argc==8&&std::string(argv[2])=="--motion-frame"){
+    const std::filesystem::path output=argv[1];std::filesystem::create_directories(output);
+    return replayMotionFrame(output,replayUnsigned(argv[3]),replayUnsigned(argv[4]),
+      {replayControl(argv[5]),replayControl(argv[6])},replayUnsigned(argv[7]));
+  }
+  require(argc==2||(argc==3&&(std::string(argv[2])=="--no-timing"||std::string(argv[2])=="--motion")),
+    "usage compare_interference OUTPUT_DIRECTORY [--no-timing|--motion|--motion-frame PRESET SEED FREQUENCY CONTRAST UPDATE]");
   const bool timed=argc==2;
   const std::filesystem::path output=argv[1];std::filesystem::create_directories(output);
+  if(argc==3&&std::string(argv[2])=="--motion")return motionAssessment(output);
   constexpr unsigned samples=31,warmups=4;
   std::printf("{\"kind\":\"identity\",\"scope\":\"HOST_NATIVE_EXPERIMENT\",\"physical\":\"NOT-RUN\",\"seed\":%u,\"samples\":%u,\"warmups\":%u,\"timing\":%s,\"phase_gain_setup_timed\":false,\"palette_timed\":false,\"arena_descriptors_included\":false}\n",Seed,samples,warmups,timed?"true":"false");
   std::vector<uint8_t> image(Pixels),oracle(Pixels),baseline(Pixels);

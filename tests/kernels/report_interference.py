@@ -150,7 +150,8 @@ def main() -> None:
         "candidates": summarize(records), "images": image_sheet(args.images, args.output, records),
     }
     root = Path(__file__).resolve().parents[2]
-    paths = [Path(__file__).resolve(), root / "tests/kernels/compare_interference.cpp"]
+    paths = [Path(__file__).resolve(), root / "tests/kernels/compare_interference.cpp",
+             root / "tests/kernels/interference_motion.inc"]
     paths += sorted((root / "src/kernel_scenes").glob("*.cpp"))
     paths += [root / "src/kernel_scenes/internal.h", root / "src/kernels/math.cpp",
               root / "src/kernels/fractal.cpp", root / "src/kernels/sine_table.cpp",

@@ -44,8 +44,19 @@ benchmarks in warmup, collection and dump, preserving the preceding pause state.
 The kernel-lab command executes the complete current portable benchmark suite,
 checks emitted case/check/sample counts and restores scene, model, preset,
 parameters, palette, seed, pause, HUD and compute configuration. Scene history
-resets to its seed as documented. A failed UART completion barrier must enter a
-nonready diagnostic state before releasing the healthy scene.
+resets to its seed as documented. Restoration is exercised from both FP32
+MORPHOGEN and first-order FLUID. The default/Q15 and default/MacCormack aliases
+must produce matching witnesses; corrected and first-order FLUID must retain
+their distinct witnesses. Both FLUID models also match exact state/frame witnesses when the actual target worker is enabled for simulation. Wrong-scene model choices reject without replacing
+the scene, and first-order selection survives preset changes and reset.
+A failed UART completion barrier must enter a nonready diagnostic state before
+releasing the healthy scene, retain its failure reason in status, and reject
+further scene-mutating commands.
+
+The refreshed 18-scene-registry normal run checks **629 JSON records**, including
+15 completed graphical windows, three cancelled windows and two full kernel-lab
+invocations. Each kernel invocation retains the same 23 cases and 14 numerical
+checks. These are source/protocol counts, not physical performance results.
 
 ## Narrow external boundaries
 

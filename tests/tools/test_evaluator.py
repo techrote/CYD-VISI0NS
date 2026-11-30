@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 TOOLS = Path(__file__).resolve().parents[2]/"tools"
 sys.path.insert(0,str(TOOLS))
-from evaluate import normalize_mac, require_status, validate_begin, validate_window, validate_kernels, capture_kernels, matched_oracle, KERNEL_CASES, KERNEL_CHECKS, Link, plan
+from evaluate import normalize_mac, require_status, validate_begin, validate_window, validate_kernels, capture_kernels, matched_oracle, KERNEL_CASES, KERNEL_CHECKS, KERNEL_WORKLOADS, KERNEL_LIMITS, Link, plan
 from analyse_capture import nearest_rank, summarize, lifecycle_summary
 from package import manifest_for, verify
 
@@ -110,8 +110,10 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(len(plan("quick")),6)
         self.assertEqual(len(plan("transport")),36)
         self.assertEqual(len(plan("damage")),18)
-        self.assertEqual(len(plan("compute")),24)
-        self.assertEqual(len(plan("models")),24)
+        self.assertEqual(len(plan("compute")),36)
+        self.assertEqual(len(plan("models")),42)
+        self.assertTrue(all(case["compute"]==0 for case in plan("models") if case["model"]=="float"))
+        self.assertEqual({case["compute"] for case in plan("models") if case["model"]=="first-order"},{0,1})
 
     def test_lifecycle_revisits_compare_only_matching_workloads(self):
         windows=[]
@@ -146,17 +148,22 @@ class CaptureTests(unittest.TestCase):
                           "uart_driver_tx_bytes":0,"uart_barrier":"uart_wait_tx_done_after_unbuffered_writes","display_active":False,"simulation_active":False,"core":1},
                  "end":{"type":"kernels_end","request_id":3,"pass":True,"arena_used":57696,"telemetry_drops":0,
                         "uart_completion_pass":True,"numerical_pass":True,"rx_pending_bytes":0,"checks":len(KERNEL_CHECKS),"cases":len(KERNEL_CASES)},
-                 "checks":[{"name":name,"pass":True,"observed":0,"limit":1} for name in KERNEL_CHECKS],
+                 "checks":[{"name":name,"pass":True,"observed":0,"limit":KERNEL_LIMITS[name]} for name in KERNEL_CHECKS],
                  "results":[],"samples":[]}
         for name in KERNEL_CASES:
-            fixture["results"].append({"id":name,"repetitions":3,"work_units":320,"workload":"fixture","equivalence":"fixture",
+            units,workload,equivalence=KERNEL_WORKLOADS[name]
+            fixture["results"].append({"id":name,"repetitions":3,"work_units":units,"workload":workload,"equivalence":equivalence,
                                        "median_ns":2000,"p95_ns":3000,"max_ns":3000,"output_hash":"0123456789abcdef"})
             fixture["samples"].extend({"id":name,"i":i,"ns":ns} for i,ns in enumerate((3000,1000,2000)))
         validate_kernels(fixture,3)
         for mutate in (lambda w:w["samples"].pop(),lambda w:w["results"][0].update(median_ns=1000),
                        lambda w:w["checks"][0].update(pass_=False,observed=2),lambda w:w["samples"][0].update(ns=1234),
                        lambda w:w["end"].update(telemetry_drops=1),lambda w:w["end"].update(request_id=4),
-                       lambda w:w["checks"].pop(),lambda w:w["results"][0].update(output_hash="oops")):
+                       lambda w:w["checks"].pop(),lambda w:w["results"][0].update(output_hash="oops"),
+                       lambda w:w["checks"][0].update(limit=1000),
+                       lambda w:w["results"][0].update(work_units=w["results"][0]["work_units"]+1),
+                       lambda w:w["results"][0].update(equivalence="including pack/unpack"),
+                       lambda w:next(r for r in w["results"] if r["id"]=="oscillator_unrolled").update(output_hash="fedcba9876543210")):
             changed=copy.deepcopy(fixture);mutate(changed)
             with self.assertRaises(ValueError):validate_kernels(changed,3)
     def test_failed_kernel_cohort_still_observes_restore(self):

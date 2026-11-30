@@ -21,6 +21,7 @@ Before creating a virtual environment, screenshots or captures in that folder, y
 | Stationary hold and release | Pause / resume |
 | S | Save a pixel-exact `visions-screenshot.bmp` in the current folder |
 | F11 | Enter / leave fullscreen |
+| F1 | Show all controls and model-switching help |
 | Escape | Close |
 
 The gallery artifact contains `index.html`, all 54 preset PNGs, 18 lossless animated WebP previews, a contact sheet and exact seeds/frame hashes. Open `index.html` locally. Animation preserves the renderer’s RGB colours exactly. Each clip records its warmup and stride: ordinary clips sample four 60 Hz model steps with a 66/67/67 ms cadence; EXCITABLE samples five steps to avoid aliasing its four-state cycle. ORGANISM shows early growth before its finite population cap. These are model-time samples, not measured CYD FPS.
@@ -102,6 +103,12 @@ Check that the picture is upright and colour order is plausible. Test all four t
 
 Cycle every specimen and all three presets. Inspect thin lines, dark gradients, tunnel centres, cellular edges and moving fine detail for tearing, flicker, aliasing or unstable colours. Try the parameter extremes and rapid changes. Pause, change palette, reset and return to each stateful scene. Long visual evolution is especially useful for MORPHOGEN, ORGANISM, FEEDBACK and FLOWFIELD.
 
+Gallery cards show their curated palette index and deterministic seed. Match those settings when comparing the panel with a gallery image; the automated measurement plans deliberately use palette 0 for consistent workloads. Match the recorded warmup/model-step count as well when comparing an evolving simulation.
+
+Scene initialization and initial warmup are synchronous. MORPHOGEN, ASHFIRE, RETICULUM and FEEDBACK perform substantial bounded warmups before accepting the next touch or serial command; `compute 1` does not accelerate this stage. Record `transition_us`, check that input resumes after each transition, and retain any reset/watchdog output. Native lifecycle completion does not establish physical transition latency or watchdog headroom.
+
+Known endurance limitation: GATE and FEEDBACK retain a third-rate oscillator derived from a wrapping 32-bit phase. Their startup phase is bounded to 16 bits, but continuous multi-day operation can expose a visual phase jump. FLUID's analogous arbitrary-seed defect is corrected and independently tested; this does not qualify every scene for indefinite replay. Record long-run discontinuities separately from crashes, transfer faults and resets.
+
 Record anything that differs from the native gallery, including panel inversion, calibration offsets, stalls, touch delay or boot resets. The native preview cannot certify these physical properties.
 
 ## Finite performance capture
@@ -123,8 +130,8 @@ Close other serial monitors. These commands operate on already installed firmwar
 | `display` | Four representative scenes × seven scanline/strip/core configurations |
 | `transport` | Three scenes × three strip sizes × both core modes × window/continuous streaming |
 | `damage` | KALEIDO, ORGANISM and ATTRACTOR × three presets × full/conservative partial transfer |
-| `compute` | MORPHOGEN and RETICULUM × three presets × serial/parallel simulation × serial/parallel rendering; 24 windows |
-| `models` | MORPHOGEN Q15/FP32 and FLUID corrected/first-order × three presets × serial/parallel rendering; 24 windows, serial simulation |
+| `compute` | MORPHOGEN, RETICULUM and FLUID defaults × three presets × serial/parallel simulation × serial/parallel rendering; 36 windows |
+| `models` | MORPHOGEN Q15/FP32 and FLUID corrected/first-order × three presets × serial/parallel rendering and supported simulation choices; 42 windows (FP32 chemistry keeps serial simulation) |
 
 Every window has 30 excluded warmups, the requested exact number of samples, a reset deterministic seed, fixed parameters and one model step per presentation. The cap is removed, but a cooperative scheduling yield remains. No claims about 60 real simulation steps per second follow from the model timestep.
 
@@ -146,7 +153,7 @@ Capture the numerical and timing cohort with the same board/source checks:
   --repetitions 31 --out captures\kernels-01
 ```
 
-This retains every named numerical gate, all 23 matched workloads and every chronological observation. Validation recomputes the upper median, nearest-rank p95 and maximum from the raw samples. `kernels.json` preserves success/failure and scene restoration separately; `serial.raw` retains the received stream. Zero-duration samples can be valid at the declared one-microsecond timer resolution.
+This retains every named numerical gate, all 23 matched workloads and every chronological observation. Validation enforces the fixed workload sizes, representation descriptions and numerical tolerances, checks hashes between equivalent-layout exact alternatives, and recomputes the upper median, nearest-rank p95 and maximum from raw samples. Packed-versus-byte Life and particle layout hashes are intentionally distinct; their numerical gates compare decoded values. `kernels.json` preserves success/failure and scene restoration separately; `serial.raw` retains the received stream. Zero-duration samples can be valid at the declared one-microsecond timer resolution.
 
 A serial terminal at 115200 baud can send one command per line:
 
@@ -172,11 +179,11 @@ help
 
 `pipeline` accepts 1, 4, 8 or 16 rows; 1 is the blocking scanline reference. `parallel 1` enables the persistent second-core row worker; allocation failure retains serial operation and emits an error. The worker remains allocated when disabled, so compare actual heap receipts rather than assuming its reservation disappears.
 
-`compute 1` shares simulation rows across that same worker for MORPHOGEN's chemical microsteps and RETICULUM's trail diffusion. It is independent of `parallel`, which controls rendering. The updates finish before rendering begins, use the same persistent arrays, and preserve exact serial state and pixels. RETICULUM's interacting particles retain their deterministic update order. Other scenes use their existing serial update. Both controls default to 0 pending physical comparisons. Native commands accept `--compute 1` for the corresponding host experiment; host timings do not establish target benefit.
+`compute 1` shares simulation rows across that same worker for MORPHOGEN's chemical microsteps, RETICULUM's trail diffusion and both FLUID models' advection/projection stages. It is independent of `parallel`, which controls rendering. The updates finish before rendering begins, use the same persistent arrays, and preserve exact serial state and pixels. RETICULUM's interacting particles and FLUID's forcing retain their deterministic serial order. FP32 MORPHOGEN and the other scenes retain their existing serial update. Both controls default to 0 pending physical comparisons. FLUID requires 24 or 25 synchronous row dispatches per update and regressed in the retained native timing cohort. Native commands accept `--compute 1` for the corresponding host experiment; host timings do not establish target benefit.
 
 After `scene morphogen`, `model q15` selects the rounded fixed-point engine and `model float` selects the complete FP32 alternative. Both retain the same 112×84 grid and 84,672-byte arena. The float engine reuses its appearance storage as temporary rows during chemistry and runs that dependent update serially; `parallel 1` can still share its later rasterisation. `model default` returns to Q15. Selection restarts the current seed, while preset/reset and the kernel laboratory preserve the selected model. The native viewer's M key offers the same comparison. This is one specimen with two numerical implementations, not an extra portfolio entry.
 
-After `scene fluid`, `model maccormack` selects the bounded corrected dye transport and `model first-order` selects the retained semi-Lagrangian method. Both use 79,872 bytes with identical velocity/pressure resolution. Corrected dye reuses an existing work plane and limits overshoot to the original departure neighbourhood. In the Thermal plumes preset, dye also drives buoyancy, so changes in transported dye can change later velocity; the other two presets isolate transport quality with matching velocity. Both update serially, support parallel rasterisation, preserve selection through reset/preset/laboratory reconstruction, and are selectable with M in the Windows viewer. Model aliases belonging to a different specimen are rejected.
+After `scene fluid`, `model maccormack` selects the bounded corrected dye transport and `model first-order` selects the retained semi-Lagrangian method. Both use 79,872 bytes with identical velocity/pressure resolution. Corrected dye reuses an existing work plane and limits overshoot to the original departure neighbourhood. In the Thermal plumes preset, dye also drives buoyancy, so changes in transported dye can change later velocity; the other two presets isolate transport quality with matching velocity. Both default to serial updates and optionally share advection/projection rows through `compute 1`; parallel rasterisation remains independently selectable. Both preserve selection through reset/preset/laboratory reconstruction and are selectable with M in the Windows viewer. Model aliases belonging to a different specimen are rejected.
 
 `transport stream` sets one full-screen LCD address window and sends contiguous bands. `transport window` submits independent rectangles and is the default. `damage 1` enables conservative partial updates for scenes that explicitly supply changed bounds and skips unchanged paused images; other scenes still refresh fully. Damage requires window transport and 4/8/16-row strips. Incompatible combinations return an error. Compare transmitted pixels as well as presentation time.
 

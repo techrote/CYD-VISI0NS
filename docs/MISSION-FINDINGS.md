@@ -142,6 +142,26 @@ initial frame into an unmeasured transition/watchdog cost. The comparison page
 provides 72 PNG captures and six decoded-and-verified motion sequences. See
 the [experiment and limitations](../tests/population/FLUID-EXPERIMENT.md).
 
+The final pressure study found an important limitation hidden by the random
+fixtures. After twenty weighted-Jacobi sweeps on the 64×48 grid, the lowest
+horizontal mode still retains **96.8383 percent of its initial divergence**;
+the lowest vertical mode retains 94.4485 percent. The matched random fixture
+retains only 2.07117 percent. Forty sweeps still leave 93.7766 percent of the
+horizontal divergence, so simply doubling fine-grid work does not solve the
+long-wavelength problem. Forty cold/warm/gauge/constant-flow cases agree with
+independent double operators and the analytic Fourier response within the
+declared numerical tolerance. These are isolated projections, not measured
+FLUID animation trajectories or physical performance.
+
+This gives the next pressure experiment a concrete goal: coarse-grid error
+correction within the existing memory. A velocity work plane is dead during
+projection and contains 3,072 floats. Three buffers at each of 32×24, 16×12 and
+8×6 would total 3,024 floats, or 12,096 bytes, inside that plane. This is a
+documented possible layout, **not an implemented multigrid solver or a promised
+speedup**. Operator scaling, restriction/prolongation, pressure gauge and the
+forced visual trajectory need qualification before adoption. See the full
+[projection-spectrum study](../tests/population/PROJECTION-SPECTRUM.md).
+
 ### INTERFERENCE local correction remains an experiment
 
 The selected four-pixel spatial grid was compared with a denser grid and six
@@ -163,6 +183,18 @@ the strength of a finite fixed-seed study or uncontrolled host timing. Its
 source, raw observations, sanitised replay and images are retained in
 [kernel evidence](../tests/kernels/evidence/interference-local-summary.json).
 
+An expanded motion study explains that restraint. Across six additional seeds,
+three presets, five control pairs and ordinary/wrapping/late phase windows,
+270 trajectories supplied 6,480 reference frames. Hard and feathered
+radius-four corrections improved aggregate spatial and temporal RMS in 269
+trajectories and tied in one. Nevertheless, the hard correction worsened
+boundary-gradient RMS in **215 of 270** trajectories; feathering worsened it in
+four. An individual frame's boundary maximum increased by as much as 20 codes
+for hard correction or eight for feathering. Same-pixel error regressions are
+a separate, stricter observation and are retained in the expanded kernel
+report. Aggregate improvement therefore does not justify promoting either
+boundary treatment without visual and target review.
+
 ## Concurrency requires a workload-specific decision
 
 The persistent worker can generate disjoint RGB565 rows or execute independent
@@ -180,7 +212,42 @@ join cost, worst intervals and interaction matter more than a universal
 two-core switch. Raw timings and exact-output comparisons are preserved in
 the [display review](DISPLAY-REVIEW.md).
 
+FLUID now offers that same worker for both complete transport models. The
+preserved pre-dispatch serial implementation remains an independent reference.
+Qualification compared 9,600 complete updates across five execution cohorts,
+including all current and scratch arena bytes, two seeds, parameter corners,
+unavailable-worker fallback and 132 exact shared-compute/render frames. There
+is no additional arena or task allocation. Twenty separate Jacobi iterations
+contribute to **25 synchronous row dispatches per corrected update**, or 24 for
+first-order dye. Shared execution regressed by 2.86–3.79 times in the retained
+host cohort; even the serial wrapper added 2.8–4.7 percent there. The source
+keeps the experiment selectable and the default serial. These observations
+identify a real synchronisation tradeoff, not a classic ESP32 speed prediction.
+The [FLUID compute receipt](../tests/population/evidence/fluid-parallel-qualification.json)
+preserves the reference source blobs, raw observations and limits.
+
 ## Qualification uncovered concrete defects and misleading evidence
+
+A final numerical review found that FLUID divided an already wrapped 32-bit
+phase by three. A seed near `0xffffffff` exposed a discontinuous rotor-centre
+jump immediately. A separate numerator clock, bounded modulo 196,608, now
+preserves the fractional-speed oscillator through both phase and update-counter
+rollover. It adds four bytes to the small scene object and no arena storage or
+64-bit hot-loop arithmetic. The independent regression exhausts every residue
+and the complete finite orbit, then compares seed/counter boundary windows
+against wide integer arithmetic. Ordinary pre-overflow images remain unchanged;
+the additional future state is deliberately included in the state hash. The
+original serial implementation remains intact as a historical reference, with
+its known wrap discontinuity explicitly distinguished from corrected replay.
+
+The closing audit also identified a narrower remaining long-run limitation:
+GATE and FEEDBACK still divide their accumulating 32-bit phase by three. Their
+initial phases are restricted to 16 bits, so this cannot be triggered by an
+arbitrary large seed at startup, but a continuous multi-day run can reach the
+phase rollover and introduce a visual jump. Those engines remain unchanged in
+this candidate. Their fractional clocks need explicit wrap correction and
+full-scene boundary replay in a follow-up; the FLUID regression is not a claim
+that every specimen has completed long-run rollover qualification.
 
 The mission added an executable harness around the actual target `main.cpp`,
 board setup, telemetry and adapters. Narrow external API doubles let the
@@ -196,6 +263,13 @@ empty. The target now disables that driver ring, drains its own bounded ring
 and applies a finite UART-completion barrier outside timed intervals. Numerical
 success, transmission success and scene restoration have separate receipts.
 This is a source-audited contract; physical UART behaviour is still unmeasured.
+
+The capture validator also enforces all 23 workload sizes and representation
+descriptions, all 14 declared error limits and seven groups of output hashes
+that encode identical representations. It does not equate packed/byte Life or
+AoS/SoA hashes. A separate CI replay feeds the actual compiled target-source
+harness transcript through this Python contract, closing the gap between a
+correct producer and a separately tested consumer.
 
 Two benchmark timing arrays occupied 1,616 payload bytes on the task stack.
 They now use the already reclaimed arena. The pinned compiler reports the
@@ -231,6 +305,15 @@ console rendering and qualification. The [owner guide](PHYSICAL-EVALUATION.md)
 separates preview, application installation and deliberately authorised system
 image installation.
 
+`python tools/verify_delivery.py` checks a pristine extraction offline with
+only the Python standard library. It verifies the entire inventory and its
+existing execution/rebuild/gallery bindings; it neither executes a binary nor
+connects hardware. The repository CI run supplies provenance, while the
+manifest and verifier establish the delivered files' consistency. The gallery
+was inspected at desktop and phone widths; a compact navigation strip brings
+the first actual render onto the initial phone viewport. The native viewer
+has compact-window labels and an **F1** control reference.
+
 The evaluator identifies a classic chip and expected flash/profile, records
 source and board identity, retains raw serial data and rejects incomplete or
 unmatched cohorts. Plans cover the portfolio, display/transport choices,
@@ -254,7 +337,7 @@ in receipts and are the reason for HOLD.
 | Numerical visual fidelity | Which precision and reconstruction changes justify their cost? | Long-seed/model comparisons, source-region motion review and target timing |
 | Adaptive visual budgets | Can simulation frequency, iterations or particle populations grow within measured slack? | Per-phase cost distributions and fixed-quality comparisons, not FPS alone |
 | Sparse presentation | Can exact rectangle unions preserve useful margins lost to tile rounding? | Equal output, actual transmitted pixels and transport/setup overhead |
-| Fluid depth | Which projection iteration counts and dye representations preserve attractive motion efficiently? | Residual divergence, transport error, memory use, target cost and owner review |
+| Fluid depth | Can coarse-grid correction address the measured slow long-wavelength convergence inside existing scratch memory? | Fourier/gauge tests, residual divergence, forced-flow visual comparison and target cost |
 | Controller experiments | Does hardware scrolling offer a useful scene-specific path in the inherited orientation? | Verified address/orientation behaviour on hardware before runtime adoption |
 
 S3 SIMD, external memory, auxiliary processors and hardware overclocking remain

@@ -32,7 +32,14 @@ jobs:
           ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
           UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
       - run: python -m unittest discover -s tests/tools -v
+      - run: python tests/kernels/test_motion_report.py -v
+      - run: python tools/verify_firmware_model.py build/firmware-normal.json > build/firmware-protocol.json
       - run: build/interference_comparison build/interference-images --no-timing > build/interference-sanitized.jsonl
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+      - run: build/interference_comparison build/interference-motion-images --motion > build/interference-motion-sanitized.jsonl
+        timeout-minutes: 10
         env:
           ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
           UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
@@ -46,6 +53,7 @@ jobs:
             build/telemetry-capacity.json
             build/firmware-*.json
             build/interference-sanitized.jsonl
+            build/interference-motion-sanitized.jsonl
   gallery:
     name: Visual gallery and host benchmarks
     needs: [native]
@@ -74,6 +82,11 @@ jobs:
       - run: build/interference_comparison artifacts/interference/images > artifacts/interference-raw.jsonl
       - run: python tests/kernels/report_interference.py --raw artifacts/interference-raw.jsonl --sanitized inputs/native/interference-sanitized.jsonl --images artifacts/interference/images --output artifacts/interference --sanitizer-description "ASan, UBSan, float-cast-overflow and LeakSanitizer enabled in the current hosted native job"
       - run: cp inputs/native/interference-sanitized.jsonl artifacts/interference-sanitized.jsonl
+      - run: build/interference_comparison build/interference-motion-images --motion > artifacts/interference-motion-raw.jsonl
+        timeout-minutes: 10
+      - run: python tests/kernels/report_interference_motion.py --raw artifacts/interference-motion-raw.jsonl --sanitized inputs/native/interference-motion-sanitized.jsonl --exe build/interference_comparison --work build/motion-replays --output artifacts/interference-motion --sanitizer-description "ASan, UBSan, float-cast-overflow and LeakSanitizer enabled in the current hosted native job"
+      - run: cp inputs/native/interference-motion-sanitized.jsonl artifacts/interference-motion-sanitized.jsonl
+      - run: build/population_projection --csv artifacts/projection-spectrum.csv > artifacts/projection-spectrum.jsonl
       - run: build/visions benchmark --samples 120 --warmup 30 --out artifacts/host-benchmark.csv > artifacts/host-benchmark.json
       - run: build/display_benchmark > artifacts/display-host.csv
       - run: build/display_benchmark --model > artifacts/display-model.csv

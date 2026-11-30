@@ -100,7 +100,7 @@
     {
       "type": "help",
       "request_id": 102,
-      "commands": "status | scene ID | preset 0..2 | palette 0..7 | params X Y | pause 0/1 | hud 0/1 | reset | next | previous | cap 0..60 | pipeline 1/4/8/16 | parallel 0/1 | compute 0/1 | model default/q15/float | transport window/stream | damage 0/1 | bench 1..128 | kernels 3..101 | stop"
+      "commands": "status | scene ID | preset 0..2 | palette 0..7 | params X Y | pause 0/1 | hud 0/1 | reset | next | previous | cap 0..60 | pipeline 1/4/8/16 | parallel 0/1 | compute 0/1 | model default/q15/float/maccormack/first-order | transport window/stream | damage 0/1 | bench 1..128 | kernels 3..101 | stop"
     },
     {
       "type": "stopped",

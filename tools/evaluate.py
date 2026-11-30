@@ -19,11 +19,48 @@ SCENES = ["plasma", "interference", "warp", "spectral", "fractal", "gate", "ashf
 # Esp.cpp. An ESP32 prefix alone would also admit S2/C6 and future families.
 CLASSIC_CHIPS = {"ESP32-D0WDQ6-V3", "ESP32-D0WDQ6", "ESP32-D0WD-V3", "ESP32-D0WD",
                  "ESP32-D2WD", "ESP32-PICO-D2", "ESP32-PICO-D4", "ESP32-PICO-V3-02", "ESP32-D0WDR2-V3"}
-KERNEL_CASES = {"oscillator_float", "oscillator_lut", "oscillator_branchless", "oscillator_unrolled", "oscillator_rotation",
-                "field_direct_float", "field_separable_lut", "diffusion_scalar", "diffusion_rows", "life_scalar", "life_rolling_columns",
-                "life_native_bits", "feedback_scalar", "feedback_separated_lanes", "particles_aos", "particles_soa", "indexed_expand", "reconstruct_bilinear_scalar", "reconstruct_bilinear_cached", "rgb565_swap_scalar", "rgb565_swap_pairs", "rgb565_blend_scalar", "rgb565_blend_lanes"}
-KERNEL_CHECKS = {"oscillator_float", "oscillator_lut", "oscillator_branchless", "oscillator_unrolled", "oscillator_rotation",
-                 "matched_spatial_field", "matched_diffusion", "matched_life_rows", "matched_life_native_bits", "matched_rgb565_decay", "matched_particle_layout", "matched_bilinear_reconstruction", "matched_rgb565_swap", "matched_rgb565_blend"}
+# Independent capture contract for the frozen 23-case / 14-gate laboratory.
+# Units and representation are part of a matched workload, not optional labels.
+KERNEL_WORKLOADS = {
+    "oscillator_float": (320, "320 pixel oscillator", "Q15 double oracle <=1.1 code"),
+    "oscillator_lut": (320, "320 pixel oscillator", "Q15 double oracle <=1.1 code"),
+    "oscillator_branchless": (320, "320 pixel oscillator", "exact lookup output"),
+    "oscillator_unrolled": (320, "320 pixel oscillator", "exact lookup output"),
+    "oscillator_rotation": (320, "320 pixel oscillator", "320 sample block <=3 Q15 codes"),
+    "field_direct_float": (2560, "320x8 three-wave strip", "matched field <=1 intensity code"),
+    "field_separable_lut": (2560, "320x8 three-wave strip", "matched field <=1 intensity code"),
+    "diffusion_scalar": (12288, "128x96 Jacobi field", "exact byte output"),
+    "diffusion_rows": (12288, "128x96 Jacobi field", "exact byte output"),
+    "life_scalar": (12288, "128x96 B3/S23 field", "exact cell output"),
+    "life_rolling_columns": (12288, "128x96 B3/S23 field", "exact cell output"),
+    "life_native_bits": (12288, "128x96 B3/S23 packed field", "exact cells; pack/unpack excluded"),
+    "feedback_scalar": (2560, "320x8 RGB565 decay strip", "exact RGB565 output"),
+    "feedback_separated_lanes": (2560, "320x8 RGB565 decay strip", "exact RGB565 output"),
+    "particles_aos": (512, "512 particle positions", "exact float output"),
+    "particles_soa": (512, "512 particle positions", "exact float output"),
+    "indexed_expand": (2560, "320x8 indexed to RGB565", "exact palette mapping"),
+    "reconstruct_bilinear_scalar": (2560, "81x61 to 320x8 intensity strip", "exact byte reconstruction"),
+    "reconstruct_bilinear_cached": (2560, "81x61 to 320x8 intensity strip", "exact byte reconstruction"),
+    "rgb565_swap_scalar": (2560, "320x8 RGB565 swap; aligned4", "exact independent byte-order oracle"),
+    "rgb565_swap_pairs": (2560, "320x8 RGB565 swap; aligned4", "exact independent byte-order oracle"),
+    "rgb565_blend_scalar": (2560, "320x8 RGB565/indexed crossfade", "exact channel-rounded alpha91"),
+    "rgb565_blend_lanes": (2560, "320x8 RGB565/indexed crossfade", "exact channel-rounded alpha91"),
+}
+KERNEL_LIMITS = {
+    "oscillator_float": 1.1, "oscillator_lut": 1.1, "oscillator_branchless": 1.1,
+    "oscillator_unrolled": 1.1, "oscillator_rotation": 3, "matched_spatial_field": 1,
+    "matched_diffusion": 0, "matched_life_rows": 0, "matched_life_native_bits": 0,
+    "matched_rgb565_decay": 0, "matched_particle_layout": 0, "matched_bilinear_reconstruction": 0,
+    "matched_rgb565_swap": 0, "matched_rgb565_blend": 0,
+}
+KERNEL_CASES, KERNEL_CHECKS = set(KERNEL_WORKLOADS), set(KERNEL_LIMITS)
+KERNEL_EXACT_HASH_GROUPS = (
+    ("oscillator_lut", "oscillator_branchless", "oscillator_unrolled"),
+    ("diffusion_scalar", "diffusion_rows"), ("life_scalar", "life_rolling_columns"),
+    ("feedback_scalar", "feedback_separated_lanes"),
+    ("reconstruct_bilinear_scalar", "reconstruct_bilinear_cached"),
+    ("rgb565_swap_scalar", "rgb565_swap_pairs"), ("rgb565_blend_scalar", "rgb565_blend_lanes"),
+)
 ROOT = Path(__file__).resolve().parents[1]
 def utc() -> str: return datetime.now(timezone.utc).isoformat()
 def reject_json_constant(value: str): raise ValueError("Nonfinite JSON constant: "+value)
@@ -173,11 +210,12 @@ def plan(name: str) -> list[dict]:
                 for p in range(3) for d in (0, 1)]
     if name == "compute":
         return [dict(scene=s, preset=p, rows=8, parallel=r, compute=c)
-                for s in ("morphogen", "reticulum") for p in range(3) for r in (0, 1) for c in (0, 1)]
+                for s in ("morphogen", "reticulum", "fluid") for p in range(3) for r in (0, 1) for c in (0, 1)]
     if name == "models":
-        return [dict(scene=scene,preset=p,rows=8,parallel=r,compute=0,model=m)
+        return [dict(scene=scene,preset=p,rows=8,parallel=r,compute=c,model=m)
                 for scene,models in (("morphogen",("q15","float")),("fluid",("maccormack","first-order")))
-                for p in range(3) for m in models for r in (0,1)]
+                for p in range(3) for m in models for r in (0,1)
+                for c in ((0,) if m=="float" else (0,1))]
     raise ValueError("Unknown plan")
 
 def expected_source(args) -> str | None:
@@ -267,6 +305,7 @@ def validate_kernels(receipt: dict, repetitions: int) -> None:
     for check in checks:
         if check.get("pass") is not True or any(type(check.get(k)) not in (int,float) or not math.isfinite(check[k]) for k in ("observed","limit")):
             raise ValueError("Failed or nonfinite kernel numerical gate")
+        if check["limit"] != KERNEL_LIMITS[check["name"]]: raise ValueError("Kernel numerical tolerance differs from the fixed contract")
         if not 0 <= check["observed"] <= check["limit"]: raise ValueError("Kernel error exceeds declared limit")
     results=receipt["results"]
     if end.get("checks")!=len(KERNEL_CHECKS) or end.get("cases")!=len(KERNEL_CASES):raise ValueError("Kernel declared workload counts disagree")
@@ -280,10 +319,15 @@ def validate_kernels(receipt: dict, repetitions: int) -> None:
         if any(type(v) is not int or v<0 or v%1000 for v in values): raise ValueError("Invalid target kernel clock observation")
         ordered=sorted(values)
         expected={"median_ns":ordered[repetitions//2],"p95_ns":ordered[math.ceil(repetitions*.95)-1],"max_ns":ordered[-1]}
-        if any(result.get(k)!=v for k,v in expected.items()): raise ValueError("Kernel summary disagrees with raw observations")
+        if any(type(result.get(k)) is not int or result[k]!=v for k,v in expected.items()): raise ValueError("Kernel summary disagrees with raw observations")
         if not re.fullmatch(r"[0-9a-f]{16}",str(result.get("output_hash",""))): raise ValueError("Invalid kernel output hash")
-        if type(result.get("work_units")) is not int or result["work_units"]<=0: raise ValueError("Invalid kernel work units")
-        if not result.get("workload") or not result.get("equivalence"): raise ValueError("Missing kernel comparison scope")
+        if type(result.get("work_units")) is not int: raise ValueError("Invalid kernel work units")
+        if tuple(result.get(key) for key in ("work_units", "workload", "equivalence")) != KERNEL_WORKLOADS[result["id"]]:
+            raise ValueError("Kernel workload or representation differs from the fixed contract")
+    hashes={result["id"]:result["output_hash"] for result in results}
+    for group in KERNEL_EXACT_HASH_GROUPS:
+        if len({hashes[name] for name in group}) != 1:
+            raise ValueError("Equivalent-layout kernel output hashes disagree: " + ", ".join(group))
 
 def capture_kernels(args) -> None:
     source=expected_source(args)

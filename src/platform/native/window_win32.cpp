@@ -187,6 +187,13 @@ LRESULT CALLBACK proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp) {
       case 'H':s->app.action(Action::Hud);break;
       case 'M':s->app.action(Action::Model);break;
       case 'S':try {render(s->app,s->pixels.data());writeBMP("visions-screenshot.bmp",s->pixels.data());}catch(const std::exception& e){MessageBoxA(hwnd,e.what(),"Screenshot",MB_ICONERROR);}break;
+      case VK_F1:MessageBoxA(hwnd,
+        "Left / right: change scene\nP: preset\nC: palette\nSpace: pause or resume\nR: reset the same seed\n"
+        "H: show or hide CYD controls\nM: switch MORPHOGEN precision or FLUID dye transport\n"
+        "S: save an exact BMP in the current folder\nF11: fullscreen\nEscape: close\n\n"
+        "Drag the image to adjust its two named parameters. Click for the CYD controls; hold to pause.\n\n"
+        "This is the native preview. Physical CYD performance remains NOT-RUN.",
+        "CYD-VISI0NS controls",MB_OK|MB_ICONINFORMATION);break;
       case VK_F11:toggleFullscreen(hwnd,*s);break;
       case VK_ESCAPE:DestroyWindow(hwnd);break;
     }
@@ -212,15 +219,22 @@ LRESULT CALLBACK proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp) {
     s->gdi_ok=s->gdi_ok&&copied!=0&&copied!=static_cast<int>(GDI_ERROR);++s->paints;
     SetBkMode(dc,TRANSPARENT);SetTextColor(dc,RGB(94,223,205));
     const HFONT font=static_cast<HFONT>(GetStockObject(DEFAULT_GUI_FONT));auto old=SelectObject(dc,font);
-    char title[256];std::snprintf(title,sizeof(title),"CYD-VISI0NS   /   %s   /   %s   /   %s   /   %s%s",s->app.scene()->info().name,
+    const bool compact=client.right<700;
+    char title[256];
+    if(compact)std::snprintf(title,sizeof(title),"%s / %s%s",s->app.scene()->info().name,
+      s->app.scene()->info().presets[s->app.preset()],s->app.paused()?" / PAUSED":"");
+    else std::snprintf(title,sizeof(title),"CYD-VISI0NS   /   %s   /   %s   /   %s   /   %s%s",s->app.scene()->info().name,
       s->app.scene()->info().presets[s->app.preset()],paletteName(s->app.paletteIndex()),s->app.modelName(),s->app.paused()?"   PAUSED":"");
-    TextOutA(dc,16,14,title,static_cast<int>(std::strlen(title)));
+    RECT title_rect{16,14,client.right-16,31};
+    DrawTextA(dc,title,-1,&title_rect,DT_SINGLELINE|DT_END_ELLIPSIS|DT_NOPREFIX);
     SetTextColor(dc,RGB(156,176,190));char param[256];const auto p=s->app.parameters();
-    std::snprintf(param,sizeof(param),"%s %.2f    %s %.2f    |    320 x 240 RGB565    |    Native preview, physical performance NOT-RUN",s->app.scene()->info().param_x,p.x,s->app.scene()->info().param_y,p.y);
-    TextOutA(dc,16,34,param,static_cast<int>(std::strlen(param)));
-    const char* keys="LEFT/RIGHT Scene  P Preset  C Palette  SPACE Pause  R Reset  H Controls  M Model  S Screenshot  F11 Fullscreen";
+    if(compact)std::snprintf(param,sizeof(param),"%s %.2f  %s %.2f  |  %s",s->app.scene()->info().param_x,p.x,s->app.scene()->info().param_y,p.y,s->app.modelName());
+    else std::snprintf(param,sizeof(param),"%s %.2f    %s %.2f    |    320 x 240 RGB565    |    Native preview, physical performance NOT-RUN",s->app.scene()->info().param_x,p.x,s->app.scene()->info().param_y,p.y);
+    RECT param_rect{16,34,client.right-16,51};
+    DrawTextA(dc,param,-1,&param_rect,DT_SINGLELINE|DT_END_ELLIPSIS|DT_NOPREFIX);
+    const char* keys=compact?"Arrows Scene  P Preset  C Palette  Space Pause":"LEFT/RIGHT Scene  P Preset  C Palette  SPACE Pause  R Reset  H Controls  M Model  S Screenshot  F11 Fullscreen";
     TextOutA(dc,16,client.bottom-43,keys,static_cast<int>(std::strlen(keys)));
-    const char* mouse="Drag in the image to shape both parameters. Click for the CYD controls. Hold to pause.";
+    const char* mouse=compact?"Drag Parameters  M Model  F1 All controls":"Drag in the image to shape both parameters. Click for the CYD controls. Hold to pause. F1 for all controls.";
     TextOutA(dc,16,client.bottom-23,mouse,static_cast<int>(std::strlen(mouse)));
     SelectObject(dc,old);EndPaint(hwnd,&ps);return 0;
    }

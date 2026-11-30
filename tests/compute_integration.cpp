@@ -127,15 +127,16 @@ struct Pair {
   }
   void compareState() {
     REQUIRE(serial.healthy() && shared.healthy());
+    REQUIRE(serial.model() == shared.model());
     REQUIRE(serial.frame() == shared.frame());
     REQUIRE(serial.arenaUsed() == shared.arenaUsed());
     REQUIRE(serial.scene()->stateHash() == shared.scene()->stateHash());
     REQUIRE(std::memcmp(serial_memory.data(), shared_memory.data(), serial.arenaUsed()) == 0);
     serial_memory.check(); shared_memory.check(); ++state_comparisons;
   }
-  void select(size_t index, unsigned preset, uint32_t seed) {
-    REQUIRE(serial.select(index, preset, seed));
-    REQUIRE(shared.select(index, preset, seed));
+  void select(size_t index, unsigned preset, uint32_t seed, SceneModel model = SceneModel::Default) {
+    REQUIRE(serial.select(index, preset, seed, model));
+    REQUIRE(shared.select(index, preset, seed, model));
     serial.setPaused(false); shared.setPaused(false);
     pipeline.invalidate(); compareState();
   }
@@ -192,77 +193,104 @@ void qualification() {
   Pair pair;
   pair.shared.setComputeExecutor(&audit);
   pair.configure(7);
-  size_t supported_presets = 0;
+  size_t supported_presets = 0, alternate_presets = 0, supported_alternates = 0;
   for (size_t index = 0; index < sceneCount(); ++index) {
     current_scene = sceneInfo(index).id;
+    const bool chemistry = std::strcmp(current_scene, "morphogen") == 0;
+    const bool fluid = std::strcmp(current_scene, "fluid") == 0;
+    const std::array<SceneModel, 2> models{{SceneModel::Default,
+      chemistry ? SceneModel::Float : SceneModel::FirstOrder}};
     for (unsigned preset = 0; preset < kPresetCount; ++preset) {
-      current_preset = preset;
-      const uint32_t seed = preset == 0 ? sceneInfo(index).default_seed :
-        preset == 1 ? 0x89abcdefu : UINT32_MAX;
-      pair.select(index, preset, seed);
-      const bool supported = pair.shared.scene()->supportsParallelUpdate();
-      if (supported) ++supported_presets;
-      pair.serial.setPalette(preset * 2); pair.shared.setPalette(preset * 2);
-      pair.serial.setHud(true); pair.shared.setHud(true);
-      pair.present(worker);
-      // Parameter extrema and mid-range are exercised along one trajectory,
-      // rather than restarting each comparison from an identical frozen state.
-      for (unsigned step = 0; step < 37; ++step) {
-        const float parameter = step < 9 ? 0.0f : step < 23 ? 0.5f : 1.0f;
-        pair.parameters(parameter, 1.0f - parameter);
-        const size_t calls_before = audit.calls;
-        pair.serial.step(); pair.shared.step(); pair.compareState();
-        REQUIRE((audit.calls > calls_before) == supported);
-        if (step == 0 || step == 8 || step == 22 || step == 36) {
-          pair.configure(step == 8 ? 1u : step == 22 ? 16u : 7u);
-          pair.present(worker);
+      for (unsigned model_index = 0; model_index < (chemistry || fluid ? 2u : 1u); ++model_index) {
+        const SceneModel model = models[model_index];
+        current_preset = preset;
+        const uint32_t seed = preset == 0 ? sceneInfo(index).default_seed :
+          preset == 1 ? 0x89abcdefu : UINT32_MAX;
+        pair.select(index, preset, seed, model);
+        const bool supported = pair.shared.scene()->supportsParallelUpdate();
+        if (model_index) { ++alternate_presets; supported_alternates += supported; }
+        else supported_presets += supported;
+        pair.serial.setPalette(preset * 2); pair.shared.setPalette(preset * 2);
+        pair.serial.setHud(true); pair.shared.setHud(true);
+        pair.present(worker);
+        // Parameter extrema and mid-range are exercised along one trajectory,
+        // rather than restarting each comparison from an identical frozen state.
+        for (unsigned step = 0; step < 37; ++step) {
+          const float parameter = step < 9 ? 0.0f : step < 23 ? 0.5f : 1.0f;
+          pair.parameters(parameter, 1.0f - parameter);
+          const size_t calls_before = audit.calls;
+          pair.serial.step(); pair.shared.step(); pair.compareState();
+          REQUIRE((audit.calls > calls_before) == supported);
+          if (step == 0 || step == 8 || step == 22 || step == 36) {
+            pair.configure(step == 8 ? 1u : step == 22 ? 16u : 7u);
+            pair.present(worker);
+          }
         }
-      }
-      const size_t paused_calls = audit.calls;
-      const uint32_t paused_frame = pair.serial.frame();
-      const uint64_t paused_state = pair.serial.scene()->stateHash();
-      pair.serial.setPaused(true); pair.shared.setPaused(true);
-      pair.parameters(1.0f, 0.0f);
-      pair.serial.step(); pair.shared.step(); pair.compareState();
-      REQUIRE(audit.calls == paused_calls && pair.serial.frame() == paused_frame);
-      REQUIRE(pair.serial.scene()->stateHash() == paused_state);
-      pair.serial.setHud(false); pair.shared.setHud(false); pair.present(worker);
-      pair.serial.setPaused(false); pair.shared.setPaused(false);
-
-      // A failed presentation must drain its borrowed strip before the shared
-      // worker is reused for another simulation and the old arena is replaced.
-      pair.sink.fail_after = pair.sink.accepted + 2;
-      FrameStats failed;
-      REQUIRE(!pair.pipeline.present(*pair.shared.scene(), pair.shared.renderContext(),
-        pair.sink, worker, failed, {}, &pair.overlay));
-      REQUIRE(!failed.completed && !pair.sink.pending && !pair.sink.active);
-      pair.sink.fail_after = -1;
-      pair.select((index + 1) % sceneCount(), (preset + 1) % kPresetCount, 23063);
-      pair.serial.step(); pair.shared.step(); pair.compareState(); pair.present(worker);
-      pair.select(index, preset, seed);
-      pair.parameters(0.25f, 0.75f);
-      pair.serial.step(); pair.shared.step(); pair.compareState();
-      REQUIRE(pair.serial.action(Action::Reset) && pair.shared.action(Action::Reset));
-      pair.compareState(); pair.present(worker); ++lifecycle_checks;
-
-      if (supported) {
-        // Keep the executor pointer installed across worker shutdown/restart;
-        // absent worker and absent executor must both preserve the same state.
-        worker.end();
-        pair.serial.step(); pair.shared.step(); pair.compareState(); pair.present(worker);
-        REQUIRE(worker.begin());
-        pair.shared.setComputeExecutor(nullptr);
-        const size_t disabled_calls = audit.calls;
+        const size_t paused_calls = audit.calls;
+        const uint32_t paused_frame = pair.serial.frame();
+        const uint64_t paused_state = pair.serial.scene()->stateHash();
+        pair.serial.setPaused(true); pair.shared.setPaused(true);
+        pair.parameters(1.0f, 0.0f);
         pair.serial.step(); pair.shared.step(); pair.compareState();
-        REQUIRE(audit.calls == disabled_calls);
-        pair.shared.setComputeExecutor(&audit);
+        REQUIRE(audit.calls == paused_calls && pair.serial.frame() == paused_frame);
+        REQUIRE(pair.serial.scene()->stateHash() == paused_state);
+        pair.serial.setHud(false); pair.shared.setHud(false); pair.present(worker);
+        pair.serial.setPaused(false); pair.shared.setPaused(false);
+
+        // A failed presentation must drain its borrowed strip before the shared
+        // worker is reused for another simulation and the old arena is replaced.
+        pair.sink.fail_after = pair.sink.accepted + 2;
+        FrameStats failed;
+        REQUIRE(!pair.pipeline.present(*pair.shared.scene(), pair.shared.renderContext(),
+          pair.sink, worker, failed, {}, &pair.overlay));
+        REQUIRE(!failed.completed && !pair.sink.pending && !pair.sink.active);
+        pair.sink.fail_after = -1;
+        pair.select((index + 1) % sceneCount(), (preset + 1) % kPresetCount, 23063);
         pair.serial.step(); pair.shared.step(); pair.compareState(); pair.present(worker);
-        ++lifecycle_checks;
+        pair.select(index, preset, seed, model);
+        pair.parameters(0.25f, 0.75f);
+        pair.serial.step(); pair.shared.step(); pair.compareState();
+        REQUIRE(pair.serial.action(Action::Reset) && pair.shared.action(Action::Reset));
+        REQUIRE(pair.serial.model() == model && pair.shared.model() == model);
+        pair.compareState(); pair.present(worker); ++lifecycle_checks;
+
+        if (chemistry || fluid) {
+          // Model replacement must also finish before this same worker receives
+          // its next simulation or rendering job. Parameters survive the switch.
+          pair.parameters(0.25f, 0.75f);
+          REQUIRE(pair.serial.action(Action::Model) && pair.shared.action(Action::Model));
+          REQUIRE(pair.serial.model() != model && pair.shared.model() != model);
+          REQUIRE(pair.serial.parameters().x == 0.25f && pair.serial.parameters().y == 0.75f);
+          REQUIRE(pair.shared.parameters().x == 0.25f && pair.shared.parameters().y == 0.75f);
+          pair.compareState(); pair.present(worker);
+          const size_t before_alternate = audit.calls;
+          const bool alternate_parallel = pair.shared.scene()->supportsParallelUpdate();
+          pair.serial.step(); pair.shared.step(); pair.compareState(); pair.present(worker);
+          REQUIRE((audit.calls > before_alternate) == alternate_parallel);
+          REQUIRE(pair.serial.action(Action::Model) && pair.shared.action(Action::Model));
+          REQUIRE(pair.serial.model() == model && pair.shared.model() == model);
+          pair.compareState(); pair.present(worker); ++lifecycle_checks;
+        }
+
+        if (supported) {
+          // Keep the executor pointer installed across worker shutdown/restart;
+          // absent worker and absent executor must both preserve the same state.
+          worker.end();
+          pair.serial.step(); pair.shared.step(); pair.compareState(); pair.present(worker);
+          REQUIRE(worker.begin());
+          pair.shared.setComputeExecutor(nullptr);
+          const size_t disabled_calls = audit.calls;
+          pair.serial.step(); pair.shared.step(); pair.compareState();
+          REQUIRE(audit.calls == disabled_calls);
+          pair.shared.setComputeExecutor(&audit);
+          pair.serial.step(); pair.shared.step(); pair.compareState(); pair.present(worker);
+          ++lifecycle_checks;
+        }
+        // Invalid admission preserves a healthy live scene and its arena.
+        REQUIRE(!pair.serial.select(sceneCount(), preset, seed));
+        REQUIRE(!pair.shared.select(sceneCount(), preset, seed));
+        pair.compareState();
       }
-      // Invalid admission preserves a healthy live scene and its arena.
-      REQUIRE(!pair.serial.select(sceneCount(), preset, seed));
-      REQUIRE(!pair.shared.select(sceneCount(), preset, seed));
-      pair.compareState();
     }
   }
   REQUIRE(supported_presets > 0);
@@ -274,10 +302,11 @@ void qualification() {
   current_scene = "executor"; current_preset = 0;
   syntheticRows(audit);
   std::printf("PASS shared compute integration: %zu scenes, %zu presets, %zu parallel-update presets; "
+    "%zu additional model presets (%zu parallel); "
     "%zu state/arena comparisons, %zu exact frame comparisons, %zu lifecycle checks; "
     "%zu executor calls, %zu rows, %zu caller callbacks, %zu worker callbacks. "
     "Evidence scope: native implementation; physical ESP32 NOT-RUN.\n",
-    sceneCount(), sceneCount() * kPresetCount, supported_presets, state_comparisons,
+    sceneCount(), sceneCount() * kPresetCount, supported_presets, alternate_presets, supported_alternates, state_comparisons,
     frame_comparisons, lifecycle_checks, audit.calls, audit.rows,
     audit.caller_callbacks, audit.worker_callbacks);
 }

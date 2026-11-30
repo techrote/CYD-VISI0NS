@@ -53,14 +53,20 @@ def main():
     for name,manifest in (("windows-package",windows),("firmware-package",firmware)):
         (folder/(name+".json")).write_text(json.dumps(manifest,indent=2)+"\n")
     (args.out/"Open-Gallery.cmd").write_bytes(b'@echo off\r\nstart "" "%~dp0gallery\\index.html"\r\n')
+    for title, name in (("Morphogen", "morphology"), ("Fluid", "fluid")):
+        if not (args.out/"experiments"/name/"index.html").is_file():
+            raise ValueError(f"Missing {title} comparison gallery")
+        (args.out/f"Compare-{title}.cmd").write_bytes(
+            f'@echo off\r\nstart "" "%~dp0experiments\\{name}\\index.html"\r\n'.encode("ascii"))
     (args.out/"START-HERE.md").write_text(
         "# CYD-VISI0NS owner evaluator\n\n"
         "Disposition: **DRAFT/HOLD**. Physical CYD qualification is **NOT-RUN**.\n\n"
         "1. Extract this entire ZIP into one folder. Open `Open-Gallery.cmd` for all specimens and presets.\n"
-        "2. Open `Open-Visions.cmd` for the interactive Windows instrument. Arrow keys change scenes; P changes presets; C changes palette; Space pauses; drag changes the two parameters.\n"
+        "2. Open `Open-Visions.cmd` for the interactive Windows instrument. Arrow keys change scenes; P changes presets; C changes palette; Space pauses; drag changes the two parameters; M switches the MORPHOGEN/FLUID numerical model; F1 shows all controls.\n"
         "3. Read `docs/PHYSICAL-EVALUATION.md` before connecting a CYD. The guide separates identity checks, explicit installation and finite measurements.\n"
         "4. With Python 3.10 or newer, run `python tools/verify_delivery.py` in this pristine extracted folder to verify every delivered file and its execution/rebuild/gallery bindings. This offline command needs no third-party Python packages and does not connect hardware. Keep later captures outside this folder so its inventory remains unchanged. `manifest.json` records the source, dependencies and file hashes; `qualification/` holds the execution receipts.\n"
         "5. Preserve full failed captures as well as successful ones. Visual acceptance and physical display/touch/memory/endurance gates remain for the owner.\n\n"
+        "`Compare-Morphogen.cmd` and `Compare-Fluid.cmd` open the matched numerical-model comparison galleries. `experiments/interference-motion/` contains boundary-error replays and deliberately slowed review clips; `experiments/projection-spectrum.csv` records the pressure solver's frequency-dependent residuals. These are native numerical observations, not physical speed measurements.\n\n"
         "`firmware/firmware.bin` is the application image for address 0x10000 with the included partition layout. The guide offers app-only installation for a matching layout and an explicitly selected full installation for a different layout. No script runs an installation automatically.\n\n"
         "`source.zip` contains the complete corresponding source. Host benchmark observations in `experiments/` are not target performance measurements.\n",encoding="utf-8")
     manifest=dict(firmware)

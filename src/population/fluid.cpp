@@ -24,7 +24,7 @@ class Fluid final : public FluidScene {
   float *u_ = nullptr, *v_ = nullptr, *next_u_ = nullptr, *next_v_ = nullptr;
   float *pressure_ = nullptr, *divergence_ = nullptr;
   uint8_t *dye_ = nullptr, *appearance_ = nullptr;
-  uint32_t seed_ = 0, steps_ = 0;
+  uint32_t seed_ = 0, steps_ = 0, third_clock_ = 0;
   unsigned preset_ = 0;
   bool corrected_dye_ = true;
   void rotor(float cx, float cy, float spin, float drive) {
@@ -65,7 +65,7 @@ class Fluid final : public FluidScene {
     pressure_ = arena.array<float>(N); divergence_ = arena.array<float>(N);
     dye_ = arena.array<uint8_t>(N); appearance_ = arena.array<uint8_t>(N);
     if (!u_ || !v_ || !next_u_ || !next_v_ || !pressure_ || !divergence_ || !dye_ || !appearance_) return false;
-    seed_ = seed; steps_ = 0; preset_ = preset % 3;
+    seed_ = seed; steps_ = 0; preset_ = preset % 3; third_clock_ = seed % 196608u;
     for (int y = 0; y < H; ++y) for (int x = 0; x < W; ++x) {
       const int at = y * W + x;
       u_[at] = 0.12f * oscillator(uint32_t(y) * 65536u / H + seed);
@@ -114,8 +114,10 @@ class Fluid final : public FluidScene {
   void update(const FrameContext& frame) override {
     const float drive = 0.4f + 1.4f * unit(frame.params.x);
     const uint32_t phase = steps_ * 193u + seed_;
-    const float ax = 18.0f + 6.0f * oscillator(phase / 2u), ay = 24.0f + 8.0f * oscillator(phase / 3u + 12000u);
-    const float bx = 46.0f + 5.0f * oscillator(phase / 3u + 24000u), by = 24.0f + 9.0f * oscillator(phase / 2u + 32768u);
+    // Dividing a wrapped uint32 phase by three would jump by one third-turn.
+    const uint32_t third = third_clock_ / 3u;
+    const float ax = 18.0f + 6.0f * oscillator(phase / 2u), ay = 24.0f + 8.0f * oscillator(third + 12000u);
+    const float bx = 46.0f + 5.0f * oscillator(third + 24000u), by = 24.0f + 9.0f * oscillator(phase / 2u + 32768u);
     if (preset_ == 1) { rotor(ax, ay, 1, drive); rotor(bx, by, -1, drive); }
     for (int y = 0; y < H; ++y) for (int x = 0; x < W; ++x) {
       const int at = y * W + x;
@@ -138,16 +140,16 @@ class Fluid final : public FluidScene {
       u_[at] = std::max(-2.5f, std::min(2.5f, u_[at]));
       v_[at] = std::max(-2.5f, std::min(2.5f, v_[at]));
     }
-    fluidAdvectVelocity(u_, v_, next_u_, next_v_, W, H, 1.0f, 0.995f);
+    fluidAdvectVelocity(u_, v_, next_u_, next_v_, W, H, 1.0f, 0.995f, frame.compute);
     std::swap(u_, next_u_); std::swap(v_, next_v_);
     // The old velocity plane is dead after advection. Reuse it as Jacobi output
     // while immutable divergence and alternating pressure planes are live.
-    fluidProject(u_, v_, pressure_, divergence_, next_u_, W, H, 20);
+    fluidProject(u_, v_, pressure_, divergence_, next_u_, W, H, 20, frame.compute);
     // The second dead velocity plane holds a float dye predictor. Correction
     // preserves finer filaments without adding memory or permitting overshoot.
     const float dye_retention = 0.975f + 0.024f * unit(frame.params.y);
-    if (corrected_dye_) fluidAdvectDyeCorrected(dye_, u_, v_, appearance_, next_v_, W, H, 1.0f, dye_retention);
-    else fluidAdvectDye(dye_, u_, v_, appearance_, W, H, 1.0f, dye_retention);
+    if (corrected_dye_) fluidAdvectDyeCorrected(dye_, u_, v_, appearance_, next_v_, W, H, 1.0f, dye_retention, frame.compute);
+    else fluidAdvectDye(dye_, u_, v_, appearance_, W, H, 1.0f, dye_retention, frame.compute);
     std::swap(dye_, appearance_);
     if (preset_ == 0) {
       inject(18.0f + 3.0f * oscillator(phase), 41, 3.0f, 66.0f);
@@ -163,8 +165,9 @@ class Fluid final : public FluidScene {
         inject(float(11 + jet * 16), 36.0f + 2.5f * oscillator(phase * 2u + jet * 12300u + 32768u), 1.9f, 60);
       }
     }
-    appearance(); ++steps_;
+    appearance(); ++steps_; third_clock_ = fluidAdvanceThirdClock(third_clock_);
   }
+  bool supportsParallelUpdate() const override { return true; }
   void renderSpan(int x, int y, int count, uint16_t* dst, const RenderContext& render) const override {
     for (int k = 0; k < count; ++k) {
       const unsigned dye = sampleImage(dye_, x + k, y);
@@ -176,7 +179,7 @@ class Fluid final : public FluidScene {
   uint64_t stateHash() const override {
     uint64_t hash = hashBytes(u_, N * sizeof(float)); hash = hashBytes(v_, N * sizeof(float), hash);
     hash = hashBytes(pressure_, N * sizeof(float), hash); hash = hashBytes(dye_, N, hash);
-    return hashWord(hashWord(hashWord(hash, steps_), seed_), corrected_dye_ ? 1u : 0u);
+    return hashWord(hashWord(hashWord(hashWord(hash, steps_), seed_), corrected_dye_ ? 1u : 0u), third_clock_);
   }
   FluidMetrics metrics() const override {
     FluidMetrics result;
