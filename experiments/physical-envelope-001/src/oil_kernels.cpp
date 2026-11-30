@@ -30,19 +30,19 @@ void fillOilPlanes(uint8_t *const planes[],int layers,uint32_t frame){
  if(!planes||!(layers==1||layers==2||layers==4))return;
  for(int l=0;l<layers;++l)if(!planes[l])return;
  for(int l=0;l<layers;++l)for(size_t i=0;i<kMaskFrameBytes;++i)planes[l][i]=0;
- for(unsigned y=0;y<240U;++y)for(unsigned x=0;x<320U;++x){
+ for(unsigned y=0;y<(unsigned)kOilHeight;++y)for(unsigned x=0;x<(unsigned)kOilWidth;++x){
   for(int l=0;l<layers;++l){
    uint32_t q=x*(3U+l*2U)+y*(5U+l*4U)+frame*(2U+l*3U);
    q += ((x*y)>>(5U+(l&1))) + ((mix((x>>4)+(y>>4)*23U+frame/5U+l*97U)>>26)&63U);
    unsigned phase=q&63U;
    unsigned center=(9U+(unsigned)l*13U+((y+frame)>>(4U+(l&1))))&63U;
    unsigned d=(phase-center)&63U; if(d>32U)d=64U-d;
-   if(d<(2U+(unsigned)(l==3))){size_t bit=(size_t)y*320U+x;planes[l][bit>>3]|=(uint8_t)(1U<<(bit&7U));}
+   if(d<(2U+(unsigned)(l==3))){size_t bit=(size_t)y*kOilWidth+x;planes[l][bit>>3]|=(uint8_t)(1U<<(bit&7U));}
   }
  }
 }
 void applyOilPlanes(uint16_t *pixels,const uint8_t *const planes[],size_t bit_offset,size_t count,int layers){
- if(!pixels||!planes||!(layers==1||layers==2||layers==4))return;
+ if(!pixels||!planes||!(layers==1||layers==2||layers==4)||count>static_cast<size_t>(kOilWidth)*kOilHeight-bit_offset)return;
  for(size_t i=0;i<count;++i){uint16_t p=pixels[i];size_t bit=bit_offset+i;for(int l=0;l<layers;++l)if(planes[l]&&(planes[l][bit>>3]&(1U<<(bit&7U))))p=oilOp(p,(unsigned)l);pixels[i]=p;}
 }
 }
