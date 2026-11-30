@@ -11,7 +11,22 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW_TAGS = {'KR', 'LCR', 'PRAW', 'FR', 'FRC', 'FRW', 'FRI', 'FRB', 'COR', 'SCR', 'CKR', 'CBR', 'CFR', 'CFC', 'CFW', 'CFI',
             'MKR', 'MGR', 'MFR', 'MFC', 'MFU', 'MFW', 'MFI', 'OFR', 'OFB', 'OFM', 'OFA', 'OFW'}
 OIL_COMMANDS = {'OILCHECK', 'OILFRAMES', 'OILSTRESS'}
-OIL_RAW_TAGS = {'OFR','OFB','OFM','OFA','OFW'}
+OIL_RAW_TAGS = {'OFR','OFB','OFM','OFA','OFW','OFI'}
+RAW_TAGS |= OIL_RAW_TAGS
+OIL_HASH_TAGS = {'OIL_FRAME_HASH', 'OIL_CHECK_HASH'}
+OIL_LAYERS = ('1', '2', '4')
+OIL_POLICIES = ('regenerated', 'persistent')
+FLOW_COMMANDS = {'FLOWCHECK', 'FLOWFRAMES'}
+FLOW_RAW_TAGS = {'FLR', 'FLG', 'FLA', 'FLW', 'FLI'}
+RAW_TAGS |= FLOW_RAW_TAGS
+OIL_CHECK_ORACLE_HASHES = {
+    ('1', '0'): '000f1771', ('1', '1'): '51f43586',
+    ('1', '17'): '4ca7c0d5', ('1', '255'): '2a0e3b42',
+    ('2', '0'): '7b377b2e', ('2', '1'): '14eb93c1',
+    ('2', '17'): 'ea5a3fa6', ('2', '255'): '2c8d0645',
+    ('4', '0'): 'f771c477', ('4', '1'): 'c6140464',
+    ('4', '17'): 'a66edc37', ('4', '255'): 'ee4c746d',
+}
 MASK_COMMANDS = {'MASKCHECK', 'MASKKERNELS', 'MASKFRAMES', 'MASKSTRESS'}
 MASK_RAW_TAGS = {'MKR', 'MGR', 'MFR', 'MFC', 'MFU', 'MFW', 'MFI'}
 MASK_HASH_TAGS = {'MASK_KERNEL_HASH', 'MASK_GEN_HASH', 'MASK_FRAME_HASH'}
@@ -298,22 +313,205 @@ def validate_mask_records(command, records):
 
 
 def validate_oil_records(command, records):
-    name=command.split()[0].upper()
-    if name not in OIL_COMMANDS: return
-    blocks=composite_blocks(records,OIL_COMMANDS,OIL_RAW_TAGS,{'OIL_FRAME_HASH'})
-    if len(blocks)!=1 or blocks[0][0]!=name: raise RuntimeError('Need exactly one matching oil command block')
-    lines=blocks[0][1]
-    if any(line.startswith('ERROR') or ',FAIL' in line for line in lines): raise RuntimeError('Oil command reported failure')
-    if name=='OILCHECK':
-        result=[x for x in lines if x.startswith('OILCHECK_RESULT,')]
-        if len(result)!=1 or not result[0].startswith('OILCHECK_RESULT,PASS,'): raise RuntimeError('Oil check missing PASS')
-    elif name=='OILSTRESS':
-        end=[x for x in lines if x.startswith('OILSTRESS_END,')]
-        if len(end)!=1 or _fields(end[0]).get('heap_ok')!='1' or int(_fields(end[0]).get('frames','0'))<=0: raise RuntimeError('Oil stress failed')
-    else:
-        if len([x for x in lines if x.startswith('OIL_CONTEXT,')])!=1: raise RuntimeError('Oil context missing')
-        for tag in OIL_RAW_TAGS:
-            if not any(x.startswith(tag+',') for x in lines): raise RuntimeError('Oil raw timing missing '+tag)
+    """Validate oil coverage, ownership and timing scopes before accepting a run."""
+    name = command.split()[0].upper()
+    if name not in OIL_COMMANDS:
+        return
+    evidence_tags = OIL_RAW_TAGS | OIL_HASH_TAGS | {
+        'OIL_CONTEXT', 'OILCHECK_CONTEXT', 'OILCHECK_RESULT', 'OIL_HEAP', 'OILSTRESS_END'}
+    blocks = composite_blocks(records, OIL_COMMANDS, evidence_tags, set())
+    matching = [lines for block_name, lines in blocks if block_name == name]
+    if len(matching) != 1:
+        raise RuntimeError('Need exactly one matching oil command block')
+    lines = matching[0]
+    if any(line.startswith(('ERROR', 'STRESS_ERROR')) or ',FAIL' in line
+           or 'Guru Meditation' in line for line in lines):
+        raise RuntimeError('Oil command reported failure')
+    allowed = {
+        'OILCHECK': {'OILCHECK_CONTEXT', 'OIL_CHECK_HASH', 'OILCHECK_RESULT'},
+        'OILFRAMES': OIL_RAW_TAGS | {'OIL_CONTEXT', 'OIL_FRAME_HASH', 'OIL_HEAP'},
+        'OILSTRESS': {'OILSTRESS_END'},
+    }[name]
+    if any(line.split(',')[0] in evidence_tags - allowed for line in lines):
+        raise RuntimeError('Unexpected oil evidence for command')
+    try:
+        mask_memory(lines, ('4',) if name == 'OILSTRESS' else OIL_LAYERS)
+        if name == 'OILCHECK':
+            context = _oil_one(lines, 'OILCHECK_CONTEXT')
+            _oil_context(context)
+            if any(context.get(key) != value for key, value in {
+                'layers': '1:2:4', 'phases': '0:1:17:255',
+                'oracle': 'independent_pixel_ops'}.items()):
+                raise RuntimeError('Oil check oracle/context mismatch')
+            expected = set(itertools.product(OIL_LAYERS, ('0', '1', '17', '255')))
+            hashes = _hash_grid(lines, 'OIL_CHECK_HASH', expected)
+            if hashes != OIL_CHECK_ORACLE_HASHES:
+                raise RuntimeError('Oil full-frame hash differs from native oracle')
+            results = [line for line in lines if line.startswith('OILCHECK_RESULT,')]
+            expected_result = ('OILCHECK_RESULT,PASS,pixels=921600,'
+                               'scope=independent_operator_oracle_and_tile_partitions,heap_ok=1')
+            if results != [expected_result]:
+                raise RuntimeError('Oil check result/coverage/heap mismatch')
+        elif name == 'OILSTRESS':
+            begin = _fields(lines[0].split(',', 1)[1])
+            if begin.get('layers') != '4':
+                raise RuntimeError('Oil stress layer mismatch')
+            _oil_context(begin, dimensions=False)
+            end = _oil_one(lines, 'OILSTRESS_END')
+            seconds = int(begin['seconds'])
+            elapsed, frames = int(end['elapsed_us']), int(end['frames'])
+            args = command.split()[1:]
+            if args and (len(args) != 1 or not args[0].isdigit() or int(args[0]) != seconds):
+                raise RuntimeError('Oil stress duration differs from request')
+            if (not 1 <= seconds <= 7200 or frames <= 0 or elapsed <= 0
+                    or end.get('stopped') not in {'0', '1'} or end.get('heap_ok') != '1'
+                    or (end['stopped'] == '0' and elapsed < seconds * 1000000)):
+                raise RuntimeError('Incomplete/failed oil stress duration or heap')
+            for suffix in ('before', 'after'):
+                _oil_heap_values(end, 'heap_' + suffix, 'largest_' + suffix)
+            if int(end['min_free']) > min(int(end['heap_before']), int(end['heap_after'])):
+                raise RuntimeError('Invalid oil minimum heap')
+        else:
+            _validate_oil_frames(lines)
+    except (KeyError, ValueError, TypeError) as exc:
+        raise RuntimeError('Missing/malformed oil evidence fields') from exc
+
+
+def _oil_one(lines, tag):
+    found = [line for line in lines if line.startswith(tag + ',')]
+    if len(found) != 1:
+        raise RuntimeError('Missing/duplicate oil evidence: ' + tag)
+    return _fields(found[0])
+
+
+def _oil_context(context, dimensions=True):
+    if (context.get('rows') not in {'4', '8', '16'}
+            or context.get('mode') not in {str(mode) for mode in range(6)}
+            or (dimensions and any(context.get(key) != value for key, value in {
+                'width': '320', 'height': '240'}.items()))):
+        raise RuntimeError('Unexpected oil dimensions/rows/mode')
+
+
+def _oil_heap_values(fields, free_key='free', largest_key='largest'):
+    free, largest = int(fields[free_key]), int(fields[largest_key])
+    if free < 0 or not 0 <= largest <= free or int(fields['min_free']) < 0:
+        raise RuntimeError('Invalid oil heap accounting')
+
+
+def _validate_oil_frames(lines):
+    context = _oil_one(lines, 'OIL_CONTEXT')
+    _oil_context(context)
+    if any(context.get(key) != value for key, value in {
+        'plane_bytes': '9600', 'layers': '1:2:4', 'samples': '40',
+        'repetitions': '3', 'mask_policies': 'regenerated:persistent',
+        'warmups': '3', 'interval_scope': 'completion_including_yield',
+        'worker': '0', 'output': 'native_rgb565', 'strategy': 'pingpong',
+        'timing': 'base|mask|apply|submit_wait|total|interval'}.items()):
+        raise RuntimeError('Unexpected oil frame timing/context contract')
+    expected = set(itertools.product(OIL_POLICIES, OIL_LAYERS, ('0',), ('0', '1', '2')))
+    for tag in OIL_RAW_TAGS:
+        _raw_grid(lines, tag, expected, 40)
+    _hash_grid(lines, 'OIL_FRAME_HASH', expected)
+    samples = {tag: {} for tag in OIL_RAW_TAGS}
+    for line in lines:
+        parsed = raw_record(line)
+        if parsed and parsed[0] in OIL_RAW_TAGS:
+            tag, key, values = parsed
+            samples[tag][key] = values
+    for key in expected:
+        if any(v <= 0 for tag in ('OFR', 'OFI') for v in samples[tag][key]):
+            raise RuntimeError('Oil total/interval timing must be positive')
+        if key[0] == 'persistent' and any(samples['OFM'][key]):
+            raise RuntimeError('Persistent oil masks unexpectedly regenerated')
+        if key[0] == 'regenerated' and any(v <= 0 for v in samples['OFM'][key]):
+            raise RuntimeError('Regenerated oil masks lack generation timing')
+        for tag in OIL_RAW_TAGS - {'OFR', 'OFI'}:
+            if any(part > total for part, total in zip(samples[tag][key], samples['OFR'][key])):
+                raise RuntimeError('Oil component exceeds total frame span')
+        if any(total > interval for total, interval in zip(samples['OFR'][key], samples['OFI'][key])):
+            raise RuntimeError('Oil completion interval is shorter than its render span')
+    heap = _oil_one(lines, 'OIL_HEAP')
+    if heap.get('integrity') != '1':
+        raise RuntimeError('Oil frame heap integrity failed')
+    _oil_heap_values(heap)
+    _oil_heap_values(heap, 'free_before', 'largest_before')
+    if int(heap['min_free']) > min(int(heap['free']), int(heap['free_before'])):
+        raise RuntimeError('Invalid oil minimum heap')
+
+
+def validate_flow_records(command, records):
+    """Check complete field-renderer records; native hash comparison is external."""
+    name = command.split()[0].upper()
+    if name not in FLOW_COMMANDS:
+        return
+    tags = FLOW_RAW_TAGS | {'FLOW_CONTEXT', 'FLOW_CHECK_HASH', 'FLOWCHECK_RESULT', 'FLOW_HEAP'}
+    blocks = composite_blocks(records, FLOW_COMMANDS, tags, set())
+    matching = [block for block_name, block in blocks if block_name == name]
+    if len(matching) != 1:
+        raise RuntimeError('Need one complete flow command block')
+    lines = matching[0]
+    if any(line.startswith(('ERROR', 'STRESS_ERROR')) or ',FAIL' in line
+           or 'Guru Meditation' in line for line in lines):
+        raise RuntimeError('Flow command reported failure')
+    allowed = {'FLOW_CHECK_HASH', 'FLOWCHECK_RESULT'} if name == 'FLOWCHECK' else FLOW_RAW_TAGS | {'FLOW_CONTEXT', 'FLOW_HEAP'}
+    if any(line.split(',')[0] in tags - allowed for line in lines):
+        raise RuntimeError('Unexpected flow evidence tag')
+    try:
+        if name == 'FLOWCHECK':
+            hashes, rows = {}, set()
+            for line in lines:
+                if not line.startswith('FLOW_CHECK_HASH,'):
+                    continue
+                fields = _fields(line)
+                preset = fields['preset']
+                if (preset not in {'0', '1', '2'} or preset in hashes
+                        or fields.get('frame') != '17' or fields.get('rows') not in {'4', '8', '16'}
+                        or not re.fullmatch('[0-9a-fA-F]{8}', fields.get('fnv32', ''))):
+                    raise RuntimeError('Malformed/duplicate flow hash')
+                hashes[preset] = fields['fnv32'].lower()
+                rows.add(fields['rows'])
+            result_lines = [line for line in lines if line.startswith('FLOWCHECK_RESULT,')]
+            if len(hashes) != 3 or len(rows) != 1 or len(result_lines) != 1:
+                raise RuntimeError('Incomplete flow hash coverage')
+            if not result_lines[0].startswith('FLOWCHECK_RESULT,PASS,'):
+                raise RuntimeError('Flow check lacks PASS')
+            result = _fields(result_lines[0].replace('FLOWCHECK_RESULT,PASS,', 'RESULT,', 1))
+            if result.get('scope') != 'hashes_require_native_comparison' or int(result['state_bytes']) <= 0:
+                raise RuntimeError('Unexpected flow check scope/state')
+        else:
+            context = _oil_one(lines, 'FLOW_CONTEXT')
+            if (context.get('rows') not in {'4', '8', '16'}
+                    or any(context.get(key) != value for key, value in {
+                        'width': '320', 'height': '240', 'presets': '0:1:2',
+                        'worker': '0', 'samples': '40', 'repetitions': '3',
+                        'clock': '30_ticks_per_second', 'warmups': '3',
+                        'interval_scope': 'completion_including_yield',
+                        'output': 'native_rgb565', 'strategy': 'pingpong'}.items())):
+                raise RuntimeError('Unexpected flow timing/context contract')
+            expected = set(itertools.product(('flow',), ('0', '1', '2'), (context['rows'],), ('0', '1', '2')))
+            for tag in FLOW_RAW_TAGS:
+                _raw_grid(lines, tag, expected, 40)
+            samples = {tag: {} for tag in FLOW_RAW_TAGS}
+            for line in lines:
+                parsed = raw_record(line)
+                if parsed and parsed[0] in FLOW_RAW_TAGS:
+                    tag, key, values = parsed
+                    samples[tag][key] = values
+            for key in expected:
+                if any(value <= 0 for tag in ('FLR', 'FLI') for value in samples[tag][key]):
+                    raise RuntimeError('Flow render/interval timing must be positive')
+                for tag in FLOW_RAW_TAGS - {'FLR', 'FLI'}:
+                    if any(part > total for part, total in zip(samples[tag][key], samples['FLR'][key])):
+                        raise RuntimeError('Flow component exceeds total frame time')
+                if any(total > interval for total, interval in zip(samples['FLR'][key], samples['FLI'][key])):
+                    raise RuntimeError('Flow interval shorter than render time')
+            heap = _oil_one(lines, 'FLOW_HEAP')
+            if (heap.get('integrity') != '1' or int(heap['free']) < 0
+                    or not 0 <= int(heap['largest']) <= int(heap['free'])
+                    or int(heap['state_bytes']) <= 0):
+                raise RuntimeError('Flow heap integrity/accounting failed')
+    except (KeyError, ValueError, TypeError) as exc:
+        raise RuntimeError('Missing/malformed flow evidence fields') from exc
 
 def validate_snapshot_records(command, records):
     if command.split()[0].upper() != 'SNAP':
@@ -324,7 +522,7 @@ def validate_snapshot_records(command, records):
     lines = blocks[0][1]
     fields = _fields(lines[0].split(',', 1)[1])
     args = command.split()
-    if (len(args) not in {2, 3} or args[1] not in set(SCENE_NAMES) | {'mask-' + n for n in MASK_LAYERS} | {'oil'}
+    if (len(args) not in {2, 3} or args[1] not in set(SCENE_NAMES) | {'mask-' + n for n in MASK_LAYERS} | {'oil', 'oil2', 'oil3', 'oil4'}
             or fields.get('scene') != args[1] or fields.get('frame') != str(int(args[2]) if len(args) == 3 else 17)
             or not 0 <= int(fields['frame']) <= 0xffffffff
             or any(fields.get(k) != v for k, v in {'width': '320', 'height': '240', 'format': 'rgb565', 'source': 'lcd-gram'}.items())):
@@ -357,7 +555,15 @@ def main():
     p.add_argument('--timeout', type=float, default=1800)
     p.add_argument('--firmware', type=Path, default=ROOT / '.pio/build/cyd-oil-o2/firmware.bin')
     p.add_argument('--profile', choices=['O2','O3'], default='O2')
+    p.add_argument('--demo-seconds', type=float, default=0,
+                   help='Hold each acknowledged DEMO for 0..120 seconds while monitoring RX')
+    p.add_argument('--leave-demo', action='store_true',
+                   help='Leave the final acknowledged DEMO running after successful capture')
     a = p.parse_args()
+    if not 0 <= a.demo_seconds <= 120:
+        p.error('--demo-seconds must be within 0..120')
+    if a.leave_demo and a.commands[-1].split()[0].upper() != 'DEMO':
+        p.error('--leave-demo requires the final command to be DEMO')
     a.output.mkdir(parents=True, exist_ok=False)
     firmware = a.firmware
     receipt = {'port': 'COM28', 'commands': a.commands, 'firmware_sha256': hashlib.sha256(firmware.read_bytes()).hexdigest(), 'start_unix': time.time(), 'completed': [], 'status': 'incomplete'}
@@ -372,18 +578,22 @@ def main():
     raw = (a.output / 'serial-rx.bin').open('wb')
     events = (a.output / 'events.jsonl').open('w')
     records = []
+    def read_line():
+        data = port.readline()
+        if not data:
+            return None
+        raw.write(data); raw.flush()
+        line = data.decode('utf-8', errors='replace').strip()
+        records.append(line)
+        events.write(json.dumps({'unix': time.time(), 'rx': line}) + '\n'); events.flush()
+        if line.startswith(('ERROR', 'STRESS_ERROR')) or 'Guru Meditation' in line or 'SELFTEST_RESULT,FAIL' in line or 'VERIFY_RESULT,FAIL' in line or 'COMPCHECK_RESULT,FAIL' in line or 'MASKCHECK_RESULT,FAIL' in line or 'OILCHECK_RESULT,FAIL' in line or 'SNAP_RESULT,FAIL' in line or (line.startswith(('COMPSTRESS_END,', 'MASKSTRESS_END,', 'OILSTRESS_END,')) and 'heap_ok=0' in line):
+            raise RuntimeError(line)
+        return line
     def read_until(predicate, timeout):
         start = time.monotonic()
         while time.monotonic() - start < timeout:
-            data = port.readline()
-            if not data: continue
-            raw.write(data); raw.flush()
-            line = data.decode('utf-8', errors='replace').strip()
-            records.append(line)
-            events.write(json.dumps({'unix': time.time(), 'rx': line}) + '\n'); events.flush()
-            if line.startswith(('ERROR', 'STRESS_ERROR')) or 'Guru Meditation' in line or 'SELFTEST_RESULT,FAIL' in line or 'VERIFY_RESULT,FAIL' in line or 'COMPCHECK_RESULT,FAIL' in line or 'MASKCHECK_RESULT,FAIL' in line or 'OILCHECK_RESULT,FAIL' in line or 'SNAP_RESULT,FAIL' in line or (line.startswith(('COMPSTRESS_END,', 'MASKSTRESS_END,')) and 'heap_ok=0' in line):
-                raise RuntimeError(line)
-            if predicate(line): return line
+            line = read_line()
+            if line is not None and predicate(line): return line
         raise TimeoutError('No expected completion within timeout')
     def send(command):
         events.write(json.dumps({'unix': time.time(), 'tx': command}) + '\n'); events.flush()
@@ -415,6 +625,26 @@ def main():
                 marker = 'MEMORY' if name == 'MEM' else name
                 done = lambda s, m=marker: s == 'END,' + m
             read_until(done, a.timeout)
+            if name == 'DEMO' and a.demo_seconds:
+                held = {'command': command, 'requested_seconds': a.demo_seconds,
+                        'start_unix': time.time(), 'status': 'running'}
+                receipt.setdefault('demo_holds', []).append(held)
+                save()
+                start = time.monotonic()
+                try:
+                    while time.monotonic() - start < a.demo_seconds:
+                        line = read_line()
+                        if line is not None and (line == 'READY' or 'rst:0x' in line
+                                                 or 'boot:0x' in line or line.startswith('ets ')):
+                            raise RuntimeError('Device restarted during DEMO: ' + line)
+                    held['status'] = 'complete'
+                except Exception:
+                    held['status'] = 'failed'
+                    raise
+                finally:
+                    held['elapsed_seconds'] = time.monotonic() - start
+                    held['end_unix'] = time.time()
+                    save()
             expected = {'KERNELS': ('KR,', 66), 'OPT': ('KR,', 54), 'SCENES': ('FR,', 24), 'CORES': ('COR,', 6), 'PARTIAL': ('PRAW,', 6), 'SCROLL': ('SCR,', 1)}
             expected.update(COMPBLEND=('CBR,',len(BLEND_NAMES)*2*3),
                             COMPKERNELS=('CKR,',len(SCENE_NAMES)*2*2*3),
@@ -435,6 +665,8 @@ def main():
                         raise RuntimeError(f'SCENES: expected 24 {tag} records; received {count}')
             validate_composite_records(command, records)
             validate_mask_records(command, records)
+            validate_oil_records(command, records)
+            validate_flow_records(command, records)
             validate_snapshot_records(command, records)
             if name == 'OPT':
                 hashes = {}
@@ -450,13 +682,17 @@ def main():
                                 raise RuntimeError(f'Physical output mismatch: {reference}/{optimized} size {size} rep {rep}')
             receipt['completed'].append(command); save()
             print('Completed:', command, flush=True)
-        send('STOP'); read_until(lambda s: s == 'OK,STOP,idle', 10)
+        if a.leave_demo:
+            receipt.update(end_state='live_demo', leave_demo=a.commands[-1])
+        else:
+            send('STOP'); read_until(lambda s: s == 'OK,STOP,idle', 10)
+            receipt['end_state'] = 'idle'
         receipt['status'] = 'complete'
     except Exception as exc:
         receipt['error'] = str(exc)
         raise
     finally:
-        if port.is_open:
+        if port.is_open and not (a.leave_demo and receipt['status'] == 'complete'):
             port.write(b'STOP\n'); port.flush()
         port.close(); raw.close(); events.close()
         receipt['end_unix'] = time.time()

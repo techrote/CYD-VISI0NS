@@ -1,5 +1,12 @@
 # CYD Vision Lab: Physical Envelope 001
 
+This checkout's current continuation is the
+[oil side mission](OIL-FLOW-QUALIFICATION.md), with the original
+[preserved iridescent-band specimen](IRIDESCENT-BANDS-001.md) plus three
+CyberSand-style live presets. Its exact installed image and physical results
+are recorded separately from the inherited lab checkpoint below. Portable
+models are indexed in the [shader reference cards](research/shader-reference/INDEX.md).
+
 This is an isolated, graphics-only PlatformIO project for characterising the
 classic ESP32 CYD. It is independent of the main application firmware and the
 VISIONS foundation branch.

@@ -1,0 +1,139 @@
+{
+  "status": "PASS",
+  "image_count": 4,
+  "archives": [
+    {
+      "directory": "oil-physical-image",
+      "source_commit": "c2d9183c42845cb127788174a73964df46a0aaf3",
+      "source_digest": "37f5310c34dbdd1058d51bc478845dafadbc7354fb0c12f9412a642c9d18fdbb"
+    },
+    {
+      "directory": "oil-flow-image",
+      "source_commit": "1849515e88b6590e0f4641f05ca924766c6d9864",
+      "source_digest": "d85669b61e50b9dd3f54a804fa9ff5f4e2d05078291530418f44326d48b5d5e2"
+    }
+  ],
+  "complete_capture_count": 11,
+  "captures": [
+    {
+      "directory": "oil-flow-lcd-o3-oil2",
+      "firmware_sha256": "723dccc6b36bceb983beef74970de66074096606486424253baf98d67b25acf2",
+      "serial_rx_sha256": "e21ba92763849b87067432b9aa646331223fdb86eddf9235f6fc1839810b6ac1",
+      "demo_holds": [],
+      "end_state": "idle"
+    },
+    {
+      "directory": "oil-flow-lcd-o3-oil3",
+      "firmware_sha256": "723dccc6b36bceb983beef74970de66074096606486424253baf98d67b25acf2",
+      "serial_rx_sha256": "88615d7990cfc962a91e3a5d009950169a2fe838e08d2cb24702803f0c65f45f",
+      "demo_holds": [],
+      "end_state": "idle"
+    },
+    {
+      "directory": "oil-flow-lcd-o3-oil4",
+      "firmware_sha256": "723dccc6b36bceb983beef74970de66074096606486424253baf98d67b25acf2",
+      "serial_rx_sha256": "abc82382040f1ae6d3f7104186b7afd5141aaf24595f569067e378723a0b39e4",
+      "demo_holds": [],
+      "end_state": "idle"
+    },
+    {
+      "directory": "oil-flow-live-audition-o3",
+      "firmware_sha256": "723dccc6b36bceb983beef74970de66074096606486424253baf98d67b25acf2",
+      "serial_rx_sha256": "33a80c4b7fcdc4c9738e0577e54762fbe9d31ea3e3d571115bc54ea04396a536",
+      "demo_holds": [
+        {
+          "command": "DEMO oil3",
+          "requested_seconds": 35.0,
+          "start_unix": 1796080205.9684405,
+          "status": "complete",
+          "elapsed_seconds": 35.04700000002049,
+          "end_unix": 1796080241.016059
+        },
+        {
+          "command": "DEMO oil2",
+          "requested_seconds": 35.0,
+          "start_unix": 1796080241.3554347,
+          "status": "complete",
+          "elapsed_seconds": 35.125,
+          "end_unix": 1796080276.491759
+        },
+        {
+          "command": "DEMO oil4",
+          "requested_seconds": 35.0,
+          "start_unix": 1796080276.737398,
+          "status": "complete",
+          "elapsed_seconds": 35.18700000003446,
+          "end_unix": 1796080311.9155018
+        }
+      ],
+      "end_state": "idle"
+    },
+    {
+      "directory": "oil-flow-live-broad-final",
+      "firmware_sha256": "723dccc6b36bceb983beef74970de66074096606486424253baf98d67b25acf2",
+      "serial_rx_sha256": "f8370481d3c40cdf6752fad280649a698ec54a7c1be7131e80ef37a22cbfec70",
+      "demo_holds": [
+        {
+          "command": "DEMO oil3",
+          "requested_seconds": 120.0,
+          "start_unix": 1796080640.1632657,
+          "status": "complete",
+          "elapsed_seconds": 120.15700000000652,
+          "end_unix": 1796080760.32439
+        }
+      ],
+      "end_state": "live_demo"
+    },
+    {
+      "directory": "oil-flow-o3-m2-r0",
+      "firmware_sha256": "723dccc6b36bceb983beef74970de66074096606486424253baf98d67b25acf2",
+      "serial_rx_sha256": "15d4a30b2b2266a8dd6f622c8920d7df1ac3c19d358334704eeb3b9f9222bbff",
+      "demo_holds": [],
+      "end_state": "idle"
+    },
+    {
+      "directory": "oil-flow-o3-m2-r1",
+      "firmware_sha256": "723dccc6b36bceb983beef74970de66074096606486424253baf98d67b25acf2",
+      "serial_rx_sha256": "1e1be70a56f8b6bd0172baf81c6af8256181486b92bd0c0a2604e718b833ac91",
+      "demo_holds": [],
+      "end_state": "idle"
+    },
+    {
+      "directory": "oil-flow-smoke-o3",
+      "firmware_sha256": "723dccc6b36bceb983beef74970de66074096606486424253baf98d67b25acf2",
+      "serial_rx_sha256": "9fcbe3a5e4c3ea9958c3259c35f85477d598f628f6577300c46597767f1c21a5",
+      "demo_holds": [],
+      "end_state": "idle"
+    },
+    {
+      "directory": "oil-physical-o3-live-original",
+      "firmware_sha256": "b2a452552b37367070d233aac6d08668613e153084e156ea3c1a99c13b7d8dae",
+      "serial_rx_sha256": "bba8db49b5a68b8491a040e633e4c4001be56d5ff3d0ae2a92d3e6dc7b3b18f4",
+      "demo_holds": [
+        {
+          "command": "DEMO oil",
+          "requested_seconds": 45.0,
+          "start_unix": 1796079758.5225194,
+          "status": "complete",
+          "elapsed_seconds": 45.14099999994505,
+          "end_unix": 1796079803.652689
+        }
+      ],
+      "end_state": "idle"
+    },
+    {
+      "directory": "oil-physical-o3-m2-r0",
+      "firmware_sha256": "b2a452552b37367070d233aac6d08668613e153084e156ea3c1a99c13b7d8dae",
+      "serial_rx_sha256": "c361c5cff79f7b893cc879afce2e54eaaf6f6df3f2070cc6977bca03db5ead38",
+      "demo_holds": [],
+      "end_state": "idle"
+    },
+    {
+      "directory": "oil-physical-o3-shot17-oil",
+      "firmware_sha256": "b2a452552b37367070d233aac6d08668613e153084e156ea3c1a99c13b7d8dae",
+      "serial_rx_sha256": "2e1b4380202fa3d2e804a5dc6717d1304a694200a340ba891ecd55b07cec1d8f",
+      "demo_holds": [],
+      "end_state": "idle"
+    }
+  ]
+}

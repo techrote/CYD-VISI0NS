@@ -1,6 +1,27 @@
 # OILSLICK-001 — semantic-bitplane iridescence
 
-Draft/HOLD experiment stacked on PHYSICAL-ENVELOPE-001. It does **not** alter the qualified `cyd-lab-o2/o3` firmware environments; oil uses `cyd-oil-o2/o3`.
+Draft/HOLD experiment stacked on PHYSICAL-ENVELOPE-001. Oil uses the isolated
+`cyd-oil-o2/o3` environments. Previous laboratory qualification remains bound
+to its preserved source/image receipts; newly built images have their own
+provenance.
+
+## Physical continuation
+
+The original effect has been corrected, installed on COM28 and exercised with
+independent target checks, a complete timing matrix, live motion and an LCD
+GRAM snapshot equal to the native reference. The owner praised its appearance
+and requested that it be preserved. It is now
+[IRIDESCENT-BANDS-001](IRIDESCENT-BANDS-001.md), with its exact source and binary
+retained separately.
+
+The subsequent CyberSand-style redesign is a separate direct scalar-field
+renderer in `src/oil_flow.{h,cpp}`, exposed as `DEMO oil2`, `oil3`, and `oil4`.
+The owner positively assessed all three live presets. See
+[current qualification](OIL-FLOW-QUALIFICATION.md) for the exact image,
+measurement scopes and physical evidence, and the
+[shader reference cards](research/shader-reference/INDEX.md) for portable
+equations and reimplementation notes. PR #11 remains Draft/HOLD; these fixes
+and the redesign are isolated on `lab/oilslick-physical-001`.
 
 ## Rendering contract
 A fixed 320×240 dark RGB565 substrate is transformed by 1, 2 or 4 packed LSB-first semantic planes (9,600 bytes each). Plane count currently changes the active ordered operation set:

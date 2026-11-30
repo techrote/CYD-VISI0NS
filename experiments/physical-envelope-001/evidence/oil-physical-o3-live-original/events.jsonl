@@ -1,0 +1,50 @@
+{"unix": 1796079758.1276367, "tx": "STOP"}
+{"unix": 1796079758.1316633, "rx": "OK,STOP,idle"}
+{"unix": 1796079758.1316633, "tx": "ID"}
+{"unix": 1796079758.1618834, "rx": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty"}
+{"unix": 1796079758.174805, "rx": "PROVENANCE,source_digest=37f5310c34dbdd1058d51bc478845dafadbc7354fb0c12f9412a642c9d18fdbb,sketch_md5=b9801e7c13d2928616eb90c94b7b4c95,build=Nov 30 2026 22:53:50"}
+{"unix": 1796079758.1768098, "tx": "MODE 2"}
+{"unix": 1796079758.1828663, "rx": "MODE,id=2,fast=1,wire=1,dual_gen=0,background_sim=0,rows=8,worker_stack_bytes=0"}
+{"unix": 1796079758.1915147, "rx": "MODE,id=2,fast=1,wire=1,dual_gen=0,background_sim=0,rows=16,worker_stack_bytes=0"}
+{"unix": 1796079758.1915147, "rx": "END,MODE"}
+{"unix": 1796079758.1915147, "tx": "ROWS 8"}
+{"unix": 1796079758.203432, "rx": "MODE,id=2,fast=1,wire=1,dual_gen=0,background_sim=0,rows=8,worker_stack_bytes=0"}
+{"unix": 1796079758.2044387, "rx": "END,ROWS"}
+{"unix": 1796079758.2044387, "tx": "ID"}
+{"unix": 1796079758.2346408, "rx": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty"}
+{"unix": 1796079758.248234, "rx": "PROVENANCE,source_digest=37f5310c34dbdd1058d51bc478845dafadbc7354fb0c12f9412a642c9d18fdbb,sketch_md5=b9801e7c13d2928616eb90c94b7b4c95,build=Nov 30 2026 22:53:50"}
+{"unix": 1796079758.2492404, "tx": "MEM"}
+{"unix": 1796079758.256847, "rx": "MODE,id=2,fast=1,wire=1,dual_gen=0,background_sim=0,rows=8,worker_stack_bytes=0"}
+{"unix": 1796079758.256847, "rx": "BEGIN,MEMORY"}
+{"unix": 1796079758.268496, "rx": "MEM_CONTEXT,cpufreq_mhz=240,display_tile_rows=16,display_tiles=2,display_tile_bytes=20480,radio=disabled,audio=disabled,network=disabled"}
+{"unix": 1796079758.2792797, "rx": "HEAP,default,caps=0x00001000,free=251088,largest=110580,min_free=167848,probe_bytes=65536,probe_ok=1,probe_dma=1,probe_external=0"}
+{"unix": 1796079758.2933478, "rx": "HEAP,internal-8bit,caps=0x00000804,free=251088,largest=110580,min_free=167848,probe_bytes=65536,probe_ok=1,probe_dma=1,probe_external=0"}
+{"unix": 1796079758.30242, "rx": "HEAP,internal-dma,caps=0x00000808,free=251088,largest=110580,min_free=167848,probe_bytes=65536,probe_ok=1,probe_dma=1,probe_external=0"}
+{"unix": 1796079758.3156607, "rx": "HEAP,8bit,caps=0x00000004,free=251088,largest=110580,min_free=167848,probe_bytes=65536,probe_ok=1,probe_dma=1,probe_external=0"}
+{"unix": 1796079758.3247526, "rx": "HEAP,dma,caps=0x00000008,free=251088,largest=110580,min_free=167848,probe_bytes=65536,probe_ok=1,probe_dma=1,probe_external=0"}
+{"unix": 1796079758.3365924, "rx": "HEAP,32bit,caps=0x00000002,free=318744,largest=110580,min_free=235468,probe_bytes=65536,probe_ok=1,probe_dma=1,probe_external=0"}
+{"unix": 1796079758.3457053, "rx": "HEAP,spiram-8bit,caps=0x00000404,free=0,largest=0,min_free=0,probe_bytes=0,probe_ok=0,probe_dma=0,probe_external=0"}
+{"unix": 1796079758.3711011, "rx": "FRAGMENT,cap=internal-8bit,block_bytes=512,requested_blocks=64,allocated_blocks=64,freed_blocks=32,before_free=251088,before_largest=110580,fragmented_free=234192,fragmented_largest=110580,probe_bytes=8192,probe_ok=1,restored_free=251088,restored_largest=110580"}
+{"unix": 1796079758.3711011, "rx": "HEAP_INTEGRITY,all=1"}
+{"unix": 1796079758.3726313, "rx": "END,MEMORY"}
+{"unix": 1796079758.3731391, "tx": "DEMO oil"}
+{"unix": 1796079758.3854308, "rx": "MASK_MEMORY,stage=allocated,layers=4,plane_bytes=9600,payload_bytes=38400,free=212624,largest=110580"}
+{"unix": 1796079758.5225194, "rx": "OK,DEMO,oil"}
+{"unix": 1796079803.652689, "tx": "STOP"}
+{"unix": 1796079803.7875657, "rx": "MASK_MEMORY,stage=released,layers=4,plane_bytes=9600,payload_bytes=0,free=251088,largest=110580"}
+{"unix": 1796079803.7892416, "rx": "OK,STOP,idle"}
+{"unix": 1796079803.7905128, "tx": "MEM"}
+{"unix": 1796079803.794511, "rx": "BEGIN,MEMORY"}
+{"unix": 1796079803.8058567, "rx": "MEM_CONTEXT,cpufreq_mhz=240,display_tile_rows=16,display_tiles=2,display_tile_bytes=20480,radio=disabled,audio=disabled,network=disabled"}
+{"unix": 1796079803.8166966, "rx": "HEAP,default,caps=0x00001000,free=251088,largest=110580,min_free=167848,probe_bytes=65536,probe_ok=1,probe_dma=1,probe_external=0"}
+{"unix": 1796079803.8307698, "rx": "HEAP,internal-8bit,caps=0x00000804,free=251088,largest=110580,min_free=167848,probe_bytes=65536,probe_ok=1,probe_dma=1,probe_external=0"}
+{"unix": 1796079803.8417299, "rx": "HEAP,internal-dma,caps=0x00000808,free=251088,largest=110580,min_free=167848,probe_bytes=65536,probe_ok=1,probe_dma=1,probe_external=0"}
+{"unix": 1796079803.85263, "rx": "HEAP,8bit,caps=0x00000004,free=251088,largest=110580,min_free=167848,probe_bytes=65536,probe_ok=1,probe_dma=1,probe_external=0"}
+{"unix": 1796079803.8646636, "rx": "HEAP,dma,caps=0x00000008,free=251088,largest=110580,min_free=167848,probe_bytes=65536,probe_ok=1,probe_dma=1,probe_external=0"}
+{"unix": 1796079803.8757074, "rx": "HEAP,32bit,caps=0x00000002,free=318744,largest=110580,min_free=235468,probe_bytes=65536,probe_ok=1,probe_dma=1,probe_external=0"}
+{"unix": 1796079803.8836365, "rx": "HEAP,spiram-8bit,caps=0x00000404,free=0,largest=0,min_free=0,probe_bytes=0,probe_ok=0,probe_dma=0,probe_external=0"}
+{"unix": 1796079803.9059787, "rx": "FRAGMENT,cap=internal-8bit,block_bytes=512,requested_blocks=64,allocated_blocks=64,freed_blocks=32,before_free=251088,before_largest=110580,fragmented_free=234192,fragmented_largest=110580,probe_bytes=8192,probe_ok=1,restored_free=251088,restored_largest=110580"}
+{"unix": 1796079803.9096384, "rx": "HEAP_INTEGRITY,all=1"}
+{"unix": 1796079803.9096384, "rx": "END,MEMORY"}
+{"unix": 1796079803.910652, "tx": "STOP"}
+{"unix": 1796079803.915184, "rx": "OK,STOP,idle"}

@@ -1,5 +1,27 @@
 # PHYSICAL-ENVELOPE-001 — Luna handover
 
+## Oil side mission continuation — 2026-11-30
+
+COM28 now runs the isolated oil audition image, source commit
+`1849515e88b6590e0f4641f05ca924766c6d9864`, image SHA-256
+`723dccc6b36bceb983beef74970de66074096606486424253baf98d67b25acf2`, runtime
+MD5 `3b5cbf22bd808d5dadca14e33efc8ef0`. The exact packages, source archive,
+hardware receipts, native/target comparisons and timings are in
+[OIL-FLOW-QUALIFICATION.md](OIL-FLOW-QUALIFICATION.md). `DEMO oil` retains the
+original appearance, frozen separately as
+[IRIDESCENT-BANDS-001](IRIDESCENT-BANDS-001.md). `DEMO oil2/3/4` select the three
+new CyberSand-style presets, all positively assessed by the owner on the panel.
+The final display is live broad-slick (`DEMO oil3`), with serial released after
+its passing 120.157-second monitored hold. The raw-evidence audit passes for
+11 complete captures bound to four archived images.
+
+Other agents should start at the compact
+[shader reference index](research/shader-reference/INDEX.md), including
+equations, source identifiers, coordinate/time units, numeric parameters,
+portable kernels and visual references. This branch is
+`lab/oilslick-physical-001`. Prior closeout records below apply to their own
+archived images, and do not describe the current oil image.
+
 ## Resume here
 
 Repository: https://github.com/techrote/CYD-VISI0NS

@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "source_digest": "d85669b61e50b9dd3f54a804fa9ff5f4e2d05078291530418f44326d48b5d5e2",
+  "firmware_sha256": "723dccc6b36bceb983beef74970de66074096606486424253baf98d67b25acf2",
+  "classification": "LCD GRAM vs native; optical motion judged by owner",
+  "different_pixels": 0,
+  "results": [
+    {
+      "scene": "oil2",
+      "preset": 0,
+      "pixels": 76800,
+      "different_pixels": 0,
+      "native_sha256": "5d566398ce91a99a7051fa53ef72adca67df223d00db9f923e38e7e29705e535",
+      "lcd_sha256": "5d566398ce91a99a7051fa53ef72adca67df223d00db9f923e38e7e29705e535",
+      "serial_sha256": "e21ba92763849b87067432b9aa646331223fdb86eddf9235f6fc1839810b6ac1"
+    },
+    {
+      "scene": "oil3",
+      "preset": 1,
+      "pixels": 76800,
+      "different_pixels": 0,
+      "native_sha256": "a7a9c55b8612b165acf689bbaa084ba3ef397bfa9d10853c6afaf87cb43a195c",
+      "lcd_sha256": "a7a9c55b8612b165acf689bbaa084ba3ef397bfa9d10853c6afaf87cb43a195c",
+      "serial_sha256": "88615d7990cfc962a91e3a5d009950169a2fe838e08d2cb24702803f0c65f45f"
+    },
+    {
+      "scene": "oil4",
+      "preset": 2,
+      "pixels": 76800,
+      "different_pixels": 0,
+      "native_sha256": "965deba20314320479cc5258a37199a2f2d6d2d96fa818b498174bd87d041aba",
+      "lcd_sha256": "965deba20314320479cc5258a37199a2f2d6d2d96fa818b498174bd87d041aba",
+      "serial_sha256": "abc82382040f1ae6d3f7104186b7afd5141aaf24595f569067e378723a0b39e4"
+    }
+  ]
+}

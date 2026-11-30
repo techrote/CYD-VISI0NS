@@ -10,7 +10,7 @@ from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[1]
 EFFECTS=('dual-field','masked-field','layered-four-layer','binary-argb1555',
-         'rgb222-half','rgba2222-four','rgb222-invert','mask-1','mask-2','mask-4','mask-8','oil')
+         'rgb222-half','rgba2222-four','rgb222-invert','mask-1','mask-2','mask-4','mask-8','oil','oil2','oil3','oil4')
 
 
 def decode(path,output):

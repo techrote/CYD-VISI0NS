@@ -1,0 +1,16 @@
+PASS,oil-operators,cases=1048576,colors=65536,mask_combinations=16,offset=3
+PASS,oil-invalid,offset_overflow=count_overflow=null_planes=invalid_layers=invalid_rectangles=noop
+PASS,oilslick,frame=0,layers=1,set_bits=3585,hash=000f1771,tiled=4:8:16_exact,oracle=exact,crops=exact
+PASS,oilslick,frame=0,layers=2,set_bits=7180,hash=7b377b2e,tiled=4:8:16_exact,oracle=exact,crops=exact
+PASS,oilslick,frame=0,layers=4,set_bits=16627,hash=f771c477,tiled=4:8:16_exact,oracle=exact,crops=exact
+PASS,oilslick,frame=1,layers=1,set_bits=3731,hash=51f43586,tiled=4:8:16_exact,oracle=exact,crops=exact
+PASS,oilslick,frame=1,layers=2,set_bits=7336,hash=14eb93c1,tiled=4:8:16_exact,oracle=exact,crops=exact
+PASS,oilslick,frame=1,layers=4,set_bits=17012,hash=c6140464,tiled=4:8:16_exact,oracle=exact,crops=exact
+PASS,oilslick,frame=17,layers=1,set_bits=3672,hash=4ca7c0d5,tiled=4:8:16_exact,oracle=exact,crops=exact
+PASS,oilslick,frame=17,layers=2,set_bits=7271,hash=ea5a3fa6,tiled=4:8:16_exact,oracle=exact,crops=exact
+PASS,oilslick,frame=17,layers=4,set_bits=16876,hash=a66edc37,tiled=4:8:16_exact,oracle=exact,crops=exact
+PASS,oilslick,frame=255,layers=1,set_bits=3605,hash=2a0e3b42,tiled=4:8:16_exact,oracle=exact,crops=exact
+PASS,oilslick,frame=255,layers=2,set_bits=7244,hash=2c8d0645,tiled=4:8:16_exact,oracle=exact,crops=exact
+PASS,oilslick,frame=255,layers=4,set_bits=16916,hash=ee4c746d,tiled=4:8:16_exact,oracle=exact,crops=exact
+PASS,oil-zero-masks,layers=1:2:4,full_frame=noop
+PASS,all-oil-checks

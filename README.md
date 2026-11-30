@@ -15,6 +15,13 @@ The sole primary objective is to push graphical generation on the inexpensive ES
 
 See [roadmap](docs/ROADMAP.md), [evidence and qualification contract](docs/QUALIFICATION.md), [contributor instructions](AGENTS.md) and [mission issues](https://github.com/techrote/CYD-VISI0NS/issues).
 
+For independent shader ports, start with the compact
+[shader reference cards](experiments/physical-envelope-001/research/shader-reference/INDEX.md).
+They retain the CyberSand oil equations, coordinate/time units, fixed-point
+implementation, source identifiers, and the separately preserved original
+iridescent-band specimen. Target results are in
+[oil flow qualification](experiments/physical-envelope-001/OIL-FLOW-QUALIFICATION.md).
+
 Develop competing rendering architectures and independent specimens before imposing a common graphics engine. Prefer compelling working visual results to infrastructure for its own sake.
 
 Research directions include plasma and interference, tunnel and polar mappings, cellular fields, reaction-diffusion, particles and attractors, temporal feedback, fluid-like advection, voxel landscapes, software 3D, spectral synthesis and layered visual instruments.
@@ -38,4 +45,7 @@ No mandatory dependency on these repositories is intended. Inspect licensing and
 
 ## Status
 
-Programme initialization only. Firmware, build qualification, performance and visual acceptance are not yet established in this repository. New implementation candidates remain Draft/HOLD until appropriate CI and owner evaluation. No automatic flashing or hardware configuration changes.
+Independent graphics laboratory specimens now include pinned firmware,
+physical measurements, preserved visual checkpoints and owner-reviewed oil
+auditions. Follow each specimen's source/image receipts and qualification
+limits. Integration candidates remain Draft/HOLD; no mainline merge is implied.
