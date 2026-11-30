@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ("firmware.bin", "firmware.elf", "partitions.bin", "bootloader.bin")
+FILES = ("firmware.bin", "firmware.elf", "partitions.bin", "bootloader.bin", "boot_app0.bin")
 
 def run(*command: str, cwd: Path = ROOT, **kwargs):
     return subprocess.run(command, cwd=cwd, check=True, **kwargs)

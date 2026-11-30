@@ -55,6 +55,9 @@ inline uint16_t scale565(uint16_t pixel, unsigned gain) {
 }
 uint16_t scale565Reference(uint16_t pixel, unsigned gain);
 uint16_t blend565(uint16_t a, uint16_t b, unsigned alpha);
+// Exact alternative for alpha [0,255]: simultaneous red/blue lane products
+// and bounded rounded division by 255, preserving the channel oracle.
+uint16_t blend565Packed(uint16_t a, uint16_t b, unsigned alpha);
 void decay565Reference(const uint16_t* input, uint16_t* output, size_t count, unsigned gain);
 void decay565Packed(const uint16_t* input, uint16_t* output, size_t count, unsigned gain);
 // Coordinates use Q8 pixels, clamped exterior; width and height > 0.

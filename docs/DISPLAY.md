@@ -45,6 +45,10 @@ The target validates four-byte alignment and DMA capability before taking a buff
 
 `NativeRows` uses one persistent thread and the same synchronous disjoint-range contract. It does not create a thread per strip or per frame. Native thread scheduling costs are not estimates of FreeRTOS scheduling costs.
 
+Both workers also implement [`ComputeExecutor`](../include/visions/compute.h). `forRows(rows, callback, context)` reuses the existing worker for an independent simulation kernel before rendering begins. A ready worker handles `[ceil(rows/2), rows)` while the caller handles `[0, ceil(rows/2))`; the call joins before returning and releases its context pointer. Zero rows or a null callback produce no work. An unavailable worker, or a one-row request, runs the complete nonempty range on the caller. The split arithmetic is tested through `UINT_MAX` without overflow. This adds no second worker task or worker stack; callbacks must read immutable source data and write disjoint output rows, and must not allocate, throw or recursively enter the executor.
+
+MORPHOGEN shares its chemical stencil rows and joins before each buffer swap. RETICULUM shares diffusion rows, then preserves sequential particle ordering. Simulation work and raster work are separate synchronous calls on the same worker. The independent `compute 0|1` experiment keeps simulation sharing disabled at startup; render sharing remains separately selectable. Neither native throughput nor source-level synchronization tests establish physical CYD performance or stack headroom.
+
 The optional service hook runs between blocks. It can poll and enqueue input or yield; it cannot apply parameter changes, modify the scene/palette, issue LCD commands, or enter a second frame. This keeps touchscreen acquisition serviced without changing a frame midway through transmission. Actual action application remains a frame-boundary operation.
 
 ## Timing semantics
@@ -72,9 +76,11 @@ The optional service hook runs between blocks. It can poll and enqueue input or 
 
 [`test_pipeline.cpp`](../tests/display/test_pipeline.cpp) verifies exact pixels across serial and parallel 1/4/7/8/16/32-row paths, non-divisible final strips, a true single-buffer row reference, delayed consumption at DMA completion, destructive sink byte swapping, guard words, exact dirty tiles, clipping including extreme signed coordinates, failure cleanup, recovery and in-frame reconfiguration rejection.
 
-[`test_allocations.cpp`](../tests/display/test_allocations.cpp) injects failure into native worker-state and thread-state creation, verifies recovery, and checks **zero C++ heap allocations across 200 parallel frames** after initialization. This claim covers project C++ allocation paths; it does not claim that an OS or third-party driver never allocates.
+[`test_allocations.cpp`](../tests/display/test_allocations.cpp) injects failure into native worker-state and thread-state creation, verifies fallback/recovery, and checks **zero C++ heap allocations across 200 alternating computation/raster cycles** after initialization. Each cycle includes zero/one/odd/large-range computation calls followed by a complete parallel frame. This claim covers project C++ allocation paths; it does not claim that an OS or third-party driver never allocates.
 
 The display suite passed GCC warning-clean native compilation, AddressSanitizer/UndefinedBehaviorSanitizer with leak detection disabled, and ThreadSanitizer. LeakSanitizer could not run under this local executor's ptrace environment; its failure is not a leak finding and is retained as an execution limitation. CI may run ordinary leak checking on its own supported host.
+
+The [shared-worker receipt](../tests/display/evidence/compute-shared-worker.json) additionally records exact-once row coverage, unchanged source arrays, output guards, synchronous completion, caller/worker ownership, render/compute alternation and teardown/restart under optimized, ASan/UBSan and TSan builds. The same range fixtures execute against both `NativeRows` and the actual `Esp32Rows` source with narrow FreeRTOS doubles. A classic Xtensa translation-unit build also passed; its stack-usage report covers individual compiled functions, not complete callback call chains or physical high-water marks.
 
 The independent [actual-scene integration test](../tests/display/test_scenes.cpp) additionally covers all 17 specimens and 51 presets, including overlays and unusual partial-block dimensions. Optimized, ASan/UBSan/float-cast-overflow and ThreadSanitizer runs each passed 1,122 exact full-mode frame comparisons, 1,224 state/arena purity checks and 51 failed-submission/reinitialization recoveries. The same runs add 639 exact source-owned damage presentations for KALEIDO, ATTRACTOR and ORGANISM, plus 550 exact presentations through the application's `PresentationDamage` policy: **2,311 exact frames per run in total**. Damage tests include palette/UI/lifecycle invalidation, paused unchanged frames and partially transferred failures whose attempted bounds must not be forgotten. [The scoped receipt](../tests/display/evidence/actual-scenes.json) pins source snapshots and detailed counts; future source edits require the relevant integration gate to run again.
 
@@ -133,11 +139,45 @@ The heavier field reconstruction and iterative workloads recover time from paral
 
 Build this additional executable from `tests/display/bench_scenes.cpp` linked with `visions_core`, then run `display_scene_benchmark --frames 35 --warmup 7`. Optional `--scene gate` limits the comparison to one scene's three presets. The raw CSV labels every observation `host-scene-memory-sink` and carries its simulation step, deterministic seed, pixel hash, memory accounting and exactness result.
 
+### Sharing simulation rows with the existing worker
+
+[`bench_compute.cpp`](../tests/display/bench_compute.cpp) compares serial updates with the same update distributed through `NativeRows`. It maintains two independent Apps at identical seeds, presets and parameter values, alternates which update runs first, and directly compares their used arena bytes and all 76,800 rendered pixels after each step. Rendering, comparisons, hashes and CSV output occur outside update timing. The [raw cohort](../tests/display/evidence/compute-benchmark.csv) and [source-pinned receipt](../tests/display/evidence/compute-benchmark.json) cover MORPHOGEN and RETICULUM, all three presets and parameter values 0, 0.5 and 1: **36 execution cases, 4,572 measured records and 2,286 exact measured frame pairs**, plus 576 exact warmup pairs.
+
+At default parameter values, the retained host medians are:
+
+| Scene / preset | Serial update | Shared-worker update |
+|---|---:|---:|
+| MORPHOGEN / 0 | 477.5 µs | 580.0 µs |
+| MORPHOGEN / 1 | 480.3 µs | 394.6 µs |
+| MORPHOGEN / 2 | 480.7 µs | 407.7 µs |
+| RETICULUM / 0 | 127.9 µs | 177.5 µs |
+| RETICULUM / 1 | 119.7 µs | 166.7 µs |
+| RETICULUM / 2 | 158.8 µs | 190.8 µs |
+
+This shared host shows both gains and regressions for MORPHOGEN; RETICULUM regresses in all nine parameter/preset cases. Four stencil barriers per MORPHOGEN update and RETICULUM's remaining sequential particle work limit the useful parallel portion. Scheduler contention is uncontrolled, and these results cannot predict FreeRTOS handoff costs or classic ESP32 throughput. Retain `compute 0` as the target default and compare matched physical update timings, tail observations, task occupancy and stack high-water marks before selecting any workload-specific default.
+
+Build `tests/display/bench_compute.cpp` against `visions_core`, then run `display_compute_benchmark --frames 127 --warmup 32`. It selects scenes advertising parallel-update support by default; `--scene ID` can include an unsupported scene as a control. Every CSV observation is labeled `host-shared-worker-update` and records whether the scene actually advertises that capability.
+
 ## Display-controller opportunities and boundaries
 
 The [ILI9341 manufacturer datasheet, hosted by Newhaven Display](https://support.newhavendisplay.com/hc/en-us/article_attachments/4414532271639), sections 7.6.2, 8.2.26, 8.2.30, 8.2.32 and 8.2.33, documents 16-bit RGB565 and 18-bit RGB666 serial pixels. RGB666 requires three transmitted bytes per pixel, increasing pixel traffic by 50%. There is no documented 8-bit palette or packed 12-bit serial mode. Idle mode's eight displayed colours do not create a three-bit wire format.
 
 Commands `0x33` and `0x37` define scrolling within the controller's native memory rows. That axis is not automatically landscape vertical: rotated use requires explicit coordinate/address mapping. A ring-buffer scroller could update only newly revealed strips, but arbitrary rotation/feedback cannot be replaced by controller scroll. No scroll mode or alternate pixel format is activated by this firmware. Their physical behaviour on the owner's CYD remains unmeasured. Window updates are already exercised through the normal RGB565 sink; timing benefits still need board measurement.
+
+### Retained byte-order experiment
+
+[`bench_byte_order.cpp`](../tests/display/bench_byte_order.cpp) compares the shared [`swapRgb565Scalar` and `swapRgb565Pairs` kernels](../src/display/byte_order.cpp). The actual display adapters call the scalar function; the packed implementation remains an experimental alternative. The packed version uses `memcpy` and checks alignment before supplying a compiler alignment assumption, preserving C++ aliasing rules. It handles odd tails and falls back to scalar conversion for a two-byte-offset buffer. Optimized native and ASan/UBSan qualification cover all 65,536 RGB565 code values, guard words, empty input and both alignments. The [receipt](../tests/display/evidence/byte-order.json) preserves compiler details and the [host CSV](../tests/display/evidence/byte-order-host.csv) retains the negative/neutral result: this native cohort shows no consistent packed-path speed advantage.
+
+The pinned classic Xtensa compiler emits six loop-body instructions per scalar pixel versus eight per packed pair, using aligned `L32I`/`S32I` transfers with no `memcpy` call. Those instruction counts exclude setup, tails and memory latency; they do not establish a cycle reduction or frame-rate improvement. The packed function occupies 126 bytes plus eight literal bytes in the shared translation unit, including its inlined scalar fallback, compared with 39 bytes for the scalar function. The default firmware retains scalar conversion pending a matched physical comparison.
+
+```sh
+g++ -std=c++17 -O2 -Wall -Wextra -Werror -Iinclude \
+  src/display/byte_order.cpp tests/display/bench_byte_order.cpp -o byte-order-bench
+./byte-order-bench --check
+./byte-order-bench
+```
+
+Compile `src/display/byte_order.cpp` with `-Iinclude` and the pinned Xtensa toolchain to inspect the same two functions without the native harness. Both are part of `visions_core` and the target source filter, so target-callable benchmark cases can exercise the actual production scalar implementation alongside the candidate. This experiment requires no S3 instructions or additional pixel storage. The actual ESP32 adapter source was requalified under optimized, address/undefined and thread sanitizer builds after this extraction; no sink selected the packed path.
 
 ## Provenance and remaining experiments
 

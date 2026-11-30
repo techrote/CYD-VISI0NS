@@ -1,13 +1,15 @@
 {
-  "utc": "2026-11-30T16:54:46.742584+00:00",
+  "utc": "2026-11-30T17:51:05.768858+00:00",
   "status": "PASS",
   "physical": "NOT-RUN",
   "linked_firmware": "qualified separately by principal/CI",
   "source_sha256": {
-    "src/display/esp32.cpp": "bc64f33cb2e5a488c431dc50fd77731a5402ffcbc89a8eb1d06ee3bfafd25ed5",
-    "include/visions/display/esp32.h": "d13772eb09832f10d834667fbc34c2a3ec403945b6b4180acef0bfe5818d81c0",
+    "src/display/esp32.cpp": "e8e91123d28ccaadc99278f3d0a66936ea855584f83db27aa3e247cbcdf7eba0",
+    "include/visions/display/esp32.h": "fd5b22dada00cd0314133c0a3b3a57276af23e0e39f8275195bb5ec01fcc199f",
     "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
-    "include/visions/scene.h": "ad216e45ec00db3ec7f9e0b93fef93128e0ba545aeba8efc094524cb137e8726"
+    "include/visions/scene.h": "fadd57f4d1bea70f2ef516ad45d172550b4fa2c9b660ee73c4176bfcc4ce880b",
+    "include/visions/display/byte_order.h": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5",
+    "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711"
   },
   "compiler": "Xtensa GCC 8.4.0+2021r2-patch5",
   "framework": "4.20017.260907+sha.dcc1105b",
@@ -15,6 +17,7 @@
   "command": [
     "/home/agent/.platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf-g++",
     "-std=gnu++17",
+    "-fstack-usage",
     "-O2",
     "-ffunction-sections",
     "-fdata-sections",
@@ -227,8 +230,8 @@
     "-c",
     "src/display/esp32.cpp",
     "-o",
-    "/tmp/visions-display-esp32-audit.o"
+    "/home/agent/visions-display-work/adapter-target.o"
   ],
-  "object_sha256": "05d943a948e6bb8b8d021f473c46602ae3eba79d0ca136db90fb518afa548f61",
+  "object_sha256": "87b8c96144fc79e9eb89fa48e3536ecaf849af5bd7015ef1d35d6e9f1f58b9ba",
   "scope": "Target translation-unit compilation"
 }

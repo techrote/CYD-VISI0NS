@@ -32,8 +32,22 @@ def elf_report(path: Path) -> dict:
     with path.open("rb") as stream:
         elf = ELFFile(stream)
         sections = {s.name: int(s["sh_size"]) for s in elf.iter_sections() if s["sh_flags"] & 2 and s["sh_size"]}
+        sampler={}
+        symbols=elf.get_section_by_name(".symtab")
+        expected={"_ZN7visions5board12_GLOBAL__N_14tickEj":"code","_ZN7visions5board12_GLOBAL__N_15tick0Ev":"code",
+                  "_ZN7visions5board12_GLOBAL__N_15tick1Ev":"code","xTaskGetCurrentTaskHandle":"code",
+                  "_ZN7visions5board12_GLOBAL__N_14idleE":"data","_ZN7visions5board12_GLOBAL__N_18countersE":"data"}
+        if symbols:
+            for symbol in symbols.iter_symbols():
+                if symbol.name not in expected:continue
+                section=elf.get_section(symbol["st_shndx"]).name
+                correct=section.startswith(".iram") if expected[symbol.name]=="code" else section.startswith(".dram")
+                sampler[symbol.name]={"section":section,"address":hex(symbol["st_value"]),"bytes":symbol["st_size"],"internal_memory":correct}
+        if set(sampler)!=set(expected) or not all(item["internal_memory"] for item in sampler.values()):
+            raise ValueError("Final ELF does not establish CPU sampler code/data in internal memory")
     return {"allocated_sections": sections,
             "static_dram_bytes": sum(sections.get(n, 0) for n in (".dram0.data", ".dram0.bss", ".noinit")),
+            "cpu_sampler_internal_memory": {"pass":True,"symbols":sampler},
             "dynamic_heap": "Runtime arena, DMA strips, driver and task allocations are additional; physical NOT-RUN."}
 
 def main() -> None:
@@ -83,7 +97,7 @@ def main() -> None:
     if args.firmware:
         firmware = out / "firmware"
         firmware.mkdir()
-        for name in ("firmware.bin", "firmware.elf", "partitions.bin", "bootloader.bin"):
+        for name in ("firmware.bin", "firmware.elf", "partitions.bin", "bootloader.bin", "boot_app0.bin"):
             path = args.firmware / name
             if not path.is_file(): raise SystemExit(f"Required build output missing: {path}")
             shutil.copy2(path, firmware / name)
@@ -102,6 +116,9 @@ def main() -> None:
                          "xtensa_gcc": "8.4.0+2021r2-patch5", "esptool_package": "2.41100.260830",
                          "LovyanGFX": "1.2.32", "XPT2046_Touchscreen": "d57f64c8b5f2bc5b8d10d121550806eeff7b06d9"},
         "resources": resources, "files": manifest_for(out)}
+    if args.firmware:
+        manifest["installation_images"]=[{"offset":offset,"file":"firmware/"+name} for offset,name in
+            ((0x1000,"bootloader.bin"),(0x8000,"partitions.bin"),(0xe000,"boot_app0.bin"),(0x10000,"firmware.bin"))]
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     verify(out, manifest)
     print(json.dumps({"package": str(out), "source": sha, "files": len(manifest["files"]), "source_dirty": dirty}))

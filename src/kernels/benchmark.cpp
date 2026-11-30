@@ -1,5 +1,6 @@
 #include "visions/kernels/benchmark.h"
 #include "visions/kernels/math.h"
+#include "visions/display/byte_order.h"
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -29,7 +30,7 @@ struct Workspace {
 enum Case { FloatOsc, LookupOsc, BranchlessOsc, UnrolledOsc, RotateOsc, DirectField, SeparableField,
             DiffuseReference, DiffuseRows, LifeReference, LifeRows, LifePacked,
             DecayReference, DecayLanes, ParticleAoS, ParticleSoA, IndexedExpand,
-            BilinearScalar, BilinearCached, CaseCount };
+            BilinearScalar, BilinearCached, SwapScalar, SwapPairs, BlendScalar, BlendLanes, CaseCount };
 struct Description { const char* id; const char* workload; const char* equivalence; unsigned units; };
 constexpr Description cases[CaseCount] = {
   {"oscillator_float", "320 pixel oscillator", "Q15 double oracle <=1.1 code", 320},
@@ -50,7 +51,11 @@ constexpr Description cases[CaseCount] = {
   {"particles_soa", "512 particle positions", "exact float output", Particles},
   {"indexed_expand", "320x8 indexed to RGB565", "exact palette mapping", Strip},
   {"reconstruct_bilinear_scalar", "81x61 to 320x8 intensity strip", "exact byte reconstruction", Strip},
-  {"reconstruct_bilinear_cached", "81x61 to 320x8 intensity strip", "exact byte reconstruction", Strip}
+  {"reconstruct_bilinear_cached", "81x61 to 320x8 intensity strip", "exact byte reconstruction", Strip},
+  {"rgb565_swap_scalar", "320x8 RGB565 swap; aligned4", "exact independent byte-order oracle", Strip},
+  {"rgb565_swap_pairs", "320x8 RGB565 swap; aligned4", "exact independent byte-order oracle", Strip},
+  {"rgb565_blend_scalar", "320x8 RGB565/indexed crossfade", "exact channel-rounded alpha91", Strip},
+  {"rgb565_blend_lanes", "320x8 RGB565/indexed crossfade", "exact channel-rounded alpha91", Strip}
 };
 constexpr uint32_t Phase = 0x59a3d0c1u, Step = 43813331u;
 void oscillatorFloat(int16_t* output) {
@@ -96,6 +101,10 @@ void resetParticles(Workspace& w) {
     w.particles[i] = {w.x[i], w.y[i], w.vx[i], w.vy[i]};
   }
 }
+void resetIteration(Workspace& w, Case which) {
+  if (which == ParticleAoS || which == ParticleSoA) resetParticles(w);
+  if (which == SwapScalar || which == SwapPairs) std::memcpy(w.next_colors, w.colors, Strip * sizeof(uint16_t));
+}
 void execute(Workspace& w, Case which) {
   switch (which) {
     case FloatOsc: oscillatorFloat(w.oscillator); break;
@@ -124,6 +133,14 @@ void execute(Workspace& w, Case which) {
         Bilinear8Row row(w.in, 81, 61, (y + 80) * 64);
         for (int x = 0; x < 320; ++x) w.out[y * 320 + x] = row.sample(x * 64);
       }
+      break;
+    case SwapScalar: display::swapRgb565Scalar(w.next_colors, Strip); break;
+    case SwapPairs: display::swapRgb565Pairs(w.next_colors, Strip); break;
+    case BlendScalar:
+      for (int i = 0; i < Strip; ++i) w.next_colors[i] = blend565(w.colors[i], w.palette[w.in[i]], 91);
+      break;
+    case BlendLanes:
+      for (int i = 0; i < Strip; ++i) w.next_colors[i] = blend565Packed(w.colors[i], w.palette[w.in[i]], 91);
       break;
     default: break;
   }
@@ -191,6 +208,22 @@ bool runBenchmark(Arena& arena, const BenchmarkCallbacks& cb, unsigned repetitio
   const uint64_t reconstruction_hash = outputHash(w, BilinearScalar);
   execute(w, BilinearCached);
   gate("matched_bilinear_reconstruction", reconstruction_hash == outputHash(w, BilinearCached), reconstruction_hash != outputHash(w, BilinearCached), 0);
+  seedInput(w, SwapScalar); resetIteration(w, SwapScalar); execute(w, SwapScalar);
+  bool swap_oracle = true;
+  for (int i = 0; i < Strip; ++i)
+    swap_oracle &= w.next_colors[i] == static_cast<uint16_t>((w.colors[i] >> 8) | (w.colors[i] << 8));
+  const uint64_t swap_hash = outputHash(w, SwapScalar);
+  resetIteration(w, SwapPairs); execute(w, SwapPairs);
+  for (int i = 0; i < Strip; ++i)
+    swap_oracle &= w.next_colors[i] == static_cast<uint16_t>((w.colors[i] >> 8) | (w.colors[i] << 8));
+  const bool swaps_equal = swap_oracle && swap_hash == outputHash(w, SwapPairs);
+  gate("matched_rgb565_swap", swaps_equal, !swaps_equal, 0);
+  seedInput(w, BlendScalar); execute(w, BlendScalar);
+  const uint64_t blend_hash = outputHash(w, BlendScalar);
+  execute(w, BlendLanes);
+  bool blend_exact = blend_hash == outputHash(w, BlendLanes);
+  for (int i = 0; i < Strip; ++i) blend_exact &= w.next_colors[i] == blend565(w.colors[i], w.palette[w.in[i]], 91);
+  gate("matched_rgb565_blend", blend_exact, !blend_exact, 0);
   if (!valid) return false;
   repetitions = std::max(3u, std::min(101u, repetitions));
   uint64_t raw[101] = {}, sorted[101] = {};
@@ -198,13 +231,13 @@ bool runBenchmark(Arena& arena, const BenchmarkCallbacks& cb, unsigned repetitio
     const Case which = static_cast<Case>(id);
     seedInput(w, which);
     for (unsigned warm = 0; warm < 4; ++warm) {
-      if (which == ParticleAoS || which == ParticleSoA) resetParticles(w);
+      resetIteration(w, which);
       execute(w, which);
       if (cb.yield) cb.yield(cb.context);
     }
     uint64_t hash = 0;
     for (unsigned repetition = 0; repetition < repetitions; ++repetition) {
-      if (which == ParticleAoS || which == ParticleSoA) resetParticles(w);
+      resetIteration(w, which);
       const uint64_t begin = cb.now_ns(cb.context);
       execute(w, which);
       const uint64_t end = cb.now_ns(cb.context);

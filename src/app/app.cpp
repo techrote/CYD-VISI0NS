@@ -64,6 +64,7 @@ void App::step() {
   FrameContext f;
   f.frame=frame_; f.time_ms=static_cast<uint32_t>((static_cast<uint64_t>(frame_)*1000u)/60u);
   f.dt=1.0f/60.0f; f.params=params_;
+  f.compute=compute_;
   scene_->update(f); ++frame_;
 }
 void App::input(const InputSample& s) {

@@ -20,8 +20,26 @@ struct WindowState {
   const std::string* smoke_capture=nullptr;
   unsigned timer_count=0,paints=0;
   bool gdi_ok=true,interaction_ok=true;
+  bool fullscreen=false;
+  WINDOWPLACEMENT placement{sizeof(WINDOWPLACEMENT)};
   int exit_code=0;
 };
+void toggleFullscreen(HWND hwnd,WindowState& state) {
+  if(!state.fullscreen) {
+    MONITORINFO monitor{sizeof(MONITORINFO)};
+    if(!GetWindowPlacement(hwnd,&state.placement)||!GetMonitorInfo(MonitorFromWindow(hwnd,MONITOR_DEFAULTTONEAREST),&monitor))return;
+    SetWindowLongPtr(hwnd,GWL_STYLE,GetWindowLongPtr(hwnd,GWL_STYLE)&~WS_OVERLAPPEDWINDOW);
+    SetWindowPos(hwnd,nullptr,monitor.rcMonitor.left,monitor.rcMonitor.top,
+      monitor.rcMonitor.right-monitor.rcMonitor.left,monitor.rcMonitor.bottom-monitor.rcMonitor.top,
+      SWP_NOZORDER|SWP_NOOWNERZORDER|SWP_FRAMECHANGED);
+    state.fullscreen=true;
+  }else{
+    SetWindowLongPtr(hwnd,GWL_STYLE,GetWindowLongPtr(hwnd,GWL_STYLE)|WS_OVERLAPPEDWINDOW);
+    SetWindowPlacement(hwnd,&state.placement);
+    SetWindowPos(hwnd,nullptr,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE|SWP_NOZORDER|SWP_NOOWNERZORDER|SWP_FRAMECHANGED);
+    state.fullscreen=false;
+  }
+}
 bool captureClient(HWND hwnd,WindowState& state) {
   RECT client;GetClientRect(hwnd,&client);
   const int width=client.right,height=client.bottom;
@@ -122,7 +140,8 @@ LRESULT CALLBACK proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp) {
       case 'C':s->app.action(Action::Palette);break;
       case 'R':s->app.action(Action::Reset);break;
       case 'H':s->app.action(Action::Hud);break;
-      case 'S':try {writePPM("visions-screenshot.ppm",s->pixels.data());}catch(const std::exception& e){MessageBoxA(hwnd,e.what(),"Screenshot",MB_ICONERROR);}break;
+      case 'S':try {render(s->app,s->pixels.data());writeBMP("visions-screenshot.bmp",s->pixels.data());}catch(const std::exception& e){MessageBoxA(hwnd,e.what(),"Screenshot",MB_ICONERROR);}break;
+      case VK_F11:toggleFullscreen(hwnd,*s);break;
       case VK_ESCAPE:DestroyWindow(hwnd);break;
     }
     return 0;
@@ -153,7 +172,7 @@ LRESULT CALLBACK proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp) {
     SetTextColor(dc,RGB(156,176,190));char param[256];const auto p=s->app.parameters();
     std::snprintf(param,sizeof(param),"%s %.2f    %s %.2f    |    320 x 240 RGB565    |    Native preview, physical performance NOT-RUN",s->app.scene()->info().param_x,p.x,s->app.scene()->info().param_y,p.y);
     TextOutA(dc,16,34,param,static_cast<int>(std::strlen(param)));
-    const char* keys="LEFT/RIGHT Scene     P Preset     C Palette     SPACE Pause     R Reset     H Controls     S Screenshot";
+    const char* keys="LEFT/RIGHT Scene    P Preset    C Palette    SPACE Pause    R Reset    H Controls    S Screenshot    F11 Fullscreen";
     TextOutA(dc,16,client.bottom-43,keys,static_cast<int>(std::strlen(keys)));
     const char* mouse="Drag in the image to shape both parameters. Click for the CYD controls. Hold to pause.";
     TextOutA(dc,16,client.bottom-23,mouse,static_cast<int>(std::strlen(mouse)));
@@ -171,6 +190,13 @@ int window(App& app,const std::string& smoke_capture) {
   WindowState state{app};render(app,state.pixels.data());
   RECT bounds{0,0,1000,880};
   if(!smoke_capture.empty()){state.smoke_capture=&smoke_capture;state.exit_code=1;bounds={0,0,352,360};AdjustWindowRect(&bounds,WS_OVERLAPPEDWINDOW,FALSE);}
+  else {
+    RECT work{};
+    if(SystemParametersInfo(SPI_GETWORKAREA,0,&work,0)){
+      bounds.right=std::min<LONG>(bounds.right,std::max<LONG>(352,work.right-work.left-48));
+      bounds.bottom=std::min<LONG>(bounds.bottom,std::max<LONG>(360,work.bottom-work.top-48));
+    }
+  }
   HWND hwnd=CreateWindowA(wc.lpszClassName,"CYD-VISI0NS | Visual laboratory",WS_OVERLAPPEDWINDOW,CW_USEDEFAULT,CW_USEDEFAULT,bounds.right-bounds.left,bounds.bottom-bounds.top,nullptr,nullptr,instance,&state);
   if(!hwnd)throw std::runtime_error("Cannot create preview window");
   ShowWindow(hwnd,SW_SHOW);MSG msg;

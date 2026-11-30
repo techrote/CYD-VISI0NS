@@ -10,7 +10,7 @@ simulation grid, working precision and raster strategy remain its own choice.
 
 - **Catalogue and budgets** — Exact admitted state, deterministic seeds and the three presets for each engine.
 - **Controls and rendering models** — What both parameters change and where each engine spends its work.
-- **Numerical and visual qualification** — Replay, arbitrary span partitions, packed-state oracles and approximation limits.
+- **Numerical and visual qualification** — Replay, span equivalence, row partitioning, long-horizon morphology and measured raster alternatives.
 - **Refinement and negative findings** — Concrete problems found in initial images and the changes made in response.
 - **Source lineage** — The inspected donor revisions, licensing decisions and conceptual inheritance.
 - **Next experiments** — Follow-up work justified by the implementations and their remaining limits.
@@ -21,7 +21,7 @@ These are exact live Arena allocations for aligned storage. A single engine is
 resident on the embedded target. The application, scene object, display strips,
 driver, stacks and reserved unused Arena capacity are separate costs. The
 largest population allocation is **84,672 bytes**, used by MORPHOGEN’s four
-112×84 Q12 planes and one byte appearance plane. RETICULUM fits below that
+112×84 Q15 planes and one byte appearance plane. RETICULUM fits below that
 existing ceiling at 53,088 bytes. Every population scene object
 contains only small scalar state and pointers; large arrays live in the Arena.
 
@@ -33,7 +33,7 @@ contains only small scalar state and pointers; large arrays live in the Arena.
 | GLYPHFALL | 40 independently seeded lanes, 16 bytes each | 640 | `0x474c5950` | Rain script; Ascending cipher; Counterflow |
 | ATTRACTOR | 160×120 unsigned 16-bit exposure plus 8-bit tone-map cache | 57,600 | `0x41545452` | Silk butterfly; Cinder knot; Magnetic veil |
 | FLOWFIELD | 160×120 byte history; 768 X/Y/age particles; 40×30 signed byte velocity pairs | 25,440 | `0x464c4f57` | Vortex lattice; Twin eddies; Braided current |
-| MORPHOGEN | Four 112×84 unsigned Q12 concentration planes and one byte appearance plane | 84,672 | `0x4d4f5250` | Coral labyrinth; Mitosis; Fingerprint |
+| MORPHOGEN | Four 112×84 unsigned Q15 concentration planes and one byte appearance plane | 84,672 | `0x4d4f5250` | Coral labyrinth; Mitosis; Fingerprint |
 | EXCITABLE | Two 160×120 packed two-bit cell planes plus byte appearance history | 28,800 | `0x45584349` | Spiral tissue; Neural sparks; Wave collisions |
 | ORGANISM | 160×120 one-bit occupancy; byte colour history; 450 four-byte walkers | 23,400 | `0x4f524741` | Coral colony; Root network; Electrode garden |
 | FEEDBACK | Two 160×120 RGB565 colour histories | 76,800 | `0x46454544` | Prism bloom; Orbit echoes; Pixel turbine |
@@ -119,10 +119,12 @@ bounds must be united, with full refresh after palette or lifecycle changes.
 ### GLYPHFALL — generated symbolic streams
 
 Forty lanes retain independent position, direction, speed, length and glyph
-seed. Glyph strokes are generated from deterministic integer hashes. The
+seed. Twenty double-size foreground streams sit over twenty finer background
+streams, improving readability while preserving independently moving detail. Glyph strokes are generated from deterministic integer hashes. The
 characters are original procedural marks; no font or donor glyph asset is
-included. Cells remain stable within a lane's traversal cycle, and the bright
-head advances continuously at a subpixel position.
+included. Cells remain stable within a lane's traversal cycle, and each bright
+head advances at a subpixel logical position. Trail extents remain in output
+pixels so a lane fully leaves the image before its seed changes on wrap.
 
 X changes velocity; Y lengthens the visible trail. Rain script falls,
 Ascending cipher rises, and Counterflow alternates directions. Verdant and
@@ -163,14 +165,33 @@ with moving crossflow. These are prescribed artistic vector fields, not a
 fluid-dynamics solver. They inherit the visual interest in fine streamlines
 from Xenovection's Vortex atlas without importing its engine or data model.
 
-### MORPHOGEN — Q12 reaction-diffusion
+### MORPHOGEN — Q15 reaction-diffusion
 
 Two concentrations evolve on a periodic 112×84 grid according to Gray–Scott
-reaction-diffusion. The implementation retains an explicit reusable step
-function in `include/visions/population/reaction_diffusion.h`. Its nine-point
-Laplacian uses cardinal weight 4, diagonal weight 1 and centre weight -20,
-divided by 20. Concentrations lie in [0,4096]; signed integer divisions truncate
-toward zero. The reaction uses `(u*v/4096)*v/4096`, with explicit final clamping.
+reaction-diffusion. The selected engine uses unsigned Q15 concentrations in
+[0,32768], with Q12 feed/kill coefficients. The nine-point Laplacian uses
+cardinal weight 4, diagonal weight 1 and centre weight -20, divided by 20.
+Each arithmetic division rounds to nearest, with signed ties away from zero.
+The staged reaction is `round(round(u*v/32768)*v/32768)`, and concentrations
+are clamped explicitly. Every intermediate fits signed 32-bit arithmetic in
+the documented input range; this path requires neither 64-bit products nor
+S3 SIMD instructions.
+
+The original Q12 truncating kernel and a Q15 truncating alternative remain
+available in `include/visions/population/reaction_diffusion.h`. Q15 uses the
+same 16-bit concentration containers as Q12, so this precision improvement
+adds no Arena storage. The shared deterministic seed generator allows matched
+comparison against independent float and double-precision implementations.
+
+A second complete Scene implementation, `makeMorphogenFloat()`, retains the
+rolling-row FP32 alternative. Two float concentration planes use 75,264 bytes.
+Its 9,408-byte derived appearance block doubles as six temporary float rows
+during chemistry, then is fully rebuilt before rendering. The total is the
+same **84,672 bytes** as Q15. Every scratch element is written before use;
+simulation and rendering remain separate lifecycle phases. This is an
+alternative numerical implementation of the same specimen, not an additional
+artistic preset. Its sequential in-place row dependencies intentionally keep
+this alternative on one compute core.
 
 The reference API defaults to `Du=1`, `Dv=0.5`. The visual presets use `Du=0.5`,
 `Dv=0.25`, or `Du=0.375`, `Dv=0.1875`, to retain finer structures. Four chemical
@@ -178,10 +199,25 @@ microsteps run per application update. Exact rational 7/20 coordinates reconstru
 the simulation at 320×240. The appearance uses concentration and a small
 directional slope term; it never writes display values back into chemistry.
 
+The selected Q15 update can share the existing render worker. Each chemical
+microstep dispatches immutable old concentrations and disjoint destination rows
+through `ComputeExecutor::forRows`. Return is a barrier before pointer exchange;
+four microsteps therefore have four explicit barriers. Appearance generation
+follows all four. Initialisation stays serial. A null executor runs the same
+row kernel over the complete domain. No extra task, Arena plane or queue is
+introduced by the scene.
+
+Rendering uses two local rolling interpolation cursors. Exact vertical terms
+are reused until the 7/20 coordinate crosses a source column, and a two-pixel
+look-ahead reuses the current row for relief shading. The final rounding and
+RGB565 colour remain identical to the retained three-sample reference renderer.
+These cursors live on the calling stack; render calls share no mutable cache.
+
 X offsets the feed coefficient; Y offsets the kill coefficient. Coral labyrinth
 starts with many chemical nuclei and develops connected fronts. Mitosis retains
-splitting spots. Fingerprint starts with broad curved concentration bands and
-can settle into a stable chemical pattern. Extreme feed/kill choices may
+splitting spots. Fingerprint starts with broad curved concentration bands that reorganise
+into connected curved fronts. Depending on controls, chemistry may eventually
+settle into a stable pattern. Extreme feed/kill choices may
 extinguish the reaction; reset restores the selected preset. Mineral, Orchid
 and Verdant give useful material-like appearances.
 
@@ -286,6 +322,12 @@ It does not claim biological fidelity, optimal transport networks, or numerical
 equivalence to the paper's simulator. The fixed particle budget, Q8 positions,
 byte trails and immutable sensing phase are deliberate embedded choices.
 
+RETICULUM can also dispatch its independent diffusion rows through the same
+compute executor. Completion is a barrier before the existing ordered particle
+loop deposits into the destination field. Particle ordering, RNG consumption
+and occupancy updates remain unchanged, so the serial and partitioned paths
+produce identical state and pixels without another field allocation.
+
 ## Numerical and visual qualification
 
 `tests/population/test_population.cpp` qualifies all 36 presets using their
@@ -293,8 +335,15 @@ declared Arena budget, zero/half/one-byte-short admission failures, fixed-seed r
 exact frame/state hashes, temporal change, all four parameter corners and
 arbitrary output span partitions with guard words. Rendering in reverse row
 order leaves the state hash unchanged. An independent packed/byte cellular
-oracle, independent trail-diffusion oracle and Q12 concentration-bound tests
+oracle, independent trail-diffusion oracle, Q12 bounds and independent int64
+Q15 rounding/truncation oracles
 complement the full-engine checks.
+The retained FP32 MORPHOGEN Scene has the same admission, replay, parameter and
+span checks for its three presets. These three numerical variants do not raise
+the twelve-engine/thirty-six-preset population count. Independent reverse and
+irregular row partitions cover both parallel-capable scenes; reverse single-row
+kernel dispatch also checks the raw chemistry and diffusion contracts. The
+integrated compute suite additionally exercises the actual shared worker.
 The kernels suite adds an independent 64-bit integer stencil oracle for
 Gray–Scott and a double-precision numerical comparison, including the diffusion
 coefficients used by these visual presets. These are separate from the population
@@ -307,6 +356,80 @@ host comparison found a maximum absolute error of **3.64609 Q15 units** against
 double-precision sine. The asserted local tolerance is four units. This is a
 scalar-function bound; evolving nonlinear systems require their own longer-run
 comparisons.
+
+### Precision and long-horizon morphology
+
+`population_morphology` advances matched 112×84 concentration fields with seed
+`0x4d4f5250`, the actual three preset coefficients, 180 initial microsteps and
+four microsteps per application update. The independent literal FP32 and double
+stencils provide reference trajectories. Q12 truncation, Q15 truncation, Q15
+nearest rounding and rolling-row FP32 remain separately executable. At selected
+times, the selected Q15 and rolling FP32 states and complete raster images are
+checked against their actual Scene implementations, including FP32 scratch reuse.
+
+At 1,200 application updates, or 4,980 total microsteps, the recorded normalized
+RMS error across both concentrations was:
+
+| Preset | Q12 truncation | Q15 truncation | Q15 nearest | Rolling FP32 |
+|---|---:|---:|---:|---:|
+| Coral labyrinth | 0.147633 | 0.048802 | 0.018446 | 0.000004657 |
+| Mitosis | 0.200337 | 0.154180 | 0.008854 | 0.000011169 |
+| Fingerprint | 0.155783 | 0.034827 | 0.021407 | 0.000005473 |
+
+The rounded Q15 fields had the same periodic four-neighbour component counts
+at `V > 0.1` as double for these final snapshots: 6, 61 and 1. Rolling FP32 also
+matched those counts and the active-cell counts. These are fixed-cohort results,
+not an equivalence guarantee for arbitrary parameters, seeds or durations.
+The one-step rolling FP32 oracle has a separate absolute concentration error
+gate of `1e-6`; the local observed maximum was `1.47574e-7` across random fields,
+four diffusion coefficients and grids including degenerate dimensions.
+
+The [compact comparison receipt](../tests/population/evidence/morphology-comparison.json)
+and [1,200-update contact sheet](../tests/population/evidence/morphology-1200.png)
+retain the findings. Generate the complete offline study, including 135 exact
+PNG captures, raw JSONL metrics, image hashes and a time-selector gallery:
+
+```sh
+python tests/population/render_comparison.py --exe build/population_morphology --out artifacts/morphology
+```
+
+Use `build/Release/population_morphology.exe` with a Visual Studio build. The
+script retains 0, 60, 180, 600 and 1,200-update snapshots for all three presets.
+Its temporary PPM files are removed after lossless conversion; final PNG pixels
+are the renderer's real output. Host kernel durations in the JSONL files are
+diagnostic and do not establish a physical target ranking.
+
+### Exact rolling reconstruction
+
+`morphogen_raster.cpp` keeps both `morphogenRasterReference` and the selected
+`morphogenRasterRolling`. The focused suite checks **4,392,096** partitioned and
+boundary pixels across constant, checker, ramp, impulse and seeded random
+fields with eight palettes. Every row, every possible boundary-span start,
+one-pixel tails and zero-length spans are included. Source hashes and output
+guards stay unchanged. Full-engine and independent morphology-lab frame checks
+add representative evolving inputs.
+
+The retained `tests/population/benchmark_raster.cpp` compares identical images
+at span widths 1, 8, 16, 64 and 320. Nine timing groups each render twelve frames,
+alternating which implementation runs first. The checked-in
+[host raster receipt](../tests/population/evidence/raster-benchmark.jsonl)
+records all groups' minimum, median and maximum frame means. Full-row medians
+in this run were:
+
+| Preset | Reference µs/frame | Rolling µs/frame | Observed host ratio |
+|---|---:|---:|---:|
+| Coral labyrinth | 2,299.73 | 715.47 | 3.21× |
+| Mitosis | 2,107.74 | 681.43 | 3.09× |
+| Fingerprint | 2,241.06 | 737.02 | 3.04× |
+
+These measure native wall time for CPU reconstruction on a shared Linux host,
+with no LCD transfer. The implementation uses no additional Arena storage or
+allocation. Classic Xtensa GCC 8.4.0 compile-only `-O2 -fstack-usage` reports
+128 bytes for the rolling function's own frame, compared with 48 for the
+reference; the non-inlined appearance helper reports another 32 bytes. These
+are compiler static frame reports, not measured task stack high-water marks.
+Complete target stack/timing still needs physical evaluation; the host ratio
+is not a predicted LCD FPS increase.
 
 The host qualification uses GCC 14.2.0 on Linux. The population suite
 passed AddressSanitizer and UndefinedBehaviorSanitizer with leak detection
@@ -333,7 +456,8 @@ remain the authority for the complete packaged firmware revision.
 
 Native images and sequences are generated by the integrated `visions render`
 and `visions sequence` commands. The focused population executable also accepts
-`--gallery EXISTING_DIRECTORY` to emit all 36 reference PPM images after 180
+`--gallery EXISTING_DIRECTORY` to emit all 36 preset PPM images and the three
+FP32 numerical variants after 180
 application updates. The evaluator's shared gallery provides portable PNG/GIF
 views. Images show renderer output, rather than a photograph or display capture.
 Longer inspected host snapshots at 0, 600 and 1,200 application updates cover all
@@ -365,6 +489,12 @@ The gallery review produced concrete implementation changes:
   away during initialisation. Wider nuclei, a 112×84 grid, finer diffusion
   coefficients and separate preset chemistry now retain coherent patterns.
   The rejected seed design is recorded in the implementation comments.
+- **False chemical stillness:** the low-depth Q12 Fingerprint field stopped
+  reorganising while matched floating-point fields continued evolving. Merely
+  describing this as a stable pattern would conceal quantization damage. Q15
+  nearest rounding substantially improves the measured trajectories with the
+  same concentration storage. FP32 rolling chemistry remains a complete
+  same-budget alternative for physical comparison.
 - **Artificial growth boundary:** a capped square walker-launch region could
   imprint a rectangular rim. Circular launching and a transition to distributed
   supply remove that imposed square. The finite field and eventual growth cap
@@ -423,9 +553,10 @@ implementation and resulting images were written and generated for CYD-VISI0NS.
 4. Compare low-memory geometric KALEIDO with an indexed antialiased raster
    alternative. The direct command renderer saves substantial SRAM; its row
    intersections create a different CPU tradeoff.
-5. Study higher-precision or residual-carry reaction arithmetic only with a
-   matched spatial-resolution/quality budget. Current Q12 stable patterns and
-   extinction thresholds need visual as well as scalar numerical comparison.
+5. Compare rounded Q15 with rolling FP32 on the classic target at the same
+   84,672-byte Arena budget, including shared-core Q15, scene transitions and
+   longer motion capture. The native numerical comparison motivates this
+   experiment but does not choose the fastest physical implementation.
 6. Extend ORGANISM with finite nutrient replenishment, pruning or interacting
    colonies after physical performance is known. Its bounded occupancy and
    explicit supply mechanism already provide a concrete foundation.

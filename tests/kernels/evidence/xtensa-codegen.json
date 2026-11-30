@@ -3,22 +3,38 @@
   "physical_timing": "NOT-RUN",
   "compiler": "xtensa-esp32-elf-g++ (crosstool-NG esp-2021r2-patch5) 8.4.0",
   "compiler_executable_sha256": "09c78617c491db104b7d1bcec3f4f3ea2f97fba8a6f409a181bc74573f652ce2",
-  "command": [
-    "xtensa-esp32-elf-g++",
-    "-std=gnu++17",
-    "-O2",
-    "-fno-fast-math",
-    "-ffp-contract=off",
-    "-fverbose-asm",
-    "-Iinclude",
-    "-S",
-    "src/kernels/math.cpp",
-    "-o",
-    "math.s"
+  "commands": [
+    [
+      "xtensa-esp32-elf-g++",
+      "-std=gnu++17",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fverbose-asm",
+      "-Iinclude",
+      "-S",
+      "src/kernels/math.cpp",
+      "-o",
+      "math.s"
+    ],
+    [
+      "xtensa-esp32-elf-g++",
+      "-std=gnu++17",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fverbose-asm",
+      "-Iinclude",
+      "-S",
+      "tests/kernels/codegen_probes.cpp",
+      "-o",
+      "codegen_probes.s"
+    ]
   ],
   "source_sha256": {
-    "src/kernels/math.cpp": "24a6399d1e2b4b6425b0e07ef05d49ef7639aefcf50e1e07f44b40eef6eb63d7",
-    "include/visions/kernels/math.h": "18231eb12b990bb47e34cb2cb510de389864b0f39b2d1717d8a82a8c4723c2a6",
+    "src/kernels/math.cpp": "3f186687fd4a6123eea3623257d91a3a26d42cb12b8340a48c1f8e1adef7026a",
+    "tests/kernels/codegen_probes.cpp": "f830ee9b7ff90aa2b3f3924753548c06c299974a06ee3752fcd86bb4578db2cd",
+    "include/visions/kernels/math.h": "a5ac32d2c6f583aa5d15c968aa80c87a19c02fd5e55a78f78502079984b28e5e",
     "src/kernels/sine_table.cpp": "787ae41b86d4de43ee8c25121eb08c1c5f2b5e5ce2bb217f5ff171df373cceb9"
   },
   "assembly_note": "Temporary verbose assembly includes installation-dependent paths; reproduce using the recorded command.",
@@ -147,6 +163,50 @@
       "scope": "entire emitted function including branches, tails, entry and return; not cycles"
     },
     {
+      "name": "blend565",
+      "symbol": "_ZN7visions7kernels8blend565Ettj",
+      "static_function_instruction_count": 36,
+      "mnemonics": {
+        "add.n": 3,
+        "addi": 3,
+        "entry": 1,
+        "extui": 7,
+        "l32r": 1,
+        "movi": 1,
+        "mull": 6,
+        "muluh": 3,
+        "or": 2,
+        "retw.n": 1,
+        "slli": 2,
+        "srai": 2,
+        "srli": 3,
+        "sub": 1
+      },
+      "calls": [],
+      "scope": "entire emitted function including branches, tails, entry and return; not cycles"
+    },
+    {
+      "name": "blend565Packed",
+      "symbol": "_ZN7visions7kernels14blend565PackedEttj",
+      "static_function_instruction_count": 42,
+      "mnemonics": {
+        "add.n": 6,
+        "and": 4,
+        "entry": 1,
+        "extui": 8,
+        "l32r": 3,
+        "movi": 3,
+        "mull": 4,
+        "or": 4,
+        "retw.n": 1,
+        "slli": 3,
+        "srli": 4,
+        "sub": 1
+      },
+      "calls": [],
+      "scope": "entire emitted function including branches, tails, entry and return; not cycles"
+    },
+    {
       "name": "decay565Reference",
       "symbol": "_ZN7visions7kernels17decay565ReferenceEPKtPtjj",
       "static_function_instruction_count": 25,
@@ -270,13 +330,60 @@
       },
       "calls": [],
       "scope": "entire emitted function including branches, tails, entry and return; not cycles"
+    },
+    {
+      "name": "visions_probe_bilinear_scalar",
+      "symbol": "visions_probe_bilinear_scalar",
+      "static_function_instruction_count": 16,
+      "mnemonics": {
+        "addi": 1,
+        "addi.n": 1,
+        "bne": 1,
+        "call8": 1,
+        "entry": 1,
+        "l32r": 1,
+        "mov.n": 4,
+        "movi.n": 3,
+        "retw.n": 1,
+        "s8i": 1,
+        "slli": 1
+      },
+      "calls": [
+        "_ZN7visions7kernels9bilinear8EPKhiiii"
+      ],
+      "scope": "entire emitted function including branches, tails, entry and return; not cycles"
+    },
+    {
+      "name": "visions_probe_bilinear_cached",
+      "symbol": "visions_probe_bilinear_cached",
+      "static_function_instruction_count": 85,
+      "mnemonics": {
+        "add.n": 14,
+        "addi": 3,
+        "addi.n": 3,
+        "beq": 3,
+        "bge": 2,
+        "bgez": 1,
+        "entry": 1,
+        "extui": 3,
+        "j": 3,
+        "l32i.n": 6,
+        "l32r": 4,
+        "l8ui": 4,
+        "loop": 1,
+        "mov.n": 8,
+        "movi": 3,
+        "movi.n": 6,
+        "mull": 6,
+        "retw.n": 1,
+        "s32i.n": 5,
+        "s8i": 1,
+        "slli": 3,
+        "srai": 2,
+        "sub": 2
+      },
+      "calls": [],
+      "scope": "entire emitted function including branches, tails, entry and return; not cycles"
     }
-  ],
-  "optional_linked_table_observation": {
-    "elf_sha256": "bb5d78b22e31c482a7aa6dad2e5212d80e23a6e66cabac888f336b2898971c4c",
-    "matching_symbol_lines": [
-      "3f401c14 g     O .flash.rodata\t00000800 _ZN7visions7kernels9sineTableE"
-    ],
-    "scope": "this ELF only; independent of the standalone assembly compilation above"
-  }
+  ]
 }

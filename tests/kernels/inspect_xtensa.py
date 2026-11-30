@@ -24,12 +24,16 @@ def main() -> None:
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     compiler = args.compiler.resolve()
-    flags = ["-std=gnu++17", "-O2", "-fno-fast-math", "-ffp-contract=off", "-fverbose-asm", "-Iinclude", "-S", "src/kernels/math.cpp"]
+    flags = ["-std=gnu++17", "-O2", "-fno-fast-math", "-ffp-contract=off", "-fverbose-asm", "-Iinclude", "-S"]
+    sources = ["src/kernels/math.cpp", "tests/kernels/codegen_probes.cpp"]
+    sections = []
     with tempfile.TemporaryDirectory(prefix="visions-xtensa-") as temporary:
-        assembly = Path(temporary) / "math.s"
-        subprocess.run([str(compiler), *flags, "-o", str(assembly)], cwd=root, check=True)
-        text = assembly.read_text()
-    named = ("sineLineReference", "sineLineLookup", "sineLineBranchless", "sineLineUnrolled", "decay565Reference", "decay565Packed", "lifePacked32", "advectAoS", "advectSoA")
+        for source in sources:
+            assembly = Path(temporary) / (Path(source).stem + ".s")
+            subprocess.run([str(compiler), *flags, source, "-o", str(assembly)], cwd=root, check=True)
+            sections.append(assembly.read_text())
+    text = "\n".join(sections)
+    named = ("sineLineReference", "sineLineLookup", "sineLineBranchless", "sineLineUnrolled", "decay565Reference", "decay565Packed", "blend565Packed", "blend565", "lifePacked32", "advectAoS", "advectSoA", "visions_probe_bilinear_scalar", "visions_probe_bilinear_cached")
     functions = []
     active = None
     operations: list[tuple[str, str]] = []
@@ -55,19 +59,19 @@ def main() -> None:
                 operations.append((instruction.group(1), instruction.group(2).strip()))
     if {function["name"] for function in functions} != set(named):
         raise RuntimeError("Compiler output did not contain every expected function")
-    source_paths = [Path("src/kernels/math.cpp"), Path("include/visions/kernels/math.h"), Path("src/kernels/sine_table.cpp")]
+    source_paths = [Path(source) for source in sources] + [Path("include/visions/kernels/math.h"), Path("src/kernels/sine_table.cpp")]
     receipt = {
         "scope": "CLASSIC_ESP32_COMPILER_ONLY", "physical_timing": "NOT-RUN",
         "compiler": subprocess.check_output([str(compiler), "--version"], text=True).splitlines()[0],
         "compiler_executable_sha256": digest(compiler),
-        "command": ["xtensa-esp32-elf-g++", *flags, "-o", "math.s"],
+        "commands": [["xtensa-esp32-elf-g++", *flags, source, "-o", Path(source).stem + ".s"] for source in sources],
         "source_sha256": {str(path): digest(root / path) for path in source_paths},
         "assembly_note": "Temporary verbose assembly includes installation-dependent paths; reproduce using the recorded command.",
         "functions": functions,
     }
     if args.elf:
         elf = args.elf.resolve()
-        objdump = compiler.with_name("xtensa-esp32-elf-objdump")
+        objdump = compiler.with_name("xtensa-esp32-elf-objdump" + (".exe" if compiler.suffix.lower() == ".exe" else ""))
         symbols = subprocess.check_output([str(objdump), "-t", str(elf)], text=True)
         matches = [line.strip() for line in symbols.splitlines() if "sineTable" in line]
         receipt["optional_linked_table_observation"] = {

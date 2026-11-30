@@ -1,15 +1,9 @@
 #include "visions/display/esp32.h"
+#include "visions/display/byte_order.h"
 #if defined(ARDUINO_ARCH_ESP32)
 #include <esp_timer.h>
 
 namespace visions::display {
-namespace {
-// The shift form is recognized as a byte swap by optimizing target compilers
-// and also keeps the actual adapter source buildable by the Windows test host.
-uint16_t swap565(uint16_t value) {
-  return static_cast<uint16_t>((value << 8) | (value >> 8));
-}
-}
 uint64_t esp32Micros(void*) { return static_cast<uint64_t>(esp_timer_get_time()); }
 
 bool LovyanSink::beginFrame() {
@@ -27,7 +21,7 @@ bool LovyanSink::submit(Rect rect, uint16_t* pixels) {
   const size_t count = static_cast<size_t>(rect.width) * rect.height;
   // Native RGB565 -> SPI byte order. Ownership is already transferred to this
   // adapter; the pipeline will render into the other buffer during DMA.
-  for (size_t i = 0; i < count; ++i) pixels[i] = swap565(pixels[i]);
+  swapRgb565Scalar(pixels,count);
   lcd_.pushImageDMA(rect.x, rect.y, rect.width, rect.height,
                    reinterpret_cast<const lgfx::swap565_t*>(pixels));
   pending_ = true;
@@ -58,7 +52,7 @@ bool LovyanStreamSink::submit(Rect rect, uint16_t* pixels) {
       rect.x != 0 || rect.width != kWidth || rect.y != next_y_ || rect.height <= 0 || rect.height > kHeight - next_y_)
     return false;
   const size_t count = static_cast<size_t>(rect.width) * rect.height;
-  for (size_t i = 0; i < count; ++i) pixels[i] = swap565(pixels[i]);
+  swapRgb565Scalar(pixels,count);
   lcd_.writePixelsDMA(reinterpret_cast<const lgfx::swap565_t*>(pixels), static_cast<int32_t>(count));
   next_y_ += rect.height;
   pending_ = true;
@@ -116,7 +110,8 @@ void Esp32Rows::loop() {
     const Job* job = job_.load(std::memory_order_acquire);
     if (job) {
       const uint64_t start = job->clock.now();
-      for (int row = 0; row < job->rect.height; ++row)
+      if (job->function) job->function(job->compute_context, job->row_begin, job->row_end);
+      else for (int row = 0; row < job->rect.height; ++row)
         job->scene->renderSpan(job->rect.x, job->rect.y + row, job->rect.width,
                                job->pixels + row * job->rect.width, *job->context);
       worker_us_ = job->clock.now() - start;
@@ -150,6 +145,19 @@ RenderTimes Esp32Rows::render(const Scene& scene, const RenderContext& context,
   const uint64_t join = clock.now() - finish;
   job_.store(nullptr, std::memory_order_release);
   return {finish - start, worker_us_, join};
+}
+void Esp32Rows::forRows(unsigned rows, Function function, void* context) {
+  if (!rows || !function) return;
+  if (!task_ || rows < 2) { function(context,0,rows); return; }
+  const unsigned split = rows / 2 + rows % 2;
+  const Job job{nullptr,nullptr,{},nullptr,{},function,context,split,rows};
+  completed_.store(false,std::memory_order_relaxed);
+  job_.store(&job,std::memory_order_release);
+  xTaskNotifyGive(task_);
+  function(context,0,split);
+  xSemaphoreTake(done_,portMAX_DELAY);
+  (void)completed_.load(std::memory_order_acquire);
+  job_.store(nullptr,std::memory_order_release);
 }
 } // namespace visions::display
 #endif

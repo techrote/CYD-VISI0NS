@@ -21,12 +21,13 @@ def summarize(window: dict) -> dict:
     if end.get("telemetry_drops") != window["before"].get("telemetry_drops"):
         raise ValueError("Telemetry loss occurred during the window")
     result = dict(window["case"])
+    result["window_status"]=window.get("status","unrecorded")
     result.update(seed=begin["seed"], palette=begin["palette"], x=begin["x"], y=begin["y"],
                   samples=len(samples), cap_fps=begin["cap_fps"], simulation=begin["simulation"],
                   present_fps=len(samples)*1_000_000/sum(s["interval_us"] for s in samples),
                   heap_free_min=min(s["heap_free"] for s in samples), largest_block_min=min(s["largest_block"] for s in samples),
-                  state_hash=end["state_hash"])
-    result.update(transport=begin["transport"],damage=begin["damage"],
+                  state_hash=end["state_hash"],frame_hash=end["frame_hash"],matched_oracle=window.get("matched_oracle","unchecked"))
+    result.update(transport=begin["transport"],damage=begin["damage"],compute=begin["compute"],
                   generated_pixels=sum(s["generated_pixels"] for s in samples),
                   transmitted_pixels=sum(s["transmitted_pixels"] for s in samples),
                   submissions=sum(s["submissions"] for s in samples),

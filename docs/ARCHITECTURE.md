@@ -10,6 +10,8 @@ An arena supplies trivial persistent arrays at initialization. Every specimen ad
 
 All rendering reads one immutable scene/palette/parameter snapshot. The primary task updates simulation and handles commands only between complete presentations. The optional core-0 worker renders disjoint rows, returns before the span call completes and never submits display work. Each presentation drains the last DMA transfer before scene, palette or arena changes. Input acquisition during rendering only enqueues observations.
 
+`ComputeExecutor` gives suitable scenes an optional synchronous row operation. MORPHOGEN splits each chemical microstep and RETICULUM splits trail diffusion over immutable source arrays and disjoint destination rows. Each operation joins before buffer exchange or subsequent work. Their ordered particle and initialization paths remain serial. `compute` and render `parallel` independently select the same persistent worker; they do not create two tasks or extra image buffers. Engines with no useful row decomposition retain their own update model. Serial/parallel integration checks compare state and rendered pixels through parameter, preset and lifecycle changes.
+
 ## Independent clocks
 
 Interactive simulation uses 1/60-second model steps, with at most four catch-up steps per presentation. Dropped catch-up steps and wall time clamped beyond 100 ms are separately reported. Rendering/presentation defaults to a 30 FPS cap, which is a scheduling ceiling and not a claimed achieved rate. `cap 0` removes the frame cap while retaining a cooperative RTOS yield.
@@ -26,7 +28,7 @@ The kernel laboratory reclaims the scene arena, runs numerical gates and matched
 | Two 320×16 RGB565 buffers | 20,480 actual reserved bytes, allowing 4/8/16-row switching without reallocating; eight-row active payload is 10,240 bytes |
 | Benchmark samples | 128 fixed records; retained outside the scene arena |
 | UART output | 4,096-byte bounded application ring; driver TX buffering is disabled so fitting writes enter the hardware FIFO |
-| Render worker | Optional persistent core-0 task; stack high-water reported independently |
+| Shared compute/render worker | Optional persistent core-0 task, 4,096-byte requested stack plus RTOS overhead; stack high-water reported independently |
 | Driver/RTOS | Additional stacks, DMA descriptors, UART/SPI objects and allocator overhead; native scene budgets do not include these |
 
 The optional exact dirty-tile implementation needs a 153,600-byte comparison cache. It is exercised natively and is not admitted by the default target configuration. Damage rectangles need no full-frame cache but require complete changed-pixel knowledge from the caller. The target exposes blocking scanline, pipelined strips, continuous-window streaming and conservative source-owned damage. Its default remains window submission with serial eight-row generation until physical comparisons justify a change.
@@ -49,6 +51,6 @@ The unbuffered UART configuration closes a source-audited measurement problem: t
 
 Interactive touch receipts report maximum acquisition spacing, acquisition cost, event queue delay and queue occupancy. These are software observations, with intentional laboratory pauses excluded from the acquisition-spacing cohort. They do not establish physical contact-to-photon latency.
 
-Native and firmware binaries carry a build-identity marker containing the source revision and clean/dirty state. Packaging rejects a stale marker even if the surrounding checkout was committed afterward. CI's firmware rebuild gate compares application, ELF, partition and bootloader bytes from an independent checkout path. Compiler path mappings and commit-derived `SOURCE_DATE_EPOCH` keep checkout location and wall-clock compilation time out of the intended reproducible inputs.
+Native and firmware binaries carry a build-identity marker containing the source revision and clean/dirty state. Packaging rejects a stale marker even if the surrounding checkout was committed afterward. CI's firmware rebuild gate compares application, ELF, partition, bootloader and OTA-selection seed bytes from an independent checkout path. Compiler path mappings and commit-derived `SOURCE_DATE_EPOCH` keep checkout location and wall-clock compilation time out of the intended reproducible inputs. The final ELF must place the CPU sampler's callback code and counters in internal instruction/data memory before packaging succeeds.
 
 The underlying display library can allocate DMA descriptors lazily and does not expose a transfer-error return through this API. Warmups exercise selected strip sizes before timed samples. Project-level no-allocation checks do not claim that every dependency allocates nothing or that unreported physical SPI faults are detectable in software.

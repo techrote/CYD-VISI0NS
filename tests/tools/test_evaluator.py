@@ -9,13 +9,13 @@ from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parents[2]/"tools"
 sys.path.insert(0,str(TOOLS))
-from evaluate import normalize_mac, require_status, validate_begin, validate_window, validate_kernels, KERNEL_CASES, KERNEL_CHECKS, plan
+from evaluate import normalize_mac, require_status, validate_begin, validate_window, validate_kernels, matched_oracle, KERNEL_CASES, KERNEL_CHECKS, Link, plan
 from analyse_capture import nearest_rank, summarize
 from package import manifest_for, verify
 
 def fixture():
     begin={"type":"bench_begin","request_id":12,"samples":3,"seed":1,"palette":0,"x":0.5,"y":0.5,"cap_fps":0,"simulation":"one-fixed-step-per-present",
-           "scene":"gate","preset":0,"strip_rows":8,"parallel":False,"transport":"window","damage":False,"hud":False,"warmup":30,"dt":0.016666667,"source":"123456789abc"}
+           "scene":"gate","preset":0,"strip_rows":8,"parallel":False,"compute":False,"transport":"window","damage":False,"hud":False,"warmup":30,"dt":0.016666667,"source":"123456789abc"}
     samples=[]
     for i in range(3):
         record={k:10 for k in ("sim_us","raster_us","compose_us","submit_us","wait_us","present_us",
@@ -24,6 +24,7 @@ def fixture():
                       generated_pixels=76800,transmitted_pixels=76800,submissions=30,skipped_tiles=0)
         samples.append(record)
     end={"type":"bench_end","request_id":12,"samples":3,"state_hash":"0123456789abcdef","telemetry_drops":0,"external_commands":0,
+         "frame_hash":"123456789abcdef0","frame_hash_scope":"post-window-software-raster",
          "cpu_sampler":True,"cpu_begin":[100,20,100,40],"cpu_end":[200,50,200,100]}
     return {"case":{"scene":"gate","preset":0,"rows":8,"parallel":0},"before":{"telemetry_drops":0,"seed":1,"source":"123456789abc"},"begin":begin,"samples":samples,"end":end}
 
@@ -32,6 +33,18 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(normalize_mac("AA-BB-CC-00-11-22"),"aa:bb:cc:00:11:22")
         for value in ("COM3","abc","00:11:22:33:44:55:66"):
             with self.assertRaises(ValueError):normalize_mac(value)
+    def test_status_bundle_correlates_all_records(self):
+        link=object.__new__(Link);link.request_id=7
+        records=iter([{"type":"status","request_id":6,"scene":"wrong"},
+                      {"type":"status","request_id":7,"scene":"gate"},
+                      {"type":"touch_status","request_id":6},
+                      {"type":"touch_status","request_id":7,"queue_high_water":2},
+                      {"type":"resource_status","request_id":7,"scene":"gate","arena_heap_bytes":84672}])
+        link.record=lambda timeout:next(records)
+        status=link.status_bundle()
+        self.assertEqual(status["scene"],"gate")
+        self.assertEqual(status["touch"]["queue_high_water"],2)
+        self.assertEqual(status["resources"]["arena_heap_bytes"],84672)
     def test_identity(self):
         s={"type":"status","schema":1,"board":"ESP32-2432S028R-ILI9341","chip":"ESP32-D0WD-V3",
            "mac":"aa:bb:cc:00:11:22","width":320,"height":240,"flash_bytes":4194304,"psram_bytes":0,"source":"123456789abc",
@@ -53,7 +66,7 @@ class CaptureTests(unittest.TestCase):
     def test_authoritative_begin(self):
         w=fixture();validate_begin(w["begin"],w["case"],w["before"])
         for key,value in (("scene","plasma"),("preset",1),("seed",2),("palette",1),("x",0.6),("y",0.6),("hud",True),
-                          ("warmup",0),("dt",0.0333),("transport","stream"),("damage",True),("parallel",True),("strip_rows",16),
+                          ("warmup",0),("dt",0.0333),("transport","stream"),("damage",True),("parallel",True),("compute",True),("strip_rows",16),
                           ("cap_fps",30),("source","wrong"),("simulation","wall-clock")):
             begin=dict(w["begin"]);begin[key]=value
             with self.assertRaises(ValueError):validate_begin(begin,w["case"],w["before"])
@@ -61,6 +74,16 @@ class CaptureTests(unittest.TestCase):
         w=fixture();w["begin"]["damage"]=True
         for s in w["samples"]:s.update(transmitted_pixels=12800,generated_pixels=12800)
         validate_window(w["begin"],w["samples"],w["end"],3)
+    def test_matched_workloads_require_state_and_frame(self):
+        w=fixture();references={}
+        self.assertEqual(matched_oracle(w["begin"],w["end"],references),"reference")
+        w["begin"].update(parallel=True,compute=True,strip_rows=16,transport="stream")
+        self.assertEqual(matched_oracle(w["begin"],w["end"],references),"exact")
+        for key in ("state_hash","frame_hash"):
+            end=dict(w["end"]);end[key]="ffffffffffffffff"
+            with self.assertRaises(ValueError):matched_oracle(w["begin"],end,references)
+        w["begin"]["preset"]=1
+        self.assertEqual(matched_oracle(w["begin"],w["end"],references),"reference")
     def test_summary(self):
         s=summarize(fixture())
         self.assertEqual(s["present_fps"],500)
@@ -81,6 +104,7 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(len(plan("quick")),6)
         self.assertEqual(len(plan("transport")),36)
         self.assertEqual(len(plan("damage")),18)
+        self.assertEqual(len(plan("compute")),24)
     def test_package_checksum_and_paths(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp);(p/"file.bin").write_bytes(b"actual output")

@@ -1,5 +1,7 @@
 #include "visions/display/esp32.h"
 #include "mock_control.h"
+#include "byte_order_checks.h"
+#include "compute_checks.h"
 #include <array>
 #include <cstdio>
 #include <cstdlib>
@@ -43,18 +45,22 @@ void workerLifecycle(){
   Esp32Rows worker;
   CHECK(!worker.begin(1024));CHECK(!worker.begin(4096,configMAX_PRIORITIES));CHECK(!worker.begin(4096,1,2));
   mock::fail_semaphore=true;CHECK(!worker.begin());CHECK(!worker.ready());CHECK(mock::live_semaphores==0);
+  visions::display::test::qualifyComputeRanges(worker,false);
   mock::fail_task=true;CHECK(!worker.begin());CHECK(!worker.ready());CHECK(mock::live_semaphores==0&&mock::live_tasks==0);
+  visions::display::test::qualifyComputeRanges(worker,false);
   Pattern scene;Palette palette{};RenderContext context{palette,{}};
   std::array<uint16_t,320> row{};
   worker.render(scene,context,{0,0,320,1},row.data(),{});
   for(int x=0;x<320;++x)CHECK(row[x]==scene.pixel(x,0));
   for(unsigned iteration=0;iteration<40;++iteration){
     CHECK(worker.begin());CHECK(worker.begin());CHECK(worker.ready());CHECK(worker.stackHighWaterBytes()>0);
+    visions::display::test::qualifyComputeRanges(worker,true);
     const unsigned before=mock::notifications.load();
     worker.render(scene,context,{0,static_cast<int>(iteration),320,1},row.data(),{});
     CHECK(mock::notifications==before); // height-one fallback does not dispatch.
     worker.end();worker.end();CHECK(!worker.ready());
     CHECK(mock::live_tasks==0&&mock::live_semaphores==0);
+    visions::display::test::qualifyComputeRanges(worker,false);
   }
 }
 void pipelineOnActualAdapterCode(){
@@ -70,6 +76,7 @@ void pipelineOnActualAdapterCode(){
       CHECK(stats.completed&&stats.transmitted_pixels==320*240);
       for(int y=0;y<240;++y)for(int x=0;x<320;++x)CHECK(lcd.image[y*320+x]==scene.pixel(x,y));
       CHECK(!lcd.pending&&!lcd.active&&lcd.submissions==lcd.completions);
+      visions::display::test::qualifyComputeCase(worker,31,true,scene.phase);
     }
   }
   worker.end();CHECK(mock::live_tasks==0&&mock::live_semaphores==0);
@@ -89,6 +96,7 @@ void continuousWindowAlternative(){
       CHECK(stats.transmitted_pixels==320*240);
       for(int y=0;y<240;++y)for(int x=0;x<320;++x)CHECK(lcd.image[y*320+x]==scene.pixel(x,y));
       CHECK(!lcd.pending&&!lcd.active&&lcd.submissions==lcd.completions);
+      visions::display::test::qualifyComputeCase(worker,257,true,scene.phase);
     }
   }
   CHECK(sink.beginFrame());
@@ -102,6 +110,7 @@ void continuousWindowAlternative(){
 }
 }
 int main(){
+  visions::display::test::qualifyByteOrder();
   byteOrderAndValidation();workerLifecycle();pipelineOnActualAdapterCode();continuousWindowAlternative();
-  std::puts("PASS ESP32 adapter source with host RTOS/LCD doubles: byte order, rejected configs, allocation failures, 40 worker lifecycles, 60 exact frames, single-window alternative; hardware NOT-RUN");
+  std::puts("PASS ESP32 adapter source with host RTOS/LCD doubles: all RGB565 swap values, shared compute/render worker, rejected configs, allocation failures, 40 worker lifecycles, 60 exact frames, single-window alternative; hardware NOT-RUN");
 }

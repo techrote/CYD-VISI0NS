@@ -1,12 +1,13 @@
 #include "visions/population/common.h"
 #include "visions/population/chemotaxis.h"
+#include "visions/compute.h"
 
 namespace visions { namespace population {
 // An independent artistic chemotaxis model inspired by Jeff Jones's particle
 // network research (author preprint arXiv:1503.06579v1). No source or assets
 // were copied. All sensing reads a single immutable field per system step.
-void diffuseTrail8(const uint8_t* field,uint8_t* next,int width,int height,uint8_t retention){
-    for(int y=0;y<height;++y){
+void diffuseTrail8Rows(const uint8_t* field,uint8_t* next,int width,int height,uint8_t retention,unsigned begin,unsigned end){
+    for(int y=int(begin);y<int(end);++y){
       const int ym=(y?y-1:height-1)*width,yp=(y+1<height?y+1:0)*width,row=y*width;
       for(int x=0;x<width;++x){
         const int xm=x?x-1:width-1,xp=x+1<width?x+1:0;
@@ -15,6 +16,9 @@ void diffuseTrail8(const uint8_t* field,uint8_t* next,int width,int height,uint8
       }
     }
  }
+void diffuseTrail8(const uint8_t* field,uint8_t* next,int width,int height,uint8_t retention){
+  diffuseTrail8Rows(field,next,width,height,retention,0,unsigned(height));
+}
 namespace {
 constexpr int W=160,H=120,N=W*H,A=2048;
 struct Agent { uint16_t x,y,heading; };
@@ -63,7 +67,14 @@ class Reticulum final : public Scene {
   void update(const FrameContext& frame) override {
     const float px=unit(frame.params.x),py=unit(frame.params.y);
     const unsigned retention=unsigned(232+py*20);
-    diffuseTrail8(field,next,W,H,uint8_t(retention));
+    if(frame.compute){
+      struct Job {const uint8_t* input;uint8_t* output;uint8_t retention;};
+      Job job{field,next,uint8_t(retention)};
+      frame.compute->forRows(H,[](void* context,unsigned begin,unsigned end){
+        const auto& j=*static_cast<const Job*>(context);
+        diffuseTrail8Rows(j.input,j.output,W,H,j.retention,begin,end);
+      },&job);
+    }else diffuseTrail8(field,next,W,H,uint8_t(retention));
     const int distance=int((preset==1?6:3)+px*11)*256;
     const int sensor_angle=preset==0?8192:preset==1?2731:16384;
     const int turn=preset==2?4096:8192;
@@ -89,6 +100,7 @@ class Reticulum final : public Scene {
     }
     std::swap(field,next);++steps;
   }
+  bool supportsParallelUpdate() const override {return true;}
   void renderSpan(int x,int y,int count,uint16_t* dst,const RenderContext& r) const override {
     for(int k=0;k<count;++k){
       const unsigned value=sample2(field,x+k,y),shoulder=value*255u/(value+45u);

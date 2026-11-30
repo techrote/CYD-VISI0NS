@@ -55,6 +55,18 @@ uint16_t blend565(uint16_t a, uint16_t b, unsigned alpha) {
   const unsigned bl = ((a & 31u) * inv + (b & 31u) * alpha + 127) / 255;
   return static_cast<uint16_t>((r << 11) | (g << 5) | bl);
 }
+uint16_t blend565Packed(uint16_t a, uint16_t b, unsigned alpha) {
+  const unsigned inverse = 255u - alpha;
+  const uint32_t a_rb = ((uint32_t(a) & 0xf800u) << 5) | (a & 31u);
+  const uint32_t b_rb = ((uint32_t(b) & 0xf800u) << 5) | (b & 31u);
+  // Each weighted channel numerator is <=31*255. Bias and correction
+  // remain below 2^16 per lane, so they cannot carry into the next channel.
+  const uint32_t biased_rb = a_rb * inverse + b_rb * alpha + 0x00800080u;
+  const uint32_t rb = (biased_rb + ((biased_rb >> 8) & 0x00ff00ffu)) >> 8;
+  const unsigned biased_g = ((a >> 5) & 63u) * inverse + ((b >> 5) & 63u) * alpha + 128u;
+  const unsigned green = (biased_g + (biased_g >> 8)) >> 8;
+  return static_cast<uint16_t>(((rb >> 5) & 0xf800u) | (green << 5) | (rb & 31u));
+}
 void decay565Reference(const uint16_t* in, uint16_t* out, size_t n, unsigned gain) {
   for (size_t i = 0; i < n; ++i) out[i] = scale565Reference(in[i], gain);
 }

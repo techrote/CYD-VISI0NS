@@ -2,7 +2,7 @@
 
 Review date: 2026-11-30. This source review covers the target `kernels N` integration at commit `0c50059`, with the mathematical suite containing 17 cases and 11 numerical checks. No hardware was flashed or exercised. Physical timing, stack margin, UART behavior and owner visual acceptance remain **NOT-RUN**. The principal owns target integration changes; this document records findings and their closure conditions.
 
-The subsequent exact column-cache reconstruction comparison expands the current suite to **19 cases and 12 gates**, without increasing its arena allocation. The acceptance contract below refers to that expanded suite; the original source hashes at the end identify the initial integration reviewed.
+The subsequent exact column-cache, RGB565 byte-order and rounded color-blend comparisons expand the current suite to **23 cases and 14 gates**, without increasing its arena allocation. The acceptance contract below refers to that expanded suite; the original source hashes at the end identify the initial integration reviewed. Findings in the first table describe the initial checkpoint. The closure review below records the later integrated implementation.
 
 ## Findings for integration
 
@@ -59,12 +59,26 @@ The two 101-element `uint64_t` timing arrays occupy 1,616 bytes together. A resu
 A complete run should preserve the following data and conditions:
 
 1. The identified classic-CYD status, source SHA, dependency/build manifest, clocks, actual core/task context and a correlated `kernels_begin` with requested repetitions in 3–101.
-2. All 12 named numerical checks, each successful with finite values where required. A workspace or monotonic-clock failure is a failed run, not a partial performance cohort.
-3. Exactly one result for each of the 19 declared case identifiers, with the intended workload, work-unit count, approximation contract and repetition count.
+2. All 14 named numerical checks, each successful with finite values where required. A workspace or monotonic-clock failure is a failed run, not a partial performance cohort.
+3. Exactly one result for each of the 23 declared case identifiers, with the intended workload, work-unit count, approximation contract and repetition count.
 4. Exactly `N` samples per case, ordered by indices 0 through `N−1`, with nonnegative integer nanoseconds and the declared 1,000 ns timer quantization. Recomputed median, nearest-rank p95 and maximum must match the result.
 5. A successful correlated end receipt, unchanged telemetry-loss count during the run, and a separate successful scene-restoration receipt. Keep the raw log even on failure.
 
 Host and target hashes need not agree for floating-point approximations across compiler/libm implementations. Exact integer alternatives within one target run should be compared under their declared representation; the packed Life hash is over packed bytes and is therefore not directly the same hash as byte-state Life. Their numerical gate unpacks outside timing before comparison. AoS and SoA hashes also encode different layouts; their equality is established by the explicit coordinate comparison, not by equating those hashes.
+
+## Integration closure review
+
+The later implementation in `src/platform/esp32/main.cpp` disables the driver's software TX buffer before starting Serial, retains the bounded application ring, and performs a finite application drain followed by `uart_wait_tx_done`. The application drain and driver completion each have a one-second budget. It checks the barrier before releasing the scene, after the begin receipt, and after every numerical/result/sample output batch. There is no new telemetry between a successful final barrier and the next measured cohort. This closes the source-level queue ambiguity identified above; physical UART completion and interrupt behavior still require owner observation.
+
+The kernel callbacks now retain a shared completion flag, report numerical and UART success separately, and reject overall success when serial input arrived during the finite laboratory mode. Begin records identify core, priority, CPU-sampler state, inactive simulation/display and the zero-byte driver TX queue. The end record is followed by a separate checked `kernels_restore` result; reinitialization failure enters the application error state. The physical-evaluation guide describes the temporary suspension of touch, delayed processing of `stop`, and deterministic history reset.
+
+The evaluator's `kernels` command now validates the fixed **23-case / 14-gate** set, all chronological observations, microsecond clock quantization, independently recomputed median/p95/maximum, source/board identity and unchanged loss counts. A passing capture additionally requires a successful restoration receipt and healthy post-run status. These are executable capture checks, separate from the target numerical tests.
+
+Two evidence distinctions remain in the inspected evaluator and should be preserved when interpreting a capture. Work-unit counts are checked for positive integers and comparison descriptions for presence, rather than against a second complete per-case schema. A numerical or timing validation failure exits before awaiting restoration, so a failed capture does not establish whether subsequent scene restoration succeeded. Neither path can turn a failed numerical campaign into a passing capture; the latter constrains recovery evidence. The raw stream and failed receipt remain available. Restoration request correlation is enforced by `Link.until()`, whose default correlated mode accepts only the current request ID; it does not require another local comparison in `capture_kernels()`.
+
+The retained packed RGB565 swap and blend candidates now each receive a direct per-pixel comparison outside timing. Matching hashes are supplementary and do not replace the independent equality gate. The shared byte-order routines remain display-owned; the display adapter retains its scalar baseline pending physical comparison.
+
+This is a source-level closure, not a physical qualification claim. [The follow-up source receipt](../tests/kernels/evidence/kernel-integration-review.json) identifies the later files inspected. The initial source identities below are retained as historical review evidence; later integrated CI and owner capture must identify their own exact source revisions.
 
 ## Reviewed source snapshot
 

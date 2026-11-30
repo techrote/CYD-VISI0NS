@@ -32,11 +32,14 @@ jobs:
           ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
           UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
       - run: python -m unittest discover -s tests/tools -v
+      - run: python tests/display/check_telemetry_capacity.py > build/telemetry-capacity.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: native-qualification-${{ env.VISIONS_CANDIDATE_SHA }}
-          path: build/Testing/Temporary/LastTest.log
+          path: |
+            build/Testing/Temporary/LastTest.log
+            build/telemetry-capacity.json
   gallery:
     name: Visual gallery and host benchmarks
     runs-on: ubuntu-24.04
@@ -52,11 +55,14 @@ jobs:
       - run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build --parallel 4
       - run: python tools/gallery.py --exe build/visions --out artifacts/gallery
+      - run: python tests/population/render_comparison.py --exe build/population_morphology --out artifacts/morphology
       - run: build/visions benchmark --samples 120 --warmup 30 --out artifacts/host-benchmark.csv > artifacts/host-benchmark.json
       - run: build/display_benchmark > artifacts/display-host.csv
       - run: build/display_benchmark --model > artifacts/display-model.csv
       - run: build/kernel_benchmark > artifacts/kernel-host.jsonl
       - run: build/display_scene_benchmark > artifacts/display-scenes-host.csv
+      - run: build/display_compute_benchmark > artifacts/compute-host.csv
+      - run: build/population_raster_benchmark > artifacts/morphogen-raster-host.jsonl
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: visual-gallery-${{ env.VISIONS_CANDIDATE_SHA }}

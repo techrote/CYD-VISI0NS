@@ -73,10 +73,15 @@ void oscillatorTests() {
   check(phaseFromTurns(-1e-100) == UINT32_MAX, "sub-ulp negative turn conversion bounded");
 }
 void pixelTests() {
-  bool colors = true;
-  for (unsigned gain = 0; gain <= 256; ++gain) for (unsigned c = 0; c < 65536; ++c)
+  bool colors = true, blends = true;
+  for (unsigned gain = 0; gain <= 256; ++gain) for (unsigned c = 0; c < 65536; ++c) {
     if (scale565(static_cast<uint16_t>(c), gain) != scale565Reference(static_cast<uint16_t>(c), gain)) colors = false;
+    const uint16_t second = static_cast<uint16_t>(c * 40503u + 0x934bu);
+    const unsigned alpha = std::min(255u, gain);
+    blends &= blend565Packed(static_cast<uint16_t>(c), second, alpha) == blend565(static_cast<uint16_t>(c), second, alpha);
+  }
   check(colors, "all 65536 RGB565 colors at all 257 Q8 gains exactly match channel oracle");
+  check(blends, "all RGB565 inputs and alpha values with permuted full-color partners match packed blend exactly");
   check(blend565(0x1234, 0x9876, 0) == 0x1234 && blend565(0x1234, 0x9876, 255) == 0x9876, "blend endpoints");
   uint32_t rng = 0x6789u;
   bool interpolation = true, cached_interpolation = true;
@@ -496,7 +501,8 @@ void benchmarkProtocolTests() {
     "oscillator_float", "oscillator_lut", "oscillator_branchless", "oscillator_unrolled", "oscillator_rotation",
     "field_direct_float", "field_separable_lut", "diffusion_scalar", "diffusion_rows", "life_scalar",
     "life_rolling_columns", "life_native_bits", "feedback_scalar", "feedback_separated_lanes",
-    "particles_aos", "particles_soa", "indexed_expand", "reconstruct_bilinear_scalar", "reconstruct_bilinear_cached"
+    "particles_aos", "particles_soa", "indexed_expand", "reconstruct_bilinear_scalar", "reconstruct_bilinear_cached",
+    "rgb565_swap_scalar", "rgb565_swap_pairs", "rgb565_blend_scalar", "rgb565_blend_lanes"
   };
   static constexpr uint64_t durations[] = {9, 1, 7, 3, 5};
   BenchmarkCallbacks callbacks{};
@@ -516,7 +522,7 @@ void benchmarkProtocolTests() {
   };
   callbacks.result = [](void* context, const BenchmarkResult& result) {
     auto& state = *static_cast<State*>(context);
-    bool valid = state.results < 19 && result.id && result.workload && result.equivalence && result.raw_ns && result.work_units > 0;
+    bool valid = state.results < 23 && result.id && result.workload && result.equivalence && result.raw_ns && result.work_units > 0;
     if (valid) valid &= std::strcmp(result.id, ids[state.results]) == 0 && result.repetitions == state.repetitions;
     std::vector<uint64_t> expected;
     for (unsigned i = 0; i < state.repetitions; ++i) {
@@ -535,16 +541,16 @@ void benchmarkProtocolTests() {
     callbacks.context = &state;
     Arena arena(memory.data(), memory.size());
     check(runBenchmark(arena, callbacks, requested), "benchmark accepts complete callback protocol and clamps API cohort size");
-    check(state.gates == 12 && state.all_gates, "benchmark emits all twelve finite numerical gates");
-    check(state.results == 19 && state.correct_results, "benchmark raw sample ordering and upper median nearest-rank p95 summaries");
-    check(state.clock_calls == 19u * state.repetitions * 2u && state.yields == 19u * (state.repetitions + 4u), "benchmark warmups and timer callback counts match contract");
+    check(state.gates == 14 && state.all_gates, "benchmark emits all fourteen finite numerical gates");
+    check(state.results == 23 && state.correct_results, "benchmark raw sample ordering and upper median nearest-rank p95 summaries");
+    check(state.clock_calls == 23u * state.repetitions * 2u && state.yields == 23u * (state.repetitions + 4u), "benchmark warmups and timer callback counts match contract");
     check(arena.used() == 56080, "benchmark actual workspace remains within declared reservation");
   }
   State state; state.repetitions = 3; state.zero_resolution = true; callbacks.context = &state;
   Arena arena(memory.data(), memory.size());
-  check(runBenchmark(arena, callbacks, 3) && state.results == 19 && state.correct_results, "benchmark preserves valid zero-duration quantized observations");
+  check(runBenchmark(arena, callbacks, 3) && state.results == 23 && state.correct_results, "benchmark preserves valid zero-duration quantized observations");
   state = {}; state.repetitions = 3; state.backwards = true; arena.reset();
-  check(!runBenchmark(arena, callbacks, 3) && state.results == 0 && state.gates == 13 && !state.all_gates, "benchmark rejects backward timer without unsigned underflow or partial result");
+  check(!runBenchmark(arena, callbacks, 3) && state.results == 0 && state.gates == 15 && !state.all_gates, "benchmark rejects backward timer without unsigned underflow or partial result");
   state = {}; state.repetitions = 3;
   Arena unavailable(nullptr, 0);
   check(!runBenchmark(unavailable, callbacks, 3) && state.gates == 1 && !state.all_gates && state.clock_calls == 0, "benchmark reports workspace admission failure before timing");

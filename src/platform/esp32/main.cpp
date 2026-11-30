@@ -32,7 +32,7 @@ uint16_t* strips[2]={nullptr,nullptr};
 constexpr unsigned kMaxRows=16,kBenchMax=128;
 size_t arena_capacity=0;
 bool ready=false,parallel=false,touch_ready=false,cpu_sampler=false;
-bool stream_transport=false,damage_enabled=false;
+bool stream_transport=false,damage_enabled=false,compute_enabled=false;
 unsigned cap_fps=30;
 uint64_t previous_loop_us=0,accumulator_us=0,last_present_us=0,last_touch_us=0;
 uint32_t dropped_steps=0,transition_us=0,input_drops=0;
@@ -62,6 +62,8 @@ uint32_t bench_request_id=0;
 uint32_t bench_external_commands=0;
 uint64_t bench_previous_us=0;
 bool bench_previous_pause=false;
+bool bench_hash_ready=false;
+uint64_t bench_frame_hash=0;
 board::CpuTicks bench_cpu_begin{},bench_cpu_end{};
 
 uint32_t heapFree(){return heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);}
@@ -83,7 +85,7 @@ void status() {
     "\"seed\":%u,\"step\":%u,\"x\":%.5f,\"y\":%.5f,\"paused\":%s,\"hud\":%s,"
     "\"arena_capacity\":%u,\"arena_used\":%u,\"strip_bytes\":%u,\"heap_free\":%u,\"heap_min\":%u,"
     "\"largest_block\":%u,\"loop_stack_hwm_bytes\":%u,\"worker_stack_hwm_bytes\":%u,"
-    "\"parallel\":%s,\"strip_rows\":%u,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u,\"touch_ready\":%s,"
+    "\"parallel\":%s,\"compute\":%s,\"strip_rows\":%u,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u,\"touch_ready\":%s,"
     "\"dropped_steps\":%u,\"clamped_simulation_us\":%llu,\"input_drops\":%u,\"telemetry_drops\":%u,"
     "\"transition_us\":%u,\"cpu_sampler\":%s,\"cpu_ticks\":[%u,%u,%u,%u]}",
     request_id,VISIONS_SOURCE_SHA,VISIONS_SOURCE_DIRTY?"true":"false",kBuildIdentity,ESP.getChipModel(),mac,static_cast<unsigned>(ESP.getChipCores()),ESP.getCpuFreqMHz(),ESP.getFlashChipSpeed(),ESP.getFlashChipSize(),ESP.getPsramSize(),VISIONS_LCD_HZ,
@@ -91,11 +93,18 @@ void status() {
     params.x,params.y,app&&app->paused()?"true":"false",app&&app->hud()?"true":"false",
     static_cast<unsigned>(arena_capacity),app?static_cast<unsigned>(app->arenaUsed()):0,static_cast<unsigned>(2*kWidth*kMaxRows*sizeof(uint16_t)),heapFree(),
     heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT),heapLargest(),static_cast<unsigned>(uxTaskGetStackHighWaterMark(nullptr)),
-    parallel_rows.stackHighWaterBytes(),parallel?"true":"false",pipeline.config().strip_rows,stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps,touch_ready?"true":"false",
+    parallel_rows.stackHighWaterBytes(),parallel?"true":"false",compute_enabled?"true":"false",pipeline.config().strip_rows,stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps,touch_ready?"true":"false",
     dropped_steps,static_cast<unsigned long long>(clamped_simulation_us),input_drops,telemetry.dropped(),transition_us,
     cpu_sampler?"true":"false",cpu.total[0],cpu.busy[0],cpu.total[1],cpu.busy[1]);
   telemetry.line("{\"type\":\"touch_status\",\"request_id\":%u,\"poll_gap_us_max\":%u,\"acquisition_us_max\":%u,\"event_dispatch_ms_max\":%u,\"queue_high_water\":%u,\"input_drops\":%u,\"scope\":\"software-interactive-lifetime; physical-contact-latency-NOT-RUN\"}",
     request_id,touch_gap_us_max,touch_acquire_us_max,touch_event_delay_ms_max,touch_queue_high_water,input_drops);
+  telemetry.line("{\"type\":\"resource_status\",\"request_id\":%u,\"scene\":\"%s\",\"scene_object_heap_bytes\":%u,\"app_object_heap_bytes\":%u,\"arena_heap_bytes\":%u,\"strip_heap_bytes\":[%u,%u],\"benchmark_static_bytes\":%u,\"uart_driver_tx_bytes\":0,\"compute_supported\":%s,\"scope\":\"live-allocator-block-sizes; driver-RTOS-overhead-additional\"}",
+    request_id,app&&app->scene()?app->scene()->info().id:"none",
+    app&&app->scene()?static_cast<unsigned>(heap_caps_get_allocated_size(app->scene())):0,
+    app?static_cast<unsigned>(heap_caps_get_allocated_size(app)):0,
+    arena_memory?static_cast<unsigned>(heap_caps_get_allocated_size(arena_memory)):0,
+    strips[0]?static_cast<unsigned>(heap_caps_get_allocated_size(strips[0])):0,
+    strips[1]?static_cast<unsigned>(heap_caps_get_allocated_size(strips[1])):0,static_cast<unsigned>(sizeof(samples)),app&&app->scene()&&app->scene()->supportsParallelUpdate()?"true":"false");
 }
 void pollTouch() {
   const uint64_t now=esp_timer_get_time();if(now-last_touch_us<8000)return;
@@ -137,13 +146,13 @@ void startBench(unsigned count) {
   const auto params=app->parameters();bench_previous_pause=app->paused();
   if(!select(app->index(),app->preset(),app->seed()))return;
   app->setParameters(params.x,params.y);app->setPaused(false);
-  bench_requested=count;bench_count=0;bench_warmup=30;bench_dump=0;bench_previous_us=0;
+  bench_requested=count;bench_count=0;bench_warmup=30;bench_dump=0;bench_previous_us=0;bench_hash_ready=false;
   bench_request_id=request_id;
   bench_external_commands=0;
   bench=BenchState::Warmup;
   cancelGestures();
-  telemetry.line("{\"type\":\"bench_begin\",\"request_id\":%u,\"source\":\"%s\",\"scene\":\"%s\",\"preset\":%u,\"palette\":%u,\"seed\":%u,\"x\":%.6f,\"y\":%.6f,\"hud\":%s,\"samples\":%u,\"warmup\":30,\"simulation\":\"one-fixed-step-per-present\",\"dt\":0.016666667,\"strip_rows\":%u,\"parallel\":%s,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u}",
-    bench_request_id,VISIONS_SOURCE_SHA,app->scene()->info().id,app->preset(),app->paletteIndex(),app->seed(),params.x,params.y,app->hud()?"true":"false",count,pipeline.config().strip_rows,parallel?"true":"false",stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps);
+  telemetry.line("{\"type\":\"bench_begin\",\"request_id\":%u,\"source\":\"%s\",\"scene\":\"%s\",\"preset\":%u,\"palette\":%u,\"seed\":%u,\"x\":%.6f,\"y\":%.6f,\"hud\":%s,\"samples\":%u,\"warmup\":30,\"simulation\":\"one-fixed-step-per-present\",\"dt\":0.016666667,\"strip_rows\":%u,\"parallel\":%s,\"compute\":%s,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u}",
+    bench_request_id,VISIONS_SOURCE_SHA,app->scene()->info().id,app->preset(),app->paletteIndex(),app->seed(),params.x,params.y,app->hud()?"true":"false",count,pipeline.config().strip_rows,parallel?"true":"false",compute_enabled?"true":"false",stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps);
 }
 bool drainTelemetry() {
   // Serial has no software TX buffer. Fitting service writes enter the FIFO;
@@ -219,6 +228,9 @@ void commandLine(std::string_view text) {
     case CommandKind::Parallel:
       if(value&&!parallel_rows.ready()&&!parallel_rows.begin()){telemetry.line("{\"type\":\"error\",\"message\":\"worker allocation failed; serial retained\"}");return;}
       parallel=value==1;break;
+    case CommandKind::Compute:
+      if(value&&!parallel_rows.ready()&&!parallel_rows.begin()){telemetry.line("{\"type\":\"error\",\"message\":\"worker allocation failed; serial simulation retained\"}");return;}
+      compute_enabled=value==1;app->setComputeExecutor(compute_enabled?&parallel_rows:nullptr);break;
     case CommandKind::Transport:
       if(value&&damage_enabled){telemetry.line("{\"type\":\"error\",\"message\":\"stream transport requires damage 0\"}");return;}
       stream_transport=value==1;invalidateDisplay();break;
@@ -233,7 +245,7 @@ void commandLine(std::string_view text) {
     case CommandKind::Next:if(!select((app->index()+1)%sceneCount(),0))return;break;
     case CommandKind::Previous:if(!select((app->index()+sceneCount()-1)%sceneCount(),0))return;break;
     case CommandKind::Help:
-      telemetry.line("{\"type\":\"help\",\"request_id\":%u,\"commands\":\"status | scene ID | preset 0..2 | palette 0..7 | params X Y | pause 0/1 | hud 0/1 | reset | next | previous | cap 0..60 | pipeline 1/4/8/16 | parallel 0/1 | transport window/stream | damage 0/1 | bench 1..128 | kernels 3..101 | stop\"}",request_id);return;
+      telemetry.line("{\"type\":\"help\",\"request_id\":%u,\"commands\":\"status | scene ID | preset 0..2 | palette 0..7 | params X Y | pause 0/1 | hud 0/1 | reset | next | previous | cap 0..60 | pipeline 1/4/8/16 | parallel 0/1 | compute 0/1 | transport window/stream | damage 0/1 | bench 1..128 | kernels 3..101 | stop\"}",request_id);return;
     case CommandKind::Status:case CommandKind::Stop:break;
   }
   status();
@@ -255,6 +267,18 @@ void serialInput() {
   }
 }
 void dumpBench() {
+  if(bench==BenchState::Dump&&!bench_hash_ready) {
+    // A complete software image oracle, computed after all timed work and DMA
+    // ownership has ended. Reuse one strip; this is not a physical LCD capture.
+    const auto context=app->renderContext();bench_frame_hash=14695981039346656037ull;
+    for(int y=0;y<kHeight;++y) {
+      app->scene()->renderSpan(0,y,kWidth,strips[0],context);
+      app->overlaySpan(0,y,kWidth,strips[0]);
+      bench_frame_hash=hashBytes(strips[0],kWidth*sizeof(uint16_t),bench_frame_hash);
+      if((y&7)==7)service(nullptr);
+    }
+    bench_hash_ready=true;
+  }
   if(bench==BenchState::Dump&&bench_dump<bench_count) {
     const auto& s=samples[bench_dump];
     if(telemetry.tryLine("{\"type\":\"sample\",\"request_id\":%u,\"i\":%u,\"sim_us\":%u,\"raster_us\":%u,\"compose_us\":%u,\"submit_us\":%u,\"wait_us\":%u,\"present_us\":%u,\"interval_us\":%u,\"main_render_us\":%u,\"worker_render_us\":%u,\"join_us\":%u,\"service_gap_us\":%u,\"heap_free\":%u,\"largest_block\":%u,\"steps\":%u,\"service_us\":%u,\"compare_us\":%u,\"transfer_ownership_us\":%u,\"completion_observed_us\":%u,\"generated_pixels\":%u,\"transmitted_pixels\":%u,\"submissions\":%u,\"skipped_tiles\":%u}",
@@ -262,9 +286,9 @@ void dumpBench() {
       s.service,s.compare,s.transfer_ownership,s.completion_observed,s.generated_pixels,s.transmitted_pixels,s.submissions,s.skipped_tiles))++bench_dump;
   }
   if(bench==BenchState::Dump&&bench_dump==bench_count)bench=BenchState::Finish;
-  if(bench==BenchState::Finish&&telemetry.free()>2000) {
-    telemetry.line("{\"type\":\"bench_end\",\"request_id\":%u,\"samples\":%u,\"state_hash\":\"%016llx\",\"telemetry_drops\":%u,\"external_commands\":%u,\"cpu_sampler\":%s,\"cpu_begin\":[%u,%u,%u,%u],\"cpu_end\":[%u,%u,%u,%u]}",
-      bench_request_id,bench_count,static_cast<unsigned long long>(app->scene()->stateHash()),telemetry.dropped(),bench_external_commands,cpu_sampler?"true":"false",
+  if(bench==BenchState::Finish&&telemetry.free()>3000) {
+    telemetry.line("{\"type\":\"bench_end\",\"request_id\":%u,\"samples\":%u,\"state_hash\":\"%016llx\",\"frame_hash\":\"%016llx\",\"frame_hash_scope\":\"post-window-software-raster\",\"telemetry_drops\":%u,\"external_commands\":%u,\"cpu_sampler\":%s,\"cpu_begin\":[%u,%u,%u,%u],\"cpu_end\":[%u,%u,%u,%u]}",
+      bench_request_id,bench_count,static_cast<unsigned long long>(app->scene()->stateHash()),static_cast<unsigned long long>(bench_frame_hash),telemetry.dropped(),bench_external_commands,cpu_sampler?"true":"false",
       bench_cpu_begin.total[0],bench_cpu_begin.busy[0],bench_cpu_begin.total[1],bench_cpu_begin.busy[1],
       bench_cpu_end.total[0],bench_cpu_end.busy[0],bench_cpu_end.total[1],bench_cpu_end.busy[1]);
     bench=BenchState::Idle;app->setPaused(bench_previous_pause);cancelGestures();accumulator_us=0;previous_loop_us=esp_timer_get_time();request_id=bench_request_id;status();

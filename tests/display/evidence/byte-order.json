@@ -1,21 +1,52 @@
 {
-  "utc": "2026-11-30T17:23:06.704669+00:00",
+  "utc": "2026-11-30T17:48:34.652288+00:00",
   "status": "PASS",
   "physical": "NOT-RUN",
-  "scope": "Retained exact byte-order alternatives; default target adapter remains scalar",
+  "scope": "Shared exact RGB565 byte-order alternatives; default target sinks call the scalar implementation",
   "native": {
     "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
-    "flags": [
-      "-std=c++17",
-      "-O2",
-      "-Wall",
-      "-Wextra",
-      "-Werror"
-    ],
+    "checks": {
+      "optimized": {
+        "command": [
+          "g++",
+          "-std=c++17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-Iinclude",
+          "src/display/byte_order.cpp",
+          "tests/display/bench_byte_order.cpp",
+          "-o",
+          "/home/agent/visions-display-work/byte-order-optimized"
+        ],
+        "status": "PASS",
+        "stdout": "PASS exact RGB565 swap alternatives: all 65536 code values, odd tails, guards, null/empty and aligned/halfword-aligned buffers"
+      },
+      "asan": {
+        "command": [
+          "g++",
+          "-std=c++17",
+          "-O1",
+          "-g",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-Iinclude",
+          "src/display/byte_order.cpp",
+          "tests/display/bench_byte_order.cpp",
+          "-o",
+          "/home/agent/visions-display-work/byte-order-asan"
+        ],
+        "status": "PASS",
+        "stdout": "PASS exact RGB565 swap alternatives: all 65536 code values, odd tails, guards, null/empty and aligned/halfword-aligned buffers"
+      }
+    },
     "batch_iterations": 2048,
     "batches": 7,
     "warmup_calls": 64,
-    "asan_ubsan": "PASS with ASAN_OPTIONS=detect_leaks=0"
+    "measurement": "cache-hot repeated in-place conversion; integer mean nanoseconds per call within each batch",
+    "asan_ubsan": "PASS with ASAN_OPTIONS=detect_leaks=0; leak detection NOT-RUN locally",
+    "hosted_qualification": "The shared exhaustive oracle also runs in display_esp32_adapter_model CTest."
   },
   "qualification": [
     "All 65536 RGB565 code values",
@@ -25,38 +56,47 @@
     "Four-byte aligned buffers and two-byte-offset fallback"
   ],
   "target_compilation": {
-    "compiler": "Xtensa GCC 8.4.0+2021r2-patch5",
-    "flags": [
+    "command": [
+      "/home/agent/.platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf-g++",
       "-std=gnu++17",
       "-O2",
-      "-mlongcalls",
       "-ffunction-sections",
       "-fdata-sections",
-      "-DVISIONS_BYTE_ORDER_COMPILE_ONLY"
+      "-mlongcalls",
+      "-Iinclude",
+      "-c",
+      "src/display/byte_order.cpp",
+      "-o",
+      "/home/agent/visions-display-work/byte-order-target.o"
     ],
+    "compiler": "xtensa-esp32-elf-g++ (crosstool-NG esp-2021r2-patch5) 8.4.0",
+    "object_sha256": "6961ee286f5f76888db414e1bbbfa179a6ce68695bc0c36152cd1c408444caef",
+    "asm_sha256": "d1d6f7764760a90935ca02bd840a262132455a19c3ed1f6bbdea0fe764ccf71b",
     "scalar_function_bytes": 39,
-    "packed_function_bytes": 102,
-    "packed_literal_bytes": 12,
+    "packed_function_bytes": 126,
+    "packed_literal_bytes": 8,
     "scalar_loop_instructions_per_pixel": 6,
     "packed_loop_instructions_per_two_pixels": 8,
     "notes": [
       "Packed source uses memcpy and an alignment-checked compiler assumption, avoiding uint32_t aliasing of uint16_t objects.",
       "The target compiler emits L32I/S32I pairs with no memcpy call.",
+      "The shared translation unit inlines the scalar fallback in the packed function.",
       "Loop instruction counts exclude setup, tail and memory latency; they are not measured cycle counts."
     ]
   },
   "source_sha256": {
-    "tests/display/bench_byte_order.cpp": "732f3602f297d79191afc8671dbacedc8a8bcafd7ae449ae2f5b00acb06a54b1"
+    "include/visions/display/byte_order.h": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5",
+    "src/display/byte_order.cpp": "bdd712c5c579dbccbec42b26b6bfcd8d7a85684ff60baf2c53ca2d0b20d8e5a9",
+    "tests/display/bench_byte_order.cpp": "55bbf3ef87faa4370332e8b7c3e49665c9ea96a4c621c0520750796b2858dd9e",
+    "tests/display/byte_order_checks.h": "fb218985957a80a019c1349b2fb33576f0863f7995c3e4aac54707c0034f7a46"
   },
-  "artifact": {
-    "file": "byte-order-host.csv",
-    "sha256": "1b695c75cdb582bdaad1ec8511443960491932caf26e2c4eb88c47d16f3b0756"
+  "artifacts": {
+    "byte-order-host.csv": "1efc5bfc36cb77b8b15587b65e38897f05b856c300f1ea312b1f06379f47cb6a",
+    "byte-order-xtensa.asm": "d1d6f7764760a90935ca02bd840a262132455a19c3ed1f6bbdea0fe764ccf71b"
   },
-  "target_object_sha256": "1e294a1ce99fd63dbba7973f07281412b2bd5fc1b26f8972bff2438d08d3cbd0",
-  "target_disassembly_sha256": "8c38b6a5b5d7be2f0d83a834db6d00dacca3307bbdf1b7fb31d4a11d326b58dc",
   "limitations": [
     "Host timings cover byte swapping alone; they exclude SPI, DMA and whole-frame scheduling.",
     "Target assembly is compiled evidence, not physical throughput.",
-    "Both alternatives are retained in this standalone lab; no default firmware behaviour changed."
+    "Scalar remains the default transport conversion; no target performance selection is inferred from these host results."
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "utc": "2026-11-30T16:43:21.072670+00:00",
+  "utc": "2026-11-30T17:48:41.750778+00:00",
   "status": "PASS",
   "evidence": "actual ESP32 adapter source executed against native RTOS/LCD test doubles",
   "physical": "NOT-RUN",
@@ -22,26 +22,108 @@
     "60 exact frames across scanline and 4/7/8/16-row strips in per-block and continuous-window architectures",
     "display calls restricted to caller thread",
     "one address-window setup per continuous-window frame",
-    "continuous-window rejection of gaps, repeated rows and partial-width bands"
+    "continuous-window rejection of gaps, repeated rows and partial-width bands",
+    "All 65536 RGB565 code values for both shared swap functions, odd tails, guards and both alignments",
+    "Generic row jobs reuse the render worker: exact-once coverage, synchronous completion, UINT_MAX split, alternation and fallback"
   ],
   "sanitizers": {
     "address+undefined": "PASS with ASAN_OPTIONS=detect_leaks=0",
     "thread": "PASS"
   },
   "source_sha256": {
-    "src/display/esp32.cpp": "bc64f33cb2e5a488c431dc50fd77731a5402ffcbc89a8eb1d06ee3bfafd25ed5",
+    "src/display/esp32.cpp": "e8e91123d28ccaadc99278f3d0a66936ea855584f83db27aa3e247cbcdf7eba0",
     "src/display/pipeline.cpp": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb",
-    "include/visions/display/esp32.h": "d13772eb09832f10d834667fbc34c2a3ec403945b6b4180acef0bfe5818d81c0",
+    "include/visions/display/esp32.h": "fd5b22dada00cd0314133c0a3b3a57276af23e0e39f8275195bb5ec01fcc199f",
     "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
-    "include/visions/scene.h": "f92a5d7c540eb096e9d6a6f6b989401794422cd4ceebfd032c1fff54f880afed",
-    "tests/display/test_esp32_adapter.cpp": "5dcab5e3c8b77acfe3a2f7e26f321c14da763cc2299febf70906726202b8d171",
+    "include/visions/scene.h": "fadd57f4d1bea70f2ef516ad45d172550b4fa2c9b660ee73c4176bfcc4ce880b",
+    "tests/display/test_esp32_adapter.cpp": "584cfa203e547651fd6480d6a966b80f10b1e4b727b092a547995b7a3da3eba1",
     "tests/display/esp32_mock/LovyanGFX.hpp": "2e2973771174989822177bcaf1d0e37faca00907b835a08c0ebc6bdee7f228fa",
     "tests/display/esp32_mock/esp_timer.h": "f8cdb80a5667a12bfe8a1be27ce97e4c1ff297c1eba4219668150cb2a6c000c6",
     "tests/display/esp32_mock/freertos/FreeRTOS.h": "8f0fc4eb236577521ac0a65c9789025249f397dc3c7d7ae8c7d9d971e4a321d1",
     "tests/display/esp32_mock/freertos/semphr.h": "5d61a5d7f726b21092520b86ef1786446e7a0a15a67ea3eec0959728ee787008",
     "tests/display/esp32_mock/freertos/task.h": "b7c6c0420d7da569ecdb4371f6e2c11e5cd3a923095d28e320b97a95ce67e09c",
     "tests/display/esp32_mock/freertos_mock.cpp": "81955d1eaed5653e99a6e864c564e4cc16fcc829e95ed2610d8918fa9d2f3818",
-    "tests/display/esp32_mock/mock_control.h": "3fd92fad9ce786fd7b10c56ea5a8c7ec52fbffa9114cb22d6e03ecb1a233836b"
+    "tests/display/esp32_mock/mock_control.h": "3fd92fad9ce786fd7b10c56ea5a8c7ec52fbffa9114cb22d6e03ecb1a233836b",
+    "include/visions/display/byte_order.h": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5",
+    "src/display/byte_order.cpp": "bdd712c5c579dbccbec42b26b6bfcd8d7a85684ff60baf2c53ca2d0b20d8e5a9",
+    "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+    "tests/display/byte_order_checks.h": "fb218985957a80a019c1349b2fb33576f0863f7995c3e4aac54707c0034f7a46",
+    "tests/display/compute_checks.h": "51e4f476fb7cb50443279e5f485b19b76ceaab985b515383b8d7a497b11d8fea"
   },
-  "byte_swap": "Portable uint16_t shift expression; same target-source test can compile on the Windows native host."
+  "byte_swap": "Shared portable swapRgb565Scalar implementation; adapter remains scalar while exact packed comparison is target-buildable.",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "builds": {
+    "optimized": {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-DARDUINO=1",
+        "-DARDUINO_ARCH_ESP32=1",
+        "-Itests/display/esp32_mock",
+        "-Iinclude",
+        "src/display/pipeline.cpp",
+        "src/display/esp32.cpp",
+        "src/display/byte_order.cpp",
+        "tests/display/esp32_mock/freertos_mock.cpp",
+        "tests/display/test_esp32_adapter.cpp",
+        "-o",
+        "/home/agent/visions-display-work/adapter-optimized"
+      ],
+      "status": "PASS",
+      "stdout": "PASS ESP32 adapter source with host RTOS/LCD doubles: all RGB565 swap values, shared compute/render worker, rejected configs, allocation failures, 40 worker lifecycles, 60 exact frames, single-window alternative; hardware NOT-RUN"
+    },
+    "asan": {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-pthread",
+        "-DARDUINO=1",
+        "-DARDUINO_ARCH_ESP32=1",
+        "-Itests/display/esp32_mock",
+        "-Iinclude",
+        "src/display/pipeline.cpp",
+        "src/display/esp32.cpp",
+        "src/display/byte_order.cpp",
+        "tests/display/esp32_mock/freertos_mock.cpp",
+        "tests/display/test_esp32_adapter.cpp",
+        "-o",
+        "/home/agent/visions-display-work/adapter-asan"
+      ],
+      "status": "PASS",
+      "stdout": "PASS ESP32 adapter source with host RTOS/LCD doubles: all RGB565 swap values, shared compute/render worker, rejected configs, allocation failures, 40 worker lifecycles, 60 exact frames, single-window alternative; hardware NOT-RUN"
+    },
+    "tsan": {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O1",
+        "-g",
+        "-fsanitize=thread",
+        "-fno-omit-frame-pointer",
+        "-pthread",
+        "-DARDUINO=1",
+        "-DARDUINO_ARCH_ESP32=1",
+        "-Itests/display/esp32_mock",
+        "-Iinclude",
+        "src/display/pipeline.cpp",
+        "src/display/esp32.cpp",
+        "src/display/byte_order.cpp",
+        "tests/display/esp32_mock/freertos_mock.cpp",
+        "tests/display/test_esp32_adapter.cpp",
+        "-o",
+        "/home/agent/visions-display-work/adapter-tsan"
+      ],
+      "status": "PASS",
+      "stdout": "PASS ESP32 adapter source with host RTOS/LCD doubles: all RGB565 swap values, shared compute/render worker, rejected configs, allocation failures, 40 worker lifecycles, 60 exact frames, single-window alternative; hardware NOT-RUN"
+    }
+  }
 }

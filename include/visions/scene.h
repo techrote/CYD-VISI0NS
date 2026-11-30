@@ -1,5 +1,6 @@
 #pragma once
 #include "visions/build.h"
+#include "visions/compute.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -49,6 +50,7 @@ struct FrameContext {
   uint32_t time_ms = 0;
   float dt = 1.0f / 60.0f;
   Parameters params;
+  ComputeExecutor* compute=nullptr; // optional; most engines use their serial model unchanged.
 };
 struct RenderContext { const Palette& palette; Parameters params; };
 struct ContentBounds { int x=0; int y=0; int width=0; int height=0; };
@@ -79,6 +81,7 @@ class Scene {
   // previous/current bounds, and force a full refresh after palette/UI/lifecycle
   // changes. Most scenes intentionally retain the default full-frame path.
   virtual bool contentBounds(ContentBounds&) const { return false; }
+  virtual bool supportsParallelUpdate() const { return false; }
 };
 inline uint32_t random32(uint32_t& state) {
   if (!state) state = 0x6d2b79f5u;

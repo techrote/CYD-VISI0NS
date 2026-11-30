@@ -42,13 +42,17 @@ def main():
     shutil.copytree(args.gallery,args.out/"gallery")
     if args.experiments:
         for path in args.experiments.iterdir():
+            if path.resolve()==args.gallery.resolve():continue
+            destination=args.out/"experiments"/path.name
+            destination.parent.mkdir(exist_ok=True)
             if path.is_file():
-                destination=args.out/"experiments"/path.name;destination.parent.mkdir(exist_ok=True)
                 shutil.copy2(path,destination)
+            elif path.is_dir():
+                shutil.copytree(path,destination)
     folder=args.out/"qualification";folder.mkdir(exist_ok=True)
     for name,manifest in (("windows-package",windows),("firmware-package",firmware)):
         (folder/(name+".json")).write_text(json.dumps(manifest,indent=2)+"\n")
-    (args.out/"Open-Gallery.cmd").write_text('@echo off\r\nstart "" "%~dp0gallery\\index.html"\r\n',encoding="ascii")
+    (args.out/"Open-Gallery.cmd").write_bytes(b'@echo off\r\nstart "" "%~dp0gallery\\index.html"\r\n')
     (args.out/"START-HERE.md").write_text(
         "# CYD-VISI0NS owner evaluator\n\n"
         "Disposition: **DRAFT/HOLD**. Physical CYD qualification is **NOT-RUN**.\n\n"
@@ -57,7 +61,7 @@ def main():
         "3. Read `docs/PHYSICAL-EVALUATION.md` before connecting a CYD. The guide separates identity checks, explicit installation and finite measurements.\n"
         "4. `manifest.json` identifies the source, dependencies and SHA-256 of every delivered file. `qualification/` holds the Windows drawing test and independent firmware rebuild receipts.\n"
         "5. Preserve full failed captures as well as successful ones. Visual acceptance and physical display/touch/memory/endurance gates remain for the owner.\n\n"
-        "`firmware/firmware.bin` is the application image for address 0x10000 with the included partition layout. No script runs an installation automatically.\n\n"
+        "`firmware/firmware.bin` is the application image for address 0x10000 with the included partition layout. The guide offers app-only installation for a matching layout and an explicitly selected full installation for a different layout. No script runs an installation automatically.\n\n"
         "`source.zip` contains the complete corresponding source. Host benchmark observations in `experiments/` are not target performance measurements.\n",encoding="utf-8")
     manifest=dict(firmware)
     manifest.update(kind="combined-windows-cyd-evaluator",visual_scenes=len(gallery["scenes"]),visual_presets=len(gallery["frames"]),

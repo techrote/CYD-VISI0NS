@@ -2,6 +2,7 @@
 Import("env")
 import subprocess
 from pathlib import Path
+import shutil
 project = Path(env.subst("$PROJECT_DIR")).resolve()
 try:
     sha = subprocess.check_output(["git", "-C", str(project), "rev-parse", "--short=12", "HEAD"], text=True).strip()
@@ -19,4 +20,9 @@ env["ENV"]["SOURCE_DATE_EPOCH"] = epoch
 for original, normalized in ((project, "/visions"), (Path(env.subst("$PROJECT_CORE_DIR")).resolve(), "/platformio")):
     env.Append(CCFLAGS=["-ffile-prefix-map=" + str(original) + "=" + normalized,
                         "-fdebug-prefix-map=" + str(original) + "=" + normalized])
+# Preserve the exact pinned OTA-selection seed for an explicitly chosen full
+# owner installation. This build step never opens or writes a device.
+framework = Path(env.PioPlatform().get_package_dir("framework-arduinoespressif32"))
+build = Path(env.subst("$BUILD_DIR"));build.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(framework/"tools/partitions/boot_app0.bin", build/"boot_app0.bin")
 

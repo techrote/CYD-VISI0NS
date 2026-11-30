@@ -1,6 +1,6 @@
 {
   "schema": "visions.population.qualification.v1",
-  "recorded_utc": "2026-11-30T16:46:04.655684+00:00",
+  "recorded_utc": "2026-11-30T18:17:17.649655+00:00",
   "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
   "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
   "physical_qualification": "NOT-RUN",
@@ -12,7 +12,9 @@
       "-Wall",
       "-Wextra",
       "-Wconversion",
-      "-Wshadow"
+      "-Wshadow",
+      "-fno-fast-math",
+      "-ffp-contract=off"
     ]
   },
   "sanitizers": {
@@ -23,14 +25,16 @@
       "-g",
       "-fsanitize=address,undefined",
       "-fno-omit-frame-pointer",
-      "-fno-sanitize-recover=all"
+      "-fno-sanitize-recover=all",
+      "-fno-fast-math",
+      "-ffp-contract=off"
     ],
     "environment": {
       "ASAN_OPTIONS": "detect_leaks=0"
     },
     "leak_detector": "NOT-RUN: LeakSanitizer cannot operate under this host process tracer"
   },
-  "o2_o1_sanitizer_frame_and_state_hashes": "EXACT_MATCH_ALL_33_PRESETS",
+  "o2_o1_sanitizer_frame_and_state_hashes": "EXACT_MATCH_36_PRESETS_AND_3_FP32_VARIANTS",
   "gates": [
     "exact aligned Arena admission",
     "rejected zero/half/one-byte-short Arena capacities",
@@ -43,7 +47,14 @@
     "four parameter corners",
     "Q12 homogeneous equilibrium and random concentration bounds",
     "native two-bit cellular step versus independent byte oracle",
-    "exhaustive 65536-phase sine comparison"
+    "exhaustive 65536-phase sine comparison",
+    "Q15 truncating/rounded kernels versus independent int64 periodic stencil oracle",
+    "rolling FP32 one-step error and exact concentration/scratch guards",
+    "reverse/irregular compute partitions for MORPHOGEN and RETICULUM",
+    "reverse single-row kernels versus full-domain execution",
+    "exact rolling morphology raster including every start and zero-length span",
+    "Q12 and FP32 seed concentration equality",
+    "three same-budget FP32 Scene variants admission/replay/render tests"
   ],
   "sine": {
     "maximum_absolute_q15_error": 3.64609,
@@ -53,6 +64,7 @@
   "presets": [
     {
       "scene": "gate",
+      "variant": "default",
       "preset": 0,
       "arena_bytes": 76800,
       "frame_hash": "b4cf828e73c6f984",
@@ -61,6 +73,7 @@
     },
     {
       "scene": "gate",
+      "variant": "default",
       "preset": 1,
       "arena_bytes": 76800,
       "frame_hash": "398f6c2a837d7db5",
@@ -69,6 +82,7 @@
     },
     {
       "scene": "gate",
+      "variant": "default",
       "preset": 2,
       "arena_bytes": 76800,
       "frame_hash": "5cee41feed60e49c",
@@ -77,6 +91,7 @@
     },
     {
       "scene": "ashfire",
+      "variant": "default",
       "preset": 0,
       "arena_bytes": 19360,
       "frame_hash": "516732ceec91c604",
@@ -85,6 +100,7 @@
     },
     {
       "scene": "ashfire",
+      "variant": "default",
       "preset": 1,
       "arena_bytes": 19360,
       "frame_hash": "9f1e255169863d5d",
@@ -93,6 +109,7 @@
     },
     {
       "scene": "ashfire",
+      "variant": "default",
       "preset": 2,
       "arena_bytes": 19360,
       "frame_hash": "ecba225693cac36c",
@@ -101,54 +118,61 @@
     },
     {
       "scene": "kaleido",
+      "variant": "default",
       "preset": 0,
       "arena_bytes": 2304,
-      "frame_hash": "68d5736c56e7d2f2",
+      "frame_hash": "8ffee75ccd4fd49f",
       "state_hash": "c8aaf0ec6cabb7bb",
       "status": "PASS"
     },
     {
       "scene": "kaleido",
+      "variant": "default",
       "preset": 1,
       "arena_bytes": 2304,
-      "frame_hash": "7b7b0ea7d712eb67",
+      "frame_hash": "125ae021f303304a",
       "state_hash": "42216c6e5e610373",
       "status": "PASS"
     },
     {
       "scene": "kaleido",
+      "variant": "default",
       "preset": 2,
       "arena_bytes": 2304,
-      "frame_hash": "9f3ad889c996d8d4",
+      "frame_hash": "e234faca267792cc",
       "state_hash": "3170784d1aaa04fe",
       "status": "PASS"
     },
     {
       "scene": "glyphfall",
+      "variant": "default",
       "preset": 0,
       "arena_bytes": 640,
-      "frame_hash": "2298da11f76c4f18",
+      "frame_hash": "92b277ba707182a2",
       "state_hash": "6df3cae037fb5991",
       "status": "PASS"
     },
     {
       "scene": "glyphfall",
+      "variant": "default",
       "preset": 1,
       "arena_bytes": 640,
-      "frame_hash": "69c46bf54bceebc1",
+      "frame_hash": "bb8272d72aea0c5c",
       "state_hash": "d105955c773f19bd",
       "status": "PASS"
     },
     {
       "scene": "glyphfall",
+      "variant": "default",
       "preset": 2,
       "arena_bytes": 640,
-      "frame_hash": "7643d300475c18cc",
+      "frame_hash": "f8b30a7666e32e21",
       "state_hash": "2b9e81914ea2f645",
       "status": "PASS"
     },
     {
       "scene": "attractor",
+      "variant": "default",
       "preset": 0,
       "arena_bytes": 57600,
       "frame_hash": "6237ea1fc50ac0ee",
@@ -157,6 +181,7 @@
     },
     {
       "scene": "attractor",
+      "variant": "default",
       "preset": 1,
       "arena_bytes": 57600,
       "frame_hash": "174274c3a699ab7d",
@@ -165,6 +190,7 @@
     },
     {
       "scene": "attractor",
+      "variant": "default",
       "preset": 2,
       "arena_bytes": 57600,
       "frame_hash": "3b17b7f9d1ea6cea",
@@ -173,6 +199,7 @@
     },
     {
       "scene": "flowfield",
+      "variant": "default",
       "preset": 0,
       "arena_bytes": 25440,
       "frame_hash": "e48db90cfb2bd295",
@@ -181,6 +208,7 @@
     },
     {
       "scene": "flowfield",
+      "variant": "default",
       "preset": 1,
       "arena_bytes": 25440,
       "frame_hash": "6ed76433d042c2b9",
@@ -189,6 +217,7 @@
     },
     {
       "scene": "flowfield",
+      "variant": "default",
       "preset": 2,
       "arena_bytes": 25440,
       "frame_hash": "573e77f12db2319c",
@@ -197,30 +226,34 @@
     },
     {
       "scene": "morphogen",
+      "variant": "default",
       "preset": 0,
       "arena_bytes": 84672,
-      "frame_hash": "7a39f78bff60da70",
-      "state_hash": "fbe595372f93619",
+      "frame_hash": "4b941b3adbc834a0",
+      "state_hash": "37b3b0ce1d9785c",
       "status": "PASS"
     },
     {
       "scene": "morphogen",
+      "variant": "default",
       "preset": 1,
       "arena_bytes": 84672,
-      "frame_hash": "20a68840020b9e37",
-      "state_hash": "f266b1e4542561c2",
+      "frame_hash": "80eda2c826bbb255",
+      "state_hash": "7a4d5cc0efb49319",
       "status": "PASS"
     },
     {
       "scene": "morphogen",
+      "variant": "default",
       "preset": 2,
       "arena_bytes": 84672,
-      "frame_hash": "842bdce44f6e9587",
-      "state_hash": "fd678f48f293b486",
+      "frame_hash": "2961422f579ee296",
+      "state_hash": "ded4c6141abfff8b",
       "status": "PASS"
     },
     {
       "scene": "excitable",
+      "variant": "default",
       "preset": 0,
       "arena_bytes": 28800,
       "frame_hash": "816c044286d290b9",
@@ -229,6 +262,7 @@
     },
     {
       "scene": "excitable",
+      "variant": "default",
       "preset": 1,
       "arena_bytes": 28800,
       "frame_hash": "b1e042b3469c6d6c",
@@ -237,6 +271,7 @@
     },
     {
       "scene": "excitable",
+      "variant": "default",
       "preset": 2,
       "arena_bytes": 28800,
       "frame_hash": "7ee4caa2e4e1d314",
@@ -245,6 +280,7 @@
     },
     {
       "scene": "organism",
+      "variant": "default",
       "preset": 0,
       "arena_bytes": 23400,
       "frame_hash": "507dd4271b27bf75",
@@ -253,6 +289,7 @@
     },
     {
       "scene": "organism",
+      "variant": "default",
       "preset": 1,
       "arena_bytes": 23400,
       "frame_hash": "a07be7c56eda6b75",
@@ -261,6 +298,7 @@
     },
     {
       "scene": "organism",
+      "variant": "default",
       "preset": 2,
       "arena_bytes": 23400,
       "frame_hash": "6f9a03caeff9f5b5",
@@ -269,6 +307,7 @@
     },
     {
       "scene": "feedback",
+      "variant": "default",
       "preset": 0,
       "arena_bytes": 76800,
       "frame_hash": "4fdca4c4aab2a17",
@@ -277,6 +316,7 @@
     },
     {
       "scene": "feedback",
+      "variant": "default",
       "preset": 1,
       "arena_bytes": 76800,
       "frame_hash": "cfbe6ae36fb9c2a6",
@@ -285,6 +325,7 @@
     },
     {
       "scene": "feedback",
+      "variant": "default",
       "preset": 2,
       "arena_bytes": 76800,
       "frame_hash": "700bb98e01e8747d",
@@ -293,6 +334,7 @@
     },
     {
       "scene": "voxel",
+      "variant": "default",
       "preset": 0,
       "arena_bytes": 35584,
       "frame_hash": "f4da11b16e5a0d05",
@@ -301,6 +343,7 @@
     },
     {
       "scene": "voxel",
+      "variant": "default",
       "preset": 1,
       "arena_bytes": 35584,
       "frame_hash": "c2e979ea6377004e",
@@ -309,39 +352,113 @@
     },
     {
       "scene": "voxel",
+      "variant": "default",
       "preset": 2,
       "arena_bytes": 35584,
       "frame_hash": "7fab5d7e0d57a0f2",
       "state_hash": "34976f0e2c43aeb0",
       "status": "PASS"
+    },
+    {
+      "scene": "reticulum",
+      "variant": "default",
+      "preset": 0,
+      "arena_bytes": 53088,
+      "frame_hash": "7e8922bf86c42cf4",
+      "state_hash": "b00799ff53f53ab",
+      "status": "PASS"
+    },
+    {
+      "scene": "reticulum",
+      "variant": "default",
+      "preset": 1,
+      "arena_bytes": 53088,
+      "frame_hash": "6f523f5c5f9149b8",
+      "state_hash": "2ee5d2367cb400b9",
+      "status": "PASS"
+    },
+    {
+      "scene": "reticulum",
+      "variant": "default",
+      "preset": 2,
+      "arena_bytes": 53088,
+      "frame_hash": "cbfb13907fd95a09",
+      "state_hash": "6294689f1d28fa1d",
+      "status": "PASS"
     }
   ],
   "source_sha256": {
-    "include/visions/app.h": "d89f4447067c6d7f8a5ddca57e6692f681a642c11db225ac44acee57e4f19660",
+    "include/visions/app.h": "fb988d712ac6d7664f4a8819427b51a19034855ba421cc21578800688288c4ab",
+    "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
     "include/visions/population/cellular.h": "4f55539207ca01fc8ec30ec638cbf64c220414a5751e551d415169443e98e1b9",
-    "include/visions/population/common.h": "ecf6108901926e5e09c4d4fbc84025327142901c3b19751cdc1abbb8234b6a1b",
-    "include/visions/population/reaction_diffusion.h": "84dc460fad4adf150a0fdc76cab0abe04c1af37eaafa170d2d2c6b5d699c7ed9",
-    "include/visions/scene.h": "f92a5d7c540eb096e9d6a6f6b989401794422cd4ceebfd032c1fff54f880afed",
+    "include/visions/population/chemotaxis.h": "2dede8fb26ee373c8bb36192338dc00923578f3008202d54091b8d3c445fe82b",
+    "include/visions/population/common.h": "a7607ff6fb4c5624f43c3373ee7252fd7eb0ef80f656e049d5257f5b37341e60",
+    "include/visions/population/morphogen_raster.h": "04fce674076fe7ac54c6ccce1da79446da96032dd7ee15e144138ec6c453579a",
+    "include/visions/population/reaction_diffusion.h": "b9a3f94b5f7b1f87da4128a3eba861611e2201a9329fa346adcb8216d4921a29",
+    "include/visions/scene.h": "fadd57f4d1bea70f2ef516ad45d172550b4fa2c9b660ee73c4176bfcc4ce880b",
     "src/app/palette.cpp": "bc55aaf08f07e9af1049ac0cd9c23b49491bc490c607a6ac125f0e4b3047f21b",
     "src/population/ashfire.cpp": "02f96ee428459f5d5b44722a265353d220c3eda77ae2bb099a7ab2ad1e16b3dd",
-    "src/population/attractor.cpp": "5e7ceda5d236e918874dc2a8dd375841505d3284b2179f6503ea8e2fd07d31ca",
+    "src/population/attractor.cpp": "8f2a395ed69fea67479d85c4ab7835d1b33091f85b9294c69ed67e613495aef1",
     "src/population/excitable.cpp": "0900c48abd0ea0031470929687afc9c39ab28e28beb0ba46cad9881d5f0b3724",
     "src/population/feedback.cpp": "5cf5d638ea1574616adab3365018cf9bd259f4292e425020f251d4a8e8619dea",
     "src/population/flowfield.cpp": "b41de473ea45f32c31946441a1b8164edc3bf890745baeb70f0c4a10f1118568",
     "src/population/gate.cpp": "c6198ad07913e44af621abecbb610e253ebc59efcf8f42859b54201a3b5bfbaf",
-    "src/population/glyphfall.cpp": "38723d154eb7440edb3a4ac9e43e376ccd04335ca24dd6d6f669971760294477",
-    "src/population/kaleido.cpp": "a038d19f56561c1efffb5ea8baca019cdd76edc60cf04c208b99678aa67fefbf",
-    "src/population/morphogen.cpp": "9276556bfe891e1e9f3baaa3d6b5042211a936e4fb24b833a55fa1cc3be1037b",
-    "src/population/organism.cpp": "8e1fcdbf493655fbeeadea9fb98b50fdadcf4bf941ff560bfa6fa73372344bdc",
-    "src/population/population.cpp": "2a214324a901bc79f98dae0d6f0df7c69881c53b1d3b35e84b9fa9e9aab8cc5d",
+    "src/population/glyphfall.cpp": "a2879d79c288c45c5bdf30cccfe402958f19052f83ca4817c960fb728e01cc79",
+    "src/population/kaleido.cpp": "1a68d3faac5995e9d84125ac6ca09da60fa2c78bb3562d0cb98ae6241270c7e1",
+    "src/population/morphogen.cpp": "21754f9946a206525c506013ab6dffd987fb2f53215bfc2cf589db3664a2ba3d",
+    "src/population/morphogen_raster.cpp": "d42113dc328643765274715ccfc4db32379c28b7e16de0cbf51c440e66ff34ec",
+    "src/population/organism.cpp": "e1ed27aa01ab0d865934d871b615f7567917451d8ad20daa682aa7454481bccd",
+    "src/population/population.cpp": "21d5f60bfd608bc1e03bb334c82281b96e3dfc35de1814bbf3ff55779c207e52",
+    "src/population/reticulum.cpp": "4f6af28ff3602446ca4516f046a7c6e31d8b16b0229195651806bede745fc042",
     "src/population/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
     "src/population/voxel.cpp": "4f338d73aa44eb39db3f8c8b30487d3ea37e568517dee6ea9a2f0427bc4faaaf",
-    "tests/population/test_population.cpp": "e1d6f462136b460bfff3c50e08c7712e41199b2529a75e4acefc059637d1fbe2"
+    "tests/population/test_population.cpp": "6cf3ff2c7534f24b4c1d8f31767abad0d1b9faadf051503698030dd9f94da1af"
   },
   "scope_notes": [
     "Native host evidence, not physical ESP32 timing or physical visual validation.",
     "Hashes describe this compiler/configuration cohort; no cross-toolchain trajectory identity is claimed.",
-    "Generated gallery pixels are renderer output rather than photographs.",
-    "Source receipt includes comment-only contract clarification made after the successful compilation; compiled algorithm text is unchanged."
-  ]
+    "Generated gallery pixels are renderer output rather than photographs."
+  ],
+  "rolling_float": {
+    "maximum_one_step_concentration_error": 1.47574e-07,
+    "asserted_tolerance": 1e-06,
+    "scratch_rows": 6,
+    "complete_scene_arena_bytes": 84672,
+    "appearance_scratch_phase_shared": true
+  },
+  "numerical_variants": [
+    {
+      "scene": "morphogen",
+      "variant": "fp32-rolling",
+      "preset": 0,
+      "arena_bytes": 84672,
+      "frame_hash": "77d2e0f0a9dab1f4",
+      "state_hash": "99083a1765e3e4a",
+      "status": "PASS"
+    },
+    {
+      "scene": "morphogen",
+      "variant": "fp32-rolling",
+      "preset": 1,
+      "arena_bytes": 84672,
+      "frame_hash": "398a9a1d4ae8c5f5",
+      "state_hash": "1b968046432cea74",
+      "status": "PASS"
+    },
+    {
+      "scene": "morphogen",
+      "variant": "fp32-rolling",
+      "preset": 2,
+      "arena_bytes": 84672,
+      "frame_hash": "9b27ad6d51bf8740",
+      "state_hash": "254994a91e84486b",
+      "status": "PASS"
+    }
+  ],
+  "rolling_raster": {
+    "exact_checked_partitioned_boundary_pixels": 4392096,
+    "arena_bytes_added": 0,
+    "default_preset_hashes": "UNCHANGED_ALL_36",
+    "reference_retained": true
+  }
 }

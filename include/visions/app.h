@@ -39,6 +39,7 @@ class App {
   void setPaused(bool paused) { paused_ = paused; }
   void setHud(bool visible) { hud_ = visible; }
   void setPalette(unsigned index);
+  void setComputeExecutor(ComputeExecutor* executor){compute_=executor;}
   Scene* scene() { return scene_; }
   const Scene* scene() const { return scene_; }
   const Palette& palette() const { return palette_; }
@@ -58,6 +59,7 @@ class App {
   void overlaySpan(int x, int y, int count, uint16_t* pixels) const;
  private:
   Scene* scene_ = nullptr;
+  ComputeExecutor* compute_=nullptr; // nonowning; executor must outlive updates.
   Arena arena_;
   Palette palette_{};
   Parameters params_{};

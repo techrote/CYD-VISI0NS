@@ -54,10 +54,36 @@ def main() -> None:
             invoke(exe, "sequence", "--scene", scene["id"], "--palette", PALETTES.get(scene["id"], 0),
                    "--seed", scene["seed"], "--frames", 36, "--stride", 4, "--warmup", steps, "--out", folder)
             frames = [Image.open(f).convert("RGB") for f in sorted(folder.glob("*.ppm"))]
-            path = out / f'{scene["id"]}.gif'
-            frames[0].save(path, save_all=True, append_images=frames[1:], duration=67, loop=0, optimize=False)
-            animations.append({"scene": scene["id"], "file": path.name, "frames": len(frames),
-                               "simulation_stride": 4, "display_duration_ms": 67,
+            # Animated WebP preserves the renderer's RGB565-expanded colours.
+            # A GIF would impose an additional 256-colour palette per frame.
+            # Four 60 Hz model steps occupy 66 2/3 ms; distribute integer
+            # milliseconds without cumulative drift or duplicate-frame loss.
+            encoded, durations = [], []
+            for index, frame in enumerate(frames):
+                duration = (66, 67, 67)[index % 3]
+                if encoded and frame.tobytes() == encoded[-1].tobytes():
+                    durations[-1] += duration
+                else:
+                    encoded.append(frame)
+                    durations.append(duration)
+            path = out / f'{scene["id"]}.webp'
+            encoded[0].save(path, save_all=True, append_images=encoded[1:],
+                            duration=durations, loop=0, lossless=True, quality=100, method=4)
+            with Image.open(path) as decoded:
+                if decoded.n_frames != len(encoded):
+                    raise ValueError(f"Animation frame count changed: {scene['id']}")
+                for index, expected in enumerate(encoded):
+                    decoded.seek(index)
+                    pixels = decoded.convert("RGB")
+                    if pixels.tobytes() != expected.tobytes():
+                        raise ValueError(f"Animation RGB changed: {scene['id']} frame {index}")
+                    if decoded.n_frames > 1 and decoded.info.get("duration") != durations[index]:
+                        raise ValueError(f"Animation timing changed: {scene['id']} frame {index}")
+            animations.append({"scene": scene["id"], "file": path.name,
+                               "frames_generated": len(frames), "frames_encoded": len(encoded),
+                               "simulation_stride": 4, "durations_ms": durations,
+                               "lossless_rgb_verified": True,
+                               "frame_rgb_sha256": [hashlib.sha256(f.tobytes()).hexdigest() for f in frames],
                                "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
             shutil.rmtree(folder)
     # Pixel-exact screenshots, enlarged only in the contact sheet for readability.
@@ -88,7 +114,7 @@ def main() -> None:
     for s in scenes:
         ident = html.escape(s["id"])
         variants = "".join(f'<figure><img loading="lazy" src="{ident}-{p}.png" alt="{html.escape(s["presets"][p])}"><figcaption>{html.escape(s["presets"][p])}</figcaption></figure>' for p in range(3))
-        moving = f'<img loading="lazy" class="motion" src="{ident}.gif" alt="{ident} motion preview">' if not args.no_animation else ""
+        moving = f'<img loading="lazy" class="motion" src="{ident}.webp" alt="{ident} motion preview">' if not args.no_animation else ""
         cards.append(f'<section id="{ident}"><h2>{html.escape(s["name"])}</h2><p>{html.escape(s["family"])} · {s["arena_budget"]:,} byte arena budget · seed {s["seed"]}</p><div class="variants">{variants}{moving}</div><p>Controls: {html.escape(s["param_x"])} / {html.escape(s["param_y"])}</p></section>')
     document = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CYD-VISI0NS gallery</title><style>body{margin:0;background:#080d17;color:#e5f2f5;font:16px system-ui;line-height:1.6}main{max-width:1420px;margin:auto;padding:32px}h1{font-size:clamp(36px,6vw,72px);letter-spacing:-.04em;color:#a5f2d5;margin-bottom:0}h2{margin:0}p{color:#9cb1c4}.intro{max-width:880px}section{padding:26px 0;border-top:1px solid #203044}.variants{display:flex;gap:16px;flex-wrap:wrap}figure{margin:0}img{width:320px;max-width:100%;height:auto;image-rendering:pixelated;border-radius:4px}figcaption{font-size:13px;color:#b8c9d6}a{color:#a5f2d5}.motion{border:1px solid #477b70}</style><main><h1>CYD-VISI0NS</h1><p class="intro">Distinct small worlds for a 320 × 240 screen. These are deterministic images from the actual portable C++ renderer. Animation timing is a native preview; classic ESP32 performance and physical display quality await owner evaluation.</p><p><a href="contact-sheet.png">Contact sheet</a> · <a href="manifest.json">Exact seeds, hashes and resource receipts</a></p>' + ''.join(cards) + '</main></html>'
     (out / "index.html").write_text(document, encoding="utf-8")

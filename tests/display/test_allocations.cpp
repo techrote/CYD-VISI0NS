@@ -1,5 +1,6 @@
 #include "visions/display/pipeline.h"
 #include "visions/display/native_rows.h"
+#include "compute_checks.h"
 #include <array>
 #include <atomic>
 #include <cstdlib>
@@ -49,14 +50,19 @@ class Discard final : public Sink {
 int main() {
   NativeRows rows;
   fail_after.store(0); CHECK(!rows.begin()); CHECK(!rows.ready());
+  visions::display::test::qualifyComputeRanges(rows,false);
   fail_after.store(1); CHECK(!rows.begin()); CHECK(!rows.ready());
+  visions::display::test::qualifyComputeRanges(rows,false);
   fail_after.store(-1); CHECK(rows.begin());
   std::array<uint16_t,320*8> a{},b{};
   Palette p{}; RenderContext context{p,{}}; Fill scene; Discard sink; Pipeline pipeline; FrameStats stats;
   const unsigned before=allocations.load();
   CHECK(pipeline.configure({},a.data(),b.data(),a.size()));
-  for(unsigned i=0;i<200;++i)CHECK(pipeline.present(scene,context,sink,rows,stats));
+  for(unsigned i=0;i<200;++i) {
+    visions::display::test::qualifyComputeRanges(rows,true);
+    CHECK(pipeline.present(scene,context,sink,rows,stats));
+  }
   CHECK(allocations.load()==before);
   rows.end();
-  std::puts("display allocations: PASS (state/thread creation failures recover; 200 parallel frames allocate zero C++ heap objects)");
+  std::puts("display allocations: PASS (state/thread creation failures recover; 200 alternating compute/raster cycles allocate zero C++ heap objects)");
 }

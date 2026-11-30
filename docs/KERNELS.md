@@ -26,15 +26,16 @@ The USBaudio trees at `768c0af7e81d6bbd490b41e8b4c214626e1087ec` and `12741dfa61
 |---|---|---|
 | Oscillator | Double oracle, float library sine, nearest Q15 table, interpolated Q15, branchless equivalent, four-sample unrolling, recursive float rotation | Unsigned Q32 phase wrapping; 1,024-entry read-only Q15 table. PLASMA, WARP and SPECTRAL exercise the lookup paths. |
 | Spatial synthesis | Per-pixel float sine and separable axis tables plus diagonal lookup | Matched 320×8 three-wave field, at most one 8-bit intensity-code difference in the benchmark cohort. |
-| Reconstruction | Q8 integer bilinear interpolation and independent double oracle | Clamped boundaries; supports degenerate 1×N/N×1 grids. INTERFERENCE and FRACTAL reconstruct compact state at full output resolution. |
+| Reconstruction | Q8 scalar bilinear interpolation, exact span-local column cache and independent double oracle | Clamped boundaries; supports degenerate 1×N/N×1 grids. INTERFERENCE and FRACTAL use the exact cache to reconstruct compact state at full output resolution. |
 | RGB565 decay | Three independent channel products and widened red/blue lanes | Exact `floor(channel*gain/256)` for every RGB565 color and gain 0–256. SPECTRAL and FRACTAL exercise the color kernels. |
-| Color blending | Rounded per-channel RGB565 interpolation | Alpha 0–255, exact endpoints. No generic packed intermediate is added to the display path. |
+| Color blending | Rounded per-channel RGB565 interpolation and widened red/blue lane alternative | Alpha 0–255, exact endpoints and independent channel equality. The scalar path remains the scene baseline pending target measurement. |
+| Display byte order | Shared scalar and alias-safe 32-bit pair routines from the display workstream | Matched 320×8 RGB565 strips. Both outputs are compared directly with an independent byte-order oracle outside timing. The adapter retains scalar conversion. |
 | Diffusion | Scalar boundary oracle and contiguous row stencil | `(4C+N+S+E+W)/8`, zero exterior, disjoint input/output. |
 | Cellular evolution | Scalar B3/S23, rolling column sums, native 32-cell bit-plane evaluation | Zero exterior; packed computation operates directly on 1-bit state. Conversion is outside the packed benchmark interval. |
 | Particle updates | Array of structures and structure of arrays | Identical float operations and input resets; retained because the preferred layout is workload and compiler dependent. |
 | Fractal iteration | Float Julia iteration, independent double oracle, LUT escape smoothing | Escape radius 2, bounded iteration count; log-log smoothing avoids per-pixel logarithms. |
 
-The sine table occupies 2,048 bytes of read-only data. The first classic-target ELF placed it in `.flash.rodata`; it does not consume a 2 KiB mutable SRAM table. No lazy table initialization occurs during rendering, so simultaneous render readers cannot race a table constructor.
+The sine table occupies 2,048 bytes of read-only data. The [first classic-target ELF observation](../tests/kernels/evidence/xtensa-codegen-initial.json) placed it in `.flash.rodata`; it does not consume a 2 KiB mutable SRAM table. No lazy table initialization occurs during rendering, so simultaneous render readers cannot race a table constructor.
 
 ### Classic Xtensa code generation
 
@@ -44,6 +45,8 @@ The compiler-only receipt in [xtensa-codegen.json](../tests/kernels/evidence/xte
 - The branchless equivalent removes the interpolation's conditional branch in this compiler output. It is numerically identical for all 67,108,864 distinct interpolation inputs. It remains an experiment: the host benchmark favored the original lookup.
 - The unrolled function has a substantially larger instruction footprint. Removing loop overhead is not automatically a useful exchange for flash instruction-cache pressure.
 - Widened RGB565 lanes use two multiplies instead of three, but add masks and shifts. Static function instruction count increases from 25 to 29, so a target throughput gain cannot be inferred from multiply count alone.
+- Rounded RGB565 blending replaces six ordinary products plus three multiply-high division sequences with four products and bounded shift/add division. Its entire function grows from 36 to 42 static instructions. It is retained as a competing implementation; this inspection does not select it over the scalar scene path.
+- The fixed-grid reconstruction probe inlines the column cache and removes the generic scalar interpolation call from its pixel loop. Its 85-instruction body includes setup, bounds and cache-miss branches; comparing that entire body with the 16-instruction calling wrapper would omit the scalar callee's work. Neither count is a measured per-pixel cost.
 - Both particle layouts emit two `mul.s` and two `add.s` operations per particle. The SoA form adds pointer-update work in this compiler output.
 - Native packed Life uses ordinary shifts, XOR, AND and OR to count 32 neighborhoods in parallel. This is scalar bit-plane computation, not unavailable S3 SIMD.
 
@@ -59,7 +62,7 @@ All scenes have three independent parameter presets, stable seeds, bounded arena
 | SPECTRAL | Six separable standing-wave modes with independently evolving amplitudes; luminous nodal curves | Copper plate; Cathedral; Crossed membrane | Modal tension; Nodal width | 6,720 |
 | FRACTAL | 160×120 Julia computation; three compact intensity images, bounded row work and temporal crossfade | Ember archipelago; Glass dendrites; Spiral garden | Magnification; Iteration depth | 57,600 |
 
-These numbers are arena payloads, not total board RAM. Add each scene object's small allocation, the application, display strips, task stacks and driver/OS allocations. The only significant automatic render array is SPECTRAL's six row coefficients. Firmware heap/largest-block/stack telemetry supplies the physical accounting; native arena counts do not establish available internal SRAM on a board.
+These numbers are arena payloads, not total board RAM. Add each scene object's small allocation, the application, display strips, task stacks and driver/OS allocations. Automatic render state includes SPECTRAL's six row coefficients and the small span-local reconstruction caches. Firmware heap/largest-block/stack telemetry supplies the physical accounting; native arena counts do not establish available internal SRAM on a board.
 
 Default seeds are PLASMA `0x504c4153`, INTERFERENCE `0x57415645`, WARP `0x57415250`, SPECTRAL `0x4d4f4445` and FRACTAL `0x4a554c49`. The complete application exposes these scenes through the same selector, presets, palettes, pause/reset and parameter controls as the population scenes.
 
@@ -80,7 +83,9 @@ The reference tests use the same sources, seed, phase schedule and controls. All
 | Double slit / default |9.560 |2.765 |1.662 |12 |
 | Double slit / stress |26.145 |6.010 |4.112 |38 |
 
-Compensation reduces RMS error in these cohorts. Its worst localized error in the Prism stress case increases from 68 to 82 compared with reconstruction without compensation; the improvement is not pointwise dominance. The error-location report below distinguishes localized source-center error from the field-wide RMS improvement. This scene is an explicitly approximate compact-grid rendering, not a claim of identity with native-resolution evaluation. [The recorded comparison](../tests/kernels/evidence/reconstruction-comparison.json) preserves all three experiments. The live independent reference is in `interferenceReferenceTests`.
+Compensation reduces RMS error in these cohorts. Its worst localized error in the Prism stress case increases from 68 to 82 compared with reconstruction without compensation; the improvement is not pointwise dominance. That maximum occurs at `(163,50)`, exactly at a source center, where the radial wave is poorly represented by the compact grid. Three sources/default also peaks at its source center `(163,62)`, while Three sources/stress peaks 54.9 pixels from its nearest source. A source-local correction therefore cannot be assumed to resolve every cohort's maximum. This scene is an explicitly approximate compact-grid rendering, not a claim of identity with native-resolution evaluation. [The recorded comparison](../tests/kernels/evidence/reconstruction-comparison.json) and [all-alternative review sheet](../tests/kernels/evidence/interference-alternatives.png) preserve all three experiments. The live independent reference is in `interferenceReferenceTests`.
+
+The selected scalar arithmetic was then reorganized without changing its image: a span-local cache computes vertically interpolated column pairs once and reuses them across enlarged output pixels. Adjacent source cells reuse the previous right column. Multiplications retain their full precision until one final rounding step, so the result matches scalar bilinear interpolation exactly, including clamped edges. Both scalar and cached routines remain executable benchmark cases. [All 235 preview fingerprints match](../tests/kernels/evidence/cached-preview-equivalence.json) the pre-cache renderer; independent per-sample oracle tests establish exactness separately from those supplementary image hashes. The cache adds no persistent scene allocation and no shared mutable state.
 
 SPECTRAL's first presentation used a very narrow white-core threshold. Inspection showed isolated bright samples on otherwise smooth nodal lines. The selected continuous cubic white contribution broadens that highlight and removes the threshold discontinuity. FRACTAL's initial integer escape bands were replaced with an interpolated log-log correction and completed-image crossfading. Its auxiliary table contains 514 bytes; measured interpolation error is below 0.004 escape iterations in the sampled range.
 
@@ -95,7 +100,8 @@ SPECTRAL's first presentation used a very narrow white-core threshold. Inspectio
 | Branchless Q15 arithmetic | Exact equality over all 67,108,864 interval/fraction combinations; the six unused low phase bits cannot change either result. |
 | Recursive rotation | Maximum sine error 1.37039228e−5 and norm error 2.62948169e−5 across 4,096 blocks of 320 samples; limits 3e−5 and 4e−5. Reset at block boundaries. |
 | RGB565 scale | All 65,536 colors × 257 gains match the channel oracle exactly. |
-| Bilinear reconstruction | Exact match with the double oracle over clamped and degenerate-grid cohorts. |
+| RGB565 blending | All 65,536 colors × 256 alpha values, with a full-color permuted partner, match the scalar channel oracle. This is a declared 16,777,216-pair cohort, not all possible color pairs. |
+| Bilinear reconstruction | Scalar and cached paths match the double oracle over clamped, arbitrary-order, adjacent-column and degenerate-grid cohorts. |
 | Cellular/stencil alternatives | Exact output and multigeneration replay across ordinary boundaries and packed-word boundaries. |
 | Fractal log-log LUT | Maximum 0.960832853 Q8 codes, or 0.00375325333 escape iterations, over 131,073 samples; limit 1.5 Q8 codes. |
 | Float Julia versus double | 518,400 samples; 539 escape-iteration disagreements and 132 inside/outside disagreements at 96 iterations. Maximum iteration difference 46 near sensitive boundaries. |
@@ -109,7 +115,13 @@ The kernel tests additionally review the population agent's Gray–Scott Q12 imp
 
 The integer oracle agrees exactly. The one-step double comparison observed at most 3.03706684 Q12 concentration codes, below the explicit five-code bound. Three 5,000-step trajectories remain bounded and finite. However, their final RMS concentration disagreement with double is approximately 0.133, 0.100 and 0.086 for diffusion 96, 128 and 256. Pointwise final differences are much larger than one-step rounding error. This is recorded nonlinear trajectory divergence, **not numerical equivalence over time**. Similar mean concentrations or occupied areas do not make the two trajectories identical.
 
-Local ASan, UBSan and float-cast-overflow execution supplements these tests. This container cannot run LeakSanitizer under its process supervisor; local execution uses `ASAN_OPTIONS=detect_leaks=0` and records that limitation. The repository CI is the separate integrated qualification gate. No native result establishes target timing, target heap stability or physical visual acceptance.
+The population workstream subsequently compared Q12, truncating Q15, rounded Q15 and floating-point trajectories under the actual visual presets. It found numerical freezing in Q12 Fingerprint and selected rounded Q15 concentrations in the same 16-bit containers. The retained Q12 tests above continue to characterize that alternative; they are not the selected scene's precision contract. [Population morphology evidence](../tests/population/evidence/morphology-comparison.json), its independent integer oracle and the [specimen documentation](SPECIMENS.md) record the selected rounding semantics and long-run image consequences.
+
+### Shared simulation/render worker integration
+
+The independent [App integration test](../tests/compute_integration.cpp) compares a serial application with an application whose MORPHOGEN and RETICULUM simulation jobs reuse the same persistent worker as rendering. It covers all 17 scenes and 51 presets, dynamic controls, paused updates, odd/even/one-row strips, display rejection followed by scene replacement, reset, invalid admission, worker shutdown/restart and null-executor fallback. Callback instrumentation verifies exactly-once row visitation and synchronous completion. Full used-arena comparisons and exact complete-frame comparisons are separate from state hashes. Optimized, ASan/UBSan/float-cast-overflow and separate ThreadSanitizer executions each pass **2,733 state/arena comparisons, 420 exact frames and 57 lifecycle checks**, with 651 instrumented calls covering 59,091 rows. The [source-pinned receipt](../tests/kernels/evidence/compute-integration.json) retains commands and output identities. This tests the reuse contract, while the display workstream's primitive and actual-ESP32-adapter models qualify the underlying executor. Host throughput measurements live in `display_compute_benchmark`; they do not predict classic-target speedup.
+
+The [23-case source snapshot](../tests/kernels/evidence/native-qualification.json) passes 555 kernel checks under optimized native execution and ASan/UBSan/float-cast-overflow. A second optimized run writes all 24 reference/alternative images and passes 579 checks including those output checks. This container cannot run LeakSanitizer under its process supervisor; local execution uses `ASAN_OPTIONS=detect_leaks=0` and records that limitation. The repository CI is the separate integrated qualification gate. No native result establishes target timing, target heap stability or physical visual acceptance.
 
 ## Benchmarking
 
@@ -122,23 +134,26 @@ ctest --test-dir build --output-on-failure
 build/kernel_benchmark
 ```
 
-The firmware serial command is `kernels 31`, accepting 3–101 repetitions. It temporarily releases the active scene, reclaims its arena, emits numerical checks and raw chronological samples, and reinitializes the selected scene from its seed afterward, then restores its controls and pause state. Its previous evolving state is not retained. The finite laboratory mode suspends scene updates and touch interaction while it runs; the integration review in [KERNELS-REVIEW.md](KERNELS-REVIEW.md) records the remaining timing/capture closure items. It does not flash or modify firmware. The runner's public API is [benchmark.h](../include/visions/kernels/benchmark.h): caller-owned arena, monotonic nanosecond callback, result/check callbacks and an optional yield callback.
+The firmware serial command is `kernels 31`, accepting 3–101 repetitions. It temporarily releases the active scene, reclaims its arena, emits numerical checks and raw chronological samples, and reinitializes the selected scene from its seed afterward, then restores its controls and pause state. Its previous evolving state is not retained. The finite laboratory mode suspends scene updates and touch interaction while it runs. The integration review in [KERNELS-REVIEW.md](KERNELS-REVIEW.md) records the resolved bounded UART barrier, capture validation and remaining evidence distinctions. It does not flash or modify firmware. The runner's public API is [benchmark.h](../include/visions/kernels/benchmark.h): caller-owned arena, monotonic nanosecond callback, result/check callbacks and an optional yield callback.
 
-The suite contains 17 workload cases, four warmups and identical input resets. Actual workspace allocation is 56,080 bytes; reserve 65,536 bytes. Hash inspection, resets, output and yields are outside timed intervals. Clock callback cost and preemption remain inside. Two 101-entry timing arrays and ordinary call frames are additional stack storage. Target stack high-water telemetry must establish its physical margin.
+The frozen suite contains **23 workload cases and 14 numerical gates**, four warmups and identical input resets. It includes scalar/cached reconstruction, scalar/pair byte swapping and scalar/lane color blending as matched 320×8 workloads. Actual workspace allocation is 56,080 bytes; reserve 65,536 bytes. Hash inspection, resets, output and yields are outside timed intervals. Clock callback cost and preemption remain inside. Two 101-entry timing arrays and ordinary call frames are additional stack storage. Target stack high-water telemetry must establish its physical margin.
 
-The [host receipt](../tests/kernels/evidence/host-benchmark.jsonl) is GCC 14.2.0 on the execution host. Selected observed medians are shown only to demonstrate functioning comparisons:
+The [23-case host receipt](../tests/kernels/evidence/host-benchmark-23.jsonl) is GCC 14.2.0 on the execution host, tied to the source snapshot above. Earlier 17- and 19-case receipts are retained separately. Selected observed medians are shown only to demonstrate functioning comparisons:
 
 | Matched comparison | Host median reference / alternative |
 |---|---:|
-| Float sine / interpolated Q15, 320 outputs |2,374 /591 ns |
-| Ordinary lookup / branchless equivalent |591 /671 ns |
-| Ordinary lookup / four-sample unroll |591 /581 ns |
-| Float direct field / separable lookup, 320×8 |24,456 /8,636 ns |
-| Scalar Life / rolling columns / native packed state, 128×96 |164,389 /24,046 /4,208 ns |
+| Float sine / interpolated Q15, 320 outputs |2,475 /581 ns |
+| Ordinary lookup / branchless equivalent |581 /661 ns |
+| Ordinary lookup / four-sample unroll |581 /561 ns |
+| Float direct field / separable lookup, 320×8 |24,496 /8,566 ns |
+| Scalar Life / rolling columns / native packed state, 128×96 |153,628 /23,244 /4,228 ns |
 | RGB565 scalar / separated lanes, 320×8 |5,551 /4,238 ns |
 | Particle AoS / SoA, 512 particles |241 /350 ns |
+| Scalar / cached bilinear reconstruction, 320×8 |15,719 /4,378 ns |
+| Scalar / paired RGB565 byte swap, 320×8 |471 /441 ns |
+| Scalar / widened-lane RGB565 blend, 320×8 |12,253 /10,309 ns |
 
-These values are neither a controlled target experiment nor a forecast of CYD presentation FPS. Other engineering work ran on the host, and some observed tails greatly exceed the medians. The raw observations, p95 and maximum values are retained. Small differences such as lookup versus unrolling should not decide an embedded default from this host run. The branchless variant's different host result despite attractive Xtensa code generation is a useful negative result. Each field benchmark includes its strip's axis preparation; an entire frame that reuses those axes is a different workload.
+These values are neither a controlled target experiment nor a forecast of CYD presentation FPS. Other engineering work ran on the host, and some observed tails greatly exceed the medians. The raw observations, p95 and maximum values are retained. Small differences such as lookup versus unrolling or the two byte swaps should not decide an embedded default from this host run. The branchless variant's different host result despite attractive Xtensa code generation, and the slower SoA particle update, are useful negative results. Each field benchmark includes its strip's axis preparation; an entire frame that reuses those axes is a different workload.
 
 Classic-CYD physical kernel results remain **NOT-RUN**. The firmware runner makes matched measurement available immediately after the owner has installed and identified the candidate.
 
@@ -147,6 +162,6 @@ Classic-CYD physical kernel results remain **NOT-RUN**. The firmware runner make
 - Compare the retained oscillator, layout, decay and packed-state alternatives on the actual classic target under the same clock, compiler, display load and memory placement. Record useful additional visual computation as well as presentation rate.
 - Investigate a small native-resolution correction around INTERFERENCE source centers; use the recorded maximum-error coordinates and reference images to choose a correction region, then compare its cost with a denser simulation grid.
 - Compare FRACTAL's 160×120 three-image temporal reconstruction with 80×60 faster computation and a native-resolution static view. Preserve motion cadence and image quality as separate quantities.
-- Add a controlled Q16 or float Gray–Scott variant and compare morphology over long trajectories. The Q12 one-step bound is insufficient to choose long-run numerical quality.
+- Measure the retained Q12, truncating/rounded Q15 and floating-point Gray–Scott alternatives on the target, using the population workstream's actual morphology comparison as the quality constraint. The Q12 one-step bound is insufficient to choose long-run numerical quality.
 - Measure code-cache effects of unrolling and concurrent rendering. Large instruction bodies and two-core access to flash-backed tables can change a microbenchmark's ordering.
 - Promote native packed cellular state into additional visual specimens when the automaton's state model fits it. A pack/unpack wrapper around RGB565 would not provide the same computational benefit.

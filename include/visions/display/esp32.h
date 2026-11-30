@@ -1,5 +1,6 @@
 #pragma once
 #include "visions/display/pipeline.h"
+#include "visions/compute.h"
 
 #if defined(ARDUINO_ARCH_ESP32)
 #include <LovyanGFX.hpp>
@@ -49,7 +50,7 @@ class LovyanStreamSink final : public Sink {
 // queue allocations. Core 0 renders the lower half of each block while caller
 // (normally loop/core 1) renders the upper half. All display submission is caller
 // only. Optional until measured on the physical CYD; sequential fallback is safe.
-class Esp32Rows final : public RowExecutor {
+class Esp32Rows final : public RowExecutor, public ComputeExecutor {
  public:
   Esp32Rows() = default;
   ~Esp32Rows() override { end(); }
@@ -60,8 +61,14 @@ class Esp32Rows final : public RowExecutor {
   bool ready() const { return task_ != nullptr; }
   unsigned stackHighWaterBytes() const;
   RenderTimes render(const Scene&, const RenderContext&, Rect, uint16_t*, Clock) override;
+  // Simulation and rendering share this task; neither operation may be nested.
+  void forRows(unsigned rows, Function function, void* context) override;
  private:
-  struct Job { const Scene* scene; const RenderContext* context; Rect rect; uint16_t* pixels; Clock clock; };
+  struct Job {
+    const Scene* scene; const RenderContext* context; Rect rect; uint16_t* pixels; Clock clock;
+    Function function = nullptr; void* compute_context = nullptr;
+    unsigned row_begin = 0, row_end = 0;
+  };
   static void run(void* self);
   void loop();
   TaskHandle_t task_ = nullptr;

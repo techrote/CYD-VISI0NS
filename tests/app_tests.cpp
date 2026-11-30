@@ -14,7 +14,8 @@
 #include <vector>
 
 static std::atomic<size_t> allocations{0};
-void* operator new(std::size_t n) {++allocations;if(void* p=std::malloc(n?n:1))return p;throw std::bad_alloc();}
+static std::atomic<bool> fail_next_allocation{false};
+void* operator new(std::size_t n) {++allocations;if(fail_next_allocation.exchange(false))throw std::bad_alloc();if(void* p=std::malloc(n?n:1))return p;throw std::bad_alloc();}
 void* operator new[](std::size_t n){return ::operator new(n);}
 void* operator new(std::size_t n,const std::nothrow_t&)noexcept{try{return ::operator new(n);}catch(...){return nullptr;}}
 void* operator new[](std::size_t n,const std::nothrow_t&)noexcept{try{return ::operator new[](n);}catch(...){return nullptr;}}
@@ -55,6 +56,15 @@ void lifecycle() {
   for(size_t i=0;i<sceneCount();++i) {
     const auto& meta=sceneInfo(i);require(ids.insert(meta.id).second,"duplicate scene ID");
     require(meta.state_bytes<=kSceneArenaCapacity,"budget too large");require(findScene(meta.id)==static_cast<int>(i),"scene lookup");
+    if(app.scene()) {
+      const auto* previous=app.scene();const auto state=previous->stateHash();const auto generation=app.generation();
+      const auto used=app.arenaUsed();
+      fail_next_allocation=true;
+      require(!app.select(i),"failed scene object allocation accepted");
+      require(!fail_next_allocation.load(),"factory allocation failure was exercised");
+      require(app.scene()==previous&&app.generation()==generation&&app.arenaUsed()==used&&app.scene()->stateHash()==state,
+              "object allocation failure damaged active scene");
+    }
     for(unsigned p=0;p<kPresetCount;++p) {
       require(app.select(i,p,23063),"scene admission");require(app.arenaUsed()<=meta.state_bytes,"declared memory budget");
       const size_t start=allocations.load();for(unsigned n=0;n<90;++n)app.step();
@@ -76,6 +86,17 @@ void lifecycle() {
   app.setParameters(std::numeric_limits<float>::quiet_NaN(),0);require(app.parameters().y==1,"nonfinite parameter accepted");
   std::array<uint8_t,1> tiny{};App limited(tiny.data(),tiny.size());
   for(size_t i=0;i<sceneCount();++i)if(sceneInfo(i).state_bytes>tiny.size())require(!limited.select(i),"over-budget scene accepted");
+  // Exercise failure after admission: an exactly budgeted but deliberately
+  // unaligned arena needs an extra byte for GATE's uint16_t planes. The old
+  // scene must be released coherently; its reused storage cannot remain live.
+  const int gate=findScene("gate");require(gate>=0,"gate registry for alignment-failure cohort");
+  const auto gate_budget=sceneInfo(static_cast<size_t>(gate)).state_bytes;
+  std::vector<uint8_t> unaligned(gate_budget+1);
+  App failed_init(unaligned.data()+1,gate_budget);
+  require(failed_init.select(0),"small scene admitted before init failure");
+  require(!failed_init.select(static_cast<size_t>(gate))&&!failed_init.scene()&&failed_init.arenaUsed()==0,
+          "init failure did not leave coherent empty scene");
+  failed_init.step();require(failed_init.select(0),"scene recovery after initialization failure");
 }
 void input() {
   std::vector<uint8_t> memory(kSceneArenaCapacity);App app(memory.data(),memory.size());require(app.select(0),"input app init");

@@ -1,4 +1,5 @@
 #include "host.h"
+#include "visions/display/native_rows.h"
 #include <cstdlib>
 #include <filesystem>
 #include <iomanip>
@@ -12,7 +13,7 @@ struct Options {
   unsigned preset=0,palette=0,frames=180,warmup=30,samples=60,stride=4;
   uint32_t seed=0;
   float x=0.5f,y=0.5f;
-  bool hud=false;
+  bool hud=false,compute=false;
 };
 unsigned number(const std::string& text,unsigned limit) {
   size_t used=0; const auto n=std::stoull(text,&used,0);
@@ -39,6 +40,7 @@ Options parse(int argc,char** argv) {
     else if(a=="--samples") o.samples=number(v,10000);
     else if(a=="--stride") o.stride=number(v,10000);
     else if(a=="--seed") o.seed=number(v,UINT32_MAX);
+    else if(a=="--compute") o.compute=number(v,1)!=0;
     else if(a=="--x"||a=="--y") {
       size_t used=0;const float f=std::stof(v,&used);
       if(used!=v.size()||!std::isfinite(f)||f<0||f>1) throw std::runtime_error("Parameter must be in [0,1]");
@@ -71,11 +73,14 @@ int main(int argc,char** argv) {
       "visions benchmark --samples 120 --warmup 30 --out benchmark.csv\n"
       "visions window (Windows interactive viewer)\n"
       "visions window-smoke --out window.bmp (Windows GDI execution check)\n"
-      "Options: --preset 0..2 --palette 0..7 --seed N --x 0..1 --y 0..1 --hud\n";
+      "Options: --preset 0..2 --palette 0..7 --seed N --x 0..1 --y 0..1 --compute 0/1 --hud\n";
     return 0;
   }
   std::vector<uint8_t> memory(kSceneArenaCapacity);
+  display::NativeRows worker;
+  if(o.compute&&!worker.begin())throw std::runtime_error("Cannot start simulation worker");
   App app(memory.data(),memory.size());
+  app.setComputeExecutor(o.compute?&worker:nullptr);
   const int found=findScene(o.scene.c_str());if(found<0)throw std::runtime_error("Unknown scene "+o.scene);
   if(!app.select(static_cast<size_t>(found),o.preset,o.seed))throw std::runtime_error(app.error());
   app.setParameters(o.x,o.y);app.setPalette(o.palette);app.setHud(o.hud);
@@ -89,9 +94,11 @@ int main(int argc,char** argv) {
   }
   if(o.mode=="render") {
     for(unsigned n=0;n<o.frames;++n)app.step();
-    host::render(app,frame.data());host::writePPM(o.out,frame.data());
-    std::cout<<"{\"schema\":1,\"evidence\":\"native-host\",\"scene\":\""<<app.scene()->info().id<<"\",\"preset\":"<<o.preset
-      <<",\"palette\":"<<o.palette<<",\"seed\":"<<app.seed()<<",\"steps\":"<<app.frame()<<",\"arena_bytes\":"<<app.arenaUsed()
+    host::render(app,frame.data());
+    if(std::filesystem::path(o.out).extension()==".bmp")host::writeBMP(o.out,frame.data());
+    else host::writePPM(o.out,frame.data());
+    std::cout<<"{\"schema\":1,\"evidence\":\"native-host\",\"source\":\""<<VISIONS_SOURCE_SHA<<"\",\"source_dirty\":"<<(VISIONS_SOURCE_DIRTY?"true":"false")<<",\"build_identity\":\""<<kBuildIdentity<<"\",\"scene\":\""<<app.scene()->info().id<<"\",\"preset\":"<<o.preset
+      <<",\"compute\":"<<(o.compute?"true":"false")<<",\"palette\":"<<o.palette<<",\"seed\":"<<app.seed()<<",\"steps\":"<<app.frame()<<",\"arena_bytes\":"<<app.arenaUsed()
       <<",\"frame_hash\":\""<<hex(hashBytes(frame.data(),frame.size()*2))<<"\",\"state_hash\":\""<<hex(app.scene()->stateHash())<<"\"}\n";
     return 0;
   }
@@ -105,14 +112,14 @@ int main(int argc,char** argv) {
       std::ostringstream name;name<<o.out<<"/"<<std::setw(5)<<std::setfill('0')<<n<<".ppm";
       host::writePPM(name.str(),frame.data());
     }
-    std::cout<<"{\"evidence\":\"native-host\",\"frames\":"<<o.frames<<",\"simulation_hz\":60,\"step_stride\":"<<o.stride<<"}\n";
+    std::cout<<"{\"evidence\":\"native-host\",\"source\":\""<<VISIONS_SOURCE_SHA<<"\",\"source_dirty\":"<<(VISIONS_SOURCE_DIRTY?"true":"false")<<",\"frames\":"<<o.frames<<",\"simulation_hz\":60,\"step_stride\":"<<o.stride<<",\"compute\":"<<(o.compute?"true":"false")<<"}\n";
     return 0;
   }
   if(o.mode=="benchmark") {
     if(o.samples==0)throw std::runtime_error("Benchmark requires samples");
     std::ofstream csv(o.out);if(!csv)throw std::runtime_error("Cannot write benchmark");
-    csv<<"evidence,source,scene,preset,seed,sample,simulation_us,raster_us,frame_hash,arena_bytes\n";
-    std::cout<<"{\"schema\":1,\"evidence\":\"native-host-only\",\"lcd_transfer\":\"NOT-RUN\",\"scenes\":[";
+    csv<<"evidence,source,scene,preset,seed,compute,sample,simulation_us,raster_us,frame_hash,arena_bytes\n";
+    std::cout<<"{\"schema\":1,\"evidence\":\"native-host-only\",\"source\":\""<<VISIONS_SOURCE_SHA<<"\",\"source_dirty\":"<<(VISIONS_SOURCE_DIRTY?"true":"false")<<",\"lcd_transfer\":\"NOT-RUN\",\"compute\":"<<(o.compute?"true":"false")<<",\"scenes\":[";
     for(size_t i=0;i<sceneCount();++i) {
       if(!app.select(i,o.preset,o.seed))throw std::runtime_error(app.error());
       app.setParameters(o.x,o.y);app.setPalette(o.palette);
@@ -121,7 +128,7 @@ int main(int argc,char** argv) {
       for(unsigned n=0;n<o.samples;++n) {
         const auto a=host::micros();app.step();const auto b=host::micros();host::render(app,frame.data());const auto c=host::micros();
         sim.push_back(b-a);render.push_back(c-b);
-        csv<<"native-host,"<<VISIONS_SOURCE_SHA<<','<<app.scene()->info().id<<','<<o.preset<<','<<app.seed()<<','<<n<<','<<b-a<<','<<c-b<<','<<hex(hashBytes(frame.data(),frame.size()*2))<<','<<app.arenaUsed()<<'\n';
+        csv<<"native-host,"<<VISIONS_SOURCE_SHA<<','<<app.scene()->info().id<<','<<o.preset<<','<<app.seed()<<','<<(o.compute?1:0)<<','<<n<<','<<b-a<<','<<c-b<<','<<hex(hashBytes(frame.data(),frame.size()*2))<<','<<app.arenaUsed()<<'\n';
       }
       if(i)std::cout<<',';
       std::cout<<"{\"scene\":\""<<app.scene()->info().id<<"\",\"sim_p50_us\":"<<host::percentile(sim,50)<<",\"sim_p99_us\":"<<host::percentile(sim,99)

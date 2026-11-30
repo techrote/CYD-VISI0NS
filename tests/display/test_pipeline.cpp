@@ -1,6 +1,7 @@
 #include "visions/display/pipeline.h"
 #include "visions/display/native_rows.h"
 #include "visions/display/damage.h"
+#include "compute_checks.h"
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -134,6 +135,25 @@ void testStrips() {
   parallel.end(); CHECK(!parallel.ready());
   CHECK(parallel.begin()); parallel.end();
 }
+void testComputeJobs() {
+  NativeRows worker;
+  visions::display::test::qualifyComputeRanges(worker,false);
+  Palette p=palette();RenderContext context{p,{}};Pattern scene;
+  std::array<uint16_t,kWidth*7> pixels{};
+  for(unsigned lifecycle=0;lifecycle<5;++lifecycle) {
+    CHECK(worker.begin());
+    for(unsigned iteration=0;iteration<9;++iteration) {
+      visions::display::test::qualifyComputeRanges(worker,true);
+      scene.phase=lifecycle*97+iteration*31;
+      worker.render(scene,context,{0,11,kWidth,7},pixels.data(),{});
+      for(int y=0;y<7;++y)for(int x=0;x<kWidth;++x)
+        CHECK(pixels[y*kWidth+x]==scene.pixel(x,y+11,context));
+      visions::display::test::qualifyComputeCase(worker,257,true,scene.phase);
+    }
+    worker.end();
+    visions::display::test::qualifyComputeRanges(worker,false);
+  }
+}
 void testConfiguration() {
   Buffers b(kWidth*8); Pipeline p;
   CHECK(!p.configure({},nullptr,b.b(),b.capacity));
@@ -264,6 +284,6 @@ void testTileDamageMask() {
 }
 }
 int main() {
-  testStrips(); testConfiguration(); testSingleRowReference(); testDirtyTiles(); testDamage(); testFailureDrain(); testService();testTileDamageMask();
-  std::puts("display pipeline: PASS (serial/parallel exactness, delayed DMA ownership, dirty/damage, clipping, failure recovery, guards, service)");
+  testStrips();testComputeJobs(); testConfiguration(); testSingleRowReference(); testDirtyTiles(); testDamage(); testFailureDrain(); testService();testTileDamageMask();
+  std::puts("display pipeline: PASS (serial/parallel exactness, shared compute/render worker, delayed DMA ownership, dirty/damage, clipping, failure recovery, guards, service)");
 }

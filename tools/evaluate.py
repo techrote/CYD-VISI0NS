@@ -21,11 +21,12 @@ CLASSIC_CHIPS = {"ESP32-D0WDQ6-V3", "ESP32-D0WDQ6", "ESP32-D0WD-V3", "ESP32-D0WD
                  "ESP32-D2WD", "ESP32-PICO-D2", "ESP32-PICO-D4", "ESP32-PICO-V3-02", "ESP32-D0WDR2-V3"}
 KERNEL_CASES = {"oscillator_float", "oscillator_lut", "oscillator_branchless", "oscillator_unrolled", "oscillator_rotation",
                 "field_direct_float", "field_separable_lut", "diffusion_scalar", "diffusion_rows", "life_scalar", "life_rolling_columns",
-                "life_native_bits", "feedback_scalar", "feedback_separated_lanes", "particles_aos", "particles_soa", "indexed_expand", "reconstruct_bilinear_scalar", "reconstruct_bilinear_cached"}
+                "life_native_bits", "feedback_scalar", "feedback_separated_lanes", "particles_aos", "particles_soa", "indexed_expand", "reconstruct_bilinear_scalar", "reconstruct_bilinear_cached", "rgb565_swap_scalar", "rgb565_swap_pairs", "rgb565_blend_scalar", "rgb565_blend_lanes"}
 KERNEL_CHECKS = {"oscillator_float", "oscillator_lut", "oscillator_branchless", "oscillator_unrolled", "oscillator_rotation",
-                 "matched_spatial_field", "matched_diffusion", "matched_life_rows", "matched_life_native_bits", "matched_rgb565_decay", "matched_particle_layout", "matched_bilinear_reconstruction"}
+                 "matched_spatial_field", "matched_diffusion", "matched_life_rows", "matched_life_native_bits", "matched_rgb565_decay", "matched_particle_layout", "matched_bilinear_reconstruction", "matched_rgb565_swap", "matched_rgb565_blend"}
 ROOT = Path(__file__).resolve().parents[1]
 def utc() -> str: return datetime.now(timezone.utc).isoformat()
+def reject_json_constant(value: str): raise ValueError("Nonfinite JSON constant: "+value)
 def normalize_mac(value: str) -> str:
     value = value.lower().replace("-", ":")
     if not re.fullmatch(r"(?:[0-9a-f]{2}:){5}[0-9a-f]{2}", value): raise ValueError("Expected a six-byte board MAC")
@@ -48,7 +49,7 @@ def require_status(status: dict, mac: str | None, source: str | None) -> None:
 
 def validate_begin(begin: dict, case: dict, before: dict) -> None:
     expected = {"scene": case["scene"], "preset": case["preset"], "strip_rows": case["rows"],
-                "parallel": bool(case["parallel"]), "transport": case.get("transport", "window"),
+                "parallel": bool(case["parallel"]), "compute": bool(case.get("compute", 0)), "transport": case.get("transport", "window"),
                 "damage": bool(case.get("damage", 0)), "palette": 0, "x": 0.5, "y": 0.5,
                 "cap_fps": 0, "hud": False, "warmup": 30, "simulation": "one-fixed-step-per-present",
                 "seed": before["seed"], "source": before["source"]}
@@ -83,8 +84,21 @@ def validate_window(begin: dict, samples: list[dict], end: dict, requested: int)
         if sample["completion_observed_us"] > sample["present_us"]:
             raise ValueError("Completion outside presentation interval")
     if not re.fullmatch(r"[0-9a-f]{16}", str(end.get("state_hash", ""))): raise ValueError("Invalid state hash")
+    if not re.fullmatch(r"[0-9a-f]{16}", str(end.get("frame_hash", ""))) or end.get("frame_hash_scope")!="post-window-software-raster":
+        raise ValueError("Missing complete software frame oracle")
     if type(end.get("telemetry_drops")) is not int or end["telemetry_drops"] < 0: raise ValueError("Invalid loss counter")
     if end.get("external_commands") != 0: raise ValueError("Commands disturbed the timed benchmark window")
+
+def matched_oracle(begin: dict, end: dict, references: dict) -> str:
+    # Pipeline, transport and worker choices must not alter a matched model.
+    # Cross-compiler and cross-chip floating-point agreement is a separate gate.
+    key=tuple(begin[name] for name in ("source","scene","preset","seed","palette","x","y","hud","warmup","samples","simulation","dt"))
+    observed=(end["state_hash"],end["frame_hash"])
+    if key not in references:
+        references[key]=observed
+        return "reference"
+    if references[key]!=observed:raise ValueError("Matched workload changed its final state or software frame")
+    return "exact"
 
 class Link:
     def __init__(self, port: str, raw: Path):
@@ -108,7 +122,7 @@ class Link:
                 line, _, rest = self.pending.partition(b"\n"); self.pending = bytearray(rest)
                 line = line.strip()
                 if not line.startswith(b"{"): continue # ROM banner retained in raw log.
-                try: result = json.loads(line)
+                try: result = json.loads(line,parse_constant=reject_json_constant)
                 except (ValueError, UnicodeError) as exc: raise ValueError("Malformed JSON record; raw bytes retained") from exc
                 if not isinstance(result, dict): raise ValueError("Expected JSON object")
                 if result.get("type") == "error": raise RuntimeError(result.get("message", "Device error"))
@@ -125,7 +139,14 @@ class Link:
             if record.get("type") == kind and (not correlated or record.get("request_id") == self.request_id): return record
         raise TimeoutError(f"Missing {kind}")
     def configure(self, text: str) -> dict:
-        self.send(text); return self.until("status")
+        self.send(text); return self.status_bundle()
+    def status_bundle(self, timeout: float=15) -> dict:
+        deadline=time.monotonic()+timeout
+        status=self.until("status",max(.1,deadline-time.monotonic()))
+        status["touch"]=self.until("touch_status",max(.1,deadline-time.monotonic()))
+        status["resources"]=self.until("resource_status",max(.1,deadline-time.monotonic()))
+        if status["resources"].get("scene")!=status.get("scene"):raise ValueError("Resource receipt belongs to a different scene")
+        return status
 
 def plan(name: str) -> list[dict]:
     quick = ["plasma", "gate", "ashfire", "flowfield", "morphogen", "feedback"]
@@ -140,6 +161,9 @@ def plan(name: str) -> list[dict]:
     if name == "damage":
         return [dict(scene=s, preset=p, rows=8, parallel=0, damage=d) for s in ("kaleido", "organism", "attractor")
                 for p in range(3) for d in (0, 1)]
+    if name == "compute":
+        return [dict(scene=s, preset=p, rows=8, parallel=r, compute=c)
+                for s in ("morphogen", "reticulum") for p in range(3) for r in (0, 1) for c in (0, 1)]
     raise ValueError("Unknown plan")
 
 def expected_source(args) -> str | None:
@@ -153,19 +177,22 @@ def capture(args) -> None:
     if not source: raise ValueError("Use an evaluator package or supply --expected-source COMMIT")
     receipt = {"schema": 1, "status": "RUNNING", "started": utc(), "plan": args.plan,
                "source_expected": source, "board_mac_expected": normalize_mac(args.expected_mac), "windows": []}
-    link = None
+    link = None; matched = {}
     try:
         link = Link(args.port, folder / "serial.raw")
-        link.send("status"); identity = link.until("status")
+        link.send("status"); identity = link.status_bundle()
         require_status(identity, args.expected_mac, source); receipt["identity"] = identity
-        for setting in ("cap 0", "hud 0", "pause 0", "palette 0", "params 0.5 0.5", "damage 0", "transport window"):
+        for setting in ("cap 0", "hud 0", "pause 0", "palette 0", "params 0.5 0.5", "damage 0", "compute 0", "transport window"):
             require_status(link.configure(setting), args.expected_mac, source)
         for index, case in enumerate(plan(args.plan)):
             for setting in ("damage 0", f'transport {case.get("transport", "window")}', f'scene {case["scene"]}',
-                            f'preset {case["preset"]}', f'pipeline {case["rows"]}', f'parallel {case["parallel"]}', f'damage {case.get("damage", 0)}'):
+                            f'preset {case["preset"]}', f'pipeline {case["rows"]}', f'parallel {case["parallel"]}',
+                            f'compute {case.get("compute", 0)}', f'damage {case.get("damage", 0)}'):
                 status = link.configure(setting); require_status(status, args.expected_mac, source)
-            if status["scene"] != case["scene"] or status["preset"] != case["preset"] or status["strip_rows"] != case["rows"] or int(status["parallel"]) != case["parallel"]:
+            if status["scene"] != case["scene"] or status["preset"] != case["preset"] or status["strip_rows"] != case["rows"] or int(status["parallel"]) != case["parallel"] or int(status["compute"]) != case.get("compute", 0):
                 raise ValueError("Device did not apply requested workload")
+            if case.get("compute") and status["resources"].get("compute_supported") is not True:
+                raise ValueError("Requested scene has no parallel simulation implementation")
             link.send(f"bench {args.samples}"); begin = link.until("bench_begin")
             validate_begin(begin, case, status)
             samples = []; deadline = time.monotonic() + args.timeout
@@ -175,15 +202,20 @@ def capture(args) -> None:
                 elif record.get("type") == "bench_end": end = record; break
                 if time.monotonic() >= deadline: raise TimeoutError("Benchmark did not complete")
             validate_window(begin, samples, end, args.samples)
-            after = link.until("status"); require_status(after, args.expected_mac, source)
+            after = link.status_bundle(); require_status(after, args.expected_mac, source)
             if status.get("telemetry_drops") != end.get("telemetry_drops") or end.get("telemetry_drops") != after.get("telemetry_drops"):
                 raise ValueError("Telemetry loss occurred during the window")
-            name = f'{index:03d}-{case["scene"]}-p{case["preset"]}-r{case["rows"]}-c{case["parallel"]}-{case.get("transport", "window")}-d{case.get("damage", 0)}.json'
+            name = f'{index:03d}-{case["scene"]}-p{case["preset"]}-r{case["rows"]}-c{case["parallel"]}-s{case.get("compute", 0)}-{case.get("transport", "window")}-d{case.get("damage", 0)}.json'
             window = {"status": "PASS", "case": case, "before": status, "begin": begin, "samples": samples, "end": end, "after": after}
+            mismatch=None
+            try:window["matched_oracle"]=matched_oracle(begin,end,matched)
+            except ValueError as error:
+                window.update(status="FAIL",matched_oracle="FAIL",error=str(error));mismatch=error
             path = folder / name; path.write_text(json.dumps(window, indent=2) + "\n")
             receipt["windows"].append({"file": name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "samples": len(samples)})
             (folder / "capture.json").write_text(json.dumps(receipt, indent=2) + "\n")
-            print(f'PASS {index+1}/{len(plan(args.plan))}: {case["scene"]}, rows {case["rows"]}, parallel {case["parallel"]}')
+            if mismatch:raise mismatch
+            print(f'PASS {index+1}/{len(plan(args.plan))}: {case["scene"]}, rows {case["rows"]}, render parallel {case["parallel"]}, compute {case.get("compute", 0)}')
         receipt["status"] = "PASS"
     except Exception as exc:
         receipt["status"] = "FAIL"; receipt["error"] = repr(exc)
@@ -242,7 +274,7 @@ def capture_kernels(args) -> None:
              "source_expected":source,"board_mac_expected":normalize_mac(args.expected_mac),"checks":[],"results":[],"samples":[]}
     link=None
     try:
-        link=Link(args.port,folder/"serial.raw");link.send("status");receipt["identity"]=link.until("status")
+        link=Link(args.port,folder/"serial.raw");link.send("status");receipt["identity"]=link.status_bundle()
         require_status(receipt["identity"],args.expected_mac,source)
         link.send(f"kernels {args.repetitions}");receipt["begin"]=link.until("kernels_begin",args.timeout)
         deadline=time.monotonic()+args.timeout
@@ -257,7 +289,7 @@ def capture_kernels(args) -> None:
         validate_kernels(receipt,args.repetitions)
         receipt["restore"]=link.until("kernels_restore")
         if receipt["restore"].get("pass") is not True:raise ValueError("Scene restoration failed after kernel campaign")
-        receipt["after"]=link.until("status");require_status(receipt["after"],args.expected_mac,source)
+        receipt["after"]=link.status_bundle();require_status(receipt["after"],args.expected_mac,source)
         if receipt["after"].get("telemetry_drops")!=receipt["end"]["telemetry_drops"]: raise ValueError("Lost kernel completion receipt")
         receipt["status"]="PASS"
         print(f"PASS: {len(receipt['checks'])} numerical gates, {len(receipt['results'])} workloads, {len(receipt['samples'])} raw target samples")
@@ -280,38 +312,71 @@ def identify_mac(port: str) -> tuple[str, str]:
     if not matches: raise ValueError("esptool did not identify a classic ESP32 MAC")
     return normalize_mac(matches[-1]), output
 
-def flash_app(args) -> None:
-    # This path is only reached by an explicit owner CLI subcommand. It never
-    # changes bootloader, partition table, eFuses, flash mode or flash clock.
-    package = args.package.resolve()
-    manifest = json.loads((package / "manifest.json").read_text())
-    if manifest.get("source_dirty"): raise ValueError("Refusing an uncommitted build package")
-    binary = package / "firmware" / "firmware.bin"
-    expected = manifest["files"]["firmware/firmware.bin"]
-    if hashlib.sha256(binary.read_bytes()).hexdigest() != expected["sha256"]: raise ValueError("Firmware checksum mismatch")
-    selected_mac = normalize_mac(args.expected_mac)
-    observed, identification = identify_mac(args.port)
-    if observed != selected_mac: raise ValueError("Board MAC mismatch; no write performed")
-    folder = args.backup.resolve(); folder.mkdir(parents=True, exist_ok=False)
-    (folder / "identity.txt").write_text(identification)
-    flash = esptool(args.port, "flash_id")
-    (folder / "flash-id.txt").write_text(flash)
-    if "Detected flash size: 4MB" not in flash: raise ValueError("Expected identified 4 MiB flash")
-    table = folder / "partition-table.bin"
-    esptool(args.port, "read_flash", "0x8000", "0x1000", str(table))
-    expected_table = (package / "firmware" / "partitions.bin").read_bytes()
-    if table.read_bytes()[:len(expected_table)] != expected_table:
-        raise ValueError("Existing partition table differs. No write performed. A separately approved full installation is required.")
-    backup = folder / "full-flash-private.bin"
-    esptool(args.port, "read_flash", "0", "0x400000", str(backup))
-    if backup.stat().st_size != 4194304: raise ValueError("Incomplete backup; no write performed")
-    (folder / "backup-sha256.txt").write_text(hashlib.sha256(backup.read_bytes()).hexdigest() + "\n")
-    observed, _ = identify_mac(args.port)
-    if observed != selected_mac: raise ValueError("Board identity changed; no write performed")
-    print(esptool(args.port, "write_flash", "0x10000", str(binary)))
-    print(esptool(args.port, "verify_flash", "0x10000", str(binary)))
-    print("Application verified. Press RESET to run. Bootloader, partition table and eFuses were not written.")
-    print("Keep the full-flash backup private; it can contain data from previous firmware.")
+def checked_installation(package: Path, full: bool) -> tuple[dict, list[tuple[int, Path]]]:
+    manifest=json.loads((package/"manifest.json").read_text())
+    source=manifest.get("source_commit","")
+    if manifest.get("source_dirty") is not False or not re.fullmatch(r"[0-9a-f]{40}",source):
+        raise ValueError("A committed source identity is required")
+    hardware=manifest.get("hardware",{})
+    if hardware.get("board")!="ESP32-2432S028R" or hardware.get("flash_bytes")!=4194304 or hardware.get("requires_psram") is not False:
+        raise ValueError("Package is not the selected classic-CYD profile")
+    layout=[(0x1000,"bootloader.bin"),(0x8000,"partitions.bin"),(0xe000,"boot_app0.bin"),(0x10000,"firmware.bin")]
+    expected=[{"offset":offset,"file":"firmware/"+name} for offset,name in layout]
+    if manifest.get("installation_images")!=expected:raise ValueError("Unexpected installation layout")
+    images=[]
+    limits={0x1000:0x8000,0x8000:0x9000,0xe000:0x10000,0x10000:0x310000}
+    for offset,name in layout:
+        path=package/"firmware"/name;record=manifest["files"]["firmware/"+name]
+        data=path.read_bytes()
+        if len(data)!=record["bytes"] or hashlib.sha256(data).hexdigest()!=record["sha256"]:
+            raise ValueError(f"Image checksum/size mismatch: {name}")
+        if not data or offset+len(data)>limits[offset]:raise ValueError(f"Image exceeds its admitted region: {name}")
+        if name=="firmware.bin" and ("VISIONS_BUILD:"+source[:12]+":clean").encode("ascii") not in data:
+            raise ValueError("Application source marker does not match package")
+        if full or name=="firmware.bin":images.append((offset,path))
+    return manifest,images
+
+def flash_app(args, full: bool=False) -> None:
+    # Only explicit owner CLI entry points reach this function. A full install
+    # additionally requires the owner's system-image flag. Neither path writes
+    # eFuses, changes electrical settings or requests a global flash erase.
+    if full and not args.allow_system_images:raise ValueError("Full installation requires --allow-system-images")
+    package=args.package.resolve();manifest,images=checked_installation(package,full)
+    selected_mac=normalize_mac(args.expected_mac)
+    observed,identification=identify_mac(args.port)
+    if observed!=selected_mac:raise ValueError("Board MAC mismatch; no write performed")
+    folder=args.backup.resolve();folder.mkdir(parents=True,exist_ok=False)
+    receipt={"schema":1,"operation":"full-install" if full else "application-only","source":manifest["source_commit"],
+             "board_mac":selected_mac,"started":utc(),"status":"PREPARING","images":[{"offset":offset,"file":path.name} for offset,path in images]}
+    try:
+        (folder/"identity.txt").write_text(identification)
+        flash=esptool(args.port,"flash_id");(folder/"flash-id.txt").write_text(flash)
+        if "Detected flash size: 4MB" not in flash:raise ValueError("Expected identified 4 MiB flash")
+        table=folder/"partition-table.bin"
+        esptool(args.port,"read_flash","0x8000","0x1000",str(table))
+        if not full:
+            expected_table=(package/"firmware/partitions.bin").read_bytes()
+            if table.read_bytes()[:len(expected_table)]!=expected_table:
+                raise ValueError("Existing partition table differs. No write performed. Read the separately selected flash-full procedure.")
+        backup=folder/"full-flash-private.bin"
+        esptool(args.port,"read_flash","0","0x400000",str(backup))
+        if backup.stat().st_size!=4194304:raise ValueError("Incomplete backup; no write performed")
+        receipt["backup_sha256"]=hashlib.sha256(backup.read_bytes()).hexdigest()
+        (folder/"backup-sha256.txt").write_text(receipt["backup_sha256"]+"\n")
+        observed,_=identify_mac(args.port)
+        if observed!=selected_mac:raise ValueError("Board identity changed; no write performed")
+        receipt["status"]="WRITING"
+        (folder/"installation.json").write_text(json.dumps(receipt,indent=2)+"\n")
+        arguments=[value for offset,path in images for value in (hex(offset),str(path))]
+        print(esptool(args.port,"write_flash",*arguments))
+        print(esptool(args.port,"verify_flash",*arguments))
+        receipt["status"]="VERIFIED"
+        print("Selected images verified. Press RESET to run. eFuses were not written.")
+        print("Keep the full-flash backup private; it can contain data from previous firmware.")
+    except Exception as error:
+        receipt["status"]="FAIL";receipt["error"]=repr(error);raise
+    finally:
+        receipt["finished"]=utc();(folder/"installation.json").write_text(json.dumps(receipt,indent=2)+"\n")
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -322,7 +387,7 @@ def main() -> None:
     cap = sub.add_parser("capture", help="Capture finite benchmarks from already installed VISI0NS firmware")
     cap.add_argument("--port", required=True); cap.add_argument("--expected-mac", required=True)
     cap.add_argument("--expected-source"); cap.add_argument("--out", type=Path, required=True)
-    cap.add_argument("--plan", choices=("quick", "portfolio", "display", "transport", "damage"), default="quick")
+    cap.add_argument("--plan", choices=("quick", "portfolio", "display", "transport", "damage", "compute"), default="quick")
     cap.add_argument("--samples", type=int, choices=range(1,129), default=96, metavar="1..128")
     cap.add_argument("--timeout", type=float, default=180)
     kernels=sub.add_parser("kernels",help="Capture finite numerical gates and matched target kernel timings")
@@ -334,6 +399,11 @@ def main() -> None:
     install.add_argument("--port", required=True); install.add_argument("--expected-mac", required=True)
     install.add_argument("--board", required=True, choices=["ESP32-2432S028R"])
     install.add_argument("--package", type=Path, default=ROOT); install.add_argument("--backup", type=Path, required=True)
+    full_install = sub.add_parser("flash-full",help="Explicit full install including bootloader/partitions after backup; never automatic")
+    full_install.add_argument("--port",required=True);full_install.add_argument("--expected-mac",required=True)
+    full_install.add_argument("--board",required=True,choices=["ESP32-2432S028R"])
+    full_install.add_argument("--package",type=Path,default=ROOT);full_install.add_argument("--backup",type=Path,required=True)
+    full_install.add_argument("--allow-system-images",action="store_true",required=True)
     args = parser.parse_args()
     if hasattr(args, "timeout") and (not math.isfinite(args.timeout) or args.timeout <= 0):
         parser.error("--timeout must be finite and positive")
@@ -345,6 +415,7 @@ def main() -> None:
     elif args.command == "capture": capture(args)
     elif args.command == "kernels": capture_kernels(args)
     elif args.command == "flash-app": flash_app(args)
+    elif args.command == "flash-full": flash_app(args,full=True)
 
 if __name__ == "__main__":
     try: main()

@@ -1,6 +1,6 @@
 {
-  "utc": "2026-11-30T16:43:21.071023+00:00",
-  "scope": "native display library only; target firmware integration is qualified separately",
+  "utc": "2026-11-30T17:48:43.325835+00:00",
+  "scope": "Native display library and shared worker; target firmware integration is qualified separately",
   "physical": "NOT-RUN",
   "checks": [
     {
@@ -11,23 +11,23 @@
     {
       "name": "delayed-transfer ownership and exact serial/parallel output",
       "status": "PASS",
-      "command": "/tmp/visions-display-test"
+      "command": "/home/agent/visions-display-work/pipeline-compute-optimized"
     },
     {
       "name": "ASan+UBSan",
       "status": "PASS",
-      "command": "ASAN_OPTIONS=detect_leaks=0 /tmp/visions-display-asan"
+      "command": "ASAN_OPTIONS=detect_leaks=0 /home/agent/visions-display-work/pipeline-compute-asan"
     },
     {
       "name": "ThreadSanitizer",
       "status": "PASS",
-      "command": "/tmp/visions-display-tsan"
+      "command": "/home/agent/visions-display-work/pipeline-compute-tsan"
     },
     {
-      "name": "allocation failure and zero per-frame C++ heap allocation",
+      "name": "allocation failure and zero per-cycle C++ heap allocation",
       "status": "PASS",
-      "command": "/tmp/visions-display-alloc",
-      "measured_parallel_frames": 200
+      "command": "/home/agent/visions-display-work/allocations-compute",
+      "measured_compute_raster_cycles": 200
     },
     {
       "name": "LeakSanitizer local runtime",
@@ -43,16 +43,104 @@
       "name": "service start-to-start timing",
       "status": "PASS",
       "coverage": "A modeled 1 ms callback contributes to acquisition spacing; 32 callbacks account for 32 ms exactly."
+    },
+    {
+      "name": "generic compute/render shared worker",
+      "status": "PASS",
+      "receipt": "compute-shared-worker.json"
     }
   ],
   "source_sha256": {
+    "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+    "include/visions/scene.h": "fadd57f4d1bea70f2ef516ad45d172550b4fa2c9b660ee73c4176bfcc4ce880b",
+    "include/visions/display/native_rows.h": "fc0769db0a863c03dd07db6a301260fb82712401df07a2662ed1053997480a3c",
     "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
-    "include/visions/display/native_rows.h": "949de5db7d8cb2506da407a1e4a64cc4965b661d5545f0ed70d66503f082c665",
+    "src/display/native_rows.cpp": "ee3b46b31fede70970f10543970081181932da7911fac231f773bc3e680076f5",
     "src/display/pipeline.cpp": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb",
-    "src/display/native_rows.cpp": "154f242672ff4d7c201ffca40130e72ac91b64a012814f68e218cf7922758c49",
-    "tests/display/test_pipeline.cpp": "d851a42e8eb90a6d8939b8ed63493a0fbcf752e23950b205e0b47df5b03bbaae",
-    "tests/display/test_allocations.cpp": "bc42a86e108be7b651f7e7e0d1b0306475173c771f446afe63b2b90f4ff734ba",
-    "include/visions/display/damage.h": "56b89b341ac1c19142da83175db652625638b2872909d7a9a2d36abbda03c2ac",
-    "src/display/damage.cpp": "6f98e0fa06b1e4c4b6b84880c3bad8e01a30f64942434fc3532e30eb41febe35"
+    "src/display/damage.cpp": "6f98e0fa06b1e4c4b6b84880c3bad8e01a30f64942434fc3532e30eb41febe35",
+    "tests/display/compute_checks.h": "51e4f476fb7cb50443279e5f485b19b76ceaab985b515383b8d7a497b11d8fea",
+    "tests/display/test_pipeline.cpp": "15ef55f51d44a6d03cd956bf33cce6f894084199483c0a4f14a5450dae321fba",
+    "tests/display/test_allocations.cpp": "f4229373edd7808251deea52009f6552fbd36966e924ce2de28241f6c3bb6420"
+  },
+  "builds": {
+    "optimized": {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-Iinclude",
+        "src/display/pipeline.cpp",
+        "src/display/native_rows.cpp",
+        "src/display/damage.cpp",
+        "tests/display/test_pipeline.cpp",
+        "-o",
+        "/home/agent/visions-display-work/pipeline-compute-optimized"
+      ],
+      "status": "PASS",
+      "stdout": "display pipeline: PASS (serial/parallel exactness, shared compute/render worker, delayed DMA ownership, dirty/damage, clipping, failure recovery, guards, service)"
+    },
+    "asan": {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-pthread",
+        "-Iinclude",
+        "src/display/pipeline.cpp",
+        "src/display/native_rows.cpp",
+        "src/display/damage.cpp",
+        "tests/display/test_pipeline.cpp",
+        "-o",
+        "/home/agent/visions-display-work/pipeline-compute-asan"
+      ],
+      "status": "PASS",
+      "stdout": "display pipeline: PASS (serial/parallel exactness, shared compute/render worker, delayed DMA ownership, dirty/damage, clipping, failure recovery, guards, service)"
+    },
+    "tsan": {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O1",
+        "-g",
+        "-fsanitize=thread",
+        "-fno-omit-frame-pointer",
+        "-pthread",
+        "-Iinclude",
+        "src/display/pipeline.cpp",
+        "src/display/native_rows.cpp",
+        "src/display/damage.cpp",
+        "tests/display/test_pipeline.cpp",
+        "-o",
+        "/home/agent/visions-display-work/pipeline-compute-tsan"
+      ],
+      "status": "PASS",
+      "stdout": "display pipeline: PASS (serial/parallel exactness, shared compute/render worker, delayed DMA ownership, dirty/damage, clipping, failure recovery, guards, service)"
+    },
+    "allocations": {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-Iinclude",
+        "src/display/pipeline.cpp",
+        "src/display/native_rows.cpp",
+        "tests/display/test_allocations.cpp",
+        "-o",
+        "/home/agent/visions-display-work/allocations-compute"
+      ],
+      "status": "PASS",
+      "stdout": "display allocations: PASS (state/thread creation failures recover; 200 alternating compute/raster cycles allocate zero C++ heap objects)"
+    }
   }
 }
