@@ -1,0 +1,2558 @@
+
+.pio\build\cyd-lab-o3\src\lab_kernels.cpp.o:     file format elf32-xtensa-le
+
+
+Disassembly of section .literal._ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3:
+
+00000000 <.literal._ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3>:
+   0:	f5 79 2b 6d 	
+   4:	60 09 00 00 	
+   8:	00 4b 00 00 	
+	...
+
+Disassembly of section .literal._ZN2vl10initTablesEv:
+
+00000000 <.literal._ZN2vl10initTablesEv>:
+	...
+  18:	00 fe ff 46 	
+  1c:	db 0f c9 40 	
+  20:	00 00 80 3b 	
+	...
+
+Disassembly of section .literal._ZN2vl9sceneNameENS_5SceneE:
+
+00000000 <.literal._ZN2vl9sceneNameENS_5SceneE>:
+   0:	00 00 00 00 	
+   4:	08 00 00 00 	
+   8:	10 00 00 00 	
+   c:	1c 00 00 00 	
+  10:	28 00 00 00 	
+
+Disassembly of section .literal._ZN2vl10parseSceneEPKcPNS_5SceneE:
+
+00000000 <.literal._ZN2vl10parseSceneEPKcPNS_5SceneE>:
+   0:	08 00 00 00 	
+   4:	28 00 00 00 	
+   8:	10 00 00 00 	
+   c:	00 00 00 00 	
+  10:	1c 00 00 00 	
+	...
+
+Disassembly of section .literal._ZN2vl17allocateDemoStateEPNS_9DemoStateENS_5SceneE:
+
+00000000 <.literal._ZN2vl17allocateDemoStateEPNS_9DemoStateENS_5SceneE>:
+   0:	04 08 00 00 	
+   4:	60 09 00 00 	
+   8:	00 4b 00 00 	
+   c:	23 e1 a7 51 	
+	...
+
+Disassembly of section .literal._ZN2vl16releaseDemoStateEPNS_9DemoStateE:
+
+00000000 <.literal._ZN2vl16releaseDemoStateEPNS_9DemoStateE>:
+	...
+
+Disassembly of section .literal._ZN2vl14resetDemoStateEPNS_9DemoStateEj:
+
+00000000 <.literal._ZN2vl14resetDemoStateEPNS_9DemoStateEj>:
+   0:	00 00 00 00 	
+
+Disassembly of section .literal._ZN2vl16advanceDemoStateEPNS_9DemoStateENS_5SceneE:
+
+00000000 <.literal._ZN2vl16advanceDemoStateEPNS_9DemoStateENS_5SceneE>:
+   0:	60 4a 00 00 	
+   4:	00 00 00 00 	
+   8:	60 09 00 00 	
+   c:	8f 0a 00 00 	
+  10:	71 f5 ff ff 	
+  14:	82 f5 ff ff 	
+	...
+
+Disassembly of section .literal._ZN2vl16renderDirectMathEPtiiiij:
+
+00000000 <.literal._ZN2vl16renderDirectMathEPtiiiij>:
+   0:	db 0f c9 40 	
+   4:	00 00 80 3b 	
+   8:	00 00 00 3f 	
+   c:	00 00 00 00 	
+  10:	00 00 20 42 	
+	...
+
+Disassembly of section .literal._ZN2vl12renderLutQ15EPtiiiij:
+
+00000000 <.literal._ZN2vl12renderLutQ15EPtiiiij>:
+	...
+
+Disassembly of section .literal._ZN2vl18renderInterferenceEPtiiiij:
+
+00000000 <.literal._ZN2vl18renderInterferenceEPtiiiij>:
+	...
+
+Disassembly of section .literal._ZN2vl12renderRgb565EPtiiiiNS_5SceneEPKNS_9DemoStateEj:
+
+00000000 <.literal._ZN2vl12renderRgb565EPtiiiiNS_5SceneEPKNS_9DemoStateEj>:
+	...
+
+Disassembly of section .literal._ZN2vl13expandIndexedEPKhPtj:
+
+00000000 <.literal._ZN2vl13expandIndexedEPKhPtj>:
+	...
+
+Disassembly of section .literal._ZN2vl17setFastSimulationEb:
+
+00000000 <.literal._ZN2vl17setFastSimulationEb>:
+   0:	00 00 00 00 	
+
+Disassembly of section .literal._ZN2vl10renderFastEPtiiiiNS_5SceneEPKNS_9DemoStateEjb:
+
+00000000 <.literal._ZN2vl10renderFastEPtiiiiNS_5SceneEPKNS_9DemoStateEjb>:
+	...
+
+Disassembly of section .literal._ZN2vl13expandPacked4EPKhPtj:
+
+00000000 <.literal._ZN2vl13expandPacked4EPKhPtj>:
+   0:	00 00 00 00 	
+   4:	81 80 80 80 	
+   8:	00 00 00 00 	
+
+Disassembly of section .literal._ZN2vl14blendPacked565EPKtS1_Ptjh:
+
+00000000 <.literal._ZN2vl14blendPacked565EPKtS1_Ptjh>:
+   0:	1f f8 00 00 	
+
+Disassembly of section .literal._ZN2vl14lifePackedStepEPKhPhii:
+
+00000000 <.literal._ZN2vl14lifePackedStepEPKhPhii>:
+   0:	00 00 00 00 	
+
+Disassembly of section .literal._ZN2vl16feedbackFastStepEPKhPhiij:
+
+00000000 <.literal._ZN2vl16feedbackFastStepEPKhPhiij>:
+   0:	00 00 00 00 	
+
+Disassembly of section .literal._ZN2vl15oscillatorFloatEPsjj:
+
+00000000 <.literal._ZN2vl15oscillatorFloatEPsjj>:
+   0:	db 0f c9 40 	
+   4:	00 00 80 39 	
+   8:	00 fe ff 46 	
+	...
+
+Disassembly of section .literal._ZN2vl13oscillatorQ15EPsjj:
+
+00000000 <.literal._ZN2vl13oscillatorQ15EPsjj>:
+   0:	00 00 00 00 	
+   4:	00 00 30 00 	
+   8:	00 00 00 00 	
+
+Disassembly of section .literal._ZN2vl10checksum32EPKvj:
+
+00000000 <.literal._ZN2vl10checksum32EPKvj>:
+   0:	c5 9d 1c 81 	
+   4:	93 01 00 01 	
+
+Disassembly of section .text._ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3:
+
+00000000 <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3>:
+   0:	004136        	entry	a1, 32
+   3:	000041        	l32r	a4, fffc0004 <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0xfffc0004>
+   6:	000051        	l32r	a5, fffc0008 <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0xfffc0008>
+   9:	833430        	moveqz	a3, a4, a3
+   c:	02a8      	l32i.n	a10, a2, 0
+   e:	05cd      	mov.n	a12, a5
+  10:	0b0c      	movi.n	a11, 0
+  12:	4239      	s32i.n	a3, a2, 16
+  14:	000081        	l32r	a8, fffc0014 <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0xfffc0014>
+  17:	0008e0        	callx8	a8
+  1a:	12a8      	l32i.n	a10, a2, 4
+  1c:	05cd      	mov.n	a12, a5
+  1e:	0b0c      	movi.n	a11, 0
+  20:	000081        	l32r	a8, fffc0020 <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0xfffc0020>
+  23:	0008e0        	callx8	a8
+  26:	22a8      	l32i.n	a10, a2, 8
+  28:	aa8c      	beqz.n	a10, 36 <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0x36>
+  2a:	0000c1        	l32r	a12, fffc002c <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0xfffc002c>
+  2d:	00a0b2        	movi	a11, 0
+  30:	000081        	l32r	a8, fffc0030 <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0xfffc0030>
+  33:	0008e0        	callx8	a8
+  36:	32a8      	l32i.n	a10, a2, 12
+  38:	9a8c      	beqz.n	a10, 45 <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0x45>
+  3a:	0000c1        	l32r	a12, fffc003c <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0xfffc003c>
+  3d:	0b0c      	movi.n	a11, 0
+  3f:	000081        	l32r	a8, fffc0040 <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0xfffc0040>
+  42:	0008e0        	callx8	a8
+  45:	0a0c      	movi.n	a10, 0
+  47:	1d0c      	movi.n	a13, 1
+  49:	a0a0c2        	movi	a12, 160
+  4c:	fb7c      	movi.n	a11, -1
+  4e:	090c      	movi.n	a9, 0
+  50:	4248      	l32i.n	a4, a2, 16
+  52:	243090        	extui	a3, a9, 0, 3
+  55:	11f430        	slli	a15, a4, 13
+  58:	30ff40        	xor	a15, a15, a4
+  5b:	e541f0        	extui	a4, a15, 17, 15
+  5e:	30f4f0        	xor	a15, a4, a15
+  61:	114fb0        	slli	a4, a15, 5
+  64:	3044f0        	xor	a4, a4, a15
+  67:	218390        	srai	a8, a9, 3
+  6a:	02e8      	l32i.n	a14, a2, 0
+  6c:	401300        	ssl	a3
+  6f:	a13d00        	sll	a3, a13
+  72:	4249      	s32i.n	a4, a2, 16
+  74:	88aa      	add.n	a8, a8, a10
+  76:	743030        	extui	a3, a3, 0, 8
+  79:	354c40        	extui	a4, a4, 28, 4
+  7c:	8e8a      	add.n	a8, a14, a8
+  7e:	306b30        	xor	a6, a11, a3
+  81:	070416        	beqz	a4, f5 <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0xf5>
+  84:	000832        	l8ui	a3, a8, 0
+  87:	991b      	addi.n	a9, a9, 1
+  89:	106630        	and	a6, a6, a3
+  8c:	004862        	s8i	a6, a8, 0
+  8f:	bd99c7        	bne	a9, a12, 50 <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0x50>
+  92:	14caa2        	addi	a10, a10, 20
+  95:	b59a57        	bne	a10, a5, 4e <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0x4e>
+  98:	2288      	l32i.n	a8, a2, 8
+  9a:	074816        	beqz	a8, 112 <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0x112>
+  9d:	0c0c      	movi.n	a12, 0
+  9f:	0ced      	mov.n	a14, a12
+  a1:	c4aff2        	movi	a15, -60
+  a4:	a0a042        	movi	a4, 160
+  a7:	48a332        	movi	a3, 0x348
+  aa:	82dff0        	mull	a13, a15, a15
+  ad:	4450e0        	extui	a5, a14, 0, 5
+  b0:	19dd62        	addmi	a6, a13, 0x1900
+  b3:	216460        	srai	a6, a6, 4
+  b6:	88ca      	add.n	a8, a8, a12
+  b8:	565a      	add.n	a5, a6, a5
+  ba:	004852        	s8i	a5, a8, 0
+  bd:	bedb      	addi.n	a11, a14, 13
+  bf:	b1af92        	movi	a9, -79
+  c2:	9fa0a2        	movi	a10, 159
+  c5:	1e8a76        	loop	a10, e7 <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0xe7>
+  c8:	828990        	mull	a8, a9, a9
+  cb:	2258      	l32i.n	a5, a2, 8
+  cd:	88da      	add.n	a8, a8, a13
+  cf:	68fb      	addi.n	a6, a8, 15
+  d1:	a38680        	movltz	a8, a6, a8
+  d4:	559a      	add.n	a5, a5, a9
+  d6:	4460b0        	extui	a6, a11, 0, 5
+  d9:	218480        	srai	a8, a8, 4
+  dc:	55ca      	add.n	a5, a5, a12
+  de:	886a      	add.n	a8, a8, a6
+  e0:	504582        	s8i	a8, a5, 80
+  e3:	991b      	addi.n	a9, a9, 1
+  e5:	bbdb      	addi.n	a11, a11, 13
+  e7:	ee7b      	addi.n	a14, a14, 7
+  e9:	ff1b      	addi.n	a15, a15, 1
+  eb:	cc4a      	add.n	a12, a12, a4
+  ed:	211e37        	beq	a14, a3, 112 <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0x112>
+  f0:	2288      	l32i.n	a8, a2, 8
+  f2:	ffed06        	j	aa <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0xaa>
+  f5:	000842        	l8ui	a4, a8, 0
+  f8:	991b      	addi.n	a9, a9, 1
+  fa:	203340        	or	a3, a3, a4
+  fd:	004832        	s8i	a3, a8, 0
+ 100:	0219c7        	beq	a9, a12, 106 <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0x106>
+ 103:	ffd246        	j	50 <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0x50>
+ 106:	14caa2        	addi	a10, a10, 20
+ 109:	021a57        	beq	a10, a5, 10f <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0x10f>
+ 10c:	ffcf86        	j	4e <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0x4e>
+ 10f:	ffe146        	j	98 <_ZN2vl14resetDemoStateEPNS_9DemoStateEj$part$3+0x98>
+ 112:	030c      	movi.n	a3, 0
+ 114:	5239      	s32i.n	a3, a2, 20
+ 116:	f01d      	retw.n
+
+Disassembly of section .text._ZN2vl10initTablesEv:
+
+00000000 <vl::initTables()>:
+   0:	004136        	entry	a1, 32
+   3:	000021        	l32r	a2, fffc0004 <vl::initTables()+0xfffc0004>
+   6:	000292        	l8ui	a9, a2, 0
+   9:	101956        	bnez	a9, 10e <vl::initTables()+0x10e>
+   c:	000031        	l32r	a3, fffc000c <vl::initTables()+0xfffc000c>
+   f:	000021        	l32r	a2, fffc0010 <vl::initTables()+0xfffc0010>
+  12:	fa0350        	wfr	f0, a3
+  15:	000071        	l32r	a7, fffc0018 <vl::initTables()+0xfffc0018>
+  18:	026d      	mov.n	a6, a2
+  1a:	000051        	l32r	a5, fffc001c <vl::initTables()+0xfffc001c>
+  1d:	71a042        	movi	a4, 113
+  20:	093d      	mov.n	a3, a9
+  22:	000806        	j	46 <vl::initTables()+0x46>
+  25:	000081        	l32r	a8, fffc0028 <vl::initTables()+0xfffc0028>
+  28:	ca0300        	float.s	f0, a3, 0
+  2b:	fa1850        	wfr	f1, a8
+  2e:	2a0010        	mul.s	f0, f0, f1
+  31:	000081        	l32r	a8, fffc0034 <vl::initTables()+0xfffc0034>
+  34:	fa1850        	wfr	f1, a8
+  37:	2a0010        	mul.s	f0, f0, f1
+  3a:	faa040        	rfr	a10, f0
+  3d:	000081        	l32r	a8, fffc0040 <vl::initTables()+0xfffc0040>
+  40:	0008e0        	callx8	a8
+  43:	fa0a50        	wfr	f0, a10
+  46:	000081        	l32r	a8, fffc0048 <vl::initTables()+0xfffc0048>
+  49:	fa1850        	wfr	f1, a8
+  4c:	2a0010        	mul.s	f0, f0, f1
+  4f:	faa040        	rfr	a10, f0
+  52:	000081        	l32r	a8, fffc0054 <vl::initTables()+0xfffc0054>
+  55:	0008e0        	callx8	a8
+  58:	749030        	extui	a9, a3, 0, 8
+  5b:	1189d0        	slli	a8, a9, 3
+  5e:	11b9f0        	slli	a11, a9, 1
+  61:	c08890        	sub	a8, a8, a9
+  64:	99ba      	add.n	a9, a9, a11
+  66:	11c882        	addi	a8, a8, 17
+  69:	3dc992        	addi	a9, a9, 61
+  6c:	448380        	extui	a8, a8, 3, 5
+  6f:	549290        	extui	a9, a9, 2, 6
+  72:	1199b0        	slli	a9, a9, 5
+  75:	118850        	slli	a8, a8, 11
+  78:	208890        	or	a8, a8, a9
+  7b:	219340        	srai	a9, a4, 3
+  7e:	208890        	or	a8, a8, a9
+  81:	119880        	slli	a9, a8, 8
+  84:	41b880        	srli	a11, a8, 8
+  87:	2099b0        	or	a9, a9, a11
+  8a:	0057a2        	s16i	a10, a7, 0
+  8d:	005682        	s16i	a8, a6, 0
+  90:	005592        	s16i	a9, a5, 0
+  93:	44bb      	addi.n	a4, a4, 11
+  95:	331b      	addi.n	a3, a3, 1
+  97:	744040        	extui	a4, a4, 0, 8
+  9a:	772b      	addi.n	a7, a7, 2
+  9c:	662b      	addi.n	a6, a6, 2
+  9e:	552b      	addi.n	a5, a5, 2
+  a0:	81f366        	bnei	a3, 0x100, 25 <vl::initTables()+0x25>
+  a3:	000081        	l32r	a8, fffc00a4 <vl::initTables()+0xfffc00a4>
+  a6:	111232        	l16ui	a3, a2, 34
+  a9:	001292        	l16ui	a9, a2, 0
+  ac:	015832        	s16i	a3, a8, 2
+  af:	aa1232        	l16ui	a3, a2, 0x154
+  b2:	005892        	s16i	a9, a8, 0
+  b5:	331272        	l16ui	a7, a2, 102
+  b8:	221292        	l16ui	a9, a2, 68
+  bb:	4412f2        	l16ui	a15, a2, 136
+  be:	5512e2        	l16ui	a14, a2, 170
+  c1:	6612d2        	l16ui	a13, a2, 204
+  c4:	7712c2        	l16ui	a12, a2, 238
+  c7:	8812b2        	l16ui	a11, a2, 0x110
+  ca:	9912a2        	l16ui	a10, a2, 0x132
+  cd:	0a5832        	s16i	a3, a8, 20
+  d0:	bb1262        	l16ui	a6, a2, 0x176
+  d3:	cc1252        	l16ui	a5, a2, 0x198
+  d6:	dd1242        	l16ui	a4, a2, 0x1ba
+  d9:	ee1232        	l16ui	a3, a2, 0x1dc
+  dc:	ff1222        	l16ui	a2, a2, 0x1fe
+  df:	025892        	s16i	a9, a8, 4
+  e2:	035872        	s16i	a7, a8, 6
+  e5:	0458f2        	s16i	a15, a8, 8
+  e8:	0558e2        	s16i	a14, a8, 10
+  eb:	0658d2        	s16i	a13, a8, 12
+  ee:	0758c2        	s16i	a12, a8, 14
+  f1:	0858b2        	s16i	a11, a8, 16
+  f4:	0958a2        	s16i	a10, a8, 18
+  f7:	0b5862        	s16i	a6, a8, 22
+  fa:	0c5852        	s16i	a5, a8, 24
+  fd:	0d5842        	s16i	a4, a8, 26
+ 100:	0e5832        	s16i	a3, a8, 28
+ 103:	0f5822        	s16i	a2, a8, 30
+ 106:	000081        	l32r	a8, fffc0108 <vl::initTables()+0xfffc0108>
+ 109:	120c      	movi.n	a2, 1
+ 10b:	004822        	s8i	a2, a8, 0
+ 10e:	f01d      	retw.n
+
+Disassembly of section .text._ZN2vl9sceneNameENS_5SceneE:
+
+00000000 <vl::sceneName(vl::Scene)>:
+   0:	004136        	entry	a1, 32
+   3:	748020        	extui	a8, a2, 0, 8
+   6:	161826        	beqi	a8, 1, 20 <vl::sceneName(vl::Scene)+0x20>
+   9:	000021        	l32r	a2, fffc000c <vl::sceneName(vl::Scene)+0xfffc000c>
+   c:	d88c      	beqz.n	a8, 1d <vl::sceneName(vl::Scene)+0x1d>
+   e:	000021        	l32r	a2, fffc0010 <vl::sceneName(vl::Scene)+0xfffc0010>
+  11:	082826        	beqi	a8, 2, 1d <vl::sceneName(vl::Scene)+0x1d>
+  14:	000021        	l32r	a2, fffc0014 <vl::sceneName(vl::Scene)+0xfffc0014>
+  17:	023826        	beqi	a8, 3, 1d <vl::sceneName(vl::Scene)+0x1d>
+  1a:	000021        	l32r	a2, fffc001c <vl::sceneName(vl::Scene)+0xfffc001c>
+  1d:	f01d      	retw.n
+  1f:	00          	.byte 00
+  20:	000021        	l32r	a2, fffc0020 <vl::sceneName(vl::Scene)+0xfffc0020>
+  23:	f01d      	retw.n
+
+Disassembly of section .text._ZN2vl10parseSceneEPKcPNS_5SceneE:
+
+00000000 <vl::parseScene(char const*, vl::Scene*)>:
+   0:	004136        	entry	a1, 32
+   3:	090c      	movi.n	a9, 0
+   5:	140c      	movi.n	a4, 1
+   7:	098d      	mov.n	a8, a9
+   9:	838420        	moveqz	a8, a4, a2
+   c:	025d      	mov.n	a5, a2
+   e:	092d      	mov.n	a2, a9
+  10:	832430        	moveqz	a2, a4, a3
+  13:	202820        	or	a2, a8, a2
+  16:	529297        	bne	a2, a9, 6c <vl::parseScene(char const*, vl::Scene*)+0x6c>
+  19:	0000b1        	l32r	a11, fffc001c <vl::parseScene(char const*, vl::Scene*)+0xfffc001c>
+  1c:	20a550        	or	a10, a5, a5
+  1f:	000081        	l32r	a8, fffc0020 <vl::parseScene(char const*, vl::Scene*)+0xfffc0020>
+  22:	0008e0        	callx8	a8
+  25:	8acc      	bnez.n	a10, 31 <vl::parseScene(char const*, vl::Scene*)+0x31>
+  27:	004322        	s8i	a2, a3, 0
+  2a:	042d      	mov.n	a2, a4
+  2c:	f01d      	retw.n
+  2e:	00          	.byte 00
+  2f:	00          	.byte 00
+  30:	00          	.byte 00
+  31:	0000b1        	l32r	a11, fffc0034 <vl::parseScene(char const*, vl::Scene*)+0xfffc0034>
+  34:	05ad      	mov.n	a10, a5
+  36:	000081        	l32r	a8, fffc0038 <vl::parseScene(char const*, vl::Scene*)+0xfffc0038>
+  39:	0008e0        	callx8	a8
+  3c:	0abc      	beqz.n	a10, 70 <vl::parseScene(char const*, vl::Scene*)+0x70>
+  3e:	0000b1        	l32r	a11, fffc0040 <vl::parseScene(char const*, vl::Scene*)+0xfffc0040>
+  41:	05ad      	mov.n	a10, a5
+  43:	000081        	l32r	a8, fffc0044 <vl::parseScene(char const*, vl::Scene*)+0xfffc0044>
+  46:	0008e0        	callx8	a8
+  49:	aaac      	beqz.n	a10, 77 <vl::parseScene(char const*, vl::Scene*)+0x77>
+  4b:	0000b1        	l32r	a11, fffc004c <vl::parseScene(char const*, vl::Scene*)+0xfffc004c>
+  4e:	05ad      	mov.n	a10, a5
+  50:	000081        	l32r	a8, fffc0050 <vl::parseScene(char const*, vl::Scene*)+0xfffc0050>
+  53:	0008e0        	callx8	a8
+  56:	da9c      	beqz.n	a10, 77 <vl::parseScene(char const*, vl::Scene*)+0x77>
+  58:	0000b1        	l32r	a11, fffc0058 <vl::parseScene(char const*, vl::Scene*)+0xfffc0058>
+  5b:	20a550        	or	a10, a5, a5
+  5e:	000081        	l32r	a8, fffc0060 <vl::parseScene(char const*, vl::Scene*)+0xfffc0060>
+  61:	0008e0        	callx8	a8
+  64:	fc4a56        	bnez	a10, 2c <vl::parseScene(char const*, vl::Scene*)+0x2c>
+  67:	320c      	movi.n	a2, 3
+  69:	ffee86        	j	27 <vl::parseScene(char const*, vl::Scene*)+0x27>
+  6c:	092d      	mov.n	a2, a9
+  6e:	f01d      	retw.n
+  70:	004342        	s8i	a4, a3, 0
+  73:	042d      	mov.n	a2, a4
+  75:	f01d      	retw.n
+  77:	220c      	movi.n	a2, 2
+  79:	004322        	s8i	a2, a3, 0
+  7c:	120c      	movi.n	a2, 1
+  7e:	f01d      	retw.n
+
+Disassembly of section .text._ZN2vl17allocateDemoStateEPNS_9DemoStateENS_5SceneE:
+
+00000000 <vl::allocateDemoState(vl::DemoState*, vl::Scene)>:
+   0:	004136        	entry	a1, 32
+   3:	080c      	movi.n	a8, 0
+   5:	743030        	extui	a3, a3, 0, 8
+   8:	7a1287        	beq	a2, a8, 86 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0x86>
+   b:	02a8      	l32i.n	a10, a2, 0
+   d:	051a87        	beq	a10, a8, 16 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0x16>
+  10:	000081        	l32r	a8, fffc0010 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc0010>
+  13:	0008e0        	callx8	a8
+  16:	12a8      	l32i.n	a10, a2, 4
+  18:	4a8c      	beqz.n	a10, 20 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0x20>
+  1a:	000081        	l32r	a8, fffc001c <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc001c>
+  1d:	0008e0        	callx8	a8
+  20:	22a8      	l32i.n	a10, a2, 8
+  22:	4a8c      	beqz.n	a10, 2a <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0x2a>
+  24:	000081        	l32r	a8, fffc0024 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc0024>
+  27:	0008e0        	callx8	a8
+  2a:	32a8      	l32i.n	a10, a2, 12
+  2c:	4a8c      	beqz.n	a10, 34 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0x34>
+  2e:	000081        	l32r	a8, fffc0030 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc0030>
+  31:	0008e0        	callx8	a8
+  34:	cc1c      	movi.n	a12, 28
+  36:	0b0c      	movi.n	a11, 0
+  38:	02ad      	mov.n	a10, a2
+  3a:	000081        	l32r	a8, fffc003c <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc003c>
+  3d:	0008e0        	callx8	a8
+  40:	000041        	l32r	a4, fffc0040 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc0040>
+  43:	000051        	l32r	a5, fffc0044 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc0044>
+  46:	04bd      	mov.n	a11, a4
+  48:	05ad      	mov.n	a10, a5
+  4a:	000081        	l32r	a8, fffc004c <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc004c>
+  4d:	0008e0        	callx8	a8
+  50:	02a9      	s32i.n	a10, a2, 0
+  52:	04bd      	mov.n	a11, a4
+  54:	05ad      	mov.n	a10, a5
+  56:	000081        	l32r	a8, fffc0058 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc0058>
+  59:	0008e0        	callx8	a8
+  5c:	12a9      	s32i.n	a10, a2, 4
+  5e:	0a8d      	mov.n	a8, a10
+  60:	603326        	beqi	a3, 3, c4 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xc4>
+  63:	02a8      	l32i.n	a10, a2, 0
+  65:	baac      	beqz.n	a10, 94 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0x94>
+  67:	18ac      	beqz.n	a8, 8c <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0x8c>
+  69:	073366        	bnei	a3, 3, 74 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0x74>
+  6c:	2238      	l32i.n	a3, a2, 8
+  6e:	a39c      	beqz.n	a3, 8c <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0x8c>
+  70:	3238      	l32i.n	a3, a2, 12
+  72:	639c      	beqz.n	a3, 8c <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0x8c>
+  74:	0000b1        	l32r	a11, fffc0074 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc0074>
+  77:	130c      	movi.n	a3, 1
+  79:	194232        	s8i	a3, a2, 25
+  7c:	02ad      	mov.n	a10, a2
+  7e:	000081        	l32r	a8, fffc0080 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc0080>
+  81:	0008e0        	callx8	a8
+  84:	180c      	movi.n	a8, 1
+  86:	082d      	mov.n	a2, a8
+  88:	f01d      	retw.n
+  8a:	00          	.byte 00
+  8b:	00          	.byte 00
+  8c:	000081        	l32r	a8, fffc008c <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc008c>
+  8f:	0008e0        	callx8	a8
+  92:	1288      	l32i.n	a8, a2, 4
+  94:	688c      	beqz.n	a8, 9e <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0x9e>
+  96:	08ad      	mov.n	a10, a8
+  98:	000081        	l32r	a8, fffc0098 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc0098>
+  9b:	0008e0        	callx8	a8
+  9e:	22a8      	l32i.n	a10, a2, 8
+  a0:	4a8c      	beqz.n	a10, a8 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xa8>
+  a2:	000081        	l32r	a8, fffc00a4 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc00a4>
+  a5:	0008e0        	callx8	a8
+  a8:	32a8      	l32i.n	a10, a2, 12
+  aa:	4a8c      	beqz.n	a10, b2 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xb2>
+  ac:	000081        	l32r	a8, fffc00ac <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc00ac>
+  af:	0008e0        	callx8	a8
+  b2:	cc1c      	movi.n	a12, 28
+  b4:	0b0c      	movi.n	a11, 0
+  b6:	02ad      	mov.n	a10, a2
+  b8:	000081        	l32r	a8, fffc00b8 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc00b8>
+  bb:	0008e0        	callx8	a8
+  be:	080c      	movi.n	a8, 0
+  c0:	082d      	mov.n	a2, a8
+  c2:	f01d      	retw.n
+  c4:	000051        	l32r	a5, fffc00c4 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc00c4>
+  c7:	04bd      	mov.n	a11, a4
+  c9:	05ad      	mov.n	a10, a5
+  cb:	000081        	l32r	a8, fffc00cc <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc00cc>
+  ce:	0008e0        	callx8	a8
+  d1:	22a9      	s32i.n	a10, a2, 8
+  d3:	04bd      	mov.n	a11, a4
+  d5:	05ad      	mov.n	a10, a5
+  d7:	000081        	l32r	a8, fffc00d8 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0xfffc00d8>
+  da:	0008e0        	callx8	a8
+  dd:	1288      	l32i.n	a8, a2, 4
+  df:	32a9      	s32i.n	a10, a2, 12
+  e1:	ffdf86        	j	63 <vl::allocateDemoState(vl::DemoState*, vl::Scene)+0x63>
+
+Disassembly of section .text._ZN2vl16releaseDemoStateEPNS_9DemoStateE:
+
+00000000 <vl::releaseDemoState(vl::DemoState*)>:
+   0:	004136        	entry	a1, 32
+   3:	32bc      	beqz.n	a2, 3a <vl::releaseDemoState(vl::DemoState*)+0x3a>
+   5:	0022a2        	l32i	a10, a2, 0
+   8:	4a8c      	beqz.n	a10, 10 <vl::releaseDemoState(vl::DemoState*)+0x10>
+   a:	000081        	l32r	a8, fffc000c <vl::releaseDemoState(vl::DemoState*)+0xfffc000c>
+   d:	0008e0        	callx8	a8
+  10:	12a8      	l32i.n	a10, a2, 4
+  12:	4a8c      	beqz.n	a10, 1a <vl::releaseDemoState(vl::DemoState*)+0x1a>
+  14:	000081        	l32r	a8, fffc0014 <vl::releaseDemoState(vl::DemoState*)+0xfffc0014>
+  17:	0008e0        	callx8	a8
+  1a:	22a8      	l32i.n	a10, a2, 8
+  1c:	4a8c      	beqz.n	a10, 24 <vl::releaseDemoState(vl::DemoState*)+0x24>
+  1e:	000081        	l32r	a8, fffc0020 <vl::releaseDemoState(vl::DemoState*)+0xfffc0020>
+  21:	0008e0        	callx8	a8
+  24:	32a8      	l32i.n	a10, a2, 12
+  26:	4a8c      	beqz.n	a10, 2e <vl::releaseDemoState(vl::DemoState*)+0x2e>
+  28:	000081        	l32r	a8, fffc0028 <vl::releaseDemoState(vl::DemoState*)+0xfffc0028>
+  2b:	0008e0        	callx8	a8
+  2e:	cc1c      	movi.n	a12, 28
+  30:	0b0c      	movi.n	a11, 0
+  32:	02ad      	mov.n	a10, a2
+  34:	000081        	l32r	a8, fffc0034 <vl::releaseDemoState(vl::DemoState*)+0xfffc0034>
+  37:	0008e0        	callx8	a8
+  3a:	f01d      	retw.n
+
+Disassembly of section .text._ZN2vl14resetDemoStateEPNS_9DemoStateEj:
+
+00000000 <vl::resetDemoState(vl::DemoState*, unsigned int)>:
+   0:	004136        	entry	a1, 32
+   3:	d28c      	beqz.n	a2, 14 <vl::resetDemoState(vl::DemoState*, unsigned int)+0x14>
+   5:	190282        	l8ui	a8, a2, 25
+   8:	888c      	beqz.n	a8, 14 <vl::resetDemoState(vl::DemoState*, unsigned int)+0x14>
+   a:	03bd      	mov.n	a11, a3
+   c:	02ad      	mov.n	a10, a2
+   e:	000081        	l32r	a8, fffc0010 <vl::resetDemoState(vl::DemoState*, unsigned int)+0xfffc0010>
+  11:	0008e0        	callx8	a8
+  14:	f01d      	retw.n
+
+Disassembly of section .text._ZN2vl16advanceDemoStateEPNS_9DemoStateENS_5SceneE:
+
+00000000 <vl::advanceDemoState(vl::DemoState*, vl::Scene)>:
+   0:	00a136        	entry	a1, 80
+   3:	8129      	s32i.n	a2, a1, 32
+   5:	743030        	extui	a3, a3, 0, 8
+   8:	429c      	beqz.n	a2, 20 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x20>
+   a:	190222        	l8ui	a2, a2, 25
+   d:	f28c      	beqz.n	a2, 20 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x20>
+   f:	8128      	l32i.n	a2, a1, 32
+  11:	0d2326        	beqi	a3, 2, 22 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x22>
+  14:	0522f2        	l32i	a15, a2, 20
+  17:	393326        	beqi	a3, 3, 54 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x54>
+  1a:	8158      	l32i.n	a5, a1, 32
+  1c:	ff1b      	addi.n	a15, a15, 1
+  1e:	55f9      	s32i.n	a15, a5, 20
+  20:	f01d      	retw.n
+  22:	8148      	l32i.n	a4, a1, 32
+  24:	02f8      	l32i.n	a15, a2, 0
+  26:	000021        	l32r	a2, fffc0028 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0xfffc0028>
+  29:	1448      	l32i.n	a4, a4, 4
+  2b:	000272        	l8ui	a7, a2, 0
+  2e:	b149      	s32i.n	a4, a1, 44
+  30:	109716        	beqz	a7, 13d <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x13d>
+  33:	78a0d2        	movi	a13, 120
+  36:	a0a0c2        	movi	a12, 160
+  39:	04bd      	mov.n	a11, a4
+  3b:	20aff0        	or	a10, a15, a15
+  3e:	000081        	l32r	a8, fffc0040 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0xfffc0040>
+  41:	0008e0        	callx8	a8
+  44:	81e8      	l32i.n	a14, a1, 32
+  46:	0e28      	l32i.n	a2, a14, 0
+  48:	1e38      	l32i.n	a3, a14, 4
+  4a:	5ef8      	l32i.n	a15, a14, 20
+  4c:	0e39      	s32i.n	a3, a14, 0
+  4e:	1e29      	s32i.n	a2, a14, 4
+  50:	fff186        	j	1a <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x1a>
+  53:	00          	.byte 00
+  54:	22d8      	l32i.n	a13, a2, 8
+  56:	fc0d16        	beqz	a13, 1a <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x1a>
+  59:	32e8      	l32i.n	a14, a2, 12
+  5b:	fbbe16        	beqz	a14, 1a <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x1a>
+  5e:	112ff0        	slli	a2, a15, 1
+  61:	22fa      	add.n	a2, a2, a15
+  63:	000031        	l32r	a3, fffc0064 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0xfffc0064>
+  66:	1122e0        	slli	a2, a2, 2
+  69:	22fa      	add.n	a2, a2, a15
+  6b:	000372        	l8ui	a7, a3, 0
+  6e:	a129      	s32i.n	a2, a1, 40
+  70:	238756        	bnez	a7, 2ac <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x2ac>
+  73:	0dfd      	mov.n	a15, a13
+  75:	7179      	s32i.n	a7, a1, 28
+  77:	ffa0c2        	movi	a12, 255
+  7a:	7128      	l32i.n	a2, a1, 28
+  7c:	389216        	beqz	a2, 409 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x409>
+  7f:	60af32        	movi	a3, -160
+  82:	373a      	add.n	a3, a7, a3
+  84:	040c      	movi.n	a4, 0
+  86:	6139      	s32i.n	a3, a1, 24
+  88:	5149      	s32i.n	a4, a1, 20
+  8a:	77a052        	movi	a5, 119
+  8d:	071257        	beq	a2, a5, 98 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x98>
+  90:	a0a092        	movi	a9, 160
+  93:	809790        	add	a9, a7, a9
+  96:	5199      	s32i.n	a9, a1, 20
+  98:	a71b      	addi.n	a10, a7, 1
+  9a:	a198      	l32i.n	a9, a1, 40
+  9c:	030c      	movi.n	a3, 0
+  9e:	91a9      	s32i.n	a10, a1, 36
+  a0:	a0a082        	movi	a8, 160
+  a3:	0b61e2        	s32i	a14, a1, 44
+  a6:	668876        	loop	a8, 110 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x110>
+  a9:	531b      	addi.n	a5, a3, 1
+  ab:	33a316        	beqz	a3, 3e9 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x3e9>
+  ae:	a0a0e2        	movi	a14, 160
+  b1:	430b      	addi.n	a4, a3, -1
+  b3:	076d      	mov.n	a6, a7
+  b5:	0115e7        	beq	a5, a14, ba <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0xba>
+  b8:	657a      	add.n	a6, a5, a7
+  ba:	6128      	l32i.n	a2, a1, 24
+  bc:	51e8      	l32i.n	a14, a1, 20
+  be:	b25a      	add.n	a11, a2, a5
+  c0:	bb0b      	addi.n	a11, a11, -1
+  c2:	2f3a      	add.n	a2, a15, a3
+  c4:	ae5a      	add.n	a10, a14, a5
+  c6:	000222        	l8ui	a2, a2, 0
+  c9:	bdba      	add.n	a11, a13, a11
+  cb:	aa0b      	addi.n	a10, a10, -1
+  cd:	000bb2        	l8ui	a11, a11, 0
+  d0:	adaa      	add.n	a10, a13, a10
+  d2:	4d4a      	add.n	a4, a13, a4
+  d4:	000aa2        	l8ui	a10, a10, 0
+  d7:	1122e0        	slli	a2, a2, 2
+  da:	447a      	add.n	a4, a4, a7
+  dc:	000442        	l8ui	a4, a4, 0
+  df:	2b2a      	add.n	a2, a11, a2
+  e1:	6d6a      	add.n	a6, a13, a6
+  e3:	000662        	l8ui	a6, a6, 0
+  e6:	22aa      	add.n	a2, a2, a10
+  e8:	224a      	add.n	a2, a2, a4
+  ea:	626a      	add.n	a6, a2, a6
+  ec:	216360        	srai	a6, a6, 3
+  ef:	b44090        	extui	a4, a9, 0, 12
+  f2:	7fc622        	addi	a2, a6, 127
+  f5:	0254b6        	bltui	a4, 5, fb <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0xfb>
+  f8:	00b806        	j	3dc <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x3dc>
+  fb:	204cc0        	or	a4, a12, a12
+  fe:	022c27        	blt	a12, a2, 104 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x104>
+ 101:	744020        	extui	a4, a2, 0, 8
+ 104:	b128      	l32i.n	a2, a1, 44
+ 106:	11c992        	addi	a9, a9, 17
+ 109:	323a      	add.n	a3, a2, a3
+ 10b:	004342        	s8i	a4, a3, 0
+ 10e:	053d      	mov.n	a3, a5
+ 110:	7198      	l32i.n	a9, a1, 28
+ 112:	a1a8      	l32i.n	a10, a1, 40
+ 114:	991b      	addi.n	a9, a9, 1
+ 116:	1fcaa2        	addi	a10, a10, 31
+ 119:	02ed      	mov.n	a14, a2
+ 11b:	7199      	s32i.n	a9, a1, 28
+ 11d:	78a022        	movi	a2, 120
+ 120:	a1a9      	s32i.n	a10, a1, 40
+ 122:	ee5a      	add.n	a14, a14, a5
+ 124:	775a      	add.n	a7, a7, a5
+ 126:	ff5a      	add.n	a15, a15, a5
+ 128:	021927        	beq	a9, a2, 12e <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x12e>
+ 12b:	ffd2c6        	j	7a <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x7a>
+ 12e:	8148      	l32i.n	a4, a1, 32
+ 130:	2428      	l32i.n	a2, a4, 8
+ 132:	3438      	l32i.n	a3, a4, 12
+ 134:	54f8      	l32i.n	a15, a4, 20
+ 136:	2439      	s32i.n	a3, a4, 8
+ 138:	3429      	s32i.n	a2, a4, 12
+ 13a:	ffb706        	j	1a <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x1a>
+ 13d:	0000c1        	l32r	a12, fffc0140 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0xfffc0140>
+ 140:	04ad      	mov.n	a10, a4
+ 142:	07bd      	mov.n	a11, a7
+ 144:	41f9      	s32i.n	a15, a1, 16
+ 146:	000081        	l32r	a8, fffc0148 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0xfffc0148>
+ 149:	0008e0        	callx8	a8
+ 14c:	41f8      	l32i.n	a15, a1, 16
+ 14e:	5179      	s32i.n	a7, a1, 20
+ 150:	078d      	mov.n	a8, a7
+ 152:	5158      	l32i.n	a5, a1, 20
+ 154:	77a092        	movi	a9, 119
+ 157:	350b      	addi.n	a3, a5, -1
+ 159:	833950        	moveqz	a3, a9, a5
+ 15c:	551b      	addi.n	a5, a5, 1
+ 15e:	88c522        	addi	a2, a5, -120
+ 161:	0a0c      	movi.n	a10, 0
+ 163:	93a520        	movnez	a10, a5, a2
+ 166:	5159      	s32i.n	a5, a1, 20
+ 168:	114ae0        	slli	a4, a10, 2
+ 16b:	1153e0        	slli	a5, a3, 2
+ 16e:	353a      	add.n	a3, a5, a3
+ 170:	24aa      	add.n	a2, a4, a10
+ 172:	1133e0        	slli	a3, a3, 2
+ 175:	1122e0        	slli	a2, a2, 2
+ 178:	a0a0c2        	movi	a12, 160
+ 17b:	6139      	s32i.n	a3, a1, 24
+ 17d:	7129      	s32i.n	a2, a1, 28
+ 17f:	f77c      	movi.n	a7, -1
+ 181:	060c      	movi.n	a6, 0
+ 183:	91c9      	s32i.n	a12, a1, 36
+ 185:	020766        	bnei	a7, -1, 18b <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x18b>
+ 188:	004606        	j	2a4 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x2a4>
+ 18b:	213370        	srai	a3, a7, 3
+ 18e:	24b070        	extui	a11, a7, 0, 3
+ 191:	21e360        	srai	a14, a6, 3
+ 194:	6128      	l32i.n	a2, a1, 24
+ 196:	cfea      	add.n	a12, a15, a14
+ 198:	3f3a      	add.n	a3, a15, a3
+ 19a:	4c2a      	add.n	a4, a12, a2
+ 19c:	232a      	add.n	a2, a3, a2
+ 19e:	000492        	l8ui	a9, a4, 0
+ 1a1:	000222        	l8ui	a2, a2, 0
+ 1a4:	245060        	extui	a5, a6, 0, 3
+ 1a7:	400500        	ssr	a5
+ 1aa:	b19090        	sra	a9, a9
+ 1ad:	400b00        	ssr	a11
+ 1b0:	b12020        	sra	a2, a2
+ 1b3:	049090        	extui	a9, a9, 0, 1
+ 1b6:	042020        	extui	a2, a2, 0, 1
+ 1b9:	292a      	add.n	a2, a9, a2
+ 1bb:	a1e9      	s32i.n	a14, a1, 40
+ 1bd:	661b      	addi.n	a6, a6, 1
+ 1bf:	3129      	s32i.n	a2, a1, 12
+ 1c1:	a0a042        	movi	a4, 160
+ 1c4:	029647        	bne	a6, a4, 1ca <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x1ca>
+ 1c7:	003386        	j	299 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x299>
+ 1ca:	7198      	l32i.n	a9, a1, 28
+ 1cc:	61e8      	l32i.n	a14, a1, 24
+ 1ce:	212360        	srai	a2, a6, 3
+ 1d1:	a29a      	add.n	a10, a2, a9
+ 1d3:	d28a      	add.n	a13, a2, a8
+ 1d5:	249060        	extui	a9, a6, 0, 3
+ 1d8:	22ea      	add.n	a2, a2, a14
+ 1da:	2f2a      	add.n	a2, a15, a2
+ 1dc:	7148      	l32i.n	a4, a1, 28
+ 1de:	e38a      	add.n	a14, a3, a8
+ 1e0:	000222        	l8ui	a2, a2, 0
+ 1e3:	000ee2        	l8ui	a14, a14, 0
+ 1e6:	dfda      	add.n	a13, a15, a13
+ 1e8:	400900        	ssr	a9
+ 1eb:	b12020        	sra	a2, a2
+ 1ee:	334a      	add.n	a3, a3, a4
+ 1f0:	cc4a      	add.n	a12, a12, a4
+ 1f2:	000dd2        	l8ui	a13, a13, 0
+ 1f5:	3148      	l32i.n	a4, a1, 12
+ 1f7:	400b00        	ssr	a11
+ 1fa:	b1e0e0        	sra	a14, a14
+ 1fd:	000332        	l8ui	a3, a3, 0
+ 200:	042020        	extui	a2, a2, 0, 1
+ 203:	224a      	add.n	a2, a2, a4
+ 205:	400900        	ssr	a9
+ 208:	b1d0d0        	sra	a13, a13
+ 20b:	04e0e0        	extui	a14, a14, 0, 1
+ 20e:	000cc2        	l8ui	a12, a12, 0
+ 211:	afaa      	add.n	a10, a15, a10
+ 213:	ee2a      	add.n	a14, a14, a2
+ 215:	400b00        	ssr	a11
+ 218:	b1b030        	sra	a11, a3
+ 21b:	000aa2        	l8ui	a10, a10, 0
+ 21e:	04d0d0        	extui	a13, a13, 0, 1
+ 221:	04b0b0        	extui	a11, a11, 0, 1
+ 224:	eeda      	add.n	a14, a14, a13
+ 226:	400500        	ssr	a5
+ 229:	b1c0c0        	sra	a12, a12
+ 22c:	eeba      	add.n	a14, a14, a11
+ 22e:	400900        	ssr	a9
+ 231:	b190a0        	sra	a9, a10
+ 234:	04c0c0        	extui	a12, a12, 0, 1
+ 237:	a1a8      	l32i.n	a10, a1, 40
+ 239:	beca      	add.n	a11, a14, a12
+ 23b:	b1e8      	l32i.n	a14, a1, 44
+ 23d:	4a8a      	add.n	a4, a10, a8
+ 23f:	049090        	extui	a9, a9, 0, 1
+ 242:	1a0c      	movi.n	a10, 1
+ 244:	3f4a      	add.n	a3, a15, a4
+ 246:	401500        	ssl	a5
+ 249:	a12a00        	sll	a2, a10
+ 24c:	4e4a      	add.n	a4, a14, a4
+ 24e:	9b9a      	add.n	a9, a11, a9
+ 250:	742020        	extui	a2, a2, 0, 8
+ 253:	0003b2        	l8ui	a11, a3, 0
+ 256:	000432        	l8ui	a3, a4, 0
+ 259:	0f3926        	beqi	a9, 3, 26c <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x26c>
+ 25c:	fec992        	addi	a9, a9, -2
+ 25f:	0c0c      	movi.n	a12, 0
+ 261:	01a0e2        	movi	a14, 1
+ 264:	83ce90        	moveqz	a12, a14, a9
+ 267:	3cac      	beqz.n	a12, 28e <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x28e>
+ 269:	215b57        	bbc	a11, a5, 28e <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x28e>
+ 26c:	203320        	or	a3, a3, a2
+ 26f:	9198      	l32i.n	a9, a1, 36
+ 271:	004432        	s8i	a3, a4, 0
+ 274:	990b      	addi.n	a9, a9, -1
+ 276:	9199      	s32i.n	a9, a1, 36
+ 278:	771b      	addi.n	a7, a7, 1
+ 27a:	f07956        	bnez	a9, 185 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x185>
+ 27d:	51a8      	l32i.n	a10, a1, 20
+ 27f:	78a022        	movi	a2, 120
+ 282:	14c882        	addi	a8, a8, 20
+ 285:	021a27        	beq	a10, a2, 28b <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x28b>
+ 288:	ffb186        	j	152 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x152>
+ 28b:	ff6d46        	j	44 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x44>
+ 28e:	f57c      	movi.n	a5, -1
+ 290:	302520        	xor	a2, a5, a2
+ 293:	103320        	and	a3, a3, a2
+ 296:	fff546        	j	26f <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x26f>
+ 299:	6128      	l32i.n	a2, a1, 24
+ 29b:	71a8      	l32i.n	a10, a1, 28
+ 29d:	08dd      	mov.n	a13, a8
+ 29f:	090c      	movi.n	a9, 0
+ 2a1:	ffcd46        	j	1da <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x1da>
+ 2a4:	7b0c      	movi.n	a11, 7
+ 2a6:	331c      	movi.n	a3, 19
+ 2a8:	ffb946        	j	191 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x191>
+ 2ab:	00          	.byte 00
+ 2ac:	0000f1        	l32r	a15, fffc02ac <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0xfffc02ac>
+ 2af:	030c      	movi.n	a3, 0
+ 2b1:	f2fa      	add.n	a15, a2, a15
+ 2b3:	000021        	l32r	a2, fffc02b4 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0xfffc02b4>
+ 2b6:	5139      	s32i.n	a3, a1, 20
+ 2b8:	2d2a      	add.n	a2, a13, a2
+ 2ba:	5158      	l32i.n	a5, a1, 20
+ 2bc:	6129      	s32i.n	a2, a1, 24
+ 2be:	71d9      	s32i.n	a13, a1, 28
+ 2c0:	0d6d      	mov.n	a6, a13
+ 2c2:	ffa092        	movi	a9, 255
+ 2c5:	108516        	beqz	a5, 3d1 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x3d1>
+ 2c8:	60afa2        	movi	a10, -160
+ 2cb:	77a022        	movi	a2, 119
+ 2ce:	d6aa      	add.n	a13, a6, a10
+ 2d0:	71c8      	l32i.n	a12, a1, 28
+ 2d2:	021527        	beq	a5, a2, 2d8 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x2d8>
+ 2d5:	004fc6        	j	418 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x418>
+ 2d8:	000622        	l8ui	a2, a6, 0
+ 2db:	000d32        	l8ui	a3, a13, 0
+ 2de:	000c42        	l8ui	a4, a12, 0
+ 2e1:	1122e0        	slli	a2, a2, 2
+ 2e4:	223a      	add.n	a2, a2, a3
+ 2e6:	000051        	l32r	a5, fffc02e8 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0xfffc02e8>
+ 2e9:	9f0632        	l8ui	a3, a6, 159
+ 2ec:	224a      	add.n	a2, a2, a4
+ 2ee:	010642        	l8ui	a4, a6, 1
+ 2f1:	223a      	add.n	a2, a2, a3
+ 2f3:	803f50        	add	a3, a15, a5
+ 2f6:	224a      	add.n	a2, a2, a4
+ 2f8:	b43030        	extui	a3, a3, 0, 12
+ 2fb:	212320        	srai	a2, a2, 3
+ 2fe:	0253b6        	bltui	a3, 5, 304 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x304>
+ 301:	003dc6        	j	3fc <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x3fc>
+ 304:	7fc222        	addi	a2, a2, 127
+ 307:	203990        	or	a3, a9, a9
+ 30a:	022927        	blt	a9, a2, 310 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x310>
+ 30d:	743020        	extui	a3, a2, 0, 8
+ 310:	004e32        	s8i	a3, a14, 0
+ 313:	0000a1        	l32r	a10, fffc0314 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0xfffc0314>
+ 316:	000622        	l8ui	a2, a6, 0
+ 319:	010672        	l8ui	a7, a6, 1
+ 31c:	8faa      	add.n	a8, a15, a10
+ 31e:	140c      	movi.n	a4, 1
+ 320:	02ad      	mov.n	a10, a2
+ 322:	2d4a      	add.n	a2, a13, a4
+ 324:	000252        	l8ui	a5, a2, 0
+ 327:	3c4a      	add.n	a3, a12, a4
+ 329:	1127e0        	slli	a2, a7, 2
+ 32c:	0003b2        	l8ui	a11, a3, 0
+ 32f:	552a      	add.n	a5, a5, a2
+ 331:	364a      	add.n	a3, a6, a4
+ 333:	25ba      	add.n	a2, a5, a11
+ 335:	010332        	l8ui	a3, a3, 1
+ 338:	22aa      	add.n	a2, a2, a10
+ 33a:	223a      	add.n	a2, a2, a3
+ 33c:	212320        	srai	a2, a2, 3
+ 33f:	b4a080        	extui	a10, a8, 0, 12
+ 342:	7fc252        	addi	a5, a2, 127
+ 345:	1f5af6        	bgeui	a10, 5, 368 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x368>
+ 348:	092d      	mov.n	a2, a9
+ 34a:	022957        	blt	a9, a5, 350 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x350>
+ 34d:	742050        	extui	a2, a5, 0, 8
+ 350:	5e4a      	add.n	a5, a14, a4
+ 352:	004522        	s8i	a2, a5, 0
+ 355:	441b      	addi.n	a4, a4, 1
+ 357:	9fa022        	movi	a2, 159
+ 35a:	07ad      	mov.n	a10, a7
+ 35c:	11c882        	addi	a8, a8, 17
+ 35f:	1e1427        	beq	a4, a2, 381 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x381>
+ 362:	037d      	mov.n	a7, a3
+ 364:	ffee86        	j	322 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x322>
+ 367:	00          	.byte 00
+ 368:	520b      	addi.n	a5, a2, -1
+ 36a:	df0566        	bnei	a5, -1, 34d <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x34d>
+ 36d:	020c      	movi.n	a2, 0
+ 36f:	5e4a      	add.n	a5, a14, a4
+ 371:	004522        	s8i	a2, a5, 0
+ 374:	441b      	addi.n	a4, a4, 1
+ 376:	9fa022        	movi	a2, 159
+ 379:	07ad      	mov.n	a10, a7
+ 37b:	11c882        	addi	a8, a8, 17
+ 37e:	e09427        	bne	a4, a2, 362 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x362>
+ 381:	9f0622        	l8ui	a2, a6, 159
+ 384:	9f0d42        	l8ui	a4, a13, 159
+ 387:	9f0c32        	l8ui	a3, a12, 159
+ 38a:	1122e0        	slli	a2, a2, 2
+ 38d:	224a      	add.n	a2, a2, a4
+ 38f:	9e0642        	l8ui	a4, a6, 158
+ 392:	223a      	add.n	a2, a2, a3
+ 394:	000632        	l8ui	a3, a6, 0
+ 397:	224a      	add.n	a2, a2, a4
+ 399:	223a      	add.n	a2, a2, a3
+ 39b:	b430f0        	extui	a3, a15, 0, 12
+ 39e:	212320        	srai	a2, a2, 3
+ 3a1:	4c53f6        	bgeui	a3, 5, 3f1 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x3f1>
+ 3a4:	7fc222        	addi	a2, a2, 127
+ 3a7:	203990        	or	a3, a9, a9
+ 3aa:	022927        	blt	a9, a2, 3b0 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x3b0>
+ 3ad:	743020        	extui	a3, a2, 0, 8
+ 3b0:	9f4e32        	s8i	a3, a14, 159
+ 3b3:	5138      	l32i.n	a3, a1, 20
+ 3b5:	a0a042        	movi	a4, 160
+ 3b8:	331b      	addi.n	a3, a3, 1
+ 3ba:	5139      	s32i.n	a3, a1, 20
+ 3bc:	78a022        	movi	a2, 120
+ 3bf:	ee4a      	add.n	a14, a14, a4
+ 3c1:	664a      	add.n	a6, a6, a4
+ 3c3:	1fcff2        	addi	a15, a15, 31
+ 3c6:	029327        	bne	a3, a2, 3cc <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x3cc>
+ 3c9:	ff5846        	j	12e <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x12e>
+ 3cc:	5158      	l32i.n	a5, a1, 20
+ 3ce:	ef6556        	bnez	a5, 2c8 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x2c8>
+ 3d1:	a0a0a2        	movi	a10, 160
+ 3d4:	61d8      	l32i.n	a13, a1, 24
+ 3d6:	c6aa      	add.n	a12, a6, a10
+ 3d8:	ffbf06        	j	2d8 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x2d8>
+ 3db:	00          	.byte 00
+ 3dc:	260b      	addi.n	a2, a6, -1
+ 3de:	020226        	beqi	a2, -1, 3e4 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x3e4>
+ 3e1:	ff4706        	j	101 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x101>
+ 3e4:	040c      	movi.n	a4, 0
+ 3e6:	ff4686        	j	104 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x104>
+ 3e9:	9168      	l32i.n	a6, a1, 36
+ 3eb:	9fa042        	movi	a4, 159
+ 3ee:	ff3206        	j	ba <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0xba>
+ 3f1:	220b      	addi.n	a2, a2, -1
+ 3f3:	030c      	movi.n	a3, 0
+ 3f5:	b70226        	beqi	a2, -1, 3b0 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x3b0>
+ 3f8:	ffec46        	j	3ad <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x3ad>
+ 3fb:	00          	.byte 00
+ 3fc:	220b      	addi.n	a2, a2, -1
+ 3fe:	030c      	movi.n	a3, 0
+ 400:	020266        	bnei	a2, -1, 406 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x406>
+ 403:	ffc246        	j	310 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x310>
+ 406:	ffc0c6        	j	30d <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x30d>
+ 409:	a0a022        	movi	a2, 160
+ 40c:	000031        	l32r	a3, fffc040c <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0xfffc040c>
+ 40f:	272a      	add.n	a2, a7, a2
+ 411:	5129      	s32i.n	a2, a1, 20
+ 413:	6139      	s32i.n	a3, a1, 24
+ 415:	ff1fc6        	j	98 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x98>
+ 418:	a0a032        	movi	a3, 160
+ 41b:	c63a      	add.n	a12, a6, a3
+ 41d:	ffadc6        	j	2d8 <vl::advanceDemoState(vl::DemoState*, vl::Scene)+0x2d8>
+
+Disassembly of section .text._ZN2vl16renderDirectMathEPtiiiij:
+
+00000000 <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)>:
+   0:	008136        	entry	a1, 64
+   3:	000081        	l32r	a8, fffc0004 <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)+0xfffc0004>
+   6:	0008e0        	callx8	a8
+   9:	0216e6        	bgei	a6, 1, f <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)+0xf>
+   c:	003506        	j	e4 <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)+0xe4>
+   f:	1187f0        	slli	a8, a7, 1
+  12:	887a      	add.n	a8, a8, a7
+  14:	0215e6        	bgei	a5, 1, 1a <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)+0x1a>
+  17:	003246        	j	e4 <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)+0xe4>
+  1a:	747a      	add.n	a7, a4, a7
+  1c:	953a      	add.n	a9, a5, a3
+  1e:	667a      	add.n	a6, a6, a7
+  20:	383a      	add.n	a3, a8, a3
+  22:	1155f0        	slli	a5, a5, 1
+  25:	000041        	l32r	a4, fffc0028 <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)+0xfffc0028>
+  28:	7139      	s32i.n	a3, a1, 28
+  2a:	6159      	s32i.n	a5, a1, 24
+  2c:	5169      	s32i.n	a6, a1, 20
+  2e:	803980        	add	a3, a9, a8
+  31:	748070        	extui	a8, a7, 0, 8
+  34:	000051        	l32r	a5, fffc0034 <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)+0xfffc0034>
+  37:	ca0800        	float.s	f0, a8, 0
+  3a:	fa1550        	wfr	f1, a5
+  3d:	2a0010        	mul.s	f0, f0, f1
+  40:	000051        	l32r	a5, fffc0040 <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)+0xfffc0040>
+  43:	fa1550        	wfr	f1, a5
+  46:	2a0010        	mul.s	f0, f0, f1
+  49:	205220        	or	a5, a2, a2
+  4c:	faa040        	rfr	a10, f0
+  4f:	034103        	ssi	f0, a1, 12
+  52:	000081        	l32r	a8, fffc0054 <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)+0xfffc0054>
+  55:	0008e0        	callx8	a8
+  58:	7168      	l32i.n	a6, a1, 28
+  5a:	0461a2        	s32i	a10, a1, 16
+  5d:	748060        	extui	a8, a6, 0, 8
+  60:	ca1800        	float.s	f1, a8, 0
+  63:	000081        	l32r	a8, fffc0064 <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)+0xfffc0064>
+  66:	01c662        	addi	a6, a6, 1
+  69:	fa0850        	wfr	f0, a8
+  6c:	2a1100        	mul.s	f1, f1, f0
+  6f:	000081        	l32r	a8, fffc0070 <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)+0xfffc0070>
+  72:	fa0850        	wfr	f0, a8
+  75:	2a1100        	mul.s	f1, f1, f0
+  78:	faa140        	rfr	a10, f1
+  7b:	024113        	ssi	f1, a1, 8
+  7e:	000081        	l32r	a8, fffc0080 <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)+0xfffc0080>
+  81:	0008e0        	callx8	a8
+  84:	020113        	lsi	f1, a1, 8
+  87:	030123        	lsi	f2, a1, 12
+  8a:	000081        	l32r	a8, fffc008c <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)+0xfffc008c>
+  8d:	0a1210        	add.s	f1, f2, f1
+  90:	fa2850        	wfr	f2, a8
+  93:	fa0a50        	wfr	f0, a10
+  96:	024103        	ssi	f0, a1, 8
+  99:	2a1120        	mul.s	f1, f1, f2
+  9c:	faa140        	rfr	a10, f1
+  9f:	000081        	l32r	a8, fffc00a0 <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)+0xfffc00a0>
+  a2:	0008e0        	callx8	a8
+  a5:	020103        	lsi	f0, a1, 8
+  a8:	040113        	lsi	f1, a1, 16
+  ab:	fa2a50        	wfr	f2, a10
+  ae:	0a0010        	add.s	f0, f0, f1
+  b1:	000081        	l32r	a8, fffc00b4 <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)+0xfffc00b4>
+  b4:	fa1850        	wfr	f1, a8
+  b7:	0a0020        	add.s	f0, f0, f2
+  ba:	2a0010        	mul.s	f0, f0, f1
+  bd:	9a8000        	trunc.s	a8, f0, 0
+  c0:	80c882        	addi	a8, a8, -128
+  c3:	748080        	extui	a8, a8, 0, 8
+  c6:	1188f0        	slli	a8, a8, 1
+  c9:	848a      	add.n	a8, a4, a8
+  cb:	001882        	l16ui	a8, a8, 0
+  ce:	005582        	s16i	a8, a5, 0
+  d1:	552b      	addi.n	a5, a5, 2
+  d3:	869367        	bne	a3, a6, 5d <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)+0x5d>
+  d6:	6158      	l32i.n	a5, a1, 24
+  d8:	5188      	l32i.n	a8, a1, 20
+  da:	771b      	addi.n	a7, a7, 1
+  dc:	225a      	add.n	a2, a2, a5
+  de:	021877        	beq	a8, a7, e4 <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)+0xe4>
+  e1:	ffd306        	j	31 <vl::renderDirectMath(unsigned short*, int, int, int, int, unsigned int)+0x31>
+  e4:	f01d      	retw.n
+
+Disassembly of section .text._ZN2vl12renderLutQ15EPtiiiij:
+
+00000000 <vl::renderLutQ15(unsigned short*, int, int, int, int, unsigned int)>:
+   0:	006136        	entry	a1, 48
+   3:	000081        	l32r	a8, fffc0004 <vl::renderLutQ15(unsigned short*, int, int, int, int, unsigned int)+0xfffc0004>
+   6:	0008e0        	callx8	a8
+   9:	7316a6        	blti	a6, 1, 80 <vl::renderLutQ15(unsigned short*, int, int, int, int, unsigned int)+0x80>
+   c:	1187f0        	slli	a8, a7, 1
+   f:	887a      	add.n	a8, a8, a7
+  11:	6b15a6        	blti	a5, 1, 80 <vl::renderLutQ15(unsigned short*, int, int, int, int, unsigned int)+0x80>
+  14:	747a      	add.n	a7, a4, a7
+  16:	935a      	add.n	a9, a3, a5
+  18:	676a      	add.n	a6, a7, a6
+  1a:	998a      	add.n	a9, a9, a8
+  1c:	000041        	l32r	a4, fffc001c <vl::renderLutQ15(unsigned short*, int, int, int, int, unsigned int)+0xfffc001c>
+  1f:	0000d1        	l32r	a13, fffc0020 <vl::renderLutQ15(unsigned short*, int, int, int, int, unsigned int)+0xfffc0020>
+  22:	2169      	s32i.n	a6, a1, 8
+  24:	1155f0        	slli	a5, a5, 1
+  27:	683a      	add.n	a6, a8, a3
+  29:	036192        	s32i	a9, a1, 12
+  2c:	74f070        	extui	a15, a7, 0, 8
+  2f:	3138      	l32i.n	a3, a1, 12
+  31:	11eff0        	slli	a14, a15, 1
+  34:	06bd      	mov.n	a11, a6
+  36:	02ad      	mov.n	a10, a2
+  38:	edea      	add.n	a14, a13, a14
+  3a:	c09360        	sub	a9, a3, a6
+  3d:	368976        	loop	a9, 77 <vl::renderLutQ15(unsigned short*, int, int, int, int, unsigned int)+0x77>
+  40:	7430b0        	extui	a3, a11, 0, 8
+  43:	8f3a      	add.n	a8, a15, a3
+  45:	218180        	srai	a8, a8, 1
+  48:	1133f0        	slli	a3, a3, 1
+  4b:	3d3a      	add.n	a3, a13, a3
+  4d:	1188f0        	slli	a8, a8, 1
+  50:	009332        	l16si	a3, a3, 0
+  53:	009ec2        	l16si	a12, a14, 0
+  56:	8d8a      	add.n	a8, a13, a8
+  58:	009882        	l16si	a8, a8, 0
+  5b:	33ca      	add.n	a3, a3, a12
+  5d:	338a      	add.n	a3, a3, a8
+  5f:	213a30        	srai	a3, a3, 10
+  62:	80c332        	addi	a3, a3, -128
+  65:	743030        	extui	a3, a3, 0, 8
+  68:	1133f0        	slli	a3, a3, 1
+  6b:	343a      	add.n	a3, a4, a3
+  6d:	001332        	l16ui	a3, a3, 0
+  70:	bb1b      	addi.n	a11, a11, 1
+  72:	005a32        	s16i	a3, a10, 0
+  75:	aa2b      	addi.n	a10, a10, 2
+  77:	2138      	l32i.n	a3, a1, 8
+  79:	771b      	addi.n	a7, a7, 1
+  7b:	225a      	add.n	a2, a2, a5
+  7d:	ab9377        	bne	a3, a7, 2c <vl::renderLutQ15(unsigned short*, int, int, int, int, unsigned int)+0x2c>
+  80:	f01d      	retw.n
+
+Disassembly of section .text._ZN2vl18renderInterferenceEPtiiiij:
+
+00000000 <vl::renderInterference(unsigned short*, int, int, int, int, unsigned int)>:
+   0:	006136        	entry	a1, 48
+   3:	038d      	mov.n	a8, a3
+   5:	0189      	s32i.n	a8, a1, 0
+   7:	000081        	l32r	a8, fffc0008 <vl::renderInterference(unsigned short*, int, int, int, int, unsigned int)+0xfffc0008>
+   a:	0008e0        	callx8	a8
+   d:	053d      	mov.n	a3, a5
+   f:	0188      	l32i.n	a8, a1, 0
+  11:	0216e6        	bgei	a6, 1, 17 <vl::renderInterference(unsigned short*, int, int, int, int, unsigned int)+0x17>
+  14:	002086        	j	9a <vl::renderInterference(unsigned short*, int, int, int, int, unsigned int)+0x9a>
+  17:	1197f0        	slli	a9, a7, 1
+  1a:	7c15a6        	blti	a5, 1, 9a <vl::renderInterference(unsigned short*, int, int, int, int, unsigned int)+0x9a>
+  1d:	547a      	add.n	a5, a4, a7
+  1f:	a83a      	add.n	a10, a8, a3
+  21:	656a      	add.n	a6, a5, a6
+  23:	1133f0        	slli	a3, a3, 1
+  26:	c0aa90        	sub	a10, a10, a9
+  29:	000041        	l32r	a4, fffc002c <vl::renderInterference(unsigned short*, int, int, int, int, unsigned int)+0xfffc002c>
+  2c:	0000d1        	l32r	a13, fffc002c <vl::renderInterference(unsigned short*, int, int, int, int, unsigned int)+0xfffc002c>
+  2f:	1169      	s32i.n	a6, a1, 4
+  31:	2139      	s32i.n	a3, a1, 8
+  33:	c06890        	sub	a6, a8, a9
+  36:	31a9      	s32i.n	a10, a1, 12
+  38:	743050        	extui	a3, a5, 0, 8
+  3b:	11f3e0        	slli	a15, a3, 2
+  3e:	11e3f0        	slli	a14, a3, 1
+  41:	ff3a      	add.n	a15, a15, a3
+  43:	3138      	l32i.n	a3, a1, 12
+  45:	06bd      	mov.n	a11, a6
+  47:	02ad      	mov.n	a10, a2
+  49:	edea      	add.n	a14, a13, a14
+  4b:	c09360        	sub	a9, a3, a6
+  4e:	3d8976        	loop	a9, 8f <vl::renderInterference(unsigned short*, int, int, int, int, unsigned int)+0x8f>
+  51:	7430b0        	extui	a3, a11, 0, 8
+  54:	1183f0        	slli	a8, a3, 1
+  57:	383a      	add.n	a3, a8, a3
+  59:	33fa      	add.n	a3, a3, a15
+  5b:	337a      	add.n	a3, a3, a7
+  5d:	743030        	extui	a3, a3, 0, 8
+  60:	1133f0        	slli	a3, a3, 1
+  63:	3d3a      	add.n	a3, a13, a3
+  65:	8d8a      	add.n	a8, a13, a8
+  67:	009332        	l16si	a3, a3, 0
+  6a:	009882        	l16si	a8, a8, 0
+  6d:	009ec2        	l16si	a12, a14, 0
+  70:	213130        	srai	a3, a3, 1
+  73:	88ca      	add.n	a8, a8, a12
+  75:	338a      	add.n	a3, a3, a8
+  77:	213930        	srai	a3, a3, 9
+  7a:	80c332        	addi	a3, a3, -128
+  7d:	743030        	extui	a3, a3, 0, 8
+  80:	1133f0        	slli	a3, a3, 1
+  83:	343a      	add.n	a3, a4, a3
+  85:	001332        	l16ui	a3, a3, 0
+  88:	bb1b      	addi.n	a11, a11, 1
+  8a:	005a32        	s16i	a3, a10, 0
+  8d:	aa2b      	addi.n	a10, a10, 2
+  8f:	2138      	l32i.n	a3, a1, 8
+  91:	551b      	addi.n	a5, a5, 1
+  93:	223a      	add.n	a2, a2, a3
+  95:	1138      	l32i.n	a3, a1, 4
+  97:	9d9357        	bne	a3, a5, 38 <vl::renderInterference(unsigned short*, int, int, int, int, unsigned int)+0x38>
+  9a:	f01d      	retw.n
+
+Disassembly of section .text._ZN2vl12renderRgb565EPtiiiiNS_5SceneEPKNS_9DemoStateEj:
+
+00000000 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)>:
+   0:	006136        	entry	a1, 48
+   3:	747070        	extui	a7, a7, 0, 8
+   6:	000081        	l32r	a8, fffc0008 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0xfffc0008>
+   9:	0008e0        	callx8	a8
+   c:	021766        	bnei	a7, 1, 12 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x12>
+   f:	002d86        	j	c9 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0xc9>
+  12:	14e716        	beqz	a7, 164 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x164>
+  15:	4f2726        	beqi	a7, 2, 68 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x68>
+  18:	4a3766        	bnei	a7, 3, 66 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x66>
+  1b:	4716a6        	blti	a6, 1, 66 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x66>
+  1e:	c1d8      	l32i.n	a13, a1, 48
+  20:	2d98      	l32i.n	a9, a13, 8
+  22:	4015a6        	blti	a5, 1, 66 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x66>
+  25:	0000b1        	l32r	a11, fffc0028 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0xfffc0028>
+  28:	11a5f0        	slli	a10, a5, 1
+  2b:	664a      	add.n	a6, a6, a4
+  2d:	805530        	add	a5, a5, a3
+  30:	218140        	srai	a8, a4, 1
+  33:	1178e0        	slli	a7, a8, 2
+  36:	778a      	add.n	a7, a7, a8
+  38:	1177b0        	slli	a7, a7, 5
+  3b:	03dd      	mov.n	a13, a3
+  3d:	02cd      	mov.n	a12, a2
+  3f:	807970        	add	a7, a9, a7
+  42:	c0e530        	sub	a14, a5, a3
+  45:	168e76        	loop	a14, 5f <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x5f>
+  48:	2181d0        	srai	a8, a13, 1
+  4b:	878a      	add.n	a8, a7, a8
+  4d:	000882        	l8ui	a8, a8, 0
+  50:	dd1b      	addi.n	a13, a13, 1
+  52:	1188f0        	slli	a8, a8, 1
+  55:	8b8a      	add.n	a8, a11, a8
+  57:	001882        	l16ui	a8, a8, 0
+  5a:	005c82        	s16i	a8, a12, 0
+  5d:	cc2b      	addi.n	a12, a12, 2
+  5f:	441b      	addi.n	a4, a4, 1
+  61:	22aa      	add.n	a2, a2, a10
+  63:	c99647        	bne	a6, a4, 30 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x30>
+  66:	f01d      	retw.n
+  68:	fa16a6        	blti	a6, 1, 66 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x66>
+  6b:	f715a6        	blti	a5, 1, 66 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x66>
+  6e:	c1c8      	l32i.n	a12, a1, 48
+  70:	1195f0        	slli	a9, a5, 1
+  73:	0ca8      	l32i.n	a10, a12, 0
+  75:	0000b1        	l32r	a11, fffc0078 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0xfffc0078>
+  78:	664a      	add.n	a6, a6, a4
+  7a:	553a      	add.n	a5, a5, a3
+  7c:	000546        	j	95 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x95>
+  7f:	00          	.byte 00
+  80:	031b82        	l16ui	a8, a11, 6
+  83:	005e82        	s16i	a8, a14, 0
+  86:	cc1b      	addi.n	a12, a12, 1
+  88:	ee2b      	addi.n	a14, a14, 2
+  8a:	dd0b      	addi.n	a13, a13, -1
+  8c:	0dec      	bnez.n	a13, b0 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0xb0>
+  8e:	441b      	addi.n	a4, a4, 1
+  90:	229a      	add.n	a2, a2, a9
+  92:	d01647        	beq	a6, a4, 66 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x66>
+  95:	057f40        	extui	a7, a4, 31, 1
+  98:	774a      	add.n	a7, a7, a4
+  9a:	217170        	srai	a7, a7, 1
+  9d:	1187e0        	slli	a8, a7, 2
+  a0:	787a      	add.n	a7, a8, a7
+  a2:	1177e0        	slli	a7, a7, 2
+  a5:	03cd      	mov.n	a12, a3
+  a7:	20e220        	or	a14, a2, a2
+  aa:	807a70        	add	a7, a10, a7
+  ad:	c0d530        	sub	a13, a5, a3
+  b0:	058fc0        	extui	a8, a12, 31, 1
+  b3:	88ca      	add.n	a8, a8, a12
+  b5:	21f480        	srai	a15, a8, 4
+  b8:	f7fa      	add.n	a15, a7, a15
+  ba:	000ff2        	l8ui	a15, a15, 0
+  bd:	248180        	extui	a8, a8, 1, 3
+  c0:	bc5f87        	bbc	a15, a8, 80 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x80>
+  c3:	dc1b82        	l16ui	a8, a11, 0x1b8
+  c6:	ffee46        	j	83 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x83>
+  c9:	000081        	l32r	a8, fffc00cc <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0xfffc00cc>
+  cc:	0008e0        	callx8	a8
+  cf:	9316a6        	blti	a6, 1, 66 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x66>
+  d2:	d198      	l32i.n	a9, a1, 52
+  d4:	11e9f0        	slli	a14, a9, 1
+  d7:	8b15a6        	blti	a5, 1, 66 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x66>
+  da:	09cd      	mov.n	a12, a9
+  dc:	669a      	add.n	a6, a6, a9
+  de:	c095e0        	sub	a9, a5, a14
+  e1:	664a      	add.n	a6, a6, a4
+  e3:	1155f0        	slli	a5, a5, 1
+  e6:	993a      	add.n	a9, a9, a3
+  e8:	0000b1        	l32r	a11, fffc00e8 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0xfffc00e8>
+  eb:	0000a1        	l32r	a10, fffc00ec <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0xfffc00ec>
+  ee:	84ca      	add.n	a8, a4, a12
+  f0:	2159      	s32i.n	a5, a1, 8
+  f2:	3169      	s32i.n	a6, a1, 12
+  f4:	c0e3e0        	sub	a14, a3, a14
+  f7:	006192        	s32i	a9, a1, 0
+  fa:	0cfd      	mov.n	a15, a12
+  fc:	743080        	extui	a3, a8, 0, 8
+  ff:	01d8      	l32i.n	a13, a1, 0
+ 101:	1193e0        	slli	a9, a3, 2
+ 104:	1153f0        	slli	a5, a3, 1
+ 107:	993a      	add.n	a9, a9, a3
+ 109:	0e7d      	mov.n	a7, a14
+ 10b:	206220        	or	a6, a2, a2
+ 10e:	805a50        	add	a5, a10, a5
+ 111:	c04de0        	sub	a4, a13, a14
+ 114:	743070        	extui	a3, a7, 0, 8
+ 117:	11c3f0        	slli	a12, a3, 1
+ 11a:	3c3a      	add.n	a3, a12, a3
+ 11c:	339a      	add.n	a3, a3, a9
+ 11e:	33fa      	add.n	a3, a3, a15
+ 120:	743030        	extui	a3, a3, 0, 8
+ 123:	1133f0        	slli	a3, a3, 1
+ 126:	3a3a      	add.n	a3, a10, a3
+ 128:	caca      	add.n	a12, a10, a12
+ 12a:	009332        	l16si	a3, a3, 0
+ 12d:	009cc2        	l16si	a12, a12, 0
+ 130:	0095d2        	l16si	a13, a5, 0
+ 133:	213130        	srai	a3, a3, 1
+ 136:	ccda      	add.n	a12, a12, a13
+ 138:	33ca      	add.n	a3, a3, a12
+ 13a:	213930        	srai	a3, a3, 9
+ 13d:	80c332        	addi	a3, a3, -128
+ 140:	743030        	extui	a3, a3, 0, 8
+ 143:	1133f0        	slli	a3, a3, 1
+ 146:	3b3a      	add.n	a3, a11, a3
+ 148:	001332        	l16ui	a3, a3, 0
+ 14b:	771b      	addi.n	a7, a7, 1
+ 14d:	005632        	s16i	a3, a6, 0
+ 150:	662b      	addi.n	a6, a6, 2
+ 152:	440b      	addi.n	a4, a4, -1
+ 154:	fbc456        	bnez	a4, 114 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x114>
+ 157:	2138      	l32i.n	a3, a1, 8
+ 159:	3198      	l32i.n	a9, a1, 12
+ 15b:	881b      	addi.n	a8, a8, 1
+ 15d:	223a      	add.n	a2, a2, a3
+ 15f:	999897        	bne	a8, a9, fc <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0xfc>
+ 162:	f01d      	retw.n
+ 164:	000081        	l32r	a8, fffc0164 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0xfffc0164>
+ 167:	0008e0        	callx8	a8
+ 16a:	0216e6        	bgei	a6, 1, 170 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x170>
+ 16d:	ffbd46        	j	66 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x66>
+ 170:	d198      	l32i.n	a9, a1, 52
+ 172:	1189f0        	slli	a8, a9, 1
+ 175:	889a      	add.n	a8, a8, a9
+ 177:	0215e6        	bgei	a5, 1, 17d <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x17d>
+ 17a:	ffba06        	j	66 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x66>
+ 17d:	669a      	add.n	a6, a6, a9
+ 17f:	c85a      	add.n	a12, a8, a5
+ 181:	664a      	add.n	a6, a6, a4
+ 183:	cc3a      	add.n	a12, a12, a3
+ 185:	0000b1        	l32r	a11, fffc0188 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0xfffc0188>
+ 188:	0000a1        	l32r	a10, fffc0188 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0xfffc0188>
+ 18b:	1169      	s32i.n	a6, a1, 4
+ 18d:	809490        	add	a9, a4, a9
+ 190:	1155f0        	slli	a5, a5, 1
+ 193:	638a      	add.n	a6, a3, a8
+ 195:	0061c2        	s32i	a12, a1, 0
+ 198:	74e090        	extui	a14, a9, 0, 8
+ 19b:	0138      	l32i.n	a3, a1, 0
+ 19d:	118ef0        	slli	a8, a14, 1
+ 1a0:	06dd      	mov.n	a13, a6
+ 1a2:	02cd      	mov.n	a12, a2
+ 1a4:	8a8a      	add.n	a8, a10, a8
+ 1a6:	c07360        	sub	a7, a3, a6
+ 1a9:	7430d0        	extui	a3, a13, 0, 8
+ 1ac:	4e3a      	add.n	a4, a14, a3
+ 1ae:	214140        	srai	a4, a4, 1
+ 1b1:	1133f0        	slli	a3, a3, 1
+ 1b4:	3a3a      	add.n	a3, a10, a3
+ 1b6:	1144f0        	slli	a4, a4, 1
+ 1b9:	009332        	l16si	a3, a3, 0
+ 1bc:	0098f2        	l16si	a15, a8, 0
+ 1bf:	4a4a      	add.n	a4, a10, a4
+ 1c1:	009442        	l16si	a4, a4, 0
+ 1c4:	33fa      	add.n	a3, a3, a15
+ 1c6:	334a      	add.n	a3, a3, a4
+ 1c8:	213a30        	srai	a3, a3, 10
+ 1cb:	80c332        	addi	a3, a3, -128
+ 1ce:	743030        	extui	a3, a3, 0, 8
+ 1d1:	1133f0        	slli	a3, a3, 1
+ 1d4:	3b3a      	add.n	a3, a11, a3
+ 1d6:	001332        	l16ui	a3, a3, 0
+ 1d9:	dd1b      	addi.n	a13, a13, 1
+ 1db:	005c32        	s16i	a3, a12, 0
+ 1de:	cc2b      	addi.n	a12, a12, 2
+ 1e0:	770b      	addi.n	a7, a7, -1
+ 1e2:	fc3756        	bnez	a7, 1a9 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x1a9>
+ 1e5:	1188      	l32i.n	a8, a1, 4
+ 1e7:	991b      	addi.n	a9, a9, 1
+ 1e9:	225a      	add.n	a2, a2, a5
+ 1eb:	a99897        	bne	a8, a9, 198 <vl::renderRgb565(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int)+0x198>
+ 1ee:	f01d      	retw.n
+
+Disassembly of section .text._ZN2vl13expandIndexedEPKhPtj:
+
+00000000 <vl::expandIndexed(unsigned char const*, unsigned short*, unsigned int)>:
+   0:	004136        	entry	a1, 32
+   3:	000081        	l32r	a8, fffc0004 <vl::expandIndexed(unsigned char const*, unsigned short*, unsigned int)+0xfffc0004>
+   6:	0008e0        	callx8	a8
+   9:	14ac      	beqz.n	a4, 2e <vl::expandIndexed(unsigned char const*, unsigned short*, unsigned int)+0x2e>
+   b:	1194f0        	slli	a9, a4, 1
+   e:	fec992        	addi	a9, a9, -2
+  11:	419190        	srli	a9, a9, 1
+  14:	0000a1        	l32r	a10, fffc0014 <vl::expandIndexed(unsigned char const*, unsigned short*, unsigned int)+0xfffc0014>
+  17:	991b      	addi.n	a9, a9, 1
+  19:	118976        	loop	a9, 2e <vl::expandIndexed(unsigned char const*, unsigned short*, unsigned int)+0x2e>
+  1c:	000282        	l8ui	a8, a2, 0
+  1f:	221b      	addi.n	a2, a2, 1
+  21:	1188f0        	slli	a8, a8, 1
+  24:	8a8a      	add.n	a8, a10, a8
+  26:	001842        	l16ui	a4, a8, 0
+  29:	005342        	s16i	a4, a3, 0
+  2c:	332b      	addi.n	a3, a3, 2
+  2e:	f01d      	retw.n
+
+Disassembly of section .text._ZN2vl17setFastSimulationEb:
+
+00000000 <vl::setFastSimulation(bool)>:
+   0:	004136        	entry	a1, 32
+   3:	000081        	l32r	a8, fffc0004 <vl::setFastSimulation(bool)+0xfffc0004>
+   6:	004822        	s8i	a2, a8, 0
+   9:	f01d      	retw.n
+
+Disassembly of section .text._ZN2vl10renderFastEPtiiiiNS_5SceneEPKNS_9DemoStateEjb:
+
+00000000 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)>:
+   0:	00a136        	entry	a1, 80
+   3:	03fd      	mov.n	a15, a3
+   5:	743070        	extui	a3, a7, 0, 8
+   8:	152182        	l32i	a8, a1, 84
+   b:	580192        	l8ui	a9, a1, 88
+   e:	5149      	s32i.n	a4, a1, 20
+  10:	6139      	s32i.n	a3, a1, 24
+  12:	000041        	l32r	a4, fffc0014 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xfffc0014>
+  15:	000031        	l32r	a3, fffc0018 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xfffc0018>
+  18:	4169      	s32i.n	a6, a1, 16
+  1a:	834390        	moveqz	a4, a3, a9
+  1d:	747080        	extui	a7, a8, 0, 8
+  20:	0216e6        	bgei	a6, 1, 26 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x26>
+  23:	002dc6        	j	de <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xde>
+  26:	743080        	extui	a3, a8, 0, 8
+  29:	1163f0        	slli	a6, a3, 1
+  2c:	c06f60        	sub	a6, a15, a6
+  2f:	746060        	extui	a6, a6, 0, 8
+  32:	9169      	s32i.n	a6, a1, 36
+  34:	5168      	l32i.n	a6, a1, 20
+  36:	9198      	l32i.n	a9, a1, 36
+  38:	676a      	add.n	a6, a7, a6
+  3a:	8169      	s32i.n	a6, a1, 32
+  3c:	1189f0        	slli	a8, a9, 1
+  3f:	81d8      	l32i.n	a13, a1, 32
+  41:	898a      	add.n	a8, a9, a8
+  43:	1176e0        	slli	a7, a6, 2
+  46:	6198      	l32i.n	a9, a1, 24
+  48:	7d7a      	add.n	a7, a13, a7
+  4a:	787a      	add.n	a7, a8, a7
+  4c:	1163e0        	slli	a6, a3, 2
+  4f:	fec982        	addi	a8, a9, -2
+  52:	91d8      	l32i.n	a13, a1, 36
+  54:	1195f0        	slli	a9, a5, 1
+  57:	636a      	add.n	a6, a3, a6
+  59:	3199      	s32i.n	a9, a1, 12
+  5b:	6d6a      	add.n	a6, a13, a6
+  5d:	937a      	add.n	a9, a3, a7
+  5f:	31d8      	l32i.n	a13, a1, 12
+  61:	746060        	extui	a6, a6, 0, 8
+  64:	749090        	extui	a9, a9, 0, 8
+  67:	748080        	extui	a8, a8, 0, 8
+  6a:	000031        	l32r	a3, fffc006c <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xfffc006c>
+  6d:	b169      	s32i.n	a6, a1, 44
+  6f:	a199      	s32i.n	a9, a1, 40
+  71:	070c      	movi.n	a7, 0
+  73:	7189      	s32i.n	a8, a1, 28
+  75:	62da      	add.n	a6, a2, a13
+  77:	80a092        	movi	a9, 128
+  7a:	5188      	l32i.n	a8, a1, 20
+  7c:	71d8      	l32i.n	a13, a1, 28
+  7e:	a78a      	add.n	a10, a7, a8
+  80:	5d2db6        	bltui	a13, 2, e1 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xe1>
+  83:	8188      	l32i.n	a8, a1, 32
+  85:	61d8      	l32i.n	a13, a1, 24
+  87:	e78a      	add.n	a14, a7, a8
+  89:	74e0e0        	extui	a14, a14, 0, 8
+  8c:	118ef0        	slli	a8, a14, 1
+  8f:	838a      	add.n	a8, a3, a8
+  91:	0098c2        	l16si	a12, a8, 0
+  94:	0bcd56        	bnez	a13, 154 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x154>
+  97:	3615a6        	blti	a5, 1, d1 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xd1>
+  9a:	b1a8      	l32i.n	a10, a1, 44
+  9c:	02bd      	mov.n	a11, a2
+  9e:	8aea      	add.n	a8, a10, a14
+  a0:	11daf0        	slli	a13, a10, 1
+  a3:	218180        	srai	a8, a8, 1
+  a6:	1188f0        	slli	a8, a8, 1
+  a9:	d3da      	add.n	a13, a3, a13
+  ab:	009dd2        	l16si	a13, a13, 0
+  ae:	838a      	add.n	a8, a3, a8
+  b0:	009882        	l16si	a8, a8, 0
+  b3:	ddca      	add.n	a13, a13, a12
+  b5:	88da      	add.n	a8, a8, a13
+  b7:	218a80        	srai	a8, a8, 10
+  ba:	889a      	add.n	a8, a8, a9
+  bc:	1188f0        	slli	a8, a8, 1
+  bf:	848a      	add.n	a8, a4, a8
+  c1:	001882        	l16ui	a8, a8, 0
+  c4:	aa1b      	addi.n	a10, a10, 1
+  c6:	005b82        	s16i	a8, a11, 0
+  c9:	bb2b      	addi.n	a11, a11, 2
+  cb:	74a0a0        	extui	a10, a10, 0, 8
+  ce:	cc9b67        	bne	a11, a6, 9e <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x9e>
+  d1:	31d8      	l32i.n	a13, a1, 12
+  d3:	4188      	l32i.n	a8, a1, 16
+  d5:	771b      	addi.n	a7, a7, 1
+  d7:	22da      	add.n	a2, a2, a13
+  d9:	66da      	add.n	a6, a6, a13
+  db:	9b9877        	bne	a8, a7, 7a <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x7a>
+  de:	f01d      	retw.n
+  e0:	00          	.byte 00
+  e1:	318f70        	srai	a8, a7, 31
+  e4:	c08870        	sub	a8, a8, a7
+  e7:	0058d6        	bgez	a8, f0 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xf0>
+  ea:	026a07        	bbci	a10, 0, f0 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xf0>
+  ed:	004cc6        	j	224 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x224>
+  f0:	6188      	l32i.n	a8, a1, 24
+  f2:	21a1a0        	srai	a10, a10, 1
+  f5:	022866        	bnei	a8, 2, fb <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xfb>
+  f8:	002f06        	j	1b8 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x1b8>
+  fb:	11eae0        	slli	a14, a10, 2
+  fe:	142182        	l32i	a8, a1, 80
+ 101:	aeaa      	add.n	a10, a14, a10
+ 103:	28e8      	l32i.n	a14, a8, 8
+ 105:	118ab0        	slli	a8, a10, 5
+ 108:	c515a6        	blti	a5, 1, d1 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xd1>
+ 10b:	0a0c      	movi.n	a10, 0
+ 10d:	ee8a      	add.n	a14, a14, a8
+ 10f:	000286        	j	11d <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x11d>
+ 112:	0158c2        	s16i	a12, a8, 2
+ 115:	02cad2        	addi	a13, a10, 2
+ 118:	0dad      	mov.n	a10, a13
+ 11a:	b3ad57        	bge	a13, a5, d1 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xd1>
+ 11d:	bfaa      	add.n	a11, a15, a10
+ 11f:	2181b0        	srai	a8, a11, 1
+ 122:	8e8a      	add.n	a8, a14, a8
+ 124:	0008c2        	l8ui	a12, a8, 0
+ 127:	118af0        	slli	a8, a10, 1
+ 12a:	11ccf0        	slli	a12, a12, 1
+ 12d:	c4ca      	add.n	a12, a4, a12
+ 12f:	001cc2        	l16ui	a12, a12, 0
+ 132:	828a      	add.n	a8, a2, a8
+ 134:	0058c2        	s16i	a12, a8, 0
+ 137:	da1b      	addi.n	a13, a10, 1
+ 139:	dbeb07        	bbsi	a11, 0, 118 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x118>
+ 13c:	d22d57        	blt	a13, a5, 112 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x112>
+ 13f:	31d8      	l32i.n	a13, a1, 12
+ 141:	4188      	l32i.n	a8, a1, 16
+ 143:	771b      	addi.n	a7, a7, 1
+ 145:	22da      	add.n	a2, a2, a13
+ 147:	66da      	add.n	a6, a6, a13
+ 149:	021877        	beq	a8, a7, 14f <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x14f>
+ 14c:	ffca86        	j	7a <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x7a>
+ 14f:	ffe2c6        	j	de <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xde>
+ 152:	00          	.byte 00
+ 153:	00          	.byte 00
+ 154:	11a7e0        	slli	a10, a7, 2
+ 157:	a188      	l32i.n	a8, a1, 40
+ 159:	a7aa      	add.n	a10, a7, a10
+ 15b:	a8aa      	add.n	a10, a8, a10
+ 15d:	74a0a0        	extui	a10, a10, 0, 8
+ 160:	0215e6        	bgei	a5, 1, 166 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x166>
+ 163:	ffda86        	j	d1 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xd1>
+ 166:	0921b2        	l32i	a11, a1, 36
+ 169:	20d220        	or	a13, a2, a2
+ 16c:	118bf0        	slli	a8, a11, 1
+ 16f:	11eaf0        	slli	a14, a10, 1
+ 172:	838a      	add.n	a8, a3, a8
+ 174:	e3ea      	add.n	a14, a3, a14
+ 176:	009882        	l16si	a8, a8, 0
+ 179:	009ee2        	l16si	a14, a14, 0
+ 17c:	88ca      	add.n	a8, a8, a12
+ 17e:	21e1e0        	srai	a14, a14, 1
+ 181:	88ea      	add.n	a8, a8, a14
+ 183:	218980        	srai	a8, a8, 9
+ 186:	889a      	add.n	a8, a8, a9
+ 188:	748080        	extui	a8, a8, 0, 8
+ 18b:	1188f0        	slli	a8, a8, 1
+ 18e:	848a      	add.n	a8, a4, a8
+ 190:	001882        	l16ui	a8, a8, 0
+ 193:	bb1b      	addi.n	a11, a11, 1
+ 195:	005d82        	s16i	a8, a13, 0
+ 198:	aa3b      	addi.n	a10, a10, 3
+ 19a:	dd2b      	addi.n	a13, a13, 2
+ 19c:	74b0b0        	extui	a11, a11, 0, 8
+ 19f:	74a0a0        	extui	a10, a10, 0, 8
+ 1a2:	c696d7        	bne	a6, a13, 16c <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x16c>
+ 1a5:	31d8      	l32i.n	a13, a1, 12
+ 1a7:	4188      	l32i.n	a8, a1, 16
+ 1a9:	771b      	addi.n	a7, a7, 1
+ 1ab:	22da      	add.n	a2, a2, a13
+ 1ad:	66da      	add.n	a6, a6, a13
+ 1af:	021877        	beq	a8, a7, 1b5 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x1b5>
+ 1b2:	ffb106        	j	7a <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x7a>
+ 1b5:	ffc946        	j	de <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xde>
+ 1b8:	1421d2        	l32i	a13, a1, 80
+ 1bb:	118ae0        	slli	a8, a10, 2
+ 1be:	a8aa      	add.n	a10, a8, a10
+ 1c0:	0de8      	l32i.n	a14, a13, 0
+ 1c2:	11aae0        	slli	a10, a10, 2
+ 1c5:	080c      	movi.n	a8, 0
+ 1c7:	eeaa      	add.n	a14, a14, a10
+ 1c9:	1015e6        	bgei	a5, 1, 1dd <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x1dd>
+ 1cc:	ffc046        	j	d1 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xd1>
+ 1cf:	00          	.byte 00
+ 1d0:	015ac2        	s16i	a12, a10, 2
+ 1d3:	d82b      	addi.n	a13, a8, 2
+ 1d5:	0d8d      	mov.n	a8, a13
+ 1d7:	022d57        	blt	a13, a5, 1dd <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x1dd>
+ 1da:	ffbcc6        	j	d1 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xd1>
+ 1dd:	bf8a      	add.n	a11, a15, a8
+ 1df:	21a4b0        	srai	a10, a11, 4
+ 1e2:	aeaa      	add.n	a10, a14, a10
+ 1e4:	000aa2        	l8ui	a10, a10, 0
+ 1e7:	24c1b0        	extui	a12, a11, 1, 3
+ 1ea:	400c00        	ssr	a12
+ 1ed:	b1a0a0        	sra	a10, a10
+ 1f0:	04a0a0        	extui	a10, a10, 0, 1
+ 1f3:	b8a1d2        	movi	a13, 0x1b8
+ 1f6:	6c0c      	movi.n	a12, 6
+ 1f8:	93cda0        	movnez	a12, a13, a10
+ 1fb:	a4ca      	add.n	a10, a4, a12
+ 1fd:	001ac2        	l16ui	a12, a10, 0
+ 200:	11a8f0        	slli	a10, a8, 1
+ 203:	a2aa      	add.n	a10, a2, a10
+ 205:	005ac2        	s16i	a12, a10, 0
+ 208:	d81b      	addi.n	a13, a8, 1
+ 20a:	c7eb07        	bbsi	a11, 0, 1d5 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x1d5>
+ 20d:	bf2d57        	blt	a13, a5, 1d0 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x1d0>
+ 210:	31d8      	l32i.n	a13, a1, 12
+ 212:	4188      	l32i.n	a8, a1, 16
+ 214:	771b      	addi.n	a7, a7, 1
+ 216:	22da      	add.n	a2, a2, a13
+ 218:	66da      	add.n	a6, a6, a13
+ 21a:	021877        	beq	a8, a7, 220 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x220>
+ 21d:	ff9646        	j	7a <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x7a>
+ 220:	ffae86        	j	de <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xde>
+ 223:	00          	.byte 00
+ 224:	31c8      	l32i.n	a12, a1, 12
+ 226:	02ad      	mov.n	a10, a2
+ 228:	c0b2c0        	sub	a11, a2, a12
+ 22b:	2199      	s32i.n	a9, a1, 8
+ 22d:	11f9      	s32i.n	a15, a1, 4
+ 22f:	000081        	l32r	a8, fffc0230 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xfffc0230>
+ 232:	0008e0        	callx8	a8
+ 235:	31d8      	l32i.n	a13, a1, 12
+ 237:	4188      	l32i.n	a8, a1, 16
+ 239:	771b      	addi.n	a7, a7, 1
+ 23b:	2198      	l32i.n	a9, a1, 8
+ 23d:	11f8      	l32i.n	a15, a1, 4
+ 23f:	22da      	add.n	a2, a2, a13
+ 241:	66da      	add.n	a6, a6, a13
+ 243:	021877        	beq	a8, a7, 249 <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x249>
+ 246:	ff8c06        	j	7a <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0x7a>
+ 249:	ffa446        	j	de <vl::renderFast(unsigned short*, int, int, int, int, vl::Scene, vl::DemoState const*, unsigned int, bool)+0xde>
+
+Disassembly of section .text._ZN2vl13expandPacked4EPKhPtj:
+
+00000000 <vl::expandPacked4(unsigned char const*, unsigned short*, unsigned int)>:
+   0:	004136        	entry	a1, 32
+   3:	000081        	l32r	a8, fffc0004 <vl::expandPacked4(unsigned char const*, unsigned short*, unsigned int)+0xfffc0004>
+   6:	0008e0        	callx8	a8
+   9:	09f416        	beqz	a4, ac <vl::expandPacked4(unsigned char const*, unsigned short*, unsigned int)+0xac>
+   c:	000071        	l32r	a7, fffc000c <vl::expandPacked4(unsigned char const*, unsigned short*, unsigned int)+0xfffc000c>
+   f:	000061        	l32r	a6, fffc0010 <vl::expandPacked4(unsigned char const*, unsigned short*, unsigned int)+0xfffc0010>
+  12:	13a0b2        	movi	a11, 19
+  15:	00a0e2        	movi	a14, 0
+  18:	4151e0        	srli	a5, a14, 1
+  1b:	525a      	add.n	a5, a2, a5
+  1d:	000552        	l8ui	a5, a5, 0
+  20:	02ee07        	bbsi	a14, 0, 26 <vl::expandPacked4(unsigned char const*, unsigned short*, unsigned int)+0x26>
+  23:	002246        	j	b0 <vl::expandPacked4(unsigned char const*, unsigned short*, unsigned int)+0xb0>
+  26:	345050        	extui	a5, a5, 0, 4
+  29:	059d      	mov.n	a9, a5
+  2b:	851b      	addi.n	a8, a5, 1
+  2d:	348080        	extui	a8, a8, 0, 4
+  30:	1199f0        	slli	a9, a9, 1
+  33:	1188f0        	slli	a8, a8, 1
+  36:	979a      	add.n	a9, a7, a9
+  38:	878a      	add.n	a8, a7, a8
+  3a:	0019c2        	l16ui	a12, a9, 0
+  3d:	0018a2        	l16ui	a10, a8, 0
+  40:	ffa082        	movi	a8, 255
+  43:	c058b0        	sub	a5, a8, a11
+  46:	f4f050        	extui	a15, a5, 0, 16
+  49:	418bc0        	srli	a8, a12, 11
+  4c:	41dba0        	srli	a13, a10, 11
+  4f:	4490c0        	extui	a9, a12, 0, 5
+  52:	5455c0        	extui	a5, a12, 5, 6
+  55:	c188f0        	mul16u	a8, a8, a15
+  58:	c1ddb0        	mul16u	a13, a13, a11
+  5b:	44c0a0        	extui	a12, a10, 0, 5
+  5e:	c199f0        	mul16u	a9, a9, a15
+  61:	8255f0        	mull	a5, a5, a15
+  64:	54a5a0        	extui	a10, a10, 5, 6
+  67:	c1ccb0        	mul16u	a12, a12, a11
+  6a:	82aab0        	mull	a10, a10, a11
+  6d:	7fc882        	addi	a8, a8, 127
+  70:	88da      	add.n	a8, a8, a13
+  72:	7fc992        	addi	a9, a9, 127
+  75:	7fc552        	addi	a5, a5, 127
+  78:	a28860        	muluh	a8, a8, a6
+  7b:	99ca      	add.n	a9, a9, a12
+  7d:	55aa      	add.n	a5, a5, a10
+  7f:	a29960        	muluh	a9, a9, a6
+  82:	a25560        	muluh	a5, a5, a6
+  85:	418780        	srli	a8, a8, 7
+  88:	118850        	slli	a8, a8, 11
+  8b:	419790        	srli	a9, a9, 7
+  8e:	415750        	srli	a5, a5, 7
+  91:	208890        	or	a8, a8, a9
+  94:	1155b0        	slli	a5, a5, 5
+  97:	205850        	or	a5, a8, a5
+  9a:	005352        	s16i	a5, a3, 0
+  9d:	49cbb2        	addi	a11, a11, 73
+  a0:	ee1b      	addi.n	a14, a14, 1
+  a2:	74b0b0        	extui	a11, a11, 0, 8
+  a5:	332b      	addi.n	a3, a3, 2
+  a7:	440b      	addi.n	a4, a4, -1
+  a9:	f6b456        	bnez	a4, 18 <vl::expandPacked4(unsigned char const*, unsigned short*, unsigned int)+0x18>
+  ac:	f01d      	retw.n
+  ae:	00          	.byte 00
+  af:	00          	.byte 00
+  b0:	219450        	srai	a9, a5, 4
+  b3:	745090        	extui	a5, a9, 0, 8
+  b6:	ffdc46        	j	2b <vl::expandPacked4(unsigned char const*, unsigned short*, unsigned int)+0x2b>
+
+Disassembly of section .text._ZN2vl8blend565EPKtS1_Ptjh:
+
+00000000 <vl::blend565(unsigned short const*, unsigned short const*, unsigned short*, unsigned int, unsigned char)>:
+   0:	004136        	entry	a1, 32
+   3:	0c1c      	movi.n	a12, 16
+   5:	74b060        	extui	a11, a6, 0, 8
+   8:	63bbc0        	minu	a11, a11, a12
+   b:	c0ccb0        	sub	a12, a12, a11
+   e:	05c516        	beqz	a5, 6e <vl::blend565(unsigned short const*, unsigned short const*, unsigned short*, unsigned int, unsigned char)+0x6e>
+  11:	11a5f0        	slli	a10, a5, 1
+  14:	fecaa2        	addi	a10, a10, -2
+  17:	41a1a0        	srli	a10, a10, 1
+  1a:	01caa2        	addi	a10, a10, 1
+  1d:	4d8a76        	loop	a10, 6e <vl::blend565(unsigned short const*, unsigned short const*, unsigned short*, unsigned int, unsigned char)+0x6e>
+  20:	001292        	l16ui	a9, a2, 0
+  23:	0013e2        	l16ui	a14, a3, 0
+  26:	418b90        	srli	a8, a9, 11
+  29:	415be0        	srli	a5, a14, 11
+  2c:	44d090        	extui	a13, a9, 0, 5
+  2f:	44f0e0        	extui	a15, a14, 0, 5
+  32:	8288c0        	mull	a8, a8, a12
+  35:	8255b0        	mull	a5, a5, a11
+  38:	549590        	extui	a9, a9, 5, 6
+  3b:	54e5e0        	extui	a14, a14, 5, 6
+  3e:	82ddc0        	mull	a13, a13, a12
+  41:	c1ffb0        	mul16u	a15, a15, a11
+  44:	8299c0        	mull	a9, a9, a12
+  47:	82eeb0        	mull	a14, a14, a11
+  4a:	885a      	add.n	a8, a8, a5
+  4c:	448480        	extui	a8, a8, 4, 5
+  4f:	ddfa      	add.n	a13, a13, a15
+  51:	99ea      	add.n	a9, a9, a14
+  53:	118850        	slli	a8, a8, 11
+  56:	44d4d0        	extui	a13, a13, 4, 5
+  59:	549490        	extui	a9, a9, 4, 6
+  5c:	2088d0        	or	a8, a8, a13
+  5f:	1199b0        	slli	a9, a9, 5
+  62:	208890        	or	a8, a8, a9
+  65:	005482        	s16i	a8, a4, 0
+  68:	222b      	addi.n	a2, a2, 2
+  6a:	332b      	addi.n	a3, a3, 2
+  6c:	442b      	addi.n	a4, a4, 2
+  6e:	f01d      	retw.n
+
+Disassembly of section .text._ZN2vl14blendPacked565EPKtS1_Ptjh:
+
+00000000 <vl::blendPacked565(unsigned short const*, unsigned short const*, unsigned short*, unsigned int, unsigned char)>:
+   0:	004136        	entry	a1, 32
+   3:	0b1c      	movi.n	a11, 16
+   5:	746060        	extui	a6, a6, 0, 8
+   8:	63a6b0        	minu	a10, a6, a11
+   b:	c0bba0        	sub	a11, a11, a10
+   e:	054516        	beqz	a5, 66 <vl::blendPacked565(unsigned short const*, unsigned short const*, unsigned short*, unsigned int, unsigned char)+0x66>
+  11:	1195f0        	slli	a9, a5, 1
+  14:	fec992        	addi	a9, a9, -2
+  17:	419190        	srli	a9, a9, 1
+  1a:	0000f1        	l32r	a15, fffc001c <vl::blendPacked565(unsigned short const*, unsigned short const*, unsigned short*, unsigned int, unsigned char)+0xfffc001c>
+  1d:	1fa8d2        	movi	a13, 0xfffff81f
+  20:	e0a7c2        	movi	a12, 0x7e0
+  23:	e0a7e2        	movi	a14, 0x7e0
+  26:	01c992        	addi	a9, a9, 1
+  29:	398976        	loop	a9, 66 <vl::blendPacked565(unsigned short const*, unsigned short const*, unsigned short*, unsigned int, unsigned char)+0x66>
+  2c:	001252        	l16ui	a5, a2, 0
+  2f:	001362        	l16ui	a6, a3, 0
+  32:	1085d0        	and	a8, a5, a13
+  35:	1076d0        	and	a7, a6, a13
+  38:	1055c0        	and	a5, a5, a12
+  3b:	1066c0        	and	a6, a6, a12
+  3e:	8288b0        	mull	a8, a8, a11
+  41:	c177a0        	mul16u	a7, a7, a10
+  44:	8255b0        	mull	a5, a5, a11
+  47:	c166a0        	mul16u	a6, a6, a10
+  4a:	887a      	add.n	a8, a8, a7
+  4c:	556a      	add.n	a5, a5, a6
+  4e:	418480        	srli	a8, a8, 4
+  51:	415450        	srli	a5, a5, 4
+  54:	1088f0        	and	a8, a8, a15
+  57:	1055e0        	and	a5, a5, a14
+  5a:	208850        	or	a8, a8, a5
+  5d:	005482        	s16i	a8, a4, 0
+  60:	222b      	addi.n	a2, a2, 2
+  62:	332b      	addi.n	a3, a3, 2
+  64:	442b      	addi.n	a4, a4, 2
+  66:	f01d      	retw.n
+
+Disassembly of section .text._ZN2vl12lifeByteStepEPKhPhii:
+
+00000000 <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)>:
+   0:	00c136        	entry	a1, 96
+   3:	e159      	s32i.n	a5, a1, 56
+   5:	026d      	mov.n	a6, a2
+   7:	0215e6        	bgei	a5, 1, d <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0xd>
+   a:	004606        	j	126 <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0x126>
+   d:	020c      	movi.n	a2, 0
+   f:	3139      	s32i.n	a3, a1, 12
+  11:	940b      	addi.n	a9, a4, -1
+  13:	350b      	addi.n	a3, a5, -1
+  15:	4129      	s32i.n	a2, a1, 16
+  17:	5169      	s32i.n	a6, a1, 20
+  19:	a129      	s32i.n	a2, a1, 40
+  1b:	f139      	s32i.n	a3, a1, 60
+  1d:	025d      	mov.n	a5, a2
+  1f:	8199      	s32i.n	a9, a1, 32
+  21:	a1f8      	l32i.n	a15, a1, 40
+  23:	f128      	l32i.n	a2, a1, 60
+  25:	bf0b      	addi.n	a11, a15, -1
+  27:	83b2f0        	moveqz	a11, a2, a15
+  2a:	e198      	l32i.n	a9, a1, 56
+  2c:	ff1b      	addi.n	a15, a15, 1
+  2e:	a1f9      	s32i.n	a15, a1, 40
+  30:	029f97        	bne	a15, a9, 36 <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0x36>
+  33:	003c46        	j	128 <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0x128>
+  36:	0214e6        	bgei	a4, 1, 3c <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0x3c>
+  39:	004046        	j	13e <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0x13e>
+  3c:	41f8      	l32i.n	a15, a1, 16
+  3e:	5128      	l32i.n	a2, a1, 20
+  40:	f4fa      	add.n	a15, a4, a15
+  42:	242a      	add.n	a2, a4, a2
+  44:	c1f9      	s32i.n	a15, a1, 48
+  46:	d129      	s32i.n	a2, a1, 52
+  48:	0fad      	mov.n	a10, a15
+  4a:	b129      	s32i.n	a2, a1, 44
+  4c:	82bb40        	mull	a11, a11, a4
+  4f:	4198      	l32i.n	a9, a1, 16
+  51:	21b9      	s32i.n	a11, a1, 8
+  53:	969a      	add.n	a9, a6, a9
+  55:	058d      	mov.n	a8, a5
+  57:	36ba      	add.n	a3, a6, a11
+  59:	6199      	s32i.n	a9, a1, 24
+  5b:	f6aa      	add.n	a15, a6, a10
+  5d:	2128      	l32i.n	a2, a1, 8
+  5f:	8198      	l32i.n	a9, a1, 32
+  61:	7139      	s32i.n	a3, a1, 28
+  63:	781b      	addi.n	a7, a8, 1
+  65:	380b      	addi.n	a3, a8, -1
+  67:	91f9      	s32i.n	a15, a1, 36
+  69:	e27a      	add.n	a14, a2, a7
+  6b:	833980        	moveqz	a3, a9, a8
+  6e:	029477        	bne	a4, a7, 74 <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0x74>
+  71:	002106        	j	f9 <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0xf9>
+  74:	41b8      	l32i.n	a11, a1, 16
+  76:	91f8      	l32i.n	a15, a1, 36
+  78:	0edd      	mov.n	a13, a14
+  7a:	9b7a      	add.n	a9, a11, a7
+  7c:	cf7a      	add.n	a12, a15, a7
+  7e:	71b8      	l32i.n	a11, a1, 28
+  80:	ee0b      	addi.n	a14, a14, -1
+  82:	2b3a      	add.n	a2, a11, a3
+  84:	e6ea      	add.n	a14, a6, a14
+  86:	61b8      	l32i.n	a11, a1, 24
+  88:	000ef2        	l8ui	a15, a14, 0
+  8b:	d6da      	add.n	a13, a6, a13
+  8d:	000222        	l8ui	a2, a2, 0
+  90:	000de2        	l8ui	a14, a13, 0
+  93:	db3a      	add.n	a13, a11, a3
+  95:	000dd2        	l8ui	a13, a13, 0
+  98:	2f2a      	add.n	a2, a15, a2
+  9a:	969a      	add.n	a9, a6, a9
+  9c:	f63a      	add.n	a15, a6, a3
+  9e:	3a7a      	add.n	a3, a10, a7
+  a0:	000992        	l8ui	a9, a9, 0
+  a3:	22ea      	add.n	a2, a2, a14
+  a5:	ffaa      	add.n	a15, a15, a10
+  a7:	330b      	addi.n	a3, a3, -1
+  a9:	000ff2        	l8ui	a15, a15, 0
+  ac:	22da      	add.n	a2, a2, a13
+  ae:	363a      	add.n	a3, a6, a3
+  b0:	229a      	add.n	a2, a2, a9
+  b2:	000332        	l8ui	a3, a3, 0
+  b5:	22fa      	add.n	a2, a2, a15
+  b7:	000cc2        	l8ui	a12, a12, 0
+  ba:	323a      	add.n	a3, a2, a3
+  bc:	5128      	l32i.n	a2, a1, 20
+  be:	33ca      	add.n	a3, a3, a12
+  c0:	e28a      	add.n	a14, a2, a8
+  c2:	31f8      	l32i.n	a15, a1, 12
+  c4:	fec322        	addi	a2, a3, -2
+  c7:	190c      	movi.n	a9, 1
+  c9:	939520        	movnez	a9, a5, a2
+  cc:	092d      	mov.n	a2, a9
+  ce:	df8a      	add.n	a13, a15, a8
+  d0:	000e92        	l8ui	a9, a14, 0
+  d3:	2d3326        	beqi	a3, 3, 104 <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0x104>
+  d6:	1b0c      	movi.n	a11, 1
+  d8:	83b590        	moveqz	a11, a5, a9
+  db:	1092b0        	and	a9, a2, a11
+  de:	004d92        	s8i	a9, a13, 0
+  e1:	29a747        	bge	a7, a4, 10e <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0x10e>
+  e4:	078d      	mov.n	a8, a7
+  e6:	2128      	l32i.n	a2, a1, 8
+  e8:	8198      	l32i.n	a9, a1, 32
+  ea:	781b      	addi.n	a7, a8, 1
+  ec:	380b      	addi.n	a3, a8, -1
+  ee:	e27a      	add.n	a14, a2, a7
+  f0:	833980        	moveqz	a3, a9, a8
+  f3:	021477        	beq	a4, a7, f9 <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0xf9>
+  f6:	ffde86        	j	74 <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0x74>
+  f9:	02dd      	mov.n	a13, a2
+  fb:	b1c8      	l32i.n	a12, a1, 44
+  fd:	4198      	l32i.n	a9, a1, 16
+  ff:	e24a      	add.n	a14, a2, a4
+ 101:	ffde46        	j	7e <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0x7e>
+ 104:	8f8a      	add.n	a8, a15, a8
+ 106:	120c      	movi.n	a2, 1
+ 108:	004822        	s8i	a2, a8, 0
+ 10b:	d52747        	blt	a7, a4, e4 <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0xe4>
+ 10e:	31b8      	l32i.n	a11, a1, 12
+ 110:	c1f8      	l32i.n	a15, a1, 48
+ 112:	d128      	l32i.n	a2, a1, 52
+ 114:	bb4a      	add.n	a11, a11, a4
+ 116:	a138      	l32i.n	a3, a1, 40
+ 118:	e198      	l32i.n	a9, a1, 56
+ 11a:	31b9      	s32i.n	a11, a1, 12
+ 11c:	41f9      	s32i.n	a15, a1, 16
+ 11e:	5129      	s32i.n	a2, a1, 20
+ 120:	021397        	beq	a3, a9, 126 <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0x126>
+ 123:	ffbe86        	j	21 <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0x21>
+ 126:	f01d      	retw.n
+ 128:	fa14a6        	blti	a4, 1, 126 <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0x126>
+ 12b:	4138      	l32i.n	a3, a1, 16
+ 12d:	5198      	l32i.n	a9, a1, 20
+ 12f:	334a      	add.n	a3, a3, a4
+ 131:	994a      	add.n	a9, a9, a4
+ 133:	b169      	s32i.n	a6, a1, 44
+ 135:	05ad      	mov.n	a10, a5
+ 137:	c139      	s32i.n	a3, a1, 48
+ 139:	d199      	s32i.n	a9, a1, 52
+ 13b:	ffc346        	j	4c <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0x4c>
+ 13e:	31b8      	l32i.n	a11, a1, 12
+ 140:	41f8      	l32i.n	a15, a1, 16
+ 142:	5128      	l32i.n	a2, a1, 20
+ 144:	bb4a      	add.n	a11, a11, a4
+ 146:	ff4a      	add.n	a15, a15, a4
+ 148:	224a      	add.n	a2, a2, a4
+ 14a:	31b9      	s32i.n	a11, a1, 12
+ 14c:	41f9      	s32i.n	a15, a1, 16
+ 14e:	5129      	s32i.n	a2, a1, 20
+ 150:	ffb346        	j	21 <vl::lifeByteStep(unsigned char const*, unsigned char*, int, int)+0x21>
+
+Disassembly of section .text._ZN2vl14lifePackedStepEPKhPhii:
+
+00000000 <vl::lifePackedStep(unsigned char const*, unsigned char*, int, int)>:
+   0:	00c136        	entry	a1, 96
+   3:	8149      	s32i.n	a4, a1, 32
+   5:	8188      	l32i.n	a8, a1, 32
+   7:	447b      	addi.n	a4, a4, 7
+   9:	68eb      	addi.n	a6, a8, 14
+   b:	a34640        	movltz	a4, a6, a4
+   e:	214340        	srai	a4, a4, 3
+  11:	82c450        	mull	a12, a4, a5
+  14:	0b0c      	movi.n	a11, 0
+  16:	03ad      	mov.n	a10, a3
+  18:	c159      	s32i.n	a5, a1, 48
+  1a:	d149      	s32i.n	a4, a1, 52
+  1c:	096132        	s32i	a3, a1, 36
+  1f:	000081        	l32r	a8, fffc0020 <vl::lifePackedStep(unsigned char const*, unsigned char*, int, int)+0xfffc0020>
+  22:	0008e0        	callx8	a8
+  25:	c198      	l32i.n	a9, a1, 48
+  27:	025d      	mov.n	a5, a2
+  29:	0219e6        	bgei	a9, 1, 2f <vl::lifePackedStep(unsigned char const*, unsigned char*, int, int)+0x2f>
+  2c:	005b06        	j	19c <vl::lifePackedStep(unsigned char const*, unsigned char*, int, int)+0x19c>
+  2f:	8148      	l32i.n	a4, a1, 32
+  31:	0214e6        	bgei	a4, 1, 37 <vl::lifePackedStep(unsigned char const*, unsigned char*, int, int)+0x37>
+  34:	005906        	j	19c <vl::lifePackedStep(unsigned char const*, unsigned char*, int, int)+0x19c>
+  37:	09ad      	mov.n	a10, a9
+  39:	220c      	movi.n	a2, 2
+  3b:	f67c      	movi.n	a6, -1
+  3d:	896a      	add.n	a8, a9, a6
+  3f:	c0a2a0        	sub	a10, a2, a10
+  42:	090c      	movi.n	a9, 0
+  44:	c02240        	sub	a2, a2, a4
+  47:	a169      	s32i.n	a6, a1, 40
+  49:	e189      	s32i.n	a8, a1, 56
+  4b:	4199      	s32i.n	a9, a1, 16
+  4d:	f1a9      	s32i.n	a10, a1, 60
+  4f:	b129      	s32i.n	a2, a1, 44
+  51:	a168      	l32i.n	a6, a1, 40
+  53:	c148      	l32i.n	a4, a1, 48
+  55:	c188      	l32i.n	a8, a1, 48
+  57:	246a      	add.n	a2, a4, a6
+  59:	b32660        	movgez	a2, a6, a6
+  5c:	023d      	mov.n	a3, a2
+  5e:	462b      	addi.n	a4, a6, 2
+  60:	c02280        	sub	a2, a2, a8
+  63:	022387        	blt	a3, a8, 69 <vl::lifePackedStep(unsigned char const*, unsigned char*, int, int)+0x69>
+  66:	203220        	or	a3, a2, a2
+  69:	d198      	l32i.n	a9, a1, 52
+  6b:	042d      	mov.n	a2, a4
+  6d:	823390        	mull	a3, a3, a9
+  70:	c148      	l32i.n	a4, a1, 48
+  72:	6139      	s32i.n	a3, a1, 24
+  74:	052247        	blt	a2, a4, 7d <vl::lifePackedStep(unsigned char const*, unsigned char*, int, int)+0x7d>
+  77:	f168      	l32i.n	a6, a1, 60
+  79:	a188      	l32i.n	a8, a1, 40
+  7b:	268a      	add.n	a2, a6, a8
+  7d:	d198      	l32i.n	a9, a1, 52
+  7f:	8148      	l32i.n	a4, a1, 32
+  81:	822290        	mull	a2, a2, a9
+  84:	ff7c      	movi.n	a15, -1
+  86:	5129      	s32i.n	a2, a1, 20
+  88:	0c0c      	movi.n	a12, 0
+  8a:	7149      	s32i.n	a4, a1, 28
+  8c:	0f2d      	mov.n	a2, a15
+  8e:	030f66        	bnei	a15, -1, 95 <vl::lifePackedStep(unsigned char const*, unsigned char*, int, int)+0x95>
+  91:	8168      	l32i.n	a6, a1, 32
+  93:	260b      	addi.n	a2, a6, -1
+  95:	8188      	l32i.n	a8, a1, 32
+  97:	022287        	blt	a2, a8, 9d <vl::lifePackedStep(unsigned char const*, unsigned char*, int, int)+0x9d>
+  9a:	c02280        	sub	a2, a2, a8
+  9d:	2133c0        	srai	a3, a12, 3
+  a0:	214320        	srai	a4, a2, 3
+  a3:	6198      	l32i.n	a9, a1, 24
+  a5:	d53a      	add.n	a13, a5, a3
+  a7:	454a      	add.n	a4, a5, a4
+  a9:	7d9a      	add.n	a7, a13, a9
+  ab:	649a      	add.n	a6, a4, a9
+  ad:	0007a2        	l8ui	a10, a7, 0
+  b0:	000662        	l8ui	a6, a6, 0
+  b3:	24e0c0        	extui	a14, a12, 0, 3
+  b6:	242020        	extui	a2, a2, 0, 3
+  b9:	400e00        	ssr	a14
+  bc:	b1a0a0        	sra	a10, a10
+  bf:	400200        	ssr	a2
+  c2:	b16060        	sra	a6, a6
+  c5:	04a0a0        	extui	a10, a10, 0, 1
+  c8:	046060        	extui	a6, a6, 0, 1
+  cb:	6a6a      	add.n	a6, a10, a6
+  cd:	3169      	s32i.n	a6, a1, 12
+  cf:	8168      	l32i.n	a6, a1, 32
+  d1:	cc1b      	addi.n	a12, a12, 1
+  d3:	0cbd      	mov.n	a11, a12
+  d5:	042c67        	blt	a12, a6, dd <vl::lifePackedStep(unsigned char const*, unsigned char*, int, int)+0xdd>
+  d8:	b188      	l32i.n	a8, a1, 44
+  da:	80b8f0        	add	a11, a8, a15
+  dd:	2183b0        	srai	a8, a11, 3
+  e0:	6198      	l32i.n	a9, a1, 24
+  e2:	858a      	add.n	a8, a5, a8
+  e4:	41a8      	l32i.n	a10, a1, 16
+  e6:	689a      	add.n	a6, a8, a9
+  e8:	000692        	l8ui	a9, a6, 0
+  eb:	64aa      	add.n	a6, a4, a10
+  ed:	000672        	l8ui	a7, a6, 0
+  f0:	68aa      	add.n	a6, a8, a10
+  f2:	51a8      	l32i.n	a10, a1, 20
+  f4:	24b0b0        	extui	a11, a11, 0, 3
+  f7:	400b00        	ssr	a11
+  fa:	b19090        	sra	a9, a9
+  fd:	44aa      	add.n	a4, a4, a10
+  ff:	ddaa      	add.n	a13, a13, a10
+ 101:	31a8      	l32i.n	a10, a1, 12
+ 103:	000662        	l8ui	a6, a6, 0
+ 106:	049090        	extui	a9, a9, 0, 1
+ 109:	400200        	ssr	a2
+ 10c:	b17070        	sra	a7, a7
+ 10f:	000442        	l8ui	a4, a4, 0
+ 112:	99aa      	add.n	a9, a9, a10
+ 114:	51a8      	l32i.n	a10, a1, 20
+ 116:	047070        	extui	a7, a7, 0, 1
+ 119:	400b00        	ssr	a11
+ 11c:	b16060        	sra	a6, a6
+ 11f:	997a      	add.n	a9, a9, a7
+ 121:	046060        	extui	a6, a6, 0, 1
+ 124:	400200        	ssr	a2
+ 127:	b12040        	sra	a2, a4
+ 12a:	000dd2        	l8ui	a13, a13, 0
+ 12d:	88aa      	add.n	a8, a8, a10
+ 12f:	996a      	add.n	a9, a9, a6
+ 131:	042020        	extui	a2, a2, 0, 1
+ 134:	000882        	l8ui	a8, a8, 0
+ 137:	992a      	add.n	a9, a9, a2
+ 139:	400e00        	ssr	a14
+ 13c:	b1d0d0        	sra	a13, a13
+ 13f:	4128      	l32i.n	a2, a1, 16
+ 141:	9148      	l32i.n	a4, a1, 36
+ 143:	04d0d0        	extui	a13, a13, 0, 1
+ 146:	400b00        	ssr	a11
+ 149:	b1b080        	sra	a11, a8
+ 14c:	332a      	add.n	a3, a3, a2
+ 14e:	160c      	movi.n	a6, 1
+ 150:	99da      	add.n	a9, a9, a13
+ 152:	04b0b0        	extui	a11, a11, 0, 1
+ 155:	753a      	add.n	a7, a5, a3
+ 157:	99ba      	add.n	a9, a9, a11
+ 159:	803430        	add	a3, a4, a3
+ 15c:	401e00        	ssl	a14
+ 15f:	a14600        	sll	a4, a6
+ 162:	000722        	l8ui	a2, a7, 0
+ 165:	744040        	extui	a4, a4, 0, 8
+ 168:	000362        	l8ui	a6, a3, 0
+ 16b:	053926        	beqi	a9, 3, 174 <vl::lifePackedStep(unsigned char const*, unsigned char*, int, int)+0x174>
+ 16e:	2c52e7        	bbc	a2, a14, 19e <vl::lifePackedStep(unsigned char const*, unsigned char*, int, int)+0x19e>
+ 171:	292966        	bnei	a9, 2, 19e <vl::lifePackedStep(unsigned char const*, unsigned char*, int, int)+0x19e>
+ 174:	206640        	or	a6, a6, a4
+ 177:	7198      	l32i.n	a9, a1, 28
+ 179:	004362        	s8i	a6, a3, 0
+ 17c:	990b      	addi.n	a9, a9, -1
+ 17e:	7199      	s32i.n	a9, a1, 28
+ 180:	ff1b      	addi.n	a15, a15, 1
+ 182:	f06956        	bnez	a9, 8c <vl::lifePackedStep(unsigned char const*, unsigned char*, int, int)+0x8c>
+ 185:	a1a8      	l32i.n	a10, a1, 40
+ 187:	4128      	l32i.n	a2, a1, 16
+ 189:	d148      	l32i.n	a4, a1, 52
+ 18b:	aa1b      	addi.n	a10, a10, 1
+ 18d:	224a      	add.n	a2, a2, a4
+ 18f:	e168      	l32i.n	a6, a1, 56
+ 191:	a1a9      	s32i.n	a10, a1, 40
+ 193:	046122        	s32i	a2, a1, 16
+ 196:	0216a7        	beq	a6, a10, 19c <vl::lifePackedStep(unsigned char const*, unsigned char*, int, int)+0x19c>
+ 199:	ffad06        	j	51 <vl::lifePackedStep(unsigned char const*, unsigned char*, int, int)+0x51>
+ 19c:	f01d      	retw.n
+ 19e:	f87c      	movi.n	a8, -1
+ 1a0:	304840        	xor	a4, a8, a4
+ 1a3:	106640        	and	a6, a6, a4
+ 1a6:	fff346        	j	177 <vl::lifePackedStep(unsigned char const*, unsigned char*, int, int)+0x177>
+
+Disassembly of section .text._ZN2vl12feedbackStepEPKhPhiij:
+
+00000000 <vl::feedbackStep(unsigned char const*, unsigned char*, int, int, unsigned int)>:
+   0:	00a136        	entry	a1, 80
+   3:	a159      	s32i.n	a5, a1, 40
+   5:	a198      	l32i.n	a9, a1, 40
+   7:	025d      	mov.n	a5, a2
+   9:	0219e6        	bgei	a9, 1, f <vl::feedbackStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0xf>
+   c:	003546        	j	e5 <vl::feedbackStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0xe5>
+   f:	1126f0        	slli	a2, a6, 1
+  12:	226a      	add.n	a2, a2, a6
+  14:	1122e0        	slli	a2, a2, 2
+  17:	226a      	add.n	a2, a2, a6
+  19:	070c      	movi.n	a7, 0
+  1b:	8129      	s32i.n	a2, a1, 32
+  1d:	2139      	s32i.n	a3, a1, 8
+  1f:	290b      	addi.n	a2, a9, -1
+  21:	340b      	addi.n	a3, a4, -1
+  23:	056d      	mov.n	a6, a5
+  25:	7179      	s32i.n	a7, a1, 28
+  27:	b129      	s32i.n	a2, a1, 44
+  29:	6139      	s32i.n	a3, a1, 24
+  2b:	20f440        	or	a15, a4, a4
+  2e:	7148      	l32i.n	a4, a1, 28
+  30:	b198      	l32i.n	a9, a1, 44
+  32:	240b      	addi.n	a2, a4, -1
+  34:	832940        	moveqz	a2, a9, a4
+  37:	441b      	addi.n	a4, a4, 1
+  39:	a198      	l32i.n	a9, a1, 40
+  3b:	7149      	s32i.n	a4, a1, 28
+  3d:	029497        	bne	a4, a9, 43 <vl::feedbackStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x43>
+  40:	002c06        	j	f4 <vl::feedbackStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0xf4>
+  43:	021fe6        	bgei	a15, 1, 49 <vl::feedbackStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x49>
+  46:	002e06        	j	102 <vl::feedbackStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x102>
+  49:	37fa      	add.n	a3, a7, a15
+  4b:	9139      	s32i.n	a3, a1, 36
+  4d:	4139      	s32i.n	a3, a1, 16
+  4f:	8222f0        	mull	a2, a2, a15
+  52:	457a      	add.n	a4, a5, a7
+  54:	1a0c      	movi.n	a10, 1
+  56:	81b8      	l32i.n	a11, a1, 32
+  58:	3129      	s32i.n	a2, a1, 12
+  5a:	00a032        	movi	a3, 0
+  5d:	5149      	s32i.n	a4, a1, 20
+  5f:	53aaf0        	max	a10, a10, a15
+  62:	668a76        	loop	a10, cc <vl::feedbackStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0xcc>
+  65:	3198      	l32i.n	a9, a1, 12
+  67:	831b      	addi.n	a8, a3, 1
+  69:	4148      	l32i.n	a4, a1, 16
+  6b:	e98a      	add.n	a14, a9, a8
+  6d:	6198      	l32i.n	a9, a1, 24
+  6f:	d48a      	add.n	a13, a4, a8
+  71:	430b      	addi.n	a4, a3, -1
+  73:	834930        	moveqz	a4, a9, a3
+  76:	5198      	l32i.n	a9, a1, 20
+  78:	ee0b      	addi.n	a14, a14, -1
+  7a:	dd0b      	addi.n	a13, a13, -1
+  7c:	494a      	add.n	a4, a9, a4
+  7e:	263a      	add.n	a2, a6, a3
+  80:	e5ea      	add.n	a14, a5, a14
+  82:	80d5d0        	add	a13, a5, a13
+  85:	b4c0b0        	extui	a12, a11, 0, 12
+  88:	209770        	or	a9, a7, a7
+  8b:	021f87        	beq	a15, a8, 91 <vl::feedbackStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x91>
+  8e:	809870        	add	a9, a8, a7
+  91:	000222        	l8ui	a2, a2, 0
+  94:	000ee2        	l8ui	a14, a14, 0
+  97:	000dd2        	l8ui	a13, a13, 0
+  9a:	1122e0        	slli	a2, a2, 2
+  9d:	000442        	l8ui	a4, a4, 0
+  a0:	2e2a      	add.n	a2, a14, a2
+  a2:	959a      	add.n	a9, a5, a9
+  a4:	000992        	l8ui	a9, a9, 0
+  a7:	22da      	add.n	a2, a2, a13
+  a9:	224a      	add.n	a2, a2, a4
+  ab:	809290        	add	a9, a2, a9
+  ae:	219390        	srai	a9, a9, 3
+  b1:	7fc922        	addi	a2, a9, 127
+  b4:	305cf6        	bgeui	a12, 5, e8 <vl::feedbackStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0xe8>
+  b7:	ffa042        	movi	a4, 255
+  ba:	022427        	blt	a4, a2, c0 <vl::feedbackStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0xc0>
+  bd:	744020        	extui	a4, a2, 0, 8
+  c0:	2128      	l32i.n	a2, a1, 8
+  c2:	11cbb2        	addi	a11, a11, 17
+  c5:	323a      	add.n	a3, a2, a3
+  c7:	004342        	s8i	a4, a3, 0
+  ca:	083d      	mov.n	a3, a8
+  cc:	8138      	l32i.n	a3, a1, 32
+  ce:	22fa      	add.n	a2, a2, a15
+  d0:	1fc332        	addi	a3, a3, 31
+  d3:	7148      	l32i.n	a4, a1, 28
+  d5:	a198      	l32i.n	a9, a1, 40
+  d7:	2129      	s32i.n	a2, a1, 8
+  d9:	8139      	s32i.n	a3, a1, 32
+  db:	9178      	l32i.n	a7, a1, 36
+  dd:	66fa      	add.n	a6, a6, a15
+  df:	021497        	beq	a4, a9, e5 <vl::feedbackStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0xe5>
+  e2:	ffd206        	j	2e <vl::feedbackStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x2e>
+  e5:	f01d      	retw.n
+  e7:	00          	.byte 00
+  e8:	290b      	addi.n	a2, a9, -1
+  ea:	cf0266        	bnei	a2, -1, bd <vl::feedbackStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0xbd>
+  ed:	040c      	movi.n	a4, 0
+  ef:	fff346        	j	c0 <vl::feedbackStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0xc0>
+  f2:	00          	.byte 00
+  f3:	00          	.byte 00
+  f4:	ed1fa6        	blti	a15, 1, e5 <vl::feedbackStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0xe5>
+  f7:	030c      	movi.n	a3, 0
+  f9:	47fa      	add.n	a4, a7, a15
+  fb:	4139      	s32i.n	a3, a1, 16
+  fd:	9149      	s32i.n	a4, a1, 36
+  ff:	ffd306        	j	4f <vl::feedbackStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x4f>
+ 102:	2198      	l32i.n	a9, a1, 8
+ 104:	8128      	l32i.n	a2, a1, 32
+ 106:	99fa      	add.n	a9, a9, a15
+ 108:	1fc222        	addi	a2, a2, 31
+ 10b:	2199      	s32i.n	a9, a1, 8
+ 10d:	77fa      	add.n	a7, a7, a15
+ 10f:	66fa      	add.n	a6, a6, a15
+ 111:	8129      	s32i.n	a2, a1, 32
+ 113:	ffc5c6        	j	2e <vl::feedbackStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x2e>
+
+Disassembly of section .text._ZN2vl16feedbackFastStepEPKhPhiij:
+
+00000000 <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)>:
+   0:	00a136        	entry	a1, 80
+   3:	1149      	s32i.n	a4, a1, 4
+   5:	8129      	s32i.n	a2, a1, 32
+   7:	9159      	s32i.n	a5, a1, 36
+   9:	0234e6        	bgei	a4, 3, f <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0xf>
+   c:	006606        	j	1a8 <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x1a8>
+   f:	052d      	mov.n	a2, a5
+  11:	0215e6        	bgei	a5, 1, 17 <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x17>
+  14:	005a86        	j	182 <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x182>
+  17:	1126f0        	slli	a2, a6, 1
+  1a:	226a      	add.n	a2, a2, a6
+  1c:	440b      	addi.n	a4, a4, -1
+  1e:	1122e0        	slli	a2, a2, 2
+  21:	7149      	s32i.n	a4, a1, 28
+  23:	080c      	movi.n	a8, 0
+  25:	226a      	add.n	a2, a2, a6
+  27:	0189      	s32i.n	a8, a1, 0
+  29:	3129      	s32i.n	a2, a1, 12
+  2b:	1188      	l32i.n	a8, a1, 4
+  2d:	7128      	l32i.n	a2, a1, 28
+  2f:	1154c0        	slli	a5, a4, 4
+  32:	552a      	add.n	a5, a5, a2
+  34:	fec842        	addi	a4, a8, -2
+  37:	1128      	l32i.n	a2, a1, 4
+  39:	8188      	l32i.n	a8, a1, 32
+  3b:	4139      	s32i.n	a3, a1, 16
+  3d:	9138      	l32i.n	a3, a1, 36
+  3f:	484a      	add.n	a4, a8, a4
+  41:	282a      	add.n	a2, a8, a2
+  43:	330b      	addi.n	a3, a3, -1
+  45:	a159      	s32i.n	a5, a1, 40
+  47:	2149      	s32i.n	a4, a1, 8
+  49:	5129      	s32i.n	a2, a1, 20
+  4b:	08dd      	mov.n	a13, a8
+  4d:	b139      	s32i.n	a3, a1, 44
+  4f:	ffa052        	movi	a5, 255
+  52:	0148      	l32i.n	a4, a1, 0
+  54:	b168      	l32i.n	a6, a1, 44
+  56:	240b      	addi.n	a2, a4, -1
+  58:	1188      	l32i.n	a8, a1, 4
+  5a:	832640        	moveqz	a2, a6, a4
+  5d:	441b      	addi.n	a4, a4, 1
+  5f:	822280        	mull	a2, a2, a8
+  62:	0149      	s32i.n	a4, a1, 0
+  64:	8148      	l32i.n	a4, a1, 32
+  66:	0168      	l32i.n	a6, a1, 0
+  68:	9188      	l32i.n	a8, a1, 36
+  6a:	242a      	add.n	a2, a4, a2
+  6c:	5138      	l32i.n	a3, a1, 20
+  6e:	c0e680        	sub	a14, a6, a8
+  71:	6129      	s32i.n	a2, a1, 24
+  73:	8334e0        	moveqz	a3, a4, a14
+  76:	6148      	l32i.n	a4, a1, 24
+  78:	000d22        	l8ui	a2, a13, 0
+  7b:	03ed      	mov.n	a14, a3
+  7d:	2168      	l32i.n	a6, a1, 8
+  7f:	000432        	l8ui	a3, a4, 0
+  82:	1122e0        	slli	a2, a2, 2
+  85:	000e42        	l8ui	a4, a14, 0
+  88:	223a      	add.n	a2, a2, a3
+  8a:	010632        	l8ui	a3, a6, 1
+  8d:	224a      	add.n	a2, a2, a4
+  8f:	3188      	l32i.n	a8, a1, 12
+  91:	010d42        	l8ui	a4, a13, 1
+  94:	223a      	add.n	a2, a2, a3
+  96:	424a      	add.n	a4, a2, a4
+  98:	b46080        	extui	a6, a8, 0, 12
+  9b:	214340        	srai	a4, a4, 3
+  9e:	0256b6        	bltui	a6, 5, a4 <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0xa4>
+  a1:	003b06        	j	191 <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x191>
+  a4:	7fc442        	addi	a4, a4, 127
+  a7:	202550        	or	a2, a5, a5
+  aa:	022547        	blt	a5, a4, b0 <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0xb0>
+  ad:	742040        	extui	a2, a4, 0, 8
+  b0:	4138      	l32i.n	a3, a1, 16
+  b2:	3168      	l32i.n	a6, a1, 12
+  b4:	004322        	s8i	a2, a3, 0
+  b7:	4128      	l32i.n	a2, a1, 16
+  b9:	6188      	l32i.n	a8, a1, 24
+  bb:	721b      	addi.n	a7, a2, 1
+  bd:	5128      	l32i.n	a2, a1, 20
+  bf:	4d2b      	addi.n	a4, a13, 2
+  c1:	000d32        	l8ui	a3, a13, 0
+  c4:	010db2        	l8ui	a11, a13, 1
+  c7:	11c6a2        	addi	a10, a6, 17
+  ca:	981b      	addi.n	a9, a8, 1
+  cc:	c06240        	sub	a6, a2, a4
+  cf:	8e1b      	addi.n	a8, a14, 1
+  d1:	3d8676        	loop	a6, 112 <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x112>
+  d4:	000922        	l8ui	a2, a9, 0
+  d7:	0008f2        	l8ui	a15, a8, 0
+  da:	11cbe0        	slli	a12, a11, 2
+  dd:	22ca      	add.n	a2, a2, a12
+  df:	22fa      	add.n	a2, a2, a15
+  e1:	0004c2        	l8ui	a12, a4, 0
+  e4:	223a      	add.n	a2, a2, a3
+  e6:	22ca      	add.n	a2, a2, a12
+  e8:	212320        	srai	a2, a2, 3
+  eb:	b430a0        	extui	a3, a10, 0, 12
+  ee:	7fc2f2        	addi	a15, a2, 127
+  f1:	0253b6        	bltui	a3, 5, f7 <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0xf7>
+  f4:	002306        	j	184 <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x184>
+  f7:	202550        	or	a2, a5, a5
+  fa:	0225f7        	blt	a5, a15, 100 <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x100>
+  fd:	7420f0        	extui	a2, a15, 0, 8
+ 100:	004722        	s8i	a2, a7, 0
+ 103:	0b3d      	mov.n	a3, a11
+ 105:	11caa2        	addi	a10, a10, 17
+ 108:	441b      	addi.n	a4, a4, 1
+ 10a:	991b      	addi.n	a9, a9, 1
+ 10c:	881b      	addi.n	a8, a8, 1
+ 10e:	771b      	addi.n	a7, a7, 1
+ 110:	0cbd      	mov.n	a11, a12
+ 112:	7168      	l32i.n	a6, a1, 28
+ 114:	2138      	l32i.n	a3, a1, 8
+ 116:	6148      	l32i.n	a4, a1, 24
+ 118:	010322        	l8ui	a2, a3, 1
+ 11b:	346a      	add.n	a3, a4, a6
+ 11d:	000332        	l8ui	a3, a3, 0
+ 120:	ee6a      	add.n	a14, a14, a6
+ 122:	2188      	l32i.n	a8, a1, 8
+ 124:	000e42        	l8ui	a4, a14, 0
+ 127:	1122e0        	slli	a2, a2, 2
+ 12a:	000862        	l8ui	a6, a8, 0
+ 12d:	223a      	add.n	a2, a2, a3
+ 12f:	224a      	add.n	a2, a2, a4
+ 131:	226a      	add.n	a2, a2, a6
+ 133:	3188      	l32i.n	a8, a1, 12
+ 135:	a168      	l32i.n	a6, a1, 40
+ 137:	000d42        	l8ui	a4, a13, 0
+ 13a:	368a      	add.n	a3, a6, a8
+ 13c:	224a      	add.n	a2, a2, a4
+ 13e:	b43030        	extui	a3, a3, 0, 12
+ 141:	212320        	srai	a2, a2, 3
+ 144:	5653f6        	bgeui	a3, 5, 19e <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x19e>
+ 147:	7fc222        	addi	a2, a2, 127
+ 14a:	053d      	mov.n	a3, a5
+ 14c:	022527        	blt	a5, a2, 152 <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x152>
+ 14f:	743020        	extui	a3, a2, 0, 8
+ 152:	4148      	l32i.n	a4, a1, 16
+ 154:	7168      	l32i.n	a6, a1, 28
+ 156:	2188      	l32i.n	a8, a1, 8
+ 158:	246a      	add.n	a2, a4, a6
+ 15a:	1148      	l32i.n	a4, a1, 4
+ 15c:	004232        	s8i	a3, a2, 0
+ 15f:	884a      	add.n	a8, a8, a4
+ 161:	5168      	l32i.n	a6, a1, 20
+ 163:	4128      	l32i.n	a2, a1, 16
+ 165:	2189      	s32i.n	a8, a1, 8
+ 167:	3188      	l32i.n	a8, a1, 12
+ 169:	664a      	add.n	a6, a6, a4
+ 16b:	224a      	add.n	a2, a2, a4
+ 16d:	dd4a      	add.n	a13, a13, a4
+ 16f:	1fc882        	addi	a8, a8, 31
+ 172:	0138      	l32i.n	a3, a1, 0
+ 174:	9148      	l32i.n	a4, a1, 36
+ 176:	5169      	s32i.n	a6, a1, 20
+ 178:	3189      	s32i.n	a8, a1, 12
+ 17a:	4129      	s32i.n	a2, a1, 16
+ 17c:	021347        	beq	a3, a4, 182 <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x182>
+ 17f:	ffb3c6        	j	52 <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x52>
+ 182:	f01d      	retw.n
+ 184:	f20b      	addi.n	a15, a2, -1
+ 186:	020f26        	beqi	a15, -1, 18c <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x18c>
+ 189:	ffdc06        	j	fd <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0xfd>
+ 18c:	020c      	movi.n	a2, 0
+ 18e:	ffdb86        	j	100 <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x100>
+ 191:	440b      	addi.n	a4, a4, -1
+ 193:	020c      	movi.n	a2, 0
+ 195:	020466        	bnei	a4, -1, 19b <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x19b>
+ 198:	ffc506        	j	b0 <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0xb0>
+ 19b:	ffc386        	j	ad <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0xad>
+ 19e:	220b      	addi.n	a2, a2, -1
+ 1a0:	030c      	movi.n	a3, 0
+ 1a2:	ac0226        	beqi	a2, -1, 152 <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x152>
+ 1a5:	ffe986        	j	14f <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0x14f>
+ 1a8:	06ed      	mov.n	a14, a6
+ 1aa:	05dd      	mov.n	a13, a5
+ 1ac:	04cd      	mov.n	a12, a4
+ 1ae:	03bd      	mov.n	a11, a3
+ 1b0:	02ad      	mov.n	a10, a2
+ 1b2:	000081        	l32r	a8, fffc01b4 <vl::feedbackFastStep(unsigned char const*, unsigned char*, int, int, unsigned int)+0xfffc01b4>
+ 1b5:	0008e0        	callx8	a8
+ 1b8:	f01d      	retw.n
+
+Disassembly of section .text._ZN2vl15oscillatorFloatEPsjj:
+
+00000000 <vl::oscillatorFloat(short*, unsigned int, unsigned int)>:
+   0:	004136        	entry	a1, 32
+   3:	000081        	l32r	a8, fffc0004 <vl::oscillatorFloat(short*, unsigned int, unsigned int)+0xfffc0004>
+   6:	0008e0        	callx8	a8
+   9:	048316        	beqz	a3, 55 <vl::oscillatorFloat(short*, unsigned int, unsigned int)+0x55>
+   c:	1183f0        	slli	a8, a3, 1
+   f:	803830        	add	a3, a8, a3
+  12:	803340        	add	a3, a3, a4
+  15:	b48040        	extui	a8, a4, 0, 12
+  18:	000051        	l32r	a5, fffc0018 <vl::oscillatorFloat(short*, unsigned int, unsigned int)+0xfffc0018>
+  1b:	ca0800        	float.s	f0, a8, 0
+  1e:	fa1550        	wfr	f1, a5
+  21:	2a0010        	mul.s	f0, f0, f1
+  24:	000051        	l32r	a5, fffc0024 <vl::oscillatorFloat(short*, unsigned int, unsigned int)+0xfffc0024>
+  27:	443b      	addi.n	a4, a4, 3
+  29:	fa1550        	wfr	f1, a5
+  2c:	2a0010        	mul.s	f0, f0, f1
+  2f:	faa040        	rfr	a10, f0
+  32:	000081        	l32r	a8, fffc0034 <vl::oscillatorFloat(short*, unsigned int, unsigned int)+0xfffc0034>
+  35:	0008e0        	callx8	a8
+  38:	000051        	l32r	a5, fffc0038 <vl::oscillatorFloat(short*, unsigned int, unsigned int)+0xfffc0038>
+  3b:	fa0a50        	wfr	f0, a10
+  3e:	fa1550        	wfr	f1, a5
+  41:	2a0010        	mul.s	f0, f0, f1
+  44:	faa040        	rfr	a10, f0
+  47:	000081        	l32r	a8, fffc0048 <vl::oscillatorFloat(short*, unsigned int, unsigned int)+0xfffc0048>
+  4a:	0008e0        	callx8	a8
+  4d:	0052a2        	s16i	a10, a2, 0
+  50:	222b      	addi.n	a2, a2, 2
+  52:	bf9347        	bne	a3, a4, 15 <vl::oscillatorFloat(short*, unsigned int, unsigned int)+0x15>
+  55:	f01d      	retw.n
+
+Disassembly of section .text._ZN2vl13oscillatorQ15EPsjj:
+
+00000000 <vl::oscillatorQ15(short*, unsigned int, unsigned int)>:
+   0:	004136        	entry	a1, 32
+   3:	000081        	l32r	a8, fffc0004 <vl::oscillatorQ15(short*, unsigned int, unsigned int)+0xfffc0004>
+   6:	0008e0        	callx8	a8
+   9:	0144c0        	slli	a4, a4, 20
+   c:	04a316        	beqz	a3, 5a <vl::oscillatorQ15(short*, unsigned int, unsigned int)+0x5a>
+   f:	11a3f0        	slli	a10, a3, 1
+  12:	fecaa2        	addi	a10, a10, -2
+  15:	41a1a0        	srli	a10, a10, 1
+  18:	0000b1        	l32r	a11, fffc0018 <vl::oscillatorQ15(short*, unsigned int, unsigned int)+0xfffc0018>
+  1b:	0000d1        	l32r	a13, fffc001c <vl::oscillatorQ15(short*, unsigned int, unsigned int)+0xfffc001c>
+  1e:	80a0c2        	movi	a12, 128
+  21:	aa1b      	addi.n	a10, a10, 1
+  23:	f03d      	nop.n
+  25:	318a76        	loop	a10, 5a <vl::oscillatorQ15(short*, unsigned int, unsigned int)+0x5a>
+  28:	758840        	extui	a8, a4, 24, 8
+  2b:	981b      	addi.n	a9, a8, 1
+  2d:	749090        	extui	a9, a9, 0, 8
+  30:	1188f0        	slli	a8, a8, 1
+  33:	8b8a      	add.n	a8, a11, a8
+  35:	1199f0        	slli	a9, a9, 1
+  38:	0018e2        	l16ui	a14, a8, 0
+  3b:	9b9a      	add.n	a9, a11, a9
+  3d:	009982        	l16si	a8, a9, 0
+  40:	23fe80        	sext	a15, a14, 15
+  43:	759040        	extui	a9, a4, 16, 8
+  46:	c088f0        	sub	a8, a8, a15
+  49:	828890        	mull	a8, a8, a9
+  4c:	44da      	add.n	a4, a4, a13
+  4e:	88ca      	add.n	a8, a8, a12
+  50:	218880        	srai	a8, a8, 8
+  53:	88ea      	add.n	a8, a8, a14
+  55:	005282        	s16i	a8, a2, 0
+  58:	222b      	addi.n	a2, a2, 2
+  5a:	f01d      	retw.n
+
+Disassembly of section .text._ZN2vl10checksum32EPKvj:
+
+00000000 <vl::checksum32(void const*, unsigned int)>:
+   0:	004136        	entry	a1, 32
+   3:	000081        	l32r	a8, fffc0004 <vl::checksum32(void const*, unsigned int)+0xfffc0004>
+   6:	012316        	beqz	a3, 1c <vl::checksum32(void const*, unsigned int)+0x1c>
+   9:	0000a1        	l32r	a10, fffc000c <vl::checksum32(void const*, unsigned int)+0xfffc000c>
+   c:	000292        	l8ui	a9, a2, 0
+   f:	221b      	addi.n	a2, a2, 1
+  11:	308980        	xor	a8, a9, a8
+  14:	8288a0        	mull	a8, a8, a10
+  17:	330b      	addi.n	a3, a3, -1
+  19:	fef356        	bnez	a3, c <vl::checksum32(void const*, unsigned int)+0xc>
+  1c:	082d      	mov.n	a2, a8
+  1e:	f01d      	retw.n

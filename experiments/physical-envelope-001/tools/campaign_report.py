@@ -44,6 +44,7 @@ class Cohort:
     receipt: dict[str, Any]
     identity: dict[str, str]
     provenance: dict[str, str]
+    scene_config: dict[str, str]
     lines: tuple[str, ...]
     records: list[RawRecord]
 
@@ -104,12 +105,14 @@ def load_complete_cohort(label: str, path: Path) -> Cohort | None:
         )
 
     records, lines = parse_raw_records(label, raw_bytes)
+    scene_config = parse_scene_config(label, lines)
     return Cohort(
         label=label,
         path=path,
         receipt=receipt,
         identity=parse_key_values(receipt.get("identity")),
         provenance=parse_key_values(receipt.get("provenance")),
+        scene_config=scene_config,
         lines=lines,
         records=records,
     )
@@ -150,6 +153,94 @@ def parse_raw_records(label: str, raw_bytes: bytes) -> tuple[list[RawRecord], tu
             raise ReportError(f"{label}: negative timing in {tag} line {line_number}")
         records.append(RawRecord(tag=tag, cells=cells, samples=samples, line_number=line_number))
     return records, lines
+
+
+def parse_context_fields(cells: Sequence[str]) -> dict[str, str]:
+    """Parse key/value cells, retaining comma-separated SCENE_CONTEXT strategies."""
+    fields: dict[str, str] = {}
+    active_key = ""
+    for cell in cells[1:]:
+        if "=" in cell:
+            active_key, value = cell.split("=", 1)
+            fields[active_key] = value
+        elif active_key == "strategies":
+            fields[active_key] += "," + cell
+    return fields
+
+
+def parse_scene_config(label: str, lines: Sequence[str]) -> dict[str, str]:
+    """Read effective MODE and SCENE_CONTEXT records inside SCENES command windows."""
+    blocks: list[tuple[dict[str, str], dict[str, str]]] = []
+    active = False
+    mode_records: list[dict[str, str]] = []
+    context_records: list[dict[str, str]] = []
+
+    def finish_block(line_number: int) -> None:
+        mode_signatures = {tuple(sorted(record.items())) for record in mode_records}
+        context_signatures = {tuple(sorted(record.items())) for record in context_records}
+        if len(mode_signatures) > 1 or len(context_signatures) > 1:
+            raise ReportError(f"{label}: conflicting MODE or SCENE_CONTEXT records inside SCENES at line {line_number}")
+        mode_fields = mode_records[-1] if mode_records else {}
+        context_fields = context_records[-1] if context_records else {}
+        mode_rows = mode_fields.get("rows", "")
+        context_rows = context_fields.get("rows", "")
+        if mode_rows and context_rows and mode_rows != context_rows:
+            raise ReportError(
+                f"{label}: MODE rows={mode_rows} conflicts with SCENE_CONTEXT rows={context_rows}"
+            )
+        blocks.append((mode_fields, context_fields))
+
+    for line_number, line in enumerate(lines, start=1):
+        cells = line.split(",")
+        if not cells:
+            continue
+        if cells[0] == "BEGIN" and len(cells) > 1 and cells[1] == "SCENES":
+            if active:
+                raise ReportError(f"{label}: nested BEGIN,SCENES at line {line_number}")
+            active = True
+            mode_records = []
+            context_records = []
+            continue
+        if not active:
+            continue
+        if cells[0] == "MODE":
+            mode_records.append(parse_context_fields(cells))
+        elif cells[0] == "SCENE_CONTEXT":
+            context_records.append(parse_context_fields(cells))
+        elif cells[0] == "END" and len(cells) > 1 and cells[1] == "SCENES":
+            finish_block(line_number)
+            active = False
+
+    if active:
+        raise ReportError(f"{label}: BEGIN,SCENES has no matching END,SCENES")
+    if not blocks:
+        return {"mode": "", "rows": "", "dual_gen": "", "background_sim": ""}
+
+    signatures = {
+        (tuple(sorted(mode_fields.items())), tuple(sorted(context_fields.items())))
+        for mode_fields, context_fields in blocks
+    }
+    if len(signatures) > 1:
+        summary = [
+            {
+                "mode": mode_fields.get("id", ""),
+                "rows": context_fields.get("rows", mode_fields.get("rows", "")),
+                "dual_gen": mode_fields.get("dual_gen", mode_fields.get("dual", "")),
+                "background_sim": mode_fields.get("background_sim", ""),
+                "MODE": mode_fields,
+                "SCENE_CONTEXT": context_fields,
+            }
+            for mode_fields, context_fields in blocks
+        ]
+        raise ReportError(f"{label}: refusing to pool SCENES records from different configurations: {summary}")
+
+    mode_fields, context_fields = blocks[-1]
+    return {
+        "mode": mode_fields.get("id", ""),
+        "rows": context_fields.get("rows", mode_fields.get("rows", "")),
+        "dual_gen": mode_fields.get("dual_gen", mode_fields.get("dual", "")),
+        "background_sim": mode_fields.get("background_sim", ""),
+    }
 
 
 def scope_for(record: RawRecord) -> str:
@@ -236,6 +327,7 @@ def make_scene_rows(cohorts: Sequence[Cohort]) -> list[dict[str, Any]]:
                     "cohort": cohort.label,
                     "scene": scene,
                     "strategy": strategy,
+                    **cohort.scene_config,
                     "frame_n": frame["n"],
                     "frame_min_us": frame["min_us"],
                     "frame_median_us": frame["median_us"],
@@ -261,7 +353,7 @@ def make_scene_rows(cohorts: Sequence[Cohort]) -> list[dict[str, Any]]:
 
 def make_scene_frame_rows(scene_rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
     columns = (
-        "cohort", "scene", "strategy", "frame_n", "frame_min_us", "frame_median_us",
+        "cohort", "scene", "strategy", "mode", "rows", "dual_gen", "background_sim", "frame_n", "frame_min_us", "frame_median_us",
         "frame_p95_us", "frame_p99_us", "frame_max_us", "frame_mean_us",
         "compute_median_us", "background_median_us", "submit_wait_median_us",
     )
@@ -270,7 +362,7 @@ def make_scene_frame_rows(scene_rows: Sequence[Mapping[str, Any]]) -> list[dict[
 
 def make_interpresent_rows(scene_rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
     columns = (
-        "cohort", "scene", "strategy", "interpresent_n", "interpresent_min_us",
+        "cohort", "scene", "strategy", "mode", "rows", "dual_gen", "background_sim", "interpresent_n", "interpresent_min_us",
         "interpresent_median_us", "interpresent_p95_us", "interpresent_p99_us",
         "interpresent_max_us", "interpresent_mean_us", "end_to_end_fps_mean_interval",
     )
@@ -462,6 +554,7 @@ def make_cohort_rows(cohorts: Sequence[Cohort]) -> list[dict[str, Any]]:
                 "build": cohort.provenance.get("build", ""),
                 "model": cohort.identity.get("model", ""),
                 "revision": cohort.identity.get("revision", ""),
+                **cohort.scene_config,
                 "cpu_mhz": cohort.identity.get("cpu_mhz", ""),
                 "flash_bytes": cohort.identity.get("flash_bytes", ""),
                 "flash_hz": cohort.identity.get("flash_hz", ""),
@@ -502,7 +595,7 @@ def create_markdown(
     core_rows: Sequence[Mapping[str, Any]],
     scroll_rows: Sequence[Mapping[str, Any]],
 ) -> str:
-    cohort_headers = ["cohort", "model", "revision", "cpu_mhz", "flash_bytes", "flash_hz", "psram_api_bytes", "display", "opt", "firmware_sha256", "serial_rx_sha256", "source_digest", "build"]
+    cohort_headers = ["cohort", "model", "revision", "mode", "rows", "dual_gen", "background_sim", "cpu_mhz", "flash_bytes", "flash_hz", "psram_api_bytes", "display", "opt", "firmware_sha256", "serial_rx_sha256", "source_digest", "build"]
     kernel_headers = ["cohort", "kernel", "size_index", "n", "min_us", "median_us", "p95_us", "p99_us", "max_us", "mean_us"]
     lcd_headers = ["cohort", "strategy", "strip_rows", "strip_bytes", "full_frame_bytes", "n", "min_us", "median_us", "p95_us", "p99_us", "max_us", "mean_us", "effective_payload_MB_s"]
     partial_headers = ["cohort", "width", "height", "bytes", "n", "min_us", "median_us", "p95_us", "p99_us", "max_us", "mean_us"]
@@ -515,19 +608,21 @@ def create_markdown(
         "",
         "Raw timings are parsed from SHA-256-verified `serial-rx.bin` captures whose receipt status is `complete`. Repetitions are pooled only within the same cohort and workload scope. The raw timing summary covers the capture analyzer scopes `KR`, `LCR`, `FR`, `FRC`, `FRB`, `FRW`, `FRI`, `COR`, `SCR`, and `PRAW`; p99 is reported only when pooled n ≥ 100.",
         "",
+        "`mode`, `rows`, `dual_gen`, and `background_sim` come from the effective `MODE` and `SCENE_CONTEXT` records within each raw `BEGIN,SCENES` block. Missing raw context remains blank; cohort labels and pre-reboot identity records are not used to infer scene settings. A cohort with SCENES blocks carrying different configurations is rejected to avoid pooling unlike workloads.",
+        "",
         "## Cohorts",
         "",
         markdown_table(cohort_headers, make_cohort_rows(cohorts)),
         "",
         "## Scene frame-call timings",
         "",
-        markdown_table(["cohort", "scene", "strategy", "frame_n", "frame_min_us", "frame_median_us", "frame_p95_us", "frame_p99_us", "frame_max_us", "frame_mean_us", "compute_median_us", "background_median_us", "submit_wait_median_us"], make_scene_frame_rows(scene_rows)),
+        markdown_table(["cohort", "scene", "strategy", "mode", "rows", "dual_gen", "background_sim", "frame_n", "frame_min_us", "frame_median_us", "frame_p95_us", "frame_p99_us", "frame_max_us", "frame_mean_us", "compute_median_us", "background_median_us", "submit_wait_median_us"], make_scene_frame_rows(scene_rows)),
         "",
         "`FR` is the retained frame-call time and includes the worker join in the next-state prefetch variant. `FRC` measures main-thread generation plus initial preparation in that variant. `FRB` is the measured background-worker span per frame (zero for non-state modes); it overlaps `FR` and is not additive to `FR` or `FRC`, and a worker span is not a CPU-occupancy measurement. `FRW` is the firmware's API-submission-plus-explicit-wait interval. Exact timing boundaries, checksum work, and yield handling are build-specific; compare source identities before comparing timings. `FRI` is the firmware-reported interval between completed presents and may include scheduler yield and instrumentation according to that source revision. End-to-end FPS is calculated as 1,000,000 / mean raw `FRI` interval; it is not the reciprocal of the median. `FRW` is not pure wire time, and these records do not measure CPU occupancy.",
         "",
         "## Inter-present intervals",
         "",
-        markdown_table(["cohort", "scene", "strategy", "interpresent_n", "interpresent_min_us", "interpresent_median_us", "interpresent_p95_us", "interpresent_p99_us", "interpresent_max_us", "interpresent_mean_us", "end_to_end_fps_mean_interval"], make_interpresent_rows(scene_rows)),
+        markdown_table(["cohort", "scene", "strategy", "mode", "rows", "dual_gen", "background_sim", "interpresent_n", "interpresent_min_us", "interpresent_median_us", "interpresent_p95_us", "interpresent_p99_us", "interpresent_max_us", "interpresent_mean_us", "end_to_end_fps_mean_interval"], make_interpresent_rows(scene_rows)),
         "",
         "## Isolated kernels",
         "",
@@ -593,12 +688,32 @@ def make_scene_plot(path: Path, cohorts: Sequence[Cohort], scene_rows: Sequence[
     except ImportError as exc:
         raise ReportError("matplotlib and numpy are required to generate scene-comparison.png") from exc
 
-    categories = [(scene, strategy) for scene in ("plasma", "interference", "cellular", "feedback") for strategy in ("wait-each", "pipeline")]
+    def strategy_label(value: Any) -> str:
+        strategy = str(value).strip().lower()
+        if strategy in {"0", "wait-each", "wait_each", "wait"}:
+            return "wait-each"
+        if strategy in {"1", "pipeline", "pipelined"}:
+            return "pipeline"
+        return strategy or "unknown"
+
+    scene_order = {scene: index for index, scene in enumerate(("plasma", "interference", "cellular", "feedback"))}
+    strategy_order = {strategy: index for index, strategy in enumerate(("wait-each", "pipeline"))}
+    observed_categories = {
+        (str(row.get("scene", "")), strategy_label(row.get("strategy", "")))
+        for row in scene_rows
+        if row.get("scene") and row.get("strategy") is not None
+    }
+    categories = sorted(
+        observed_categories,
+        key=lambda item: (scene_order.get(item[0], len(scene_order)), item[0], strategy_order.get(item[1], len(strategy_order)), item[1]),
+    )
     category_labels = [f"{scene}\n{strategy}" for scene, strategy in categories]
-    fig, (ax_frame, ax_cadence) = plt.subplots(2, 1, figsize=(13, 8), constrained_layout=True)
+    fig, (ax_frame, ax_cadence) = plt.subplots(2, 1, figsize=(13, 8))
+    fig.subplots_adjust(left=0.08, right=0.99, top=0.86, bottom=0.17, hspace=0.2)
     series_by_cohort: dict[str, dict[tuple[str, str], Mapping[str, Any]]] = {}
     for row in scene_rows:
-        series_by_cohort.setdefault(str(row["cohort"]), {})[(str(row["scene"]), str(row["strategy"]))] = row
+        key = (str(row["scene"]), strategy_label(row["strategy"]))
+        series_by_cohort.setdefault(str(row["cohort"]), {})[key] = row
     plotted = False
     cohort_count = max(1, len(cohorts))
     group_width = 0.82
@@ -639,8 +754,10 @@ def make_scene_plot(path: Path, cohorts: Sequence[Cohort], scene_rows: Sequence[
     ax_frame.set_title("Displayed scene cost and observed end-to-end cadence")
     ax_frame.set_xticks(x, category_labels)
     ax_frame.grid(axis="y", alpha=0.25)
-    if ax_frame.containers:
-        ax_frame.legend(loc="upper right", fontsize="small")
+    handles, labels = ax_frame.get_legend_handles_labels()
+    if handles:
+        fig.legend(handles, labels, loc="upper center", ncol=min(5, len(labels)),
+                   bbox_to_anchor=(0.5, 0.995), fontsize="small")
     ax_cadence.set_ylabel("End-to-end FPS (1e6 / mean FRI)")
     ax_cadence.set_xticks(x, category_labels)
     ax_cadence.grid(axis="y", alpha=0.25)
@@ -648,7 +765,7 @@ def make_scene_plot(path: Path, cohorts: Sequence[Cohort], scene_rows: Sequence[
         ax_frame.text(0.5, 0.5, "No complete scene frame timing records were supplied", transform=ax_frame.transAxes, ha="center", va="center")
     if not any(isinstance(row.get("end_to_end_fps_mean_interval"), (int, float)) for row in scene_rows):
         ax_cadence.text(0.5, 0.5, "End-to-end FPS requires FRI raw samples", transform=ax_cadence.transAxes, ha="center", va="center")
-    fig.text(0.01, 0.005, "Whiskers show p95 above median. FRI boundaries follow the source revision recorded for each cohort; derived FPS uses 1e6 / mean FRI interval. Neither plot is CPU occupancy or pure wire time.", fontsize=8)
+    fig.text(0.01, 0.025, "Whiskers show p95 above median. FRI boundaries follow the source revision recorded for each cohort; derived FPS uses 1e6 / mean FRI interval. Neither plot is CPU occupancy or pure wire time.", fontsize=8)
     fig.savefig(path, dpi=160)
     plt.close(fig)
 
@@ -701,9 +818,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         cohort_rows = make_cohort_rows(cohorts)
 
         write_csv(output / "timing_summary.csv", ["cohort", "tag", "scope", "n", "min_us", "median_us", "p95_us", "p99_us", "max_us", "mean_us"], timing_rows)
-        write_csv(output / "scene_frames.csv", ["cohort", "scene", "strategy", "frame_n", "frame_min_us", "frame_median_us", "frame_p95_us", "frame_p99_us", "frame_max_us", "frame_mean_us", "compute_median_us", "background_median_us", "submit_wait_median_us"], scene_frame_rows)
-        write_csv(output / "interpresent.csv", ["cohort", "scene", "strategy", "interpresent_n", "interpresent_min_us", "interpresent_median_us", "interpresent_p95_us", "interpresent_p99_us", "interpresent_max_us", "interpresent_mean_us", "end_to_end_fps_mean_interval"], interpresent_rows)
-        write_csv(output / "scenes.csv", ["cohort", "scene", "strategy", "frame_n", "frame_min_us", "frame_median_us", "frame_p95_us", "frame_p99_us", "frame_max_us", "frame_mean_us", "compute_median_us", "background_median_us", "submit_wait_median_us", "interpresent_n", "interpresent_mean_us", "end_to_end_fps_mean_interval"], scene_rows)
+        write_csv(output / "scene_frames.csv", ["cohort", "scene", "strategy", "mode", "rows", "dual_gen", "background_sim", "frame_n", "frame_min_us", "frame_median_us", "frame_p95_us", "frame_p99_us", "frame_max_us", "frame_mean_us", "compute_median_us", "background_median_us", "submit_wait_median_us"], scene_frame_rows)
+        write_csv(output / "interpresent.csv", ["cohort", "scene", "strategy", "mode", "rows", "dual_gen", "background_sim", "interpresent_n", "interpresent_min_us", "interpresent_median_us", "interpresent_p95_us", "interpresent_p99_us", "interpresent_max_us", "interpresent_mean_us", "end_to_end_fps_mean_interval"], interpresent_rows)
+        write_csv(output / "scenes.csv", ["cohort", "scene", "strategy", "mode", "rows", "dual_gen", "background_sim", "frame_n", "frame_min_us", "frame_median_us", "frame_p95_us", "frame_p99_us", "frame_max_us", "frame_mean_us", "compute_median_us", "background_median_us", "submit_wait_median_us", "interpresent_n", "interpresent_mean_us", "end_to_end_fps_mean_interval"], scene_rows)
         write_csv(output / "kernels.csv", ["cohort", "kernel", "size_index", "scope", "n", "min_us", "median_us", "p95_us", "p99_us", "max_us", "mean_us"], kernel_rows)
         write_csv(output / "cores.csv", ["cohort", "mode", "scope", "n", "min_us", "median_us", "p95_us", "p99_us", "max_us", "mean_us"], core_rows)
         write_csv(output / "lcd.csv", ["cohort", "strategy", "strip_rows", "strip_bytes", "full_frame_bytes", "scope", "n", "min_us", "median_us", "p95_us", "p99_us", "max_us", "mean_us", "effective_payload_MB_s"], lcd_rows)

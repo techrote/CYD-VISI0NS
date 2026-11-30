@@ -1,0 +1,7 @@
+cohort,strategy,width,height,bytes,scope,n,min_us,median_us,p95_us,p99_us,max_us,mean_us
+baseline,push-dma,160,120,38400,PRAW|push-dma|160|120,40,7786,7786,7786,,7787,7786.025
+baseline,push-dma,320,1,640,PRAW|push-dma|320|1,40,156,156,156,,176,156.500
+baseline,push-dma,320,16,10240,PRAW|push-dma|320|16,40,2109,2109,2109,,2113,2109.100
+baseline,push-dma,320,8,5120,PRAW|push-dma|320|8,40,1076,1076,1076,,1076,1076.000
+baseline,push-dma,40,30,2400,PRAW|push-dma|40|30,40,515,515,515,,522,515.175
+baseline,push-dma,80,60,9600,PRAW|push-dma|80|60,40,1977,1977,1977,,1988,1977.275

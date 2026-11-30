@@ -1,0 +1,34 @@
+{
+  "port": "COM28",
+  "commands": [
+    "MODE 2",
+    "ROWS 8",
+    "ID",
+    "SELFTEST",
+    "COMPCHECK",
+    "MEM",
+    "COMPSTRESS 180",
+    "COMPCHECK",
+    "SELFTEST",
+    "MEM"
+  ],
+  "firmware_sha256": "cce58da2b69c78239878d17d642c7f7ef04b13bc9fa23c41f4e4d727ef78d3e3",
+  "start_unix": 1796066283.6687126,
+  "completed": [
+    "MODE 2",
+    "ROWS 8",
+    "ID",
+    "SELFTEST",
+    "COMPCHECK",
+    "MEM",
+    "COMPSTRESS 180",
+    "COMPCHECK",
+    "SELFTEST",
+    "MEM"
+  ],
+  "status": "complete",
+  "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+  "provenance": "PROVENANCE,source_digest=e40ff070a4a61e926d62d646dc20c5677406cb383459c3cad9bd3b693ffb6771,sketch_md5=fc2ff4969aae11941b395c3f258c6502,build=Nov 30 2026 18:59:23",
+  "end_unix": 1796066476.8545768,
+  "serial_rx_sha256": "7631a7e070b0a99fc19ea26d847545fb2dbc871013efce8e6b49267b3fbc7816"
+}

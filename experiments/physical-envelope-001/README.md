@@ -1,118 +1,129 @@
 # CYD Vision Lab: Physical Envelope 001
 
-This is an isolated, graphics-only PlatformIO project for characterising the
-classic ESP32 CYD. It is independent of the main application firmware and the
-VISIONS foundation branch.
+An independent, graphics-only physical lab for the classic ESP32 CYD. It
+contains the original procedural/stateful kernels, seven full-color compositor
+workloads, packed 1-bit mask planes, LCD/DMA experiments, raw capture tools and
+host correctness checks. It does not initialize audio, networking or PSRAM, and
+does not change CPU, flash or SPI clocks.
 
-## Preparation status
+PR #10 remains **Draft/HOLD**. This lab does not prescribe application
+architecture for VISIONS-FOUNDATION-001.
 
-Review fixes, native correctness tests and both target builds are complete.
-See `HANDOVER.md` for the installed-image qualification status and launch steps.
-The initial build and 8 MHz readback captures in `evidence/validation-01` and
-`validation-02` are diagnostic history and are not final performance results.
-The final firmware uses 40 MHz writes and conservative 4 MHz reads.
+## Hardware and installed image
 
-The owner-designated COM28 CYD was positively identified by esptool as an
-ESP32-D0WD-V3 revision 3.1 with 4 MB flash. Only COM28 has been opened.
-The donor pin configuration is attributed in `NOTICE.md`. The target repository
-is techrote/CYD-VISI0NS, branch `lab/visions-physical-envelope-001`.
+Only the designated **COM28** specimen may be accessed by this campaign:
+classic ESP32-D0WD-V3 rev3.1, 4 MiB flash, ILI9341 320 × 240 in landscape
+rotation 5. Writes are 40 MHz; reads are 4 MHz. Do not open or reset the other
+connected specimens used by the audio and SDR work.
 
-## Build
-
-From this directory:
+The installed physical profile is O3. Its current image includes the full-color
+compositors and packed 1-bit modifier/mask kernels. Source, whole-image and
+component hashes, binary sizes and toolchain are authoritative in
+[`evidence/build-manifest.json`](evidence/build-manifest.json); the preserved
+packages are in `package/`. Current O3 image size is 453,488 bytes and its
+reported static RAM is 25,264 bytes. Do not substitute a rebuilt image in a
+capture without updating the manifest and preserving its actual package.
 
 ```powershell
 pio run -e cyd-lab-o2
 pio run -e cyd-lab-o3
 ```
 
-Both use PlatformIO Espressif32 7.1.3, Arduino-ESP32 core 2.0.17,
-Xtensa-ESP32 toolchain 8.4.0, and LovyanGFX 1.2.32. `cyd-lab-o2` is the
-baseline. `cyd-lab-o3` changes the application-source compiler optimization level, allowing
-the same workloads to compare the normal `-O2` build with application `-O3` (driver/framework remain O2). The firmware
-does not change the CPU clock, enable Wi-Fi/Bluetooth, start audio/I2S, assume
-PSRAM, or use S3-only vector instructions.
+Platform: espressif32 7.1.3, Arduino ESP32 2.0.17 / IDF 4.4.7-dirty,
+Xtensa GCC 8.4.0+2021r2-patch5 and LovyanGFX 1.2.32. O3 applies to application
+sources; framework and driver remain O2. Historical driver attribution is in
+[`NOTICE.md`](NOTICE.md).
 
-The built image is for the identified 4 MB flash device and uses the standard
-`esp32dev` target with a large application partition. Upload flags are set to
-`no_reset` because COM28 required a manual BOOT/reset sequence to enter the
-loader. Use the documented manual BOOT/reset sequence for a later reflash.
+## Commands and execution
 
-## Serial commands in the built image
+Serial is 115200 baud. `tools/capture.py` owns one serial session, verifies
+identity/profile/runtime MD5, and preserves exact RX bytes, timestamped events,
+receipt and summary. Do not open a second serial monitor. The capture and report
+tools never flash; a future flash requires the owner-controlled manual BOOT/reset
+step and the MAC-checking `tools/flash.py`.
 
-The board starts idle. Open a 115200 baud serial connection and send one command per line:
-
-| Command | Workload |
+| Command | Purpose |
 | --- | --- |
-| `STOP` | Stop demo and release its state; return to idle |
-| `SELFTEST` | Life equivalence, oscillator error, RGB565 DMA/readback and heap integrity |
-| `ID` | Chip, clock, flash, PSRAM API value, display profile, and build optimization |
-| `MEM` | Heap capability snapshots, largest-block allocation probes, a bounded 32 KiB fragmentation pattern, and heap integrity |
-| `KERNELS` | 11 compute kernels at two sizes, 3 repetitions, 256 timed samples each |
-| `LCD` | Full-frame RGB565 transfer across 13 strip heights using synchronous and explicit DMA calls |
-| `PARTIAL` | Centered DMA updates at six rectangle sizes |
-| `SCENES` | Plasma, interference, cellular, and feedback full frames; blocking and compute/DMA pipeline paths |
-| `CORES` | LUT RGB565 field generation on one core and on two cores, with worker creation outside timed samples |
-| `SCROLL` | ILI9341 `VSCRDEF` / `VSCRSADD` command timing and visible scroll demonstration in portrait mode |
-| `STRESS seconds` | Continuous four-scene rotation with heap and frame-rate checkpoints, up to 2 hours |
-| `DEMO name` | Leave one procedural scene running on the display |
+| `ID`, `REBOOT`, `STOP` | Identity/provenance, normal restart, stop and release buffers |
+| `MODE 0..5`, `ROWS 4\|8\|16` | Select generator/pipeline configuration and strip height |
+| `SELFTEST`, `VERIFY`, `MEM` | Numerical/color/DMA and heap checks; repeated final-tile comparison; capability memory view |
+| `KERNELS`, `OPT` | Original isolated and optimized kernel timing grids |
+| `LCD`, `PARTIAL`, `CORES`, `SCROLL` | Transfer, ordinary rectangle, compute-core and controller-scroll command probes |
+| `SCENES`, `STRESS seconds`, `DEMO ...` | Original four scene timing, bounded cycling stress or continuous scene |
+| `COMPCHECK`, `COMPBLEND`, `COMPKERNELS`, `COMPOSITE`, `COMPSTRESS seconds` | Full-color compositor correctness, isolated kernels, displayed frames and bounded stress |
+| `MASKCHECK`, `MASKKERNELS`, `MASKFRAMES`, `MASKSTRESS seconds` | Packed mask correctness, generation/apply/frame timings and bounded stress |
+| `SNAP name [frame]` | Full LCD GRAM readback for a composite scene or `mask-1`, `mask-2`, `mask-4`, `mask-8`; defaults to frame 17 |
 
-`KERNELS` returns per-sample timings, not only summaries. Each case uses three
-warmups and 256 timed steps. Allocation, initialization, and output checks are
-outside the timed interval; a 1 ms yield is also outside each interval. The
-suite includes direct `sinf` field generation, Q15/LUT field generation,
-indexed and packed-4 palette expansion, RGB565 blending, float and fixed-point
-oscillators, byte and packed cellular stencils, and a feedback stencil.
+| Mode | Core and output behavior |
+| --- | --- |
+| 0 | Original scalar simulation/generation and native RGB565 submission |
+| 1 | Optimized original simulation/generation and native RGB565 submission |
+| 2 | Optimized wire-order single-core output; composite and mask tile work stays on one core |
+| 3 | Wire-order half-row tile work is dispatched to the worker core for optimized composite/mask paths |
+| 4 | MODE 2 with smaller default tiles |
+| 5 | Next cellular/feedback state step on the worker core while the current state renders; worker is parked for composite/mask frames |
 
-`LCD` uses a precomputed RGB565 pattern, so its timings isolate the selected
-display call path from field generation. It includes the full frame's start,
-strip transfers, DMA wait, and end-write. `SCENES` separately includes field
-generation and the displayed frame; its pipeline path computes each next
-buffer while the previous DMA transfer is pending. Serial output is emitted
-after the measured work.
+`ROWS` changes actual tile geometry. The two DMA tiles remain allocated for 16
+rows (20,480 bytes total) even when 4 or 8 rows are selected. The mask path
+allocates only its active 1-bpp planes during mask commands; eight planes use
+76,800 bytes plus allocation headers. Details and contracts are in
+[`COMPOSITING.md`](COMPOSITING.md) and [`MASKS.md`](MASKS.md).
 
-The test suite emits `BEGIN`/`END`, summary records, and raw sample records.
-Host capture and analysis tools will preserve the source revision, compiler
-profile, firmware SHA-256, serial stream, and derived tables once the physical
-campaign is cleared to proceed.
+`GO.ps1` defaults to the original scene profile O3/MODE 5/ROWS 8 with a
+600-second stress, then runs compositing and masks at MODE 3/ROWS 8 with
+420-second compositor stress and 240-second mask stress. It also runs the
+before/after checks. `tools/run_graphics.py` creates separate fresh-boot
+compositor/mask cohorts; its defaults are O3, MODE 3, ROWS 8, three repetitions
+and both families. Give every attempt a unique prefix and retain incomplete
+captures rather than overwriting them.
 
-## Source layout
+## Correctness and physical visual evidence
 
-- `src/main.cpp` contains the ILI9341 setup, bounded measurement runners,
-  allocator probes, serial protocol, core comparison, and visible demos.
-- `src/lab_kernels.h` and `src/lab_kernels.cpp` contain the reusable scalar
-  kernels. They do not depend on the application or its audio/network layers.
-- `platformio.ini` defines separate `-O2` and `-O3` profiles.
+Native O2/O3 sanitizer checks pass for the compositors and mask kernels. On the
+installed target, `COMPCHECK` and `MASKCHECK` passed their full generated-buffer
+comparisons. Frame-17 snapshots of all seven composite scenes and mask counts
+1/2/4/8 were read back from LCD GRAM. The 11 frames match native RGB565
+references at all 844,800 tested pixels. The labelled gallery and hashes are in
+[`evidence/lcd-shots-core/README.md`](evidence/lcd-shots-core/README.md) and
+[`comparison.json`](evidence/lcd-shots-core/comparison.json).
 
-The display driver pin map was checked against the historical CYD HAL and
-`Panel_ILI9341_2` profile. In LovyanGFX 1.2.32, its `scroll()` convenience
-method performs a software rectangle copy; the lab therefore sends the
-ILI9341 scroll registers directly for the hardware-scroll experiment.
+`SNAP` reads 320 × 240 RGB565 pixels over the configured 4 MHz display read
+path, then emits hexadecimal rows over serial; one screen takes about 27 seconds.
+This confirms controller GRAM contents for the captured frame. It is not a
+camera photograph or an optical test of scanout, tearing or full-cycle visual
+preference. The timing commands also have narrower scopes: COMPOSITE/MASKFRAMES
+hash only the final tile after DMA drain, and `SCROLL` times the scroll-register
+command without a drawn/verified scroll strip.
 
+The first composite performance report is a **single fresh-boot cohort from an
+earlier source revision** (`evidence/composite-single-o3/`); it is not the
+current mask-augmented image and is not a repeated-boot/mode-control result.
+The current source has a separate MODE2 control and two fresh MODE3 boots;
+[`GRAPHICS-FINDINGS.md`](GRAPHICS-FINDINGS.md) compares the measured results.
+Do not mix captures across different source digests,
+image hashes, row settings or worker configurations.
 
-## Measurement interpretation
+## Reports and reusable code
 
-- Source digest and sketch MD5 are emitted by `ID`. Host capture checks the
-  running MD5 against the local O2 firmware before accepting any command.
-- `FRW` reports submission plus explicit waiting, not pure DMA duration.
-  `FRC` is generation plus simulation. These overlapped intervals are not
-  additive CPU utilization and do not establish per-core occupancy.
-- Scene checksums cover the **last 320x16 RGB565 tile (10,240 bytes)**.
-- Each timed LCD/partial/scene sample is followed by a 1 ms scheduler yield,
-  outside its timer. Stress yields once per frame and includes that in its
-  wall-clock average FPS. No panel scanout or touch-to-photon timing is claimed.
-- Nearest-rank p99 in firmware records with fewer than 100 samples is effectively
-  a sample maximum; host analysis suppresses p99 until pooled n >= 100.
-- Kernels use identical byte/packed Life states and fixed seeds for repeated
-  trials. Packed Life is scalar bit extraction, not an optimized bit-parallel
-  implementation. Float direct plasma and LUT plasma have different quantization
-  and amplitude; treat their speed comparison as a quality tradeoff.
-- The single/dual core comparison is compute-only over 320x64 pixels, not a
-  displayed full-frame speedup. Worker setup is excluded, notification/join is
-  included. Runtime reports core placement and raw samples.
-- `SCROLL` exercises controller registers in portrait coordinates. Command
-  completion is measured; visible scroll quality still requires owner inspection.
-- `MEM` allocation probes deliberately lower lifetime heap minima. Record each
-  cohort's command order; these minima are not application steady-state budgets.
-- Long endurance, physical visual acceptance and primary-renderer recommendations
-  remain the Luna campaign's work. Readback and finite smoke checks do not replace it.
+- [`GRAPHICS-FINDINGS.md`](GRAPHICS-FINDINGS.md) records current compositing and
+  ordered bitplane-shader comparisons, budgets and renderer recommendations.
+- [`FINDINGS.md`](FINDINGS.md) records the initial four-scene physical envelope
+  checkpoint; it describes the earlier C7 source revision.
+- [`KERNELS.md`](KERNELS.md) describes the original portable kernels and native
+  reproduction commands. The C7 provenance there applies only to that original
+  kernel set, not the current firmware.
+- [`COMPOSITING.md`](COMPOSITING.md) and [`MASKS.md`](MASKS.md) define current
+  workloads, buffers, timing boundaries and evidence.
+- `tools/composite_report.py` and `tools/mask_report.py` pool only complete,
+  raw-hash-verified, configuration-matched graphics captures.
+- `tools/screenshots.py` captures or decodes snapshots; `tools/compare_screenshots.py`
+  checks RGB565 bytes against native references and writes a labelled gallery.
+- [`HANDOVER.md`](HANDOVER.md) and [`CAMPAIGN.md`](CAMPAIGN.md) preserve the
+  installed state and experimental chronology. See [`RESEARCH.md`](RESEARCH.md)
+  and [`ESP-DSP-APPLICABILITY.md`](ESP-DSP-APPLICABILITY.md) for static research.
+
+FR/CFI/MFI are software completion spans, not optical refresh. FRW/CFW/MFW
+include explicit driver waits; FRB is overlapping worker time. None measures CPU
+occupancy. Keep those scopes separate when assessing the 40 MHz display ceiling.
+
+GO.ps1 defaults to the exact tested image under evidence/core-masks-image, with optional -Firmware for a separately reviewed image. It never rebuilds or flashes; a timestamp-changed rebuild cannot silently replace the installed image in its identity check.

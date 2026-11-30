@@ -1,0 +1,24 @@
+{
+  "port": "COM28",
+  "commands": [
+    "MODE 3",
+    "ROWS 8",
+    "ID",
+    "SELFTEST",
+    "SNAP mask-8 17"
+  ],
+  "firmware_sha256": "defa46cb7a1e567a10c057b9b23b79f0ee683f451e1adf880e699b713300bcdd",
+  "start_unix": 1796067526.5229368,
+  "completed": [
+    "MODE 3",
+    "ROWS 8",
+    "ID",
+    "SELFTEST",
+    "SNAP mask-8 17"
+  ],
+  "status": "complete",
+  "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+  "provenance": "PROVENANCE,source_digest=d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d,sketch_md5=b228bfee0fa8b5eb89b94a55cf97f9d1,build=Nov 30 2026 19:29:18",
+  "end_unix": 1796067554.255999,
+  "serial_rx_sha256": "6ddc30ccd33386bd6d15be3632d32a81f7735e80312006437acbdabccfb244df"
+}

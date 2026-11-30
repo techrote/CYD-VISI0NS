@@ -1,0 +1,7 @@
+scene=320x240 RGB565 host model; no target display capture
+alias_B0_k=(0.49,0.01); alias_B1_k=(0.51,-0.01); exact_sample_equality=PASS
+mask_kernel_reference_fast=PASS
+phase_units=0,1,2,4,8,16,25,50; binary threshold=cos-positive, quarter-cycle ties explicit
+operations: AND=A&B, XOR=A^B, OR=A|B, A_NOT_B=A&~B
+mask slots: A=invert, B=halfshade, A&B=blue tint, A^B=green xor
+separate phase-average probe: sub-Nyquist A=(0.40,0), B=(0.39,0.01), same delta-k

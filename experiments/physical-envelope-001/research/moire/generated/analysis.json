@@ -1,0 +1,336 @@
+{
+  "classification": "deterministic host simulation from native integer planes; not a physical display capture",
+  "dimensions": [
+    320,
+    240
+  ],
+  "base_repository_commit": "6fcfcf1470aae4e7e2391f145627c8aab01de56e",
+  "determinism": {
+    "random_seed": null,
+    "randomness": "none; rational integer phase maps and fixed phase list",
+    "binary_threshold": "strict cos(phase)>0; rational phase units modulo 100; phases 25 and 75 are zero crossings and map false",
+    "analog_examples": "host double-precision cosine, quantized to 8-bit grayscale; illustrative comparison only",
+    "native_compiler": "LLVM clang 23.1.4, x86_64-pc-windows-msvc, -std=c++17 -O2 -Wall -Wextra -Werror",
+    "analysis_runtime": {
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "numpy": "2.5.5",
+      "pillow": "13.0.0",
+      "platform": "Windows-11-10.0.26300-SP0"
+    }
+  },
+  "sample_format": "320x240 logical samples; binary fields then RGB565 mask kernel output",
+  "carriers_cycles_per_pixel": {
+    "A": [
+      0.5,
+      0.0
+    ],
+    "B": [
+      0.49,
+      0.01
+    ],
+    "B_alias": [
+      0.51,
+      -0.01
+    ]
+  },
+  "predicted_fundamental_difference_cycles_per_pixel": [
+    -0.01,
+    0.01
+  ],
+  "predicted_beat_wavelength_pixels": 70.71067811865476,
+  "sampled_alias_exact": true,
+  "sampled_alias_pixel_differences": 0,
+  "native_kernel_fast_reference": true,
+  "native_phase_checks": [
+    {
+      "phase_units": "0",
+      "alias_pixel_differences": "0",
+      "reference_fast_equal": "PASS"
+    },
+    {
+      "phase_units": "1",
+      "alias_pixel_differences": "0",
+      "reference_fast_equal": "PASS"
+    },
+    {
+      "phase_units": "2",
+      "alias_pixel_differences": "0",
+      "reference_fast_equal": "PASS"
+    },
+    {
+      "phase_units": "4",
+      "alias_pixel_differences": "0",
+      "reference_fast_equal": "PASS"
+    },
+    {
+      "phase_units": "8",
+      "alias_pixel_differences": "0",
+      "reference_fast_equal": "PASS"
+    },
+    {
+      "phase_units": "16",
+      "alias_pixel_differences": "0",
+      "reference_fast_equal": "PASS"
+    },
+    {
+      "phase_units": "25",
+      "alias_pixel_differences": "0",
+      "reference_fast_equal": "PASS"
+    },
+    {
+      "phase_units": "50",
+      "alias_pixel_differences": "0",
+      "reference_fast_equal": "PASS"
+    }
+  ],
+  "low_band_boolean_spectra": [
+    {
+      "operation": "and",
+      "peak_fx_cycles_per_pixel": 0.009375000000000001,
+      "peak_fy_cycles_per_pixel": -0.008333333333333333,
+      "peak_wavelength_pixels": 79.72366065959035,
+      "peak_bin_x": 3,
+      "peak_bin_y": -2,
+      "peak_amplitude_window_normalized": 0.2796690161352908,
+      "peak_power_fraction_of_selected_band": 0.14618628434256783,
+      "occupancy": 0.24682291666666667
+    },
+    {
+      "operation": "xor",
+      "peak_fx_cycles_per_pixel": 0.009375000000000001,
+      "peak_fy_cycles_per_pixel": -0.008333333333333333,
+      "peak_wavelength_pixels": 79.72366065959035,
+      "peak_bin_x": 3,
+      "peak_bin_y": -2,
+      "peak_amplitude_window_normalized": 0.5593366185346815,
+      "peak_power_fraction_of_selected_band": 0.14655932657301254,
+      "occupancy": 0.49626302083333335
+    },
+    {
+      "operation": "or",
+      "peak_fx_cycles_per_pixel": 0.009375000000000001,
+      "peak_fy_cycles_per_pixel": -0.008333333333333333,
+      "peak_wavelength_pixels": 79.72366065959035,
+      "peak_bin_x": 3,
+      "peak_bin_y": -2,
+      "peak_amplitude_window_normalized": 0.2796676024003339,
+      "peak_power_fraction_of_selected_band": 0.14618733812186077,
+      "occupancy": 0.7430859375
+    },
+    {
+      "operation": "a-not-b",
+      "peak_fx_cycles_per_pixel": 0.009375000000000001,
+      "peak_fy_cycles_per_pixel": -0.008333333333333333,
+      "peak_wavelength_pixels": 79.72366065959035,
+      "peak_bin_x": 3,
+      "peak_bin_y": -2,
+      "peak_amplitude_window_normalized": 0.27966901612786266,
+      "peak_power_fraction_of_selected_band": 0.14618628433441297,
+      "occupancy": 0.25317708333333333
+    }
+  ],
+  "high_band_boolean_peaks": {
+    "and": {
+      "peak_fx_cycles_per_pixel": -0.5,
+      "peak_fy_cycles_per_pixel": 0.0,
+      "peak_wavelength_pixels": 2.0,
+      "peak_bin_x": -160,
+      "peak_bin_y": 0,
+      "peak_amplitude_window_normalized": 0.49008369204089586,
+      "peak_power_fraction_of_selected_band": 0.21330843207543018
+    },
+    "xor": {
+      "peak_fx_cycles_per_pixel": 0.15000000000000002,
+      "peak_fy_cycles_per_pixel": -0.15,
+      "peak_wavelength_pixels": 4.714045207910316,
+      "peak_bin_x": 48,
+      "peak_bin_y": -36,
+      "peak_amplitude_window_normalized": 0.039252156452132266,
+      "peak_power_fraction_of_selected_band": 0.02084657866728731
+    },
+    "or": {
+      "peak_fx_cycles_per_pixel": -0.5,
+      "peak_fy_cycles_per_pixel": 0.0,
+      "peak_wavelength_pixels": 2.0,
+      "peak_bin_x": -160,
+      "peak_bin_y": 0,
+      "peak_amplitude_window_normalized": 0.5100836653186924,
+      "peak_power_fraction_of_selected_band": 0.2221310509886075
+    },
+    "a-not-b": {
+      "peak_fx_cycles_per_pixel": -0.5,
+      "peak_fy_cycles_per_pixel": 0.0,
+      "peak_wavelength_pixels": 2.0,
+      "peak_bin_x": -160,
+      "peak_bin_y": 0,
+      "peak_amplitude_window_normalized": 0.5099163079591039,
+      "peak_power_fraction_of_selected_band": 0.22209415467918284
+    }
+  },
+  "nyquist_demodulation": {
+    "sampled_A": "cos(2\u03c0\u00b70.50x)>0; on the integer lattice, exactly (-1)^x",
+    "sampled_B": "cos(2\u03c0\u00b7(0.49x+0.01y))>0",
+    "xor_result": "binary baseband envelope after Nyquist-carrier cancellation; not continuous coverage",
+    "observed_low_band_peak": {
+      "operation": "xor",
+      "peak_fx_cycles_per_pixel": 0.009375000000000001,
+      "peak_fy_cycles_per_pixel": -0.008333333333333333,
+      "peak_wavelength_pixels": 79.72366065959035,
+      "peak_bin_x": 3,
+      "peak_bin_y": -2,
+      "peak_amplitude_window_normalized": 0.5593366185346815,
+      "peak_power_fraction_of_selected_band": 0.14655932657301254,
+      "occupancy": 0.49626302083333335
+    },
+    "center_triangle_mae_diagnostic_only": 0.14427031250000003
+  },
+  "sub_nyquist_coverage_probe": {
+    "A_cycles_per_pixel": [
+      0.4,
+      0.0
+    ],
+    "B_cycles_per_pixel": [
+      0.39,
+      0.01
+    ],
+    "delta_k_B_minus_A": [
+      -0.01,
+      0.01
+    ],
+    "sampled_XOR_low_band_peak": {
+      "peak_fx_cycles_per_pixel": 0.009375000000000001,
+      "peak_fy_cycles_per_pixel": -0.008333333333333333,
+      "peak_wavelength_pixels": 79.72366065959035,
+      "peak_bin_x": 3,
+      "peak_bin_y": -2,
+      "peak_amplitude_window_normalized": 0.3620096711954252,
+      "peak_power_fraction_of_selected_band": 0.16642819298051495
+    },
+    "sampled_XOR_high_band_peak": {
+      "peak_fx_cycles_per_pixel": 0.209375,
+      "peak_fy_cycles_per_pixel": -0.008333333333333333,
+      "peak_wavelength_pixels": 4.772340920332381,
+      "peak_bin_x": 67,
+      "peak_bin_y": -2,
+      "peak_amplitude_window_normalized": 0.36201040728682055,
+      "peak_power_fraction_of_selected_band": 0.1005176392074889
+    },
+    "coverage_block_pixels": 16,
+    "continuous_carrier_supersample_per_axis": 8,
+    "supersample_threshold": "integer rational phase units modulo 1600; exact zero-crossing false",
+    "sampled_block_mean_mae_vs_triangle_area_mean": 0.025206250000000006,
+    "supersampled_block_mean_mae_vs_triangle_area_mean": 0.005572851562499999,
+    "sampled_vs_supersampled_block_mean_mae": 0.029556477864583333,
+    "interpretation": "host numerical comparison only; continuous-area integration is not an ILI9341 optical model"
+  },
+  "nyquist_block_diagnostic": {
+    "block_size_pixels": 16,
+    "cells": [
+      20,
+      15
+    ],
+    "note": "A Nyquist-aligned integer-sampled XOR is a binary demodulated envelope, so center-sampled triangle coverage is intentionally not treated as its expected output"
+  },
+  "temporal_phase_sequence": [
+    {
+      "phase_units_100th_cycle": 0,
+      "changed_rgb565_pixel_fraction_vs_previous": 0.0,
+      "mean_abs_rgb_channel_delta_0_255": 0.0,
+      "frame_pixel_correlation_vs_previous": 1.0,
+      "unique_rgb_colors": 4196
+    },
+    {
+      "phase_units_100th_cycle": 1,
+      "changed_rgb565_pixel_fraction_vs_previous": 0.019986979166666665,
+      "mean_abs_rgb_channel_delta_0_255": 1.6198524305555555,
+      "frame_pixel_correlation_vs_previous": 0.9799181760595986,
+      "unique_rgb_colors": 4210
+    },
+    {
+      "phase_units_100th_cycle": 2,
+      "changed_rgb565_pixel_fraction_vs_previous": 0.020013020833333332,
+      "mean_abs_rgb_channel_delta_0_255": 1.6234027777777778,
+      "frame_pixel_correlation_vs_previous": 0.9798557221685414,
+      "unique_rgb_colors": 4214
+    },
+    {
+      "phase_units_100th_cycle": 4,
+      "changed_rgb565_pixel_fraction_vs_previous": 0.040052083333333335,
+      "mean_abs_rgb_channel_delta_0_255": 3.2473046875,
+      "frame_pixel_correlation_vs_previous": 0.9596877552810488,
+      "unique_rgb_colors": 4217
+    },
+    {
+      "phase_units_100th_cycle": 8,
+      "changed_rgb565_pixel_fraction_vs_previous": 0.0801953125,
+      "mean_abs_rgb_channel_delta_0_255": 6.505134548611111,
+      "frame_pixel_correlation_vs_previous": 0.9191889295789498,
+      "unique_rgb_colors": 4251
+    },
+    {
+      "phase_units_100th_cycle": 16,
+      "changed_rgb565_pixel_fraction_vs_previous": 0.16041666666666668,
+      "mean_abs_rgb_channel_delta_0_255": 13.003763020833333,
+      "frame_pixel_correlation_vs_previous": 0.8384025174775863,
+      "unique_rgb_colors": 4168
+    },
+    {
+      "phase_units_100th_cycle": 25,
+      "changed_rgb565_pixel_fraction_vs_previous": 0.18046875,
+      "mean_abs_rgb_channel_delta_0_255": 14.616627604166666,
+      "frame_pixel_correlation_vs_previous": 0.8184345707692912,
+      "unique_rgb_colors": 4180
+    },
+    {
+      "phase_units_100th_cycle": 50,
+      "changed_rgb565_pixel_fraction_vs_previous": 0.49885416666666665,
+      "mean_abs_rgb_channel_delta_0_255": 40.36931857638889,
+      "frame_pixel_correlation_vs_previous": 0.5016484357338852,
+      "unique_rgb_colors": 4212
+    }
+  ],
+  "limits": [
+    "Boolean low-frequency structure is a nonlinear beat/alias of sampled fields, not recovered source detail.",
+    "The block coverage image is a host 16x16 box-average visualization, not an ILI9341 output mode.",
+    "RGB565 values are exact software model outputs; optical pixel aperture, panel response, scanout and tearing are not simulated.",
+    "No ESP32 instruction time, SRAM impact, DMA cost or target visual test is measured here."
+  ],
+  "source_sha256": {
+    "research/moire/generate_moire.cpp": "37675e55e36e4659777666f7fddd94f1962fe879f022ed61016f64a018ac03b3",
+    "research/moire/analyze_moire.py": "d210f4fde52e1b942d5f7d21e5403658864afef83cf8c44ea27daa188d0ca487",
+    "src/mask_kernels.cpp": "804059878d048a556d6b25e146d58794df35184bcfbf1b92c417dfb3796c9388",
+    "src/mask_kernels.h": "112c196026ead82633f7d285ffc035d87037874379caca25163036c4870a6da7"
+  },
+  "generated_sha256": {
+    "analog-product.ppm": "f39715352706ac80a5042484136597044ba303ba926c734540a7c9180c1a6dce",
+    "analog-sum.ppm": "43e5ff6306ec4f338eb0690cb8ec3b16121671a73d28934826d533e806d3ac80",
+    "field-a.pgm": "0befcc227588507913f8743d9ea050f4c2c6ca21a09946c08a80f4d30ca2e9cf",
+    "field-b-alias.pgm": "4c6dd84b21d3b34d590a05c726b656e9b93247516744ca1e4b37c03ab170f03d",
+    "field-b.pgm": "4c6dd84b21d3b34d590a05c726b656e9b93247516744ca1e4b37c03ab170f03d",
+    "logic-a-not-b.pgm": "1bbdc63d1b503e3d250142ecc64f3ad86495f1e6fcb426324e946ab5b50bc998",
+    "logic-and.pgm": "078e4f7ea7301db6088a94096ba9ee3f6adfd0bf73cffe4effeea8e33cd1e525",
+    "logic-or.pgm": "66904bed36080e84191737377658355d9b37a0f0fe4309b653e95bd3370629a6",
+    "logic-xor.pgm": "c21159c8e21b483a1602845ad0c05719e78b83b35170870be9593070a9044aef",
+    "mask-phase-sequence.gif": "482fd57e6fe704dafebcd8349d45100ce2e478434f1bb69f8278963e6a2f9bfe",
+    "native-checks.csv": "e4ca63000a00c2579a02dc05d16cecabd6ce79729772c0052cf1f636ffc317be",
+    "native-result.txt": "7f9fd7b1da23681742e7fd91238e96177b32b96cc55e844403ffd3afc828f7c2",
+    "nyquist-xor-block-coverage.png": "81d4518f58cffe9c085934b15ae8858ed6178b2b88812473ba5d49ee553c0013",
+    "overview.png": "598714e2d04417a17249d988245717bd871f6c25015b16e0bba7c8e119a62985",
+    "shader-phase-00.ppm": "7ddb3a1205a8b4687ef69172c4f249566f780a0d538e5c62d7fd567b3dc1158c",
+    "shader-phase-01.ppm": "3368a6e6e73be5fc1d1f27e88c8a87c5b9f7e06009091f27a38bc1ba5c924278",
+    "shader-phase-02.ppm": "ef62a388301898b162fa5e22a35956c5f1cfdfb558eaad52d7da1a22b296a5c4",
+    "shader-phase-04.ppm": "b75c4eae77c494cac8a210881d93f2dd195a6525adb48ae3868c3ceefe757105",
+    "shader-phase-08.ppm": "94e889640a5f73dca61f0eaeceffb89be29a4bbd7074a4175ab49ca87c4c2017",
+    "shader-phase-16.ppm": "84abcac39de1644d231d3b02957a0e4059bc4f13af53d090b696492bd524863f",
+    "shader-phase-25.ppm": "3646918ffed6e1c0ac68a87160789d1e166890288c6303ca87ad294c506444e0",
+    "shader-phase-50.ppm": "338f26362bf6d4402590ebce950a20db4e36c097213e6bbf71554d3532da39f6",
+    "spectrum.csv": "5fcc4e54b51caf618f89bfbbca939bdd122b67cb32ee768e2f9390a29ee868a2",
+    "subnyquist-a.pgm": "e948fd0cc8f8ad8ea730656d1a9c57c75b51b0fa47ef574365f8740fd33460de",
+    "subnyquist-analog-product.ppm": "7e02b0a1ebbe4707287c204b2db5a5f57a267ce4958b1f7bd1bd0e94d96ce5eb",
+    "subnyquist-b.pgm": "1408a79a517cd578fd69eda05bfcfc514e574a063d6c28beafd3ba866415e05e",
+    "subnyquist-sampled-coverage.png": "b9e680486f97a79e8237582a5f1c62cf070ec3a39e3dc8020d5d41958ad6ceac",
+    "subnyquist-supersampled-coverage.png": "c83cdf3843ac70490969f046399b4cd326ea23601425bfc49c51cecc6be05e42",
+    "subnyquist-xor.pgm": "849fba917e2d879f31688febbae5b496df79ca80303c787e7dbd2dd31e3a3a03",
+    "temporal.csv": "51af567818c7106df3cd6329e5c110731e12388dfdf0838ce9ec2daa65e7b8fb"
+  }
+}

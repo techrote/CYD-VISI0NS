@@ -1,0 +1,553 @@
+{
+  "status": "PASS",
+  "current_source_digest": "d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d",
+  "image_count": 11,
+  "captures": [
+    {
+      "capture": "campaign-20261130-165602",
+      "status": "verified",
+      "image": {
+        "source_digest": "f3d7ebbdafefc6ff1c31612ec625483adb671fd46c186c07bc7753d909e59f5a",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\baseline-image\\firmware.bin"
+      },
+      "displayed_frame_samples": 480
+    },
+    {
+      "capture": "composite-o3-rows8-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "e40ff070a4a61e926d62d646dc20c5677406cb383459c3cad9bd3b693ffb6771",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\composite-image\\firmware-o3.bin"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "composite-single-stress180",
+      "status": "verified",
+      "image": {
+        "source_digest": "e40ff070a4a61e926d62d646dc20c5677406cb383459c3cad9bd3b693ffb6771",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\composite-image\\firmware-o3.bin"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "core-control-o3-m2-rows8-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\package\\cyd-lab-o3.zip"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "core-repeat-o3-m3-rows8-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\package\\cyd-lab-o3.zip"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "core-repeat-o3-m3-rows8-r1",
+      "status": "verified",
+      "image": {
+        "source_digest": "d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\package\\cyd-lab-o3.zip"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "endurance-o2-300",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "endurance-o3-1800",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o3.bin"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "final-a-o2-m0-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "final-a-o2-m2-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "final-a-o2-m3-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "final-a-o2-m4-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "final-a-o2-m5-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "final-b-o3-m0-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o3.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "final-b-o3-m2-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o3.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "final-b-o3-m3-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o3.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "final-b-o3-m4-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o3.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "final-b-o3-m5-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o3.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "graphics-core-endurance",
+      "status": "incomplete",
+      "error": null
+    },
+    {
+      "capture": "graphics-core-smoke-o3",
+      "status": "verified",
+      "image": {
+        "source_digest": "d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\package\\cyd-lab-o3.zip"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "iteration1-lcd",
+      "status": "verified",
+      "image": {
+        "source_digest": "17214d8eae3c8be7f4470439266eb27b821a8b3d7570c78d83237a811ed5b4fb",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\iteration1-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "iteration2-smoke-o2",
+      "status": "verified",
+      "image": {
+        "source_digest": "c1af05aaf88c8bd44cbb6f02746c1804ba1cc9f6fbd93e68fb1d3208cd4803bc",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\iteration2-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "lcd-shots-core-binary-argb1555",
+      "status": "verified",
+      "image": {
+        "source_digest": "d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\package\\cyd-lab-o3.zip"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "lcd-shots-core-dual-field",
+      "status": "verified",
+      "image": {
+        "source_digest": "d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\package\\cyd-lab-o3.zip"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "lcd-shots-core-layered-four-layer",
+      "status": "verified",
+      "image": {
+        "source_digest": "d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\package\\cyd-lab-o3.zip"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "lcd-shots-core-mask-1",
+      "status": "verified",
+      "image": {
+        "source_digest": "d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\package\\cyd-lab-o3.zip"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "lcd-shots-core-mask-2",
+      "status": "verified",
+      "image": {
+        "source_digest": "d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\package\\cyd-lab-o3.zip"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "lcd-shots-core-mask-4",
+      "status": "verified",
+      "image": {
+        "source_digest": "d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\package\\cyd-lab-o3.zip"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "lcd-shots-core-mask-8",
+      "status": "verified",
+      "image": {
+        "source_digest": "d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\package\\cyd-lab-o3.zip"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "lcd-shots-core-masked-field",
+      "status": "verified",
+      "image": {
+        "source_digest": "d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\package\\cyd-lab-o3.zip"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "lcd-shots-core-rgb222-half",
+      "status": "verified",
+      "image": {
+        "source_digest": "d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\package\\cyd-lab-o3.zip"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "lcd-shots-core-rgb222-invert",
+      "status": "verified",
+      "image": {
+        "source_digest": "d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\package\\cyd-lab-o3.zip"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "lcd-shots-core-rgba2222-four",
+      "status": "verified",
+      "image": {
+        "source_digest": "d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\package\\cyd-lab-o3.zip"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "optimized-smoke-o2",
+      "status": "verified",
+      "image": {
+        "source_digest": "17214d8eae3c8be7f4470439266eb27b821a8b3d7570c78d83237a811ed5b4fb",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\iteration1-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "prefetch-smoke-o2",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "prefetch-smoke-o3",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o3.bin"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "qualification-final",
+      "status": "verified",
+      "image": {
+        "source_digest": "f3d7ebbdafefc6ff1c31612ec625483adb671fd46c186c07bc7753d909e59f5a",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\baseline-image\\firmware.bin"
+      },
+      "displayed_frame_samples": 480
+    },
+    {
+      "capture": "qualification-post-endurance-o3",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o3.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "qualification-transitions",
+      "status": "verified",
+      "image": {
+        "source_digest": "f3d7ebbdafefc6ff1c31612ec625483adb671fd46c186c07bc7753d909e59f5a",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\baseline-image\\firmware.bin"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "repeat-a-o2-m5-rows8-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "repeat-a-o2-m5-rows8-r1",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "repeat-a-o2-m5-rows8-r2",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "repeat-b-o3-m5-rows8-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o3.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "repeat-b-o3-m5-rows8-r1",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o3.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "repeat-b-o3-m5-rows8-r2",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o3.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "strip-a-o2-m5-rows4-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "sweep-a-o2-m0-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "17214d8eae3c8be7f4470439266eb27b821a8b3d7570c78d83237a811ed5b4fb",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\iteration1-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "sweep-a-o2-m1-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "17214d8eae3c8be7f4470439266eb27b821a8b3d7570c78d83237a811ed5b4fb",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\iteration1-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "sweep-a-o2-m2-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "17214d8eae3c8be7f4470439266eb27b821a8b3d7570c78d83237a811ed5b4fb",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\iteration1-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "sweep-a-o2-m3-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "17214d8eae3c8be7f4470439266eb27b821a8b3d7570c78d83237a811ed5b4fb",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\iteration1-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "sweep-a-o2-m4-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "17214d8eae3c8be7f4470439266eb27b821a8b3d7570c78d83237a811ed5b4fb",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\iteration1-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "sweep-b-o2-m0-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "c1af05aaf88c8bd44cbb6f02746c1804ba1cc9f6fbd93e68fb1d3208cd4803bc",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\iteration2-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "sweep-b-o2-m1-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "c1af05aaf88c8bd44cbb6f02746c1804ba1cc9f6fbd93e68fb1d3208cd4803bc",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\iteration2-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "sweep-b-o2-m2-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "c1af05aaf88c8bd44cbb6f02746c1804ba1cc9f6fbd93e68fb1d3208cd4803bc",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\iteration2-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "sweep-b-o2-m3-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "c1af05aaf88c8bd44cbb6f02746c1804ba1cc9f6fbd93e68fb1d3208cd4803bc",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\iteration2-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "sweep-b-o2-m4-r0",
+      "status": "verified",
+      "image": {
+        "source_digest": "c1af05aaf88c8bd44cbb6f02746c1804ba1cc9f6fbd93e68fb1d3208cd4803bc",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\iteration2-image\\firmware-o2.bin"
+      },
+      "displayed_frame_samples": 960
+    },
+    {
+      "capture": "visual-feedback-o3",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o3.bin"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "worker-transitions-o3",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o3.bin"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "worker-transitions-o3-r1",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o3.bin"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "worker-transitions-o3-r2",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o3.bin"
+      },
+      "displayed_frame_samples": 0
+    },
+    {
+      "capture": "worker-transitions-o3-r3",
+      "status": "verified",
+      "image": {
+        "source_digest": "dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5",
+        "origin": "C:\\cyd-diviner\\CYD-VISI0NS-physical-envelope-001\\experiments\\physical-envelope-001\\evidence\\prefetch-image\\firmware-o3.bin"
+      },
+      "displayed_frame_samples": 0
+    }
+  ],
+  "verified_captures": 60
+}

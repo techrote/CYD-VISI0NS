@@ -1,0 +1,32 @@
+{
+  "port": "COM28",
+  "commands": [
+    "REBOOT",
+    "MODE 5",
+    "ID",
+    "SELFTEST",
+    "VERIFY",
+    "OPT",
+    "SCENES",
+    "MEM",
+    "SELFTEST"
+  ],
+  "firmware_sha256": "53f00cb3f36e22e77bb3b036a7b252eb8509284cef41ca51cd1b8ee08ced7315",
+  "start_unix": 1796060972.6423132,
+  "completed": [
+    "REBOOT",
+    "MODE 5",
+    "ID",
+    "SELFTEST",
+    "VERIFY",
+    "OPT",
+    "SCENES",
+    "MEM",
+    "SELFTEST"
+  ],
+  "status": "complete",
+  "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O2,idf=v4.4.7-dirty",
+  "provenance": "PROVENANCE,source_digest=dfd7a90b5af2de94e8ffb60765a7afe555fdd1c52ebd1753091b6ff1553702a5,sketch_md5=ee5ac3317372df61a5b3ef9581a5a7ac,build=Nov 30 2026 17:33:41",
+  "end_unix": 1796061049.4115207,
+  "serial_rx_sha256": "de46ffcb9e9e2eca7abfa820405501c32440ce1965fda279753168c8e8761de7"
+}

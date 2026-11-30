@@ -1,0 +1,11 @@
+HOST_ONLY optimization=O3 sanitizers=address,undefined
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+PASS AES128 FIPS197 ECB,zero vector,in-place,SP800-38A 4-block CTR,byte chunks
+PASS CTR guards/odd lengths/2048B batches/chunk state/counter carry/key+counter changes
+PASS CPU PRNG published transitions/reseed/guards/LE serialization/odd-call consumption
+HOST_SIZE,xorshift=4,xoshiro=16,aes_key=176,aes_ctr=216,size_t=8
+PRNG_NATIVE_RESULT,PASS,physical=NOTRUN,statistical_quality=NOTASSESSED

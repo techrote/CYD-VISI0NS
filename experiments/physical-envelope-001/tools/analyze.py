@@ -12,7 +12,7 @@ groups = defaultdict(list)
 with (a.capture / 'serial-rx.bin').open(encoding='utf-8', errors='replace') as f:
     for line in f:
         row = line.strip().split(',')
-        if row[0] not in {'KR', 'LCR', 'PRAW', 'FR', 'FRC', 'FRW', 'FRI', 'FRB', 'COR', 'SCR'}: continue
+        if row[0] not in {'KR', 'LCR', 'PRAW', 'FR', 'FRC', 'FRW', 'FRI', 'FRB', 'COR', 'SCR', 'CKR', 'CBR', 'CFR', 'CFC', 'CFW', 'CFI', 'MKR', 'MGR', 'MFR', 'MFC', 'MFU', 'MFW', 'MFI'}: continue
         n = int(row[5])
         values = list(map(int, row[6:]))
         if len(values) != n: raise ValueError('Truncated sample record')

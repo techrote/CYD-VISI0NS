@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "closed_utc": "2026-11-30T20:42:15.868062+00:00",
+  "firmware_source_digest": "d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d",
+  "installed_firmware_sha256": "defa46cb7a1e567a10c057b9b23b79f0ee683f451e1adf880e699b713300bcdd",
+  "verified_complete_captures": 62,
+  "stored_image_catalog_count": 11,
+  "distinct_captured_image_count": 7,
+  "incomplete_accepted_captures": 0,
+  "hardware_state": "last serial acknowledgement OK,STOP,idle; capture closed serial",
+  "host_validation_tests": {
+    "normal": 21,
+    "python_optimized": 21,
+    "logs": [
+      "host-validation-final.log",
+      "host-validation-optimized-final.log"
+    ]
+  },
+  "offline_reproduction": "reproduce-final.log PASS",
+  "host_environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0"
+  },
+  "research_source_sha256": {
+    "research/bitplane_lut_precalc.py": "b8420ac6de7dba2959629fde500315edbe8089403a9168bdbbd43794ed8bd398",
+    "research/moire/analyze_moire.py": "d210f4fde52e1b942d5f7d21e5403658864afef83cf8c44ea27daa188d0ca487",
+    "research/moire/generate_moire.cpp": "37675e55e36e4659777666f7fddd94f1962fe879f022ed61016f64a018ac03b3",
+    "research/prng-candidate/native_check.cpp": "ea90440225c1dbf0cd125ccc11eafd5dfa9bbc8b8c3489609e93b31a85edfa5b",
+    "research/prng-candidate/prng_kernels.cpp": "fcdd74160f1f67ee747d364fe130bf7dfd79f54ec7db4931345fba25f7e11e9b",
+    "research/prng-candidate/prng_kernels.h": "4948a2e63149988323731d072cf5494c60b1d60ff8dabc54842dd0ad31d7f780",
+    "research/prng-candidate/run_native.sh": "31835390b126dfcf77ec02f4db9307fa8fc9a970093928c860fe6b501885dedc"
+  },
+  "research_target_limits": "Moir\u00e9, new LUTs, dithering and crypto PRNG target adoption NOT RUN"
+}

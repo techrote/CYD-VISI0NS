@@ -1,0 +1,69 @@
+{
+  "classification": "native host reference; not LCD GRAM readback or camera image",
+  "pipeline": [
+    "vl::initTables()",
+    "vl::renderFast(frame,0,0,320,240,vl::Scene::Plasma,nullptr,17,false)",
+    "vl::fillMaskPlanes(active_planes,layers,17)",
+    "vl::applyMaskPlanesReference(frame,frame,planes,0,76800,layers)"
+  ],
+  "dimensions": {
+    "width": 320,
+    "height": 240,
+    "format": "rgb565",
+    "raw_byte_order": "little-endian"
+  },
+  "host_allocation_note": "Host renderer uses a full 76800-pixel RGB565 buffer and complete packed mask planes; this is not a firmware memory requirement.",
+  "firmware_source_manifest": "evidence/build-manifest.json",
+  "firmware_source_digest": "d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d",
+  "native_renderer_commit": "6fcfcf1470aae4e7e2391f145627c8aab01de56e",
+  "native_compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "native_build_command": "g++ -std=c++17 -O2 -DVLAB_HOST -Wall -Wextra -Werror -Wno-class-memaccess -fsanitize=address,undefined -fno-omit-frame-pointer src/lab_kernels.cpp src/life_bits.cpp src/mask_kernels.cpp tools/render_mask_preview.cpp -lm -o /tmp/render_mask_preview",
+  "source_sha256": {
+    "src/lab_kernels.cpp": "6501ff13f94fa43716ec8b0968d1713e805e7f8f38bc72a4417df98d9722c049",
+    "src/lab_kernels.h": "815c13e8d09817c7c378d95b09b2dc4767a517fe22e2e0db10f84a2d15d59b52",
+    "src/life_bits.cpp": "e057318b88c77e411371c69c7d0e5dac898d50e0b784a062acfdcf88c437bab4",
+    "src/life_bits.h": "25e1778c95049ddd696418619d3e1f6a7a23dab976000bc6dd70413d4d4ece52",
+    "src/mask_kernels.cpp": "804059878d048a556d6b25e146d58794df35184bcfbf1b92c417dfb3796c9388",
+    "src/mask_kernels.h": "112c196026ead82633f7d285ffc035d87037874379caca25163036c4870a6da7",
+    "tools/render_mask_preview.cpp": "19231c735b838bee9bd4035b26984b4f46e9576651871a626959020db6ffb415",
+    "tools/render_mask_preview.py": "42fde9e12792b93d728aa4e7431609910a9db981798e1efe450a0242223f6d11"
+  },
+  "artifacts": [
+    {
+      "layers": 1,
+      "frame": 17,
+      "rgb565le": "evidence/native-mask-preview-1.rgb565le",
+      "rgb565le_bytes": 153600,
+      "rgb565le_sha256": "764b37021bf6e7e1734342d47518ed4d5e627472f69becafa0d99bf3406b7d61",
+      "png": "evidence/native-mask-preview-1.png",
+      "png_sha256": "039e6f068df0b7d583292b1b686463e59be3c6b6d933f6eac48129cd9ac2644f"
+    },
+    {
+      "layers": 2,
+      "frame": 17,
+      "rgb565le": "evidence/native-mask-preview-2.rgb565le",
+      "rgb565le_bytes": 153600,
+      "rgb565le_sha256": "4f10dd11acfb54cf4d47294ef3baf4f9f2b5236a2d09e93821e7b2f157c7e63e",
+      "png": "evidence/native-mask-preview-2.png",
+      "png_sha256": "286a6473041ff42469cae9b12c5b95f376b440bef9cead9a54c66b742b454f41"
+    },
+    {
+      "layers": 4,
+      "frame": 17,
+      "rgb565le": "evidence/native-mask-preview-4.rgb565le",
+      "rgb565le_bytes": 153600,
+      "rgb565le_sha256": "3b43af6fe3fcfd9878d5cad00df9e31e6cfa98db1c44cd6d65cb5a72313ed60a",
+      "png": "evidence/native-mask-preview-4.png",
+      "png_sha256": "b0f4b6efd07283e83711fbb52e4a4c3ba747b8318a3390c1eaf5ee7c5887fb6c"
+    },
+    {
+      "layers": 8,
+      "frame": 17,
+      "rgb565le": "evidence/native-mask-preview-8.rgb565le",
+      "rgb565le_bytes": 153600,
+      "rgb565le_sha256": "4bb6e87c6369673d5918fff26073c6cb5510efdb7ab173a2c4e610f52b043a08",
+      "png": "evidence/native-mask-preview-8.png",
+      "png_sha256": "7b89fdd429d51e02a10a7fd7b3a17e4c44df35bd567796348e73c4a1da3613de"
+    }
+  ]
+}

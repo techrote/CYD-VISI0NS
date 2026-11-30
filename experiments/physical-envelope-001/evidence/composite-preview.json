@@ -1,0 +1,20 @@
+{
+  "classification": "host simulation; not a CYD photograph",
+  "frame": 17,
+  "scenes": [
+    "Two fields, 50% alpha",
+    "Feathered alpha mask",
+    "Four ordered layers",
+    "ARGB1555 binary alpha",
+    "RGB222: half / solid / black",
+    "RGBA2222: thirds",
+    "RGB222: masked invert"
+  ],
+  "artifact_sha256": "a2bd60ec868aac43d1773231f3cd832911abbc6dee2494b2518a8f1bc70664c6",
+  "source_sha256": {
+    "src/composite_kernels.cpp": "9dc0a42b4b2aca06459693b70b641c7bd28a2d8393f1a4ac9d8b959598fdaad1",
+    "src/composite_kernels.h": "224e95ca9abf0c69988c4de7021ffe4e83ff856d18d6cb534e1afa1a016c05ee",
+    "tools/render_composite_preview.cpp": "6c3c3a3948ed9d1d83e7c231f84b70baa3af924df96802ed53960093745f6627",
+    "tools/render_composite_preview.py": "87956af5c79e62a844e23fd53fd1dd0d8627769b1f5823beddaa9a966bbde61a"
+  }
+}

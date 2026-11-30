@@ -1,0 +1,56 @@
+[
+  {
+    "capture": "evidence/core-repeat-o3-m3-rows8-r0",
+    "serial_rx_sha256": "4683f237e7d897d92783c7445a7345809945d07ca7df6c6c9f0b394909cf11cd",
+    "receipt": {
+      "port": "COM28",
+      "commands": [
+        "REBOOT",
+        "MODE 3",
+        "ROWS 8",
+        "ID",
+        "SELFTEST",
+        "VERIFY",
+        "COMPCHECK",
+        "MASKCHECK",
+        "MEM",
+        "COMPBLEND",
+        "COMPKERNELS",
+        "COMPOSITE",
+        "MASKKERNELS",
+        "MASKFRAMES",
+        "COMPCHECK",
+        "MASKCHECK",
+        "SELFTEST",
+        "MEM"
+      ],
+      "firmware_sha256": "defa46cb7a1e567a10c057b9b23b79f0ee683f451e1adf880e699b713300bcdd",
+      "start_unix": 1796068314.4310834,
+      "completed": [
+        "REBOOT",
+        "MODE 3",
+        "ROWS 8",
+        "ID",
+        "SELFTEST",
+        "VERIFY",
+        "COMPCHECK",
+        "MASKCHECK",
+        "MEM",
+        "COMPBLEND",
+        "COMPKERNELS",
+        "COMPOSITE",
+        "MASKKERNELS",
+        "MASKFRAMES",
+        "COMPCHECK",
+        "MASKCHECK",
+        "SELFTEST",
+        "MEM"
+      ],
+      "status": "complete",
+      "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+      "provenance": "PROVENANCE,source_digest=d136faace0b60c40c7de20b3c447ae7ef69446bde3f3b8c358dac4abe252ed0d,sketch_md5=b228bfee0fa8b5eb89b94a55cf97f9d1,build=Nov 30 2026 19:29:18",
+      "end_unix": 1796069023.0601845,
+      "serial_rx_sha256": "4683f237e7d897d92783c7445a7345809945d07ca7df6c6c9f0b394909cf11cd"
+    }
+  }
+]

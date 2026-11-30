@@ -1,0 +1,69 @@
+{
+  "artifact": "evidence/native-demo.mp4",
+  "artifact_sha256": "131050e537e50993cb7461519486a4054ce99be347d7f1be4804dea3f157cb95",
+  "generated_utc": "2026-11-30T17:52:46.414348+00:00",
+  "provenance": {
+    "classification": "host simulation; not a recording from physical CYD hardware",
+    "git_head": "c7a4e2c1b26a7cbf291f83cd3a5ea3668dbedc13",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "compile_flags": [
+      "-std=c++17",
+      "-O2",
+      "-DVLAB_HOST=1"
+    ],
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "sources": {
+      "tools/render_demo.cpp": "e411c3e741c63ac380c30e04a887f079d6a9e293c86c6ff792f38cd36aa0787d",
+      "tools/render_demo.py": "b3bbd74dc82cce64b598aaaa234218b7606b821f5b21a4e97b6fbb6b07a64514",
+      "src/lab_kernels.cpp": "6501ff13f94fa43716ec8b0968d1713e805e7f8f38bc72a4417df98d9722c049",
+      "src/lab_kernels.h": "815c13e8d09817c7c378d95b09b2dc4767a517fe22e2e0db10f84a2d15d59b52",
+      "src/life_bits.cpp": "e057318b88c77e411371c69c7d0e5dac898d50e0b784a062acfdcf88c437bab4",
+      "src/life_bits.h": "25e1778c95049ddd696418619d3e1f6a7a23dab976000bc6dd70413d4d4ece52"
+    }
+  },
+  "video": {
+    "width": 640,
+    "height": 480,
+    "fps": 30,
+    "frames": 240,
+    "duration_seconds": 8.0,
+    "codec": "h264",
+    "pixel_format": "yuv444p",
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "encoding": "libx264, CRF 18, medium preset; lossy H.264 with 4:4:4 chroma sampling",
+    "raw_producer_format": "RGB24"
+  },
+  "layout": {
+    "top_left": "plasma",
+    "top_right": "interference",
+    "bottom_left": "cellular",
+    "bottom_right": "feedback",
+    "panel_size": "320x240"
+  },
+  "simulation": {
+    "frames_advance_state_before_render": true,
+    "cellular": "packed LSB-first Conway Life using the current fast simulation kernel; four oriented gliders, a blinker, and a toad seeded at frame 0",
+    "feedback": "current feedbackFastStep kernel with deterministic reset seed",
+    "phase_driven_scenes": "plasma and interference use the frame index as phase",
+    "cellular_seed": "0x51a7e123",
+    "feedback_seed": "0x51a7e124"
+  },
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 640,
+        "height": 480,
+        "pix_fmt": "yuv444p",
+        "avg_frame_rate": "30/1",
+        "nb_read_frames": "240"
+      }
+    ],
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "8.000000"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+MASK_CHECK,frame=320x240,bpp=1,bit_order=lsb-first,operations=invert|halfshade|tint|green-xor
+PASS,fill,counts=1|2|4|8,bytes_checked=144000,pattern_oracle=all_words,repeat=exact,motion=changed,guards=ok
+PASS,hand-vectors,invert=edcb,half=090a,blue-tint=0919,green-xor=15d4
+PASS,random-offsets,layers=1|2|4|8,offsets=0..15,lengths=1|3|7|8|9|15|17|31|32|33|257,pixels_checked=26432,guards=ok,aliases=exact
+PASS,full-frame,layers=1,pixels=76800,oracle=exact
+PASS,full-frame,layers=2,pixels=76800,oracle=exact
+PASS,full-frame,layers=4,pixels=76800,oracle=exact
+PASS,full-frame,layers=8,pixels=76800,oracle=exact
+PASS,full-frame-total,pixels_checked=307200
+PASS,all-mask-checks
