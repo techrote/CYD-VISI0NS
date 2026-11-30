@@ -1,0 +1,47 @@
+{
+  "utc": "2026-11-30T16:43:21.072670+00:00",
+  "status": "PASS",
+  "evidence": "actual ESP32 adapter source executed against native RTOS/LCD test doubles",
+  "physical": "NOT-RUN",
+  "not_modeled": [
+    "ESP32 timing",
+    "FreeRTOS scheduler implementation",
+    "SPI DMA registers",
+    "LCD presentation",
+    "physical memory capability",
+    "actual stack consumption"
+  ],
+  "checks": [
+    "single RGB565 byte swap",
+    "invalid dimensions/depth reject",
+    "non-DMA and halfword-aligned buffers reject",
+    "one in-flight buffer enforcement",
+    "worker semaphore/task creation failure recovery",
+    "40 worker lifecycle cycles",
+    "height-one serial fallback",
+    "60 exact frames across scanline and 4/7/8/16-row strips in per-block and continuous-window architectures",
+    "display calls restricted to caller thread",
+    "one address-window setup per continuous-window frame",
+    "continuous-window rejection of gaps, repeated rows and partial-width bands"
+  ],
+  "sanitizers": {
+    "address+undefined": "PASS with ASAN_OPTIONS=detect_leaks=0",
+    "thread": "PASS"
+  },
+  "source_sha256": {
+    "src/display/esp32.cpp": "bc64f33cb2e5a488c431dc50fd77731a5402ffcbc89a8eb1d06ee3bfafd25ed5",
+    "src/display/pipeline.cpp": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb",
+    "include/visions/display/esp32.h": "d13772eb09832f10d834667fbc34c2a3ec403945b6b4180acef0bfe5818d81c0",
+    "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
+    "include/visions/scene.h": "f92a5d7c540eb096e9d6a6f6b989401794422cd4ceebfd032c1fff54f880afed",
+    "tests/display/test_esp32_adapter.cpp": "5dcab5e3c8b77acfe3a2f7e26f321c14da763cc2299febf70906726202b8d171",
+    "tests/display/esp32_mock/LovyanGFX.hpp": "2e2973771174989822177bcaf1d0e37faca00907b835a08c0ebc6bdee7f228fa",
+    "tests/display/esp32_mock/esp_timer.h": "f8cdb80a5667a12bfe8a1be27ce97e4c1ff297c1eba4219668150cb2a6c000c6",
+    "tests/display/esp32_mock/freertos/FreeRTOS.h": "8f0fc4eb236577521ac0a65c9789025249f397dc3c7d7ae8c7d9d971e4a321d1",
+    "tests/display/esp32_mock/freertos/semphr.h": "5d61a5d7f726b21092520b86ef1786446e7a0a15a67ea3eec0959728ee787008",
+    "tests/display/esp32_mock/freertos/task.h": "b7c6c0420d7da569ecdb4371f6e2c11e5cd3a923095d28e320b97a95ce67e09c",
+    "tests/display/esp32_mock/freertos_mock.cpp": "81955d1eaed5653e99a6e864c564e4cc16fcc829e95ed2610d8918fa9d2f3818",
+    "tests/display/esp32_mock/mock_control.h": "3fd92fad9ce786fd7b10c56ea5a8c7ec52fbffa9114cb22d6e03ecb1a233836b"
+  },
+  "byte_swap": "Portable uint16_t shift expression; same target-source test can compile on the Windows native host."
+}

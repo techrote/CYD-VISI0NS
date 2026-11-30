@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Package build outputs with source, dependency and checksum receipts."""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+def digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def git(*args: str) -> str:
+    return subprocess.check_output(["git", "-C", str(ROOT), *args], text=True).strip()
+
+def manifest_for(folder: Path) -> dict:
+    return {p.relative_to(folder).as_posix(): {"sha256": digest(p), "bytes": p.stat().st_size}
+            for p in sorted(folder.rglob("*")) if p.is_file() and p.name != "manifest.json"}
+
+def verify(folder: Path, manifest: dict) -> None:
+    for name, record in manifest["files"].items():
+        path = (folder / name).resolve()
+        if not path.is_relative_to(folder.resolve()) or not path.is_file():
+            raise ValueError(f"Missing or invalid package path: {name}")
+        if digest(path) != record["sha256"] or path.stat().st_size != record["bytes"]:
+            raise ValueError(f"Package mismatch: {name}")
+
+def elf_report(path: Path) -> dict:
+    from elftools.elf.elffile import ELFFile
+    with path.open("rb") as stream:
+        elf = ELFFile(stream)
+        sections = {s.name: int(s["sh_size"]) for s in elf.iter_sections() if s["sh_flags"] & 2 and s["sh_size"]}
+    return {"allocated_sections": sections,
+            "static_dram_bytes": sum(sections.get(n, 0) for n in (".dram0.data", ".dram0.bss", ".noinit")),
+            "dynamic_heap": "Runtime arena, DMA strips, driver and task allocations are additional; physical NOT-RUN."}
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--native", type=Path)
+    parser.add_argument("--firmware", type=Path)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--allow-dirty", action="store_true")
+    args = parser.parse_args()
+    if not args.native and not args.firmware: parser.error("At least one build output is required")
+    dirty = bool(git("status", "--porcelain", "--untracked-files=normal"))
+    if dirty and not args.allow_dirty:
+        raise SystemExit("Commit source before packaging, or use --allow-dirty for an explicitly unqualified local package")
+    out = args.out.resolve()
+    if out.exists() and any(out.iterdir()): raise SystemExit("Output directory must be empty to prevent stale files")
+    out.mkdir(parents=True, exist_ok=True)
+    sha = git("rev-parse", "HEAD")
+    for name in ("README.md", "platformio.ini", "partitions.csv", "LICENSE_STATUS.md", "THIRD_PARTY_NOTICES.md"):
+        if (ROOT / name).is_file(): shutil.copy2(ROOT / name, out / name)
+    shutil.copytree(ROOT / "docs", out / "docs", ignore=shutil.ignore_patterns("gallery", "*.png", "*.gif"))
+    shutil.copytree(ROOT / "third_party" / "notices", out / "third_party" / "notices")
+    tools = out / "tools"
+    tools.mkdir()
+    for name in ("evaluate.py", "analyse_capture.py", "requirements-evaluator.txt"):
+        path = ROOT / "tools" / name
+        if path.exists(): shutil.copy2(path, tools / name)
+    if args.native:
+        shutil.copy2(args.native, out / args.native.name)
+        (out / "Open-Visions.cmd").write_text('@echo off\r\ncd /d "%~dp0"\r\n"visions.exe" window\r\nif errorlevel 1 pause\r\n', encoding="ascii")
+    resources = None
+    if args.firmware:
+        firmware = out / "firmware"
+        firmware.mkdir()
+        for name in ("firmware.bin", "firmware.elf", "partitions.bin", "bootloader.bin"):
+            path = args.firmware / name
+            if not path.is_file(): raise SystemExit(f"Required build output missing: {path}")
+            shutil.copy2(path, firmware / name)
+        resources = elf_report(args.firmware / "firmware.elf")
+        (out / "resource-report.json").write_text(json.dumps(resources, indent=2) + "\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(ROOT), "archive", "--format=zip", "--output", str(out / "source.zip"), "HEAD"], check=True)
+    manifest = {
+        "schema": 1, "product": "CYD-VISI0NS", "mission": "VISIONS-FOUNDATION-001",
+        "source_commit": sha, "source_dirty": dirty, "source_archive_matches_worktree": not dirty,
+        "disposition": "DRAFT/HOLD", "physical_qualification": "NOT-RUN", "owner_visual_acceptance": "PENDING",
+        "hardware": {"board": "ESP32-2432S028R", "chip": "classic dual-core ESP32", "width": 320, "height": 240,
+                     "panel": "ILI9341", "rotation": 5, "lcd_spi_hz": 40000000, "cpu_mhz": 240,
+                     "flash_hz": 40000000, "flash_bytes": 4194304, "requires_psram": False,
+                     "application_offset": 65536, "application_capacity": 3145728},
+        "dependencies": {"platformio": "6.1.18", "espressif32": "7.1.3", "arduino_framework": "4.20017.260907+sha.dcc1105b",
+                         "xtensa_gcc": "8.4.0+2021r2-patch5", "esptool_package": "2.41100.260830",
+                         "LovyanGFX": "1.2.32", "XPT2046_Touchscreen": "d57f64c8b5f2bc5b8d10d121550806eeff7b06d9"},
+        "resources": resources, "files": manifest_for(out)}
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    verify(out, manifest)
+    print(json.dumps({"package": str(out), "source": sha, "files": len(manifest["files"]), "source_dirty": dirty}))
+
+if __name__ == "__main__": main()

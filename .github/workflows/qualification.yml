@@ -1,0 +1,89 @@
+name: Foundation qualification
+on:
+  push:
+    branches: [main, 'mission/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: visions-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PLATFORMIO_SETTING_ENABLE_TELEMETRY: 'no'
+jobs:
+  native:
+    name: Native correctness and sanitizers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install cmake==3.31.6 ninja==1.11.1.4 Pillow==11.1.0
+      - run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DVISIONS_SANITIZERS=ON
+      - run: cmake --build build --parallel 4
+      - run: ctest --test-dir build --output-on-failure
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+      - run: python -m unittest discover -s tests/tools -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-qualification-${{ github.sha }}
+          path: build/Testing/Temporary/LastTest.log
+  gallery:
+    name: Visual gallery and host benchmarks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install cmake==3.31.6 ninja==1.11.1.4 Pillow==11.1.0
+      - run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --parallel 4
+      - run: python tools/gallery.py --exe build/visions --out artifacts/gallery
+      - run: build/visions benchmark --samples 120 --warmup 30 --out artifacts/host-benchmark.csv > artifacts/host-benchmark.json
+      - run: build/display_benchmark > artifacts/display-host.csv
+      - run: build/display_benchmark --model > artifacts/display-model.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-gallery-${{ github.sha }}
+          path: artifacts/
+  windows:
+    name: Windows native evaluator
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: cmake -S . -B build -A x64 -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+      - run: cmake --build build --config Release --parallel 4
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - run: python tools/package.py --native build/Release/visions.exe --out artifacts/windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-evaluator-${{ github.sha }}
+          path: artifacts/windows/
+  cyd:
+    name: Classic ESP32 CYD firmware
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install platformio==6.1.18
+      - run: python -m platformio run -e cyd -j 2
+      - run: python tools/package.py --firmware .pio/build/cyd --out artifacts/cyd
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cyd-firmware-${{ github.sha }}
+          path: artifacts/cyd/

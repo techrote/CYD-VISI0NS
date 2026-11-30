@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Render real engine pixels into a review gallery; no synthetic scene imagery."""
+from __future__ import annotations
+import argparse
+import hashlib
+import html
+import json
+import shutil
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+PALETTES = {"ashfire": 1, "flowfield": 2, "attractor": 3, "organism": 7,
+            "morphogen": 4, "excitable": 5, "voxel": 2, "glyphfall": 7,
+            "spectral": 5, "fractal": 0, "kaleido": 3}
+
+def invoke(exe: Path, *args: object) -> dict:
+    p = subprocess.run([str(exe), *map(str, args)], check=True, capture_output=True, text=True)
+    return json.loads(p.stdout)
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--exe", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--steps", type=int, default=240)
+    parser.add_argument("--no-animation", action="store_true")
+    args = parser.parse_args()
+    exe, out = args.exe.resolve(), args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    catalog = invoke(exe, "list")
+    scenes = catalog["scenes"]
+    def render(task: tuple[dict, int]) -> dict:
+        scene, preset = task
+        name = f'{scene["id"]}-{preset}'
+        ppm = out / f"{name}.ppm"
+        steps = max(args.steps, 600) if scene["id"] in ("morphogen", "organism") else args.steps
+        receipt = invoke(exe, "render", "--scene", scene["id"], "--preset", preset,
+                         "--palette", PALETTES.get(scene["id"], 0), "--frames", steps,
+                         "--seed", scene["seed"], "--out", ppm)
+        image = Image.open(ppm).convert("RGB")
+        png = out / f"{name}.png"
+        image.save(png)
+        ppm.unlink()
+        receipt.update(file=png.name, png_sha256=hashlib.sha256(png.read_bytes()).hexdigest())
+        return receipt
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        receipts = list(pool.map(render, [(s, p) for s in scenes for p in range(3)]))
+    animations = []
+    if not args.no_animation:
+        for scene in scenes:
+            folder = out / ("_frames_" + scene["id"])
+            steps = max(args.steps, 600) if scene["id"] in ("morphogen", "organism") else args.steps
+            invoke(exe, "sequence", "--scene", scene["id"], "--palette", PALETTES.get(scene["id"], 0),
+                   "--seed", scene["seed"], "--frames", 36, "--stride", 4, "--warmup", steps, "--out", folder)
+            frames = [Image.open(f).convert("RGB") for f in sorted(folder.glob("*.ppm"))]
+            path = out / f'{scene["id"]}.gif'
+            frames[0].save(path, save_all=True, append_images=frames[1:], duration=67, loop=0, optimize=False)
+            animations.append({"scene": scene["id"], "file": path.name, "frames": len(frames),
+                               "simulation_stride": 4, "display_duration_ms": 67,
+                               "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+            shutil.rmtree(folder)
+    # Pixel-exact screenshots, enlarged only in the contact sheet for readability.
+    columns, tile_w, tile_h, margin = 4, 320, 288, 20
+    rows = (len(scenes) + columns - 1) // columns
+    sheet = Image.new("RGB", (margin + columns*(tile_w+margin), 112 + rows*(tile_h+margin)), "#080d17")
+    draw = ImageDraw.Draw(sheet)
+    try:
+        font = ImageFont.truetype("DejaVuSans.ttf", 16)
+        small = ImageFont.truetype("DejaVuSans.ttf", 12)
+        title = ImageFont.truetype("DejaVuSans.ttf", 34)
+    except OSError:
+        font = small = title = ImageFont.load_default()
+    draw.text((margin, 20), "CYD-VISI0NS", fill="#a5f2d5", font=title)
+    draw.text((margin, 66), "CLASSIC ESP32  /  320 x 240  /  NATIVE RGB565 PREVIEWS  /  PHYSICAL EVALUATION PENDING", fill="#92a9bb", font=small)
+    for index, scene in enumerate(scenes):
+        x = margin + (index % columns)*(tile_w+margin)
+        y = 102 + (index // columns)*(tile_h+margin)
+        sheet.paste(Image.open(out / f'{scene["id"]}-0.png'), (x, y))
+        draw.text((x, y+247), scene["name"], fill="#e5f2f5", font=font)
+        draw.text((x, y+269), scene["family"], fill="#88a0b4", font=small)
+    sheet.save(out / "contact-sheet.png")
+    manifest = {"schema": 1, "evidence": "native-host-rendering", "source": catalog["source"],
+                "physical_qualification": "NOT-RUN", "scenes": scenes, "frames": receipts, "animations": animations}
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    cards = []
+    for s in scenes:
+        ident = html.escape(s["id"])
+        variants = "".join(f'<figure><img loading="lazy" src="{ident}-{p}.png" alt="{html.escape(s["presets"][p])}"><figcaption>{html.escape(s["presets"][p])}</figcaption></figure>' for p in range(3))
+        moving = f'<img loading="lazy" class="motion" src="{ident}.gif" alt="{ident} motion preview">' if not args.no_animation else ""
+        cards.append(f'<section id="{ident}"><h2>{html.escape(s["name"])}</h2><p>{html.escape(s["family"])} · {s["arena_budget"]:,} byte arena budget · seed {s["seed"]}</p><div class="variants">{variants}{moving}</div><p>Controls: {html.escape(s["param_x"])} / {html.escape(s["param_y"])}</p></section>')
+    document = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CYD-VISI0NS gallery</title><style>body{margin:0;background:#080d17;color:#e5f2f5;font:16px system-ui;line-height:1.6}main{max-width:1420px;margin:auto;padding:32px}h1{font-size:clamp(36px,6vw,72px);letter-spacing:-.04em;color:#a5f2d5;margin-bottom:0}h2{margin:0}p{color:#9cb1c4}.intro{max-width:880px}section{padding:26px 0;border-top:1px solid #203044}.variants{display:flex;gap:16px;flex-wrap:wrap}figure{margin:0}img{width:320px;max-width:100%;height:auto;image-rendering:pixelated;border-radius:4px}figcaption{font-size:13px;color:#b8c9d6}a{color:#a5f2d5}.motion{border:1px solid #477b70}</style><main><h1>CYD-VISI0NS</h1><p class="intro">Sixteen small worlds for a 320 × 240 screen. These are deterministic images from the actual portable C++ renderer. Animation timing is a native preview; classic ESP32 performance and physical display quality await owner evaluation.</p><p><a href="contact-sheet.png">Contact sheet</a> · <a href="manifest.json">Exact seeds, hashes and resource receipts</a></p>' + ''.join(cards) + '</main></html>'
+    (out / "index.html").write_text(document, encoding="utf-8")
+    print(json.dumps({"gallery": str(out), "scenes": len(scenes), "presets": len(receipts), "animations": len(animations)}))
+
+if __name__ == "__main__":
+    main()

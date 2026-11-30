@@ -38,4 +38,37 @@ No mandatory dependency on these repositories is intended. Inspect licensing and
 
 ## Status
 
-Programme initialization only. Firmware, build qualification, performance and visual acceptance are not yet established in this repository. New implementation candidates remain Draft/HOLD until appropriate CI and owner evaluation. No automatic flashing or hardware configuration changes.
+VISIONS-FOUNDATION-001 implements a standalone graphical instrument with **16 independent specimens and 48 presets**, eight palettes, fullscreen interaction, a native Windows preview and deterministic headless rendering. The same portable C++ scene code builds for the classic CYD. The implementation remains **Draft/HOLD** pending owner physical evaluation; native execution and successful compilation do not establish physical display quality or frame rate.
+
+## Run and evaluate
+
+- [Windows and physical CYD evaluation](docs/PHYSICAL-EVALUATION.md): preview, controls, explicit application installation, finite capture plans and analysis.
+- [Architecture and resource admission](docs/ARCHITECTURE.md): one active scene, independent representations, immutable rendering and simulation/presentation clocks.
+- [Specimen catalogue](docs/SPECIMENS.md), [mathematical kernels](docs/KERNELS.md) and [competing display paths](docs/DISPLAY.md).
+- [Source and dependency provenance](docs/PROVENANCE.md) and [license status](LICENSE_STATUS.md).
+- [CI artifacts](https://github.com/techrote/CYD-VISI0NS/actions/workflows/qualification.yml): Windows executable, firmware images, source archive, gallery and timing receipts.
+
+The opening collection covers PLASMA, INTERFERENCE, WARP, SPECTRAL, FRACTAL, GATE, ASHFIRE, KALEIDO, GLYPHFALL, ATTRACTOR, FLOWFIELD, MORPHOGEN, EXCITABLE, ORGANISM, FEEDBACK and VOXEL. Their state ranges from direct mathematical generation to packed cellular grids, particles, colour-preserving history and heightfield projection. These are distinct algorithms rather than palette variants.
+
+### Native build
+
+```sh
+python -m pip install cmake==3.31.6 ninja==1.11.1.4 Pillow==11.1.0
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel 4
+ctest --test-dir build --output-on-failure
+build/visions list
+build/visions render --scene gate --preset 0 --frames 240 --out gate.ppm
+python tools/gallery.py --exe build/visions --out artifacts/gallery
+```
+
+On Windows use the packaged `Open-Visions.cmd`, or build with Visual Studio 2022 and run `build/Release/visions.exe window`. Left/right selects scenes, **P** changes preset, **C** changes palette, **Space** pauses, **R** resets, **H** toggles controls, and dragging changes the scene's two named parameters. The console renderer works on Linux, macOS and Windows; the dependency-free interactive window currently uses Win32 GDI.
+
+### Classic CYD build
+
+```sh
+python -m pip install platformio==6.1.18
+PLATFORMIO_SETTING_ENABLE_TELEMETRY=no python -m platformio run -e cyd -j 2
+```
+
+PowerShell uses `$env:PLATFORMIO_SETTING_ENABLE_TELEMETRY = 'no'` before `python -m platformio run -e cyd -j 2`. PlatformIO, framework, toolchain and display/touch dependencies are pinned in `platformio.ini`. Building creates images; it does not flash a device.
