@@ -32,3 +32,6 @@ Persistent masks intentionally measure a frozen-mask lower bound while the subst
 CI builds isolated O2/O3 oil firmware and runs the native oracle/parser tests. Physical FPS, optical appearance, motion quality and owner acceptance remain HOLD until captured on the target CYD. GRAM equality is controller-memory evidence, not camera/scanout evidence.
 
 Current motion is deliberately simple phase evolution; it must not be described as fluid advection. Future work should measure per-plane occupancy, overlap and inter-frame churn before introducing more deforming flow fields.
+
+
+Review-closeout invariant: `SNAP oil` must dispatch to `renderOilFrame`, `DEMO oil` must allocate/render before acknowledgement, and STOP must release oil planes. These control-flow conditions are part of OILSLICK acceptance, not merely documentation.
