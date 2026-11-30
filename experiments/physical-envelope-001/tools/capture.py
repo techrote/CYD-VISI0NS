@@ -355,7 +355,7 @@ def main():
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--commands', nargs='+', default=['ID', 'SELFTEST', 'MEM'])
     p.add_argument('--timeout', type=float, default=1800)
-    p.add_argument('--firmware', type=Path, default=ROOT / '.pio/build/cyd-lab-o2/firmware.bin')
+    p.add_argument('--firmware', type=Path, default=ROOT / '.pio/build/cyd-oil-o2/firmware.bin')
     p.add_argument('--profile', choices=['O2','O3'], default='O2')
     a = p.parse_args()
     a.output.mkdir(parents=True, exist_ok=False)
