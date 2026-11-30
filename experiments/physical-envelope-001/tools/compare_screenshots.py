@@ -17,7 +17,10 @@ for i,effect in enumerate(EFFECTS):
     png=a.directory/(effect+'.png')
     if hashlib.sha256(actual).hexdigest()!=metadata['rgb565le_sha256'] or hashlib.sha256(png.read_bytes()).hexdigest()!=metadata['png_sha256']:
         raise ValueError('Changed LCD artifact: '+effect)
-    if effect.startswith('mask-'):
+    if effect=='oil':
+        reference=ROOT/'evidence/preview-oil-4.rgb565le'
+        expected=reference.read_bytes()
+    elif effect.startswith('mask-'):
         reference=ROOT/f'evidence/native-mask-preview-{effect.split("-")[1]}.rgb565le'
         expected=reference.read_bytes()
     else:
