@@ -1,0 +1,281 @@
+
+.pio\build\cyd-lab-o2\src\life_bits.cpp.o:     file format elf32-xtensa-le
+
+
+Disassembly of section .text._ZN2vl12lifeBitsStepEPKhPhii:
+
+00000000 <vl::lifeBitsStep(unsigned char const*, unsigned char*, int, int)>:
+   0:	00e136        	entry	a1, 112
+   3:	070c      	movi.n	a7, 0
+   5:	160c      	movi.n	a6, 1
+   7:	078d      	mov.n	a8, a7
+   9:	838620        	moveqz	a8, a6, a2
+   c:	f129      	s32i.n	a2, a1, 60
+   e:	072d      	mov.n	a2, a7
+  10:	832630        	moveqz	a2, a6, a3
+  13:	202820        	or	a2, a8, a2
+  16:	e159      	s32i.n	a5, a1, 56
+  18:	021277        	beq	a2, a7, 1e <vl::lifeBitsStep(unsigned char const*, unsigned char*, int, int)+0x1e>
+  1b:	00a4c6        	j	2b2 <vl::lifeBitsStep(unsigned char const*, unsigned char*, int, int)+0x2b2>
+  1e:	f188      	l32i.n	a8, a1, 60
+  20:	e198      	l32i.n	a9, a1, 56
+  22:	c07830        	sub	a7, a8, a3
+  25:	540b      	addi.n	a5, a4, -1
+  27:	e1d8      	l32i.n	a13, a1, 56
+  29:	990b      	addi.n	a9, a9, -1
+  2b:	936270        	movnez	a6, a2, a7
+  2e:	205450        	or	a5, a4, a5
+  31:	067d      	mov.n	a7, a6
+  33:	055f50        	extui	a5, a5, 31, 1
+  36:	206d90        	or	a6, a13, a9
+  39:	207750        	or	a7, a7, a5
+  3c:	055f60        	extui	a5, a6, 31, 1
+  3f:	136192        	s32i	a9, a1, 76
+  42:	205570        	or	a5, a5, a7
+  45:	003516        	beqz	a5, 4c <vl::lifeBitsStep(unsigned char const*, unsigned char*, int, int)+0x4c>
+  48:	f01d      	retw.n
+  4a:	00          	.byte 00
+  4b:	00          	.byte 00
+  4c:	445040        	extui	a5, a4, 0, 5
+  4f:	ff5556        	bnez	a5, 48 <vl::lifeBitsStep(unsigned char const*, unsigned char*, int, int)+0x48>
+  52:	415340        	srli	a5, a4, 3
+  55:	106152        	s32i	a5, a1, 64
+  58:	a25d50        	muluh	a5, a13, a5
+  5b:	fe9556        	bnez	a5, 48 <vl::lifeBitsStep(unsigned char const*, unsigned char*, int, int)+0x48>
+  5e:	414540        	srli	a4, a4, 5
+  61:	9189      	s32i.n	a8, a1, 36
+  63:	060c      	movi.n	a6, 0
+  65:	840b      	addi.n	a8, a4, -1
+  67:	b149      	s32i.n	a4, a1, 44
+  69:	116132        	s32i	a3, a1, 68
+  6c:	d169      	s32i.n	a6, a1, 52
+  6e:	c189      	s32i.n	a8, a1, 48
+  70:	d158      	l32i.n	a5, a1, 52
+  72:	132162        	l32i	a6, a1, 76
+  75:	250b      	addi.n	a2, a5, -1
+  77:	102182        	l32i	a8, a1, 64
+  7a:	832650        	moveqz	a2, a6, a5
+  7d:	822280        	mull	a2, a2, a8
+  80:	f198      	l32i.n	a9, a1, 60
+  82:	551b      	addi.n	a5, a5, 1
+  84:	292a      	add.n	a2, a9, a2
+  86:	e1d8      	l32i.n	a13, a1, 56
+  88:	d159      	s32i.n	a5, a1, 52
+  8a:	3129      	s32i.n	a2, a1, 12
+  8c:	0295d7        	bne	a5, a13, 92 <vl::lifeBitsStep(unsigned char const*, unsigned char*, int, int)+0x92>
+  8f:	0088c6        	j	2b6 <vl::lifeBitsStep(unsigned char const*, unsigned char*, int, int)+0x2b6>
+  92:	9128      	l32i.n	a2, a1, 36
+  94:	b138      	l32i.n	a3, a1, 44
+  96:	282a      	add.n	a2, a8, a2
+  98:	126122        	s32i	a2, a1, 72
+  9b:	a129      	s32i.n	a2, a1, 40
+  9d:	1f3316        	beqz	a3, 294 <vl::lifeBitsStep(unsigned char const*, unsigned char*, int, int)+0x294>
+  a0:	b148      	l32i.n	a4, a1, 44
+  a2:	a1e8      	l32i.n	a14, a1, 40
+  a4:	9168      	l32i.n	a6, a1, 36
+  a6:	120c      	movi.n	a2, 1
+  a8:	0b0c      	movi.n	a11, 0
+  aa:	834240        	moveqz	a4, a2, a4
+  ad:	21b9      	s32i.n	a11, a1, 8
+  af:	3158      	l32i.n	a5, a1, 12
+  b1:	1121c2        	l32i	a12, a1, 68
+  b4:	4149      	s32i.n	a4, a1, 16
+  b6:	0e9d      	mov.n	a9, a14
+  b8:	06bd      	mov.n	a11, a6
+  ba:	0055c6        	j	215 <vl::lifeBitsStep(unsigned char const*, unsigned char*, int, int)+0x215>
+  bd:	894b      	addi.n	a8, a9, 4
+  bf:	db4b      	addi.n	a13, a11, 4
+  c1:	554b      	addi.n	a5, a5, 4
+  c3:	6189      	s32i.n	a8, a1, 24
+  c5:	51d9      	s32i.n	a13, a1, 20
+  c7:	7159      	s32i.n	a5, a1, 28
+  c9:	8189      	s32i.n	a8, a1, 32
+  cb:	0dfd      	mov.n	a15, a13
+  cd:	05ad      	mov.n	a10, a5
+  cf:	010b82        	l8ui	a8, a11, 1
+  d2:	020b62        	l8ui	a6, a11, 2
+  d5:	000be2        	l8ui	a14, a11, 0
+  d8:	030b52        	l8ui	a5, a11, 3
+  db:	118880        	slli	a8, a8, 8
+  de:	116600        	slli	a6, a6, 16
+  e1:	0109b2        	l8ui	a11, a9, 1
+  e4:	020932        	l8ui	a3, a9, 2
+  e7:	206860        	or	a6, a8, a6
+  ea:	91d8      	l32i.n	a13, a1, 36
+  ec:	2066e0        	or	a6, a6, a14
+  ef:	015580        	slli	a5, a5, 24
+  f2:	000aa2        	l8ui	a10, a10, 0
+  f5:	205650        	or	a5, a6, a5
+  f8:	8d7a      	add.n	a8, a13, a7
+  fa:	11bb80        	slli	a11, a11, 8
+  fd:	0009d2        	l8ui	a13, a9, 0
+ 100:	a168      	l32i.n	a6, a1, 40
+ 102:	030992        	l8ui	a9, a9, 3
+ 105:	113300        	slli	a3, a3, 16
+ 108:	000882        	l8ui	a8, a8, 0
+ 10b:	11e4f0        	slli	a14, a4, 1
+ 10e:	203b30        	or	a3, a11, a3
+ 111:	052f20        	extui	a2, a2, 31, 1
+ 114:	000ff2        	l8ui	a15, a15, 0
+ 117:	202e20        	or	a2, a14, a2
+ 11a:	41b140        	srli	a11, a4, 1
+ 11d:	767a      	add.n	a7, a6, a7
+ 11f:	2033d0        	or	a3, a3, a13
+ 122:	019980        	slli	a9, a9, 24
+ 125:	01aa10        	slli	a10, a10, 31
+ 128:	000762        	l8ui	a6, a7, 0
+ 12b:	203390        	or	a3, a3, a9
+ 12e:	307240        	xor	a7, a2, a4
+ 131:	20aab0        	or	a10, a10, a11
+ 134:	11d5f0        	slli	a13, a5, 1
+ 137:	8198      	l32i.n	a9, a1, 32
+ 139:	418780        	srli	a8, a8, 7
+ 13c:	30ba70        	xor	a11, a10, a7
+ 13f:	102240        	and	a2, a2, a4
+ 142:	2088d0        	or	a8, a8, a13
+ 145:	104a70        	and	a4, a10, a7
+ 148:	01ff10        	slli	a15, a15, 31
+ 14b:	41a150        	srli	a10, a5, 1
+ 14e:	0009e2        	l8ui	a14, a9, 0
+ 151:	20ffa0        	or	a15, a15, a10
+ 154:	1098b0        	and	a9, a8, a11
+ 157:	307420        	xor	a7, a4, a2
+ 15a:	3088b0        	xor	a8, a8, a11
+ 15d:	11d3f0        	slli	a13, a3, 1
+ 160:	416760        	srli	a6, a6, 7
+ 163:	102420        	and	a2, a4, a2
+ 166:	104970        	and	a4, a9, a7
+ 169:	307970        	xor	a7, a9, a7
+ 16c:	109f80        	and	a9, a15, a8
+ 16f:	308f80        	xor	a8, a15, a8
+ 172:	20f6d0        	or	a15, a6, a13
+ 175:	10a970        	and	a10, a9, a7
+ 178:	30d420        	xor	a13, a4, a2
+ 17b:	307970        	xor	a7, a9, a7
+ 17e:	10bf80        	and	a11, a15, a8
+ 181:	416130        	srli	a6, a3, 1
+ 184:	30ff80        	xor	a15, a15, a8
+ 187:	01ee10        	slli	a14, a14, 31
+ 18a:	309ad0        	xor	a9, a10, a13
+ 18d:	108b70        	and	a8, a11, a7
+ 190:	20ee60        	or	a14, a14, a6
+ 193:	30bb70        	xor	a11, a11, a7
+ 196:	102420        	and	a2, a4, a2
+ 199:	107f30        	and	a7, a15, a3
+ 19c:	10dad0        	and	a13, a10, a13
+ 19f:	303f30        	xor	a3, a15, a3
+ 1a2:	30a890        	xor	a10, a8, a9
+ 1a5:	10f7b0        	and	a15, a7, a11
+ 1a8:	108890        	and	a8, a8, a9
+ 1ab:	3077b0        	xor	a7, a7, a11
+ 1ae:	30dd20        	xor	a13, a13, a2
+ 1b1:	10be30        	and	a11, a14, a3
+ 1b4:	f27c      	movi.n	a2, -1
+ 1b6:	30ee30        	xor	a14, a14, a3
+ 1b9:	104b70        	and	a4, a11, a7
+ 1bc:	303fa0        	xor	a3, a15, a10
+ 1bf:	30bb70        	xor	a11, a11, a7
+ 1c2:	3062e0        	xor	a6, a2, a14
+ 1c5:	30dd80        	xor	a13, a13, a8
+ 1c8:	10ffa0        	and	a15, a15, a10
+ 1cb:	108430        	and	a8, a4, a3
+ 1ce:	1066b0        	and	a6, a6, a11
+ 1d1:	30ddf0        	xor	a13, a13, a15
+ 1d4:	106650        	and	a6, a6, a5
+ 1d7:	10eeb0        	and	a14, a14, a11
+ 1da:	30dd80        	xor	a13, a13, a8
+ 1dd:	30d2d0        	xor	a13, a2, a13
+ 1e0:	303430        	xor	a3, a4, a3
+ 1e3:	2066e0        	or	a6, a6, a14
+ 1e6:	303230        	xor	a3, a2, a3
+ 1e9:	10dd60        	and	a13, a13, a6
+ 1ec:	10dd30        	and	a13, a13, a3
+ 1ef:	f530d0        	extui	a3, a13, 16, 16
+ 1f2:	024c32        	s8i	a3, a12, 2
+ 1f5:	4138      	l32i.n	a3, a1, 16
+ 1f7:	4148d0        	srli	a4, a13, 8
+ 1fa:	7528d0        	extui	a2, a13, 24, 8
+ 1fd:	330b      	addi.n	a3, a3, -1
+ 1ff:	004cd2        	s8i	a13, a12, 0
+ 202:	014c42        	s8i	a4, a12, 1
+ 205:	034c22        	s8i	a2, a12, 3
+ 208:	4139      	s32i.n	a3, a1, 16
+ 20a:	6198      	l32i.n	a9, a1, 24
+ 20c:	51b8      	l32i.n	a11, a1, 20
+ 20e:	7158      	l32i.n	a5, a1, 28
+ 210:	cc4b      	addi.n	a12, a12, 4
+ 212:	07e316        	beqz	a3, 294 <vl::lifeBitsStep(unsigned char const*, unsigned char*, int, int)+0x294>
+ 215:	2168      	l32i.n	a6, a1, 8
+ 217:	c188      	l32i.n	a8, a1, 48
+ 219:	a60b      	addi.n	a10, a6, -1
+ 21b:	83a860        	moveqz	a10, a8, a6
+ 21e:	11aae0        	slli	a10, a10, 2
+ 221:	31d8      	l32i.n	a13, a1, 12
+ 223:	2a2b      	addi.n	a2, a10, 2
+ 225:	3a1b      	addi.n	a3, a10, 1
+ 227:	2d2a      	add.n	a2, a13, a2
+ 229:	3d3a      	add.n	a3, a13, a3
+ 22b:	0002d2        	l8ui	a13, a2, 0
+ 22e:	3128      	l32i.n	a2, a1, 12
+ 230:	7a3b      	addi.n	a7, a10, 3
+ 232:	000362        	l8ui	a6, a3, 0
+ 235:	020542        	l8ui	a4, a5, 2
+ 238:	010532        	l8ui	a3, a5, 1
+ 23b:	a2aa      	add.n	a10, a2, a10
+ 23d:	827a      	add.n	a8, a2, a7
+ 23f:	000af2        	l8ui	a15, a10, 0
+ 242:	113380        	slli	a3, a3, 8
+ 245:	0008a2        	l8ui	a10, a8, 0
+ 248:	116680        	slli	a6, a6, 8
+ 24b:	11dd00        	slli	a13, a13, 16
+ 24e:	114400        	slli	a4, a4, 16
+ 251:	204340        	or	a4, a3, a4
+ 254:	2066d0        	or	a6, a6, a13
+ 257:	2138      	l32i.n	a3, a1, 8
+ 259:	2066f0        	or	a6, a6, a15
+ 25c:	0005e2        	l8ui	a14, a5, 0
+ 25f:	030582        	l8ui	a8, a5, 3
+ 262:	012a80        	slli	a2, a10, 24
+ 265:	331b      	addi.n	a3, a3, 1
+ 267:	202620        	or	a2, a6, a2
+ 26a:	b168      	l32i.n	a6, a1, 44
+ 26c:	2044e0        	or	a4, a4, a14
+ 26f:	018880        	slli	a8, a8, 24
+ 272:	2139      	s32i.n	a3, a1, 8
+ 274:	204480        	or	a4, a4, a8
+ 277:	021637        	beq	a6, a3, 27d <vl::lifeBitsStep(unsigned char const*, unsigned char*, int, int)+0x27d>
+ 27a:	ff8fc6        	j	bd <vl::lifeBitsStep(unsigned char const*, unsigned char*, int, int)+0xbd>
+ 27d:	a138      	l32i.n	a3, a1, 40
+ 27f:	694b      	addi.n	a6, a9, 4
+ 281:	8b4b      	addi.n	a8, a11, 4
+ 283:	554b      	addi.n	a5, a5, 4
+ 285:	31a8      	l32i.n	a10, a1, 12
+ 287:	91f8      	l32i.n	a15, a1, 36
+ 289:	8139      	s32i.n	a3, a1, 32
+ 28b:	6169      	s32i.n	a6, a1, 24
+ 28d:	5189      	s32i.n	a8, a1, 20
+ 28f:	7159      	s32i.n	a5, a1, 28
+ 291:	ff8e86        	j	cf <vl::lifeBitsStep(unsigned char const*, unsigned char*, int, int)+0xcf>
+ 294:	1121d2        	l32i	a13, a1, 68
+ 297:	102122        	l32i	a2, a1, 64
+ 29a:	122192        	l32i	a9, a1, 72
+ 29d:	dd2a      	add.n	a13, a13, a2
+ 29f:	d138      	l32i.n	a3, a1, 52
+ 2a1:	e148      	l32i.n	a4, a1, 56
+ 2a3:	9199      	s32i.n	a9, a1, 36
+ 2a5:	1161d2        	s32i	a13, a1, 68
+ 2a8:	02b347        	bgeu	a3, a4, 2ae <vl::lifeBitsStep(unsigned char const*, unsigned char*, int, int)+0x2ae>
+ 2ab:	ff7046        	j	70 <vl::lifeBitsStep(unsigned char const*, unsigned char*, int, int)+0x70>
+ 2ae:	120c      	movi.n	a2, 1
+ 2b0:	f01d      	retw.n
+ 2b2:	072d      	mov.n	a2, a7
+ 2b4:	f01d      	retw.n
+ 2b6:	b148      	l32i.n	a4, a1, 44
+ 2b8:	ff2416        	beqz	a4, 2ae <vl::lifeBitsStep(unsigned char const*, unsigned char*, int, int)+0x2ae>
+ 2bb:	9188      	l32i.n	a8, a1, 36
+ 2bd:	102192        	l32i	a9, a1, 64
+ 2c0:	f168      	l32i.n	a6, a1, 60
+ 2c2:	889a      	add.n	a8, a8, a9
+ 2c4:	a169      	s32i.n	a6, a1, 40
+ 2c6:	126182        	s32i	a8, a1, 72
+ 2c9:	ff74c6        	j	a0 <vl::lifeBitsStep(unsigned char const*, unsigned char*, int, int)+0xa0>

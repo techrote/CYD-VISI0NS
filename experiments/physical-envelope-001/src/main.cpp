@@ -18,6 +18,7 @@
 #include <string.h>
 
 #include "lab_kernels.h"
+#include "life_bits.h"
 
 namespace {
 constexpr int kWidth = 320;
@@ -25,7 +26,7 @@ constexpr int kHeight = 240;
 constexpr int kTileRows = 16;
 constexpr int kKernelSamples = 256;
 constexpr int kKernelReps = 3;
-constexpr int kFrameSamples = 20;
+constexpr int kFrameSamples = 40;
 constexpr uint32_t kWriteHz = 40000000;
 constexpr uint32_t kReadHz = 4000000; // Conservative readback; writes stay at 40 MHz.
 constexpr uint32_t kKernelSeed = 0x56495331U;
@@ -69,6 +70,43 @@ uint32_t g_live_frame = 0;
 char g_command[96];
 size_t g_command_len = 0;
 bool g_live_enabled = false;
+int g_mode = 0;
+int g_rows = 16;
+TaskHandle_t g_render_worker = nullptr, g_render_main = nullptr;
+struct RenderJob {
+    uint16_t *dst;
+    int y, rows;
+    vl::Scene scene;
+    const vl::DemoState *state;
+    uint32_t frame;
+    bool wire;
+} g_render_job;
+void renderWorker(void *) {
+    for (;;) {
+        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+        vl::renderFast(g_render_job.dst, 0, g_render_job.y, kWidth, g_render_job.rows,
+                       g_render_job.scene, g_render_job.state, g_render_job.frame, g_render_job.wire);
+        xTaskNotifyGive(g_render_main);
+    }
+}
+void printMode() {
+    Serial.printf("MODE,id=%d,fast=%u,wire=%u,dual=%u,rows=%d,worker_stack_bytes=%u\n",
+                  g_mode, g_mode > 0, g_mode >= 2, g_mode == 3, g_rows, g_render_worker ? 3072 : 0);
+}
+void configureMode(int mode) {
+    if (g_render_worker) { vTaskDelete(g_render_worker); g_render_worker = nullptr; }
+    g_mode = mode;
+    g_rows = mode == 4 ? 8 : 16;
+    vl::setFastSimulation(mode > 0);
+    if (mode == 3) {
+        g_render_main = xTaskGetCurrentTaskHandle();
+        if (xTaskCreatePinnedToCore(renderWorker, "vl-render0", 3072, nullptr, 2, &g_render_worker, 0) != pdPASS) {
+            g_mode = 2;
+            Serial.println("ERROR,MODE,worker_create_failed");
+        }
+    }
+    printMode();
+}
 
 #if defined(VLAB_OPT_O3)
 constexpr const char *kOptimization = "O3";
@@ -87,6 +125,7 @@ struct Stats {
 
 struct FrameTimes {
     uint32_t total_us = 0;
+    uint32_t present_us = 0;
     uint32_t compute_us = 0;
     uint32_t submit_wait_us = 0;
     uint32_t checksum = 0;
@@ -137,6 +176,7 @@ void printIdentity() {
                   static_cast<unsigned long long>(psram_bytes), kWriteHz, kReadHz,
                   kOptimization, esp_get_idf_version());
     Serial.printf("PROVENANCE,source_digest=%s,sketch_md5=%s,build=%s %s\n", VLAB_SOURCE_DIGEST, ESP.getSketchMD5().c_str(), __DATE__, __TIME__);
+    printMode();
     Serial.flush();
 }
 
@@ -266,10 +306,16 @@ FrameTimes renderFrame(vl::Scene scene, bool pipeline, const vl::DemoState *stat
 
     lcd.startWrite();
     bool pending = false;
-    for (int y = 0; y < kHeight; y += kTileRows) {
-        const uint8_t index = g_tile_count > 1 ? static_cast<uint8_t>((y / kTileRows) & 1) : 0;
+    for (int y = 0; y < kHeight; y += g_rows) {
+        const uint8_t index = g_tile_count > 1 ? static_cast<uint8_t>((y / g_rows) & 1) : 0;
         const int64_t gen_start = esp_timer_get_time();
-        vl::renderRgb565(buffers[index], 0, y, kWidth, kTileRows, scene, state, frame);
+        if (g_mode == 3 && g_render_worker) {
+            g_render_job = {buffers[index] + kWidth * (g_rows / 2), y + g_rows / 2, g_rows / 2, scene, state, frame, true};
+            xTaskNotifyGive(g_render_worker);
+            vl::renderFast(buffers[index], 0, y, kWidth, g_rows / 2, scene, state, frame, true);
+            ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+        } else if (g_mode > 0) vl::renderFast(buffers[index], 0, y, kWidth, g_rows, scene, state, frame, g_mode >= 2);
+        else vl::renderRgb565(buffers[index], 0, y, kWidth, g_rows, scene, state, frame);
         result.compute_us += static_cast<uint32_t>(esp_timer_get_time() - gen_start);
 
         if (pending) {
@@ -278,7 +324,8 @@ FrameTimes renderFrame(vl::Scene scene, bool pipeline, const vl::DemoState *stat
             result.submit_wait_us += static_cast<uint32_t>(esp_timer_get_time() - wait_start);
         }
         const int64_t submit_start = esp_timer_get_time();
-        lcd.pushImageDMA(0, y, kWidth, kTileRows, buffers[index]);
+        if (g_mode >= 2) lcd.pushImageDMA(0, y, kWidth, g_rows, reinterpret_cast<const lgfx::swap565_t *>(buffers[index]));
+        else lcd.pushImageDMA(0, y, kWidth, g_rows, buffers[index]);
         result.submit_wait_us += static_cast<uint32_t>(esp_timer_get_time() - submit_start);
         pending = true;
 
@@ -296,7 +343,11 @@ FrameTimes renderFrame(vl::Scene scene, bool pipeline, const vl::DemoState *stat
     }
     lcd.endWrite();
     result.total_us = static_cast<uint32_t>(esp_timer_get_time() - frame_start);
-    result.checksum = vl::checksum32(buffers[g_tile_count > 1 ? ((kHeight - kTileRows) / kTileRows & 1) : 0], kTilePixels * sizeof(uint16_t));
+    static int64_t previous_present = 0;
+    const int64_t presented = esp_timer_get_time();
+    result.present_us = previous_present ? static_cast<uint32_t>(presented - previous_present) : 0;
+    previous_present = presented;
+    result.checksum = vl::checksum32(buffers[g_tile_count > 1 ? ((kHeight - g_rows) / g_rows & 1) : 0], kWidth * g_rows * sizeof(uint16_t));
     return result;
 }
 
@@ -312,11 +363,12 @@ void fillPattern(uint16_t *buffer, int width, int height, uint32_t seed) {
     }
 }
 
-void pushFullFrame(uint16_t *buffer, int rows, bool dma) {
+void pushFullFrame(uint16_t *buffer, int rows, bool dma, bool wire = false) {
     lcd.startWrite();
     for (int y = 0; y < kHeight; y += rows) {
         const int h = (y + rows > kHeight) ? kHeight - y : rows;
-        if (dma) lcd.pushImageDMA(0, y, kWidth, h, buffer);
+        if (wire) lcd.pushImageDMA(0,y,kWidth,h,reinterpret_cast<const lgfx::swap565_t *>(buffer));
+        else if (dma) lcd.pushImageDMA(0, y, kWidth, h, buffer);
         else lcd.pushImage(0, y, kWidth, h, buffer);
     }
     lcd.waitDMA();
@@ -328,8 +380,9 @@ void runLcdSweep() {
     constexpr size_t n = 12;
     uint32_t samples[n];
     Serial.println("BEGIN,LCD");
-    for (const char *strategy : {"push-sync", "push-dma"}) {
-        const bool dma = strcmp(strategy, "push-dma") == 0;
+    for (const char *strategy : {"push-sync", "push-dma", "wire-dma"}) {
+        const bool dma = strcmp(strategy, "push-sync") != 0;
+        const bool wire = strcmp(strategy,"wire-dma")==0;
         for (int rows : rows_list) {
             const size_t bytes = static_cast<size_t>(kWidth) * rows * sizeof(uint16_t);
             const uint32_t caps = dma ? (MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA | MALLOC_CAP_8BIT)
@@ -343,11 +396,12 @@ void runLcdSweep() {
                 continue;
             }
             fillPattern(buffer, kWidth, rows, static_cast<uint32_t>(rows * 17));
-            for (int warm = 0; warm < 2; ++warm) pushFullFrame(buffer, rows, dma);
+            if(wire) for(size_t i=0;i<bytes/2;++i) buffer[i]=static_cast<uint16_t>((buffer[i]>>8)|(buffer[i]<<8));
+            for (int warm = 0; warm < 2; ++warm) pushFullFrame(buffer, rows, dma, wire);
             for (int rep = 0; rep < 3; ++rep) {
                 for (size_t s = 0; s < n; ++s) {
                     const int64_t start = esp_timer_get_time();
-                    pushFullFrame(buffer, rows, dma);
+                    pushFullFrame(buffer, rows, dma, wire);
                     samples[s] = static_cast<uint32_t>(esp_timer_get_time() - start);
                     delay(1);
                 }
@@ -561,10 +615,11 @@ void runSceneSweep() {
         Serial.println("END,SCENES");
         return;
     }
-    uint32_t total[kFrameSamples], compute[kFrameSamples], wait[kFrameSamples];
+    uint32_t total[kFrameSamples], compute[kFrameSamples], wait[kFrameSamples], cadence[kFrameSamples];
     Serial.println("BEGIN,SCENES");
+    printMode();
     Serial.printf("SCENE_CONTEXT,frame=320x240,rgb565_bytes=153600,rows=%d,warmups=3,samples=%d,repetitions=3,strategies=wait-each,pipeline,write_hz=%u\n",
-                  kTileRows, kFrameSamples, kWriteHz);
+                  g_rows, kFrameSamples, kWriteHz);
     for (vl::Scene scene : scenes) {
         for (int strategy = 0; strategy < 2; ++strategy) {
             const bool pipeline = strategy != 0;
@@ -583,6 +638,7 @@ void runSceneSweep() {
                     total[i] = t.total_us;
                     compute[i] = t.compute_us;
                     wait[i] = t.submit_wait_us;
+                    cadence[i] = t.present_us;
                     delay(1);
                 }
                 const Stats st = summarize(total, kFrameSamples);
@@ -599,6 +655,7 @@ void runSceneSweep() {
                 printRaw("FR", vl::sceneName(scene), pipeline ? 1 : 0, rep, 0, total, kFrameSamples);
                 printRaw("FRC", vl::sceneName(scene), pipeline ? 1 : 0, rep, 0, compute, kFrameSamples);
                 printRaw("FRW", vl::sceneName(scene), pipeline ? 1 : 0, rep, 0, wait, kFrameSamples);
+                printRaw("FRI", vl::sceneName(scene), pipeline ? 1 : 0, rep, 0, cadence, kFrameSamples);
                 vl::releaseDemoState(&state);
             }
         }
@@ -753,6 +810,8 @@ void runStress(uint32_t seconds) {
     const int64_t start = esp_timer_get_time();
     int64_t last_report = start;
     uint32_t frames = 0;
+    uint32_t scene_frames[4] = {};
+    uint64_t scene_render_us[4] = {};
     uint32_t minute = UINT32_MAX;
     bool stopped = false;
     while (!stopped) {
@@ -769,7 +828,9 @@ void runStress(uint32_t seconds) {
                 break;
             }
         }
-        renderFrame(scene, true, g_live_state_ready ? &g_live_state : nullptr, frames, g_tiles);
+        FrameTimes rendered = renderFrame(scene, true, g_live_state_ready ? &g_live_state : nullptr, frames, g_tiles);
+        ++scene_frames[static_cast<int>(scene)];
+        scene_render_us[static_cast<int>(scene)] += rendered.total_us;
         delay(1); // Scheduler service included in sustained wall-clock FPS.
         ++frames;
         if (Serial.available()) {
@@ -801,7 +862,42 @@ void runStress(uint32_t seconds) {
                   static_cast<unsigned long>(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)));
     vl::releaseDemoState(&g_live_state);
     g_live_state_ready = false;
+    for(int i=0;i<4;++i) Serial.printf("STRESS_SCENE,%s,frames=%lu,render_us=%llu\n",vl::sceneName(static_cast<vl::Scene>(i)),static_cast<unsigned long>(scene_frames[i]),static_cast<unsigned long long>(scene_render_us[i]));
     Serial.println("END,STRESS");
+}
+
+void runOptimizationKernels() {
+    Serial.println("BEGIN,OPT");
+    printMode();
+    uint32_t samples[256];
+    uint8_t *a = static_cast<uint8_t *>(heap_caps_malloc(1536, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
+    uint8_t *b = static_cast<uint8_t *>(heap_caps_malloc(1536, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
+    if (!a || !b) { if(a) heap_caps_free(a); if(b) heap_caps_free(b); Serial.println("ERROR,OPT,alloc"); return; }
+    for (int size=0; size<2; ++size) {
+        const int rows = size ? 16 : 4;
+        const int cw = size ? 128 : 64, ch = size ? 96 : 48;
+        const int bytes = cw*ch/8;
+        for(int kernel=0; kernel<4; ++kernel) for(int rep=0; rep<3; ++rep) {
+            for(int i=0;i<bytes;++i) a[i] = static_cast<uint8_t>(i*37+17);
+            const char *name = kernel==0 ? "rgb565-fast" : kernel==1 ? "rgb565-wire" : kernel==2 ? "cellular-packed-matched" : "cellular-bits";
+            for(int warm=0;warm<3;++warm) {
+                if(kernel<2) vl::renderFast(g_tiles[0],0,0,kWidth,rows,vl::Scene::Plasma,nullptr,warm,kernel==1);
+                else if(kernel==2) vl::lifePackedStep(a,b,cw,ch);
+                else vl::lifeBitsStep(a,b,cw,ch);
+            }
+            for(int i=0;i<256;++i) {
+                int64_t start=esp_timer_get_time();
+                if(kernel<2) vl::renderFast(g_tiles[0],0,0,kWidth,rows,vl::Scene::Plasma,nullptr,i,kernel==1);
+                else { if(kernel==2) vl::lifePackedStep(a,b,cw,ch); else vl::lifeBitsStep(a,b,cw,ch); uint8_t *t=a;a=b;b=t; }
+                samples[i]=static_cast<uint32_t>(esp_timer_get_time()-start);
+                delay(1);
+            }
+            printRaw("KR",name,size,0,rep,samples,256);
+            Serial.printf("OPT_HASH,%s,%d,%d,%08lx\n",name,size,rep,vl::checksum32(kernel<2 ? static_cast<void *>(g_tiles[0]) : static_cast<void *>(a), kernel<2 ? kWidth*rows*2 : bytes));
+        }
+    }
+    heap_caps_free(a);heap_caps_free(b);
+    Serial.println("END,OPT");
 }
 
 void runSelfTest() {
@@ -825,16 +921,42 @@ void runSelfTest() {
     const uint16_t colors[] = {0xf800, 0x07e0, 0x001f, 0xffff};
     bool readback_ok = g_tile_count == 2;
     for (int i = 0; i < 4 && g_tile_count; ++i) {
-        for (int pixel = 0; pixel < 64; ++pixel) g_tiles[0][pixel] = colors[i];
-        lcd.startWrite(); lcd.pushImageDMA(i * 12, 0, 8, 8, g_tiles[0]); lcd.waitDMA(); lcd.endWrite();
+        for (int pixel = 0; pixel < 64; ++pixel) g_tiles[0][pixel] = g_mode >= 2 ? static_cast<uint16_t>((colors[i]>>8)|(colors[i]<<8)) : colors[i];
+        lcd.startWrite();
+        if(g_mode>=2) lcd.pushImageDMA(i*12,0,8,8,reinterpret_cast<const lgfx::swap565_t *>(g_tiles[0]));
+        else lcd.pushImageDMA(i * 12, 0, 8, 8, g_tiles[0]);
+        lcd.waitDMA(); lcd.endWrite();
         uint16_t observed = lcd.readPixel(i * 12 + 4, 4);
         Serial.printf("PIXEL,expected=%04x,observed=%04x\n", colors[i], observed);
         if (observed != colors[i]) readback_ok = false;
     }
+    bool fast_ok = true;
+    uint8_t bits_a[16],bits_b[16],bits_ref[16];
+    for(int i=0;i<16;++i) bits_a[i]=static_cast<uint8_t>(i*37+17);
+    for(int step=0;step<20;++step) {
+        vl::lifePackedStep(bits_a,bits_ref,32,4);
+        if(!vl::lifeBitsStep(bits_a,bits_b,32,4) || memcmp(bits_ref,bits_b,16)) fast_ok=false;
+        memcpy(bits_a,bits_b,16);
+    }
+    if(g_tile_count<2) fast_ok=false;
+    for (vl::Scene scene : {vl::Scene::Plasma,vl::Scene::Interference,vl::Scene::Cellular,vl::Scene::Feedback}) {
+        if(g_tile_count<2) break;
+        vl::DemoState state{};
+        if(!vl::allocateDemoState(&state,scene)) { fast_ok=false; break; }
+        for(int y : {0,112,224}) {
+            vl::renderRgb565(g_tiles[0],0,y,320,16,scene,&state,17);
+            vl::renderFast(g_tiles[1],0,y,320,16,scene,&state,17,false);
+            if(memcmp(g_tiles[0],g_tiles[1],10240)) fast_ok=false;
+            vl::renderFast(g_tiles[1],0,y,320,16,scene,&state,17,true);
+            for(int i=0;i<5120;++i) if(g_tiles[0][i] != static_cast<uint16_t>((g_tiles[1][i]>>8)|(g_tiles[1][i]<<8))) fast_ok=false;
+        }
+        vl::releaseDemoState(&state);
+    }
+    Serial.printf("FAST_EQUIVALENCE,pass=%u\n",fast_ok);
     const bool heap_ok = heap_caps_check_integrity_all(true);
     Serial.printf("SELFTEST,life_equivalent=%u,osc_max_lsb=%d,osc_ok=%u,lcd_readback=%u,heap_ok=%u\n",
                   life_ok, max_error, max_error <= 4, readback_ok, heap_ok);
-    Serial.printf("SELFTEST_RESULT,%s\n", life_ok && max_error <= 4 && readback_ok && heap_ok ? "PASS" : "FAIL");
+    Serial.printf("SELFTEST_RESULT,%s\n", life_ok && max_error <= 4 && readback_ok && heap_ok && fast_ok ? "PASS" : "FAIL");
     Serial.println("END,SELFTEST");
 }
 
@@ -857,7 +979,14 @@ void handleCommand(char *line) {
     g_live_enabled = false;
     vl::releaseDemoState(&g_live_state);
     g_live_state_ready = false;
-    if (strcasecmp(line, "SELFTEST") == 0) runSelfTest();
+    if (strncasecmp(line, "MODE ", 5) == 0) {
+        int mode = atoi(line + 5);
+        if (mode < 0 || mode > 4) Serial.println("ERROR,MODE,range_0_to_4");
+        else { configureMode(mode); Serial.println("END,MODE"); }
+    }
+    else if (strcasecmp(line, "REBOOT") == 0) { Serial.println("REBOOTING"); Serial.flush(); ESP.restart(); }
+    else if (strcasecmp(line, "OPT") == 0) runOptimizationKernels();
+    else if (strcasecmp(line, "SELFTEST") == 0) runSelfTest();
     else if (strcasecmp(line, "ID") == 0) printIdentity();
     else if (strcasecmp(line, "MEM") == 0) runMemory();
     else if (strcasecmp(line, "KERNELS") == 0) runKernels();

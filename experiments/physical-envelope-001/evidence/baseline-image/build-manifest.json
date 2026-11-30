@@ -1,0 +1,42 @@
+{
+  "schema": 2,
+  "repository": "https://github.com/techrote/CYD-VISI0NS",
+  "base_commit": "aaac69c62c14d5f8bf601f9b2dea09ff304b11ad",
+  "branch": "lab/visions-physical-envelope-001",
+  "source_digest": "f3d7ebbdafefc6ff1c31612ec625483adb671fd46c186c07bc7753d909e59f5a",
+  "digest_inputs": [
+    "platformio.ini",
+    "src\\lab_kernels.cpp",
+    "src\\lab_kernels.h",
+    "src\\main.cpp",
+    "tools\\identity.py"
+  ],
+  "builds": [
+    {
+      "environment": "cyd-lab-o2",
+      "firmware_bytes": 389472,
+      "sha256": "a8ddfc09e9c28c1314c43e7c1939f914b5ca86dcc690ceb50a29b9a5f0c8f80e",
+      "md5": "d764c27f4dbf77f20e995d76de818dbd"
+    },
+    {
+      "environment": "cyd-lab-o3",
+      "firmware_bytes": 391552,
+      "sha256": "a6b848d5a6b2cf4f4860932585fe4497fa4b03234338abc819f47bfc8ced6501",
+      "md5": "063869deacac8c978625208ccc6892e5"
+    }
+  ],
+  "sdk": "Arduino ESP32 2.0.17 / IDF v4.4.7-dirty",
+  "toolchain": "Xtensa GCC 8.4.0+2021r2-patch5",
+  "platform": "espressif32@7.1.3",
+  "library": "LovyanGFX@1.2.32",
+  "status": "O2 installed and final command-family qualification complete; O3 built only",
+  "optimization": "O2 baseline; O3 application sources with O2 library/framework",
+  "source_sha256": {
+    "platformio.ini": "80bf40846385d643df3777500b39634e938c568636b6724fa60812b833979e67",
+    "src/lab_kernels.cpp": "934d7bdc72256112409699453947f7d653dbf86220daea77efada18418f3cf81",
+    "src/lab_kernels.h": "d6541dc608c8a67597bc4d60e8e49a2323dc98dcb2d7596c062455ed43e9fe44",
+    "src/main.cpp": "64e2d0196b492e0a0c26c9619df9814aff271b1b711240aff785a763bcef4b49",
+    "tools/identity.py": "b0b98ebc378ef8e90dd0ce480c314c27eb83d9489e3a52cdb44c726c40004da9"
+  },
+  "qualification_receipt": "qualification-final/receipt.json"
+}

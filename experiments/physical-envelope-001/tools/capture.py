@@ -7,16 +7,18 @@ import time
 import serial
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW_TAGS = {'KR', 'LCR', 'PRAW', 'FR', 'FRC', 'FRW', 'COR', 'SCR'}
+RAW_TAGS = {'KR', 'LCR', 'PRAW', 'FR', 'FRC', 'FRW', 'FRI', 'COR', 'SCR'}
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--commands', nargs='+', default=['ID', 'SELFTEST', 'MEM'])
     p.add_argument('--timeout', type=float, default=1800)
+    p.add_argument('--firmware', type=Path, default=ROOT / '.pio/build/cyd-lab-o2/firmware.bin')
+    p.add_argument('--profile', choices=['O2','O3'], default='O2')
     a = p.parse_args()
     a.output.mkdir(parents=True, exist_ok=False)
-    firmware = ROOT / '.pio/build/cyd-lab-o2/firmware.bin'
+    firmware = a.firmware
     receipt = {'port': 'COM28', 'commands': a.commands, 'firmware_sha256': hashlib.sha256(firmware.read_bytes()).hexdigest(), 'start_unix': time.time(), 'completed': [], 'status': 'incomplete'}
     def save():
         (a.output / 'receipt.json').write_text(json.dumps(receipt, indent=2))
@@ -53,7 +55,7 @@ def main():
         read_until(lambda s: s == 'OK,STOP,idle', 10)
         send('ID')
         identity = read_until(lambda s: s.startswith('IDENTITY,'), 10)
-        if not all(x in identity for x in ['model=ESP32-D0WD-V3', 'cpu_mhz=240', 'flash_bytes=4194304', 'opt=O2']):
+        if not all(x in identity for x in ['model=ESP32-D0WD-V3', 'cpu_mhz=240', 'flash_bytes=4194304', 'opt=' + a.profile]):
             raise RuntimeError('Unexpected target identity: ' + identity)
         provenance = read_until(lambda s: s.startswith('PROVENANCE,'), 10)
         image = firmware.read_bytes()
@@ -64,14 +66,15 @@ def main():
             records.clear()
             send(command)
             name = command.split()[0].upper()
-            if name == 'ID': done = lambda s: s.startswith('PROVENANCE,')
+            if name == 'REBOOT': done = lambda s: s == 'READY'
+            elif name == 'ID': done = lambda s: s.startswith('PROVENANCE,')
             elif name == 'STOP': done = lambda s: s.startswith('OK,STOP')
             elif name == 'DEMO': done = lambda s: s.startswith('OK,DEMO')
             else:
                 marker = 'MEMORY' if name == 'MEM' else name
                 done = lambda s, m=marker: s == 'END,' + m
             read_until(done, a.timeout)
-            expected = {'KERNELS': ('KR,', 66), 'SCENES': ('FR,', 24), 'CORES': ('COR,', 6), 'PARTIAL': ('PRAW,', 6), 'SCROLL': ('SCR,', 1)}
+            expected = {'KERNELS': ('KR,', 66), 'OPT': ('KR,', 24), 'SCENES': ('FR,', 24), 'CORES': ('COR,', 6), 'PARTIAL': ('PRAW,', 6), 'SCROLL': ('SCR,', 1)}
             if name in expected:
                 prefix, count = expected[name]
                 actual = sum(s.startswith(prefix) for s in records)

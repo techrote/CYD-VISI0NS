@@ -29,6 +29,14 @@ int main() {
     for (auto scene : {vl::Scene::Plasma,vl::Scene::Interference,vl::Scene::Cellular,vl::Scene::Feedback}) {
         vl::DemoState state{}; assert(vl::allocateDemoState(&state,scene));
         std::vector<uint16_t> image(320*240);
+        std::vector<uint16_t> fast(320*240);
+        for(unsigned phase : {0U,17U,255U,256U,65535U}) {
+            vl::renderRgb565(image.data(),0,0,320,240,scene,&state,phase);
+            vl::renderFast(fast.data(),0,0,320,240,scene,&state,phase,false);
+            assert(image==fast);
+            vl::renderFast(fast.data(),0,0,320,240,scene,&state,phase,true);
+            for(int i=0;i<320*240;++i) assert(image[i]==static_cast<uint16_t>((fast[i]>>8)|(fast[i]<<8)));
+        }
         vl::renderRgb565(image.data(),0,0,320,240,scene,&state,17);
         char path[128]; snprintf(path,sizeof(path),"evidence/preview-%s.ppm",vl::sceneName(scene));
         FILE *fp=fopen(path,"wb"); assert(fp); fprintf(fp,"P6\n320 240\n255\n");

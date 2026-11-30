@@ -1,4 +1,5 @@
 #include "lab_kernels.h"
+#include "life_bits.h"
 
 #include <math.h>
 #ifdef VLAB_HOST
@@ -24,8 +25,10 @@ constexpr float kTau = 6.28318530717958647692f;
 
 int16_t g_sin_q15[256];
 uint16_t g_palette[256];
+uint16_t g_wire_palette[256];
 uint16_t g_palette16[16];
 bool g_tables_ready = false;
+bool g_fast_simulation = false;
 
 inline uint8_t sat8(int v) {
     if (v < 0) return 0;
@@ -113,6 +116,7 @@ void initTables() {
         const uint8_t g = static_cast<uint8_t>((i * 3U + 61U) & 255U);
         const uint8_t b = static_cast<uint8_t>((i * 11U + 113U) & 255U);
         g_palette[i] = static_cast<uint16_t>(((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3));
+        g_wire_palette[i] = static_cast<uint16_t>((g_palette[i] >> 8) | (g_palette[i] << 8));
     }
     for (int i = 0; i < 16; ++i) {
         const uint8_t q = static_cast<uint8_t>(i * 17);
@@ -202,7 +206,8 @@ void resetDemoState(DemoState *state, uint32_t seed) {
 void advanceDemoState(DemoState *state, Scene scene) {
     if (!state || !state->allocated) return;
     if (scene == Scene::Cellular) {
-        lifePackedStep(state->cell_a, state->cell_b, kCellW, kCellH);
+        if (g_fast_simulation) lifeBitsStep(state->cell_a, state->cell_b, kCellW, kCellH);
+        else lifePackedStep(state->cell_a, state->cell_b, kCellW, kCellH);
         uint8_t *tmp = state->cell_a;
         state->cell_a = state->cell_b;
         state->cell_b = tmp;
@@ -282,6 +287,43 @@ void renderRgb565(uint16_t *dst, int x, int y, int w, int h, Scene scene,
 void expandIndexed(const uint8_t *src, uint16_t *dst, size_t pixels) {
     initTables();
     for (size_t i = 0; i < pixels; ++i) dst[i] = g_palette[src[i]];
+}
+
+void setFastSimulation(bool enabled) { g_fast_simulation = enabled; }
+
+void renderFast(uint16_t *dst, int x, int y, int w, int h, Scene scene,
+                const DemoState *state, uint32_t frame, bool wire_order) {
+    const uint16_t *palette = wire_order ? g_wire_palette : g_palette;
+    const uint32_t phase = frame & 255U;
+    for (int row = 0; row < h; ++row) {
+        uint16_t *out = dst + row * w;
+        const int yy = y + row;
+        if (scene == Scene::Cellular || scene == Scene::Feedback) {
+            const uint8_t *field = scene == Scene::Cellular
+                ? state->cell_a + (yy >> 1) * 20
+                : state->feedback_a + (yy >> 1) * 160;
+            for (int col = 0; col < w; ++col) {
+                const int cx = (x + col) >> 1;
+                const uint8_t index = scene == Scene::Cellular
+                    ? (((field[cx >> 3] >> (cx & 7)) & 1U) ? 220 : 3)
+                    : field[cx];
+                out[col] = palette[index];
+            }
+        } else {
+            const int py = (yy + phase) & 255;
+            const int sy = g_sin_q15[py];
+            const int offset = scene == Scene::Plasma ? int(phase * 3U) : -int(phase * 2U);
+            for (int col = 0; col < w; ++col) {
+                const int px = (x + col + offset) & 255;
+                int value;
+                if (scene == Scene::Plasma)
+                    value = 128 + ((int(g_sin_q15[px]) + sy + int(g_sin_q15[(px + py) >> 1])) >> 10);
+                else
+                    value = 128 + ((int(g_sin_q15[px]) + sy + (int(g_sin_q15[(px * 3 + py * 5 + phase) & 255]) >> 1)) >> 9);
+                out[col] = palette[static_cast<uint8_t>(value)];
+            }
+        }
+    }
 }
 
 void expandPacked4(const uint8_t *src, uint16_t *dst, size_t pixels) {

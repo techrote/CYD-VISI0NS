@@ -27,6 +27,10 @@ void resetDemoState(DemoState *state, uint32_t seed);
 void advanceDemoState(DemoState *state, Scene scene);
 void renderRgb565(uint16_t *dst, int x, int y, int w, int h, Scene scene,
                   const DemoState *state, uint32_t frame);
+// Pixel-exact reference equivalent; optional output already in LCD byte order.
+void renderFast(uint16_t *dst, int x, int y, int w, int h, Scene scene,
+                const DemoState *state, uint32_t frame, bool wire_order);
+void setFastSimulation(bool enabled);
 
 void renderDirectMath(uint16_t *dst, int x, int y, int w, int h, uint32_t phase);
 void renderLutQ15(uint16_t *dst, int x, int y, int w, int h, uint32_t phase);
