@@ -15,7 +15,7 @@ The original ESP32 CYD is the primary target and its constraints are deliberate.
 | VISIONS-MORPHOGENESIS-001 | Cellular automata, reaction-diffusion, excitable media, evolving fields | Foundation contract |
 | VISIONS-COMPOSITOR-001 | Native blending, feedback, indexed surfaces, sparse layers and multiresolution fields | Foundation; kernel/display evidence |
 | VISIONS-INSTRUMENT-001 | Interactive visual synthesis, touch parameters, palettes, modulation and scene performance | Foundation; selected specimens |
-| VISIONS-HYBRID-001 | Optional S3/RP2350 auxiliary compute; measured end-to-end comparison | Standalone baseline and explicit owner go-ahead |
+| VISIONS-HYBRID-001 | External S3/RP2350/PC compute services for intelligent CYD visual terminals; measured end-to-end comparison | Standalone baseline and explicit owner go-ahead |
 
 ## Competing architectures
 
@@ -38,6 +38,10 @@ Preserve board variant/panel/clock identity. No speculative overclocking or inva
 ## Population principles
 
 Each specimen owns its mathematical model, state representation, update/render contract, parameters, palette and deterministic test seeds. Deliver compelling presets, native previews and reproducible firmware. Include inexpensive and expensive variants; describe quality and resource tradeoffs. Themes: interference fields, warped plasma, polar tunnels, attractors, vector advection, feedback, voxel terrain, raycasting, wireframe surfaces, reaction-diffusion, cellular organisms, excitable waves and spectral synthesis.
+
+## Hybrid architecture mandate
+
+CYDs are served graphical endpoints, never general-purpose compute-cluster workers. Preserve autonomous standalone operation; assisted mode consumes compact remote state and terminal mode consumes remote imagery. External services may be dedicated or shared. Prefer parameters, geometry, particles and scalar fields over full frames. Measure end-to-end costs and multi-client scaling before adoption. See [VISIONS-HYBRID-001](https://github.com/techrote/CYD-VISI0NS/issues/8). Activation remains HOLD pending standalone baseline and owner approval.
 
 ## Integration
 
