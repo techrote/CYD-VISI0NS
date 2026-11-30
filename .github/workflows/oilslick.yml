@@ -1,4 +1,9 @@
 name: OILSLICK qualification
+permissions:
+  contents: read
+concurrency:
+  group: oilslick-${{ github.ref }}
+  cancel-in-progress: true
 on:
   pull_request:
     paths:
@@ -20,13 +25,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        env: [cyd-lab-o2, cyd-lab-o3]
+        env: [cyd-oil-o2, cyd-oil-o3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install platformio
+      - run: pip install platformio==6.1.18
       - name: Build firmware
         working-directory: experiments/physical-envelope-001
         run: pio run -e ${{ matrix.env }}
