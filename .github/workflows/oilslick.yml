@@ -19,7 +19,11 @@ jobs:
         working-directory: experiments/physical-envelope-001
         run: |
           g++ -std=c++17 -O2 -Wall -Wextra -Werror src/oil_kernels.cpp tools/oil_check.cpp -o /tmp/oil_check
+          /tmp/oil_check --preview evidence/preview-oil
           /tmp/oil_check
+      - name: Validate oil evidence parser
+        working-directory: experiments/physical-envelope-001
+        run: python -m unittest tools/test_oil_validation.py -v
   firmware:
     runs-on: ubuntu-24.04
     strategy:
