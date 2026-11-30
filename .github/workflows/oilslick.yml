@@ -1,0 +1,32 @@
+name: OILSLICK qualification
+on:
+  pull_request:
+    paths:
+      - 'experiments/physical-envelope-001/**'
+      - '.github/workflows/oilslick.yml'
+  workflow_dispatch:
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run oil smoke check
+        working-directory: experiments/physical-envelope-001
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror src/oil_kernels.cpp tools/oil_check.cpp -o /tmp/oil_check
+          /tmp/oil_check
+  firmware:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [cyd-lab-o2, cyd-lab-o3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install platformio
+      - name: Build firmware
+        working-directory: experiments/physical-envelope-001
+        run: pio run -e ${{ matrix.env }}
