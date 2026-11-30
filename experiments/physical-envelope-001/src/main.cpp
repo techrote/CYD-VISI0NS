@@ -19,6 +19,7 @@
 
 #include "lab_kernels.h"
 #include "life_bits.h"
+#include "composite_kernels.h"
 
 namespace {
 constexpr int kWidth = 320;
@@ -27,6 +28,7 @@ constexpr int kTileRows = 16;
 constexpr int kKernelSamples = 256;
 constexpr int kKernelReps = 3;
 constexpr int kFrameSamples = 40;
+constexpr int kCompositeSceneCount = vl::kCompositeSceneCount;
 constexpr uint32_t kWriteHz = 40000000;
 constexpr uint32_t kReadHz = 4000000; // Conservative readback; writes stay at 40 MHz.
 constexpr uint32_t kKernelSeed = 0x56495331U;
@@ -1050,9 +1052,191 @@ void runPipelineCheck() {
     Serial.println("END,VERIFY");
 }
 
+// Compositing uses a single foreground producer; MODE's background worker, if
+// present, is parked. Geometry follows ROWS. All variants draw identical pixels.
+FrameTimes renderCompositeFrame(vl::CompositeScene scene, int variant, bool pipeline, uint32_t frame) {
+    FrameTimes out;
+    const int64_t begin=esp_timer_get_time();
+    bool pending=false;
+    lcd.startWrite();
+    for(int y=0;y<kHeight;y+=g_rows) {
+        uint16_t *tile=g_tiles[(y/g_rows)&1];
+        int64_t stamp=esp_timer_get_time();
+        if(!variant) vl::renderCompositeReference(tile,0,y,kWidth,g_rows,scene,frame);
+        else vl::renderCompositeFast(tile,0,y,kWidth,g_rows,scene,frame,variant==2);
+        out.compute_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp);
+        if(pending) {
+            stamp=esp_timer_get_time(); lcd.waitDMA();
+            out.submit_wait_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp);
+        }
+        stamp=esp_timer_get_time();
+        if(variant==2) lcd.pushImageDMA(0,y,kWidth,g_rows,reinterpret_cast<const lgfx::swap565_t *>(tile));
+        else lcd.pushImageDMA(0,y,kWidth,g_rows,tile);
+        out.submit_wait_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp);
+        pending=true;
+        if(!pipeline) {
+            stamp=esp_timer_get_time(); lcd.waitDMA();
+            out.submit_wait_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp);
+            pending=false;
+        }
+    }
+    if(pending) {
+        const int64_t stamp=esp_timer_get_time(); lcd.waitDMA();
+        out.submit_wait_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp);
+    }
+    lcd.endWrite();
+    const int64_t end=esp_timer_get_time();
+    out.total_us=static_cast<uint32_t>(end-begin);
+    static int64_t previous=0;
+    out.present_us=previous ? static_cast<uint32_t>(end-previous) : 0;
+    previous=end;
+    return out;
+}
+
+void runCompositeCheck() {
+    Serial.println("BEGIN,COMPCHECK");
+    bool okay=true;
+    uint32_t checked=0;
+    for(int scene=0;scene<kCompositeSceneCount;++scene) for(uint32_t frame : {0U,1U,17U,255U,65535U}) {
+        for(int y=0;y<kHeight;y+=kTileRows) {
+            const auto s=static_cast<vl::CompositeScene>(scene);
+            vl::renderCompositeReference(g_tiles[0],0,y,kWidth,kTileRows,s,frame);
+            vl::renderCompositeFast(g_tiles[1],0,y,kWidth,kTileRows,s,frame,false);
+            if(memcmp(g_tiles[0],g_tiles[1],kTilePixels*2)) okay=false;
+            vl::renderCompositeFast(g_tiles[1],0,y,kWidth,kTileRows,s,frame,true);
+            for(size_t i=0;i<kTilePixels;++i)
+                if(g_tiles[0][i]!=static_cast<uint16_t>((g_tiles[1][i]>>8)|(g_tiles[1][i]<<8))) okay=false;
+            checked+=kTilePixels; delay(1);
+        }
+    }
+    Serial.printf("COMPCHECK_RESULT,%s,pixels=%lu,scope=full_logical_frames_before_dma\n",okay ? "PASS" : "FAIL",static_cast<unsigned long>(checked));
+    Serial.println("END,COMPCHECK");
+}
+
+void runCompositeKernels() {
+    Serial.println("BEGIN,COMPKERNELS");
+    uint32_t samples[kKernelSamples];
+    for(int scene=0;scene<kCompositeSceneCount;++scene) for(int size=0;size<2;++size) for(int method=0;method<2;++method) for(int rep=0;rep<3;++rep) {
+        const auto s=static_cast<vl::CompositeScene>(scene);
+        const int rows=size ? 16 : 8;
+        auto draw=[&](uint32_t frame) {
+            if(method) vl::renderCompositeFast(g_tiles[0],0,112,kWidth,rows,s,frame,false);
+            else vl::renderCompositeReference(g_tiles[0],0,112,kWidth,rows,s,frame);
+        };
+        for(int w=0;w<3;++w) draw(w);
+        for(int i=0;i<kKernelSamples;++i) {
+            const int64_t begin=esp_timer_get_time(); draw(i+rep*17);
+            samples[i]=static_cast<uint32_t>(esp_timer_get_time()-begin); delay(1);
+        }
+        printRaw("CKR",vl::compositeName(s),size,method,rep,samples,kKernelSamples);
+        Serial.printf("COMP_KERNEL_HASH,%s,%d,%d,%d,%08lx\n",vl::compositeName(s),size,method,rep,
+                      static_cast<unsigned long>(vl::checksum32(g_tiles[0],kWidth*rows*2)));
+    }
+    Serial.println("END,COMPKERNELS");
+}
+
+void runCompositeBlend() {
+    Serial.println("BEGIN,COMPBLEND");
+    uint16_t *a=static_cast<uint16_t *>(heap_caps_malloc(kTilePixels*2,MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT));
+    uint16_t *b=static_cast<uint16_t *>(heap_caps_malloc(kTilePixels*2,MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT));
+    uint8_t *alpha=static_cast<uint8_t *>(heap_caps_malloc(kTilePixels,MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT));
+    uint8_t *source8=static_cast<uint8_t *>(heap_caps_malloc(kTilePixels,MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT));
+    if(!a || !b || !alpha || !source8) {
+        heap_caps_free(a); heap_caps_free(b); heap_caps_free(alpha); heap_caps_free(source8);
+        Serial.println("ERROR,COMPBLEND,allocation"); Serial.println("END,COMPBLEND"); return;
+    }
+    for(size_t i=0;i<kTilePixels;++i) {
+        a[i]=static_cast<uint16_t>(i*7919U+17U); b[i]=static_cast<uint16_t>(i*4153U+12345U);
+        alpha[i]=static_cast<uint8_t>(i%17);
+        source8[i]=static_cast<uint8_t>(i*73U+17U);
+    }
+    const char *names[]={"constant-scalar","constant-packed","mask-scalar","mask-packed","a1-scalar","a1-packed","2222-scalar","2222-packed","2222-four-scalar","2222-four-packed","2222-invert-scalar","2222-invert-packed"};
+    uint32_t samples[kKernelSamples];
+    for(int size=0;size<2;++size) for(size_t kernel=0;kernel<sizeof(names)/sizeof(names[0]);++kernel) for(int rep=0;rep<3;++rep) {
+        const size_t pixels=kWidth*(size ? 16 : 8);
+        auto blend=[&]() {
+            if(kernel==0) vl::blend565(a,b,g_tiles[0],pixels,7);
+            else if(kernel==1) vl::blendPacked565(a,b,g_tiles[0],pixels,7);
+            else if(kernel==2) vl::blendAlpha565Reference(a,b,g_tiles[0],alpha,pixels);
+            else if(kernel==3) vl::blendAlpha565Fast(a,b,g_tiles[0],alpha,pixels);
+            else if(kernel==4) vl::composite1555Reference(a,b,g_tiles[0],pixels);
+            else if(kernel==5) vl::composite1555Fast(a,b,g_tiles[0],pixels);
+            else if(kernel==6) vl::composite2222Reference(a,source8,g_tiles[0],pixels);
+            else if(kernel==7) vl::composite2222Fast(a,source8,g_tiles[0],pixels);
+            else if(kernel==8) vl::composite2222FourReference(a,source8,g_tiles[0],pixels);
+            else if(kernel==9) vl::composite2222FourFast(a,source8,g_tiles[0],pixels);
+            else if(kernel==10) vl::composite2222InvertReference(a,source8,g_tiles[0],pixels);
+            else vl::composite2222InvertFast(a,source8,g_tiles[0],pixels);
+        };
+        for(int warm=0;warm<3;++warm) blend();
+        for(int i=0;i<kKernelSamples;++i) {
+            const int64_t begin=esp_timer_get_time(); blend();
+            samples[i]=static_cast<uint32_t>(esp_timer_get_time()-begin); delay(1);
+        }
+        printRaw("CBR",names[kernel],size,0,rep,samples,kKernelSamples);
+        Serial.printf("COMP_BLEND_HASH,%s,%d,%d,%08lx\n",names[kernel],size,rep,static_cast<unsigned long>(vl::checksum32(g_tiles[0],pixels*2)));
+    }
+    heap_caps_free(a); heap_caps_free(b); heap_caps_free(alpha); heap_caps_free(source8);
+    Serial.println("END,COMPBLEND");
+}
+
+void runCompositeSweep() {
+    Serial.println("BEGIN,COMPOSITE");
+    Serial.printf("COMP_CONTEXT,width=320,height=240,bytes=153600,scenes=%d,rows=%d,mode=%d,worker_stack_bytes=%u,variants=scalar_native:packed_native:packed_wire,foreground_core=%d,worker_policy=parked,samples=40,repetitions=3,warmups=3\n",kCompositeSceneCount,g_rows,g_mode,g_render_worker ? 3072U : 0U,xPortGetCoreID());
+    uint32_t total[kFrameSamples],compute[kFrameSamples],wait[kFrameSamples],interval[kFrameSamples];
+    for(int scene=0;scene<kCompositeSceneCount;++scene) for(int variant=0;variant<3;++variant) for(int strategy=0;strategy<2;++strategy) for(int rep=0;rep<3;++rep) {
+        const auto s=static_cast<vl::CompositeScene>(scene);
+        for(int warm=0;warm<3;++warm) { renderCompositeFrame(s,variant,strategy,warm); delay(1); }
+        for(int i=0;i<kFrameSamples;++i) {
+            const FrameTimes t=renderCompositeFrame(s,variant,strategy,i+rep*17);
+            total[i]=t.total_us; compute[i]=t.compute_us; wait[i]=t.submit_wait_us; interval[i]=t.present_us;
+            delay(1);
+        }
+        uint16_t *last=g_tiles[((kHeight-g_rows)/g_rows)&1];
+        // Normalize wire bytes only after DMA drain and outside measured windows.
+        if(variant==2) for(int i=0;i<kWidth*g_rows;++i) last[i]=static_cast<uint16_t>((last[i]>>8)|(last[i]<<8));
+        Serial.printf("COMP_FRAME_HASH,%s,%d,%d,%d,%08lx\n",vl::compositeName(s),variant,strategy,rep,
+                      static_cast<unsigned long>(vl::checksum32(last,kWidth*g_rows*2)));
+        printRaw("CFR",vl::compositeName(s),variant,strategy,rep,total,kFrameSamples);
+        printRaw("CFC",vl::compositeName(s),variant,strategy,rep,compute,kFrameSamples);
+        printRaw("CFW",vl::compositeName(s),variant,strategy,rep,wait,kFrameSamples);
+        printRaw("CFI",vl::compositeName(s),variant,strategy,rep,interval,kFrameSamples);
+    }
+    Serial.println("END,COMPOSITE");
+}
+
+void runCompositeStress(uint32_t seconds) {
+    if(!seconds) seconds=420;
+    seconds=std::min(seconds,7200U);
+    Serial.printf("BEGIN,COMPSTRESS,seconds=%lu,rows=%d,variant=packed_wire\n",static_cast<unsigned long>(seconds),g_rows);
+    const int64_t start=esp_timer_get_time();
+    int64_t report=start;
+    uint32_t frames=0,counts[kCompositeSceneCount]={};
+    bool stopped=false;
+    while(static_cast<uint64_t>(esp_timer_get_time()-start)<static_cast<uint64_t>(seconds)*1000000ULL && !stopped) {
+        const int scene=static_cast<int>(((esp_timer_get_time()-start)/60000000)%kCompositeSceneCount);
+        renderCompositeFrame(static_cast<vl::CompositeScene>(scene),2,true,frames++); ++counts[scene]; delay(1);
+        if(Serial.available()) { String command=Serial.readStringUntil('\n'); command.trim(); stopped=command.equalsIgnoreCase("STOP"); }
+        const int64_t now=esp_timer_get_time();
+        if(now-report>=60000000LL) {
+            Serial.printf("COMPSTRESS,elapsed_ms=%lu,frames=%lu,free=%lu,largest=%lu,scene=%s\n",
+                          static_cast<unsigned long>((now-start)/1000),static_cast<unsigned long>(frames),
+                          static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+                          static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+                          vl::compositeName(static_cast<vl::CompositeScene>(scene)));
+            report=now;
+        }
+    }
+    Serial.printf("COMPSTRESS_END,elapsed_us=%llu,frames=%lu,stopped=%u,heap_ok=%u\n",static_cast<unsigned long long>(esp_timer_get_time()-start),
+                  static_cast<unsigned long>(frames),stopped,heap_caps_check_integrity_all(true));
+    for(int scene=0;scene<kCompositeSceneCount;++scene) Serial.printf("COMPSTRESS_SCENE,%s,frames=%lu\n",vl::compositeName(static_cast<vl::CompositeScene>(scene)),static_cast<unsigned long>(counts[scene]));
+    Serial.println("END,COMPSTRESS");
+}
+
 void printHelp() {
     Serial.println("COMMANDS,ID,SELFTEST,VERIFY,STOP,REBOOT,MODE 0..5,ROWS 4|8|16,MEM,KERNELS,OPT,LCD,PARTIAL,SCENES,CORES,SCROLL,STRESS seconds,DEMO plasma|interference|cellular|feedback,HELP");
     Serial.println("NOTE,graphics-only,no radios,no audio,no overclocking,RGB565 320x240,ILI9341 SPI2 40MHz");
+    Serial.println("COMPOSITING,COMPCHECK,COMPBLEND,COMPKERNELS,COMPOSITE,COMPSTRESS seconds");
 }
 
 void handleCommand(char *line) {
@@ -1070,7 +1254,7 @@ void handleCommand(char *line) {
     vl::releaseDemoState(&g_live_state);
     g_live_state_ready = false;
     if(g_tile_count<2 && (strcasecmp(line,"SELFTEST")==0 || strcasecmp(line,"VERIFY")==0 ||
-        strcasecmp(line,"OPT")==0 || strcasecmp(line,"SCENES")==0 ||
+        strcasecmp(line,"OPT")==0 || strcasecmp(line,"SCENES")==0 || strncasecmp(line,"COMP",4)==0 ||
         strncasecmp(line,"STRESS",6)==0 || strncasecmp(line,"DEMO",4)==0)) {
         Serial.println("ERROR,display,two_dma_tiles_required"); return;
     }
@@ -1094,6 +1278,11 @@ void handleCommand(char *line) {
     else if (strcasecmp(line, "LCD") == 0) runLcdSweep();
     else if (strcasecmp(line, "PARTIAL") == 0) runPartialSweep();
     else if (strcasecmp(line, "SCENES") == 0) runSceneSweep();
+    else if (strcasecmp(line,"COMPCHECK")==0) runCompositeCheck();
+    else if (strcasecmp(line,"COMPKERNELS")==0) runCompositeKernels();
+    else if (strcasecmp(line,"COMPBLEND")==0) runCompositeBlend();
+    else if (strcasecmp(line,"COMPOSITE")==0) runCompositeSweep();
+    else if (strncasecmp(line,"COMPSTRESS",10)==0) runCompositeStress(static_cast<uint32_t>(strtoul(line+10,nullptr,10)));
     else if (strcasecmp(line, "CORES") == 0) runCoreSweep();
     else if (strcasecmp(line, "SCROLL") == 0) runHardwareScroll();
     else if (strncasecmp(line, "STRESS", 6) == 0) {
