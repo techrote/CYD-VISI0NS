@@ -124,6 +124,7 @@ bool configurePipeline(unsigned rows,bool damage) {
   invalidateDisplay();return true;
 }
 bool select(size_t index,unsigned preset,uint32_t seed=0) {
+  cancelGestures();
   const uint64_t start=esp_timer_get_time();const bool ok=app->select(index,preset,seed);
   transition_us=static_cast<uint32_t>(esp_timer_get_time()-start);invalidateDisplay();
   accumulator_us=0;previous_loop_us=esp_timer_get_time();
@@ -300,16 +301,16 @@ void loop() {
   if(bench==BenchState::Dump||bench==BenchState::Finish){dumpBench();delay(1);return;}
   pollTouch();
   while(input_tail!=input_head) {
+    const auto input=input_queue[input_tail];input_tail=(input_tail+1)%24;
     if(bench==BenchState::Idle) {
-      touch_event_delay_ms_max=std::max(touch_event_delay_ms_max,static_cast<uint32_t>(millis()-input_queue[input_tail].time_ms));
+      touch_event_delay_ms_max=std::max(touch_event_delay_ms_max,static_cast<uint32_t>(millis()-input.time_ms));
       const auto generation=app->generation();const uint64_t began=esp_timer_get_time();
-      app->input(input_queue[input_tail]);
+      app->input(input);
       if(app->generation()!=generation) {
-        transition_us=static_cast<uint32_t>(esp_timer_get_time()-began);accumulator_us=0;previous_loop_us=esp_timer_get_time();invalidateDisplay();
+        transition_us=static_cast<uint32_t>(esp_timer_get_time()-began);accumulator_us=0;previous_loop_us=esp_timer_get_time();invalidateDisplay();cancelGestures();
       }
       if(!app->scene()){fail("Touch scene transition failed");return;}
     }
-    input_tail=(input_tail+1)%24;
   }
   static bool boot_raw=false,boot_stable=false;static uint32_t boot_changed_ms=0;
   const bool boot=digitalRead(0)==LOW;

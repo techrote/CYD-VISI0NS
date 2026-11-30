@@ -180,7 +180,9 @@ void testPresentationPolicy(App& app,GuardedBuffers& buffers,std::vector<uint16_
 }
 }
 int main() {
-  std::setvbuf(stdout,nullptr,_IOLBF,0);
+  // MSVC treats _IOLBF as full buffering and rejects size zero through its
+  // invalid-parameter fast-fail handler. Unbuffered diagnostics are portable.
+  CHECK(std::setvbuf(stdout,nullptr,_IONBF,0)==0);
   std::vector<uint8_t> storage(kSceneArenaCapacity+32,0xd9);
   uint8_t* arena=storage.data()+16;
   App app(arena,kSceneArenaCapacity);AppOverlay overlay(app);

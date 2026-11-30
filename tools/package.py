@@ -67,7 +67,7 @@ def main() -> None:
         if path.exists(): shutil.copy2(path, tools / name)
     if args.native:
         shutil.copy2(args.native, out / args.native.name)
-        (out / "Open-Visions.cmd").write_text('@echo off\r\ncd /d "%~dp0"\r\n"visions.exe" window\r\nif errorlevel 1 pause\r\n', encoding="ascii")
+        (out / "Open-Visions.cmd").write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\n"visions.exe" window\r\nif errorlevel 1 pause\r\n')
     if args.window_proof:
         proof=json.loads(args.window_proof.read_text())
         if proof.get("pass") is not True or proof.get("source")!=sha[:12]: raise ValueError("Windows proof does not qualify this source")
