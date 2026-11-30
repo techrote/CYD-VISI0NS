@@ -1537,22 +1537,33 @@ void runOilCheck() {
 }
 void runOilFrames() {
     Serial.println("BEGIN,OILFRAMES");
+    Serial.printf("OIL_CONTEXT,width=320,height=240,plane_bytes=%u,layers=1:2:4,rows=%d,mode=%d,samples=%d,repetitions=%d,mask_policies=regenerated:persistent,timing=base|mask|apply|submit_wait|total\n",
+                  (unsigned)vl::kOilPlaneBytes,g_rows,g_mode,kFrameSamples,kKernelReps);
+    uint32_t total[kFrameSamples],basev[kFrameSamples],maskv[kFrameSamples],applyv[kFrameSamples],waitv[kFrameSamples];
     for(int layers:{1,2,4}) {
         if(!ensureOilPlanes(layers)) { Serial.println("ERROR,OILFRAMES,allocation"); break; }
-        for(int persistent=0;persistent<2;++persistent) {
-            uint64_t base=0,mask=0,apply=0,wait=0,total=0;
+        for(int persistent=0;persistent<2;++persistent) for(int rep=0;rep<kKernelReps;++rep) {
             g_oil_mask_frame=UINT32_MAX;
-            for(int warm=0;warm<3;++warm) renderOilFrame(layers,warm,persistent==0);
+            for(int warm=0;warm<3;++warm) renderOilFrame(layers,(uint32_t)warm,persistent==0);
             for(int i=0;i<kFrameSamples;++i) {
-                const OilFrameTimes t=renderOilFrame(layers,17U+i,persistent==0);
-                base+=t.base_us; mask+=t.mask_us; apply+=t.apply_us; wait+=t.lcd_wait_us; total+=t.total_us;
+                const OilFrameTimes t=renderOilFrame(layers,(uint32_t)(17+i+rep*43),persistent==0);
+                total[i]=t.total_us;basev[i]=t.base_us;maskv[i]=t.mask_us;applyv[i]=t.apply_us;waitv[i]=t.lcd_wait_us;delay(1);
             }
-            Serial.printf("OILFRAME,layers=%d,mask_policy=%s,samples=%d,base_avg_us=%llu,mask_avg_us=%llu,apply_avg_us=%llu,lcd_wait_avg_us=%llu,total_avg_us=%llu\n",
-                layers,persistent?"persistent":"regenerated",kFrameSamples,
-                base/kFrameSamples,mask/kFrameSamples,apply/kFrameSamples,wait/kFrameSamples,total/kFrameSamples);
+            const char* policy=persistent?"persistent":"regenerated";
+            printRaw("OFR",policy,layers,0,rep,total,kFrameSamples);
+            printRaw("OFB",policy,layers,0,rep,basev,kFrameSamples);
+            printRaw("OFM",policy,layers,0,rep,maskv,kFrameSamples);
+            printRaw("OFA",policy,layers,0,rep,applyv,kFrameSamples);
+            printRaw("OFW",policy,layers,0,rep,waitv,kFrameSamples);
+            uint32_t h=2166136261U;for(int i=0;i<g_rows*kWidth;++i){h=(h^(g_tiles[0][i]&255U))*16777619U;h=(h^(g_tiles[0][i]>>8))*16777619U;}
+            Serial.printf("OIL_FRAME_HASH,%s,%d,0,%d,%08lx\n",policy,layers,rep,(unsigned long)h);
         }
     }
     releaseMaskPlanes(); g_oil_mask_frame=UINT32_MAX;
+    Serial.printf("OIL_HEAP,integrity=%u,free=%lu,largest=%lu,min_free=%lu\n",heap_caps_check_integrity_all(true),
+                  (unsigned long)heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT),
+                  (unsigned long)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT),
+                  (unsigned long)heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT));
     Serial.println("END,OILFRAMES");
 }
 void runOilStress(uint32_t seconds) {
@@ -1560,6 +1571,7 @@ void runOilStress(uint32_t seconds) {
     Serial.printf("BEGIN,OILSTRESS,seconds=%lu,layers=4\n",static_cast<unsigned long>(seconds));
     if(!ensureOilPlanes(4)) { Serial.println("ERROR,OILSTRESS,allocation"); Serial.println("END,OILSTRESS"); return; }
     const uint32_t before=heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
+    const uint32_t before_largest=heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
     const int64_t start=esp_timer_get_time(); uint32_t frames=0; bool stopped=false;
     while(static_cast<uint64_t>(esp_timer_get_time()-start)<static_cast<uint64_t>(seconds)*1000000ULL && !stopped) {
         renderOilFrame(4,frames++,true); delay(1);
@@ -1567,9 +1579,13 @@ void runOilStress(uint32_t seconds) {
     }
     releaseMaskPlanes(); g_oil_mask_frame=UINT32_MAX;
     const uint32_t after=heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
-    Serial.printf("OILSTRESS_END,frames=%lu,stopped=%u,heap_before=%lu,heap_after=%lu,heap_ok=%u\n",
+    const uint32_t after_largest=heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
+    const uint32_t min_free=heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
+    Serial.printf("OILSTRESS_END,frames=%lu,stopped=%u,heap_before=%lu,heap_after=%lu,largest_before=%lu,largest_after=%lu,min_free=%lu,heap_ok=%u\n",
         static_cast<unsigned long>(frames),stopped,static_cast<unsigned long>(before),
-        static_cast<unsigned long>(after),heap_caps_check_integrity_all(true));
+        static_cast<unsigned long>(after),static_cast<unsigned long>(before_largest),
+        static_cast<unsigned long>(after_largest),static_cast<unsigned long>(min_free),
+        heap_caps_check_integrity_all(true));
     Serial.println("END,OILSTRESS");
 }
 
