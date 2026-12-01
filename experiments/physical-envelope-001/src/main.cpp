@@ -1667,13 +1667,16 @@ void runOilStress(uint32_t seconds) {
         heap_caps_check_integrity_all(true));
     Serial.println("END,OILSTRESS");
 }
-struct FlowFrameTimes { uint32_t prepare_us=0,render_us=0,wait_us=0,total_us=0; };
+struct FlowFrameTimes { uint32_t prepare_us=0,render_us=0,wait_us=0,total_us=0; bool completed=false; };
 FlowFrameTimes renderFlowFrame(unsigned preset, uint32_t tick) {
     FlowFrameTimes out;
     const int64_t start=esp_timer_get_time();
     vl::prepareOilFlow(tick,preset);
     out.prepare_us=static_cast<uint32_t>(esp_timer_get_time()-start);
-    lcd.startWrite(); bool pending=false;
+    if(!vl::oilFlowMatches(tick,preset,vl::OilFlowVariant::Reference)) {
+        out.total_us=out.prepare_us;return out;
+    }
+    lcd.startWrite();bool pending=false;
     for(int y=0;y<kHeight;y+=g_rows) {
         uint16_t *tile=g_tiles[(y/g_rows)&1];
         int64_t mark=esp_timer_get_time();
@@ -1686,14 +1689,18 @@ FlowFrameTimes renderFlowFrame(unsigned preset, uint32_t tick) {
     }
     const int64_t mark=esp_timer_get_time(); if(pending) lcd.waitDMA();
     out.wait_us+=static_cast<uint32_t>(esp_timer_get_time()-mark);
-    lcd.endWrite(); out.total_us=static_cast<uint32_t>(esp_timer_get_time()-start);
-    return out;
+    lcd.endWrite();out.total_us=static_cast<uint32_t>(esp_timer_get_time()-start);
+    out.completed=true;return out;
 }
 void runFlowCheck() {
     Serial.println("BEGIN,FLOWCHECK");
     for(unsigned preset=0;preset<3;++preset) {
         uint32_t hash=2166136261U;
         vl::prepareOilFlow(17,preset);
+        if(!vl::oilFlowMatches(17,preset,vl::OilFlowVariant::Reference)) {
+            Serial.printf("ERROR,FLOWCHECK,prepare_failed,detail=%s\n",vl::oilFlowLastError());
+            Serial.println("FLOWCHECK_RESULT,FAIL,scope=preparation_failed");Serial.println("END,FLOWCHECK");return;
+        }
         for(int y=0;y<kHeight;y+=g_rows) {
             vl::renderOilFlow(g_tiles[0],0,y,kWidth,g_rows,17,preset);
             for(int i=0;i<kWidth*g_rows;++i) {
@@ -1712,10 +1719,15 @@ void runFlowFrames() {
     Serial.printf("FLOW_CONTEXT,width=320,height=240,rows=%d,presets=0:1:2,worker=0,samples=40,repetitions=3,clock=30_ticks_per_second,warmups=3,interval_scope=completion_including_yield,output=native_rgb565,strategy=pingpong\n",g_rows);
     uint32_t total[40],prepare[40],render[40],wait[40],interval[40];
     for(unsigned preset=0;preset<3;++preset) for(int rep=0;rep<3;++rep) {
-        for(uint32_t tick=0;tick<3;++tick) renderFlowFrame(preset,tick);
+        for(uint32_t tick=0;tick<3;++tick) if(!renderFlowFrame(preset,tick).completed) {
+            Serial.printf("ERROR,FLOWFRAMES,prepare_failed,detail=%s\n",vl::oilFlowLastError());Serial.println("END,FLOWFRAMES");return;
+        }
         int64_t previous=esp_timer_get_time(); delay(1);
         for(int i=0;i<40;++i) {
             const FlowFrameTimes t=renderFlowFrame(preset,17+i+43*rep);
+            if(!t.completed) {
+                Serial.printf("ERROR,FLOWFRAMES,prepare_failed,detail=%s\n",vl::oilFlowLastError());Serial.println("END,FLOWFRAMES");return;
+            }
             const int64_t now=esp_timer_get_time(); interval[i]=static_cast<uint32_t>(now-previous); previous=now;
             total[i]=t.total_us;prepare[i]=t.prepare_us;render[i]=t.render_us;wait[i]=t.wait_us;delay(1);
         }
@@ -1918,7 +1930,9 @@ void runSnapshot(char *args) {
             Serial.printf("VCR_SNAPSHOT_CONTEXT,version=1,variant=%s,variant_id=%u,preset=%d,mode=%d,worker=%u,rows=%d\n",
                 vl::oilFlowVariantName(g_flow_variant),static_cast<unsigned>(g_flow_variant),flow,
                 g_mode,g_mode==3&&g_render_worker,g_rows);
-        } else renderFlowFrame(static_cast<unsigned>(flow),frame);
+        }else if(!renderFlowFrame(static_cast<unsigned>(flow),frame).completed) {
+            Serial.printf("ERROR,SNAP,flow_prepare_failed,detail=%s\n",vl::oilFlowLastError());return;
+        }
     }
     else if(oil) { g_oil_mask_frame=UINT32_MAX; renderOilFrame(4,frame,true); }
     else

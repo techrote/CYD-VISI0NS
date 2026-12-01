@@ -26,7 +26,7 @@ int main(int argc,char** argv){
   }
   std::vector<uint16_t> guard(5,0x1234);vl::renderOilFlow(guard.data(),-1,0,1,1,17,0);vl::renderOilFlow(guard.data(),319,0,2,1,17,0);vl::renderOilFlow(guard.data(),0,239,1,2,17,0);vl::renderOilFlow(guard.data(),0,0,1,1,17,3);vl::renderOilFlow(nullptr,0,0,1,1,17,0);
   require(std::all_of(guard.begin(),guard.end(),[](uint16_t x){return x==0x1234;}),"invalid rectangle/preset wrote output");
-  std::printf("PASS,oil-flow-state,bytes=%zu,allocation=none\n",vl::oilFlowStateBytes());
+  std::printf("PASS,oil-flow-state,bytes=%zu,allocation=model-transition-only,layout=dynamic_fields_v1,pointer_bytes=%zu,size_t_bytes=%zu,active_grid_bytes=%zu,reserved_grid_bytes=%zu\n",vl::oilFlowStateBytes(),sizeof(void*),sizeof(size_t),vl::oilFlowActiveGridBytes(),vl::oilFlowReservedGridBytes());
   if(argc==3&&std::string(argv[1])=="--preview")for(unsigned p=0;p<3;++p){
    vl::renderOilFlow(full.data(),0,0,320,240,17,p);char still[80];std::snprintf(still,sizeof(still),"-p%u-frame17.rgb565le",p);write(std::string(argv[2])+still,full);
    for(unsigned i=0;i<72;++i){vl::renderOilFlow(full.data(),0,0,320,240,i*16U,p);char file[80];std::snprintf(file,sizeof(file),"-p%u-f%03u.rgb565le",p,i);write(std::string(argv[2])+file,full);}
