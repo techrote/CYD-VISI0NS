@@ -4,14 +4,18 @@ import hashlib
 import json
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
-from screenshots import EFFECTS
+from screenshots import EFFECTS, MATERIAL_EFFECTS
 
 ROOT=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('directory',type=Path)
 a=p.parse_args()
 results=[]
-for i,effect in enumerate(EFFECTS):
+captures=json.loads((a.directory/'index.json').read_text())
+selected=[entry['context']['scene'] for entry in captures]
+if not selected or any(effect not in EFFECTS for effect in selected):
+    raise ValueError('Screenshot index is empty or contains an unknown effect')
+for i,effect in enumerate(selected):
     metadata=json.loads((a.directory/(effect+'.json')).read_text())
     actual=(a.directory/(effect+'.rgb565le')).read_bytes()
     png=a.directory/(effect+'.png')
@@ -20,11 +24,15 @@ for i,effect in enumerate(EFFECTS):
     if effect=='oil':
         reference=ROOT/'evidence/preview-oil-4.rgb565le'
         expected=reference.read_bytes()
+    elif effect in MATERIAL_EFFECTS:
+        frame=int(metadata['context']['frame'])
+        reference=ROOT/f'evidence/material-native-002/{effect}-t{frame:03d}.rgb565le'
+        expected=reference.read_bytes()
     elif effect.startswith('mask-'):
         reference=ROOT/f'evidence/native-mask-preview-{effect.split("-")[1]}.rgb565le'
         expected=reference.read_bytes()
     else:
-        reference=ROOT/f'evidence/composite-preview-{i}.ppm'
+        reference=ROOT/f'evidence/composite-preview-{EFFECTS.index(effect)}.ppm'
         with Image.open(reference) as image:
             if image.size!=(320,240): raise ValueError('Reference dimensions differ')
             rgb=image.convert('RGB').tobytes()
@@ -42,12 +50,14 @@ for i,effect in enumerate(EFFECTS):
 report={'classification':'LCD controller GRAM compared with native frame17 reference; not optical measurement',
         'pixels':sum(r['pixels'] for r in results),'different_pixels':sum(r['different_pixels'] for r in results),'results':results}
 (a.directory/'comparison.json').write_text(json.dumps(report,indent=2)+'\n')
-gallery=Image.new('RGB',(1280,822),(24,24,28)); draw=ImageDraw.Draw(gallery)
+columns=4
+gallery_rows=(len(selected)+columns-1)//columns
+gallery=Image.new('RGB',(columns*320,42+gallery_rows*260),(24,24,28)); draw=ImageDraw.Draw(gallery)
 try: font=ImageFont.truetype('C:/Windows/Fonts/consola.ttf',16)
 except OSError: font=ImageFont.load_default()
 draw.text((12,8),'CYD LCD GRAM readbacks | frame 17 | controller pixels, not photographs',font=font,fill='white')
-for i,effect in enumerate(EFFECTS):
-    x=(i%4)*320; y=42+(i//4)*260
+for i,effect in enumerate(selected):
+    x=(i%columns)*320; y=42+(i//columns)*260
     draw.text((x+8,y),effect,font=font,fill='white')
     with Image.open(a.directory/(effect+'.png')) as image: gallery.paste(image,(x,y+20))
 gallery.save(a.directory/'gallery.png')

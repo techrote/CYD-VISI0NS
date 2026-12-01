@@ -11,6 +11,11 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 EFFECTS=('dual-field','masked-field','layered-four-layer','binary-argb1555',
          'rgb222-half','rgba2222-four','rgb222-invert','mask-1','mask-2','mask-4','mask-8','oil','oil2','oil3','oil4')
+MATERIAL_EFFECTS=(
+    'fire','smoke','steam','acid','water','mercury','lava','wires',
+    'neon','led','spark','charged-metal','circuitry','rocket','pipe','chainlink',
+    'foam','powder','ice','wet-stone','rust','plant','fungus','mite')
+EFFECTS += MATERIAL_EFFECTS
 
 
 def decode(path,output):
@@ -77,7 +82,7 @@ def main():
     if a.action=='decode': decode(a.capture,a.output); return
     if not re.fullmatch('[A-Za-z0-9_-]+',a.prefix) or not 0<=a.frame<=0xffffffff:
         raise ValueError('Invalid prefix/frame')
-    image=a.firmware or ROOT/'.pio/build'/('cyd-oil-'+a.profile.lower())/'firmware.bin'
+    image=a.firmware or ROOT/'.pio/build'/('cyd-materials-'+a.profile.lower())/'firmware.bin'
     output=ROOT/'evidence'/a.prefix; output.mkdir(exist_ok=False)
     metadata=[]
     for effect in a.effects:

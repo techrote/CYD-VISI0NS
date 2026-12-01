@@ -1,5 +1,31 @@
 # PHYSICAL-ENVELOPE-001 — Luna handover
 
+## CYD materials expansion — 2026-12-01
+
+This isolated worktree is on `lab/cyd-materials-001`, based on the completed
+oil checkpoint. It adds 16 new interpretations to the first eight: eight
+electric/industrial finishes and eight organic/surface finishes, for 24
+total. Start at [MATERIALS-001.md](MATERIALS-001.md) for the scene index and
+all-scene contact sheet. The accompanying reference cards are indexed at
+`research/shader-reference/INDEX.md`.
+
+All six kernel groups pass native O2/O3 ASan/UBSan checks, and the final
+shared-workspace gallery reproduces all 576 RGB565 frames byte-for-byte. The
+final `cyd-materials-o2` and `cyd-materials-o3` target builds both pass on the
+classic ESP32 target. Each build reports 118,128 bytes RAM use; O2 reports
+500,745 bytes flash use and O3 reports 514,645 bytes. The signal/nature caches
+reuse one lazily allocated 9,882-byte internal workspace; target heap health
+and timing still require COM28 receipts.
+
+At this handover point, the new material image is **built but not physically
+installed or qualified**. COM28 remains on its earlier oil audition firmware
+until the owner-designated manual BOOT/reset entry. No physical results should
+be inferred from the native previews or linker report. The final materials
+source and both image hashes are in `evidence/material-image-001/` after the
+package script runs. Physical installation, LCD GRAM screenshots, full 24-scene
+timing, stress and final live scene must be added here before this can leave
+Draft/HOLD.
+
 ## Oil side mission continuation — 2026-11-30
 
 COM28 now runs the isolated oil audition image, source commit

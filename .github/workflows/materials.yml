@@ -1,0 +1,64 @@
+name: CYD material lab qualification
+permissions:
+  contents: read
+concurrency:
+  group: materials-${{ github.ref }}
+  cancel-in-progress: true
+on:
+  pull_request:
+    paths:
+      - 'experiments/physical-envelope-001/**'
+      - '.github/workflows/materials.yml'
+  workflow_dispatch:
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pillow
+      - name: Check all six material kernel groups at O2 and O3 with sanitizers
+        working-directory: experiments/physical-envelope-001
+        run: |
+          set -euo pipefail
+          for opt in 2 3; do
+            g++ -std=c++11 -O${opt} -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/material_thermal.cpp tools/material_thermal_check.cpp -o /tmp/material_thermal_check
+            /tmp/material_thermal_check
+            g++ -std=c++11 -O${opt} -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/material_vapour.cpp tools/material_vapour_check.cpp -o /tmp/material_vapour_check
+            /tmp/material_vapour_check
+            g++ -std=c++11 -O${opt} -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/material_fluids.cpp tools/material_fluids_check.cpp -o /tmp/material_fluids_check
+            /tmp/material_fluids_check
+            g++ -std=c++11 -O${opt} -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/material_wires.cpp tools/material_wires_check.cpp -o /tmp/material_wires_check
+            /tmp/material_wires_check
+            g++ -std=c++11 -O${opt} -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/material_signal.cpp tools/material_signal_check.cpp -o /tmp/material_signal_check
+            /tmp/material_signal_check
+            g++ -std=c++11 -O${opt} -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/material_nature.cpp tools/material_nature_check.cpp -o /tmp/material_nature_check
+            /tmp/material_nature_check
+          done
+      - name: Build and reproduce the full native RGB565 gallery
+        working-directory: experiments/physical-envelope-001
+        run: |
+          g++ -std=c++11 -O3 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/material_dispatch.cpp src/material_thermal.cpp src/material_vapour.cpp src/material_fluids.cpp src/material_wires.cpp src/material_signal.cpp src/material_nature.cpp tools/material_gallery.cpp -o /tmp/material_gallery
+          mkdir -p /tmp/material-native
+          /tmp/material_gallery /tmp/material-native
+          python tools/material_gallery.py --input /tmp/material-native --output /tmp/material-gallery
+      - name: Run host evidence validators
+        working-directory: experiments/physical-envelope-001
+        run: python -m unittest discover -s tools -v
+  firmware:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [cyd-materials-o2, cyd-materials-o3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install platformio==6.1.18
+      - name: Build standalone classic CYD image
+        working-directory: experiments/physical-envelope-001
+        run: pio run -e ${{ matrix.env }}

@@ -9,7 +9,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_TAGS = {'KR', 'LCR', 'PRAW', 'FR', 'FRC', 'FRW', 'FRI', 'FRB', 'COR', 'SCR', 'CKR', 'CBR', 'CFR', 'CFC', 'CFW', 'CFI',
-            'MKR', 'MGR', 'MFR', 'MFC', 'MFU', 'MFW', 'MFI', 'OFR', 'OFB', 'OFM', 'OFA', 'OFW'}
+            'MKR', 'MGR', 'MFR', 'MFC', 'MFU', 'MFW', 'MFI', 'OFR', 'OFB', 'OFM', 'OFA', 'OFW',
+            'MFT', 'MFP'}
 OIL_COMMANDS = {'OILCHECK', 'OILFRAMES', 'OILSTRESS'}
 OIL_RAW_TAGS = {'OFR','OFB','OFM','OFA','OFW','OFI'}
 RAW_TAGS |= OIL_RAW_TAGS
@@ -19,6 +20,24 @@ OIL_POLICIES = ('regenerated', 'persistent')
 FLOW_COMMANDS = {'FLOWCHECK', 'FLOWFRAMES'}
 FLOW_RAW_TAGS = {'FLR', 'FLG', 'FLA', 'FLW', 'FLI'}
 RAW_TAGS |= FLOW_RAW_TAGS
+MATERIAL_COMMANDS = {'MATERIALCHECK', 'MATERIALFRAMES', 'MATERIALSTRESS'}
+MATERIAL_RAW_TAGS = {'MFT', 'MFP', 'MFR', 'MFW', 'MFI'}
+MATERIAL_NAMES = (
+    'fire', 'smoke', 'steam', 'acid', 'water', 'mercury', 'lava', 'wires',
+    'neon', 'led', 'spark', 'charged-metal', 'circuitry', 'rocket', 'pipe', 'chainlink',
+    'foam', 'powder', 'ice', 'wet-stone', 'rust', 'plant', 'fungus', 'mite')
+MATERIAL_FRAME17_HASHES = {
+    'fire': '4d7cb600', 'smoke': 'ffda810b', 'steam': '42308b82',
+    'acid': '57068258', 'water': '727b6931', 'mercury': '85f60c6c',
+    'lava': '767302ec', 'wires': '83e02ce2',
+    'neon': '31319bdb', 'led': '7caa5717', 'spark': 'e77dd9fb',
+    'charged-metal': '1311fdf5', 'circuitry': '4257661c', 'rocket': '6eee1a57',
+    'pipe': 'f8c3d1d8', 'chainlink': '0079c2ec',
+    'foam': '7eb39b29', 'powder': '68c63cae', 'ice': '3100ddcf',
+    'wet-stone': '242fdf80', 'rust': 'cfe68661', 'plant': '5eb7a01b',
+    'fungus': '53b33a7a', 'mite': '2fe0804e',
+}
+RAW_TAGS |= MATERIAL_RAW_TAGS
 OIL_CHECK_ORACLE_HASHES = {
     ('1', '0'): '000f1771', ('1', '1'): '51f43586',
     ('1', '17'): '4ca7c0d5', ('1', '255'): '2a0e3b42',
@@ -513,6 +532,120 @@ def validate_flow_records(command, records):
     except (KeyError, ValueError, TypeError) as exc:
         raise RuntimeError('Missing/malformed flow evidence fields') from exc
 
+
+def validate_material_records(command, records):
+    """Validate material scene hashes, frame samples, and stress heap records."""
+    name = command.split()[0].upper()
+    if name not in MATERIAL_COMMANDS:
+        return
+    tags = MATERIAL_RAW_TAGS | {
+        'MATERIAL_CONTEXT', 'MATERIAL_HASH', 'MATERIALCHECK_RESULT',
+        'MATERIAL_FRAMES_CONTEXT', 'MATERIAL_FRAME_HASH', 'MATERIAL_HEAP',
+        'MATERIALSTRESS', 'MATERIALSTRESS_END'}
+    blocks = composite_blocks(records, MATERIAL_COMMANDS, tags, set())
+    matching = [block for block_name, block in blocks if block_name == name]
+    if len(matching) != 1:
+        raise RuntimeError('Need one complete material command block')
+    lines = matching[0]
+    if any(line.startswith(('ERROR', 'STRESS_ERROR')) or ',FAIL' in line
+           or 'Guru Meditation' in line for line in lines):
+        raise RuntimeError('Material command reported failure')
+    allowed = {
+        'MATERIALCHECK': {'MATERIAL_CONTEXT', 'MATERIAL_HASH', 'MATERIALCHECK_RESULT'},
+        'MATERIALFRAMES': MATERIAL_RAW_TAGS | {'MATERIAL_FRAMES_CONTEXT', 'MATERIAL_FRAME_HASH', 'MATERIAL_HEAP'},
+        'MATERIALSTRESS': {'MATERIALSTRESS', 'MATERIALSTRESS_END'},
+    }[name]
+    if any(line.split(',')[0] in tags - allowed for line in lines):
+        raise RuntimeError('Unexpected material evidence tag')
+    try:
+        if name == 'MATERIALCHECK':
+            context = _oil_one(lines, 'MATERIAL_CONTEXT')
+            if any(context.get(key) != value for key, value in {
+                    'width': '320', 'height': '240', 'format': 'rgb565', 'tick': '17'}.items()):
+                raise RuntimeError('Unexpected material hash context')
+            found = {}
+            for line in lines:
+                if not line.startswith('MATERIAL_HASH,'):
+                    continue
+                cells = line.split(',')
+                scene = cells[1]
+                fields = dict(cell.split('=', 1) for cell in cells[2:])
+                if (scene not in MATERIAL_FRAME17_HASHES or scene in found
+                        or fields.get('tick') != '17'
+                        or fields.get('fnv32', '').lower() != MATERIAL_FRAME17_HASHES[scene]
+                        or fields.get('replay') != fields.get('fnv32')
+                        or fields.get('stable') != '1' or fields.get('animated') != '1'):
+                    raise RuntimeError('Material target frame differs from frozen native RGB565 oracle')
+                found[scene] = fields['fnv32'].lower()
+            if found.keys() != set(MATERIAL_FRAME17_HASHES):
+                raise RuntimeError('Incomplete material hash coverage')
+            results = [line for line in lines if line.startswith('MATERIALCHECK_RESULT,')]
+            if len(results) != 1 or not results[0].startswith('MATERIALCHECK_RESULT,PASS,'):
+                raise RuntimeError('Material check lacks PASS')
+            result = _fields(results[0].replace('MATERIALCHECK_RESULT,PASS,', 'RESULT,', 1))
+            if (result.get('effects') != '24' or result.get('heap_ok') != '1'
+                    or int(result.get('active_cache_payload_bytes', '0')) != 82357
+                    or int(result.get('extended_workspace_bytes', '0')) != 9882):
+                raise RuntimeError('Unexpected material check state/heap result')
+        elif name == 'MATERIALFRAMES':
+            context = _oil_one(lines, 'MATERIAL_FRAMES_CONTEXT')
+            if any(context.get(key) != value for key, value in {
+                    'width': '320', 'height': '240', 'effects': '24', 'samples': '40',
+                    'repetitions': '3', 'warmups': '3', 'interval_includes_yield': '1',
+                    'output': 'native_rgb565', 'pipeline': 'pingpong', 'worker': '0'}.items()):
+                raise RuntimeError('Unexpected material timing contract')
+            rows = context.get('rows')
+            if rows not in {'4', '8', '16'}:
+                raise RuntimeError('Invalid material row count')
+            expected = set(itertools.product(MATERIAL_NAMES, ('0',), ('0',), ('0', '1', '2')))
+            for tag in MATERIAL_RAW_TAGS:
+                _raw_grid(lines, tag, expected, 40)
+            samples = {tag: {} for tag in MATERIAL_RAW_TAGS}
+            for line in lines:
+                parsed = raw_record(line)
+                if parsed and parsed[0] in MATERIAL_RAW_TAGS:
+                    tag, key, values = parsed
+                    samples[tag][key] = values
+            for key in expected:
+                if any(value <= 0 for tag in ('MFT', 'MFI') for value in samples[tag][key]):
+                    raise RuntimeError('Material total/interval timings must be positive')
+                for tag in ('MFP', 'MFR', 'MFW'):
+                    if any(part > total for part, total in zip(samples[tag][key], samples['MFT'][key])):
+                        raise RuntimeError('Material phase time exceeds total frame time')
+                if any(total > interval for total, interval in zip(samples['MFT'][key], samples['MFI'][key])):
+                    raise RuntimeError('Material completion interval is shorter than total frame time')
+            hashes = set()
+            for line in lines:
+                if line.startswith('MATERIAL_FRAME_HASH,'):
+                    cells = line.split(',')
+                    fields = dict(cell.split('=', 1) for cell in cells[2:])
+                    if (len(cells) != 5 or cells[1] not in MATERIAL_NAMES
+                            or fields.get('rep') not in {'0', '1', '2'}
+                            or not re.fullmatch('[0-9a-fA-F]{8}', fields.get('fnv32', ''))):
+                        raise RuntimeError('Malformed material frame hash')
+                    key = (cells[1], fields['rep'])
+                    if key in hashes:
+                        raise RuntimeError('Duplicate material frame hash')
+                    hashes.add(key)
+            if len(hashes) != len(MATERIAL_NAMES) * 3:
+                raise RuntimeError('Incomplete material frame hash coverage')
+            heap = _oil_one(lines, 'MATERIAL_HEAP')
+            if (heap.get('integrity') != '1' or int(heap['free']) < 0
+                    or not 0 <= int(heap['largest']) <= int(heap['free'])
+                    or int(heap['min_free']) > min(int(heap['free']), int(heap['free_before']))):
+                raise RuntimeError('Material heap integrity/accounting failed')
+        else:
+            ends = [line for line in lines if line.startswith('MATERIALSTRESS_END,')]
+            if len(ends) != 1:
+                raise RuntimeError('Missing material stress result')
+            result = _fields(ends[0])
+            if (result.get('heap_ok') != '1' or int(result['frames']) <= 0
+                    or int(result['free_after']) < 0
+                    or not 0 <= int(result['largest_after']) <= int(result['free_after'])):
+                raise RuntimeError('Material stress heap integrity/accounting failed')
+    except (KeyError, ValueError, TypeError) as exc:
+        raise RuntimeError('Missing/malformed material evidence fields') from exc
+
 def validate_snapshot_records(command, records):
     if command.split()[0].upper() != 'SNAP':
         return None
@@ -522,7 +655,7 @@ def validate_snapshot_records(command, records):
     lines = blocks[0][1]
     fields = _fields(lines[0].split(',', 1)[1])
     args = command.split()
-    if (len(args) not in {2, 3} or args[1] not in set(SCENE_NAMES) | {'mask-' + n for n in MASK_LAYERS} | {'oil', 'oil2', 'oil3', 'oil4'}
+    if (len(args) not in {2, 3} or args[1] not in set(SCENE_NAMES) | {'mask-' + n for n in MASK_LAYERS} | {'oil', 'oil2', 'oil3', 'oil4'} | set(MATERIAL_NAMES)
             or fields.get('scene') != args[1] or fields.get('frame') != str(int(args[2]) if len(args) == 3 else 17)
             or not 0 <= int(fields['frame']) <= 0xffffffff
             or any(fields.get(k) != v for k, v in {'width': '320', 'height': '240', 'format': 'rgb565', 'source': 'lcd-gram'}.items())):
@@ -553,7 +686,7 @@ def main():
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--commands', nargs='+', default=['ID', 'SELFTEST', 'MEM'])
     p.add_argument('--timeout', type=float, default=1800)
-    p.add_argument('--firmware', type=Path, default=ROOT / '.pio/build/cyd-oil-o2/firmware.bin')
+    p.add_argument('--firmware', type=Path, default=ROOT / '.pio/build/cyd-materials-o2/firmware.bin')
     p.add_argument('--profile', choices=['O2','O3'], default='O2')
     p.add_argument('--demo-seconds', type=float, default=0,
                    help='Hold each acknowledged DEMO for 0..120 seconds while monitoring RX')
@@ -586,7 +719,7 @@ def main():
         line = data.decode('utf-8', errors='replace').strip()
         records.append(line)
         events.write(json.dumps({'unix': time.time(), 'rx': line}) + '\n'); events.flush()
-        if line.startswith(('ERROR', 'STRESS_ERROR')) or 'Guru Meditation' in line or 'SELFTEST_RESULT,FAIL' in line or 'VERIFY_RESULT,FAIL' in line or 'COMPCHECK_RESULT,FAIL' in line or 'MASKCHECK_RESULT,FAIL' in line or 'OILCHECK_RESULT,FAIL' in line or 'SNAP_RESULT,FAIL' in line or (line.startswith(('COMPSTRESS_END,', 'MASKSTRESS_END,', 'OILSTRESS_END,')) and 'heap_ok=0' in line):
+        if line.startswith(('ERROR', 'STRESS_ERROR')) or 'Guru Meditation' in line or 'SELFTEST_RESULT,FAIL' in line or 'VERIFY_RESULT,FAIL' in line or 'COMPCHECK_RESULT,FAIL' in line or 'MASKCHECK_RESULT,FAIL' in line or 'OILCHECK_RESULT,FAIL' in line or 'MATERIALCHECK_RESULT,FAIL' in line or 'SNAP_RESULT,FAIL' in line or (line.startswith(('COMPSTRESS_END,', 'MASKSTRESS_END,', 'OILSTRESS_END,', 'MATERIALSTRESS_END,')) and 'heap_ok=0' in line):
             raise RuntimeError(line)
         return line
     def read_until(predicate, timeout):
@@ -667,6 +800,7 @@ def main():
             validate_mask_records(command, records)
             validate_oil_records(command, records)
             validate_flow_records(command, records)
+            validate_material_records(command, records)
             validate_snapshot_records(command, records)
             if name == 'OPT':
                 hashes = {}

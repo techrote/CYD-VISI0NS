@@ -25,6 +25,9 @@
 #ifdef VLAB_OILSLICK
 #include "oil_flow.h"
 #endif
+#ifdef VLAB_MATERIALS
+#include "material_dispatch.h"
+#endif
 
 namespace {
 constexpr int kWidth = 320;
@@ -90,6 +93,13 @@ uint32_t g_oil_mask_frame = UINT32_MAX;
 bool g_live_flow = false;
 unsigned g_flow_preset = 0;
 int64_t g_flow_start = 0;
+#ifdef VLAB_MATERIALS
+bool g_live_material = false;
+bool g_material_gallery = false;
+unsigned g_material_effect = vl::kMaterialFire;
+int64_t g_material_start = 0;
+constexpr uint32_t kMaterialGalleryTicks = 150; // 5 seconds at 30 nominal ticks/s.
+#endif
 void renderMaskTileDirect(uint16_t *dst, int y, int rows, uint32_t frame, int layers, bool fast, bool wire) {
     vl::renderFast(dst,0,y,kWidth,rows,vl::Scene::Plasma,nullptr,frame,false);
     const size_t pixels=static_cast<size_t>(kWidth)*rows;
@@ -1692,6 +1702,162 @@ void runFlowFrames() {
 }
 #endif
 
+#ifdef VLAB_MATERIALS
+struct MaterialFrameTimes {
+    uint32_t prepare_us=0, render_us=0, wait_us=0, total_us=0;
+};
+
+MaterialFrameTimes renderMaterialFrame(unsigned effect, uint32_t tick) {
+    MaterialFrameTimes out;
+    const int64_t begin=esp_timer_get_time();
+    int64_t mark=begin;
+    vl::prepareMaterialFx(tick,effect);
+    out.prepare_us=static_cast<uint32_t>(esp_timer_get_time()-mark);
+    lcd.startWrite();
+    bool pending=false;
+    for(int y=0;y<kHeight;y+=g_rows) {
+        uint16_t *tile=g_tiles[(y/g_rows)&1];
+        mark=esp_timer_get_time();
+        vl::renderMaterialFx(tile,0,y,kWidth,g_rows,tick,effect);
+        out.render_us+=static_cast<uint32_t>(esp_timer_get_time()-mark);
+        if(pending) {
+            mark=esp_timer_get_time(); lcd.waitDMA();
+            out.wait_us+=static_cast<uint32_t>(esp_timer_get_time()-mark);
+        }
+        mark=esp_timer_get_time();
+        lcd.pushImageDMA(0,y,kWidth,g_rows,tile);
+        out.wait_us+=static_cast<uint32_t>(esp_timer_get_time()-mark);
+        pending=true;
+    }
+    if(pending) {
+        mark=esp_timer_get_time(); lcd.waitDMA();
+        out.wait_us+=static_cast<uint32_t>(esp_timer_get_time()-mark);
+    }
+    lcd.endWrite();
+    out.total_us=static_cast<uint32_t>(esp_timer_get_time()-begin);
+    return out;
+}
+
+uint32_t hashMaterialFrame(unsigned effect, uint32_t tick) {
+    uint32_t hash=2166136261U;
+    vl::prepareMaterialFx(tick,effect);
+    for(int y=0;y<kHeight;y+=g_rows) {
+        vl::renderMaterialFx(g_tiles[0],0,y,kWidth,g_rows,tick,effect);
+        for(int i=0;i<kWidth*g_rows;++i) {
+            const uint16_t p=g_tiles[0][i];
+            hash=(hash^static_cast<uint8_t>(p))*16777619U;
+            hash=(hash^static_cast<uint8_t>(p>>8))*16777619U;
+        }
+    }
+    return hash;
+}
+
+void runMaterialCheck() {
+    Serial.println("BEGIN,MATERIALCHECK");
+    Serial.printf("MATERIAL_CONTEXT,width=320,height=240,rows=%d,mode=%d,tick=17,format=rgb565,output=direct,scope=repeatability_and_full_frame_hash\n",g_rows,g_mode);
+    bool okay=true;
+    for(unsigned effect=0;effect<vl::kMaterialFxCount;++effect) {
+        const uint32_t first=hashMaterialFrame(effect,17);
+        const uint32_t replay=hashMaterialFrame(effect,17);
+        const uint32_t next=hashMaterialFrame(effect,18);
+        const bool stable=first==replay;
+        const bool animated=first!=next;
+        okay &= stable && animated && first!=0;
+        Serial.printf("MATERIAL_HASH,%s,tick=17,fnv32=%08lx,replay=%08lx,next=%08lx,stable=%u,animated=%u\n",
+                      vl::materialFxName(effect),static_cast<unsigned long>(first),
+                      static_cast<unsigned long>(replay),static_cast<unsigned long>(next),stable,animated);
+    }
+    const bool heap_ok=heap_caps_check_integrity_all(true);
+    Serial.printf("MATERIALCHECK_RESULT,%s,effects=%u,active_cache_payload_bytes=%lu,extended_workspace_bytes=%lu,heap_ok=%u\n",
+                  okay&&heap_ok?"PASS":"FAIL",static_cast<unsigned>(vl::kMaterialFxCount),
+                  static_cast<unsigned long>(vl::materialFxTotalStateBytes()),
+                  static_cast<unsigned long>(vl::materialFxWorkspaceBytes()),heap_ok);
+    Serial.println("END,MATERIALCHECK");
+}
+
+void runMaterialFrames() {
+    Serial.println("BEGIN,MATERIALFRAMES");
+    const uint32_t free_before=heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
+    const uint32_t largest_before=heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
+    Serial.printf("MATERIAL_FRAMES_CONTEXT,width=320,height=240,rows=%d,mode=%d,effects=%u,samples=%d,repetitions=%d,warmups=3,timing=prepare|raster|submit_wait|total|completion_interval,interval_includes_yield=1,output=native_rgb565,pipeline=pingpong,worker=0\n",
+                  g_rows,g_mode,static_cast<unsigned>(vl::kMaterialFxCount),kFrameSamples,kKernelReps);
+    uint32_t total[kFrameSamples],prep[kFrameSamples],raster[kFrameSamples],wait[kFrameSamples],interval[kFrameSamples];
+    for(unsigned effect=0;effect<vl::kMaterialFxCount;++effect) {
+        for(int rep=0;rep<kKernelReps;++rep) {
+            for(int warm=0;warm<3;++warm) renderMaterialFrame(effect,static_cast<uint32_t>(warm));
+            int64_t previous=esp_timer_get_time(); delay(1);
+            for(int i=0;i<kFrameSamples;++i) {
+                const uint32_t tick=static_cast<uint32_t>(17+i+rep*43);
+                const MaterialFrameTimes t=renderMaterialFrame(effect,tick);
+                const int64_t now=esp_timer_get_time();
+                interval[i]=static_cast<uint32_t>(now-previous); previous=now;
+                total[i]=t.total_us; prep[i]=t.prepare_us; raster[i]=t.render_us; wait[i]=t.wait_us;
+                delay(1);
+            }
+            const char* name=vl::materialFxName(effect);
+            printRaw("MFT",name,0,0,rep,total,kFrameSamples);
+            printRaw("MFP",name,0,0,rep,prep,kFrameSamples);
+            printRaw("MFR",name,0,0,rep,raster,kFrameSamples);
+            printRaw("MFW",name,0,0,rep,wait,kFrameSamples);
+            printRaw("MFI",name,0,0,rep,interval,kFrameSamples);
+            Serial.printf("MATERIAL_FRAME_HASH,%s,rep=%d,tick=%u,fnv32=%08lx\n",name,rep,
+                          17U+static_cast<unsigned>(kFrameSamples-1)+static_cast<unsigned>(rep)*43U,
+                          static_cast<unsigned long>(hashMaterialFrame(effect,
+                              17U+static_cast<unsigned>(kFrameSamples-1)+static_cast<unsigned>(rep)*43U)));
+        }
+    }
+    Serial.printf("MATERIAL_HEAP,integrity=%u,free=%lu,largest=%lu,min_free=%lu,free_before=%lu,largest_before=%lu\n",
+                  heap_caps_check_integrity_all(true),
+                  static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+                  static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+                  static_cast<unsigned long>(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+                  static_cast<unsigned long>(free_before),static_cast<unsigned long>(largest_before));
+    Serial.println("END,MATERIALFRAMES");
+}
+
+void runMaterialStress(uint32_t seconds) {
+    if(!seconds) seconds=600;
+    seconds=std::min(seconds,7200U);
+    const uint32_t before=heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
+    const uint32_t largest_before=heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
+    Serial.printf("BEGIN,MATERIALSTRESS,seconds=%lu,rotation_seconds=5,rows=%d,mode=%d\n",
+                  static_cast<unsigned long>(seconds),g_rows,g_mode);
+    const int64_t start=esp_timer_get_time();
+    int64_t report=start;
+    uint32_t frames=0;
+    bool stopped=false;
+    while(static_cast<uint64_t>(esp_timer_get_time()-start)<static_cast<uint64_t>(seconds)*1000000ULL && !stopped) {
+        const int64_t elapsed=esp_timer_get_time()-start;
+        const unsigned effect=static_cast<unsigned>((elapsed/5000000LL)%vl::kMaterialFxCount);
+        const uint32_t tick=static_cast<uint32_t>((elapsed/33333LL)%kMaterialGalleryTicks);
+        renderMaterialFrame(effect,tick);
+        ++frames;
+        if(Serial.available()) { String command=Serial.readStringUntil('\n'); command.trim(); stopped=command.equalsIgnoreCase("STOP"); }
+        const int64_t now=esp_timer_get_time();
+        if(now-report>=60000000LL) {
+            Serial.printf("MATERIALSTRESS,elapsed_ms=%lu,frames=%lu,effect=%s,free=%lu,largest=%lu,min_free=%lu,heap_ok=%u\n",
+                          static_cast<unsigned long>((now-start)/1000),static_cast<unsigned long>(frames),
+                          vl::materialFxName(effect),
+                          static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+                          static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+                          static_cast<unsigned long>(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+                          heap_caps_check_integrity_all(true));
+            report=now;
+        }
+        delay(1);
+    }
+    Serial.printf("MATERIALSTRESS_END,frames=%lu,elapsed_us=%llu,stopped=%u,free_before=%lu,free_after=%lu,largest_before=%lu,largest_after=%lu,min_free=%lu,heap_ok=%u\n",
+                  static_cast<unsigned long>(frames),static_cast<unsigned long long>(esp_timer_get_time()-start),stopped,
+                  static_cast<unsigned long>(before),
+                  static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+                  static_cast<unsigned long>(largest_before),
+                  static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+                  static_cast<unsigned long>(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+                  heap_caps_check_integrity_all(true));
+    Serial.println("END,MATERIALSTRESS");
+}
+#endif
+
 void runSnapshot(char *args) {
     while(*args==' ' || *args=='\t') ++args;
     char *name=args;
@@ -1708,6 +1874,9 @@ void runSnapshot(char *args) {
         }
     }
     int scene=-1,layers=0,flow=-1; bool oil=false;
+#ifdef VLAB_MATERIALS
+    const int material=vl::parseMaterialFx(name);
+#endif
     for(int i=0;i<vl::kCompositeSceneCount;++i)
         if(strcmp(name,vl::compositeName(static_cast<vl::CompositeScene>(i)))==0) scene=i;
     for(int count:kMaskLayerCounts) {
@@ -1718,7 +1887,11 @@ void runSnapshot(char *args) {
     if(strcmp(name,"oil")==0) oil=true;
     for(int p=0;p<3;++p) { char label[8]; snprintf(label,sizeof(label),"oil%d",p+2); if(strcmp(name,label)==0) flow=p; }
 #endif
-    if(scene<0 && !layers && !oil && flow<0) { Serial.println("ERROR,SNAP,unknown_effect"); return; }
+    if(scene<0 && !layers && !oil && flow<0
+#ifdef VLAB_MATERIALS
+       && material<0
+#endif
+       ) { Serial.println("ERROR,SNAP,unknown_effect"); return; }
     if(layers && !allocateMaskPlanes(layers)) return;
 #ifdef VLAB_OILSLICK
     if(oil && !ensureOilPlanes(4)) return;
@@ -1732,6 +1905,10 @@ void runSnapshot(char *args) {
 #ifdef VLAB_OILSLICK
     if(flow>=0) renderFlowFrame(static_cast<unsigned>(flow),frame);
     else if(oil) { g_oil_mask_frame=UINT32_MAX; renderOilFrame(4,frame,true); }
+    else
+#endif
+#ifdef VLAB_MATERIALS
+    if(material>=0) renderMaterialFrame(static_cast<unsigned>(material),frame);
     else
 #endif
     if(layers) renderMaskFrame(layers,true,true,frame);
@@ -1772,6 +1949,9 @@ void printHelp() {
     Serial.println("OILSLICK,OILCHECK,OILFRAMES,OILSTRESS seconds,DEMO oil");
     Serial.println("OILFLOW,FLOWCHECK,FLOWFRAMES,DEMO oil2|oil3|oil4,SNAP oil2|oil3|oil4 [frame]");
 #endif
+#ifdef VLAB_MATERIALS
+    Serial.println("MATERIALS,MATERIALCHECK,MATERIALFRAMES,MATERIALSTRESS seconds,DEMO <material>|materials,SNAP <material> [tick]");
+#endif
     Serial.println("SNAPSHOT,SNAP composite-name|mask-1|mask-2|mask-4|mask-8|oil [frame_uint32]");
 }
 
@@ -1782,6 +1962,9 @@ void handleCommand(char *line) {
         g_live_enabled = false;
         g_live_oil = false;
         g_live_flow = false;
+#ifdef VLAB_MATERIALS
+        g_live_material=false; g_material_gallery=false;
+#endif
         releaseMaskPlanes(); g_oil_mask_frame=UINT32_MAX;
         vl::releaseDemoState(&g_live_state);
         g_live_state_ready = false;
@@ -1793,11 +1976,18 @@ void handleCommand(char *line) {
     if(g_live_oil) { releaseMaskPlanes(); g_oil_mask_frame=UINT32_MAX; }
     g_live_oil = false;
     g_live_flow = false;
+#ifdef VLAB_MATERIALS
+    g_live_material=false; g_material_gallery=false;
+#endif
     vl::releaseDemoState(&g_live_state);
     g_live_state_ready = false;
     if(g_tile_count<2 && (strcasecmp(line,"SELFTEST")==0 || strcasecmp(line,"VERIFY")==0 ||
         strcasecmp(line,"OPT")==0 || strcasecmp(line,"SCENES")==0 || strncasecmp(line,"COMP",4)==0 || strncasecmp(line,"MASK",4)==0 || strncasecmp(line,"OIL",3)==0 || strncasecmp(line,"FLOW",4)==0 ||
-        strncasecmp(line,"STRESS",6)==0 || strncasecmp(line,"DEMO",4)==0 || strncasecmp(line,"SNAP",4)==0)) {
+        strncasecmp(line,"STRESS",6)==0 || strncasecmp(line,"DEMO",4)==0 || strncasecmp(line,"SNAP",4)==0
+#ifdef VLAB_MATERIALS
+        || strncasecmp(line,"MATERIAL",8)==0
+#endif
+        )) {
         Serial.println("ERROR,display,two_dma_tiles_required"); return;
     }
     if (strncasecmp(line, "MODE ", 5) == 0) {
@@ -1842,6 +2032,17 @@ void handleCommand(char *line) {
         else runOilStress(static_cast<uint32_t>(seconds));
     }
 #endif
+#ifdef VLAB_MATERIALS
+    else if (strcasecmp(line,"MATERIALCHECK")==0) runMaterialCheck();
+    else if (strcasecmp(line,"MATERIALFRAMES")==0) runMaterialFrames();
+    else if (strncasecmp(line,"MATERIALSTRESS",14)==0 && (line[14]=='\0' || line[14]==' ')) {
+        char *arg=line+14; while(*arg==' ') ++arg;
+        char *end=nullptr; const unsigned long seconds=*arg?strtoul(arg,&end,10):600;
+        if((*arg && (end==arg || *end)) || seconds<1 || seconds>7200)
+            Serial.println("ERROR,MATERIALSTRESS,seconds_1_to_7200");
+        else runMaterialStress(static_cast<uint32_t>(seconds));
+    }
+#endif
     else if (strncasecmp(line,"SNAP ",5)==0) runSnapshot(line+5);
     else if (strcasecmp(line, "CORES") == 0) runCoreSweep();
     else if (strcasecmp(line, "SCROLL") == 0) runHardwareScroll();
@@ -1852,6 +2053,24 @@ void handleCommand(char *line) {
     } else if (strncasecmp(line, "DEMO", 4) == 0) {
         char *name = line + 4;
         while (*name == ' ' || *name == '\t') ++name;
+#ifdef VLAB_MATERIALS
+        if(strcasecmp(name,"materials")==0) {
+            g_material_gallery=true; g_live_material=true; g_material_start=esp_timer_get_time();
+            renderMaterialFrame(vl::kMaterialFire,0);
+            g_live_enabled=true;
+            Serial.printf("OK,DEMO,materials,rotation_seconds=5,effects=%u\n",static_cast<unsigned>(vl::kMaterialFxCount));
+            Serial.flush(); return;
+        }
+        const int material=vl::parseMaterialFx(name);
+        if(material>=0) {
+            g_material_gallery=false; g_material_effect=static_cast<unsigned>(material);
+            g_material_start=esp_timer_get_time();
+            renderMaterialFrame(g_material_effect,0);
+            g_live_material=true; g_live_enabled=true;
+            Serial.printf("OK,DEMO,%s\n",vl::materialFxName(g_material_effect));
+            Serial.flush(); return;
+        }
+#endif
 #ifdef VLAB_OILSLICK
         for(unsigned p=0;p<3;++p) {
             char label[8]; snprintf(label,sizeof(label),"oil%u",p+2);
@@ -1904,6 +2123,14 @@ void liveDraw() {
         renderFlowFrame(g_flow_preset,tick); delay(1); return;
     }
     if (g_live_oil) { renderOilFrame(g_live_oil_layers,g_live_frame++,true); delay(1); return; }
+#endif
+#ifdef VLAB_MATERIALS
+    if(g_live_material) {
+        const uint32_t elapsed=static_cast<uint32_t>((esp_timer_get_time()-g_material_start)/33333);
+        const unsigned effect=g_material_gallery ? (elapsed/kMaterialGalleryTicks)%vl::kMaterialFxCount : g_material_effect;
+        const uint32_t tick=g_material_gallery ? elapsed%kMaterialGalleryTicks : elapsed;
+        renderMaterialFrame(effect,tick); delay(1); return;
+    }
 #endif
     if ((g_live_scene == vl::Scene::Cellular || g_live_scene == vl::Scene::Feedback) && !g_live_state_ready) {
         if (!setLiveScene(g_live_scene)) return;

@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "title": "CYD interpretations of CyberSand material appearances",
+  "classification": "Independent opaque RGB565 procedural scenes; native host frames, not yet physical qualification",
+  "target": {
+    "width": 320,
+    "height": 240,
+    "pixel_format": "RGB565",
+    "tick_rate_hz": 30,
+    "coordinates": "absolute display pixels; tile/crop exact",
+    "allocation": "direct RGB565 tiles; one 9,882-byte shared field workspace is allocated on first extended effect; no full RGB framebuffer"
+  },
+  "donor": {
+    "repository": "https://github.com/techrote/cybersand",
+    "path": "godot/shaders/material_palette.gdshader",
+    "snapshot_commit": "5ae183cf2bce98fe667801a7b609a586bfc274be",
+    "shader_sha256": "f686ca416b5b011751ddd5d38a24824742d01cb8d489b46710ee1f1fbb2a09c1",
+    "license_status": "Donor LICENSE_STATUS.md records that no public license has been selected. These are independent, owner-directed adaptations; no donor shader source was copied.",
+    "port_limit": "Incoming material colour/alpha, cellular-world condition, surrounding world, lighting, and physical material simulation are not reproduced."
+  },
+  "cache_bytes": {
+    "thermal_shared_fire_lava": 9882,
+    "vapour_shared_smoke_steam": 38967,
+    "liquid_shared_acid_water_mercury": 19772,
+    "wires": 3845,
+    "signal_family_payload": 9891,
+    "nature_family_payload": 9888,
+    "all_family_payload_sum": 92245,
+    "active_cache_payload_bytes": 82357,
+    "extended_shared_heap_workspace_bytes": 9882,
+    "scope": "The signal and nature families overlay one heap workspace because only one material is selected at a time. Payload totals are source-reported; target linker RAM, current free heap, largest block and allocator health must be read from the actual build/runtime."
+  },
+  "effects": [
+    {
+      "id": 0,
+      "name": "fire",
+      "command": "DEMO fire",
+      "donor_flair": 30,
+      "implementation": "src/material_thermal.cpp",
+      "grid_spacing_px": 4,
+      "model": "Tapered rising field, broad bend plus finer licks, dark negative space, heat-ramp body and sparse upward embers.",
+      "frame17_fnv1a_rgb565le": "4d7cb600"
+    },
+    {
+      "id": 1,
+      "name": "smoke",
+      "command": "DEMO smoke",
+      "donor_flair": 34,
+      "implementation": "src/material_vapour.cpp",
+      "grid_spacing_px": 2,
+      "model": "One dark asymmetric billow with correlated soft wisps, curled cool-lit rims and sparse soot.",
+      "frame17_fnv1a_rgb565le": "ffda810b"
+    },
+    {
+      "id": 2,
+      "name": "steam",
+      "command": "DEMO steam",
+      "donor_flair": 35,
+      "implementation": "src/material_vapour.cpp",
+      "grid_spacing_px": 2,
+      "model": "Two narrow independently swaying pale plumes, pearl ridges and sparse moving condensation glints.",
+      "frame17_fnv1a_rgb565le": "42308b82"
+    },
+    {
+      "id": 3,
+      "name": "acid",
+      "command": "DEMO acid",
+      "donor_flair": 39,
+      "implementation": "src/material_fluids.cpp",
+      "grid_spacing_px": 4,
+      "model": "Emerald/olive rolling field with lime contour filaments, rising bubbles and sparse fizz.",
+      "frame17_fnv1a_rgb565le": "57068258"
+    },
+    {
+      "id": 4,
+      "name": "water",
+      "command": "DEMO water",
+      "donor_flair": 29,
+      "implementation": "src/material_fluids.cpp",
+      "grid_spacing_px": 4,
+      "model": "Deep blue warped sheets and cyan interference caustics with sparse phase-gated glints.",
+      "frame17_fnv1a_rgb565le": "727b6931"
+    },
+    {
+      "id": 5,
+      "name": "mercury",
+      "command": "DEMO mercury",
+      "donor_flair": 40,
+      "implementation": "src/material_fluids.cpp",
+      "grid_spacing_px": 4,
+      "model": "Two-scale warped reflection field with black troughs, cool silver bands and pin highlights.",
+      "frame17_fnv1a_rgb565le": "85f60c6c"
+    },
+    {
+      "id": 6,
+      "name": "lava",
+      "command": "DEMO lava",
+      "donor_flair": 31,
+      "implementation": "src/material_thermal.cpp",
+      "grid_spacing_px": 4,
+      "model": "Broad basalt plates, narrow incandescent seams, deeper churn and timed gold glints.",
+      "frame17_fnv1a_rgb565le": "767302ec"
+    },
+    {
+      "id": 7,
+      "name": "wires",
+      "command": "DEMO wires",
+      "donor_flair": [24, 41],
+      "implementation": "src/material_wires.cpp",
+      "grid_spacing_px": null,
+      "model": "Six bent insulated RGB565 cable strands with round radial shade, parallel jacket filaments, collars and traveling core packets.",
+      "frame17_fnv1a_rgb565le": "83e02ce2"
+    },
+    {
+      "id": 8,
+      "name": "neon",
+      "command": "DEMO neon",
+      "donor_flair": 27,
+      "implementation": "src/material_signal.cpp",
+      "grid_spacing_px": 4,
+      "model": "Three intertwined cyan, magenta and amber glass tubes with curved paths and travelling highlight.",
+      "frame17_fnv1a_rgb565le": "31319bdb"
+    },
+    {
+      "id": 9,
+      "name": "led",
+      "command": "DEMO led",
+      "donor_flair": 28,
+      "implementation": "src/material_signal.cpp",
+      "grid_spacing_px": 4,
+      "model": "Dark micro-dot diode panel with a wide travelling multicolour waveform and scan sweep.",
+      "frame17_fnv1a_rgb565le": "7caa5717"
+    },
+    {
+      "id": 10,
+      "name": "spark",
+      "command": "DEMO spark",
+      "donor_flair": 32,
+      "implementation": "src/material_signal.cpp",
+      "grid_spacing_px": 4,
+      "model": "Rising deterministic embers with warm tails, white-hot cores and crackle streaks.",
+      "frame17_fnv1a_rgb565le": "e77dd9fb"
+    },
+    {
+      "id": 11,
+      "name": "charged-metal",
+      "command": "DEMO charged-metal",
+      "donor_flair": 41,
+      "implementation": "src/material_signal.cpp",
+      "grid_spacing_px": 4,
+      "model": "Machined gunmetal plates carry sparse crawling cyan electrical paths and rivet glints.",
+      "frame17_fnv1a_rgb565le": "1311fdf5"
+    },
+    {
+      "id": 12,
+      "name": "circuitry",
+      "command": "DEMO circuitry",
+      "donor_flair": 42,
+      "implementation": "src/material_signal.cpp",
+      "grid_spacing_px": 4,
+      "model": "Teal printed-circuit tracks route bright data pulses around offset junctions.",
+      "frame17_fnv1a_rgb565le": "4257661c"
+    },
+    {
+      "id": 13,
+      "name": "rocket",
+      "command": "DEMO rocket",
+      "donor_flair": 50,
+      "implementation": "src/material_signal.cpp",
+      "grid_spacing_px": 4,
+      "model": "Small striped rocket climbs then opens into a colourful eight-direction firework starburst; cycle 150 ticks.",
+      "frame17_fnv1a_rgb565le": "6eee1a57"
+    },
+    {
+      "id": 14,
+      "name": "pipe",
+      "command": "DEMO pipe",
+      "donor_flair": 20,
+      "implementation": "src/material_signal.cpp",
+      "grid_spacing_px": 4,
+      "model": "Three steel cylinders with round shading, cool rim light, collar rings and moving highlights.",
+      "frame17_fnv1a_rgb565le": "f8c3d1d8"
+    },
+    {
+      "id": 15,
+      "name": "chainlink",
+      "command": "DEMO chainlink",
+      "donor_flair": 19,
+      "implementation": "src/material_signal.cpp",
+      "grid_spacing_px": 4,
+      "model": "Silver woven fence with blue-lit diamond apertures and travelling strand highlights.",
+      "frame17_fnv1a_rgb565le": "0079c2ec"
+    },
+    {
+      "id": 16,
+      "name": "foam",
+      "command": "DEMO foam",
+      "donor_flair": 36,
+      "implementation": "src/material_nature.cpp",
+      "grid_spacing_px": 4,
+      "model": "Jittered upward-drifting bubble cells with offset inner rims and small cool glints.",
+      "representative_tick": 17,
+      "fnv1a_rgb565le": "7eb39b29"
+    },
+    {
+      "id": 17,
+      "name": "powder",
+      "command": "DEMO powder",
+      "donor_flair": 33,
+      "implementation": "src/material_nature.cpp",
+      "grid_spacing_px": 4,
+      "model": "Granular brown clusters, overlapping facets, pitted grains and travelling glints.",
+      "representative_tick": 43,
+      "fnv1a_rgb565le": "0398887c"
+    },
+    {
+      "id": 18,
+      "name": "ice",
+      "command": "DEMO ice",
+      "donor_flair": 38,
+      "implementation": "src/material_nature.cpp",
+      "grid_spacing_px": 4,
+      "model": "Staggered blue crystal plates split into facets, edge cracks and moving white glints.",
+      "representative_tick": 61,
+      "fnv1a_rgb565le": "d65eb5aa"
+    },
+    {
+      "id": 19,
+      "name": "wet-stone",
+      "command": "DEMO wet-stone",
+      "donor_flair": 45,
+      "implementation": "src/material_nature.cpp",
+      "grid_spacing_px": 4,
+      "model": "Offset rows of dark cobbles with mortar joints, wet shading and short rain reflections.",
+      "representative_tick": 83,
+      "fnv1a_rgb565le": "db585f62"
+    },
+    {
+      "id": 20,
+      "name": "rust",
+      "command": "DEMO rust",
+      "donor_flair": 17,
+      "implementation": "src/material_nature.cpp",
+      "grid_spacing_px": 4,
+      "model": "Oxide islands with plate boundaries, pitting, downward drips and micro-cracks.",
+      "representative_tick": 127,
+      "fnv1a_rgb565le": "34d2c15b"
+    },
+    {
+      "id": 21,
+      "name": "plant",
+      "command": "DEMO plant",
+      "donor_flair": 47,
+      "implementation": "src/material_nature.cpp",
+      "grid_spacing_px": 4,
+      "model": "Three swaying vines with alternating leaves, midribs, stem nodes and motes.",
+      "representative_tick": 211,
+      "fnv1a_rgb565le": "a235c18f"
+    },
+    {
+      "id": 22,
+      "name": "fungus",
+      "command": "DEMO fungus",
+      "donor_flair": 48,
+      "implementation": "src/material_nature.cpp",
+      "grid_spacing_px": 4,
+      "model": "Pale cap-and-stem bodies above a fine mycelium web with timed magenta pulse.",
+      "representative_tick": 257,
+      "fnv1a_rgb565le": "d71f2752"
+    },
+    {
+      "id": 23,
+      "name": "mite",
+      "command": "DEMO mite",
+      "donor_flair": 49,
+      "implementation": "src/material_nature.cpp",
+      "grid_spacing_px": 4,
+      "model": "Segmented chitinous arthropod with moving interference colours, bent legs, antennae and eyes.",
+      "representative_tick": 293,
+      "fnv1a_rgb565le": "75f7b754"
+    }
+  ],
+  "gallery": {
+    "autocycle_command": "DEMO materials",
+    "seconds_per_effect": 5,
+    "native_samples_each": 24,
+    "tick_step": 12,
+    "native_manifest": "../../evidence/material-native-002/manifest.csv",
+    "host_contact_sheet": "../../evidence/material-gallery-002/materials-contact.png",
+    "host_previews_are_physical_evidence": false
+  }
+}

@@ -21,6 +21,10 @@ They retain the CyberSand oil equations, coordinate/time units, fixed-point
 implementation, source identifiers, and the separately preserved original
 iridescent-band specimen. Target results are in
 [oil flow qualification](experiments/physical-envelope-001/OIL-FLOW-QUALIFICATION.md).
+The current continuation adds the independent [CyberSand inspired material
+gallery](experiments/physical-envelope-001/MATERIALS-001.md), a 24-scene suite
+covering liquids, fire and vapour, electrical/industrial finishes, and organic
+surfaces while retaining the finished oil specimens.
 
 Develop competing rendering architectures and independent specimens before imposing a common graphics engine. Prefer compelling working visual results to infrastructure for its own sake.
 

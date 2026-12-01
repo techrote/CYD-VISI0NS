@@ -1,7 +1,8 @@
 # CYD Vision Lab: Physical Envelope 001
 
 This checkout's current continuation is the
-[oil side mission](OIL-FLOW-QUALIFICATION.md), with the original
+[CyberSand inspired materials gallery](MATERIALS-001.md), followed by the
+finished [oil side mission](OIL-FLOW-QUALIFICATION.md), with the original
 [preserved iridescent-band specimen](IRIDESCENT-BANDS-001.md) plus three
 CyberSand-style live presets. Its exact installed image and physical results
 are recorded separately from the inherited lab checkpoint below. Portable
@@ -13,16 +14,19 @@ VISIONS foundation branch.
 
 ## Preparation status
 
-Review fixes, native correctness tests and both target builds are complete.
-See `HANDOVER.md` for the installed-image qualification status and launch steps.
+The inherited physical-envelope and OILSLICK checkpoints are complete. The
+current 24-scene expansion has passing host evidence tests; its full target
+build and physical audition are recorded separately in `HANDOVER.md` and
+`MATERIALS-001.md`.
 The initial build and 8 MHz readback captures in `evidence/validation-01` and
 `validation-02` are diagnostic history and are not final performance results.
 The final firmware uses 40 MHz writes and conservative 4 MHz reads.
 
 The owner-designated COM28 CYD was positively identified by esptool as an
 ESP32-D0WD-V3 revision 3.1 with 4 MB flash. Only COM28 has been opened.
-The donor pin configuration is attributed in `NOTICE.md`. The target repository
-is techrote/CYD-VISI0NS, branch `lab/visions-physical-envelope-001`.
+The donor pin configuration is attributed in `NOTICE.md`. This isolated
+continuation is on branch `lab/cyd-materials-001`; it leaves the VISIONS
+foundation integration branch untouched.
 
 ## Build
 
@@ -31,6 +35,8 @@ From this directory:
 ```powershell
 pio run -e cyd-lab-o2
 pio run -e cyd-lab-o3
+pio run -e cyd-materials-o2
+pio run -e cyd-materials-o3
 ```
 
 Both use PlatformIO Espressif32 7.1.3, Arduino-ESP32 core 2.0.17,
@@ -63,6 +69,13 @@ The board starts idle. Open a 115200 baud serial connection and send one command
 | `SCROLL` | ILI9341 `VSCRDEF` / `VSCRSADD` command timing and visible scroll demonstration in portrait mode |
 | `STRESS seconds` | Continuous four-scene rotation with heap and frame-rate checkpoints, up to 2 hours |
 | `DEMO name` | Leave one procedural scene running on the display |
+
+The materials extension retains oil and adds a 24-effect gallery,
+`MATERIALCHECK`, `MATERIALFRAMES`, `MATERIALSTRESS seconds`, and
+`SNAP <material> [tick]`. `DEMO materials` rotates through every effect for
+five seconds. The signal and nature portfolios share one 9,882-byte internal
+field workspace, allocated lazily on first use; `MATERIALCHECK` reports its
+size alongside the active cache payload.
 
 `KERNELS` returns per-sample timings, not only summaries. Each case uses three
 warmups and 256 timed steps. Allocation, initialization, and output checks are
