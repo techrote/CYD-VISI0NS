@@ -28,7 +28,10 @@ def main():
   env['UBSAN_OPTIONS']='halt_on_error=1:print_stacktrace=1'
  paths=sorted(set(p for sources in CHECKS.values() for p in sources))
  paths+=[p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'src').glob('*.h'))]
+ paths+=[p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'tools').rglob('*.py'))]
+ paths=sorted(set(paths))
  receipt=dict(classification='HOST_NATIVE; no physical performance claim',
+  source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
   compiler=subprocess.check_output([a.compiler,'--version'],text=True).splitlines()[0],
   machine=platform.machine(),system=platform.system(),flags=flags,sanitizer=a.sanitize,
   leak_check=a.sanitize and not a.disable_leak_check,

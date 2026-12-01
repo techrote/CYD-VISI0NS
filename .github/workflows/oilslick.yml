@@ -55,15 +55,19 @@ jobs:
           python-version: '3.12'
       - name: Compile production command and worker model
         working-directory: experiments/physical-envelope-001
+        shell: bash
         run: |
-          g++ -std=c++17 -O2 -pthread -DVLAB_HOST=1 -DVL_OIL_TEST_ALLOCATOR=1 -Itools/vcr_main_model tools/vcr_main_check.cpp src/{lab_kernels,life_bits,composite_kernels,mask_kernels,oil_kernels,oil_flow,visual_noise}.cpp -o "$RUNNER_TEMP/vcr-main"
-          "$RUNNER_TEMP/vcr-main" "$RUNNER_TEMP/vcr-main-transcript.log" | tee "$RUNNER_TEMP/vcr-main-result.log"
-          python -c 'import sys;sys.path.insert(0,"tools");from pathlib import Path;from vcr_report import blocks,validate_vcr_records;cohorts=blocks(Path(sys.argv[1]).read_text().splitlines());[validate_vcr_records(n,b) for n,b in cohorts];assert len(cohorts)==40;print("PASS",len(cohorts),"modeled VCR cohorts; physical NOT-RUN")' "$RUNNER_TEMP/vcr-main-transcript.log" | tee "$RUNNER_TEMP/vcr-main-validation.log"
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -Wno-class-memaccess -pthread -DVLAB_HOST=1 -DVL_OIL_TEST_ALLOCATOR=1 -Itools/vcr_main_model tools/vcr_main_check.cpp src/{lab_kernels,life_bits,composite_kernels,mask_kernels,oil_kernels,oil_flow,visual_noise}.cpp -o "$RUNNER_TEMP/vcr-main"
+          g++ -std=c++17 -O2 -pthread -DVLAB_HOST=1 -DVL_OIL_TEST_ALLOCATOR=1 src/oil_flow.cpp src/visual_noise.cpp tools/reference/oil_flow_predecessor.cpp tools/vcr_oil_check.cpp -o "$RUNNER_TEMP/vcr-model-oracle"
+          "$RUNNER_TEMP/vcr-model-oracle" > "$RUNNER_TEMP/vcr-main-native-oracle.log"
+          python tools/check_vcr_main.py --exe "$RUNNER_TEMP/vcr-main" --transcript "$RUNNER_TEMP/vcr-main-transcript.log" --native-log "$RUNNER_TEMP/vcr-main-native-oracle.log" --summary "$RUNNER_TEMP/vcr-main-validation.json" | tee "$RUNNER_TEMP/vcr-main-result.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: vcr-command-model
-          path: ${{ runner.temp }}/vcr-main-*.log
+          path: |
+            ${{ runner.temp }}/vcr-main-*.log
+            ${{ runner.temp }}/vcr-main-*.json
           if-no-files-found: error
   firmware:
     name: Firmware ${{ matrix.environment }}
@@ -123,8 +127,36 @@ jobs:
           done
           "$RUNNER_TEMP/vcr-study-O2" --preview "$RUNNER_TEMP/oil-raw/oil" > "$RUNNER_TEMP/vcr-visuals/preview-hashes.log"
           python tools/vcr_oil_report.py --input-dir "$RUNNER_TEMP/oil-raw" --output-dir "$RUNNER_TEMP/vcr-visuals/gallery" --animate
+          mkdir -p "$RUNNER_TEMP/vcr-visuals/native-images"
+          cp "$RUNNER_TEMP/oil-raw/"*-f000.rgb565le "$RUNNER_TEMP/vcr-visuals/native-images/"
       - uses: actions/upload-artifact@v4
         with:
           name: vcr-visuals
           path: ${{ runner.temp }}/vcr-visuals/
+          if-no-files-found: error
+  owner-package:
+    name: Owner evaluator package
+    needs: [native, command-model, firmware, visuals]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/qualification-inputs
+      - name: Verify common source and assemble owner evaluator
+        working-directory: experiments/physical-envelope-001
+        shell: bash
+        run: |
+          python tools/package_vcr.py --artifacts "$RUNNER_TEMP/qualification-inputs" --output "$RUNNER_TEMP/owner-evaluator"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vcr-owner-evaluator
+          path: |
+            ${{ runner.temp }}/owner-evaluator/*.zip
+            ${{ runner.temp }}/owner-evaluator/*.sha256
           if-no-files-found: error

@@ -611,10 +611,16 @@ void runKernels() {
         Serial.printf("ERROR,KERNELS,allocation_failed,free=%lu,largest=%lu\n",
                       static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),
                       static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)));
-        if (out) heap_caps_free(out); if (a565) heap_caps_free(a565); if (b565) heap_caps_free(b565);
-        if (indices) heap_caps_free(indices); if (packed4) heap_caps_free(packed4);
-        if (cells_a) heap_caps_free(cells_a); if (cells_b) heap_caps_free(cells_b);
-        if (life_a) heap_caps_free(life_a); if (life_b) heap_caps_free(life_b); if (osc) heap_caps_free(osc);
+        if (out) heap_caps_free(out);
+        if (a565) heap_caps_free(a565);
+        if (b565) heap_caps_free(b565);
+        if (indices) heap_caps_free(indices);
+        if (packed4) heap_caps_free(packed4);
+        if (cells_a) heap_caps_free(cells_a);
+        if (cells_b) heap_caps_free(cells_b);
+        if (life_a) heap_caps_free(life_a);
+        if (life_b) heap_caps_free(life_b);
+        if (osc) heap_caps_free(osc);
         Serial.println("END,KERNELS");
         return;
     }
@@ -977,9 +983,12 @@ void runOptimizationKernels() {
     uint8_t *fa=static_cast<uint8_t *>(heap_caps_malloc(12288,MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
     uint8_t *fb=static_cast<uint8_t *>(heap_caps_malloc(12288,MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
     if(!a || !b || !colors_a || !colors_b || !fa || !fb || g_tile_count<2) {
-        if(a) heap_caps_free(a); if(b) heap_caps_free(b);
-        if(colors_a) heap_caps_free(colors_a); if(colors_b) heap_caps_free(colors_b);
-        if(fa) heap_caps_free(fa); if(fb) heap_caps_free(fb);
+        if(a) heap_caps_free(a);
+        if(b) heap_caps_free(b);
+        if(colors_a) heap_caps_free(colors_a);
+        if(colors_b) heap_caps_free(colors_b);
+        if(fa) heap_caps_free(fa);
+        if(fb) heap_caps_free(fb);
         Serial.println("ERROR,OPT,alloc"); return;
     }
     for(int i=0;i<5120;++i) { colors_a[i]=static_cast<uint16_t>(i*7919); colors_b[i]=static_cast<uint16_t>(i*4153+12345); }
@@ -1149,7 +1158,7 @@ FrameTimes renderCompositeFrame(vl::CompositeScene scene, int variant, bool pipe
             out.submit_wait_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp);
         }
         stamp=esp_timer_get_time();
-        if(variant==2) lcd.pushImageDMA(0,y,kWidth,g_rows,tile);
+        if(variant==2) lcd.pushImageDMA(0,y,kWidth,g_rows,reinterpret_cast<const lgfx::swap565_t *>(tile));
         else lcd.pushImageDMA(0,y,kWidth,g_rows,tile);
         out.submit_wait_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp);
         pending=true;
@@ -1646,7 +1655,8 @@ void runOilFrames() {
     Serial.println("END,OILFRAMES");
 }
 void runOilStress(uint32_t seconds) {
-    if(!seconds) seconds=240; seconds=std::min(seconds,7200U);
+    if(!seconds) seconds=240;
+    seconds=std::min(seconds,7200U);
     Serial.printf("BEGIN,OILSTRESS,seconds=%lu,layers=4,mode=%d,rows=%d\n",static_cast<unsigned long>(seconds),g_mode,g_rows);
     const uint32_t before=heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
     const uint32_t before_largest=heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
@@ -1897,7 +1907,7 @@ void runSnapshot(char *args) {
         }
     }
     int scene=-1,layers=0,flow=-1; bool oil=false,vcr=false;
-    for(int i=0;i<vl::kCompositeSceneCount;++i)
+    for(int i=0;i<static_cast<int>(vl::kCompositeSceneCount);++i)
         if(strcmp(name,vl::compositeName(static_cast<vl::CompositeScene>(i)))==0) scene=i;
     for(int count:kMaskLayerCounts) {
         char candidate[16]; snprintf(candidate,sizeof(candidate),"mask-%d",count);
@@ -1938,7 +1948,7 @@ void runSnapshot(char *args) {
     else
 #endif
     if(layers) renderMaskFrame(layers,true,true,frame);
-    else if(scene>=0 && scene<vl::kCompositeSceneCount) renderCompositeFrame(static_cast<vl::CompositeScene>(scene),2,true,frame);
+    else if(scene>=0 && scene<static_cast<int>(vl::kCompositeSceneCount)) renderCompositeFrame(static_cast<vl::CompositeScene>(scene),2,true,frame);
     else { releaseMaskPlanes(); Serial.println("ERROR,SNAP,invalid_scene"); return; }
     lcd.waitDMA();
     Serial.printf("BEGIN,SNAP,scene=%s,frame=%lu,width=320,height=240,format=rgb565,source=lcd-gram\n",name,static_cast<unsigned long>(frame));

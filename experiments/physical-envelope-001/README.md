@@ -1,20 +1,33 @@
 # CYD Vision Lab: Physical Envelope 001
 
-This checkout's current continuation is the
+## Current integration candidate
+
+Visual Compute Renaissance changes the shared numerical and firmware sources.
+It remains **Draft/HOLD**, with changed-source physical qualification **NOT-RUN**.
+See [oil models and native checks](OIL-COMPUTE-RENAISSANCE-001.md),
+[numerical transfer and evidence scope](NUMERICAL-SYNTHESIS.md), and
+[current pipeline, controls and timing](research/VCR-PIPELINE.md).
+Rebuilding a lab or oil profile from this branch creates a new image; archived
+physical results below qualify only their recorded source and image identities.
+
+## Archived lab and oil context
+
+The preceding physically evaluated continuation is the
 [oil side mission](OIL-FLOW-QUALIFICATION.md), with the original
 [preserved iridescent-band specimen](IRIDESCENT-BANDS-001.md) plus three
-CyberSand-style live presets. Its exact installed image and physical results
-are recorded separately from the inherited lab checkpoint below. Portable
+CyberSand-style live presets. Its recorded installed image and physical results
+are archived separately from the inherited lab checkpoint below. Portable
 models are indexed in the [shader reference cards](research/shader-reference/INDEX.md).
 
 This is an isolated, graphics-only PlatformIO project for characterising the
 classic ESP32 CYD. It is independent of the main application firmware and the
 VISIONS foundation branch.
 
-## Preparation status
+## Historical preparation status
 
-Review fixes, native correctness tests and both target builds are complete.
-See `HANDOVER.md` for the installed-image qualification status and launch steps.
+Review fixes, native correctness tests and both target builds were completed
+for the archived lab source. See `HANDOVER.md` for that session's image
+qualification and historical launch steps.
 The initial build and 8 MHz readback captures in `evidence/validation-01` and
 `validation-02` are diagnostic history and are not final performance results.
 The final firmware uses 40 MHz writes and conservative 4 MHz reads.
@@ -127,4 +140,4 @@ ILI9341 scroll registers directly for the hardware-scroll experiment.
 
 ## OILSLICK-001 Draft/HOLD extension
 
-Oil experimentation is isolated in `cyd-oil-o2` / `cyd-oil-o3`; the qualified `cyd-lab-*` image identities remain unchanged. Commands: `OILCHECK`, `OILFRAMES`, `OILSTRESS [seconds]`, `DEMO oil`, and `SNAP oil [frame]`. See [OILSLICK-001.md](OILSLICK-001.md). Physical/visual acceptance remains open.
+Oil experimentation is isolated in `cyd-oil-o2` / `cyd-oil-o3`; the archived qualified `cyd-lab-*` images retain their original identities. Builds from the current integration source require new image qualification. Commands: `OILCHECK`, `OILFRAMES`, `OILSTRESS [seconds]`, `DEMO oil`, and `SNAP oil [frame]`. See [OILSLICK-001.md](OILSLICK-001.md). Physical/visual acceptance remains open.

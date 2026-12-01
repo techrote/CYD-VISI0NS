@@ -1,5 +1,12 @@
 # Oil side mission — physical qualification and portable references
 
+> Historical qualification of source `1849515e88b6590e0f4641f05ca924766c6d9864`,
+> archived by PR #12 at `20dc3aafe921455482ca889df9d8e634eac41312`.
+> These physical results do not qualify the changed Visual Compute Renaissance
+> source. Current implementation and reproduction are documented in
+> [Oil Compute Renaissance](OIL-COMPUTE-RENAISSANCE-001.md) and
+> [Numerical Synthesis](NUMERICAL-SYNTHESIS.md).
+
 This isolated continuation tests PR #11, preserves its original visual effect,
 and adds three CyberSand-style marbled oil presets. Work is on
 `lab/oilslick-physical-001`; the Foundation branch and original physical-lab
@@ -146,9 +153,12 @@ python tools/flow_report.py evidence/unique-flow-run evidence/unique-flow-report
   --native-log evidence/oil-flow-native/native-o2.log
 ```
 
-Do not open a competing serial session. These tools never flash. Native
-reproduction requires only `src/oil_flow.cpp`, `src/oil_flow.h` and
-`tools/oil_flow_check.cpp`; use C++17, O2/O3 and sanitizers as appropriate.
+Do not open a competing serial session. These tools never flash. Reproducing
+the archived source uses `src/oil_flow.cpp`, `src/oil_flow.h` and
+`tools/oil_flow_check.cpp` from its recorded source archive, with C++17 and
+O2/O3 or sanitizers as appropriate. The changed integration source also links
+`src/visual_noise.cpp`; use its current reproduction commands rather than
+treating this historical file list as the current build recipe.
 
 Start other agents at the [shader reference index](research/shader-reference/INDEX.md).
 It links two independent model cards, source identifiers, equations, units,

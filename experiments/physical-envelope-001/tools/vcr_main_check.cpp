@@ -12,7 +12,7 @@
 int main(int argc,char **argv) {
  if(argc!=2){std::cerr<<"usage: vcr_main_check transcript.log\n";return 2;}
  std::ofstream log(argv[1]);if(!log)return 2;
- unsigned commands=0,frames=0,negative=0;
+ unsigned commands=0,frames=0,composites=0,negative=0;
  auto command=[&](const std::string &c,bool emit=true,bool error=false){
   Serial.output.clear();for(char ch:c)Serial.input.push_back(ch);Serial.input.push_back('\n');readCommands();
   const bool got_error=Serial.output.find("ERROR,")!=std::string::npos;
@@ -47,6 +47,19 @@ int main(int argc,char **argv) {
    command("VCRCOMPUTE");model::require(lcd.submissions==writes,"compute command emits no LCD writes");
    model::require(lcd.touch_polls==polls&&lcd.labels==labels,"benchmarks exclude touch and labels");
   }
+  // Exercise the production typed submission, not merely the wire producer.
+  for(int mode:{2,3}) {
+   configureMode(mode);
+   for(int rows:{4,8,16})for(unsigned s=0;s<vl::kCompositeSceneCount;++s)
+    for(int variant:{0,1,2})for(bool pipeline:{false,true}) {
+     g_rows=rows;
+     auto scene=static_cast<vl::CompositeScene>(s);
+     renderCompositeFrame(scene,variant,pipeline,17);
+     vl::renderCompositeReference(independent.data(),0,0,320,240,scene,17);
+     model::require(independent==lcd.image,"actual compositor DMA differs from native reference");
+     ++composites;
+    }
+  }
   command("FLOWMODEL exact");command("SNAP vcr-oil4 17");
   model::require(Serial.output.find("fnv32=6418ae66")!=std::string::npos,"snapshot command output");
   model::fail_task=true;command("MODE 3",false,true);
@@ -70,7 +83,7 @@ int main(int argc,char **argv) {
   model::require(!lcd.pending()&&!lcd.active()&&g_vcr_job.load()==nullptr,"owner gesture drains jobs");
   command("STOP");command("MODE 2");releaseTiles();
   model::require(model::live_tasks==0,"all native tasks released");
-  log<<"HOST_MODEL_PASS,commands="<<commands<<",exact_frames="<<frames<<",negative_cases="<<negative<<",physical=NOT-RUN\n";
-  std::cout<<"PASS,vcr-main-model,commands="<<commands<<",exact_frames="<<frames<<",negative_cases="<<negative<<",physical=NOT-RUN\n";
+  log<<"HOST_MODEL_PASS,commands="<<commands<<",exact_frames="<<frames<<",composite_frames="<<composites<<",negative_cases="<<negative<<",physical=NOT-RUN\n";
+  std::cout<<"PASS,vcr-main-model,commands="<<commands<<",exact_frames="<<frames<<",composite_frames="<<composites<<",negative_cases="<<negative<<",physical=NOT-RUN\n";
  }catch(const std::exception &e){std::cerr<<"FAIL,vcr-main-model,"<<e.what()<<'\n';if(g_render_worker)configureMode(2);return 1;}
 }

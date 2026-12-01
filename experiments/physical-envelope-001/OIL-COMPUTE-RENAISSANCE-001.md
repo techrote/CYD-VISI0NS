@@ -55,7 +55,35 @@ Successful execution prints 48 VCR_NATIVE_HASH records for four models, three pr
 
 These times are **native host computation only**: no SPI, DMA, touchscreen, FreeRTOS wakeup or panel cadence. Firmware preparation, raster, scheduling, submission, completion and frame measurements determine physical benefit. Do not multiply historical CYD FPS by a host speedup ratio.
 
-Executor restarts discarded local development runs. Lost raw timings have not been reconstructed from remembered medians. The committed study and CI artifacts regenerate reviewable evidence from delivered source.
+Early executor restarts discarded local development runs. Those missing logs were not reconstructed from remembered medians. The fresh retained run below was regenerated from the pinned remote source, with complete raw observations and file bindings.
+
+## Retained native result and visual review
+
+**Host computation only; changed-source physical evaluation remains NOT-RUN.** These retained runs use source **92201346f578607934c5347b536fc43f7e2f2728**, GCC **14.2.0**, **-std=c++17 -O2 -Wall -Wextra -Werror**, on an **AMD EPYC 9V74 80-Core Processor**, x86-64 Linux 6.18.57. [Source/binary bindings and paired ratios](evidence/visual-compute-renaissance-001/oil-source-binding.json) identify the exact files and executable.
+
+The table gives median whole computation time and **median paired speedup against the frozen predecessor**, using the 41 rotated repetitions. A paired-ratio median need not equal the ratio of the two time medians.
+
+| Preset | Frozen predecessor | EXACT | FAST | RICH |
+|---|---:|---:|---:|---:|
+| Marbled film | 2.215 ms | 1.352 ms / 1.626× | 0.790 ms / 2.751× | 1.772 ms / 1.240× |
+| Broad slick | 1.905 ms | 1.159 ms / 1.607× | 0.717 ms / 2.659× | 1.502 ms / 1.282× |
+| Fine eddies | 2.314 ms | 1.477 ms / 1.569× | 0.919 ms / 2.576× | 1.899 ms / 1.196× |
+
+[All 615 raw observations](evidence/visual-compute-renaissance-001/oil-host-benchmark-paired.jsonl) are retained. Shared-host scheduling noise is visible: the RICH paired 10th-percentile ratios are 0.915× for broad-slick and 0.953× for fine-eddies, despite positive median gains. These are neither per-frame guarantees nor ESP32 estimates. The new Reference control is also measured separately, avoiding an assumption that its timing is identical to the frozen source.
+
+The restored O2 checker again passed **1,505 gates**, including **78 independent full-frame comparisons**; its [complete native oracle log](evidence/visual-compute-renaissance-001/oil-native-o2.log) is retained. These checks qualify the numerical/raster subset, not the complete physical firmware.
+
+[The native comparison sheet](evidence/visual-compute-renaissance-001/oil-native-comparison.png) and [decoded temporal snapshots](evidence/visual-compute-renaissance-001/oil-rich-motion-grid.png) were visually reviewed. RICH produces denser, more saturated contour networks with evolving broad structures. Across the 48-frame auditions it uses 3,401–3,614 distinct RGB565 values versus 589–618 for Reference; this describes the treatment, not an aesthetic score.
+
+| FAST preset | Spatial RGB RMSE | Temporal-delta RMSE | Pixels differing from Reference |
+|---|---:|---:|---:|
+| Marbled film | 13.236 | 4.441 | 63.7% |
+| Broad slick | 8.616 | 3.368 | 51.5% |
+| Fine eddies | 14.838 | 4.337 | 70.6% |
+
+Error units are expanded 8-bit RGB channels, without gamma weighting. [The complete quality receipt](evidence/visual-compute-renaissance-001/oil-native-quality.json) preserves source/input hashes, peaks, percentile errors, colour statistics and successful lossless animation roundtrips. The 16-frame preview clips intentionally sample every third native frame, so they must not be used to infer target cadence.
+
+**Promotion/rejection decisions:** retain EXACT as the faithful optimisation candidate; retain FAST as an explicitly approximate speed/memory option, with broad-slick the best first audition; reject FAST fine-eddies as a silent quality-preserving substitution because small contours merge and disappear. Retain RICH as the new art candidate, with its greater contrast and frame-to-frame colour activity subject to physical visual judgement. Reject a universal “fewer hashes means faster” rule, a guaranteed RICH speedup on every frame, and any conversion of these host ratios into promised CYD FPS.
 
 ## Reproduce images and inspect approximation
 

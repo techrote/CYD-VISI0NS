@@ -103,7 +103,7 @@ struct Touch_XPT2046{Config value;Config config()const{return value;}void config
 struct Panel_ILI9341_2{Config value;Config config()const{return value;}void config(Config c){value=c;}void setBus(Bus_SPI *){}void setTouch(Touch_XPT2046 *){}};
 class LGFX_Device {
  const uint16_t *borrow_=nullptr;std::vector<uint16_t> copy_;
- int px_=0,py_=0,pw_=0,ph_=0;bool wire_=false,active_=false;
+ int px_=0,py_=0,pw_=0,ph_=0;bool wire_=false,active_=false,swap_bytes_=false;
  std::thread::id owner_=std::this_thread::get_id();
  void owner(){model::require(std::this_thread::get_id()==owner_,"LCD called by worker");}
  void submit(int x,int y,int w,int h,const uint16_t *p,bool wire){
@@ -112,12 +112,12 @@ class LGFX_Device {
  }
 public:
  std::array<uint16_t,320*240> image{};unsigned submissions=0,touch_polls=0,labels=0;
- void setPanel(Panel_ILI9341_2 *){}void init(){}void initDMA(){}void setSwapBytes(bool){}void setColorDepth(int){}void setRotation(int){}void setBrightness(int){}void setTextColor(int,int){}void setTextSize(int){}
+ void setPanel(Panel_ILI9341_2 *){}void init(){}void initDMA(){}void setSwapBytes(bool swap){swap_bytes_=swap;}void setColorDepth(int){}void setRotation(int){}void setBrightness(int){}void setTextColor(int,int){}void setTextSize(int){}
  int width()const{return 320;}int height()const{return 240;}
  bool pending()const{return borrow_!=nullptr;}bool active()const{return active_;}
  void startWrite(){owner();model::require(!active_&&!borrow_,"LCD begin outstanding");active_=true;}
  void endWrite(){owner();model::require(active_&&!borrow_,"LCD end before drain");active_=false;}
- void pushImageDMA(int x,int y,int w,int h,const uint16_t *p){submit(x,y,w,h,p,false);}
+ void pushImageDMA(int x,int y,int w,int h,const uint16_t *p){submit(x,y,w,h,p,!swap_bytes_);}
  void pushImageDMA(int x,int y,int w,int h,const swap565_t *p){submit(x,y,w,h,reinterpret_cast<const uint16_t *>(p),true);}
  void waitDMA(){
   owner();if(!borrow_)return;
@@ -125,7 +125,7 @@ public:
   for(int y=0;y<ph_;++y)for(int x=0;x<pw_;++x){uint16_t p=borrow_[y*pw_+x];image[(py_+y)*320+px_+x]=wire_?static_cast<uint16_t>((p>>8)|(p<<8)):p;}
   borrow_=nullptr;
  }
- void pushImage(int x,int y,int w,int h,const uint16_t *p){submit(x,y,w,h,p,false);waitDMA();}
+ void pushImage(int x,int y,int w,int h,const uint16_t *p){submit(x,y,w,h,p,!swap_bytes_);waitDMA();}
  void fillScreen(uint16_t p){owner();model::require(!borrow_,"fill during DMA");image.fill(p);}
  void fillRect(int x,int y,int w,int h,uint16_t p){owner();model::require(!borrow_,"rect during DMA");for(int yy=y;yy<y+h;++yy)for(int xx=x;xx<x+w;++xx)if(xx>=0&&xx<320&&yy>=0&&yy<240)image[yy*320+xx]=p;}
  void drawString(const char *,int,int){owner();model::require(!borrow_,"label during DMA");++labels;}

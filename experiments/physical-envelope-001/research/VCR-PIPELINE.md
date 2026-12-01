@@ -86,6 +86,45 @@ contact, tap/hold, noise, bounce and millisecond rollover. Actual oil-state
 concurrency is tested against the frozen predecessor by the visual checker.
 These tests model ownership, not ESP32 timing.
 
+The actual-main fixture includes production `main.cpp` directly with narrow
+Arduino/FreeRTOS/Lovyan API doubles. Native worker threads run real render
+kernels; the fake LCD defers reads until wait and detects any write to a
+borrowed tile. It executes 107 commands, 24 check cohorts, eight presented
+timing cohorts and eight LCD-free cohorts (5,760 sampled host frames).
+Seventy-two full oil frames and 252 compositor frames are compared with
+independent serial raster output. Four injected task/allocation failures,
+MODE5-to-MODE3 transitions and the actual owner tap/hold loop are checked.
+The production `vcr_report` parser validates all forty successful VCR blocks.
+API-model timers and heap counters are explicitly host/synthetic; none is
+an ESP32 performance or heap result.
+
+The compositor fixture caught an inherited presentation defect in PR #12:
+variant 2 generated wire-order pixels but submitted a native `uint16_t*`.
+With `setSwapBytes(true)`,
+[LovyanGFX 1.2.32](https://github.com/lovyan03/LovyanGFX/blob/1.2.32/src/lgfx/v1/LGFXBase.hpp)
+interprets that type as native RGB565. The matching `lgfx::swap565_t*` overload
+now preserves the generated wire order. The fixture failed before this
+one-line fix and passes all seven scenes, three variants, both modes, both
+pipeline strategies and all three owner strip heights afterwards. Previous
+physical comparator images remain historical; this correction needs its own
+owner GRAM check.
+
+Build/run the actual-main fixture from this laboratory directory:
+
+```sh
+c++ -std=c++17 -O2 -pthread -DVLAB_HOST=1 -DVL_OIL_TEST_ALLOCATOR=1 \
+  -Itools/vcr_main_model tools/vcr_main_check.cpp \
+  src/lab_kernels.cpp src/life_bits.cpp src/composite_kernels.cpp \
+  src/mask_kernels.cpp src/oil_kernels.cpp src/oil_flow.cpp src/visual_noise.cpp \
+  -o /tmp/vcr-main-check
+python3 tools/check_vcr_main.py --exe /tmp/vcr-main-check \
+  --transcript /tmp/vcr-main-protocol.log
+```
+
+The runner also accepts `--native-log` for the separate oil oracle and writes
+a validation JSON beside its transcript. It deliberately does not create a
+physical capture receipt or a throughput report.
+
 Only VLAB_RENAISSANCE auto-starts Exact/marbled-film, MODE3/ROWS8. Raw XPT2046
 presence on independent SPI3 at 1 MHz needs no coordinate calibration.
 Tap release cycles model; a hold of at least 0.8 seconds cycles preset.
