@@ -38,6 +38,8 @@ def main():
   source_sha256={p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in paths},checks=[],status='incomplete')
  path=out/'qualification.json'
  try:
+  run([sys.executable,'-m','compileall','-q','tools'],out/'python-syntax.log',env)
+  print('PASS Python syntax',flush=True)
   for name,sources in CHECKS.items():
    exe=out/name;run([a.compiler,*flags,*sources,'-o',str(exe)],out/(name+'-build.log'),env)
    log=out/(name+'.log');run([str(exe)],log,env)

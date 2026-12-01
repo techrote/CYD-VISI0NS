@@ -37,26 +37,7 @@ def export(environment,output,core):
  assembly=subprocess.check_output([str(toolbin/'xtensa-esp32-elf-objdump'),'-d','-C',str(elf)],text=True)
  fragments=[];keep=False
  for line in assembly.splitlines():
-  header=re.match(r'^[0-9a-f]+ <(.+)>:
- receipt=dict(schema=1,repository='https://github.com/techrote/CYD-VISI0NS',
-  source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
-  source_digest=source_digest,source_sha256=source_files,environment=environment,
-  target='classic ESP32 / ESP32-2432S028R',cpu_mhz=240,lcd_write_hz=40000000,
-  psram_required=False,app_offset='0x10000',partition_layout='huge_app.csv',packages=packages,
-  library='LovyanGFX@1.2.32',application_optimization='O3' if environment.endswith('o3') else 'O2',
-  framework_library_optimization='O2',runtime_md5=hashlib.md5(image).hexdigest(),files=files,
-  static_dram_bytes=sections.get('.dram0.data',0)+sections.get('.dram0.bss',0),elf_sections=sections,
-  status='target build only; physical NOT-RUN')
- (output/'build-manifest.json').write_text(json.dumps(receipt,indent=2)+'\n');return receipt
-
-def main():
- p=argparse.ArgumentParser(description=__doc__)
- p.add_argument('--environment',choices=ENVIRONMENTS,required=True);p.add_argument('--output',type=Path,required=True)
- p.add_argument('--platformio-core',type=Path,default=Path(os.environ.get('PLATFORMIO_CORE_DIR',str(Path.home()/'.platformio'))))
- a=p.parse_args();r=export(a.environment,a.output,a.platformio_core)
- print(json.dumps({k:r[k] for k in ('environment','source_commit','source_digest','static_dram_bytes','status')},indent=2))
-if __name__=='__main__':main()
-,line)
+  header=re.match(r'^[0-9a-f]+ <(.+)>:$',line)
   if header:keep=bool(selected.search(header.group(1)))
   if keep:fragments.append(line)
  texts={'target-kernel-symbols.txt':'\n'.join(line for line in symbols.splitlines() if selected.search(line))+'\n',
