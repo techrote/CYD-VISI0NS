@@ -105,9 +105,26 @@ With `setSwapBytes(true)`,
 interprets that type as native RGB565. The matching `lgfx::swap565_t*` overload
 now preserves the generated wire order. The fixture failed before this
 one-line fix and passes all seven scenes, three variants, both modes, both
-pipeline strategies and all three owner strip heights afterwards. Previous
-physical comparator images remain historical; this correction needs its own
-owner GRAM check.
+pipeline strategies and all three owner strip heights afterwards. The
+mismatch entered in OILSLICK commit
+[`6f1d35d2c3202546e52dee866c2e25fa206a89d3`](https://github.com/techrote/CYD-VISI0NS/commit/6f1d35d2c3202546e52dee866c2e25fa206a89d3)
+and was inherited by the PR #12 base.
+
+This does **not** invalidate the older PHYSICAL-ENVELOPE GRAM evidence:
+its source `6fcfcf1470aae4e7e2391f145627c8aab01de56e` already used the
+correct `swap565_t*` submission. The preserved
+[MODE3/ROWS8 snapshot receipt](https://github.com/techrote/CYD-VISI0NS/blob/6f365d3208ccd9554582d96dd05c1834fe2a1b2d/experiments/physical-envelope-001/evidence/lcd-shots-core-dual-field/receipt.json)
+uses SNAP, which selects compositor variant 2 with pipelining. All seven
+compositor frame-17 captures therefore covered the packed-wire path, not
+only a default native-color path. Their
+[comparison](https://github.com/techrote/CYD-VISI0NS/blob/6f365d3208ccd9554582d96dd05c1834fe2a1b2d/experiments/physical-envelope-001/evidence/lcd-shots-core/comparison.json)
+has zero RGB565 differences on firmware
+`defa46cb7a1e567a10c057b9b23b79f0ee683f451e1adf880e699b713300bcdd`
+(537,600 compositor pixels; 844,800 including masks). Those results remain
+valid for that image. The later oil snapshots exercise separate native-RGB565
+oil paths and do not requalify the compositor. This mission restores the
+qualified submission type, but changed-source physical GRAM qualification
+still remains NOT-RUN.
 
 Build/run the actual-main fixture from this laboratory directory:
 

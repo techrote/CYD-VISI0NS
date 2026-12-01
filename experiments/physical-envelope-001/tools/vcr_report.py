@@ -74,6 +74,7 @@ def validate_vcr_records(command,records):
   if not line.startswith(('VCR_CHECK_HASH,','VCR_FRAME_HASH,')):continue
   d=fields(line);preset=number(d,'preset',0,2);frame=number(d,'frame');rep=0 if check else number(d,'rep',0,2)
   if frame!=(17 if check else 56+43*rep):raise ValueError('Wrong control frame')
+  if not check and d.get('scope')!='post_window_software_raster':raise ValueError('Unexpected frame-hash scope')
   digest=d.get('fnv32','')
   if not re.fullmatch('[0-9a-fA-F]{8}',digest) or (preset,rep) in hashes:raise ValueError('Bad/duplicate hash')
   hashes[preset,rep]=(frame,digest.lower())

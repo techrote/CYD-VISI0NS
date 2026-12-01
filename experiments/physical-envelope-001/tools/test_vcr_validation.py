@@ -23,7 +23,7 @@ def fixture(command='VCRFRAMES',variant='exact',mode=3,rows=8):
   if mode==2:values.update(VTB=0,VTJ=0)
   for preset,rep in itertools.product(range(3),range(3)):
    for tag in sorted(RAW_TAGS):result.append(','.join([tag,variant,str(preset),str(rows),str(rep),'40']+[str(values[tag])]*40))
-   result.append(line('VCR_FRAME_HASH',preset=preset,rep=rep,frame=56+43*rep,fnv32='01234567'))
+   result.append(line('VCR_FRAME_HASH',preset=preset,rep=rep,frame=56+43*rep,fnv32='01234567',scope='post_window_software_raster'))
  result+=[line('VCR_HEAP',**heap),('VCRCHECK_RESULT,PASS,scope=software_hashes_require_native_comparison' if check else 'VCR_RESULT,PASS,scope=software_timing_only'),'END,'+command]
  return result
 
@@ -45,7 +45,7 @@ class VcrValidation(unittest.TestCase):
   truncated=[x.rsplit(',',1)[0] if x==raw else x for x in valid]
   with self.assertRaises(ValueError):validate_vcr_records('VCRFRAMES',truncated)
  def test_mis_scoped_or_failed_evidence(self):
-  for old,new in [('variant_id=1','variant_id=2'),('worker=1','worker=0'),('rows=8','rows=7'),('clock=30_ticks_per_second','clock=60_ticks_per_second'),('active_field_bytes=19764','active_field_bytes=19763'),('fnv32=01234567','fnv32=nope'),('integrity=1','integrity=0'),('scope=software_timing_only','scope=physical_scanout'),('operation=frames','operation=compute'),('worker_policy=split-prepare-and-raster','worker_policy=serial'),('PASS,scope=software_timing_only','FAIL,scope=software_timing_only')]:
+  for old,new in [('variant_id=1','variant_id=2'),('worker=1','worker=0'),('rows=8','rows=7'),('clock=30_ticks_per_second','clock=60_ticks_per_second'),('active_field_bytes=19764','active_field_bytes=19763'),('fnv32=01234567','fnv32=nope'),('integrity=1','integrity=0'),('scope=software_timing_only','scope=physical_scanout'),('scope=post_window_software_raster','scope=timed_frame_pixels'),('operation=frames','operation=compute'),('worker_policy=split-prepare-and-raster','worker_policy=serial'),('PASS,scope=software_timing_only','FAIL,scope=software_timing_only')]:
    with self.subTest(old=old):
     with self.assertRaises(ValueError):validate_vcr_records('VCRFRAMES',[x.replace(old,new) for x in fixture()])
   valid=fixture();valid.insert(-1,'VCR_RESULT,FAIL,scope=software_timing_only')

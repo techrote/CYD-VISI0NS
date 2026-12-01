@@ -6,9 +6,9 @@ HERE=Path(__file__).resolve().parent
 def plan(rows,models,modes,snapshots):
  commands=['ID','LCD','MEM']
  for row in rows:
-  commands+=['ROWS '+str(row)]
   for mode in modes:
-   commands+=['MODE '+str(mode)]
+   # Production MODE resets strip height to 16; select ROWS afterwards.
+   commands+=['MODE '+str(mode),'ROWS '+str(row)]
    for model in models:
     commands+=['FLOWMODEL '+model,'VCRCHECK','VCRCOMPUTE','VCRFRAMES']
     if snapshots:
