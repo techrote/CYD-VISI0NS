@@ -1,4 +1,5 @@
-"""COM28-only capture. Never flashes and never changes DTR/RTS after opening."""
+"""Explicit-port capture. Never flashes or changes DTR/RTS after opening."""
+from vcr_report import COMMANDS as VCR_COMMANDS, validate_vcr_records
 import argparse
 import hashlib
 import json
@@ -522,11 +523,23 @@ def validate_snapshot_records(command, records):
     lines = blocks[0][1]
     fields = _fields(lines[0].split(',', 1)[1])
     args = command.split()
-    if (len(args) not in {2, 3} or args[1] not in set(SCENE_NAMES) | {'mask-' + n for n in MASK_LAYERS} | {'oil', 'oil2', 'oil3', 'oil4'}
+    if (len(args) not in {2, 3} or args[1] not in set(SCENE_NAMES) | {'mask-' + n for n in MASK_LAYERS} | {'oil', 'oil2', 'oil3', 'oil4', 'vcr-oil2', 'vcr-oil3', 'vcr-oil4'}
             or fields.get('scene') != args[1] or fields.get('frame') != str(int(args[2]) if len(args) == 3 else 17)
             or not 0 <= int(fields['frame']) <= 0xffffffff
             or any(fields.get(k) != v for k, v in {'width': '320', 'height': '240', 'format': 'rgb565', 'source': 'lcd-gram'}.items())):
         raise RuntimeError('Snapshot context differs from request')
+    if args[1].startswith('vcr-oil'):
+        contexts = [x for x in records if x.startswith('VCR_SNAPSHOT_CONTEXT,')]
+        if len(contexts) != 1: raise RuntimeError('Missing/duplicate VCR snapshot context')
+        context = _fields(contexts[0])
+        variants = ('reference', 'exact', 'fast', 'rich')
+        if (context.get('version') != '1' or context.get('variant') not in variants
+                or context.get('variant_id') != str(variants.index(context['variant']))
+                or context.get('preset') != str(int(args[1][-1])-2)
+                or context.get('rows') not in {'4', '8', '16'}
+                or context.get('mode') not in {'2', '3'}
+                or context.get('worker') != str(int(context['mode']=='3'))):
+            raise RuntimeError('Unexpected VCR snapshot context')
     pixels, found, hash_value = bytearray(), set(), 2166136261
     for line in lines:
         if not line.startswith('LCDROW,'):
@@ -551,6 +564,9 @@ def main():
     import serial
     p = argparse.ArgumentParser()
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--port', default='COM28', help='One explicit port; never scans')
+    p.add_argument('--expected-mac', help='Required for VCR: six-byte device MAC')
+    p.add_argument('--source-digest', help='Required for VCR: manifest source digest')
     p.add_argument('--commands', nargs='+', default=['ID', 'SELFTEST', 'MEM'])
     p.add_argument('--timeout', type=float, default=1800)
     p.add_argument('--firmware', type=Path, default=ROOT / '.pio/build/cyd-oil-o2/firmware.bin')
@@ -560,13 +576,25 @@ def main():
     p.add_argument('--leave-demo', action='store_true',
                    help='Leave the final acknowledged DEMO running after successful capture')
     a = p.parse_args()
+    vcr = any(c.split()[0].upper() in VCR_COMMANDS for c in a.commands)
+    if a.expected_mac:
+        a.expected_mac = a.expected_mac.lower()
+        if not re.fullmatch(r'[0-9a-f]{2}(?::[0-9a-f]{2}){5}', a.expected_mac):
+            p.error('--expected-mac must contain six colon-separated hexadecimal bytes')
+    if a.source_digest and not re.fullmatch(r'[0-9a-f]{64}', a.source_digest):
+        p.error('--source-digest must be 64 lowercase hexadecimal characters')
+    if vcr and (not a.expected_mac or not a.source_digest):
+        p.error('VCR capture requires --expected-mac and --source-digest')
     if not 0 <= a.demo_seconds <= 120:
         p.error('--demo-seconds must be within 0..120')
     if a.leave_demo and a.commands[-1].split()[0].upper() != 'DEMO':
         p.error('--leave-demo requires the final command to be DEMO')
     a.output.mkdir(parents=True, exist_ok=False)
     firmware = a.firmware
-    receipt = {'port': 'COM28', 'commands': a.commands, 'firmware_sha256': hashlib.sha256(firmware.read_bytes()).hexdigest(), 'start_unix': time.time(), 'completed': [], 'status': 'incomplete'}
+    receipt = {'port': a.port, 'commands': a.commands, 'firmware_sha256': hashlib.sha256(firmware.read_bytes()).hexdigest(), 'start_unix': time.time(), 'completed': [], 'status': 'incomplete'}
+    if a.expected_mac: receipt['expected_mac'] = a.expected_mac
+    if a.source_digest: receipt['expected_source_digest'] = a.source_digest
+    if vcr: receipt['capture_kind'] = 'vcr-001'
     def save():
         (a.output / 'receipt.json').write_text(json.dumps(receipt, indent=2))
     save()
@@ -574,7 +602,7 @@ def main():
     port = serial.Serial(port=None, baudrate=115200, timeout=0.25)
     port.dtr = False
     port.rts = False
-    port.port = 'COM28'
+    port.port = a.port
     raw = (a.output / 'serial-rx.bin').open('wb')
     events = (a.output / 'events.jsonl').open('w')
     records = []
@@ -586,7 +614,7 @@ def main():
         line = data.decode('utf-8', errors='replace').strip()
         records.append(line)
         events.write(json.dumps({'unix': time.time(), 'rx': line}) + '\n'); events.flush()
-        if line.startswith(('ERROR', 'STRESS_ERROR')) or 'Guru Meditation' in line or 'SELFTEST_RESULT,FAIL' in line or 'VERIFY_RESULT,FAIL' in line or 'COMPCHECK_RESULT,FAIL' in line or 'MASKCHECK_RESULT,FAIL' in line or 'OILCHECK_RESULT,FAIL' in line or 'SNAP_RESULT,FAIL' in line or (line.startswith(('COMPSTRESS_END,', 'MASKSTRESS_END,', 'OILSTRESS_END,')) and 'heap_ok=0' in line):
+        if line.startswith(('ERROR', 'STRESS_ERROR')) or 'Guru Meditation' in line or 'SELFTEST_RESULT,FAIL' in line or 'VERIFY_RESULT,FAIL' in line or 'COMPCHECK_RESULT,FAIL' in line or 'MASKCHECK_RESULT,FAIL' in line or 'OILCHECK_RESULT,FAIL' in line or 'SNAP_RESULT,FAIL' in line or 'VCRCHECK_RESULT,FAIL' in line or 'VCR_RESULT,FAIL' in line or (line.startswith(('COMPSTRESS_END,', 'MASKSTRESS_END,', 'OILSTRESS_END,')) and 'heap_ok=0' in line):
             raise RuntimeError(line)
         return line
     def read_until(predicate, timeout):
@@ -612,13 +640,20 @@ def main():
         image = firmware.read_bytes()
         if 'sketch_md5=' + hashlib.md5(image).hexdigest() not in provenance:
             raise RuntimeError('Running firmware MD5 differs from local binary')
+        if a.source_digest and _fields(provenance).get('source_digest') != a.source_digest:
+            raise RuntimeError('Running source digest differs from selected manifest')
+        if a.expected_mac:
+            device = read_until(lambda s: s.startswith('DEVICE,'), 10)
+            if _fields(device).get('mac', '').lower() != a.expected_mac:
+                raise RuntimeError('Connected device MAC differs from explicitly selected device')
+            receipt['device'] = device
         receipt.update(identity=identity, provenance=provenance)
         for command in a.commands:
             records.clear()
             send(command)
             name = command.split()[0].upper()
             if name == 'REBOOT': done = lambda s: s == 'READY'
-            elif name == 'ID': done = lambda s: s.startswith('PROVENANCE,')
+            elif name == 'ID': done = lambda s: s.startswith('DEVICE,' if a.expected_mac else 'PROVENANCE,')
             elif name == 'STOP': done = lambda s: s.startswith('OK,STOP')
             elif name == 'DEMO': done = lambda s: s.startswith('OK,DEMO')
             else:
@@ -667,6 +702,7 @@ def main():
             validate_mask_records(command, records)
             validate_oil_records(command, records)
             validate_flow_records(command, records)
+            validate_vcr_records(command, records)
             validate_snapshot_records(command, records)
             if name == 'OPT':
                 hashes = {}

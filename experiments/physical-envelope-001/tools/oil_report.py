@@ -14,7 +14,8 @@ def load_capture_evidence(path, firmware=None):
     receipt = json.loads((path / 'receipt.json').read_text())
     raw = (path / 'serial-rx.bin').read_bytes()
     if (receipt.get('status') != 'complete' or not receipt.get('commands')
-            or receipt.get('commands') != receipt.get('completed') or receipt.get('port') != 'COM28'
+            or receipt.get('commands') != receipt.get('completed')
+            or not receipt.get('port') or (receipt['port'] != 'COM28' and not receipt.get('expected_mac'))
             or hashlib.sha256(raw).hexdigest() != receipt.get('serial_rx_sha256')
             or receipt.get('end_unix', 0) <= receipt.get('start_unix', 0)):
         raise ValueError('Incomplete or changed oil receipt/transcript')
@@ -44,6 +45,17 @@ def load_capture_evidence(path, firmware=None):
         raise ValueError('Unexpected oil target identity/clocks/profile')
     if not re.fullmatch('[0-9a-f]{64}', provenance.get('source_digest','')) or not re.fullmatch('[0-9a-f]{32}', provenance.get('sketch_md5','')):
         raise ValueError('Malformed source/image provenance')
+    if receipt.get('expected_mac') or receipt.get('capture_kind') == 'vcr-001':
+        expected_mac = receipt.get('expected_mac', '')
+        if (not re.fullmatch(r'[0-9a-f]{2}(?::[0-9a-f]{2}){5}', expected_mac)
+                or receipt.get('device') not in lines
+                or _fields(receipt['device']).get('mac', '').lower() != expected_mac):
+            raise ValueError('Device identity differs from explicit selection')
+    if receipt.get('expected_source_digest') or receipt.get('capture_kind') == 'vcr-001':
+        expected_digest = receipt.get('expected_source_digest', '')
+        if (not re.fullmatch('[0-9a-f]{64}', expected_digest)
+                or provenance.get('source_digest') != expected_digest):
+            raise ValueError('Source identity differs from explicit selection')
     if firmware is not None:
         image = firmware.read_bytes()
         if hashlib.sha256(image).hexdigest() != receipt['firmware_sha256'] or hashlib.md5(image).hexdigest() != provenance['sketch_md5']:

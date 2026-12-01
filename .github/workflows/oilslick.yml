@@ -1,48 +1,130 @@
-name: OILSLICK qualification
-permissions:
-  contents: read
-concurrency:
-  group: oilslick-${{ github.ref }}
-  cancel-in-progress: true
+name: Visual compute qualification
 on:
   pull_request:
     paths:
       - 'experiments/physical-envelope-001/**'
       - '.github/workflows/oilslick.yml'
   workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vcr-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   native:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build and run oil smoke check
-        working-directory: experiments/physical-envelope-001
-        run: |
-          g++ -std=c++17 -O2 -Wall -Wextra -Werror src/oil_kernels.cpp tools/oil_check.cpp -o /tmp/oil_check
-          /tmp/oil_check --preview evidence/preview-oil
-          /tmp/oil_check
-      - name: Validate oil evidence parser
-        working-directory: experiments/physical-envelope-001
-        run: python -m unittest discover -s tools -v
-      - name: Qualify portable oil flow at O2 and O3
-        working-directory: experiments/physical-envelope-001
-        run: |
-          for opt in 2 3; do
-            g++ -std=c++17 -O${opt} -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/oil_flow.cpp tools/oil_flow_check.cpp -o /tmp/oil_flow_check
-            /tmp/oil_flow_check
-          done
-  firmware:
+    name: Native ${{ matrix.profile }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        env: [cyd-oil-o2, cyd-oil-o3]
+        profile: [O2, O3, sanitizer]
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install platformio==6.1.18
-      - name: Build firmware
+      - name: Native oracles and strict capture validation
         working-directory: experiments/physical-envelope-001
-        run: pio run -e ${{ matrix.env }}
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          args=(--output "$RUNNER_TEMP/native-$PROFILE")
+          if [[ "$PROFILE" == O3 ]]; then args+=(--opt 3); else args+=(--opt 2); fi
+          if [[ "$PROFILE" == sanitizer ]]; then args+=(--sanitize); fi
+          python tools/qualify_vcr.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vcr-native-${{ matrix.profile }}
+          path: |
+            ${{ runner.temp }}/native-${{ matrix.profile }}/*.log
+            ${{ runner.temp }}/native-${{ matrix.profile }}/*.json
+          if-no-files-found: error
+  command-model:
+    name: Production commands with modeled hardware
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile production command and worker model
+        working-directory: experiments/physical-envelope-001
+        run: |
+          g++ -std=c++17 -O2 -pthread -DVLAB_HOST=1 -DVL_OIL_TEST_ALLOCATOR=1 -Itools/vcr_main_model tools/vcr_main_check.cpp src/{lab_kernels,life_bits,composite_kernels,mask_kernels,oil_kernels,oil_flow,visual_noise}.cpp -o "$RUNNER_TEMP/vcr-main"
+          "$RUNNER_TEMP/vcr-main" "$RUNNER_TEMP/vcr-main-transcript.log" | tee "$RUNNER_TEMP/vcr-main-result.log"
+          python -c 'import sys;sys.path.insert(0,"tools");from pathlib import Path;from vcr_report import blocks,validate_vcr_records;cohorts=blocks(Path(sys.argv[1]).read_text().splitlines());[validate_vcr_records(n,b) for n,b in cohorts];assert len(cohorts)==40;print("PASS",len(cohorts),"modeled VCR cohorts; physical NOT-RUN")' "$RUNNER_TEMP/vcr-main-transcript.log" | tee "$RUNNER_TEMP/vcr-main-validation.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vcr-command-model
+          path: ${{ runner.temp }}/vcr-main-*.log
+          if-no-files-found: error
+  firmware:
+    name: Firmware ${{ matrix.environment }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [cyd-lab-o2, cyd-lab-o3, cyd-oil-o2, cyd-oil-o3, cyd-renaissance-o2, cyd-renaissance-o3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio/packages
+            ~/.platformio/platforms
+            ~/.platformio/.cache
+          key: vcr-pio713-${{ runner.os }}-${{ hashFiles('experiments/physical-envelope-001/platformio.ini') }}
+      - run: python -m pip install platformio==6.1.18 pyelftools
+      - name: Build and bind image to exact source
+        working-directory: experiments/physical-envelope-001
+        env:
+          BUILD_ENV: ${{ matrix.environment }}
+        run: |
+          pio run -e "$BUILD_ENV" -j 2
+          python tools/export_vcr_build.py --environment "$BUILD_ENV" --output "$RUNNER_TEMP/firmware-$BUILD_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vcr-firmware-${{ matrix.environment }}
+          path: ${{ runner.temp }}/firmware-${{ matrix.environment }}/
+          if-no-files-found: error
+  visuals:
+    name: Paired native timing and moving images
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pillow
+      - name: Matched native study and verified lossless previews
+        working-directory: experiments/physical-envelope-001
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/vcr-visuals" "$RUNNER_TEMP/oil-raw"
+          python -m pip freeze > "$RUNNER_TEMP/vcr-visuals/python-packages.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/vcr-visuals/source-commit.txt"
+          for opt in 2 3; do
+            g++ -std=c++17 "-O$opt" "-DVCR_BENCH_FLAGS=\"-std=c++17 -O$opt\"" src/oil_flow.cpp src/visual_noise.cpp tools/reference/oil_flow_predecessor.cpp tools/vcr_oil_study.cpp -o "$RUNNER_TEMP/vcr-study-O$opt"
+            "$RUNNER_TEMP/vcr-study-O$opt" --benchmark > "$RUNNER_TEMP/vcr-visuals/benchmark-O$opt.jsonl"
+          done
+          "$RUNNER_TEMP/vcr-study-O2" --preview "$RUNNER_TEMP/oil-raw/oil" > "$RUNNER_TEMP/vcr-visuals/preview-hashes.log"
+          python tools/vcr_oil_report.py --input-dir "$RUNNER_TEMP/oil-raw" --output-dir "$RUNNER_TEMP/vcr-visuals/gallery" --animate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vcr-visuals
+          path: ${{ runner.temp }}/vcr-visuals/
+          if-no-files-found: error
