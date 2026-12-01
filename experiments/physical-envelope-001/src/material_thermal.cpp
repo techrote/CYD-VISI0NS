@@ -1,4 +1,5 @@
 #include "material_thermal.h"
+#include "material_exact_luts.h"
 
 namespace vl {
 namespace {
@@ -81,14 +82,6 @@ uint8_t clamp8(int32_t v) {
   return static_cast<uint8_t>(v);
 }
 
-uint8_t smoothByte(uint8_t a, uint8_t b, uint8_t x) {
-  if (x <= a) return 0;
-  if (x >= b) return 255;
-  const uint32_t t = (static_cast<uint32_t>(x - a) * 256U) / (b - a);
-  const uint32_t q = (t * t * (768U - 2U * t) + 32768U) >> 16;
-  return static_cast<uint8_t>(q > 255U ? 255U : q);
-}
-
 uint8_t gridSample(const uint8_t* field, int x, int y) {
   const int gx = x / kStep;
   const int gy = y / kStep;
@@ -99,6 +92,27 @@ uint8_t gridSample(const uint8_t* field, int x, int y) {
   const uint8_t top = lerp8(field[i], field[i + 1], tx);
   const uint8_t bottom = lerp8(field[i + kGridWidth], field[i + kGridWidth + 1], tx);
   return lerp8(top, bottom, ty);
+}
+
+uint8_t lavaGridLerp(uint8_t a, uint8_t b, uint8_t t) {
+  const int p = (static_cast<int>(b) - a) * t;
+  // Same nearest rounding, including negative half ties, as lerp8. The
+  // weighted sum is nonnegative and bounded, so no signed shift or clamps
+  // are required. The independent oracle exhausts all a/b/t byte values.
+  return static_cast<uint8_t>((static_cast<int>(a) * 256 + p + 128 -
+                              (p < 0 ? 1 : 0)) >> 8);
+}
+
+uint8_t lavaGridSample(const uint8_t* field, int x, int y) {
+  // renderThermalFx admits only x=0..319/y=0..239: all four 81x61 grid
+  // neighbours exist, including the right and bottom image edges.
+  const int i = (y >> 2) * kGridWidth + (x >> 2);
+  const uint8_t tx = static_cast<uint8_t>((x & 3) * 64);
+  const uint8_t ty = static_cast<uint8_t>((y & 3) * 64);
+  const uint8_t top = lavaGridLerp(field[i], field[i + 1], tx);
+  const uint8_t bottom = lavaGridLerp(field[i + kGridWidth],
+                                      field[i + kGridWidth + 1], tx);
+  return lavaGridLerp(top, bottom, ty);
 }
 
 void buildFire(uint32_t tick) {
@@ -203,28 +217,7 @@ uint16_t fireColour(uint8_t heat) {
 }
 
 uint16_t lavaColour(uint8_t heat) {
-  uint8_t r = 0, g = 0, b = 0;
-  if (heat < 48U) {
-    r = static_cast<uint8_t>(heat * 42U / 48U);
-    g = static_cast<uint8_t>(heat * 7U / 48U);
-    b = static_cast<uint8_t>(heat * 5U / 48U);
-  } else if (heat < 112U) {
-    const uint8_t q = static_cast<uint8_t>(heat - 48U);
-    r = static_cast<uint8_t>(42U + q * 150U / 64U);
-    g = static_cast<uint8_t>(7U + q * 25U / 64U);
-    b = static_cast<uint8_t>(5U + q * 5U / 64U);
-  } else if (heat < 184U) {
-    const uint8_t q = static_cast<uint8_t>(heat - 112U);
-    r = static_cast<uint8_t>(192U + q * 63U / 72U);
-    g = static_cast<uint8_t>(32U + q * 83U / 72U);
-    b = static_cast<uint8_t>(10U + q * 9U / 72U);
-  } else {
-    const uint8_t q = static_cast<uint8_t>(heat - 184U);
-    r = 255U;
-    g = static_cast<uint8_t>(115U + q * 130U / 71U);
-    b = static_cast<uint8_t>(19U + q * 90U / 71U);
-  }
-  return pack565(r, g, b);
+  return material_luts::kLavaColour[heat];
 }
 
 uint16_t mix565(uint16_t a, uint16_t b, uint8_t t) {
@@ -263,24 +256,19 @@ uint16_t firePixel(int x, int y, uint32_t tick) {
 }
 
 uint16_t lavaPixel(int x, int y, uint32_t tick) {
-  const uint8_t plate = gridSample(g_fieldA, x, y);
-  const uint8_t churn = gridSample(g_fieldB, x, y);
-  const int distance = plate > 128U ? plate - 128 : 128 - plate;
-  const uint8_t seam = clamp8(255 - distance * 9);
+  const uint8_t plate = lavaGridSample(g_fieldA, x, y);
+  const uint8_t churn = lavaGridSample(g_fieldB, x, y);
+  const uint8_t seam = material_luts::kLavaSeam[plate];
   const int heat = 35 + (static_cast<int>(churn) - 128) / 3 + seam * 3 / 4;
   const uint16_t molten = lavaColour(clamp8(heat));
 
   // Basalt plates are dark and rough. Their shared scalar boundary keeps
   // orange seams connected instead of turning the field into independent
   // decorative stripes.
-  const uint8_t crust = smoothByte(117U, 174U, plate);
-  const uint8_t crustMask = static_cast<uint8_t>(
-      (static_cast<uint16_t>(crust) * (255U - seam) * 220U) / (255U * 255U));
-  const int rough = (static_cast<int>(churn) - 128) / 8;
-  const uint8_t cr = clamp8(18 + rough);
-  const uint8_t cg = clamp8(7 + rough / 3);
-  const uint8_t cb = clamp8(8 + rough / 4);
-  const uint16_t crustColour = pack565(cr, cg, cb);
+  // Four small immutable tables preserve the original integer formula and
+  // intermediate RGB565 rounding. They occupy 1,536 bytes of flash, no heap.
+  const uint8_t crustMask = material_luts::kLavaCrustMask[plate];
+  const uint16_t crustColour = material_luts::kLavaCrustColour[churn];
   uint16_t colour = mix565(molten, crustColour, crustMask);
 
   // A few independently phased pin glints suggest bubbles pushing under the

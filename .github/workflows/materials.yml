@@ -2,9 +2,16 @@ name: CYD material lab qualification
 permissions:
   contents: read
 concurrency:
-  group: materials-${{ github.ref }}
+  group: materials-${{ github.event.pull_request.head.sha || github.sha }}
   cancel-in-progress: true
 on:
+  push:
+    branches: [lab/cyd-24fps-performance-001]
+    paths:
+      - 'experiments/physical-envelope-001/src/**'
+      - 'experiments/physical-envelope-001/tools/**'
+      - 'experiments/physical-envelope-001/platformio.ini'
+      - '.github/workflows/materials.yml'
   pull_request:
     paths:
       - 'experiments/physical-envelope-001/**'
@@ -13,52 +20,156 @@ on:
 jobs:
   native:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install numpy pillow
-      - name: Check all six material kernel groups at O2 and O3 with sanitizers
+      - run: pip install numpy pillow pyserial
+      - name: Preserve pinned baseline and exact owner O3 image
+        run: |
+          mkdir -p /tmp/cyd-material-baseline /tmp/cyd-baseline-preserved
+          git archive 32c947c5e2af850839770aad5ac444c78c8ebe0a experiments/physical-envelope-001 | tar -x -C /tmp/cyd-material-baseline
+          python - <<'PY'
+          import hashlib,json,shutil,zipfile
+          from pathlib import Path
+          root=Path('/tmp/cyd-material-baseline/experiments/physical-envelope-001')
+          out=Path('/tmp/cyd-baseline-preserved')
+          image=root/'evidence/material-image-001/cyd-materials-o3.bin'
+          sources=root/'evidence/material-image-001/firmware-sources.zip'
+          expected='0e43e973b37d1da66ac36906924fbd5f25f7b01a20b2d227033655604b6c481b'
+          assert hashlib.sha256(image.read_bytes()).hexdigest()==expected
+          paths=[root/'platformio.ini',*sorted((root/'src').glob('*')),root/'tools/identity.py']
+          with zipfile.ZipFile(sources) as archive:
+              for p in paths:
+                  assert p.read_bytes()==archive.read(p.relative_to(root).as_posix()),str(p)
+          for p in (image,sources):
+              shutil.copyfile(p,out/p.name)
+          receipt={'base_ref':'32c947c5e2af850839770aad5ac444c78c8ebe0a',
+                   'source_files_byte_compared':len(paths),'firmware_sha256':expected,
+                   'source_archive_sha256':hashlib.sha256(sources.read_bytes()).hexdigest()}
+          (out/'baseline-preservation.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print(json.dumps(receipt))
+          PY
+      - name: O2 and O3 sanitized oracles and all 576 frames byte-for-byte
+        working-directory: experiments/physical-envelope-001
+        env:
+          ASAN_OPTIONS: halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1
+        run: |
+          python tools/generate_material_exact_luts.py --check
+          python tools/qualify_material_performance.py \
+            --baseline /tmp/cyd-material-baseline/experiments/physical-envelope-001 \
+            --output /tmp/cyd-material-qualification
+      - name: Validate selected cohorts, accounting and negative evidence fixtures
+        working-directory: experiments/physical-envelope-001
+        run: python -m unittest discover -s tools -v
+      - name: Repeat host baseline-candidate cohorts with retained raw data
         working-directory: experiments/physical-envelope-001
         run: |
           set -euo pipefail
-          for opt in 2 3; do
-            g++ -std=c++11 -O${opt} -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/material_thermal.cpp tools/material_thermal_check.cpp -o /tmp/material_thermal_check
-            /tmp/material_thermal_check
-            g++ -std=c++11 -O${opt} -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/material_vapour.cpp tools/material_vapour_check.cpp -o /tmp/material_vapour_check
-            /tmp/material_vapour_check
-            g++ -std=c++11 -O${opt} -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/material_fluids.cpp tools/material_fluids_check.cpp -o /tmp/material_fluids_check
-            /tmp/material_fluids_check
-            g++ -std=c++11 -O${opt} -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/material_wires.cpp tools/material_wires_check.cpp -o /tmp/material_wires_check
-            /tmp/material_wires_check
-            g++ -std=c++11 -O${opt} -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/material_signal.cpp tools/material_signal_check.cpp -o /tmp/material_signal_check
-            /tmp/material_signal_check
-            g++ -std=c++11 -O${opt} -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/material_nature.cpp tools/material_nature_check.cpp -o /tmp/material_nature_check
-            /tmp/material_nature_check
-          done
-      - name: Build and reproduce the full native RGB565 gallery
+          mkdir -p /tmp/cyd-host-bench
+          PERF_BASE=/tmp/cyd-material-baseline/experiments/physical-envelope-001
+          g++ -std=c++11 -O3 -Wall -Wextra -Werror "$PERF_BASE"/src/material_dispatch.cpp "$PERF_BASE"/src/material_{thermal,vapour,fluids,wires,signal,nature}.cpp tools/material_kernel_benchmark.cpp -o /tmp/cyd-host-bench/baseline
+          g++ -std=c++11 -O3 -Wall -Wextra -Werror src/material_dispatch.cpp src/material_{thermal,vapour,fluids,wires,signal,nature}.cpp tools/material_kernel_benchmark.cpp -o /tmp/cyd-host-bench/candidate
+          /tmp/cyd-host-bench/baseline baseline_B1 12 72 4 > /tmp/cyd-host-bench/B1.csv
+          /tmp/cyd-host-bench/candidate candidate_C1 12 72 4 > /tmp/cyd-host-bench/C1.csv
+          /tmp/cyd-host-bench/candidate candidate_C2 12 72 4 > /tmp/cyd-host-bench/C2.csv
+          /tmp/cyd-host-bench/baseline baseline_B2 12 72 4 > /tmp/cyd-host-bench/B2.csv
+          python tools/analyze_material_kernel_benchmarks.py /tmp/cyd-host-bench/B1.csv /tmp/cyd-host-bench/C1.csv /tmp/cyd-host-bench/C2.csv /tmp/cyd-host-bench/B2.csv --output /tmp/cyd-host-bench/summary.json
+          g++ -std=c++11 -O3 -Wall -Wextra -Werror src/material_*.cpp tools/material_block2_bench.cpp -o /tmp/cyd-host-bench/block2
+          /tmp/cyd-host-bench/block2 > /tmp/cyd-host-bench/block2.csv
+          g++ --version > /tmp/cyd-host-bench/compiler.txt
+          sha256sum /tmp/cyd-host-bench/{baseline,candidate,block2,B1.csv,C1.csv,C2.csv,B2.csv,block2.csv,summary.json} > /tmp/cyd-host-bench/SHA256SUMS
+          git rev-parse HEAD > /tmp/cyd-host-bench/source-ref.txt
+          sha256sum platformio.ini src/* tools/material_kernel_benchmark.cpp tools/material_block2_bench.cpp > /tmp/cyd-host-bench/source-sha256.txt
+      - name: Regenerate explicit BLOCK2 independent previews and hashes
         working-directory: experiments/physical-envelope-001
+        env:
+          ASAN_OPTIONS: halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1
         run: |
-          g++ -std=c++11 -O3 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/material_dispatch.cpp src/material_thermal.cpp src/material_vapour.cpp src/material_fluids.cpp src/material_wires.cpp src/material_signal.cpp src/material_nature.cpp tools/material_gallery.cpp -o /tmp/material_gallery
-          mkdir -p /tmp/material-native
-          /tmp/material_gallery /tmp/material-native
-          python tools/material_gallery.py --input /tmp/material-native --output /tmp/material-gallery
-      - name: Run host evidence validators
-        working-directory: experiments/physical-envelope-001
-        run: python -m unittest discover -s tools -v
+          mkdir -p /tmp/cyd-block2-frames
+          /tmp/cyd-material-qualification/material_block2-O3 /tmp/cyd-block2-frames > /tmp/cyd-material-qualification/block2-frames.log
+          python tools/material_block2_evidence.py \
+            --full /tmp/cyd-material-qualification/candidate-O3 \
+            --block2 /tmp/cyd-block2-frames --output /tmp/cyd-block2-evidence \
+            --timing candidate-o3=/tmp/cyd-host-bench/block2.csv
+      - name: Retain source-bound native and preview evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: material-native-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            /tmp/cyd-material-qualification/*.json
+            /tmp/cyd-material-qualification/*.log
+            /tmp/cyd-block2-evidence/
+            /tmp/cyd-baseline-preserved/
+            /tmp/cyd-host-bench/*.csv
+            /tmp/cyd-host-bench/*.json
+            /tmp/cyd-host-bench/*.txt
+            /tmp/cyd-host-bench/SHA256SUMS
   firmware:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         env: [cyd-materials-o2, cyd-materials-o3]
+        label: [candidate, instrumented-control]
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install platformio==6.1.18
-      - name: Build standalone classic CYD image
+      - name: Rebuild pinned baseline for actual ELF and IRAM deltas
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cyd-material-baseline
+          git archive 32c947c5e2af850839770aad5ac444c78c8ebe0a experiments/physical-envelope-001 | tar -x -C /tmp/cyd-material-baseline
+          cd /tmp/cyd-material-baseline/experiments/physical-envelope-001
+          pio run -e ${{ matrix.env }} -j 2 -v | tee /tmp/material-baseline-build.log
+      - name: Apply explicit original-kernel overlay only for instrumented control
+        if: matrix.label == 'instrumented-control'
         working-directory: experiments/physical-envelope-001
-        run: pio run -e ${{ matrix.env }}
+        run: |
+          cp /tmp/cyd-material-baseline/experiments/physical-envelope-001/src/material_fluids.cpp src/
+          cp /tmp/cyd-material-baseline/experiments/physical-envelope-001/src/material_nature.cpp src/
+          cp /tmp/cyd-material-baseline/experiments/physical-envelope-001/src/material_thermal.cpp src/
+      - name: Build, audit and package exact application
+        working-directory: experiments/physical-envelope-001
+        env:
+          BUILD_LABEL: ${{ matrix.label }}
+          BUILD_ENVIRONMENT: ${{ matrix.env }}
+          SOURCE_REF: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          pio run -e "$BUILD_ENVIRONMENT" -j 2 -v | tee /tmp/material-build.log
+          overlay=none
+          if [ "$BUILD_LABEL" = instrumented-control ]; then
+            overlay='material_fluids.cpp,material_nature.cpp,material_thermal.cpp copied verbatim from base 32c947c5e2af850839770aad5ac444c78c8ebe0a; all other firmware source from source_ref'
+          fi
+          python tools/package_material_performance.py \
+            --environment "$BUILD_ENVIRONMENT" --label "$BUILD_LABEL" \
+            --source-ref "$SOURCE_REF" --source-overlay "$overlay" \
+            --baseline-elf "/tmp/cyd-material-baseline/experiments/physical-envelope-001/.pio/build/$BUILD_ENVIRONMENT/firmware.elf" \
+            --build-log /tmp/material-build.log --output /tmp/material-firmware
+          python tools/audit_material_compiler.py /tmp/material-build.log --output /tmp/material-firmware/compiler-audit.json
+          python tools/audit_material_compiler.py /tmp/material-baseline-build.log --output /tmp/material-firmware/baseline-compiler-audit.json
+      - name: Retain firmware, ELF/map, exact sources and build provenance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: material-${{ matrix.label }}-${{ matrix.env }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            /tmp/material-firmware/
+            /tmp/material-build.log
+            /tmp/material-baseline-build.log

@@ -27,6 +27,8 @@
 #endif
 #ifdef VLAB_MATERIALS
 #include "material_dispatch.h"
+#include "material_frame_selection.h"
+#include "material_block2.h"
 #endif
 
 namespace {
@@ -96,6 +98,7 @@ int64_t g_flow_start = 0;
 #ifdef VLAB_MATERIALS
 bool g_live_material = false;
 bool g_material_gallery = false;
+bool g_material_block2 = false;
 unsigned g_material_effect = vl::kMaterialFire;
 int64_t g_material_start = 0;
 constexpr uint32_t kMaterialGalleryTicks = 150; // 5 seconds at 30 nominal ticks/s.
@@ -1705,9 +1708,11 @@ void runFlowFrames() {
 #ifdef VLAB_MATERIALS
 struct MaterialFrameTimes {
     uint32_t prepare_us=0, render_us=0, wait_us=0, total_us=0;
+    uint32_t submit_api_us=0, pre_submit_wait_us=0, reuse_wait_us=0, final_drain_us=0;
+    uint32_t submit_calls=0, pre_submit_wait_calls=0, reuse_wait_calls=0, final_drain_calls=0;
 };
 
-MaterialFrameTimes renderMaterialFrame(unsigned effect, uint32_t tick) {
+MaterialFrameTimes renderMaterialFrame(unsigned effect, uint32_t tick, bool block2=false) {
     MaterialFrameTimes out;
     const int64_t begin=esp_timer_get_time();
     int64_t mark=begin;
@@ -1715,34 +1720,51 @@ MaterialFrameTimes renderMaterialFrame(unsigned effect, uint32_t tick) {
     out.prepare_us=static_cast<uint32_t>(esp_timer_get_time()-mark);
     lcd.startWrite();
     bool pending=false;
+    uint16_t* pending_tile=nullptr;
     for(int y=0;y<kHeight;y+=g_rows) {
         uint16_t *tile=g_tiles[(y/g_rows)&1];
+        // With alternating buffers and the pre-submit drain below, this guard
+        // never waits. Keep reuse waits distinct from waits before submission.
+        if(pending && pending_tile==tile) {
+            mark=esp_timer_get_time(); lcd.waitDMA();
+            const uint32_t elapsed=static_cast<uint32_t>(esp_timer_get_time()-mark);
+            out.reuse_wait_us+=elapsed; out.wait_us+=elapsed;
+            ++out.reuse_wait_calls; pending=false;
+        }
         mark=esp_timer_get_time();
-        vl::renderMaterialFx(tile,0,y,kWidth,g_rows,tick,effect);
+        if(block2) vl::renderMaterialBlock2(tile,0,y,kWidth,g_rows,tick,effect);
+        else vl::renderMaterialFx(tile,0,y,kWidth,g_rows,tick,effect);
         out.render_us+=static_cast<uint32_t>(esp_timer_get_time()-mark);
         if(pending) {
             mark=esp_timer_get_time(); lcd.waitDMA();
-            out.wait_us+=static_cast<uint32_t>(esp_timer_get_time()-mark);
+            const uint32_t elapsed=static_cast<uint32_t>(esp_timer_get_time()-mark);
+            out.pre_submit_wait_us+=elapsed; out.wait_us+=elapsed;
+            ++out.pre_submit_wait_calls;
         }
         mark=esp_timer_get_time();
         lcd.pushImageDMA(0,y,kWidth,g_rows,tile);
-        out.wait_us+=static_cast<uint32_t>(esp_timer_get_time()-mark);
-        pending=true;
+        const uint32_t elapsed=static_cast<uint32_t>(esp_timer_get_time()-mark);
+        out.submit_api_us+=elapsed; out.wait_us+=elapsed; ++out.submit_calls;
+        pending=true; pending_tile=tile;
     }
     if(pending) {
         mark=esp_timer_get_time(); lcd.waitDMA();
-        out.wait_us+=static_cast<uint32_t>(esp_timer_get_time()-mark);
+        const uint32_t elapsed=static_cast<uint32_t>(esp_timer_get_time()-mark);
+        out.final_drain_us+=elapsed; out.wait_us+=elapsed; ++out.final_drain_calls;
     }
     lcd.endWrite();
+    // Preserve the original independent wall-clock scope; never reconstruct
+    // full completion time by adding overlapping or API-specific measurements.
     out.total_us=static_cast<uint32_t>(esp_timer_get_time()-begin);
     return out;
 }
 
-uint32_t hashMaterialFrame(unsigned effect, uint32_t tick) {
+uint32_t hashMaterialFrame(unsigned effect, uint32_t tick, bool block2=false) {
     uint32_t hash=2166136261U;
     vl::prepareMaterialFx(tick,effect);
     for(int y=0;y<kHeight;y+=g_rows) {
-        vl::renderMaterialFx(g_tiles[0],0,y,kWidth,g_rows,tick,effect);
+        if(block2) vl::renderMaterialBlock2(g_tiles[0],0,y,kWidth,g_rows,tick,effect);
+        else vl::renderMaterialFx(g_tiles[0],0,y,kWidth,g_rows,tick,effect);
         for(int i=0;i<kWidth*g_rows;++i) {
             const uint16_t p=g_tiles[0][i];
             hash=(hash^static_cast<uint8_t>(p))*16777619U;
@@ -1775,23 +1797,58 @@ void runMaterialCheck() {
     Serial.println("END,MATERIALCHECK");
 }
 
-void runMaterialFrames() {
+void runMaterialFrames(const char* selection) {
+    while(*selection==' ' || *selection=='\t') ++selection;
+    const bool block2=strncasecmp(selection,"BLOCK2",6)==0 &&
+        (selection[6]=='\0' || selection[6]==' ' || selection[6]=='\t');
+    if(block2) selection+=6;
+    uint32_t selected=0;
+    if(!vl::parseMaterialFrameSelection(selection,&selected)) {
+        Serial.println("ERROR,MATERIALFRAMES,unknown_or_duplicate_effect_use_space_separated_names");
+        return;
+    }
+    if(block2) {
+        for(unsigned effect=0;effect<vl::kMaterialFxCount;++effect) {
+            if((selected&(1U<<effect)) && !vl::materialBlock2Supported(effect)) {
+                Serial.println("ERROR,MATERIALFRAMES,BLOCK2_requires_explicit_ice_mercury_lava_selection"); return;
+            }
+        }
+    }
+    unsigned effect_count=0;
+    for(unsigned effect=0;effect<vl::kMaterialFxCount;++effect)
+        if(selected&(1U<<effect)) ++effect_count;
     Serial.println("BEGIN,MATERIALFRAMES");
     const uint32_t free_before=heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
     const uint32_t largest_before=heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
-    Serial.printf("MATERIAL_FRAMES_CONTEXT,width=320,height=240,rows=%d,mode=%d,effects=%u,samples=%d,repetitions=%d,warmups=3,timing=prepare|raster|submit_wait|total|completion_interval,interval_includes_yield=1,output=native_rgb565,pipeline=pingpong,worker=0\n",
-                  g_rows,g_mode,static_cast<unsigned>(vl::kMaterialFxCount),kFrameSamples,kKernelReps);
-    uint32_t total[kFrameSamples],prep[kFrameSamples],raster[kFrameSamples],wait[kFrameSamples],interval[kFrameSamples];
+    Serial.printf("MATERIAL_FRAMES_CONTEXT,schema=2,width=320,height=240,rows=%d,mode=%d,effects=%u,samples=%d,repetitions=%d,warmups=3,timing=prepare|raster|submit_wait|total|completion_interval,interval_includes_yield=1,output=native_rgb565,pipeline=pingpong,worker=0,dma_detail=api_presubmit_reuse_drain,buffer_rows=%d,buffers=2,dma_buffer_bytes=%u,quality=%s\n",
+                  g_rows,g_mode,effect_count,kFrameSamples,kKernelReps,kTileRows,
+                  static_cast<unsigned>(2U*kTilePixels*sizeof(uint16_t)),block2?"block2":"full");
+    Serial.print("MATERIAL_FRAMES_SELECTION,effects=");
+    bool first=true;
     for(unsigned effect=0;effect<vl::kMaterialFxCount;++effect) {
+        if(!(selected&(1U<<effect))) continue;
+        if(!first) Serial.print(':');
+        Serial.print(vl::materialFxName(effect)); first=false;
+    }
+    Serial.println();
+    uint32_t total[kFrameSamples],prep[kFrameSamples],raster[kFrameSamples],wait[kFrameSamples],interval[kFrameSamples];
+    uint32_t api[kFrameSamples],presubmit[kFrameSamples],reuse[kFrameSamples],drain[kFrameSamples];
+    for(unsigned effect=0;effect<vl::kMaterialFxCount;++effect) {
+        if(!(selected&(1U<<effect))) continue;
         for(int rep=0;rep<kKernelReps;++rep) {
-            for(int warm=0;warm<3;++warm) renderMaterialFrame(effect,static_cast<uint32_t>(warm));
+            for(int warm=0;warm<3;++warm) renderMaterialFrame(effect,static_cast<uint32_t>(warm),block2);
+            uint32_t submit_calls=0,pre_submit_calls=0,reuse_calls=0,drain_calls=0;
             int64_t previous=esp_timer_get_time(); delay(1);
             for(int i=0;i<kFrameSamples;++i) {
                 const uint32_t tick=static_cast<uint32_t>(17+i+rep*43);
-                const MaterialFrameTimes t=renderMaterialFrame(effect,tick);
+                const MaterialFrameTimes t=renderMaterialFrame(effect,tick,block2);
                 const int64_t now=esp_timer_get_time();
                 interval[i]=static_cast<uint32_t>(now-previous); previous=now;
                 total[i]=t.total_us; prep[i]=t.prepare_us; raster[i]=t.render_us; wait[i]=t.wait_us;
+                api[i]=t.submit_api_us; presubmit[i]=t.pre_submit_wait_us;
+                reuse[i]=t.reuse_wait_us; drain[i]=t.final_drain_us;
+                submit_calls+=t.submit_calls; pre_submit_calls+=t.pre_submit_wait_calls;
+                reuse_calls+=t.reuse_wait_calls; drain_calls+=t.final_drain_calls;
                 delay(1);
             }
             const char* name=vl::materialFxName(effect);
@@ -1800,18 +1857,27 @@ void runMaterialFrames() {
             printRaw("MFR",name,0,0,rep,raster,kFrameSamples);
             printRaw("MFW",name,0,0,rep,wait,kFrameSamples);
             printRaw("MFI",name,0,0,rep,interval,kFrameSamples);
+            printRaw("MFQ",name,0,0,rep,api,kFrameSamples);
+            printRaw("MFV",name,0,0,rep,presubmit,kFrameSamples);
+            printRaw("MFU",name,0,0,rep,reuse,kFrameSamples);
+            printRaw("MFD",name,0,0,rep,drain,kFrameSamples);
+            Serial.printf("MATERIAL_DMA_COUNTS,%s,rep=%d,submit_calls=%lu,pre_submit_wait_calls=%lu,reuse_wait_calls=%lu,final_drain_calls=%lu,wait_calls=%lu\n",name,rep,
+                          static_cast<unsigned long>(submit_calls),static_cast<unsigned long>(pre_submit_calls),
+                          static_cast<unsigned long>(reuse_calls),static_cast<unsigned long>(drain_calls),
+                          static_cast<unsigned long>(pre_submit_calls+reuse_calls+drain_calls));
             Serial.printf("MATERIAL_FRAME_HASH,%s,rep=%d,tick=%u,fnv32=%08lx\n",name,rep,
                           17U+static_cast<unsigned>(kFrameSamples-1)+static_cast<unsigned>(rep)*43U,
                           static_cast<unsigned long>(hashMaterialFrame(effect,
-                              17U+static_cast<unsigned>(kFrameSamples-1)+static_cast<unsigned>(rep)*43U)));
+                              17U+static_cast<unsigned>(kFrameSamples-1)+static_cast<unsigned>(rep)*43U,block2)));
         }
     }
-    Serial.printf("MATERIAL_HEAP,integrity=%u,free=%lu,largest=%lu,min_free=%lu,free_before=%lu,largest_before=%lu\n",
+    Serial.printf("MATERIAL_HEAP,integrity=%u,free=%lu,largest=%lu,min_free=%lu,free_before=%lu,largest_before=%lu,loop_stack_min_free_bytes=%u,timing_array_bytes=1440\n",
                   heap_caps_check_integrity_all(true),
                   static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
                   static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
                   static_cast<unsigned long>(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
-                  static_cast<unsigned long>(free_before),static_cast<unsigned long>(largest_before));
+                  static_cast<unsigned long>(free_before),static_cast<unsigned long>(largest_before),
+                  static_cast<unsigned>(uxTaskGetStackHighWaterMark(nullptr)));
     Serial.println("END,MATERIALFRAMES");
 }
 
@@ -1858,7 +1924,8 @@ void runMaterialStress(uint32_t seconds) {
 }
 #endif
 
-void runSnapshot(char *args) {
+void runSnapshot(char *args, bool block2=false) {
+    const char* snapshot_tag=block2?"SNAPBLOCK2":"SNAP";
     while(*args==' ' || *args=='\t') ++args;
     char *name=args;
     while(*args && *args!=' ' && *args!='\t') ++args;
@@ -1876,6 +1943,9 @@ void runSnapshot(char *args) {
     int scene=-1,layers=0,flow=-1; bool oil=false;
 #ifdef VLAB_MATERIALS
     const int material=vl::parseMaterialFx(name);
+    if(block2 && (material<0 || !vl::materialBlock2Supported(static_cast<unsigned>(material)))) {
+        Serial.println("ERROR,SNAPBLOCK2,choose_ice_mercury_lava"); return;
+    }
 #endif
     for(int i=0;i<vl::kCompositeSceneCount;++i)
         if(strcmp(name,vl::compositeName(static_cast<vl::CompositeScene>(i)))==0) scene=i;
@@ -1908,14 +1978,14 @@ void runSnapshot(char *args) {
     else
 #endif
 #ifdef VLAB_MATERIALS
-    if(material>=0) renderMaterialFrame(static_cast<unsigned>(material),frame);
+    if(material>=0) renderMaterialFrame(static_cast<unsigned>(material),frame,block2);
     else
 #endif
     if(layers) renderMaskFrame(layers,true,true,frame);
     else if(scene>=0 && scene<vl::kCompositeSceneCount) renderCompositeFrame(static_cast<vl::CompositeScene>(scene),2,true,frame);
     else { releaseMaskPlanes(); Serial.println("ERROR,SNAP,invalid_scene"); return; }
     lcd.waitDMA();
-    Serial.printf("BEGIN,SNAP,scene=%s,frame=%lu,width=320,height=240,format=rgb565,source=lcd-gram\n",name,static_cast<unsigned long>(frame));
+    Serial.printf("BEGIN,%s,scene=%s,frame=%lu,width=320,height=240,format=rgb565,source=lcd-gram%s\n",snapshot_tag,name,static_cast<unsigned long>(frame),block2?",quality=block2":"");
     uint32_t hash=2166136261U; bool consistent=true;
     const char hex[]="0123456789abcdef";
     // No framebuffer: one existing DMA row and a bounded 1281-byte serial line.
@@ -1936,8 +2006,8 @@ void runSnapshot(char *args) {
         row[1280]='\0'; Serial.printf("LCDROW,%d,%s\n",y,row); delay(1);
     }
     releaseMaskPlanes();
-    Serial.printf("SNAP_RESULT,%s,rows=240,pixels=76800,fnv32=%08lx\n",consistent ? "PASS" : "FAIL",static_cast<unsigned long>(hash));
-    Serial.println("END,SNAP");
+    Serial.printf("%s_RESULT,%s,rows=240,pixels=76800,fnv32=%08lx\n",snapshot_tag,consistent ? "PASS" : "FAIL",static_cast<unsigned long>(hash));
+    Serial.printf("END,%s\n",snapshot_tag);
 }
 
 void printHelp() {
@@ -1950,7 +2020,10 @@ void printHelp() {
     Serial.println("OILFLOW,FLOWCHECK,FLOWFRAMES,DEMO oil2|oil3|oil4,SNAP oil2|oil3|oil4 [frame]");
 #endif
 #ifdef VLAB_MATERIALS
-    Serial.println("MATERIALS,MATERIALCHECK,MATERIALFRAMES,MATERIALSTRESS seconds,DEMO <material>|materials,SNAP <material> [tick]");
+    Serial.println("MATERIALS,MATERIALCHECK,MATERIALFRAMES [BLOCK2] [effect ...],MATERIALSTRESS seconds,DEMO <material>|materials,SNAP <material> [tick]");
+#endif
+#ifdef VLAB_MATERIALS
+    Serial.println("MATERIAL_BLOCK2,explicit_opt_in_only,MATERIALFRAMES BLOCK2 ice mercury lava,DEMO BLOCK2 ice,SNAPBLOCK2 ice 17");
 #endif
     Serial.println("SNAPSHOT,SNAP composite-name|mask-1|mask-2|mask-4|mask-8|oil [frame_uint32]");
 }
@@ -1963,7 +2036,7 @@ void handleCommand(char *line) {
         g_live_oil = false;
         g_live_flow = false;
 #ifdef VLAB_MATERIALS
-        g_live_material=false; g_material_gallery=false;
+        g_live_material=false; g_material_gallery=false; g_material_block2=false;
 #endif
         releaseMaskPlanes(); g_oil_mask_frame=UINT32_MAX;
         vl::releaseDemoState(&g_live_state);
@@ -1977,7 +2050,7 @@ void handleCommand(char *line) {
     g_live_oil = false;
     g_live_flow = false;
 #ifdef VLAB_MATERIALS
-    g_live_material=false; g_material_gallery=false;
+    g_live_material=false; g_material_gallery=false; g_material_block2=false;
 #endif
     vl::releaseDemoState(&g_live_state);
     g_live_state_ready = false;
@@ -2034,7 +2107,9 @@ void handleCommand(char *line) {
 #endif
 #ifdef VLAB_MATERIALS
     else if (strcasecmp(line,"MATERIALCHECK")==0) runMaterialCheck();
-    else if (strcasecmp(line,"MATERIALFRAMES")==0) runMaterialFrames();
+    else if (strncasecmp(line,"MATERIALFRAMES",14)==0 &&
+             (line[14]=='\0' || line[14]==' ' || line[14]=='\t')) runMaterialFrames(line+14);
+    else if (strncasecmp(line,"SNAPBLOCK2 ",11)==0) runSnapshot(line+11,true);
     else if (strncasecmp(line,"MATERIALSTRESS",14)==0 && (line[14]=='\0' || line[14]==' ')) {
         char *arg=line+14; while(*arg==' ') ++arg;
         char *end=nullptr; const unsigned long seconds=*arg?strtoul(arg,&end,10):600;
@@ -2054,6 +2129,18 @@ void handleCommand(char *line) {
         char *name = line + 4;
         while (*name == ' ' || *name == '\t') ++name;
 #ifdef VLAB_MATERIALS
+        if(strncasecmp(name,"BLOCK2",6)==0 && (name[6]==' ' || name[6]=='\t')) {
+            name+=6; while(*name==' ' || *name=='\t') ++name;
+            const int selected=vl::parseMaterialFx(name);
+            if(selected<0 || !vl::materialBlock2Supported(static_cast<unsigned>(selected))) {
+                Serial.println("ERROR,DEMO,BLOCK2_choose_ice_mercury_lava"); Serial.flush(); return;
+            }
+            g_material_gallery=false; g_material_block2=true; g_material_effect=static_cast<unsigned>(selected);
+            g_material_start=esp_timer_get_time(); renderMaterialFrame(g_material_effect,0,true);
+            g_live_material=true; g_live_enabled=true;
+            Serial.printf("OK,DEMO,%s,quality=block2\n",vl::materialFxName(g_material_effect));
+            Serial.flush(); return;
+        }
         if(strcasecmp(name,"materials")==0) {
             g_material_gallery=true; g_live_material=true; g_material_start=esp_timer_get_time();
             renderMaterialFrame(vl::kMaterialFire,0);
@@ -2129,7 +2216,7 @@ void liveDraw() {
         const uint32_t elapsed=static_cast<uint32_t>((esp_timer_get_time()-g_material_start)/33333);
         const unsigned effect=g_material_gallery ? (elapsed/kMaterialGalleryTicks)%vl::kMaterialFxCount : g_material_effect;
         const uint32_t tick=g_material_gallery ? elapsed%kMaterialGalleryTicks : elapsed;
-        renderMaterialFrame(effect,tick); delay(1); return;
+        renderMaterialFrame(effect,tick,g_material_block2); delay(1); return;
     }
 #endif
     if ((g_live_scene == vl::Scene::Cellular || g_live_scene == vl::Scene::Feedback) && !g_live_state_ready) {

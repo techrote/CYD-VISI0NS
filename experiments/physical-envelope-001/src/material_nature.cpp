@@ -1,4 +1,5 @@
 #include "material_nature.h"
+#include "material_exact_luts.h"
 
 #include <stdlib.h>
 
@@ -188,33 +189,104 @@ uint16_t powderPixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick) {
     return color;
 }
 
-uint16_t icePixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick) {
+struct IceRow {
+    int cellY;
+    int offset;
+    int ly;
+    int glint;
+};
+struct IceCell {
+    uint8_t seed;
+    int centreX;
+    int dy;
+};
+
+IceRow iceRow(int y, uint32_t tick) {
     const int cellY = y / 28;
-    const int rowOffset = (cellY & 1) ? 16 : 0;
-    const int shiftedX = x + rowOffset;
-    const int cellX = shiftedX / 32;
-    const int lx = shiftedX % 32;
-    const int ly = y % 28;
+    const IceRow row = {cellY, (cellY & 1) ? 16 : 0, y % 28,
+                       2 * y + static_cast<int>((tick >> 1) & 63u)};
+    return row;
+}
+
+IceCell iceCell(int cellX, const IceRow& row) {
     const uint8_t seed = hashCell(static_cast<uint32_t>(cellX),
-                                  static_cast<uint32_t>(cellY), 0x1ce33u);
-    const int centreX = 15 + ((seed >> 4) & 3u) - 1;
+                                  static_cast<uint32_t>(row.cellY), 0x1ce33u);
     const int centreY = 13 + ((seed >> 6) & 3u) - 1;
-    const int tri = (lx * 2 + ly * 3 + seed) % 32;
-    const bool plane = tri < 10 || (tri >= 21 && ((lx + cellY) & 1));
-    uint16_t color = plane ? rgb565(35, 105, 154) : rgb565(17, 69, 121);
-    color = blend(color, rgb565(112, 182, 210), (a + b) / 5);
-    const int dx = absi(lx - centreX);
-    const int dy = absi(ly - centreY);
+    const IceCell cell = {seed, 15 + static_cast<int>((seed >> 4) & 3u) - 1,
+                         absi(row.ly - centreY)};
+    return cell;
+}
+
+uint16_t icePreparedPixel(int x, int lx, uint8_t a, uint8_t b,
+                          const IceRow& row, const IceCell& cell) {
+    const int tri = (lx * 2 + row.ly * 3 + cell.seed) % 32;
+    const bool plane = tri < 10 || (tri >= 21 && ((lx + row.cellY) & 1));
+    const int dx = absi(lx - cell.centreX);
+    const int dy = cell.dy;
     const bool edge = (dx >= 14 && dy <= 9) ||
                       (dy >= 12 && dx <= 10) ||
                       (dy >= 8 && dx + dy / 2 >= 16);
-    const int fractureLine = (lx * 3 + ly * 5 + (seed & 31u)) % 32;
+    const int fractureLine = (lx * 3 + row.ly * 5 + (cell.seed & 31u)) % 32;
     const bool fracture = edge || fractureLine == 0 || fractureLine == 1;
-    if (fracture) color = add(color, 54, 92, 105);
-    const int glint = ((x + 2 * y + static_cast<int>((tick >> 1) & 63u)) & 63);
-    if (glint < 2 && ((seed + b) & 7u) == 0u) color = rgb565(218, 246, 255);
-    if (dx + dy < 4) color = add(color, 26, 47, 63);
+    const bool centre = dx + dy < 4;
+    // The 824 exact RGB565 entries preserve every intermediate quantisation
+    // in blend/add. This removes repeated unpack/divide/repack work only.
+    const unsigned palette = (plane ? 4u : 0u) + (fracture ? 2u : 0u) +
+                             (centre ? 1u : 0u);
+    uint16_t color = material_luts::kIceColour[palette * 103u + (a + b) / 5u];
+    const int glint = (x + row.glint) & 63;
+    if (glint < 2 && ((cell.seed + b) & 7u) == 0u) {
+        const uint16_t bright = rgb565(218, 246, 255);
+        color = centre ? add(bright, 26, 47, 63) : bright;
+    }
     return color;
+}
+
+uint16_t icePixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick) {
+    const IceRow row = iceRow(y, tick);
+    const int shiftedX = x + row.offset;
+    const IceCell cell = iceCell(shiftedX / 32, row);
+    return icePreparedPixel(x, shiftedX % 32, a, b, row, cell);
+}
+
+uint8_t iceRowSample(const uint8_t* row, int gx, int fx, int fy) {
+    const int top = row[gx] * (4 - fx) + row[gx + 1] * fx;
+    const int bottom = row[gx + kGridW] * (4 - fx) + row[gx + kGridW + 1] * fx;
+    return static_cast<uint8_t>((top * (4 - fy) + bottom * fy + 8) / 16);
+}
+
+void renderIceStrip(uint16_t* dst, int x0, int y0, int width, int rows,
+                    uint32_t tick) {
+    // Validated rectangles are strictly inside the 320x240 image. All four
+    // grid neighbours exist. Cell hashes and row geometry are invariant over
+    // each at-most-32-pixel span; no retained state or pixel cache is added.
+    for (int row = 0; row < rows; ++row) {
+        const int y = y0 + row;
+        const IceRow context = iceRow(y, tick);
+        const int gridOffset = (y >> 2) * kGridW;
+        const uint8_t* fieldA = g_fieldA + gridOffset;
+        const uint8_t* fieldB = g_fieldB + gridOffset;
+        const int fy = y & 3;
+        uint16_t* out = dst + row * width;
+        int col = 0;
+        while (col < width) {
+            const int firstX = x0 + col;
+            const int shifted = firstX + context.offset;
+            const int localX = shifted & 31;
+            const IceCell cell = iceCell(shifted >> 5, context);
+            const int remaining = width - col;
+            const int count = remaining < 32 - localX ? remaining : 32 - localX;
+            for (int i = 0; i < count; ++i) {
+                const int x = firstX + i;
+                const int gx = x >> 2;
+                const int fx = x & 3;
+                const uint8_t a = iceRowSample(fieldA, gx, fx, fy);
+                const uint8_t b = iceRowSample(fieldB, gx, fx, fy);
+                out[col + i] = icePreparedPixel(x, localX + i, a, b, context, cell);
+            }
+            col += count;
+        }
+    }
 }
 
 uint16_t wetStonePixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick) {
@@ -491,6 +563,10 @@ void renderNatureFx(uint16_t* dst, int x0, int y0, int width, int rows,
     prepareNatureFx(tick, effect);
     if (!g_fieldA || !g_fieldB) {
         for (int i = 0; i < width * rows; ++i) dst[i] = 0;
+        return;
+    }
+    if (effect == 2u) {
+        renderIceStrip(dst, x0, y0, width, rows, tick);
         return;
     }
     for (int row = 0; row < rows; ++row) {

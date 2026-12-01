@@ -1,4 +1,5 @@
 #include "material_fluids.h"
+#include "material_exact_luts.h"
 #include <algorithm>
 #include <cstdint>
 
@@ -153,7 +154,7 @@ uint16_t renderWater(int x, int y, uint16_t a, uint16_t b, uint32_t tick) {
   return pack565(r, g, blue);
 }
 
-uint16_t renderMercury(int x, int y, uint16_t a, uint16_t b, uint32_t tick) {
+uint16_t renderMercury(uint16_t a, uint16_t b, uint32_t tick, unsigned pin) {
   const unsigned phase = (static_cast<unsigned>(a) * 3U +
                           static_cast<unsigned>(b) * 2U +
                           static_cast<unsigned>(tick * 37U)) & 65535U;
@@ -165,10 +166,6 @@ uint16_t renderMercury(int x, int y, uint16_t a, uint16_t b, uint32_t tick) {
   unsigned value = 12U + (chrome * 205U >> 8) + (dark * 25U >> 8);
   value += (rim * 42U >> 8) + (detail * 14U >> 8);
 
-  const uint32_t seed = hash2(x + 57, y - 21);
-  const unsigned sparklePhase = tri(static_cast<unsigned>(tick * 181U + (seed >> 13)));
-  const unsigned pin = ((seed & 1023U) == 7U && sparklePhase > 59000U &&
-                         (b > 41000U)) ? 100U : 0U;
   value += pin;
   // A minute cool bias separates reflected highlights from a flat grayscale
   // threshold image while retaining the chrome's black/silver contrast.
@@ -176,6 +173,38 @@ uint16_t renderMercury(int x, int y, uint16_t a, uint16_t b, uint32_t tick) {
   const unsigned g = value > 3U ? value - 3U : 0U;
   const unsigned blue = std::min(255U, value + 10U + (rim >> 5));
   return pack565(r, g, blue);
+}
+
+void renderMercuryStrip(uint16_t* dst, int x0, int y0, int width, int rows,
+                         uint32_t tick) {
+  // Only the frozen hash's sparse eligible pixels can ever sparkle. Their
+  // exact positions and phase residues replace 76,800 hashes per full frame;
+  // the fields and every RGB565 colour remain unchanged.
+  for (int y = 0; y < rows; ++y) {
+    const int sy = y0 + y;
+    const int gy = sy / kStep;
+    const int fy = sy % kStep;
+    unsigned spark = material_luts::kMercurySparkOffsets[sy];
+    const unsigned sparkEnd = material_luts::kMercurySparkOffsets[sy + 1];
+    while (spark < sparkEnd && material_luts::kMercurySparkX[spark] < x0) ++spark;
+    int sparkX = spark < sparkEnd ? material_luts::kMercurySparkX[spark] : kFluidFxWidth;
+    uint16_t* out = dst + static_cast<size_t>(y) * width;
+    for (int x = 0; x < width; ++x) {
+      const int sx = x0 + x;
+      const int gx = sx / kStep;
+      const int fx = sx % kStep;
+      const uint16_t a = sample(fieldA, gx, gy, fx, fy);
+      const uint16_t b = sample(fieldB, gx, gy, fx, fy);
+      unsigned pin = 0;
+      if (sx == sparkX) {
+        const unsigned phase = tri(tick * 181U + material_luts::kMercurySparkPhase[spark]);
+        pin = phase > 59000U && b > 41000U ? 100U : 0U;
+        ++spark;
+        sparkX = spark < sparkEnd ? material_luts::kMercurySparkX[spark] : kFluidFxWidth;
+      }
+      out[x] = renderMercury(a, b, tick, pin);
+    }
+  }
 }
 
 }  // namespace
@@ -218,6 +247,10 @@ void renderFluidFx(uint16_t* dst, int x0, int y0, int width, int rows,
       x0 > kFluidFxWidth || y0 > kFluidFxHeight ||
       width > kFluidFxWidth - x0 || rows > kFluidFxHeight - y0) return;
   prepareFluidFx(tick, effect);
+  if (effect == 2U) {
+    renderMercuryStrip(dst, x0, y0, width, rows, tick);
+    return;
+  }
   for (int y = 0; y < rows; ++y) {
     const int sy = y0 + y;
     const int gy = sy / kStep;
@@ -230,8 +263,7 @@ void renderFluidFx(uint16_t* dst, int x0, int y0, int width, int rows,
       const uint16_t b = sample(fieldB, gx, gy, fx, fy);
       uint16_t pixel = 0;
       if (effect == 0U) pixel = renderAcid(sx, sy, a, b, tick);
-      else if (effect == 1U) pixel = renderWater(sx, sy, a, b, tick);
-      else pixel = renderMercury(sx, sy, a, b, tick);
+      else pixel = renderWater(sx, sy, a, b, tick);
       dst[static_cast<size_t>(y) * width + x] = pixel;
     }
   }

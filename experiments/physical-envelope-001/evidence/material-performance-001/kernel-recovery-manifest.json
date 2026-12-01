@@ -1,0 +1,83 @@
+{
+  "schema": "cyd24-kernel-recovery-v1",
+  "baseline_revision": "32c947c5e2af850839770aad5ac444c78c8ebe0a",
+  "recovery_date": "2026-12-01",
+  "method": "Reconstruct exact authored changes from preserved baseline tool responses and successful apply_patch calls; production SHA256 hashes independently recorded before outage matched.",
+  "production_source_bytes_verified": true,
+  "host_raw_csv_retention": "NOT_RETAINED after executor became unavailable; no raw rows fabricated",
+  "final_abba_statistics": "NOT_REPORTED; run completed but CSV contents were not read before outage",
+  "physical_board_access": "NONE",
+  "physical_24hz_gate": "NOT_RUN",
+  "tooling_validation": "Source bodies restored from recorded calls; pre-outage tool-file hashes unavailable; rerun in CI and retain new logs/artifacts.",
+  "pre_outage_checks": [
+    "O2 and O3 ASan/UBSan exact oracle exited successfully; LSan excluded because ptrace prevented operation",
+    "16,777,216 byte-valued interpolation combinations; 824 Ice palettes; 1,024 Lava table entries; 76,800 Mercury positions and 47 sparse entries",
+    "1,152 selected-frame hashes per incremental stage matched baseline",
+    "Nature/Thermal/Fluid frozen frame, crop, tile, invalid input and tick-wrap checks passed for relevant changes"
+  ],
+  "files": [
+    {
+      "path": "experiments/physical-envelope-001/src/material_fluids.cpp",
+      "bytes": 11140,
+      "sha256": "28c09191a65f88862601c10b23f59abdb12677926ca683cafa62bf2d51fce3ae",
+      "git_blob_sha": "dd193f7a62c5f9e03de813f22f12187c54d1d7ed",
+      "pre_outage_digest_equality_verified": true
+    },
+    {
+      "path": "experiments/physical-envelope-001/src/material_nature.cpp",
+      "bytes": 26352,
+      "sha256": "396108e57f25051e551d1e296f9d0846af1009b63fdeb95ae21437af457ced11",
+      "git_blob_sha": "d92aa10f7855e10cee320c3ce7c8d8070eadb74c",
+      "pre_outage_digest_equality_verified": true
+    },
+    {
+      "path": "experiments/physical-envelope-001/src/material_thermal.cpp",
+      "bytes": 13091,
+      "sha256": "6a16ad0c8fdbcbd209f1c8ef6a3cefdc411655cfae6e7ef599f39cf8442e3fa2",
+      "git_blob_sha": "629f1aeadbfd00adbbff02c4d65aae37d434c445",
+      "pre_outage_digest_equality_verified": true
+    },
+    {
+      "path": "experiments/physical-envelope-001/src/material_exact_luts.h",
+      "bytes": 13580,
+      "sha256": "faac1ac4ea4fcc7f1a3aaf3c79ed2caed7145277293687c9fe6ff2d7f0199343",
+      "git_blob_sha": "89e4239bc2c224ba04ec60917e6dd0c941076a06",
+      "pre_outage_digest_equality_verified": true
+    },
+    {
+      "path": "experiments/physical-envelope-001/tools/generate_material_exact_luts.py",
+      "bytes": 4659,
+      "sha256": "c27bd0427a6977b4d37da2181d0be65e2d86789505a3b04c770b90ee4582643d",
+      "git_blob_sha": "52d4ba5588c2178b75fa96afb556d397625f7bed",
+      "pre_outage_digest_equality_verified": false
+    },
+    {
+      "path": "experiments/physical-envelope-001/tools/material_exact_luts_check.cpp",
+      "bytes": 6005,
+      "sha256": "b00f228c36a3524e70ff6c50f00259560ffa01ddb5bb0e09ebfabaf260f76c4b",
+      "git_blob_sha": "89380a84cedeab877e9c56f30ba39d2d955eb2aa",
+      "pre_outage_digest_equality_verified": false
+    },
+    {
+      "path": "experiments/physical-envelope-001/tools/material_kernel_benchmark.cpp",
+      "bytes": 3191,
+      "sha256": "4bf737b384ac931173689256d4f5bd5768c56dfe2d9f45fa50cd831f438c358b",
+      "git_blob_sha": "d943edc74fc3332bbc66d183193034cc216a5749",
+      "pre_outage_digest_equality_verified": false
+    },
+    {
+      "path": "experiments/physical-envelope-001/tools/analyze_material_kernel_benchmarks.py",
+      "bytes": 4071,
+      "sha256": "d6c24eb816f09ea162fea3c64d5064ddc6023233a358b164c98d8982b9d0e4fb",
+      "git_blob_sha": "756b8c1e465136d1bba422e1b9136ddd06e9330c",
+      "pre_outage_digest_equality_verified": false
+    },
+    {
+      "path": "experiments/physical-envelope-001/evidence/material-performance-001/KERNEL-NOTES.md",
+      "bytes": 12327,
+      "sha256": "2d2aea43aed1b650c199c5e00f88480257e09c69729714616544f13fee9a6311",
+      "git_blob_sha": "88c874a6ddf40c0b212093b419438e8089a276a1",
+      "pre_outage_digest_equality_verified": false
+    }
+  ]
+}
