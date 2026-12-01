@@ -12,6 +12,7 @@ import material_report
 IDENTITY = ('IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,'
             'flash_bytes=4194304,psram_api_bytes=0,display=ILI9341,rotation=landscape-5,'
             'write_hz=40000000,opt=O3')
+PROVENANCE = 'PROVENANCE,source_digest=synthetic_test_only'
 
 
 def timing_lines(selection=('mercury', 'lava', 'led', 'ice'), rows=8, quality='full', base=40000):
@@ -39,11 +40,12 @@ def timing_lines(selection=('mercury', 'lava', 'led', 'ice'), rows=8, quality='f
 
 def save_capture(folder, lines=None, command='MATERIALFRAMES ice mercury lava led', image='a', nonce=0):
     folder.mkdir()
-    raw = ('SYNTHETIC_UNIT_TEST_ONLY,run=' + str(nonce) + '\n' + '\n'.join(lines or timing_lines()) + '\n').encode()
+    raw = ('SYNTHETIC_UNIT_TEST_ONLY,run=' + str(nonce) + '\n' + IDENTITY + '\n' + PROVENANCE + '\n'
+           + '\n'.join(lines or timing_lines()) + '\n').encode()
     (folder / 'serial-rx.bin').write_bytes(raw)
     receipt = {'status': 'complete', 'completed': [command], 'commands': [command], 'port': 'COM28',
                'serial_rx_sha256': hashlib.sha256(raw).hexdigest(), 'firmware_sha256': image * 64,
-               'identity': IDENTITY, 'provenance': 'PROVENANCE,source_digest=synthetic_test_only'}
+               'identity': IDENTITY, 'provenance': PROVENANCE}
     (folder / 'receipt.json').write_text(json.dumps(receipt))
     return folder
 
@@ -92,6 +94,46 @@ class SelectedMaterialContract(unittest.TestCase):
 
 
 class MaterialReportCohorts(unittest.TestCase):
+    def test_receipt_commands_identity_and_provenance_must_match_raw_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            changes = {
+                'commands': ['MATERIALFRAMES ice'],
+                'completed': ['MATERIALFRAMES ice'],
+                'identity': IDENTITY.replace('cpu_mhz=240', 'cpu_mhz=160'),
+                'provenance': PROVENANCE + '-changed',
+            }
+            for field, value in changes.items():
+                path = save_capture(root / field)
+                receipt_path = path / 'receipt.json'
+                receipt = json.loads(receipt_path.read_text())
+                receipt[field] = value
+                receipt_path.write_text(json.dumps(receipt))
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    material_report.read_capture(path)
+
+    def test_missing_or_mixed_raw_identity_is_refused_but_repeated_same_id_is_valid(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for mode in ('missing', 'mixed', 'repeated'):
+                path = save_capture(root / mode)
+                raw_path, receipt_path = path / 'serial-rx.bin', path / 'receipt.json'
+                raw = raw_path.read_bytes()
+                if mode == 'missing':
+                    raw = raw.replace((IDENTITY + '\n').encode(), b'')
+                else:
+                    extra = IDENTITY if mode == 'repeated' else IDENTITY.replace('opt=O3', 'opt=O2')
+                    raw += (extra + '\n').encode()
+                raw_path.write_bytes(raw)
+                receipt = json.loads(receipt_path.read_text())
+                receipt['serial_rx_sha256'] = hashlib.sha256(raw).hexdigest()
+                receipt_path.write_text(json.dumps(receipt))
+                if mode == 'repeated':
+                    material_report.read_capture(path)
+                else:
+                    with self.subTest(mode=mode), self.assertRaises(ValueError):
+                        material_report.read_capture(path)
+
     def test_percentiles_gate_and_run_boundaries(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -159,6 +201,10 @@ class MaterialReportCohorts(unittest.TestCase):
             receipt_path = after / 'receipt.json'
             receipt = json.loads(receipt_path.read_text())
             receipt['identity'] = receipt['identity'].replace('write_hz=40000000', 'write_hz=60000000')
+            raw_path = after / 'serial-rx.bin'
+            raw = raw_path.read_bytes().replace(b'write_hz=40000000', b'write_hz=60000000')
+            raw_path.write_bytes(raw)
+            receipt['serial_rx_sha256'] = hashlib.sha256(raw).hexdigest()
             receipt_path.write_text(json.dumps(receipt))
             unqualified, _ = material_report.read_capture(after)
             self.assertFalse(unqualified['effects'][0]['sampled_p95_gate_pass'])

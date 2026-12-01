@@ -100,8 +100,9 @@ class MaterialDmaLifetime(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             cpp = Path(tmp) / 'pipeline.cpp'
             cpp.write_text(PRELUDE + extracted + POSTLUDE)
+            # The caller disables LSan only for restricted local tracers;
+            # leave normal CI sanitizer defaults and explicit options intact.
             env = dict(os.environ)
-            env['ASAN_OPTIONS'] = 'detect_leaks=0'
             for opt in (2, 3):
                 exe = Path(tmp) / f'pipeline-o{opt}'
                 subprocess.run([compiler, '-std=c++11', f'-O{opt}', '-Wall', '-Wextra', '-Werror',

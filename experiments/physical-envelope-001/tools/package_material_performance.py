@@ -34,6 +34,12 @@ def sections(path):
         return {s.name: {'bytes': s.header.sh_size, 'address': s.header.sh_addr,
                          'flags': s.header.sh_flags} for s in elf.iter_sections() if s.header.sh_flags & 2}
 
+def section_deltas(current, baseline):
+    # Include removed sections: iterating only current sections loses their
+    # negative delta and makes the retained memory comparison incomplete.
+    return {name: current.get(name, {}).get('bytes', 0) - baseline.get(name, {}).get('bytes', 0)
+            for name in sorted(set(current) | set(baseline))}
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT)
@@ -80,8 +86,8 @@ def main():
             raise ValueError('Expected F_CPU 240 MHz')
     target_sections = sections(build / 'firmware.elf')
     prior = sections(args.baseline_elf) if args.baseline_elf else {}
-    delta = {name: value['bytes'] - prior.get(name, {}).get('bytes', 0)
-             for name, value in target_sections.items()} if prior else None
+    baseline_elf_bytes = args.baseline_elf.read_bytes() if args.baseline_elf else None
+    delta = section_deltas(target_sections, prior) if args.baseline_elf else None
     ram = re.search(r'RAM:\s+.*?used (\d+) bytes from (\d+) bytes', environment_log)
     flash = re.search(r'Flash:\s+.*?used (\d+) bytes from (\d+) bytes', environment_log)
     if not ram or not flash:
@@ -110,6 +116,10 @@ def main():
             data = (build / name).read_bytes()
             archive.writestr(name, data)
             artifacts[name] = {'sha256': digest(data), 'bytes': len(data)}
+        if baseline_elf_bytes is not None:
+            name = 'baseline-firmware.elf'
+            archive.writestr(name, baseline_elf_bytes)
+            artifacts[name] = {'sha256': digest(baseline_elf_bytes), 'bytes': len(baseline_elf_bytes)}
         archive.writestr('build-verbose.log', environment_log)
         archive.writestr('APPLICATION-ONLY.txt', 'Luna owns physical qualification. Application address: 0x10000.\n')
     with zipfile.ZipFile(output / 'firmware-sources.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
@@ -129,7 +139,9 @@ def main():
         'source_optimization': opt, 'lto': False,
         'pio_ram_used_bytes': int(ram[1]), 'pio_ram_capacity_bytes': int(ram[2]),
         'pio_flash_used_bytes': int(flash[1]), 'pio_app_capacity_bytes': int(flash[2]),
-        'elf_alloc_sections': target_sections, 'baseline_elf_section_delta_bytes': delta,
+        'elf_alloc_sections': target_sections, 'baseline_elf_alloc_sections': prior or None,
+        'baseline_elf_sha256': digest(baseline_elf_bytes) if baseline_elf_bytes is not None else None,
+        'baseline_elf_section_delta_bytes': delta,
         'build_log_sha256': digest(log_data),
         'compile_link_commands_sha256': digest((output / 'compile-link-commands.txt').read_bytes()),
         'full_quality_default': True, 'optional_quality_variant': 'block2', 'physical_status': 'NOT_RUN',

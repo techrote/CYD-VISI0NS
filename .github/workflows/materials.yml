@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install numpy pillow pyserial
+      - run: pip install numpy pillow pyserial pyelftools
       - name: Preserve pinned baseline and exact owner O3 image
         run: |
           mkdir -p /tmp/cyd-material-baseline /tmp/cyd-baseline-preserved

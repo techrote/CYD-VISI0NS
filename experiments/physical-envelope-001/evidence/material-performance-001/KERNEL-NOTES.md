@@ -69,6 +69,15 @@ including wraparound. The sparse list retains membership under the original
 seeks the first eligible x inside the admitted region and never advances past
 the row's end offset.
 
+## Retained comparison after executor recovery
+
+A fresh B1-C1-C2-B2 benchmark of the exact recovered source is now retained in
+[host-recovered/README.md](host-recovered/README.md), with all four raw CSVs,
+phase percentiles, per-repetition medians, source/binary/compiler provenance
+and an explicit negative tail result. It contains 4,608 sampled host frames
+and 3,456 hash comparisons against B1, with zero mismatches. This newly acquired
+evidence does not recover or recreate the earlier per-change CSVs.
+
 ## Native validation before the executor outage
 
 The following completed locally before the outage:

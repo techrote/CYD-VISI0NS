@@ -4,8 +4,6 @@
   "recovery_date": "2026-12-01",
   "method": "Reconstruct exact authored changes from preserved baseline tool responses and successful apply_patch calls; production SHA256 hashes independently recorded before outage matched.",
   "production_source_bytes_verified": true,
-  "host_raw_csv_retention": "NOT_RETAINED after executor became unavailable; no raw rows fabricated",
-  "final_abba_statistics": "NOT_REPORTED; run completed but CSV contents were not read before outage",
   "physical_board_access": "NONE",
   "physical_24hz_gate": "NOT_RUN",
   "tooling_validation": "Source bodies restored from recorded calls; pre-outage tool-file hashes unavailable; rerun in CI and retain new logs/artifacts.",
@@ -74,10 +72,13 @@
     },
     {
       "path": "experiments/physical-envelope-001/evidence/material-performance-001/KERNEL-NOTES.md",
-      "bytes": 12327,
-      "sha256": "2d2aea43aed1b650c199c5e00f88480257e09c69729714616544f13fee9a6311",
-      "git_blob_sha": "88c874a6ddf40c0b212093b419438e8089a276a1",
+      "bytes": 12834,
+      "sha256": "41322daea28a41cf445757b533204fc53f107ae2f869f90c917ffc443faadf65",
       "pre_outage_digest_equality_verified": false
     }
-  ]
+  ],
+  "original_host_raw_csv_retention": "NOT_RETAINED after executor became unavailable; no raw rows fabricated",
+  "original_final_abba_statistics": "NOT_REPORTED; run completed but CSV contents were not read before outage",
+  "post_recovery_host_raw_csv_retention": "RETAINED: fresh B1-C1-C2-B2 4608-sample benchmark under host-recovered, source-equivalent to candidate88478ac234ea2960c75e3eddf5e48aa1267daeb6",
+  "post_recovery_physical_24hz_gate": "NOT_RUN"
 }

@@ -52,7 +52,13 @@ def read_capture(path):
     receipt = json.loads(receipt_bytes)
     raw = (path / 'serial-rx.bin').read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
-    commands = [c for c in receipt.get('completed', [])
+    requested = receipt.get('commands')
+    completed = receipt.get('completed')
+    if (not isinstance(requested, list) or not requested
+            or not all(isinstance(command, str) and command.strip() for command in requested)
+            or completed != requested):
+        raise ValueError('Requested and completed capture commands differ or are malformed')
+    commands = [c for c in completed
                 if c.split() and c.split()[0].upper() == 'MATERIALFRAMES']
     if (receipt.get('status') != 'complete' or digest != receipt.get('serial_rx_sha256')
             or len(commands) != 1
@@ -60,6 +66,11 @@ def read_capture(path):
         raise ValueError('Capture incomplete/changed, missing one MATERIALFRAMES command, or missing image hash')
     command = commands[0]
     lines = raw.decode('utf-8', errors='strict').splitlines()
+    for field, prefix in (('identity', 'IDENTITY,'), ('provenance', 'PROVENANCE,')):
+        declared = receipt.get(field)
+        observed = {line for line in lines if line.startswith(prefix)}
+        if not isinstance(declared, str) or not declared.startswith(prefix) or observed != {declared}:
+            raise ValueError(f'Receipt {field} is missing, mixed, or differs from retained serial evidence')
     capture.validate_material_records(command, lines)
     context, selection, detail = capture.material_frame_contract(command, lines)
     tags = capture.MATERIAL_RAW_TAGS | (capture.MATERIAL_DETAIL_RAW_TAGS if detail else set())
