@@ -9,6 +9,10 @@
 #include <lgfx/v1/panel/Panel_ILI9341.hpp>
 #include <lgfx/v1/platforms/esp32/Bus_SPI.hpp>
 #include <LovyanGFX.hpp>
+#ifdef VLAB_RENAISSANCE
+#include <lgfx/v1/touch/Touch_XPT2046.hpp>
+#include "vcr_gesture.h"
+#endif
 
 #include <algorithm>
 #include <atomic>
@@ -24,6 +28,7 @@
 #include "oil_kernels.h"
 #ifdef VLAB_OILSLICK
 #include "oil_flow.h"
+#include "vcr_pipeline.h"
 #endif
 
 namespace {
@@ -42,6 +47,9 @@ constexpr size_t kTilePixels = static_cast<size_t>(kWidth) * kTileRows;
 class CydDisplay final : public lgfx::LGFX_Device {
     lgfx::Bus_SPI bus_;
     lgfx::Panel_ILI9341_2 panel_;
+#ifdef VLAB_RENAISSANCE
+    lgfx::Touch_XPT2046 touch_;
+#endif
 
 public:
     CydDisplay() {
@@ -64,6 +72,13 @@ public:
         panel.bus_shared = false;
         panel_.config(panel);
         setPanel(&panel_);
+#ifdef VLAB_RENAISSANCE
+        auto touch=touch_.config();
+        touch.spi_host=SPI3_HOST; touch.freq=1000000;
+        touch.pin_sclk=25; touch.pin_mosi=32; touch.pin_miso=39;
+        touch.pin_cs=33; touch.pin_int=36; touch.bus_shared=false;
+        touch_.config(touch); panel_.setTouch(&touch_);
+#endif
     }
 };
 
@@ -90,6 +105,18 @@ uint32_t g_oil_mask_frame = UINT32_MAX;
 bool g_live_flow = false;
 unsigned g_flow_preset = 0;
 int64_t g_flow_start = 0;
+#ifdef VLAB_OILSLICK
+vl::OilFlowVariant g_flow_variant = vl::OilFlowVariant::Exact;
+// Existing worker: disjoint grid preparation, then immutable RGB raster.
+struct VcrJob {bool prepare;uint16_t *pixels;unsigned begin,end;int y,rows;};
+std::atomic<const VcrJob *> g_vcr_job{nullptr};
+std::atomic<bool> g_vcr_completed{false};
+uint32_t g_vcr_worker_us=0;
+void executeVcrJob(const VcrJob &job) {
+    if(job.prepare) vl::prepareOilFlowRows(job.begin,job.end);
+    else vl::renderOilFlowPrepared(job.pixels,0,job.y,kWidth,job.rows);
+}
+#endif
 void renderMaskTileDirect(uint16_t *dst, int y, int rows, uint32_t frame, int layers, bool fast, bool wire) {
     vl::renderFast(dst,0,y,kWidth,rows,vl::Scene::Plasma,nullptr,frame,false);
     const size_t pixels=static_cast<size_t>(kWidth)*rows;
@@ -119,6 +146,15 @@ uint32_t g_background_us = 0;
 void renderWorker(void *) {
     for (;;) {
         ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+#ifdef VLAB_OILSLICK
+        if(const VcrJob *job=g_vcr_job.load(std::memory_order_acquire)) {
+            const int64_t begin=esp_timer_get_time();executeVcrJob(*job);
+            g_vcr_worker_us=static_cast<uint32_t>(esp_timer_get_time()-begin);
+            // Publish grid/pixel writes and timing before waking the owner.
+            g_vcr_completed.store(true,std::memory_order_release);
+            xTaskNotifyGive(g_render_main);continue;
+        }
+#endif
         if(g_mode==5) {
             const int64_t begin=esp_timer_get_time();
             if(g_simulation_job.scene==vl::Scene::Cellular)
@@ -222,8 +258,12 @@ void printIdentity() {
                   static_cast<unsigned long long>(psram_bytes), kWriteHz, kReadHz,
                   kOptimization, esp_get_idf_version());
     Serial.printf("PROVENANCE,source_digest=%s,sketch_md5=%s,build=%s %s\n", VLAB_SOURCE_DIGEST, ESP.getSketchMD5().c_str(), __DATE__, __TIME__);
-    printMode();
-    Serial.flush();
+    const uint64_t mac=ESP.getEfuseMac();
+    Serial.printf("DEVICE,mac=%02x:%02x:%02x:%02x:%02x:%02x\n",
+                  static_cast<unsigned>(mac&255U),static_cast<unsigned>((mac>>8)&255U),
+                  static_cast<unsigned>((mac>>16)&255U),static_cast<unsigned>((mac>>24)&255U),
+                  static_cast<unsigned>((mac>>32)&255U),static_cast<unsigned>((mac>>40)&255U));
+    printMode();Serial.flush();
 }
 
 void printCaps(const char *name, uint32_t caps, bool test_alloc) {
@@ -1690,6 +1730,143 @@ void runFlowFrames() {
                   (unsigned long)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT),(unsigned)vl::oilFlowStateBytes());
     Serial.println("END,FLOWFRAMES");
 }
+
+// Separate schema: legacy FLOWCHECK/FLOWFRAMES retain serial Reference.
+struct VcrFrameTimes {
+    uint32_t total_us=0,prepare_us=0;
+    vl::vcr::WorkTimes prepare;
+    vl::vcr::TileTimes tiles;
+    bool completed=false;
+};
+volatile uint32_t g_vcr_compute_witness=0;
+vl::vcr::WorkTimes runVcrRanges(const VcrJob &main_job,const VcrJob *worker_job) {
+    vl::vcr::WorkTimes out;
+    if(worker_job&&g_mode==3&&g_render_worker) {
+        g_vcr_completed.store(false,std::memory_order_relaxed);
+        g_vcr_job.store(worker_job,std::memory_order_release);xTaskNotifyGive(g_render_worker);
+        const int64_t start=esp_timer_get_time();executeVcrJob(main_job);
+        const int64_t done=esp_timer_get_time();out.main_us=static_cast<uint32_t>(done-start);
+        // Block until release/acquire publishes all writes. Spurious unrelated
+        // notifications cannot release the stack job or output prematurely.
+        do {ulTaskNotifyTake(pdTRUE,portMAX_DELAY);}while(!g_vcr_completed.load(std::memory_order_acquire));
+        out.join_us=static_cast<uint32_t>(esp_timer_get_time()-done);
+        out.worker_us=g_vcr_worker_us;out.dispatches=1;g_vcr_job.store(nullptr,std::memory_order_release);
+    }else{
+        const int64_t start=esp_timer_get_time();executeVcrJob(main_job);
+        out.main_us=static_cast<uint32_t>(esp_timer_get_time()-start);
+    }
+    return out;
+}
+vl::vcr::WorkTimes prepareVcrRows() {
+    const unsigned count=vl::oilFlowGridRows();
+    if(g_mode==3&&g_render_worker&&count>=2) {
+        const unsigned split=count/2+count%2;
+        const VcrJob first{true,nullptr,0,split,0,0},second{true,nullptr,split,count,0,0};
+        return runVcrRanges(first,&second);
+    }
+    return runVcrRanges({true,nullptr,0,count,0,0},nullptr);
+}
+vl::vcr::WorkTimes renderVcrTile(void *,uint16_t *pixels,int y,int rows) {
+    if(g_mode==3&&g_render_worker&&rows>=2) {
+        const int split=rows/2+rows%2;
+        const VcrJob first{false,pixels,0,0,y,split},second{false,pixels+kWidth*split,0,0,y+split,rows-split};
+        return runVcrRanges(first,&second);
+    }
+    return runVcrRanges({false,pixels,0,0,y,rows},nullptr);
+}
+uint64_t vcrClock(void *){return static_cast<uint64_t>(esp_timer_get_time());}
+bool vcrLcdBegin(void *){lcd.startWrite();return true;}
+bool vcrLcdSubmit(void *,uint16_t *pixels,int y,int rows) {
+    // Native RGB565; conversion is inside the typed driver call, in submit_us.
+    lcd.pushImageDMA(0,y,kWidth,rows,pixels);return true;
+}
+bool vcrLcdWait(void *){lcd.waitDMA();return true;}
+void vcrLcdEnd(void *){lcd.endWrite();}
+VcrFrameTimes renderVcrFrame(unsigned preset,uint32_t tick,bool display) {
+    VcrFrameTimes out;const int64_t start=esp_timer_get_time();
+    if(vl::beginOilFlow(tick,preset,g_flow_variant)){out.prepare=prepareVcrRows();vl::finishOilFlow();}
+    out.prepare_us=static_cast<uint32_t>(esp_timer_get_time()-start);
+    if(!vl::oilFlowMatches(tick,preset,g_flow_variant)){out.total_us=out.prepare_us;return out;}
+    const vl::vcr::TileOps ops{nullptr,vcrClock,renderVcrTile,vcrLcdBegin,vcrLcdSubmit,vcrLcdWait,vcrLcdEnd};
+    out.tiles=vl::vcr::renderTiles(g_tiles[0],g_tiles[1],kTilePixels,kWidth,kHeight,g_rows,display,ops);
+    out.completed=out.tiles.completed;out.total_us=static_cast<uint32_t>(esp_timer_get_time()-start);
+    // Bounded consumption after VTT/raster timing, included in VTI.
+    if(!display&&out.completed) {
+        const int last=(kHeight-1)/g_rows,count=kHeight-last*g_rows;const uint16_t *tile=g_tiles[last&1];
+        g_vcr_compute_witness^=static_cast<uint32_t>(tile[0])|(static_cast<uint32_t>(tile[kWidth*count-1])<<16);
+    }
+    return out;
+}
+uint32_t vcrPreparedHash() {
+    // Post-window repeat through selected worker/serial raster. This is not
+    // the timed display bytes or LCD GRAM; SNAP vcr-oilN checks actual GRAM.
+    uint32_t hash=2166136261U;
+    for(int y=0;y<kHeight;y+=g_rows) {
+        const int rows=std::min(g_rows,kHeight-y);renderVcrTile(nullptr,g_tiles[0],y,rows);
+        for(int i=0;i<kWidth*rows;++i){const uint16_t p=g_tiles[0][i];hash=(hash^(p&255U))*16777619U;hash=(hash^(p>>8))*16777619U;}
+    }
+    return hash;
+}
+bool printVcrHeap() {
+    const bool okay=heap_caps_check_integrity_all(true);
+    Serial.printf("VCR_HEAP,integrity=%u,free=%lu,largest=%lu,min_free=%lu,state_bytes=%u,active_field_bytes=%u,reserved_field_bytes=%u,worker_stack_free=%lu,main_stack_free=%lu\n",
+        okay,static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+        static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+        static_cast<unsigned long>(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+        static_cast<unsigned>(vl::oilFlowStateBytes()),static_cast<unsigned>(vl::oilFlowActiveGridBytes()),
+        static_cast<unsigned>(vl::oilFlowReservedGridBytes()),
+        g_render_worker?static_cast<unsigned long>(uxTaskGetStackHighWaterMark(g_render_worker)):0UL,
+        static_cast<unsigned long>(uxTaskGetStackHighWaterMark(nullptr)));
+    return okay;
+}
+void runVcrCheck() {
+    Serial.println("BEGIN,VCRCHECK");bool okay=renderVcrFrame(0,17,false).completed;
+    Serial.printf("VCR_CHECK_CONTEXT,version=1,variant=%s,variant_id=%u,mode=%d,worker=%u,rows=%d,state_bytes=%u,active_field_bytes=%u,reserved_field_bytes=%u\n",
+        vl::oilFlowVariantName(g_flow_variant),static_cast<unsigned>(g_flow_variant),g_mode,g_mode==3&&g_render_worker,g_rows,
+        static_cast<unsigned>(vl::oilFlowStateBytes()),static_cast<unsigned>(vl::oilFlowActiveGridBytes()),static_cast<unsigned>(vl::oilFlowReservedGridBytes()));
+    for(unsigned preset=0;preset<vl::kOilFlowPresetCount&&okay;++preset) {
+        if(!renderVcrFrame(preset,17,false).completed){okay=false;break;}
+        Serial.printf("VCR_CHECK_HASH,preset=%u,frame=17,fnv32=%08lx\n",preset,static_cast<unsigned long>(vcrPreparedHash()));
+    }
+    if(!okay)Serial.printf("ERROR,VCRCHECK,prepare_or_pipeline_failed,detail=%s\n",vl::oilFlowLastError());
+    okay=printVcrHeap()&&okay;
+    Serial.printf("VCRCHECK_RESULT,%s,scope=software_hashes_require_native_comparison\n",okay?"PASS":"FAIL");Serial.println("END,VCRCHECK");
+}
+void runVcrFrames(bool display) {
+    const char *command=display?"VCRFRAMES":"VCRCOMPUTE";Serial.printf("BEGIN,%s\n",command);
+    if(!renderVcrFrame(0,0,display).completed) {
+        Serial.printf("ERROR,%s,prepare_or_pipeline_failed,detail=%s\n",command,vl::oilFlowLastError());Serial.printf("END,%s\n",command);return;
+    }
+    Serial.printf("VCR_CONTEXT,version=1,operation=%s,variant=%s,variant_id=%u,width=320,height=240,rows=%d,mode=%d,worker=%u,worker_policy=%s,samples=40,repetitions=3,warmups=3,clock=30_ticks_per_second,interval_scope=completion_including_yield,output=native_rgb565,strategy=%s,spi_hz=%lu,payload_bytes=%lu,ideal_wire_us=%lu,state_bytes=%u,active_field_bytes=%u,reserved_field_bytes=%u,pipeline_bytes=%u,worker_stack_bytes=%u,raster_scope=reconstruction+palette+rgb565,submission_scope=native_conversion+driver,ownership_scope=observed_borrow_overlaps_raster,witness_scope=after_total_before_interval\n",
+        display?"frames":"compute",vl::oilFlowVariantName(g_flow_variant),static_cast<unsigned>(g_flow_variant),g_rows,g_mode,g_mode==3&&g_render_worker,
+        g_mode==3&&g_render_worker?"split-prepare-and-raster":"serial",display?"pingpong":"no-lcd",static_cast<unsigned long>(kWriteHz),
+        display?153600UL:0UL,display?30720UL:0UL,static_cast<unsigned>(vl::oilFlowStateBytes()),
+        static_cast<unsigned>(vl::oilFlowActiveGridBytes()),static_cast<unsigned>(vl::oilFlowReservedGridBytes()),
+        static_cast<unsigned>(kTilePixels*sizeof(uint16_t)*g_tile_count),g_render_worker?3072U:0U);
+    constexpr unsigned kinds=10;
+    const char *tags[kinds]={"VTT","VTP","VTR","VTS","VTW","VTO","VTI","VTM","VTB","VTJ"};
+    uint32_t values[kinds][40];bool okay=true;
+    for(unsigned preset=0;preset<vl::kOilFlowPresetCount&&okay;++preset)for(int rep=0;rep<3&&okay;++rep) {
+        for(uint32_t tick=0;tick<3;++tick){if(!renderVcrFrame(preset,tick,display).completed){okay=false;break;}delay(1);}
+        if(!okay)break;
+        int64_t previous=esp_timer_get_time();delay(1);
+        for(int i=0;i<40;++i) {
+            const VcrFrameTimes t=renderVcrFrame(preset,17+i+43*rep,display);if(!t.completed){okay=false;break;}
+            const int64_t now=esp_timer_get_time();
+            values[0][i]=t.total_us;values[1][i]=t.prepare_us;values[2][i]=t.tiles.raster_us;
+            values[3][i]=t.tiles.submit_us;values[4][i]=t.tiles.wait_us;values[5][i]=t.tiles.ownership_us;
+            values[6][i]=static_cast<uint32_t>(now-previous);previous=now;
+            values[7][i]=t.prepare.main_us+t.tiles.main_us;values[8][i]=t.prepare.worker_us+t.tiles.worker_us;
+            values[9][i]=t.prepare.join_us+t.tiles.join_us;delay(1);
+        }
+        if(!okay)break;
+        // All UART, full checksums and heap probes are outside sample windows.
+        for(unsigned kind=0;kind<kinds;++kind)printRaw(tags[kind],vl::oilFlowVariantName(g_flow_variant),preset,g_rows,rep,values[kind],40);
+        Serial.printf("VCR_FRAME_HASH,preset=%u,rep=%d,frame=%u,fnv32=%08lx,scope=post_window_software_raster\n",preset,rep,56+43*rep,static_cast<unsigned long>(vcrPreparedHash()));
+    }
+    if(!okay)Serial.printf("ERROR,%s,prepare_or_pipeline_failed,detail=%s\n",command,vl::oilFlowLastError());
+    okay=printVcrHeap()&&okay;Serial.printf("VCR_RESULT,%s,scope=software_timing_only\n",okay?"PASS":"FAIL");Serial.printf("END,%s\n",command);
+}
 #endif
 
 void runSnapshot(char *args) {
@@ -1707,7 +1884,7 @@ void runSnapshot(char *args) {
             frame=static_cast<uint32_t>(value);
         }
     }
-    int scene=-1,layers=0,flow=-1; bool oil=false;
+    int scene=-1,layers=0,flow=-1; bool oil=false,vcr=false;
     for(int i=0;i<vl::kCompositeSceneCount;++i)
         if(strcmp(name,vl::compositeName(static_cast<vl::CompositeScene>(i)))==0) scene=i;
     for(int count:kMaskLayerCounts) {
@@ -1716,7 +1893,10 @@ void runSnapshot(char *args) {
     }
 #ifdef VLAB_OILSLICK
     if(strcmp(name,"oil")==0) oil=true;
-    for(int p=0;p<3;++p) { char label[8]; snprintf(label,sizeof(label),"oil%d",p+2); if(strcmp(name,label)==0) flow=p; }
+    for(int p=0;p<3;++p) {
+        char label[16];snprintf(label,sizeof(label),"oil%d",p+2);if(strcmp(name,label)==0)flow=p;
+        snprintf(label,sizeof(label),"vcr-oil%d",p+2);if(strcmp(name,label)==0){flow=p;vcr=true;}
+    }
 #endif
     if(scene<0 && !layers && !oil && flow<0) { Serial.println("ERROR,SNAP,unknown_effect"); return; }
     if(layers && !allocateMaskPlanes(layers)) return;
@@ -1730,7 +1910,16 @@ void runSnapshot(char *args) {
         releaseMaskPlanes(); Serial.println("ERROR,SNAP,lcd_rgb565_readback_probe_failed"); return;
     }
 #ifdef VLAB_OILSLICK
-    if(flow>=0) renderFlowFrame(static_cast<unsigned>(flow),frame);
+    if(flow>=0) {
+        if(vcr) {
+            if(!renderVcrFrame(static_cast<unsigned>(flow),frame,true).completed) {
+                Serial.printf("ERROR,SNAP,vcr_prepare_failed,detail=%s\n",vl::oilFlowLastError());return;
+            }
+            Serial.printf("VCR_SNAPSHOT_CONTEXT,version=1,variant=%s,variant_id=%u,preset=%d,mode=%d,worker=%u,rows=%d\n",
+                vl::oilFlowVariantName(g_flow_variant),static_cast<unsigned>(g_flow_variant),flow,
+                g_mode,g_mode==3&&g_render_worker,g_rows);
+        } else renderFlowFrame(static_cast<unsigned>(flow),frame);
+    }
     else if(oil) { g_oil_mask_frame=UINT32_MAX; renderOilFrame(4,frame,true); }
     else
 #endif
@@ -1771,6 +1960,8 @@ void printHelp() {
 #ifdef VLAB_OILSLICK
     Serial.println("OILSLICK,OILCHECK,OILFRAMES,OILSTRESS seconds,DEMO oil");
     Serial.println("OILFLOW,FLOWCHECK,FLOWFRAMES,DEMO oil2|oil3|oil4,SNAP oil2|oil3|oil4 [frame]");
+    Serial.println("RENAISSANCE,FLOWMODEL reference|exact|fast|rich,VCRCHECK,VCRFRAMES,VCRCOMPUTE,SNAP vcr-oil2|vcr-oil3|vcr-oil4 [frame]");
+    Serial.println("RENAISSANCE_SCOPE,MODE2=serial,MODE3=split_preparation_and_raster,FLOWFRAMES=legacy_serial_reference,SNAP_oil=legacy_reference,DEMO_oil2_3_4=selected_model");
 #endif
     Serial.println("SNAPSHOT,SNAP composite-name|mask-1|mask-2|mask-4|mask-8|oil [frame_uint32]");
 }
@@ -1797,7 +1988,7 @@ void handleCommand(char *line) {
     g_live_state_ready = false;
     if(g_tile_count<2 && (strcasecmp(line,"SELFTEST")==0 || strcasecmp(line,"VERIFY")==0 ||
         strcasecmp(line,"OPT")==0 || strcasecmp(line,"SCENES")==0 || strncasecmp(line,"COMP",4)==0 || strncasecmp(line,"MASK",4)==0 || strncasecmp(line,"OIL",3)==0 || strncasecmp(line,"FLOW",4)==0 ||
-        strncasecmp(line,"STRESS",6)==0 || strncasecmp(line,"DEMO",4)==0 || strncasecmp(line,"SNAP",4)==0)) {
+        strncasecmp(line,"STRESS",6)==0 || strncasecmp(line,"DEMO",4)==0 || strncasecmp(line,"SNAP",4)==0 || strncasecmp(line,"VCR",3)==0)) {
         Serial.println("ERROR,display,two_dma_tiles_required"); return;
     }
     if (strncasecmp(line, "MODE ", 5) == 0) {
@@ -1830,6 +2021,21 @@ void handleCommand(char *line) {
     else if (strcasecmp(line,"MASKFRAMES")==0) runMaskFrames();
     else if (strncasecmp(line,"MASKSTRESS",10)==0) runMaskStress(static_cast<uint32_t>(strtoul(line+10,nullptr,10)));
 #ifdef VLAB_OILSLICK
+    else if(strncasecmp(line,"FLOWMODEL ",10)==0) {
+        const char *name=line+10;while(*name==' '||*name=='\t')++name;bool found=false;
+        for(unsigned i=0;i<vl::kOilFlowVariantCount;++i) {
+            const auto variant=static_cast<vl::OilFlowVariant>(i);
+            if(strcasecmp(name,vl::oilFlowVariantName(variant))==0) {
+                g_flow_variant=variant;found=true;
+                Serial.printf("OK,FLOWMODEL,variant=%s,variant_id=%u\n",vl::oilFlowVariantName(variant),i);break;
+            }
+        }
+        if(!found)Serial.println("ERROR,FLOWMODEL,choose_reference_exact_fast_rich");
+        Serial.println("END,FLOWMODEL");
+    }
+    else if(strcasecmp(line,"VCRCHECK")==0)runVcrCheck();
+    else if(strcasecmp(line,"VCRFRAMES")==0)runVcrFrames(true);
+    else if(strcasecmp(line,"VCRCOMPUTE")==0)runVcrFrames(false);
     else if (strcasecmp(line,"FLOWCHECK")==0) runFlowCheck();
     else if (strcasecmp(line,"FLOWFRAMES")==0) runFlowFrames();
     else if (strcasecmp(line,"OILCHECK")==0) runOilCheck();
@@ -1857,8 +2063,11 @@ void handleCommand(char *line) {
             char label[8]; snprintf(label,sizeof(label),"oil%u",p+2);
             if(strcasecmp(name,label)==0) {
                 releaseMaskPlanes(); g_flow_preset=p; g_flow_start=esp_timer_get_time();
-                renderFlowFrame(p,0); g_live_flow=true; g_live_enabled=true;
-                Serial.printf("OK,DEMO,%s,preset=%s\n",label,vl::oilFlowPresetName(p)); Serial.flush(); return;
+                if(renderVcrFrame(p,0,true).completed) {
+                    g_live_flow=true;g_live_enabled=true;
+                    Serial.printf("OK,DEMO,%s,preset=%s,variant=%s\n",label,vl::oilFlowPresetName(p),vl::oilFlowVariantName(g_flow_variant));
+                }else Serial.printf("ERROR,DEMO,prepare_failed,detail=%s\n",vl::oilFlowLastError());
+                Serial.flush();return;
             }
         }
         if (strcasecmp(name,"oil")==0) {
@@ -1896,12 +2105,51 @@ void readCommands() {
     }
 }
 
+#ifdef VLAB_RENAISSANCE
+vl::vcr::TouchGesture g_owner_gesture;
+uint32_t g_owner_last_poll_ms=0,g_owner_poll_max_us=0;
+uint64_t g_owner_poll_us=0,g_owner_overlay_us=0;
+int64_t g_owner_notice_until=0;
+void announceOwnerSelection(const char *cause) {
+    g_owner_notice_until=esp_timer_get_time()+1500000;
+    Serial.printf("OWNER_SELECTION,cause=%s,variant=%s,preset=%s,mode=%d,rows=%d,touch_poll_total_us=%llu,touch_poll_max_us=%lu,overlay_total_us=%llu\n",
+        cause,vl::oilFlowVariantName(g_flow_variant),vl::oilFlowPresetName(g_flow_preset),g_mode,g_rows,
+        static_cast<unsigned long long>(g_owner_poll_us),static_cast<unsigned long>(g_owner_poll_max_us),static_cast<unsigned long long>(g_owner_overlay_us));
+}
+void pollOwnerTouch() {
+    // Live only, between drained frames. Finite benchmarks never poll touch.
+    if(!g_live_enabled||!g_live_flow){g_owner_gesture.reset();return;}
+    const uint32_t now=millis();if(now-g_owner_last_poll_ms<15U)return;g_owner_last_poll_ms=now;
+    const int64_t start=esp_timer_get_time();lgfx::touch_point_t point;
+    const bool pressed=lcd.getTouchRaw(&point)>0;
+    const uint32_t used=static_cast<uint32_t>(esp_timer_get_time()-start);
+    g_owner_poll_us+=used;g_owner_poll_max_us=std::max(g_owner_poll_max_us,used);
+    const auto action=g_owner_gesture.update(pressed,now);
+    if(action==vl::vcr::Gesture::NextVariant) {
+        g_flow_variant=static_cast<vl::OilFlowVariant>((static_cast<unsigned>(g_flow_variant)+1)%vl::kOilFlowVariantCount);announceOwnerSelection("tap");
+    }else if(action==vl::vcr::Gesture::NextPreset) {
+        g_flow_preset=(g_flow_preset+1)%vl::kOilFlowPresetCount;announceOwnerSelection("hold");
+    }
+}
+void drawOwnerNotice() {
+    if(!g_live_enabled||!g_live_flow||esp_timer_get_time()>=g_owner_notice_until)return;
+    const int64_t start=esp_timer_get_time();char label[80];
+    snprintf(label,sizeof(label),"%s | %s | MODE%d",vl::oilFlowVariantName(g_flow_variant),vl::oilFlowPresetName(g_flow_preset),g_mode);
+    lcd.fillRect(0,0,kWidth,28,0x0000);lcd.setTextSize(1);lcd.setTextColor(0xffff,0x0000);
+    lcd.drawString(label,4,2);lcd.drawString("Tap: model   Hold 0.8s: scene",4,15);
+    g_owner_overlay_us+=static_cast<uint32_t>(esp_timer_get_time()-start);
+}
+#endif
+
 void liveDraw() {
     if (!g_live_enabled || !g_tile_count) { delay(1); return; }
 #ifdef VLAB_OILSLICK
     if (g_live_flow) {
         const uint32_t tick=static_cast<uint32_t>((esp_timer_get_time()-g_flow_start)/33333);
-        renderFlowFrame(g_flow_preset,tick); delay(1); return;
+        if(!renderVcrFrame(g_flow_preset,tick,true).completed) {
+            g_live_enabled=false;Serial.printf("ERROR,DEMO,prepare_failed,detail=%s\n",vl::oilFlowLastError());
+        }
+        delay(1);return;
     }
     if (g_live_oil) { renderOilFrame(g_live_oil_layers,g_live_frame++,true); delay(1); return; }
 #endif
@@ -1937,10 +2185,23 @@ void setup() {
                   static_cast<unsigned long>(kTilePixels * sizeof(uint16_t)));
     Serial.println("READY");
     lcd.drawString("CYD VISION LAB", 8, 8);
+#ifdef VLAB_RENAISSANCE
+    configureMode(3);g_rows=8;g_flow_variant=vl::OilFlowVariant::Exact;
+    g_flow_preset=0;g_flow_start=esp_timer_get_time();
+    if(renderVcrFrame(0,0,true).completed) {
+        g_live_flow=true;g_live_enabled=true;announceOwnerSelection("boot");
+    }else Serial.printf("ERROR,OWNER,prepare_failed,detail=%s\n",vl::oilFlowLastError());
+#endif
 }
 
 void loop() {
     readCommands();
+#ifdef VLAB_RENAISSANCE
+    pollOwnerTouch();
+#endif
     liveDraw();
+#ifdef VLAB_RENAISSANCE
+    drawOwnerNotice();
+#endif
 }
 
