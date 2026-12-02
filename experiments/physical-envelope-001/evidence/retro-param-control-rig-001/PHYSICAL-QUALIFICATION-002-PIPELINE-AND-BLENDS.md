@@ -1,0 +1,48 @@
+# PFX physical qualification 002: pipeline crossover and layered blends
+
+## Qualification conditions
+
+- The mission board was reconnected on COM28. A no-reset read-only preflight verified the classic ESP32-D0WD-V3 identity, 240 MHz CPU, 4 MiB flash, PFX O3 image MD5 and source digest, then read PFX status without changing parameters.
+- The connection preflight did not directly probe the MAC; the board MAC had been verified earlier as `b8:bb:11:82:b2:24` before the unique PFX image was installed. COM16 and COM27 were not opened.
+- The active app matched PFX O3 SHA-256 `41712a10ce51d73f3c014cc52cbf0fabb24af102abfe68b750d396b0001613bb`, MD5 `e6e0a6448d335461735a252963c699c1` and source digest `b82aaa4007cc0d745adc0cbf7e03555136ad852cc9e7dbbb35739e78787e054a`.
+- Each cohort used 5 × 120-frame repetitions at 240 MHz CPU and 40 MHz SPI, native 320×240 RGB565, with no overlay or scaling.
+- Times are completed frame-service intervals, not optical scanout. The paired transport cohorts held all PFX parameters constant except layers/detail and PIPE mode.
+
+## PIPE0/PIPE1 crossover
+
+The p95 values below are the maximum of five repeated benchmark p95s for each tuple. The same renderer frame hash was observed in both transport modes for every pair.
+
+| Layers × detail | PIPE0 p95 (ms) | PIPE1 p95 (ms) | PIPE1 gain (ms) | Gain (%) | Frame hash matched |
+| ---: | ---: | ---: | ---: | ---: | :---: |
+| 1×1 | 40.561 | 38.505 | 2.056 | 5.07 | yes |
+| 4×2 | 111.813 | 109.755 | 2.058 | 1.84 | yes |
+| 8×4 | 314.280 | 312.223 | 2.057 | 0.65 | yes |
+
+PIPE1 reduced the completed-frame p95 by about 2.06 ms at all three loads. Its relative contribution falls from about 5.1% at 1×1 to 0.65% at 8×4 as computation dominates. This is consistent with a roughly fixed schedule/transfer-wait saving; it does not make the high-work tuple suitable for real-time animation.
+
+Cohort evidence: [1×1 PIPE0](physical-qualification-024-pipeline-l1d1-stream16-p0/README.md), [1×1 PIPE1](physical-qualification-025-pipeline-l1d1-stream16-p1/README.md), [4×2 PIPE0](physical-qualification-026-pipeline-l4d2-stream16-p0/README.md), [4×2 PIPE1](physical-qualification-027-pipeline-l4d2-stream16-p1/README.md), [8×4 PIPE0](physical-qualification-028-pipeline-l8d4-stream16-p0/README.md), [8×4 PIPE1](physical-qualification-029-pipeline-l8d4-stream16-p1/README.md).
+
+## Blend operators under layered work
+
+Each row reports the maximum p95 across five repeats; the frame hash was stable across those repeats. Four native LCD GRAM snapshots were captured at each workload.
+
+| Layers × detail | Blend | Interval p95 (ms) | Render p95 (ms) | Frame hash |
+| ---: | --- | ---: | ---: | --- |
+| 2×2 | average-sum | 78.162 | 78.156 | b525b00b |
+| 2×2 | product interference | 69.136 | 69.130 | 0c0425ea |
+| 2×2 | absolute difference | 76.225 | 76.219 | 5c688c52 |
+| 2×2 | sign-gated | 69.136 | 69.130 | d150b2aa |
+| 4×2 | average-sum | 127.808 | 127.802 | 31fbd8b8 |
+| 4×2 | product interference | 109.755 | 109.749 | 17e76e25 |
+| 4×2 | absolute difference | 123.937 | 123.931 | 4b0e9bf8 |
+| 4×2 | sign-gated | 109.755 | 109.749 | 90dbb31a |
+
+At both 2×2 and 4×2, product interference and sign-gated blending tie for fastest. The gap between average-sum and product grows from 9.026 ms at 2×2 to 18.053 ms at 4×2. These are materially different algorithms and the GRAM captures show different structures, so performance selection remains a visual-quality decision.
+
+Cohort evidence and the four captured frames for each tuple: [2×2 blend sweep](physical-qualification-030-blend-l2d2/README.md), [4×2 blend sweep](physical-qualification-031-blend-l4d2/README.md).
+
+## Reproducibility and raw evidence
+
+Every cohort directory contains the raw `serial-rx.bin`, `events.jsonl`, `results.csv`, `samples.csv`, `receipt.json`, `summary.json`, and native RGB565/PNG/JSON snapshots where applicable. The read-only reconnect identity/status record is in [preflight-com28-20261202-01](preflight-com28-20261202-01/receipt.json).
+
+The original minimum-load comparisons and complete 1–8 layer × 1–4 detail matrix remain in [PFX physical qualification 001](PHYSICAL-QUALIFICATION-001.md).

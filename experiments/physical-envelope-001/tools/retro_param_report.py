@@ -174,6 +174,84 @@ def make_report(cohorts, failed, output):
     output.write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
+def make_continuation_report(cohorts, output):
+    by_name = {cohort['name']: cohort for cohort in cohorts}
+    preflight_path = output.parent / 'preflight-com28-20261202-01' / 'receipt.json'
+    preflight = json.loads(preflight_path.read_text(encoding='utf-8')) if preflight_path.is_file() else None
+    provenance_line = (
+        f"- The active app matched PFX O3 SHA-256 `{preflight['firmware_sha256_expected']}`, MD5 `{preflight['firmware_md5_expected']}` and source digest `{preflight['source_digest_expected']}`."
+        if preflight else '- The exact packaged PFX O3 image and source digest are checked by the per-cohort serial receipts.')
+    lines = [
+        '# PFX physical qualification 002: pipeline crossover and layered blends',
+        '',
+        '## Qualification conditions',
+        '',
+        '- The mission board was reconnected on COM28. A no-reset read-only preflight verified the classic ESP32-D0WD-V3 identity, 240 MHz CPU, 4 MiB flash, PFX O3 image MD5 and source digest, then read PFX status without changing parameters.',
+        '- The connection preflight did not directly probe the MAC; the board MAC had been verified earlier as `b8:bb:11:82:b2:24` before the unique PFX image was installed. COM16 and COM27 were not opened.',
+        provenance_line,
+        '- Each cohort used 5 × 120-frame repetitions at 240 MHz CPU and 40 MHz SPI, native 320×240 RGB565, with no overlay or scaling.',
+        '- Times are completed frame-service intervals, not optical scanout. The paired transport cohorts held all PFX parameters constant except layers/detail and PIPE mode.',
+        '',
+        '## PIPE0/PIPE1 crossover',
+        '',
+        'The p95 values below are the maximum of five repeated benchmark p95s for each tuple. The same renderer frame hash was observed in both transport modes for every pair.',
+        '',
+        '| Layers × detail | PIPE0 p95 (ms) | PIPE1 p95 (ms) | PIPE1 gain (ms) | Gain (%) | Frame hash matched |',
+        '| ---: | ---: | ---: | ---: | ---: | :---: |',
+    ]
+    pipeline_specs = [
+        ('1×1', 'physical-qualification-024-pipeline-l1d1-stream16-p0', 'physical-qualification-025-pipeline-l1d1-stream16-p1'),
+        ('4×2', 'physical-qualification-026-pipeline-l4d2-stream16-p0', 'physical-qualification-027-pipeline-l4d2-stream16-p1'),
+        ('8×4', 'physical-qualification-028-pipeline-l8d4-stream16-p0', 'physical-qualification-029-pipeline-l8d4-stream16-p1'),
+    ]
+    for label, p0_name, p1_name in pipeline_specs:
+        p0 = by_name.get(p0_name)
+        p1 = by_name.get(p1_name)
+        if not p0 or not p1 or not p0['configs'] or not p1['configs']:
+            continue
+        a, b = p0['configs'][0], p1['configs'][0]
+        delta = int(a['p95_max_us']) - int(b['p95_max_us'])
+        hash_a = {row['frame_hash'] for row in p0['summary'].get('results', [])}
+        hash_b = {row['frame_hash'] for row in p1['summary'].get('results', [])}
+        same = len(hash_a) == len(hash_b) == 1 and hash_a == hash_b
+        lines.append(f"| {label} | {int(a['p95_max_us']) / 1000:.3f} | {int(b['p95_max_us']) / 1000:.3f} | {delta / 1000:.3f} | {delta * 100 / int(a['p95_max_us']):.2f} | {'yes' if same else 'no'} |")
+    lines += [
+        '',
+        'PIPE1 reduced the completed-frame p95 by about 2.06 ms at all three loads. Its relative contribution falls from about 5.1% at 1×1 to 0.65% at 8×4 as computation dominates. This is consistent with a roughly fixed schedule/transfer-wait saving; it does not make the high-work tuple suitable for real-time animation.',
+        '',
+        'Cohort evidence: [1×1 PIPE0](physical-qualification-024-pipeline-l1d1-stream16-p0/README.md), [1×1 PIPE1](physical-qualification-025-pipeline-l1d1-stream16-p1/README.md), [4×2 PIPE0](physical-qualification-026-pipeline-l4d2-stream16-p0/README.md), [4×2 PIPE1](physical-qualification-027-pipeline-l4d2-stream16-p1/README.md), [8×4 PIPE0](physical-qualification-028-pipeline-l8d4-stream16-p0/README.md), [8×4 PIPE1](physical-qualification-029-pipeline-l8d4-stream16-p1/README.md).',
+        '',
+        '## Blend operators under layered work',
+        '',
+        'Each row reports the maximum p95 across five repeats; the frame hash was stable across those repeats. Four native LCD GRAM snapshots were captured at each workload.',
+        '',
+        '| Layers × detail | Blend | Interval p95 (ms) | Render p95 (ms) | Frame hash |',
+        '| ---: | --- | ---: | ---: | --- |',
+    ]
+    blend_labels = {0: 'average-sum', 1: 'product interference', 2: 'absolute difference', 3: 'sign-gated'}
+    for label, cohort_name in [('2×2', 'physical-qualification-030-blend-l2d2'), ('4×2', 'physical-qualification-031-blend-l4d2')]:
+        cohort = by_name.get(cohort_name)
+        if not cohort:
+            continue
+        for config in sorted(cohort['configs'], key=lambda row: int(row['blend'])):
+            hashes = {row['frame_hash'] for row in cohort['summary'].get('results', [])
+                      if int(row['blend']) == int(config['blend'])}
+            lines.append(f"| {label} | {blend_labels.get(int(config['blend']), config['blend'])} | {int(config['p95_max_us']) / 1000:.3f} | {int(config['render_p95_max_us']) / 1000:.3f} | {next(iter(hashes)) if len(hashes) == 1 else 'unstable'} |")
+    lines += [
+        '',
+        'At both 2×2 and 4×2, product interference and sign-gated blending tie for fastest. The gap between average-sum and product grows from 9.026 ms at 2×2 to 18.053 ms at 4×2. These are materially different algorithms and the GRAM captures show different structures, so performance selection remains a visual-quality decision.',
+        '',
+        'Cohort evidence and the four captured frames for each tuple: [2×2 blend sweep](physical-qualification-030-blend-l2d2/README.md), [4×2 blend sweep](physical-qualification-031-blend-l4d2/README.md).',
+        '',
+        '## Reproducibility and raw evidence',
+        '',
+        'Every cohort directory contains the raw `serial-rx.bin`, `events.jsonl`, `results.csv`, `samples.csv`, `receipt.json`, `summary.json`, and native RGB565/PNG/JSON snapshots where applicable. The read-only reconnect identity/status record is in [preflight-com28-20261202-01](preflight-com28-20261202-01/receipt.json).',
+        '',
+        'The original minimum-load comparisons and complete 1–8 layer × 1–4 detail matrix remain in [PFX physical qualification 001](PHYSICAL-QUALIFICATION-001.md).',
+    ]
+    output.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--evidence', type=Path, default=EVIDENCE)
@@ -202,8 +280,10 @@ def main():
             key=lambda row: (int(row['layers']), int(row['detail'])))
     write_csv(evidence / 'layer-detail-grid.csv', matrix_rows)
     make_report(cohorts, failed, evidence / 'PHYSICAL-QUALIFICATION-001.md')
+    make_continuation_report(cohorts, evidence / 'PHYSICAL-QUALIFICATION-002-PIPELINE-AND-BLENDS.md')
     print(json.dumps({
         'report': str(evidence / 'PHYSICAL-QUALIFICATION-001.md'),
+        'continuation_report': str(evidence / 'PHYSICAL-QUALIFICATION-002-PIPELINE-AND-BLENDS.md'),
         'completed_sweeps': len(cohorts),
         'configurations': len(all_configs),
         'full_grid_configurations': len(matrix_rows),

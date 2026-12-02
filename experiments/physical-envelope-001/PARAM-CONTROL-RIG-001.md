@@ -110,6 +110,8 @@ performance matrix have been exercised. A 120-second live preview plus
 The full measurements, exact p95 table, transport/blend comparisons, raw
 serial evidence, LCD snapshots, and a reproducible aggregation script are in
 [`evidence/retro-param-control-rig-001/PHYSICAL-QUALIFICATION-001.md`](evidence/retro-param-control-rig-001/PHYSICAL-QUALIFICATION-001.md).
+The continued PIPE0/PIPE1 crossover and layered blend experiments are in
+[`evidence/retro-param-control-rig-001/PHYSICAL-QUALIFICATION-002-PIPELINE-AND-BLENDS.md`](evidence/retro-param-control-rig-001/PHYSICAL-QUALIFICATION-002-PIPELINE-AND-BLENDS.md).
 Only the 1-layer/1-harmonic tuple reaches 24 fps; the minimum-work setting
 misses 26 fps by 43 µs. The extended campaign remains active for further
 optimization and qualification work.
