@@ -4,7 +4,12 @@
 
 namespace vl {
 
-#if defined(VLAB_RETRO_CATALOG)
+#if defined(VLAB_RETRO_HQ)
+// 140-scene catalog + 24 HQ30 (ids 140..163) + 24 HQ16 (ids 164..187).
+constexpr unsigned kRetroShowcaseCount = 188;
+constexpr unsigned kRetroHq30First = 140;
+constexpr unsigned kRetroHq16First = 164;
+#elif defined(VLAB_RETRO_CATALOG)
 constexpr unsigned kRetroShowcaseCount = 140;
 #else
 constexpr unsigned kRetroShowcaseCount = 32;

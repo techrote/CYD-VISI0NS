@@ -12,6 +12,10 @@
 #include "retro26_pack.h"
 #include "retro32_pack.h"
 #endif
+#if defined(VLAB_RETRO_HQ)
+#include "hq16_pack.h"
+#include "hq30_pack.h"
+#endif
 
 namespace vl {
 namespace {
@@ -53,6 +57,23 @@ void initializeCatalogExtras() {
 }
 #endif
 
+#if defined(VLAB_RETRO_HQ)
+RetroShowcaseInfo kHqInfo[48]{};
+char kHqNames[48][40]{};
+bool kHqReady = false;
+
+void initializeHq() {
+    if (kHqReady) return;
+    for (unsigned i = 0; i < 24U; ++i) {
+        std::snprintf(kHqNames[i], sizeof(kHqNames[i]), "hq30-%s", hq30PackName(i));
+        std::snprintf(kHqNames[24U + i], sizeof(kHqNames[0]), "hq16-%s", hq16PackName(i));
+        kHqInfo[i] = {kHqNames[i], 30};
+        kHqInfo[24U + i] = {kHqNames[24U + i], 16};
+    }
+    kHqReady = true;
+}
+#endif
+
 bool equalIgnoreCase(const char *left, const char *right) {
     if (!left || !right) return false;
     while (*left && *right) {
@@ -67,8 +88,14 @@ bool equalIgnoreCase(const char *left, const char *right) {
 
 const RetroShowcaseInfo *retroShowcaseInfo(unsigned scene) {
     if (scene < 32U) return &kShowcases[scene];
+#if defined(VLAB_RETRO_HQ)
+    if (scene >= kRetroHq30First && scene < kRetroShowcaseCount) {
+        initializeHq();
+        return &kHqInfo[scene - kRetroHq30First];
+    }
+#endif
 #if defined(VLAB_RETRO_CATALOG)
-    if (scene < kRetroShowcaseCount) {
+    if (scene < 140U) {
         initializeCatalogExtras();
         return &kCatalogExtras[scene - 32U];
     }
@@ -99,8 +126,14 @@ void renderRetroShowcase(uint16_t *dst, int x, int y, int w, int h,
         renderRetro18Pack(dst, x, y, w, h, tick, scene - 32U);
     } else if (scene < 104U) {
         renderRetro26Pack(dst, x, y, w, h, tick, scene - 68U);
-    } else {
+    } else if (scene < 140U) {
         renderRetro32Pack(dst, x, y, w, h, tick, scene - 104U);
+#endif
+#if defined(VLAB_RETRO_HQ)
+    } else if (scene < kRetroHq16First) {
+        renderHq30Pack(dst, x, y, w, h, tick, scene - kRetroHq30First);
+    } else {
+        renderHq16Pack(dst, x, y, w, h, tick, scene - kRetroHq16First);
 #endif
     }
 }

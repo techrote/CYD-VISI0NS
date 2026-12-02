@@ -84,6 +84,10 @@ bool writePpm(const std::filesystem::path& path, const Frame& frame) {
 }
 
 unsigned expectedTarget(unsigned scene) {
+#if defined(VLAB_RETRO_HQ)
+    if (scene >= vl::kRetroHq16First) return 16;
+    if (scene >= vl::kRetroHq30First) return 30;
+#endif
     if (scene < 16U) return 24;
     if (scene < 32U) return 30;
     if (scene < 68U) return 18;
@@ -112,8 +116,13 @@ bool invalidInputsDoNotWrite() {
 int main(int argc, char** argv) {
     const std::filesystem::path output = argc > 1 ? argv[1] : ".work/retro_catalog_preview";
     std::filesystem::create_directories(output);
-    if (vl::kRetroShowcaseCount != 140U) {
-        std::cerr << "RETRO_CATALOG_CHECK FAIL expected_count=140 actual="
+#if defined(VLAB_RETRO_HQ)
+    constexpr unsigned kExpectedCount = 188U;
+#else
+    constexpr unsigned kExpectedCount = 140U;
+#endif
+    if (vl::kRetroShowcaseCount != kExpectedCount) {
+        std::cerr << "RETRO_CATALOG_CHECK FAIL expected_count=" << kExpectedCount << " actual="
                   << vl::kRetroShowcaseCount << '\n';
         return 1;
     }

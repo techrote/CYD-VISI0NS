@@ -14,6 +14,8 @@ APP_PARTITION_BYTES = 3_145_728
 SOURCE_INPUTS = [ROOT / 'platformio.ini', *sorted((ROOT / 'src').glob('*')),
                  ROOT / 'tools/identity.py']
 QUALIFICATION_INPUTS = [ROOT / 'tools/retro_catalog_check.cpp',
+                        ROOT / 'tools/gen_hq_tables.py',
+                        ROOT / 'tools/retro_hq_report.py',
                         ROOT / 'tools/retro_oracle.cpp',
                         ROOT / 'tools/compare_retro_ab.py',
                         ROOT / 'tools/retro_catalog_report.py',
@@ -30,6 +32,7 @@ def digest_inputs(paths):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--candidate', default='retro-catalog-candidate-001')
+    parser.add_argument('--env-prefix', default='cyd-retro-catalog')
     parser.add_argument('--usage-o2', type=int, default=403_489)
     parser.add_argument('--usage-o3', type=int, default=403_693)
     parser.add_argument('--static-ram', type=int, default=29_584)
@@ -42,7 +45,7 @@ def main():
 
     images = {}
     for profile in ('o2', 'o3'):
-        source = ROOT / '.pio/build' / f'cyd-retro-catalog-{profile}' / 'firmware.bin'
+        source = ROOT / '.pio/build' / f'{args.env_prefix}-{profile}' / 'firmware.bin'
         if not source.is_file():
             raise SystemExit(f'missing {profile.upper()} target image: {source}')
         target = output / f'firmware-{profile}.bin'

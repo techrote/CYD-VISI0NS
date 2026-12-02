@@ -454,6 +454,10 @@ void handleCommand(char *line) {
             || strcasecmp(token, "gallery18") == 0 || strcasecmp(token, "gallery26") == 0 ||
             strcasecmp(token, "gallery108") == 0 || strcasecmp(token, "gallery140") == 0
 #endif
+#if defined(VLAB_RETRO_HQ)
+            || strcasecmp(token, "galleryhq30") == 0 || strcasecmp(token, "galleryhq16") == 0 ||
+            strcasecmp(token, "galleryhq") == 0
+#endif
         ) {
             g_gallery = true;
             g_live = true;
@@ -470,6 +474,14 @@ void handleCommand(char *line) {
                 g_gallery_first = 32U; g_gallery_count = 108U;
             } else if (strcasecmp(token, "gallery140") == 0) {
                 g_gallery_first = 0U; g_gallery_count = 140U;
+#if defined(VLAB_RETRO_HQ)
+            } else if (strcasecmp(token, "galleryhq30") == 0) {
+                g_gallery_first = vl::kRetroHq30First; g_gallery_count = 24U;
+            } else if (strcasecmp(token, "galleryhq16") == 0) {
+                g_gallery_first = vl::kRetroHq16First; g_gallery_count = 24U;
+            } else if (strcasecmp(token, "galleryhq") == 0) {
+                g_gallery_first = vl::kRetroHq30First; g_gallery_count = 48U;
+#endif
             } else if (strcasecmp(token, "gallery30") == 0) {
                 g_gallery_first = 16U; g_gallery_count = 16U;
             } else {
@@ -513,6 +525,21 @@ void handleCommand(char *line) {
         g_live = false; g_gallery = false; benchGroup(104, 36);
         Serial.println("END,BENCH32"); return;
     }
+#if defined(VLAB_RETRO_HQ)
+    if (strcasecmp(line, "BENCHHQ30") == 0) {
+        g_live = false; g_gallery = false; benchGroup(vl::kRetroHq30First, 24);
+        Serial.println("END,BENCHHQ30"); return;
+    }
+    if (strcasecmp(line, "BENCHHQ16") == 0) {
+        g_live = false; g_gallery = false; benchGroup(vl::kRetroHq16First, 24);
+        Serial.println("END,BENCHHQ16"); return;
+    }
+    if (strcasecmp(line, "BENCHHQ") == 0) {
+        g_live = false; g_gallery = false;
+        benchGroup(vl::kRetroHq30First, 24); benchGroup(vl::kRetroHq16First, 24);
+        Serial.println("END,BENCHHQ"); return;
+    }
+#endif
 #else
     if (strcasecmp(line, "BENCH32") == 0) {
         g_live = false;
