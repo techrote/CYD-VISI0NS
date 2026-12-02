@@ -4,6 +4,8 @@
 #include <cstdint>
 #include <cstdlib>
 
+#include "material_noise_cache.h"
+
 namespace vl {
 namespace {
 
@@ -55,36 +57,43 @@ uint8_t hashCell(int32_t x, int32_t y) {
   return static_cast<uint8_t>(h >> 24);
 }
 
-uint8_t valueNoise(int32_t xQ8, int32_t yQ8) {
+typedef NoiseCorners<uint8_t, int32_t> NoiseCache;
+
+struct WarpedCaches {
+  NoiseCache warpX;
+  NoiseCache warpY;
+  NoiseCache octave[3];
+};
+
+uint8_t valueNoise(NoiseCache& cache, int32_t xQ8, int32_t yQ8) {
   const int32_t cellX = floorQ8(xQ8);
   const int32_t cellY = floorQ8(yQ8);
   const uint8_t blendX = smoothQ8(static_cast<uint8_t>(xQ8 - cellX * 256));
   const uint8_t blendY = smoothQ8(static_cast<uint8_t>(yQ8 - cellY * 256));
-  const uint8_t top = mix8(hashCell(cellX, cellY), hashCell(cellX + 1, cellY),
-                           blendX);
-  const uint8_t bottom = mix8(hashCell(cellX, cellY + 1),
-                              hashCell(cellX + 1, cellY + 1), blendX);
+  noiseCorners(cache, cellX, cellY, hashCell);
+  const uint8_t top = mix8(cache.a, cache.b, blendX);
+  const uint8_t bottom = mix8(cache.c, cache.d, blendX);
   return mix8(top, bottom, blendY);
 }
 
-uint8_t fbm(int32_t xQ8, int32_t yQ8) {
-  const uint8_t broad = valueNoise(xQ8, yQ8);
-  const uint8_t middle = valueNoise(xQ8 * 2 + 3127, yQ8 * 2 + 1279);
-  const uint8_t fine = valueNoise(xQ8 * 4 + 1741, yQ8 * 4 + 5933);
+uint8_t fbm(WarpedCaches& caches, int32_t xQ8, int32_t yQ8) {
+  const uint8_t broad = valueNoise(caches.octave[0], xQ8, yQ8);
+  const uint8_t middle = valueNoise(caches.octave[1], xQ8 * 2 + 3127, yQ8 * 2 + 1279);
+  const uint8_t fine = valueNoise(caches.octave[2], xQ8 * 4 + 1741, yQ8 * 4 + 5933);
   return static_cast<uint8_t>((55U * broad + 30U * middle + 15U * fine + 50U) /
                               100U);
 }
 
-uint8_t warpedField(int32_t xQ8, int32_t yQ8, uint32_t phase,
+uint8_t warpedField(WarpedCaches& caches, int32_t xQ8, int32_t yQ8, uint32_t phase,
                     int32_t seed) {
   const int32_t t = static_cast<int32_t>(phase & 65535U);
-  const uint8_t warpX = valueNoise(xQ8 * 3 / 4 + t,
+  const uint8_t warpX = valueNoise(caches.warpX, xQ8 * 3 / 4 + t,
                                    yQ8 * 3 / 4 - t / 2);
-  const uint8_t warpY = valueNoise(xQ8 * 3 / 4 + seed - t * 2 / 3,
+  const uint8_t warpY = valueNoise(caches.warpY, xQ8 * 3 / 4 + seed - t * 2 / 3,
                                    yQ8 * 3 / 4 + seed / 2 + t / 3);
   const int32_t bendX = (static_cast<int32_t>(warpX) - 128) * 4;
   const int32_t bendY = (static_cast<int32_t>(warpY) - 128) * 4;
-  return fbm(xQ8 + bendX + t / 5,
+  return fbm(caches, xQ8 + bendX + t / 5,
              yQ8 + bendY - t / 9);
 }
 
@@ -200,6 +209,7 @@ void prepareCausticsFx(uint32_t tick) {
   if (g_prepared && tick == g_preparedTick) return;
   const uint32_t phaseA = tick * 2U;
   const uint32_t phaseB = tick * 3U + 17311U;
+  WarpedCaches aCache = {}, bCache = {};
   for (int gy = 0; gy < kGridHeight; ++gy) {
     const int y = gy * kGridStep;
     for (int gx = 0; gx < kGridWidth; ++gx) {
@@ -209,8 +219,8 @@ void prepareCausticsFx(uint32_t tick) {
       const int32_t bx = x * 256 / 13;
       const int32_t by = y * 256 / 23;
       const int index = gy * kGridWidth + gx;
-      g_fieldA[index] = warpedField(ax, ay, phaseA, 12719);
-      g_fieldB[index] = warpedField(bx, by, phaseB, 29437);
+      g_fieldA[index] = warpedField(aCache, ax, ay, phaseA, 12719);
+      g_fieldB[index] = warpedField(bCache, bx, by, phaseB, 29437);
     }
   }
   g_preparedTick = tick;

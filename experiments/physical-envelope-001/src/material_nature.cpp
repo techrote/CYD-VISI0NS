@@ -2,6 +2,8 @@
 
 #include <stdlib.h>
 
+#include "material_noise_cache.h"
+
 namespace vl {
 namespace {
 
@@ -57,23 +59,26 @@ inline uint8_t lerp8(uint8_t a, uint8_t b, uint8_t f) {
     return static_cast<uint8_t>(clampi(static_cast<int>(a) + delta * f / 255, 0, 255));
 }
 
-uint8_t valueNoise(uint32_t xQ8, uint32_t yQ8, uint32_t seed) {
+typedef NoiseCorners<uint8_t, uint32_t> NoiseCache;
+
+struct FbmCache {
+    NoiseCache octave[3];
+};
+
+uint8_t valueNoise(NoiseCache& cache, uint32_t xQ8, uint32_t yQ8, uint32_t seed) {
     const uint32_t ix = xQ8 >> 8;
     const uint32_t iy = yQ8 >> 8;
     const uint8_t fx = smooth8(static_cast<uint8_t>(xQ8));
     const uint8_t fy = smooth8(static_cast<uint8_t>(yQ8));
-    const uint8_t a = hashCell(ix, iy, seed);
-    const uint8_t b = hashCell(ix + 1u, iy, seed);
-    const uint8_t c = hashCell(ix, iy + 1u, seed);
-    const uint8_t d = hashCell(ix + 1u, iy + 1u, seed);
-    return lerp8(lerp8(a, b, fx), lerp8(c, d, fx), fy);
+    noiseCorners(cache, ix, iy, [seed](uint32_t x, uint32_t y) { return hashCell(x, y, seed); });
+    return lerp8(lerp8(cache.a, cache.b, fx), lerp8(cache.c, cache.d, fx), fy);
 }
 
-uint8_t fbm(uint32_t xQ8, uint32_t yQ8, uint32_t seed) {
-    const uint8_t a = valueNoise(xQ8, yQ8, seed);
-    const uint8_t b = valueNoise(xQ8 * 2u + 0x1100u,
+uint8_t fbm(FbmCache& cache, uint32_t xQ8, uint32_t yQ8, uint32_t seed) {
+    const uint8_t a = valueNoise(cache.octave[0], xQ8, yQ8, seed);
+    const uint8_t b = valueNoise(cache.octave[1], xQ8 * 2u + 0x1100u,
                                  yQ8 * 2u + 0x2d00u, seed ^ 0x68bc21ebu);
-    const uint8_t c = valueNoise(xQ8 * 4u + 0x3500u,
+    const uint8_t c = valueNoise(cache.octave[2], xQ8 * 4u + 0x3500u,
                                  yQ8 * 4u + 0x0b00u, seed ^ 0x02e5be93u);
     return static_cast<uint8_t>((55u * a + 30u * b + 15u * c + 50u) / 100u);
 }
@@ -584,15 +589,17 @@ void prepareNatureFx(uint32_t tick, unsigned effect) {
     const uint32_t phase = tick & 0x000fffffu;
     const uint32_t px = (phase * 3u) & 0x000fffffu;
     const uint32_t py = (phase * 5u + 0x1123u) & 0x000fffffu;
+    NoiseCache uCache = {}, vCache = {};
+    FbmCache aCache = {}, bCache = {};
     for (int gy = 0; gy < kGridH; ++gy) {
         const uint32_t y = static_cast<uint32_t>(gy * 4);
         for (int gx = 0; gx < kGridW; ++gx) {
             const uint32_t x = static_cast<uint32_t>(gx * 4);
             const int at = gy * kGridW + gx;
             const uint32_t seed = 0x5a17u + effect * 0x1f123bb5u;
-            const uint8_t u = valueNoise(x * 18u + px + 0x4000u,
+            const uint8_t u = valueNoise(uCache, x * 18u + px + 0x4000u,
                                          y * 18u + py + 0x6000u, seed);
-            const uint8_t v = valueNoise(x * 23u + py + 0x2000u,
+            const uint8_t v = valueNoise(vCache, x * 23u + py + 0x2000u,
                                          y * 23u + px + 0x8000u, seed ^ 0x9e3779b9u);
             int32_t wx = static_cast<int32_t>(x * 48u) +
                          (static_cast<int32_t>(u) - 128) * 5 +
@@ -602,8 +609,8 @@ void prepareNatureFx(uint32_t tick, unsigned effect) {
                          static_cast<int32_t>(py >> 2) + 16384;
             if (wx < 0) wx = 0;
             if (wy < 0) wy = 0;
-            g_fieldA[at] = fbm(static_cast<uint32_t>(wx), static_cast<uint32_t>(wy), seed);
-            g_fieldB[at] = fbm(x * 61u + py + 0x7000u,
+            g_fieldA[at] = fbm(aCache, static_cast<uint32_t>(wx), static_cast<uint32_t>(wy), seed);
+            g_fieldB[at] = fbm(bCache, x * 61u + py + 0x7000u,
                                y * 61u + px + 0x5000u, seed ^ 0x02e5be93u);
         }
     }

@@ -1,5 +1,7 @@
 #include "material_vapour.h"
 
+#include "material_noise_cache.h"
+
 namespace vl {
 namespace {
 
@@ -69,27 +71,38 @@ static int32_t smoother256(int32_t t) {
     return out;
 }
 
-static uint16_t valueNoise(int32_t xq, int32_t yq, uint32_t salt) {
+typedef NoiseCorners<uint16_t, int32_t> NoiseCache;
+
+struct Fbm3Cache {
+    NoiseCache octave[3];
+};
+
+static uint16_t valueNoise(NoiseCache& cache, int32_t xq, int32_t yq, uint32_t salt) {
     int32_t fx, fy;
     const int32_t ix = floorCell(xq, &fx);
     const int32_t iy = floorCell(yq, &fy);
     fx = smoother256(fx);
     fy = smoother256(fy);
-    const uint16_t a = hash16(ix, iy, salt);
-    const uint16_t b = hash16(ix + 1, iy, salt);
-    const uint16_t c = hash16(ix, iy + 1, salt);
-    const uint16_t d = hash16(ix + 1, iy + 1, salt);
-    return lerp16(lerp16(a, b, fx), lerp16(c, d, fx), fy);
+    noiseCorners(cache, ix, iy, [salt](int32_t x, int32_t y) { return hash16(x, y, salt); });
+    return lerp16(lerp16(cache.a, cache.b, fx), lerp16(cache.c, cache.d, fx), fy);
 }
 
-static uint16_t fbm3(int32_t xq, int32_t yq, uint32_t salt) {
-    const uint16_t a = valueNoise(xq, yq, salt + 0x31u);
-    const uint16_t b = valueNoise(xq * 2 + 4380, yq * 2 + 947, salt + 0x6du);
-    const uint16_t c = valueNoise(xq * 4 + 1357, yq * 4 + 7654, salt + 0xa7u);
+static uint16_t fbm3(Fbm3Cache& cache, int32_t xq, int32_t yq, uint32_t salt) {
+    const uint16_t a = valueNoise(cache.octave[0], xq, yq, salt + 0x31u);
+    const uint16_t b = valueNoise(cache.octave[1], xq * 2 + 4380, yq * 2 + 947, salt + 0x6du);
+    const uint16_t c = valueNoise(cache.octave[2], xq * 4 + 1357, yq * 4 + 7654, salt + 0xa7u);
     return static_cast<uint16_t>((static_cast<uint32_t>(a) * 141u +
                                   static_cast<uint32_t>(b) * 77u +
                                   static_cast<uint32_t>(c) * 38u + 128u) >> 8);
 }
+
+// One set of caches per field build: two warp lookups and two fBm fields.
+struct FieldCaches {
+    NoiseCache warpX;
+    NoiseCache warpY;
+    Fbm3Cache mass;
+    Fbm3Cache detail;
+};
 
 static int32_t centeredWarp(uint16_t noise) {
     return (static_cast<int32_t>(noise) - 32768) / 32;
@@ -400,7 +413,8 @@ static SteamRow steamRow(int y, uint32_t tick) {
     return row;
 }
 
-static void computeLandscapeCell(int gx, int gy, unsigned effect, int32_t tA, int32_t tB) {
+static void computeLandscapeCell(FieldCaches& caches, int gx, int gy, unsigned effect,
+                                 int32_t tA, int32_t tB) {
     const int y = gy * kStep;
     const int x = gx * kStep;
     int32_t xq, yq, wxq, wyq;
@@ -418,9 +432,9 @@ static void computeLandscapeCell(int gx, int gy, unsigned effect, int32_t tA, in
         wyq = y * 256 / 21 + tB;
         salt = 0x53544541u;
     }
-    const int32_t warpX = centeredWarp(valueNoise(wxq, wyq, salt + 0x17u));
-    const int32_t warpY = centeredWarp(valueNoise(wxq + 1793, wyq - 941, salt + 0x2bu));
-    const uint16_t mass = fbm3(xq + warpX, yq + warpY, salt + 0x39u);
+    const int32_t warpX = centeredWarp(valueNoise(caches.warpX, wxq, wyq, salt + 0x17u));
+    const int32_t warpY = centeredWarp(valueNoise(caches.warpY, wxq + 1793, wyq - 941, salt + 0x2bu));
+    const uint16_t mass = fbm3(caches.mass, xq + warpX, yq + warpY, salt + 0x39u);
     int32_t dxq, dyq;
     if (effect == 0u) {
         dxq = x * 256 / 4 + warpY / 2;
@@ -429,7 +443,7 @@ static void computeLandscapeCell(int gx, int gy, unsigned effect, int32_t tA, in
         dxq = x * 256 / 3 + warpY;
         dyq = y * 256 / 5 + tA * 2 + warpX;
     }
-    const uint16_t detail = fbm3(dxq, dyq, salt + 0x73u);
+    const uint16_t detail = fbm3(caches.detail, dxq, dyq, salt + 0x73u);
     FieldPair& out = g_field[gy * kGridWidth + gx];
     out.mass = toByte(mass);
     out.detail = toByte(detail);
@@ -445,8 +459,9 @@ static void markSpan(int16_t* lo, int16_t* hi, const Span& span) {
     if (ghi > *hi) *hi = static_cast<int16_t>(ghi);
 }
 
-static void computeCellRange(int gy, int lo, int hi, unsigned effect, int32_t tA, int32_t tB) {
-    for (int gx = lo; gx <= hi; ++gx) computeLandscapeCell(gx, gy, effect, tA, tB);
+static void computeCellRange(FieldCaches& caches, int gy, int lo, int hi, unsigned effect,
+                             int32_t tA, int32_t tB) {
+    for (int gx = lo; gx <= hi; ++gx) computeLandscapeCell(caches, gx, gy, effect, tA, tB);
 }
 
 static void prepareLandscapeSparse(uint32_t tick, unsigned effect) {
@@ -476,14 +491,15 @@ static void prepareLandscapeSparse(uint32_t tick, unsigned effect) {
             }
         }
     }
+    FieldCaches caches = {};
     for (int gy = 0; gy < kGridHeight; ++gy) {
         int aLo = lo[0][gy], aHi = hi[0][gy];
         int bLo = lo[1][gy], bHi = hi[1][gy];
         if (aLo < 0) { aLo = bLo; aHi = bHi; bLo = -1; }
         if (bLo >= 0 && bLo < aLo) { int t = aLo; aLo = bLo; bLo = t; t = aHi; aHi = bHi; bHi = t; }
         if (bLo >= 0 && bLo <= aHi + 1) { if (bHi > aHi) aHi = bHi; bLo = -1; }
-        if (aLo >= 0) computeCellRange(gy, aLo, aHi, effect, tA, tB);
-        if (bLo >= 0) computeCellRange(gy, bLo, bHi, effect, tA, tB);
+        if (aLo >= 0) computeCellRange(caches, gy, aLo, aHi, effect, tA, tB);
+        if (bLo >= 0) computeCellRange(caches, gy, bLo, bHi, effect, tA, tB);
     }
 }
 
@@ -621,6 +637,7 @@ static void renderSteamRow(uint16_t* out, int x0, int width, int y, uint32_t tic
 }
 
 static void buildPortraitField(uint32_t tick, unsigned effect) {
+    FieldCaches caches = {};
     const uint32_t phase = tick & 0x00ffffffu;
     const int32_t tA = static_cast<int32_t>(phase * (effect == 0u ? 9u : 14u));
     const int32_t tB = static_cast<int32_t>(phase * (effect == 0u ? 5u : 9u));
@@ -643,9 +660,9 @@ static void buildPortraitField(uint32_t tick, unsigned effect) {
                 wyq = y * 256 / 21 + tB;
                 salt = 0x53544541u;
             }
-            const int32_t warpX = centeredWarp(valueNoise(wxq, wyq, salt + 0x17u));
-            const int32_t warpY = centeredWarp(valueNoise(wxq + 1793, wyq - 941, salt + 0x2bu));
-            const uint16_t mass = fbm3(xq + warpX, yq + warpY, salt + 0x39u);
+            const int32_t warpX = centeredWarp(valueNoise(caches.warpX, wxq, wyq, salt + 0x17u));
+            const int32_t warpY = centeredWarp(valueNoise(caches.warpY, wxq + 1793, wyq - 941, salt + 0x2bu));
+            const uint16_t mass = fbm3(caches.mass, xq + warpX, yq + warpY, salt + 0x39u);
             int32_t dxq, dyq;
             if (effect == 0u) {
                 dxq = x * 256 / 4 + warpY / 2;
@@ -654,7 +671,7 @@ static void buildPortraitField(uint32_t tick, unsigned effect) {
                 dxq = x * 256 / 3 + warpY;
                 dyq = y * 256 / 5 + tA * 2 + warpX;
             }
-            const uint16_t detail = fbm3(dxq, dyq, salt + 0x73u);
+            const uint16_t detail = fbm3(caches.detail, dxq, dyq, salt + 0x73u);
             FieldPair& out = g_field[gy * kPortraitGridWidth + gx];
             out.mass = toByte(mass);
             out.detail = toByte(detail);

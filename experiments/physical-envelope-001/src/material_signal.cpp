@@ -2,6 +2,8 @@
 
 #include <stdlib.h>
 
+#include "material_noise_cache.h"
+
 namespace vl {
 namespace {
 
@@ -78,24 +80,27 @@ inline uint8_t lerpByte(uint8_t a, uint8_t b, int weightQ8) {
                                  static_cast<int>(b) * w + 128) >> 8);
 }
 
-uint8_t valueNoiseQ8(int xQ8, int yQ8, uint32_t salt) {
+typedef NoiseCorners<uint8_t, int> NoiseCache;
+
+struct FbmCache {
+    NoiseCache octave[3];
+};
+
+uint8_t valueNoiseQ8(NoiseCache& cache, int xQ8, int yQ8, uint32_t salt) {
     const int x0 = floorQ8(xQ8);
     const int y0 = floorQ8(yQ8);
     const int fx = xQ8 - x0 * 256;
     const int fy = yQ8 - y0 * 256;
     const int sx = fadeQ8(fx);
     const int sy = fadeQ8(fy);
-    const uint8_t a = hashByte(x0, y0, salt);
-    const uint8_t b = hashByte(x0 + 1, y0, salt);
-    const uint8_t c = hashByte(x0, y0 + 1, salt);
-    const uint8_t d = hashByte(x0 + 1, y0 + 1, salt);
-    return lerpByte(lerpByte(a, b, sx), lerpByte(c, d, sx), sy);
+    noiseCorners(cache, x0, y0, [salt](int x, int y) { return hashByte(x, y, salt); });
+    return lerpByte(lerpByte(cache.a, cache.b, sx), lerpByte(cache.c, cache.d, sx), sy);
 }
 
-uint8_t fbmQ8(int xQ8, int yQ8, uint32_t salt) {
-    const uint8_t a = valueNoiseQ8(xQ8, yQ8, salt);
-    const uint8_t b = valueNoiseQ8(xQ8 * 2 + 4383, yQ8 * 2 + 947, salt ^ 0xa511e9b3u);
-    const uint8_t c = valueNoiseQ8(xQ8 * 4 + 1357, yQ8 * 4 + 7673, salt ^ 0x63d83595u);
+uint8_t fbmQ8(FbmCache& cache, int xQ8, int yQ8, uint32_t salt) {
+    const uint8_t a = valueNoiseQ8(cache.octave[0], xQ8, yQ8, salt);
+    const uint8_t b = valueNoiseQ8(cache.octave[1], xQ8 * 2 + 4383, yQ8 * 2 + 947, salt ^ 0xa511e9b3u);
+    const uint8_t c = valueNoiseQ8(cache.octave[2], xQ8 * 4 + 1357, yQ8 * 4 + 7673, salt ^ 0x63d83595u);
     return static_cast<uint8_t>((55 * static_cast<int>(a) + 30 * static_cast<int>(b) +
                                  15 * static_cast<int>(c) + 50) / 100);
 }
@@ -447,6 +452,7 @@ void prepareSignalFx(uint32_t tick, unsigned effect) {
     const uint32_t phase = tick & 0xffffu;
     const int slow = static_cast<int>(phase >> 5);
     const int medium = static_cast<int>(phase >> 3);
+    FbmCache aCache = {}, bCache = {};
     for (int gy = 0; gy < kGridHeight; ++gy) {
         for (int gx = 0; gx < kGridWidth; ++gx) {
             const int xQ8 = gx * 256;
@@ -464,8 +470,8 @@ void prepareSignalFx(uint32_t tick, unsigned effect) {
             if (effect == 5u) { ax += slow * 3; ay += medium; }
             if (effect == 6u) { bx += gx * 13; by += gy * 7; }
             if (effect == 7u) { ax += gx * 21; ay += gy * 17; }
-            g_fieldA[i] = fbmQ8(ax, ay, 0x21d7634bu ^ (effect * 0x9e3779b9u));
-            g_fieldB[i] = fbmQ8(bx + 2741, by + 5483, 0x4c91a35du ^ (effect * 0x85ebca6bu));
+            g_fieldA[i] = fbmQ8(aCache, ax, ay, 0x21d7634bu ^ (effect * 0x9e3779b9u));
+            g_fieldB[i] = fbmQ8(bCache, bx + 2741, by + 5483, 0x4c91a35du ^ (effect * 0x85ebca6bu));
         }
     }
     g_preparedTick = tick;
