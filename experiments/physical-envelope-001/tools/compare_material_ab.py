@@ -21,8 +21,11 @@ def load(path):
 
 
 def context_key(context_line):
+    # The display transport (legacy/direct) is the variable under test in a
+    # transport A/B, so it is excluded from the matched-context requirement and
+    # reported in the README instead.
     fields = dict(item.split('=', 1) for item in context_line.split(',')[1:] if '=' in item)
-    return {key: value for key, value in fields.items()}
+    return {key: value for key, value in fields.items() if key != 'transfer'}
 
 
 def identity_key(identity):

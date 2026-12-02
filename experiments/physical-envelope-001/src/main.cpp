@@ -1789,6 +1789,24 @@ MaterialView selectMaterialView(unsigned effect, MaterialOrientation requested) 
     return {vl::materialLandscapeViewport(), 5, "landscape", false};
 }
 
+// Material display transport. legacy: pushImageDMA of native rgb565 with
+// setSwapBytes(true), so LovyanGFX converts each tile in chunks after waitDMA
+// and blocks until the last chunk is queued. direct: the tile is byte-swapped
+// in place before waitDMA (overlapping the previous DMA) and sent zero-copy as
+// swap565. Both put identical bytes in LCD GRAM; the swap time is counted in
+// the submit/wait (transport) bucket.
+bool g_material_direct_xfer = false;
+
+typedef uint32_t __attribute__((__may_alias__)) MaterialAliasWord;
+
+inline void swapMaterialTile(uint16_t *tile, size_t pixels) {
+    MaterialAliasWord *word = reinterpret_cast<MaterialAliasWord *>(tile);
+    for (size_t i = 0; i < pixels / 2; ++i) {
+        const uint32_t v = word[i];
+        word[i] = ((v & 0x00ff00ffU) << 8) | ((v >> 8) & 0x00ff00ffU);
+    }
+}
+
 MaterialFrameTimes renderMaterialFrame(unsigned effect, uint32_t tick,
                                        MaterialOrientation orientation = MaterialOrientation::Landscape,
                                        bool singleSteamPortrait = false,
@@ -1832,12 +1850,20 @@ MaterialFrameTimes renderMaterialFrame(unsigned effect, uint32_t tick,
             vl::renderMaterialFxViewport(tile,0,y,width,rows,tick,effect,view.viewport);
         }
         out.render_us+=static_cast<uint32_t>(esp_timer_get_time()-mark);
+        if(g_material_direct_xfer) {
+            mark=esp_timer_get_time();
+            swapMaterialTile(tile,static_cast<size_t>(width)*rows);
+            out.wait_us+=static_cast<uint32_t>(esp_timer_get_time()-mark);
+        }
         if(pending) {
             mark=esp_timer_get_time(); lcd.waitDMA();
             out.wait_us+=static_cast<uint32_t>(esp_timer_get_time()-mark);
         }
         mark=esp_timer_get_time();
-        lcd.pushImageDMA(0,y,width,rows,tile);
+        if(g_material_direct_xfer)
+            lcd.pushImageDMA(0,y,width,rows,reinterpret_cast<const lgfx::swap565_t *>(tile));
+        else
+            lcd.pushImageDMA(0,y,width,rows,tile);
         out.wait_us+=static_cast<uint32_t>(esp_timer_get_time()-mark);
         pending=true;
     }
@@ -2050,8 +2076,9 @@ void runMaterialFrames() {
     Serial.println("BEGIN,MATERIALFRAMES");
     const uint32_t free_before=heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
     const uint32_t largest_before=heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
-    Serial.printf("MATERIAL_FRAMES_CONTEXT,width=320,height=240,rows=%d,mode=%d,effects=%u,samples=%d,repetitions=%d,warmups=3,timing=prepare|raster|submit_wait|total|completion_interval,interval_includes_yield=1,output=native_rgb565,pipeline=pingpong,worker=0\n",
-                  g_rows,g_mode,static_cast<unsigned>(vl::kMaterialFxCount),kFrameSamples,kKernelReps);
+    Serial.printf("MATERIAL_FRAMES_CONTEXT,width=320,height=240,rows=%d,mode=%d,effects=%u,samples=%d,repetitions=%d,warmups=3,timing=prepare|raster|submit_wait|total|completion_interval,interval_includes_yield=1,output=native_rgb565,pipeline=pingpong,worker=0,transfer=%s\n",
+                  g_rows,g_mode,static_cast<unsigned>(vl::kMaterialFxCount),kFrameSamples,kKernelReps,
+                  g_material_direct_xfer ? "direct" : "legacy");
     uint32_t total[kFrameSamples],prep[kFrameSamples],raster[kFrameSamples],wait[kFrameSamples],interval[kFrameSamples];
     for(unsigned effect=0;effect<vl::kMaterialFxCount;++effect) {
         for(int rep=0;rep<kKernelReps;++rep) {
@@ -2208,8 +2235,9 @@ void runMaterialStress(uint32_t seconds) {
     seconds=std::min(seconds,7200U);
     const uint32_t before=heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
     const uint32_t largest_before=heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
-    Serial.printf("BEGIN,MATERIALSTRESS,seconds=%lu,rotation_seconds=5,rows=%d,mode=%d\n",
-                  static_cast<unsigned long>(seconds),g_rows,g_mode);
+    Serial.printf("BEGIN,MATERIALSTRESS,seconds=%lu,rotation_seconds=5,rows=%d,mode=%d,transfer=%s\n",
+                  static_cast<unsigned long>(seconds),g_rows,g_mode,
+                  g_material_direct_xfer ? "direct" : "legacy");
     const int64_t start=esp_timer_get_time();
     int64_t report=start;
     uint32_t frames=0;
@@ -2399,7 +2427,7 @@ void printHelp() {
     Serial.println("OILFLOW,FLOWCHECK,FLOWFRAMES,DEMO oil2|oil3|oil4,SNAP oil2|oil3|oil4 [frame]");
 #endif
 #ifdef VLAB_MATERIALS
-    Serial.println("MATERIALS,MATERIALCHECK,MATERIALPORTRAITCHECK,MATERIALFRAMES,MATERIALSTRESS seconds,DEMO <material> [landscape|portrait|portrait-flipped]|materials,SNAP <material> [tick] [orientation]");
+    Serial.println("MATERIALS,MATERIALCHECK,MATERIALPORTRAITCHECK,MATERIALFRAMES,MATERIALXFER legacy|direct,MATERIALSTRESS seconds,DEMO <material> [landscape|portrait|portrait-flipped]|materials,SNAP <material> [tick] [orientation]");
     Serial.println("STEAMAB,portrait steam streams; VAPOURPAN,fullscreen moving-vs-fixed smoke/steam; DEMO smoke-fullscreen[-no-pan]|steam-fullscreen[-no-pan] portrait");
     Serial.println("FLIGHT,DEMO deltav|cockpit,SNAP deltav|cockpit [tick],PLAY deltav,TOUCHCHECK,FLIGHTFRAMES (drag steers; a tap fires)");
 #endif
@@ -2498,6 +2526,15 @@ void handleCommand(char *line) {
     else if (strcasecmp(line,"MATERIALCHECK")==0) runMaterialCheck();
     else if (strcasecmp(line,"MATERIALPORTRAITCHECK")==0) runMaterialPortraitCheck();
     else if (strcasecmp(line,"MATERIALFRAMES")==0) runMaterialFrames();
+    else if (strncasecmp(line,"MATERIALXFER",12)==0) {
+        const char *arg=line+12;
+        while(*arg==' ') ++arg;
+        if(strcasecmp(arg,"legacy")==0) g_material_direct_xfer=false;
+        else if(strcasecmp(arg,"direct")==0) g_material_direct_xfer=true;
+        else if(*arg) Serial.println("ERROR,MATERIALXFER,expected=legacy|direct");
+        Serial.printf("OK,MATERIALXFER,transfer=%s\n",g_material_direct_xfer ? "direct" : "legacy");
+        Serial.println("END,MATERIALXFER");
+    }
     else if (strcasecmp(line,"STEAMAB")==0) runSteamPortraitAB();
     else if (strcasecmp(line,"VAPOURPAN")==0) runVapourPanAB();
     else if (strncasecmp(line,"MATERIALSTRESS",14)==0 && (line[14]=='\0' || line[14]==' ')) {
