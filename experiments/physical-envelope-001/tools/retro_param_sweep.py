@@ -565,21 +565,25 @@ def write_live_update_report(output, receipt):
         f"Source: `{receipt.get('provenance')}`  ",
         f"Transport readback: `{receipt.get('transport_readback')}`  ",
         f"Raw serial SHA-256: `{receipt.get('serial_rx_sha256')}`", '',
-        '| # | Change | Before tuple | Active status after set | SET round-trip (ms) | Tick delta during settle | GRAM FNV |',
-        '| ---: | --- | --- | ---: | ---: | ---: | --- |',
+        '| # | Change | Prior layers×detail | Before tuple | Active status after set | SET round-trip (ms) | Tick delta during settle | GRAM FNV |',
+        '| ---: | --- | ---: | --- | --- | ---: | ---: | --- |',
     ]
     for index, item in enumerate(receipt.get('live_updates', [])):
         before = item.get('before', {})
+        before_values = before.get('values', {})
+        workload = (f"{before_values.get('layers', '?')}×{before_values.get('detail', '?')}")
         after = item.get('after', {})
         snap = item.get('snapshot') or {}
         latency = item.get('set_round_trip_ms')
         latency_text = f'{latency:.3f}' if latency is not None else ''
-        lines.append(f"| {index} | `{item['name']}={item['value']}` | `{before.get('tuple', '')}` | "
+        lines.append(f"| {index} | `{item['name']}={item['value']}` | {workload} | `{before.get('tuple', '')}` | "
                      f"active={after.get('active', '?')}, tick={after.get('tick', '?')}, tuple=`{after.get('tuple', '')}` | "
                      f"{latency_text} | {item.get('settle_tick_delta', '')} | `{snap.get('fnv32', '')}` |")
     final_snapshot = receipt.get('final_snapshot')
     if final_snapshot:
-        lines.append(f"| final | restored tuple | — | `{final_snapshot.get('context', {}).get('tuple', '')}` | — | — | `{final_snapshot.get('fnv32', '')}` |")
+        final_params = final_snapshot.get('params', {})
+        final_workload = f"{final_params.get('layers', '?')}×{final_params.get('detail', '?')}"
+        lines.append(f"| final | restored tuple | {final_workload} | `{final_snapshot.get('context', {}).get('tuple', '')}` | — | — | — | `{final_snapshot.get('fnv32', '')}` |")
     for index, item in enumerate(receipt.get('live_updates', [])):
         snap = item.get('snapshot')
         if snap:

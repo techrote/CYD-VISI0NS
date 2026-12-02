@@ -405,6 +405,32 @@ def make_continuation_report(cohorts, output):
             'Evidence: [post-medium low-work qualification with 2,400 raw frame samples](physical-qualification-054-post-medium-lowwork/README.md).',
             '',
         ]
+    post_max_recheck = by_name.get('physical-qualification-059-post-max-lowwork')
+    if post_max_recheck:
+        recovery_summary = post_max_recheck['summary']
+        recovery_receipt = post_max_recheck['receipt']
+        recovery_snapshots = recovery_summary.get('snapshots', [])
+        recovery_by_stage = {snap.get('stage'): snap.get('fnv32') for snap in recovery_snapshots}
+        recovery_match = bool(recovery_by_stage.get('before') and recovery_by_stage.get('before') == recovery_by_stage.get('after'))
+        recovery_heap_ok = all(config['heap_integrity_all'] for config in post_max_recheck['configs'])
+        recovery_min = min(config['p95_min_us'] for config in post_max_recheck['configs'])
+        recovery_max = max(config['p95_max_us'] for config in post_max_recheck['configs'])
+        recovery_runs = post_max_recheck['repeated_runs']
+        recovery_target = int(recovery_receipt.get('target_fps', 24))
+        recovery_pass = all(row['target_pass_p95'] for row in recovery_summary.get('results', []))
+        lines += [
+            '## Post-maximum low-work recovery check',
+            '',
+            f"After the five-minute 8×4 maximum-compute soak and repeated live transitions, the 1×1 workload was repeated {recovery_runs} × 120 frames at {recovery_target} fps.",
+            '',
+            '| Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Result |',
+            '| ---: | ---: | :---: | --- | :---: |',
+            f"| {recovery_runs} × 120 | {recovery_min / 1000:.3f}–{recovery_max / 1000:.3f} ms | {'pass' if recovery_heap_ok else 'fail'} | {recovery_by_stage.get('before', 'missing')} / {recovery_by_stage.get('after', 'missing')} ({'match' if recovery_match else 'different'}) | {'PASS' if recovery_pass else 'MISS'} at {recovery_target} fps |",
+            '',
+            'The repeated low-work result returned to the earlier 38.503–38.505 ms p95 envelope and matching tick-17 GRAM hash, with intact heap checks after the sustained maximum workload.',
+            'Evidence: [post-maximum low-work qualification with 2,400 raw frame samples](physical-qualification-059-post-max-lowwork/README.md).',
+            '',
+        ]
     max_soak = by_name.get('physical-qualification-056-maxwork-5min-soak')
     if max_soak:
         max_summary = max_soak['summary']
@@ -523,6 +549,41 @@ def make_continuation_report(cohorts, output):
                 lines += [
                     '',
                     f"The longest measured `PFX SET` round trip was {float(slow_item['set_round_trip_ms']):.3f} ms when the preceding workload was 8×4. This is close to that tuple's approximately 312 ms frame-service time and is consistent with the serial parser servicing commands between completed render iterations; the host round trip also includes UART/USB and scheduling overhead.",
+                ]
+        transition = next(((live_path, live) for live_path, live in live_runs
+                           if 'live-transition-repeat' in live_path.parent.name), None)
+        grid = by_name.get('physical-qualification-022-full-grid')
+        if transition and grid:
+            transition_path, transition_live = transition
+            grouped = {}
+            for item in transition_live.get('updates', []):
+                prior_values = item.get('before', {}).get('values', {})
+                workload = (int(prior_values.get('layers', 0)), int(prior_values.get('detail', 0)))
+                if workload[0] and workload[1] and item.get('set_round_trip_ms') is not None:
+                    grouped.setdefault(workload, []).append(float(item['set_round_trip_ms']))
+            frame_p95 = {(int(row['layers']), int(row['detail'])): int(row['p95_max_us'])
+                         for row in grid['configs']}
+            if grouped:
+                lines += [
+                    '',
+                    '### PFX SET round-trip time by previous compute workload',
+                    '',
+                    '| Prior layers×detail | Samples | SET RTT min/median/max (ms) | Renderer p95 (ms) | RTT median minus p95 (ms) |',
+                    '| ---: | ---: | ---: | ---: | ---: |',
+                ]
+                for workload, values in sorted(grouped.items()):
+                    ordered = sorted(values)
+                    median = ordered[len(ordered) // 2]
+                    reference_us = frame_p95.get(workload)
+                    reference_ms = reference_us / 1000 if reference_us is not None else None
+                    delta = median - reference_ms if reference_ms is not None else None
+                    reference_text = f'{reference_ms:.3f}' if reference_ms is not None else '—'
+                    delta_text = f'{delta:+.3f}' if delta is not None else '—'
+                    lines.append(f"| {workload[0]}×{workload[1]} | {len(ordered)} | {ordered[0]:.3f}/{median:.3f}/{ordered[-1]:.3f} | {reference_text} | {delta_text} |")
+                lines += [
+                    '',
+                    'Across these five repeated transition cycles, SET round-trip time tracks the preceding frame-service cost closely. The roughly 2.8–2.9 ms excess over isolated frame p95 is consistent with a fixed command/UART/USB and host scheduling cost in addition to waiting for render completion; the host measurement cannot isolate each component.',
+                    f"Evidence: [repeated live-transition cohort]({transition_path.parent.name}/README.md).",
                 ]
         lines.append('')
     lines += [

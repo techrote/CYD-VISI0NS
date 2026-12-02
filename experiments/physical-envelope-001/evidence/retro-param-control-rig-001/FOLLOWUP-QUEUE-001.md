@@ -35,6 +35,21 @@ sending `STOP` or changing parameters. COM16 and COM27 remain untouched.
   8×1 → 1×1 without reset or becoming inactive. Under 8×4, a `PFX SET` round
   trip took 315 ms and the next one-second settle advanced four frames. The
   final fixed-tick frame returned to the same `039d08e5` low-work image.
+- **Maximum-compute stability:** 8×4 ran live for 300 seconds, then completed
+  five 120-frame repeats. p95 stayed 312.222–312.223 ms, heap checks passed,
+  the paired GRAM reads matched `9bdf1c5f`, and no reset or serial error occurred.
+  The 16 fps target miss is expected for this 3.2 fps stress tuple.
+- **Repeated live transitions:** five cycles of 1×1→1×4→8×1→8×4 stayed active
+  through all 20 changes. One-second ticks advanced 4–27 frames; `PFX SET` RTT
+  medians ranged from 41.426 ms at 1×1 to 315.037 ms after 8×4. Returning to
+  the max tuple reproduced `9bdf1c5f`.
+- **Return to medium live:** 8×4→2×4→2×1 remained active after each of the three
+  ordered updates; the tick advanced 6–11 frames over the settles. The final
+  2×1 medium frame reproduced `f860b1b5`, and PFX was left running.
+- **Post-maximum recovery:** after the five-minute 8×4 soak and repeated live
+  transitions, 1×1 again passed all 20 × 120-frame repeats at 24 fps. p95 was
+  38.503–38.505 ms, heap checks remained intact, and paired LCD GRAM reads
+  matched `039d08e5`.
 - **Capture tooling:** `retro_param_sweep.py --snapshot-before` preserves a
   separately named native GRAM readback before preview/benchmark; combine it
   with `--snapshot` for a before/after pair. The firmware image is unchanged.
@@ -46,34 +61,36 @@ sending `STOP` or changing parameters. COM16 and COM27 remain untouched.
 
 Evidence and raw UART data are in `PHYSICAL-QUALIFICATION-001.md`,
 `PHYSICAL-QUALIFICATION-002-PIPELINE-AND-BLENDS.md`, and cohort directories
-039–055. The report generator regenerates aggregate tables and CSVs:
+039–059. The report generator regenerates aggregate tables and CSVs:
 
 ```powershell
 python experiments/physical-envelope-001/tools/retro_param_report.py
 python -m unittest discover -s experiments/physical-envelope-001/tools -p test_retro_param_sweep.py -v
 ```
 
-## Next: sustained maximum-compute workload
+## Next: repeat medium stability qualification
 
-The next cohort holds PFX at 8×4 for five minutes, then runs five 120-frame
-repeats with paired GRAM snapshots. This workload cannot meet 16 fps; the cohort
-deliberately stresses heap, serial control and LCD readback integrity at the
-maximum algorithmic load. CPU and SPI clocks stay at their qualified defaults.
+Repeat the ten-minute 2×1 medium live soak and its 20 × 120-frame qualification
+after the completed maximum-compute and post-maximum low-work return. This checks
+whether the very stable 49.147 ms result persists across a separate all-day run
+and whether the before/after LCD GRAM image stays deterministic.
 
 ```powershell
 $fw = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001/firmware-o3.bin'
 $out = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001'
 python experiments/physical-envelope-001/tools/retro_param_sweep.py `
-  --firmware $fw --profile O3 --output "$out/physical-qualification-056-maxwork-5min-soak" `
-  --target-fps 16 --set phase=0 --set speed=4 --set hue=128 --set scale_q8=512 `
-  --set layers=8 --set blend=1 --set detail=4 --frames 120 --repetitions 5 `
-  --transfer stream --rows 16 --pipe 1 --snapshot-before --snapshot `
-  --preview-seconds 300 --leave-live
+  --firmware $fw --profile O3 --output "$out/physical-qualification-060-medium-10min-repeat" `
+  --target-fps 18 --set phase=0 --set speed=8 --set hue=128 --set scale_q8=512 `
+  --set layers=2 --set blend=1 --set detail=1 --frames 120 --repetitions 20 `
+  --preview-seconds 600 `
+  --transfer stream --rows 16 --pipe 1 --snapshot-before --snapshot --leave-live
 ```
 
-After this stress run, continue the search for a quality-preserving 26 fps
-tuple. Do not claim that target until p95 is at most 38.461 ms. Any quality
-reduction remains an explicitly separate option.
+If the repeated medium soak remains stable, continue alternating controlled
+parameter changes and known low-work recoveries with sustained medium and
+maximum-compute runs. Continue the search for a quality-preserving 26 fps tuple
+only when firmware changes are practical. Do not claim that target until p95 is
+at most 38.461 ms. Any quality reduction remains explicitly separate.
 
 ## Current binding and safe operating limits
 

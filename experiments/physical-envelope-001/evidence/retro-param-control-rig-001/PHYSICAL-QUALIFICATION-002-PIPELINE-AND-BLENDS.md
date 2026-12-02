@@ -113,6 +113,38 @@ The 2×1 medium tuple remained live for 600 seconds before 20 × 120-frame PFX B
 The matched fixed-tick GRAM hash and unchanged p95 versus the earlier 120-second medium soaks show no measurable timing drift across this ten-minute run. The readback is from LCD controller GRAM, not an optical camera capture.
 Evidence: [10-minute medium-load soak with 2,400 raw frame samples and paired native GRAM readbacks](physical-qualification-052-medium-10min-soak/README.md).
 
+## Post-medium low-work recovery check
+
+After the ten-minute medium soak and live-control sequence, the 1×1 workload was repeated 20 × 120 frames at 24 fps.
+
+| Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Result |
+| ---: | ---: | :---: | --- | :---: |
+| 20 × 120 | 38.503–38.505 ms | pass | 039d08e5 / 039d08e5 (match) | PASS at 24 fps |
+
+This matches the earlier 1×1 p95 envelope and fixed-tick image hash, with no detectable performance or heap recovery penalty after medium compute.
+Evidence: [post-medium low-work qualification with 2,400 raw frame samples](physical-qualification-054-post-medium-lowwork/README.md).
+
+## Post-maximum low-work recovery check
+
+After the five-minute 8×4 maximum-compute soak and repeated live transitions, the 1×1 workload was repeated 20 × 120 frames at 24 fps.
+
+| Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Result |
+| ---: | ---: | :---: | --- | :---: |
+| 20 × 120 | 38.503–38.505 ms | pass | 039d08e5 / 039d08e5 (match) | PASS at 24 fps |
+
+The repeated low-work result returned to the earlier 38.503–38.505 ms p95 envelope and matching tick-17 GRAM hash, with intact heap checks after the sustained maximum workload.
+Evidence: [post-maximum low-work qualification with 2,400 raw frame samples](physical-qualification-059-post-max-lowwork/README.md).
+
+## Five-minute maximum-compute stability cohort
+
+The 8×4 tuple remained live for 300 seconds before 5 × 120-frame repeats. This stress run is expected to miss 16 fps; its purpose is to qualify sustained maximum compute, heap integrity, serial capture and LCD readback stability.
+
+| Live preview | Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Target |
+| ---: | ---: | ---: | :---: | --- | :---: |
+| 300 s | 5 × 120 | 312.222–312.223 ms | pass | 9bdf1c5f / 9bdf1c5f (match) | expected miss at 16 fps |
+
+Evidence: [five-minute maximum-compute soak with raw repeated samples and paired GRAM captures](physical-qualification-056-maxwork-5min-soak/README.md).
+
 ## Animation cadence, phase and saturated modulation
 
 Speed and phase change the animation state but do not change the field iteration count. Their timing stayed flat at both 4×2 and 2×2. Hue and scale were then checked at the compute-heavy 8×2 tuple to see whether palette/spatial controls remain flat under saturation.
@@ -158,13 +190,29 @@ The serial control path was exercised without stopping PFX during parameter writ
 
 | Cohort | Live changes | Controls | Active after every update | Tick delta | SET RTT (ms) | Final tuple returned | Final GRAM FNV |
 | --- | ---: | --- | :---: | ---: | ---: | :---: | --- |
-
 | physical-qualification-053-live-controls | 18 | blend, detail, hue, layers, phase, scale_q8, speed | yes | 5–11 per 0.5 s | not measured | yes | `f860b1b5` |
 | physical-qualification-055-live-load-controls | 4 | detail, layers | yes | 4–27 per 1 s | 41.34–314.99 | yes | `039d08e5` |
+| physical-qualification-057-live-transition-repeat | 20 | detail, layers | yes | 4–27 per 1 s | 40.97–315.06 | yes | `9bdf1c5f` |
+| physical-qualification-058-return-medium-live | 3 | detail, layers, speed | yes | 6–11 per 0.5 s | 51.96–315.01 | no | `f860b1b5` |
+
 Evidence: [physical-qualification-053-live-controls](physical-qualification-053-live-controls/README.md), with ordered acknowledgments, statuses, timing and GRAM evidence.
 Evidence: [physical-qualification-055-live-load-controls](physical-qualification-055-live-load-controls/README.md), with ordered acknowledgments, statuses, timing and GRAM evidence.
+Evidence: [physical-qualification-057-live-transition-repeat](physical-qualification-057-live-transition-repeat/README.md), with ordered acknowledgments, statuses, timing and GRAM evidence.
+Evidence: [physical-qualification-058-return-medium-live](physical-qualification-058-return-medium-live/README.md), with ordered acknowledgments, statuses, timing and GRAM evidence.
 
-The longest measured `PFX SET` round trip was 314.990 ms when the preceding workload was 8×4. This is close to that tuple's approximately 312 ms frame-service time and is consistent with the serial parser servicing commands between completed render iterations; the host round trip also includes UART/USB and scheduling overhead.
+The longest measured `PFX SET` round trip was 315.061 ms when the preceding workload was 8×4. This is close to that tuple's approximately 312 ms frame-service time and is consistent with the serial parser servicing commands between completed render iterations; the host round trip also includes UART/USB and scheduling overhead.
+
+### PFX SET round-trip time by previous compute workload
+
+| Prior layers×detail | Samples | SET RTT min/median/max (ms) | Renderer p95 (ms) | RTT median minus p95 (ms) |
+| ---: | ---: | ---: | ---: | ---: |
+| 1×1 | 5 | 40.972/41.426/41.566 | 38.504 | +2.922 |
+| 1×4 | 5 | 66.432/66.475/66.574 | 63.658 | +2.817 |
+| 8×1 | 5 | 113.541/113.936/114.047 | 111.042 | +2.894 |
+| 8×4 | 5 | 314.872/315.037/315.061 | 312.222 | +2.815 |
+
+Across these five repeated transition cycles, SET round-trip time tracks the preceding frame-service cost closely. The roughly 2.8–2.9 ms excess over isolated frame p95 is consistent with a fixed command/UART/USB and host scheduling cost in addition to waiting for render completion; the host measurement cannot isolate each component.
+Evidence: [repeated live-transition cohort](physical-qualification-057-live-transition-repeat/README.md).
 
 ## Reproducibility and raw evidence
 
