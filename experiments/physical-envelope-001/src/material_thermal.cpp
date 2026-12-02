@@ -1,5 +1,7 @@
 #include "material_thermal.h"
 
+#include <stdlib.h>
+
 namespace vl {
 namespace {
 
@@ -333,20 +335,39 @@ uint16_t firePixelPortrait(int x, int y, uint32_t tick) {
 }
 
 // Colour ramps and the lava crust smoothstep are pure functions of one byte.
-// One shared 256-entry colour table (fire or lava) and one 256-byte crust
-// table are rebuilt from the exact functions when the landscape effect
-// changes, so every pixel is unchanged.
-uint16_t g_colourByHeat[256];
-uint8_t g_crustByPlate[256];
+// One 256-entry colour table (fire or lava) and one 256-byte crust table are
+// rebuilt from the exact functions when the landscape effect changes, so every
+// pixel is unchanged. On the target they share one 768-byte heap allocation
+// made on first use (static DRAM is nearly full); if it fails, pixels call the
+// exact functions directly.
+struct ThermalTables {
+  uint16_t colourByHeat[256];
+  uint8_t crustByPlate[256];
+};
+#if defined(ARDUINO_ARCH_ESP32) && !defined(VLAB_FORCE_NO_LUT)
+ThermalTables* g_tableStorage = nullptr;
+#elif !defined(VLAB_FORCE_NO_LUT)
+ThermalTables g_hostTables;
+ThermalTables* g_tableStorage = &g_hostTables;
+#else
+ThermalTables* g_tableStorage = nullptr;
+#endif
+const ThermalTables* g_tables = nullptr;  // null: evaluate the exact functions
 unsigned g_tableEffect = kThermalFxCount;
 
 void selectThermalTables(unsigned effect) {
-  if (g_tableEffect == effect) return;
-  for (int v = 0; v < 256; ++v) {
-    const uint8_t b = static_cast<uint8_t>(v);
-    g_colourByHeat[v] = effect == 0U ? fireColour(b) : lavaColour(b);
-    g_crustByPlate[v] = smoothByte(117U, 174U, b);
+#if defined(ARDUINO_ARCH_ESP32) && !defined(VLAB_FORCE_NO_LUT)
+  if (!g_tableStorage) g_tableStorage = static_cast<ThermalTables*>(malloc(sizeof(ThermalTables)));
+#endif
+  if (g_tableEffect == effect && (g_tables || !g_tableStorage)) return;
+  if (g_tableStorage) {
+    for (int v = 0; v < 256; ++v) {
+      const uint8_t b = static_cast<uint8_t>(v);
+      g_tableStorage->colourByHeat[v] = effect == 0U ? fireColour(b) : lavaColour(b);
+      g_tableStorage->crustByPlate[v] = smoothByte(117U, 174U, b);
+    }
   }
+  g_tables = g_tableStorage;
   g_tableEffect = effect;
 }
 
@@ -398,7 +419,7 @@ void renderFireRow(uint16_t* out, int x0, int width, int y, uint32_t tick) {
         (emberY == ((ember >> 3) & 3))) {
       h = 255U;
     }
-    out[col] = g_colourByHeat[h];
+    out[col] = g_tables ? g_tables->colourByHeat[h] : fireColour(h);
   }
 }
 
@@ -415,8 +436,10 @@ void renderLavaRow(uint16_t* out, int x0, int width, int y, uint32_t tick) {
     const int distance = plate > 128U ? plate - 128 : 128 - plate;
     const uint8_t seam = clamp8(255 - distance * 9);
     const int heat = 35 + (static_cast<int>(churn) - 128) / 3 + seam * 3 / 4;
-    const uint16_t molten = g_colourByHeat[clamp8(heat)];
-    const uint8_t crust = g_crustByPlate[plate];
+    const uint16_t molten = g_tables ? g_tables->colourByHeat[clamp8(heat)]
+                                     : lavaColour(clamp8(heat));
+    const uint8_t crust = g_tables ? g_tables->crustByPlate[plate]
+                                   : smoothByte(117U, 174U, plate);
     const uint8_t crustMask = static_cast<uint8_t>(
         (static_cast<uint16_t>(crust) * (255U - seam) * 220U) / (255U * 255U));
     const int rough = (static_cast<int>(churn) - 128) / 8;
