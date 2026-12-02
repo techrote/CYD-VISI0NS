@@ -102,6 +102,45 @@ Captures: [scale states](physical-qualification-040-scale-l2d2/README.md), [hue 
 Both repeat soaks include a 120-second live preview, 20 × 120-frame benchmark repeats and LCD GRAM captures immediately before and after the cohort. Matching before/after hashes verify deterministic rendering at the captured tick; they do not establish an optical-panel camera measurement.
 Evidence: [1×1 low-work repeat soak](physical-qualification-045-lowwork-soak-repeat/README.md), [2×1 medium repeat soak](physical-qualification-046-medium-soak-repeat/README.md).
 
+## Animation cadence, phase and saturated modulation
+
+Speed and phase change the animation state but do not change the field iteration count. Their timing stayed flat at both 4×2 and 2×2. Hue and scale were then checked at the compute-heavy 8×2 tuple to see whether palette/spatial controls remain flat under saturation.
+
+| Control | Workload | Value | Repeats | Interval p95 range (ms) | Distinct repeat hashes |
+| --- | --- | ---: | ---: | ---: | ---: |
+| speed | 4×2 | 0 | 5 | 109.755–109.755 | 1 |
+| speed | 4×2 | 2 | 5 | 109.755–109.755 | 1 |
+| speed | 4×2 | 4 | 5 | 109.755–109.755 | 1 |
+| speed | 4×2 | 6 | 5 | 109.755–109.755 | 1 |
+| speed | 4×2 | 8 | 5 | 109.755–109.755 | 1 |
+| phase | 2×2 | 0 | 3 | 69.136–69.136 | 1 |
+| phase | 2×2 | 21845 | 3 | 69.136–69.136 | 1 |
+| phase | 2×2 | 43690 | 3 | 69.136–69.136 | 1 |
+| phase | 2×2 | 65535 | 3 | 69.136–69.136 | 1 |
+| hue | 8×2 | 0 | 3 | 190.994–190.994 | 1 |
+| hue | 8×2 | 127 | 3 | 190.994–190.994 | 1 |
+| hue | 8×2 | 254 | 3 | 190.994–190.994 | 1 |
+| scale_q8 | 8×2 | 64 | 3 | 190.993–190.994 | 1 |
+| scale_q8 | 8×2 | 544 | 3 | 190.994–190.994 | 1 |
+| scale_q8 | 8×2 | 1024 | 3 | 190.994–190.994 | 1 |
+
+At 4×2 every speed from 0 through 8 remains at 109.755 ms p95; at 2×2 all four phase offsets remain at 69.136 ms. At 8×2, all tested hue values (0, 127, 254) and spatial scales (64, 544, 1024) remain at 190.994 ms. Each setting changes the rendered hash, while repeats for one setting remain deterministic.
+Captures and raw samples: [speed](physical-qualification-047-speed-l4d2/README.md), [phase](physical-qualification-048-phase-l2d2/README.md), [8×2 hue](physical-qualification-049-hue-l8d2/README.md), [8×2 scale](physical-qualification-050-scale-l8d2/README.md).
+
+## Minimum-load blend comparison
+
+All four operators were repeated five times at 1×1 and each state received a native GRAM capture. Every operator passes 24 fps at this minimum workload; product and sign-gated remain the fastest, with distinct output hashes.
+
+| Blend | Repeats | Interval p95 (ms) | 24 fps target | Frame hash |
+| --- | ---: | ---: | :---: | --- |
+| average-sum | 5 | 40.772 | PASS | 25b12809 |
+| product interference | 5 | 38.504 | PASS | 6a0b5b99 |
+| absolute difference | 5 | 40.122 | PASS | ca9c6d15 |
+| sign-gated | 5 | 38.505 | PASS | b890f6b9 |
+
+The repeated minimum-load result confirms a real tradeoff: average-sum and absolute-difference still meet 24 fps, but leave less frame-time margin for application overhead than product or sign-gated blending.
+Evidence: [1×1 blends with four LCD GRAM captures](physical-qualification-051-blend-l1d1/README.md).
+
 ## Reproducibility and raw evidence
 
 Every cohort directory contains the raw `serial-rx.bin`, `events.jsonl`, `results.csv`, `samples.csv`, `receipt.json`, `summary.json`, and native RGB565/PNG/JSON snapshots where applicable. The read-only reconnect identity/status record is in [preflight-com28-20261202-01](preflight-com28-20261202-01/receipt.json).

@@ -348,6 +348,46 @@ def make_continuation_report(cohorts, output):
         'Both repeat soaks include a 120-second live preview, 20 × 120-frame benchmark repeats and LCD GRAM captures immediately before and after the cohort. Matching before/after hashes verify deterministic rendering at the captured tick; they do not establish an optical-panel camera measurement.',
         'Evidence: [1×1 low-work repeat soak](physical-qualification-045-lowwork-soak-repeat/README.md), [2×1 medium repeat soak](physical-qualification-046-medium-soak-repeat/README.md).',
         '',
+        '## Animation cadence, phase and saturated modulation',
+        '',
+        'Speed and phase change the animation state but do not change the field iteration count. Their timing stayed flat at both 4×2 and 2×2. Hue and scale were then checked at the compute-heavy 8×2 tuple to see whether palette/spatial controls remain flat under saturation.',
+        '',
+        '| Control | Workload | Value | Repeats | Interval p95 range (ms) | Distinct repeat hashes |',
+        '| --- | --- | ---: | ---: | ---: | ---: |',
+    ]
+    for control, workload, cohort_name in (
+            ('speed', '4×2', 'physical-qualification-047-speed-l4d2'),
+            ('phase', '2×2', 'physical-qualification-048-phase-l2d2'),
+            ('hue', '8×2', 'physical-qualification-049-hue-l8d2'),
+            ('scale_q8', '8×2', 'physical-qualification-050-scale-l8d2')):
+        cohort = by_name.get(cohort_name)
+        if not cohort:
+            continue
+        for config in sorted(cohort['configs'], key=lambda row: int(row[control])):
+            lines.append(f"| {control} | {workload} | {int(config[control])} | {config['repeats']} | {int(config['p95_min_us']) / 1000:.3f}–{int(config['p95_max_us']) / 1000:.3f} | {config['frame_hashes']} |")
+    lines += [
+        '',
+        'At 4×2 every speed from 0 through 8 remains at 109.755 ms p95; at 2×2 all four phase offsets remain at 69.136 ms. At 8×2, all tested hue values (0, 127, 254) and spatial scales (64, 544, 1024) remain at 190.994 ms. Each setting changes the rendered hash, while repeats for one setting remain deterministic.',
+        'Captures and raw samples: [speed](physical-qualification-047-speed-l4d2/README.md), [phase](physical-qualification-048-phase-l2d2/README.md), [8×2 hue](physical-qualification-049-hue-l8d2/README.md), [8×2 scale](physical-qualification-050-scale-l8d2/README.md).',
+        '',
+        '## Minimum-load blend comparison',
+        '',
+        'All four operators were repeated five times at 1×1 and each state received a native GRAM capture. Every operator passes 24 fps at this minimum workload; product and sign-gated remain the fastest, with distinct output hashes.',
+        '',
+        '| Blend | Repeats | Interval p95 (ms) | 24 fps target | Frame hash |',
+        '| --- | ---: | ---: | :---: | --- |',
+    ]
+    low_blend = by_name.get('physical-qualification-051-blend-l1d1')
+    if low_blend:
+        for config in sorted(low_blend['configs'], key=lambda row: int(row['blend'])):
+            hashes = {row['frame_hash'] for row in low_blend['summary'].get('results', [])
+                      if int(row['blend']) == int(config['blend'])}
+            lines.append(f"| {blend_labels.get(int(config['blend']), config['blend'])} | {config['repeats']} | {int(config['p95_max_us']) / 1000:.3f} | {'PASS' if config['pass_24fps'] else 'MISS'} | {next(iter(hashes)) if len(hashes) == 1 else 'unstable'} |")
+    lines += [
+        '',
+        'The repeated minimum-load result confirms a real tradeoff: average-sum and absolute-difference still meet 24 fps, but leave less frame-time margin for application overhead than product or sign-gated blending.',
+        'Evidence: [1×1 blends with four LCD GRAM captures](physical-qualification-051-blend-l1d1/README.md).',
+        '',
         '## Reproducibility and raw evidence',
         '',
         'Every cohort directory contains the raw `serial-rx.bin`, `events.jsonl`, `results.csv`, `samples.csv`, `receipt.json`, `summary.json`, and native RGB565/PNG/JSON snapshots where applicable. The read-only reconnect identity/status record is in [preflight-com28-20261202-01](preflight-com28-20261202-01/receipt.json).',
