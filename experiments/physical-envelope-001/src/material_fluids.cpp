@@ -50,7 +50,7 @@ uint16_t valueNoise(NoiseCache& cache, int x, int y) {
   const int iy = floorQ12(y);
   const int fx = smoothQ8((x - ix * 4096) >> 4);
   const int fy = smoothQ8((y - iy * 4096) >> 4);
-  noiseCorners(cache, ix, iy, hashCorner);
+  noiseCorners(cache, ix, iy, [](int hx, int hy) { return hashCorner(hx, hy); });
   return static_cast<uint16_t>(lerpQ8(lerpQ8(cache.a, cache.b, fx),
                                      lerpQ8(cache.c, cache.d, fx), fy));
 }
@@ -255,6 +255,24 @@ void renderFluidFx(uint16_t* dst, int x0, int y0, int width, int rows,
       x0 > kFluidFxWidth || y0 > kFluidFxHeight ||
       width > kFluidFxWidth - x0 || rows > kFluidFxHeight - y0) return;
   prepareFluidFx(tick, effect);
+  if (effect == 2U) {
+    // Mercury has its own loop so its deferred pin hash does not change how
+    // the shared acid/water loop below is compiled.
+    for (int y = 0; y < rows; ++y) {
+      const int sy = y0 + y;
+      const int gy = sy / kStep;
+      const int fy = sy % kStep;
+      uint16_t* out = dst + static_cast<size_t>(y) * width;
+      for (int x = 0; x < width; ++x) {
+        const int sx = x0 + x;
+        const int gx = sx / kStep;
+        const int fx = sx % kStep;
+        out[x] = renderMercury(sx, sy, sample(fieldA, gx, gy, fx, fy),
+                               sample(fieldB, gx, gy, fx, fy), tick);
+      }
+    }
+    return;
+  }
   for (int y = 0; y < rows; ++y) {
     const int sy = y0 + y;
     const int gy = sy / kStep;
@@ -278,8 +296,7 @@ void renderFluidFx(uint16_t* dst, int x0, int y0, int width, int rows,
         }
         pixel = renderAcid(sx, sy, a, b, acidEddy);
       }
-      else if (effect == 1U) pixel = renderWater(sx, sy, a, b, tick);
-      else pixel = renderMercury(sx, sy, a, b, tick);
+      else pixel = renderWater(sx, sy, a, b, tick);
       dst[static_cast<size_t>(y) * width + x] = pixel;
     }
   }

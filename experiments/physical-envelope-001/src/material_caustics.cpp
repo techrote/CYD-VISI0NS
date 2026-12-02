@@ -70,7 +70,7 @@ uint8_t valueNoise(NoiseCache& cache, int32_t xQ8, int32_t yQ8) {
   const int32_t cellY = floorQ8(yQ8);
   const uint8_t blendX = smoothQ8(static_cast<uint8_t>(xQ8 - cellX * 256));
   const uint8_t blendY = smoothQ8(static_cast<uint8_t>(yQ8 - cellY * 256));
-  noiseCorners(cache, cellX, cellY, hashCell);
+  noiseCorners(cache, cellX, cellY, [](int32_t hx, int32_t hy) { return hashCell(hx, hy); });
   const uint8_t top = mix8(cache.a, cache.b, blendX);
   const uint8_t bottom = mix8(cache.c, cache.d, blendX);
   return mix8(top, bottom, blendY);
