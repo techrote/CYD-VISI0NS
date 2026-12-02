@@ -91,5 +91,20 @@ the rig with `VLAB_RETRO_PFX`.
 
 The host checker compares deterministic output, motion, palette diversity,
 full-frame output against 4/8/16-row tiling, and an offset edge tile across
-representative parameter tuples. The rig requires physical qualification
-before its timing budget or visual defaults are treated as established.
+representative parameter tuples. Physical timing and visual results are
+recorded by the board qualification below.
+
+## Physical qualification
+
+The O3 image is installed on the verified mission CYD at COM28. The physical
+UART control path, live parameter mutation, invalid-range rejection, native
+LCD GRAM readback, heap probe, transfer modes and the 1–8 layer × 1–4 detail
+performance matrix have been exercised. A 120-second live preview plus
+20 × 120-frame repeats passed at 24 fps for 1×1 and at 18 fps for 2×1.
+
+The full measurements, exact p95 table, transport/blend comparisons, raw
+serial evidence, LCD snapshots, and a reproducible aggregation script are in
+[`evidence/retro-param-control-rig-001/PHYSICAL-QUALIFICATION-001.md`](evidence/retro-param-control-rig-001/PHYSICAL-QUALIFICATION-001.md).
+Only the 1-layer/1-harmonic tuple reaches 24 fps; the minimum-work setting
+misses 26 fps by 43 µs. The extended campaign remains active for further
+optimization and qualification work.
