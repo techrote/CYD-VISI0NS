@@ -16,6 +16,9 @@
 #include <strings.h>
 
 #include "retro_showcase_dispatch.h"
+#if defined(VLAB_RETRO_PFX)
+#include "retro_param_lab.h"
+#endif
 
 namespace {
 constexpr int kWidth = 320;
@@ -28,6 +31,9 @@ constexpr uint32_t kWriteHz = 40000000;
 constexpr uint32_t kReadHz = 4000000;
 constexpr size_t kTilePixels = static_cast<size_t>(kWidth) * kTileRows;
 constexpr size_t kMaxTilePixels = static_cast<size_t>(kWidth) * kMaxTileRows;
+#if defined(VLAB_RETRO_PFX)
+constexpr unsigned kPfxScene = UINT32_MAX;
+#endif
 
 class CydDisplay final : public lgfx::LGFX_Device {
     lgfx::Bus_SPI bus_;
@@ -90,6 +96,9 @@ const char *transferName(Transfer mode) {
     return mode == Transfer::Legacy ? "legacy" : (mode == Transfer::Direct ? "direct" : "stream");
 }
 size_t g_line_length = 0;
+#if defined(VLAB_RETRO_PFX)
+vl::RetroParamLabParams g_pfx_params = vl::retroParamLabDefaults();
+#endif
 
 #ifdef VLAB_OPT_O3
 constexpr const char *kOptimization = "O3";
@@ -124,6 +133,18 @@ void releaseTiles() {
     g_tile_count = 0;
 }
 
+bool renderTile(uint16_t *tile, int x, int y, int w, int h, uint32_t tick,
+                unsigned scene) {
+#if defined(VLAB_RETRO_PFX)
+    if (scene == kPfxScene) {
+        vl::renderRetroParamLab(tile, x, y, w, h, tick, g_pfx_params);
+        return true;
+    }
+#endif
+    vl::renderRetroShowcase(tile, x, y, w, h, tick, scene);
+    return true;
+}
+
 // Byte-swap one tile in place (rgb565 -> panel swap565). Equivalent to the
 // conversion LovyanGFX applies when swap bytes is enabled. Tiles are 32-bit
 // aligned heap buffers holding an even number of pixels.
@@ -152,7 +173,7 @@ bool renderDisplayedFrameLegacy(unsigned scene, uint32_t tick) {
     bool pending = false;
     for (int y = 0; y < kHeight; y += g_rows) {
         const uint8_t index = static_cast<uint8_t>((y / g_rows) & 1);
-        vl::renderRetroShowcase(g_tiles[index], 0, y, kWidth, g_rows, tick, scene);
+        if (!renderTile(g_tiles[index], 0, y, kWidth, g_rows, tick, scene)) return false;
         if (pending) lcd.waitDMA();
         lcd.pushImageDMA(0, y, kWidth, g_rows, g_tiles[index]);
         pending = true;
@@ -171,7 +192,7 @@ bool renderDisplayedFrameFast(unsigned scene, uint32_t tick) {
     }
     for (int y = 0; y < kHeight; y += g_rows) {
         uint16_t *tile = g_tiles[g_next_buffer];
-        vl::renderRetroShowcase(tile, 0, y, kWidth, g_rows, tick, scene);
+        if (!renderTile(tile, 0, y, kWidth, g_rows, tick, scene)) return false;
         swapTileBytes(tile, pixels);
         if (g_dma_in_flight) lcd.waitDMA();
         const auto *raw = reinterpret_cast<const lgfx::swap565_t *>(tile);
@@ -189,7 +210,12 @@ bool renderDisplayedFrameFast(unsigned scene, uint32_t tick) {
 }
 
 bool renderDisplayedFrame(unsigned scene, uint32_t tick) {
-    if (scene >= vl::kRetroShowcaseCount || g_tile_count != 2) return false;
+#if defined(VLAB_RETRO_PFX)
+    const bool pfx_scene = scene == kPfxScene;
+#else
+    const bool pfx_scene = false;
+#endif
+    if ((!pfx_scene && scene >= vl::kRetroShowcaseCount) || g_tile_count != 2) return false;
     if (g_transfer == Transfer::Legacy) return renderDisplayedFrameLegacy(scene, tick);
     return renderDisplayedFrameFast(scene, tick);
 }
@@ -273,6 +299,91 @@ uint32_t percentile(const uint32_t *values, size_t count, unsigned pct) {
     return sorted[rank ? rank - 1U : 0U];
 }
 
+#if defined(VLAB_RETRO_PFX)
+void printPfxTupleFields() {
+    Serial.printf("phase=%u,speed=%u,hue=%u,scale_q8=%u,layers=%u,blend=%u,detail=%u,tuple=%08lx",
+                  static_cast<unsigned>(g_pfx_params.phase),
+                  static_cast<unsigned>(g_pfx_params.speed),
+                  static_cast<unsigned>(g_pfx_params.hue),
+                  static_cast<unsigned>(g_pfx_params.scale_q8),
+                  static_cast<unsigned>(g_pfx_params.layers),
+                  static_cast<unsigned>(g_pfx_params.blend),
+                  static_cast<unsigned>(g_pfx_params.detail),
+                  static_cast<unsigned long>(vl::retroParamLabTupleHash(g_pfx_params)));
+}
+
+uint32_t hashPfxFrame(uint32_t tick) {
+    uint32_t hash = 2166136261U;
+    for (int y = 0; y < kHeight; y += kMaxTileRows) {
+        renderTile(g_tiles[0], 0, y, kWidth, kMaxTileRows, tick, kPfxScene);
+        for (size_t i = 0; i < kMaxTilePixels; ++i) {
+            const uint16_t pixel = g_tiles[0][i];
+            hash = (hash ^ static_cast<uint8_t>(pixel)) * 16777619U;
+            hash = (hash ^ static_cast<uint8_t>(pixel >> 8)) * 16777619U;
+        }
+    }
+    return hash;
+}
+
+void runPfxBench(unsigned samples) {
+    if (g_tile_count != 2 || samples < 3 || samples > kSamples * kRepetitions) {
+        Serial.println("ERROR,PFX_BENCH,frames_range=3..120");
+        Serial.println("END,PFX");
+        return;
+    }
+    g_live = false;
+    g_gallery = false;
+    uint32_t render_us[kSamples * kRepetitions];
+    uint32_t interval_us[kSamples * kRepetitions];
+    uint32_t frame = 0;
+    flushPipeline();
+    for (unsigned warm = 0; warm < 3; ++warm)
+        renderDisplayedFrame(kPfxScene, frame++);
+    int64_t previous_done = esp_timer_get_time();
+    for (unsigned sample = 0; sample < samples; ++sample) {
+        const int64_t begin = esp_timer_get_time();
+        renderDisplayedFrame(kPfxScene, frame++);
+        const int64_t rendered = esp_timer_get_time();
+        render_us[sample] = static_cast<uint32_t>(rendered - begin);
+        yield();
+        const int64_t done = esp_timer_get_time();
+        interval_us[sample] = static_cast<uint32_t>(done - previous_done);
+        previous_done = done;
+    }
+    flushPipeline();
+    const uint32_t frame_tick = samples + 2U;
+    const uint32_t frame_hash = hashPfxFrame(frame_tick);
+    const uint32_t tuple_hash = vl::retroParamLabTupleHash(g_pfx_params);
+    for (unsigned sample = 0; sample < samples; ++sample)
+        Serial.printf("PFX_SAMPLE,index=%u,render_us=%lu,interval_us=%lu,tuple=%08lx\n",
+                      sample, static_cast<unsigned long>(render_us[sample]),
+                      static_cast<unsigned long>(interval_us[sample]),
+                      static_cast<unsigned long>(tuple_hash));
+    const uint32_t render_p50 = percentile(render_us, samples, 50);
+    const uint32_t render_p95 = percentile(render_us, samples, 95);
+    const uint32_t interval_p50 = percentile(interval_us, samples, 50);
+    const uint32_t interval_p95 = percentile(interval_us, samples, 95);
+    const uint32_t heap_free = heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    const uint32_t heap_largest = heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    const uint32_t heap_min_free = heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    const unsigned heap_integrity = heap_caps_check_integrity_all(false) ? 1U : 0U;
+    Serial.printf("PFX_BENCH,frames=%u,warmups=3,render_p50_us=%lu,render_p95_us=%lu,interval_p50_us=%lu,interval_p95_us=%lu,fps_p95_x100=%lu,frame_tick=%lu,frame_hash=%08lx,heap_free=%lu,heap_largest=%lu,heap_min_free=%lu,heap_integrity=%u,",
+                  samples, static_cast<unsigned long>(render_p50),
+                  static_cast<unsigned long>(render_p95),
+                  static_cast<unsigned long>(interval_p50),
+                  static_cast<unsigned long>(interval_p95),
+                  interval_p95 ? static_cast<unsigned long>(100000000ULL / interval_p95) : 0UL,
+                  static_cast<unsigned long>(frame_tick),
+                  static_cast<unsigned long>(frame_hash),
+                  static_cast<unsigned long>(heap_free),
+                  static_cast<unsigned long>(heap_largest),
+                  static_cast<unsigned long>(heap_min_free), heap_integrity);
+    printPfxTupleFields();
+    Serial.println();
+    Serial.println("END,PFX");
+}
+#endif
+
 void benchGroup(unsigned first_scene, unsigned scene_count) {
     const auto *first_info = vl::retroShowcaseInfo(first_scene);
     const uint8_t target = first_info ? first_info->target_fps : 0;
@@ -346,7 +457,14 @@ void runSnapshot(char *args) {
     while (*args && *args != ' ' && *args != '\t') ++args;
     if (*args) *args++ = '\0';
     unsigned scene = 0;
+#if defined(VLAB_RETRO_PFX)
+    const bool pfx_scene = strcasecmp(token, "pfx") == 0;
+    if (pfx_scene) scene = kPfxScene;
+    else if (!parseSceneToken(token, &scene)) { Serial.println("ERROR,SNAP,unknown_scene"); return; }
+#else
+    const bool pfx_scene = false;
     if (!parseSceneToken(token, &scene)) { Serial.println("ERROR,SNAP,unknown_scene"); return; }
+#endif
     while (*args == ' ' || *args == '\t') ++args;
     uint32_t tick = 17;
     if (*args) {
@@ -358,9 +476,16 @@ void runSnapshot(char *args) {
     g_live = false;
     renderDisplayedFrame(scene, tick);
     flushPipeline();
-    const auto *info = vl::retroShowcaseInfo(scene);
-    Serial.printf("BEGIN,SNAP,scene=%s,frame=%lu,width=320,height=240,orientation=landscape,rotation=5,format=rgb565,source=lcd-gram\n",
-                  info->name, static_cast<unsigned long>(tick));
+    if (pfx_scene) {
+        Serial.printf("BEGIN,SNAP,scene=pfx,frame=%lu,width=320,height=240,orientation=landscape,rotation=5,format=rgb565,source=lcd-gram,",
+                      static_cast<unsigned long>(tick));
+        printPfxTupleFields();
+        Serial.println();
+    } else {
+        const auto *info = vl::retroShowcaseInfo(scene);
+        Serial.printf("BEGIN,SNAP,scene=%s,frame=%lu,width=320,height=240,orientation=landscape,rotation=5,format=rgb565,source=lcd-gram\n",
+                      info->name, static_cast<unsigned long>(tick));
+    }
     uint32_t hash = 2166136261U;
     char row[kWidth * 4 + 1];
     const char hex[] = "0123456789abcdef";
@@ -382,6 +507,148 @@ void runSnapshot(char *args) {
     Serial.println("END,SNAP");
 }
 
+#if defined(VLAB_RETRO_PFX)
+char *nextPfxToken(char **cursor) {
+    if (!cursor || !*cursor) return nullptr;
+    while (**cursor == ' ' || **cursor == '\t') ++*cursor;
+    if (!**cursor) return nullptr;
+    char *token = *cursor;
+    while (**cursor && **cursor != ' ' && **cursor != '\t') ++*cursor;
+    if (**cursor) *(*cursor)++ = '\0';
+    return token;
+}
+
+bool parsePfxUnsigned(const char *token, unsigned long *value) {
+    if (!token || !*token || !value || *token == '-') return false;
+    char *end = nullptr;
+    const unsigned long parsed = strtoul(token, &end, 10);
+    if (end == token || *end) return false;
+    *value = parsed;
+    return true;
+}
+
+void pfxEnd() { Serial.println("END,PFX"); }
+
+void pfxAck(const char *action) {
+    Serial.printf("OK,PFX_%s,active=%u,tick=%lu,", action,
+                  (g_live && g_live_scene == kPfxScene) ? 1U : 0U,
+                  static_cast<unsigned long>(g_live_tick));
+    printPfxTupleFields();
+    Serial.println();
+}
+
+void handlePfxCommand(char *args) {
+    char *cursor = args;
+    char *operation = nextPfxToken(&cursor);
+    if (!operation) {
+        Serial.println("ERROR,PFX,expected=STATUS|SET|START|STOP|BENCH");
+        pfxEnd();
+        return;
+    }
+    if (strcasecmp(operation, "STATUS") == 0) {
+        if (nextPfxToken(&cursor)) {
+            Serial.println("ERROR,PFX_STATUS,unexpected_argument");
+        } else {
+            Serial.printf("PFX_STATUS,active=%u,tick=%lu,",
+                          (g_live && g_live_scene == kPfxScene) ? 1U : 0U,
+                          static_cast<unsigned long>(g_live_tick));
+            printPfxTupleFields();
+            Serial.println();
+        }
+        pfxEnd();
+        return;
+    }
+    if (strcasecmp(operation, "SET") == 0) {
+        char *name = nextPfxToken(&cursor);
+        char *value_token = nextPfxToken(&cursor);
+        unsigned long value = 0;
+        if (!name || !value_token || nextPfxToken(&cursor) || !parsePfxUnsigned(value_token, &value)) {
+            Serial.println("ERROR,PFX_SET,expected=name,value");
+            pfxEnd();
+            return;
+        }
+        vl::RetroParamLabParams candidate = g_pfx_params;
+        unsigned long min_value = 0, max_value = 0;
+        if (strcasecmp(name, "phase") == 0) {
+            min_value = 0; max_value = 65535;
+            if (value <= max_value) candidate.phase = static_cast<uint16_t>(value);
+        } else if (strcasecmp(name, "speed") == 0) {
+            min_value = 0; max_value = 8;
+            if (value <= max_value) candidate.speed = static_cast<uint8_t>(value);
+        } else if (strcasecmp(name, "hue") == 0) {
+            min_value = 0; max_value = 255;
+            if (value <= max_value) candidate.hue = static_cast<uint8_t>(value);
+        } else if (strcasecmp(name, "scale_q8") == 0) {
+            min_value = 64; max_value = 1024;
+            if (value >= min_value && value <= max_value) candidate.scale_q8 = static_cast<uint16_t>(value);
+        } else if (strcasecmp(name, "layers") == 0) {
+            min_value = 1; max_value = 8;
+            if (value >= min_value && value <= max_value) candidate.layers = static_cast<uint8_t>(value);
+        } else if (strcasecmp(name, "blend") == 0) {
+            min_value = 0; max_value = 3;
+            if (value <= max_value) candidate.blend = static_cast<uint8_t>(value);
+        } else if (strcasecmp(name, "detail") == 0) {
+            min_value = 1; max_value = 4;
+            if (value >= min_value && value <= max_value) candidate.detail = static_cast<uint8_t>(value);
+        } else {
+            Serial.println("ERROR,PFX_SET,unknown_name");
+            pfxEnd();
+            return;
+        }
+        if (value < min_value || value > max_value) {
+            Serial.printf("ERROR,PFX_SET,name=%s,range=%lu..%lu\n", name, min_value, max_value);
+            pfxEnd();
+            return;
+        }
+        g_pfx_params = candidate;  // Commit only after the full command validates.
+        Serial.printf("OK,PFX_SET,name=%s,value=%lu,", name, value);
+        printPfxTupleFields();
+        Serial.println();
+        pfxEnd();
+        return;
+    }
+    if (strcasecmp(operation, "START") == 0) {
+        if (nextPfxToken(&cursor)) {
+            Serial.println("ERROR,PFX_START,unexpected_argument");
+        } else if (g_tile_count != 2) {
+            Serial.println("ERROR,PFX_START,dma_tile_allocation");
+        } else {
+            g_gallery = false;
+            g_live_scene = kPfxScene;
+            g_live_tick = 0;
+            g_live = true;
+            pfxAck("START");
+        }
+        pfxEnd();
+        return;
+    }
+    if (strcasecmp(operation, "STOP") == 0) {
+        if (nextPfxToken(&cursor)) {
+            Serial.println("ERROR,PFX_STOP,unexpected_argument");
+        } else {
+            if (g_live && g_live_scene == kPfxScene) g_live = false;
+            pfxAck("STOP");
+        }
+        pfxEnd();
+        return;
+    }
+    if (strcasecmp(operation, "BENCH") == 0) {
+        char *frames_token = nextPfxToken(&cursor);
+        unsigned long frames = 0;
+        if (!frames_token || nextPfxToken(&cursor) || !parsePfxUnsigned(frames_token, &frames) ||
+            frames < 3 || frames > kSamples * kRepetitions) {
+            Serial.println("ERROR,PFX_BENCH,frames_range=3..120");
+            pfxEnd();
+            return;
+        }
+        runPfxBench(static_cast<unsigned>(frames));
+        return;
+    }
+    Serial.println("ERROR,PFX,expected=STATUS|SET|START|STOP|BENCH");
+    pfxEnd();
+}
+#endif
+
 void handleCommand(char *line) {
     while (*line == ' ' || *line == '\t') ++line;
     if (!*line) return;
@@ -397,6 +664,12 @@ void handleCommand(char *line) {
         return;
     }
     if (strcasecmp(line, "ID") == 0) { printIdentity(); return; }
+#if defined(VLAB_RETRO_PFX)
+    if (strncasecmp(line, "PFX", 3) == 0 && (line[3] == '\0' || line[3] == ' ' || line[3] == '\t')) {
+        handlePfxCommand(line + 3);
+        return;
+    }
+#endif
     if (strncasecmp(line, "XFER", 4) == 0 || strncasecmp(line, "ROWS", 4) == 0 ||
         strncasecmp(line, "PIPE", 4) == 0) {
         const bool xfer = strncasecmp(line, "XFER", 4) == 0;
