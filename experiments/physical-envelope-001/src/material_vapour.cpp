@@ -204,49 +204,6 @@ static uint16_t rgb565(uint8_t r, uint8_t g, uint8_t b) {
     return static_cast<uint16_t>(((r & 0xf8u) << 8) | ((g & 0xfcu) << 3) | (b >> 3));
 }
 
-static uint16_t packSmokePixel(int x, int y, uint8_t mass, uint8_t detail, uint32_t tick) {
-    const uint32_t phase = tick & 0x00ffffffu;
-    const int rise = 240 - y;
-    const int32_t sway = sinQ8(static_cast<uint32_t>(y * 6) + phase * 3u);
-    const int center = 160 + static_cast<int>(sway * (8 + rise * 5 / 80) / 256);
-    const int halfWidth = 11 + rise * 56 / 240;
-    const uint8_t edge = plumeEnvelope(x, center, halfWidth);
-    const uint8_t footFade = smoothstep8(0, 34, static_cast<uint8_t>(rise > 255 ? 255 : rise));
-    const uint8_t env = mul8(edge, footFade);
-
-    const uint8_t combined = static_cast<uint8_t>((static_cast<uint16_t>(mass) * 168u +
-                                                    static_cast<uint16_t>(detail) * 87u) / 255u);
-    uint8_t body = mul8(smoothstep8(102, 177, combined), env);
-    body = static_cast<uint8_t>(body * 198u / 255u);
-    const uint8_t core = mul8(mul8(smoothstep8(176, 228, mass), env), 145);
-    uint8_t rim = static_cast<uint8_t>(smoothstep8(132, 164, mass) *
-                                       (255u - smoothstep8(178, 207, mass)) / 255u);
-    rim = mul8(mul8(rim, smoothstep8(95, 205, detail)), env);
-    rim = static_cast<uint8_t>(rim * 172u / 255u);
-
-    const uint8_t sootY = static_cast<uint8_t>((static_cast<uint32_t>(y) + tick / 3u) % 7u);
-    const uint32_t soot = latticeHash(x / 7, static_cast<int32_t>((static_cast<uint32_t>(y) + tick / 3u) / 7u), 0x5a17u);
-    const int sx = static_cast<int>(x % 7) - static_cast<int>((soot >> 4) % 7u);
-    const int sy = static_cast<int>(sootY) - static_cast<int>((soot >> 12) % 7u);
-    const uint8_t sootDot = ((soot & 255u) < 24u && sx * sx + sy * sy <= 1)
-                                ? mul8(env, smoothstep8(100, 180, combined)) : 0;
-
-    uint8_t r = 5, g = 9, b = 17;
-    r = lerp8(r, 29, body);
-    g = lerp8(g, 36, body);
-    b = lerp8(b, 48, body);
-    r = lerp8(r, 11, core);
-    g = lerp8(g, 15, core);
-    b = lerp8(b, 21, core);
-    r = saturate8(r + static_cast<int32_t>(rim) * 36 / 255);
-    g = saturate8(g + static_cast<int32_t>(rim) * 45 / 255);
-    b = saturate8(b + static_cast<int32_t>(rim) * 56 / 255);
-    r = lerp8(r, 5, sootDot);
-    g = lerp8(g, 6, sootDot);
-    b = lerp8(b, 9, sootDot);
-    return rgb565(r, g, b);
-}
-
 static uint16_t packSmokePortraitPixel(int x, int y, uint8_t mass,
                                        uint8_t detail, uint32_t tick,
                                        bool fullScreen, bool noPan) {
@@ -296,22 +253,6 @@ static uint16_t packSmokePortraitPixel(int x, int y, uint8_t mass,
     return rgb565(r, g, b);
 }
 
-static uint8_t steamEnvelope(int x, int y, uint32_t tick) {
-    const uint32_t phase = tick & 0x00ffffffu;
-    const int rise = 240 - y;
-    const int32_t waveA = sinQ8(static_cast<uint32_t>(y * 4) + phase * 7u);
-    const int32_t waveB = sinQ8(static_cast<uint32_t>(y * 3) + phase * 5u + 487u);
-    const int centerA = 108 + static_cast<int>(waveA * 16 / 256);
-    const int centerB = 213 + static_cast<int>(waveB * 19 / 256);
-    const int widthA = 8 + rise * 20 / 240;
-    const int widthB = 7 + rise * 17 / 240;
-    uint8_t e = plumeEnvelope(x, centerA, widthA);
-    const uint8_t e2 = plumeEnvelope(x, centerB, widthB);
-    if (e2 > e) e = e2;
-    const uint8_t fade = smoothstep8(0, 27, static_cast<uint8_t>(rise > 255 ? 255 : rise));
-    return mul8(e, fade);
-}
-
 static uint8_t steamEnvelopePortrait(int x, int y, uint32_t tick,
                                      bool twoStreams) {
     const uint32_t phase = tick & 0x00ffffffu;
@@ -330,43 +271,6 @@ static uint8_t steamEnvelopePortrait(int x, int y, uint32_t tick,
     const uint8_t fade = smoothstep8(0, 27,
         static_cast<uint8_t>(rise > 255 ? 255 : rise));
     return mul8(envelope, fade);
-}
-
-static uint16_t packSteamPixel(int x, int y, uint8_t mass, uint8_t detail, uint32_t tick) {
-    const uint8_t env = steamEnvelope(x, y, tick);
-    const uint8_t combined = static_cast<uint8_t>((static_cast<uint16_t>(mass) * 145u +
-                                                    static_cast<uint16_t>(detail) * 110u) / 255u);
-    uint8_t body = mul8(smoothstep8(86, 169, combined), env);
-    body = static_cast<uint8_t>(body * 211u / 255u);
-    uint8_t rim = static_cast<uint8_t>(smoothstep8(142, 174, mass) *
-                                       (255u - smoothstep8(183, 218, mass)) / 255u);
-    rim = mul8(mul8(rim, smoothstep8(105, 225, detail)), env);
-    rim = static_cast<uint8_t>(rim * 224u / 255u);
-    const uint8_t heart = mul8(mul8(smoothstep8(193, 237, detail),
-                                    smoothstep8(111, 191, mass)), env);
-
-    const uint32_t driftY = static_cast<uint32_t>(y) + tick / 2u;
-    const uint32_t drop = latticeHash(x / 19, static_cast<int32_t>(driftY / 23u), 0xc07deu);
-    const int dx = static_cast<int>(x % 19u) - static_cast<int>((drop >> 4) % 19u);
-    const int dy = static_cast<int>(driftY % 23u) - static_cast<int>((drop >> 12) % 23u);
-    uint8_t glint = ((drop & 2047u) < 72u && dx * dx + dy * dy <= 1) ? env : 0;
-    const uint8_t twinkle = static_cast<uint8_t>(128 + sinQ8(tick * 31u + (drop >> 21)) / 2);
-    glint = mul8(glint, twinkle);
-
-    uint8_t r = 5, g = 10, b = 21;
-    r = lerp8(r, 103, body);
-    g = lerp8(g, 124, body);
-    b = lerp8(b, 145, body);
-    r = saturate8(r + static_cast<int32_t>(rim) * 57 / 255);
-    g = saturate8(g + static_cast<int32_t>(rim) * 67 / 255);
-    b = saturate8(b + static_cast<int32_t>(rim) * 76 / 255);
-    r = lerp8(r, 221, heart);
-    g = lerp8(g, 235, heart);
-    b = lerp8(b, 246, heart);
-    r = lerp8(r, 242, glint);
-    g = lerp8(g, 252, glint);
-    b = lerp8(b, 255, glint);
-    return rgb565(r, g, b);
 }
 
 static uint16_t packSteamPortraitPixel(int x, int y, uint8_t mass,
@@ -405,6 +309,315 @@ static uint16_t packSteamPortraitPixel(int x, int y, uint8_t mass,
     r = lerp8(r, 221, heart); g = lerp8(g, 235, heart); b = lerp8(b, 246, heart);
     r = lerp8(r, 242, glint); g = lerp8(g, 252, glint); b = lerp8(b, 255, glint);
     return rgb565(r, g, b);
+}
+
+// ---------------------------------------------------------------------------
+// Landscape exact-output fast path.
+//
+// For landscape smoke and steam the envelope `env` is zero outside one (smoke)
+// or two (steam) horizontal plume spans per row. With env == 0 every colour
+// term (body, core, rim, heart, soot, glint) is exactly zero, so the pixel is
+// the constant background colour and the field sample is never observed.
+// The fast path therefore (a) computes only the grid cells that a visible
+// span samples and (b) writes the background colour outside the spans. Inside
+// a span the pixel is evaluated with the same integer expressions as the
+// reference packers, with row-invariant terms and the per-block lattice hash
+// hoisted out of the pixel loop. Output is bit-identical to the reference.
+// ---------------------------------------------------------------------------
+
+struct Span {
+    int lo;  // inclusive, -1 when empty
+    int hi;  // inclusive
+};
+
+const uint16_t kSmokeBackground = 0x0042;  // rgb565(5, 9, 17)
+const uint16_t kSteamBackground = 0x0042;  // rgb565(5, 10, 21)
+static_assert(kSmokeBackground == ((5 & 0xf8u) << 8 | (9 & 0xfcu) << 3 | (17 >> 3)),
+              "smoke background must match the reference packer");
+static_assert(kSteamBackground == ((5 & 0xf8u) << 8 | (10 & 0xfcu) << 3 | (21 >> 3)),
+              "steam background must match the reference packer");
+
+// Pixels x with |x - center| < halfWidth + feather may have a non-zero edge.
+static Span plumeSpan(int center, int halfWidth) {
+    const int reach = halfWidth + 7 - 1;
+    int lo = center - reach;
+    int hi = center + reach;
+    if (lo < 0) lo = 0;
+    if (hi > kWidth - 1) hi = kWidth - 1;
+    if (lo > hi) return Span{-1, -1};
+    return Span{lo, hi};
+}
+
+struct SmokeRow {
+    int center;
+    int halfWidth;
+    uint8_t footFade;
+    Span span;
+};
+
+static SmokeRow smokeRow(int y, uint32_t tick) {
+    const uint32_t phase = tick & 0x00ffffffu;
+    const int rise = 240 - y;
+    const int32_t sway = sinQ8(static_cast<uint32_t>(y * 6) + phase * 3u);
+    SmokeRow row;
+    row.center = 160 + static_cast<int>(sway * (8 + rise * 5 / 80) / 256);
+    row.halfWidth = 11 + rise * 56 / 240;
+    row.footFade = smoothstep8(0, 34, static_cast<uint8_t>(rise > 255 ? 255 : rise));
+    row.span = row.footFade ? plumeSpan(row.center, row.halfWidth) : Span{-1, -1};
+    return row;
+}
+
+struct SteamRow {
+    int centerA, widthA, centerB, widthB;
+    uint8_t fade;
+    Span spans[2];  // disjoint, ordered by x; unused entries have lo == -1
+};
+
+static SteamRow steamRow(int y, uint32_t tick) {
+    const uint32_t phase = tick & 0x00ffffffu;
+    const int rise = 240 - y;
+    const int32_t waveA = sinQ8(static_cast<uint32_t>(y * 4) + phase * 7u);
+    const int32_t waveB = sinQ8(static_cast<uint32_t>(y * 3) + phase * 5u + 487u);
+    SteamRow row;
+    row.centerA = 108 + static_cast<int>(waveA * 16 / 256);
+    row.centerB = 213 + static_cast<int>(waveB * 19 / 256);
+    row.widthA = 8 + rise * 20 / 240;
+    row.widthB = 7 + rise * 17 / 240;
+    row.fade = smoothstep8(0, 27, static_cast<uint8_t>(rise > 255 ? 255 : rise));
+    row.spans[0] = Span{-1, -1};
+    row.spans[1] = Span{-1, -1};
+    if (!row.fade) return row;
+    Span a = plumeSpan(row.centerA, row.widthA);
+    Span b = plumeSpan(row.centerB, row.widthB);
+    if (a.lo < 0) { a = b; b = Span{-1, -1}; }
+    if (b.lo >= 0 && b.lo < a.lo) { const Span t = a; a = b; b = t; }
+    if (b.lo >= 0 && b.lo <= a.hi + 1) {
+        if (b.hi > a.hi) a.hi = b.hi;
+        b = Span{-1, -1};
+    }
+    row.spans[0] = a;
+    row.spans[1] = b;
+    return row;
+}
+
+static void computeLandscapeCell(int gx, int gy, unsigned effect, int32_t tA, int32_t tB) {
+    const int y = gy * kStep;
+    const int x = gx * kStep;
+    int32_t xq, yq, wxq, wyq;
+    uint32_t salt;
+    if (effect == 0u) {
+        xq = x * 256 / 13;
+        yq = y * 256 / 10 + tA;
+        wxq = x * 256 / 27;
+        wyq = y * 256 / 25 + tB;
+        salt = 0x534d4f4bu;
+    } else {
+        xq = x * 256 / 7;
+        yq = y * 256 / 8 + tA;
+        wxq = x * 256 / 19;
+        wyq = y * 256 / 21 + tB;
+        salt = 0x53544541u;
+    }
+    const int32_t warpX = centeredWarp(valueNoise(wxq, wyq, salt + 0x17u));
+    const int32_t warpY = centeredWarp(valueNoise(wxq + 1793, wyq - 941, salt + 0x2bu));
+    const uint16_t mass = fbm3(xq + warpX, yq + warpY, salt + 0x39u);
+    int32_t dxq, dyq;
+    if (effect == 0u) {
+        dxq = x * 256 / 4 + warpY / 2;
+        dyq = y * 256 / 4 + tA * 2 + warpX / 2;
+    } else {
+        dxq = x * 256 / 3 + warpY;
+        dyq = y * 256 / 5 + tA * 2 + warpX;
+    }
+    const uint16_t detail = fbm3(dxq, dyq, salt + 0x73u);
+    FieldPair& out = g_field[gy * kGridWidth + gx];
+    out.mass = toByte(mass);
+    out.detail = toByte(detail);
+}
+
+// Grid-column interval [lo, hi] for a pixel span, matching sampleGrid's reads
+// that carry non-zero interpolation weight.
+static void markSpan(int16_t* lo, int16_t* hi, const Span& span) {
+    if (span.lo < 0) return;
+    const int glo = span.lo / kStep;
+    const int ghi = (span.hi + 1) / kStep;
+    if (*lo < 0 || glo < *lo) *lo = static_cast<int16_t>(glo);
+    if (ghi > *hi) *hi = static_cast<int16_t>(ghi);
+}
+
+static void computeCellRange(int gy, int lo, int hi, unsigned effect, int32_t tA, int32_t tB) {
+    for (int gx = lo; gx <= hi; ++gx) computeLandscapeCell(gx, gy, effect, tA, tB);
+}
+
+static void prepareLandscapeSparse(uint32_t tick, unsigned effect) {
+    const uint32_t phase = tick & 0x00ffffffu;
+    const int32_t tA = static_cast<int32_t>(phase * (effect == 0u ? 9u : 14u));
+    const int32_t tB = static_cast<int32_t>(phase * (effect == 0u ? 5u : 9u));
+    // Two independent grid-column intervals per grid row (one per stream).
+    int16_t lo[2][kGridHeight];
+    int16_t hi[2][kGridHeight];
+    for (int gy = 0; gy < kGridHeight; ++gy) {
+        lo[0][gy] = lo[1][gy] = -1;
+        hi[0][gy] = hi[1][gy] = -1;
+    }
+    for (int y = 0; y < kHeight; ++y) {
+        const int gy = y / kStep;
+        const bool odd = (y % kStep) != 0;
+        if (effect == 0u) {
+            const SmokeRow row = smokeRow(y, tick);
+            markSpan(&lo[0][gy], &hi[0][gy], row.span);
+            if (odd) markSpan(&lo[0][gy + 1], &hi[0][gy + 1], row.span);
+        } else {
+            const SteamRow row = steamRow(y, tick);
+            // Stream identity is positional: spans[0] is the left-most span.
+            for (int s = 0; s < 2; ++s) {
+                markSpan(&lo[s][gy], &hi[s][gy], row.spans[s]);
+                if (odd) markSpan(&lo[s][gy + 1], &hi[s][gy + 1], row.spans[s]);
+            }
+        }
+    }
+    for (int gy = 0; gy < kGridHeight; ++gy) {
+        int aLo = lo[0][gy], aHi = hi[0][gy];
+        int bLo = lo[1][gy], bHi = hi[1][gy];
+        if (aLo < 0) { aLo = bLo; aHi = bHi; bLo = -1; }
+        if (bLo >= 0 && bLo < aLo) { int t = aLo; aLo = bLo; bLo = t; t = aHi; aHi = bHi; bHi = t; }
+        if (bLo >= 0 && bLo <= aHi + 1) { if (bHi > aHi) aHi = bHi; bLo = -1; }
+        if (aLo >= 0) computeCellRange(gy, aLo, aHi, effect, tA, tB);
+        if (bLo >= 0) computeCellRange(gy, bLo, bHi, effect, tA, tB);
+    }
+}
+
+static void renderSmokeRow(uint16_t* out, int x0, int width, int y, uint32_t tick) {
+    const SmokeRow row = smokeRow(y, tick);
+    for (int col = 0; col < width; ++col) out[col] = kSmokeBackground;
+    if (row.span.lo < 0) return;
+    int lo = row.span.lo < x0 ? x0 : row.span.lo;
+    int hi = row.span.hi > x0 + width - 1 ? x0 + width - 1 : row.span.hi;
+    const uint32_t sootRow = static_cast<uint32_t>(y) + tick / 3u;
+    const int sootY = static_cast<int>(sootRow % 7u);
+    const int32_t sootCellY = static_cast<int32_t>(sootRow / 7u);
+    int block = -1;
+    uint32_t soot = 0;
+    bool sootLive = false;
+    int sootDy2 = 0;
+    for (int x = lo; x <= hi; ++x) {
+        const FieldPair f = sampleGrid(x, y);
+        const uint8_t mass = f.mass;
+        const uint8_t detail = f.detail;
+        const uint8_t edge = plumeEnvelope(x, row.center, row.halfWidth);
+        const uint8_t env = mul8(edge, row.footFade);
+        const uint8_t combined = static_cast<uint8_t>((static_cast<uint16_t>(mass) * 168u +
+                                                        static_cast<uint16_t>(detail) * 87u) / 255u);
+        uint8_t body = mul8(smoothstep8(102, 177, combined), env);
+        body = static_cast<uint8_t>(body * 198u / 255u);
+        const uint8_t core = mul8(mul8(smoothstep8(176, 228, mass), env), 145);
+        uint8_t rim = static_cast<uint8_t>(smoothstep8(132, 164, mass) *
+                                           (255u - smoothstep8(178, 207, mass)) / 255u);
+        rim = mul8(mul8(rim, smoothstep8(95, 205, detail)), env);
+        rim = static_cast<uint8_t>(rim * 172u / 255u);
+
+        const int bx = x / 7;
+        if (bx != block) {
+            block = bx;
+            soot = latticeHash(bx, sootCellY, 0x5a17u);
+            const int sy = sootY - static_cast<int>((soot >> 12) % 7u);
+            sootDy2 = sy * sy;
+            sootLive = (soot & 255u) < 24u && sootDy2 <= 1;
+        }
+        uint8_t sootDot = 0;
+        if (sootLive) {
+            const int sx = static_cast<int>(x % 7) - static_cast<int>((soot >> 4) % 7u);
+            if (sx * sx + sootDy2 <= 1) sootDot = mul8(env, smoothstep8(100, 180, combined));
+        }
+
+        uint8_t r = 5, g = 9, b = 17;
+        r = lerp8(r, 29, body);
+        g = lerp8(g, 36, body);
+        b = lerp8(b, 48, body);
+        r = lerp8(r, 11, core);
+        g = lerp8(g, 15, core);
+        b = lerp8(b, 21, core);
+        r = saturate8(r + static_cast<int32_t>(rim) * 36 / 255);
+        g = saturate8(g + static_cast<int32_t>(rim) * 45 / 255);
+        b = saturate8(b + static_cast<int32_t>(rim) * 56 / 255);
+        r = lerp8(r, 5, sootDot);
+        g = lerp8(g, 6, sootDot);
+        b = lerp8(b, 9, sootDot);
+        out[x - x0] = rgb565(r, g, b);
+    }
+}
+
+static void renderSteamSpan(uint16_t* out, int x0, int lo, int hi, int y,
+                            uint32_t tick, const SteamRow& row) {
+    const uint32_t driftY = static_cast<uint32_t>(y) + tick / 2u;
+    const int32_t dropCellY = static_cast<int32_t>(driftY / 23u);
+    const int dropY = static_cast<int>(driftY % 23u);
+    int block = -1;
+    uint32_t drop = 0;
+    bool dropLive = false;
+    int dropDy2 = 0;
+    uint8_t twinkle = 0;
+    for (int x = lo; x <= hi; ++x) {
+        const FieldPair f = sampleGrid(x, y);
+        const uint8_t mass = f.mass;
+        const uint8_t detail = f.detail;
+        uint8_t e = plumeEnvelope(x, row.centerA, row.widthA);
+        const uint8_t e2 = plumeEnvelope(x, row.centerB, row.widthB);
+        if (e2 > e) e = e2;
+        const uint8_t env = mul8(e, row.fade);
+        const uint8_t combined = static_cast<uint8_t>((static_cast<uint16_t>(mass) * 145u +
+                                                        static_cast<uint16_t>(detail) * 110u) / 255u);
+        uint8_t body = mul8(smoothstep8(86, 169, combined), env);
+        body = static_cast<uint8_t>(body * 211u / 255u);
+        uint8_t rim = static_cast<uint8_t>(smoothstep8(142, 174, mass) *
+                                           (255u - smoothstep8(183, 218, mass)) / 255u);
+        rim = mul8(mul8(rim, smoothstep8(105, 225, detail)), env);
+        rim = static_cast<uint8_t>(rim * 224u / 255u);
+        const uint8_t heart = mul8(mul8(smoothstep8(193, 237, detail),
+                                        smoothstep8(111, 191, mass)), env);
+
+        const int bx = x / 19;
+        if (bx != block) {
+            block = bx;
+            drop = latticeHash(bx, dropCellY, 0xc07deu);
+            const int dy = dropY - static_cast<int>((drop >> 12) % 23u);
+            dropDy2 = dy * dy;
+            dropLive = (drop & 2047u) < 72u && dropDy2 <= 1;
+            twinkle = static_cast<uint8_t>(128 + sinQ8(tick * 31u + (drop >> 21)) / 2);
+        }
+        uint8_t glint = 0;
+        if (dropLive) {
+            const int dx = static_cast<int>(x % 19) - static_cast<int>((drop >> 4) % 19u);
+            if (dx * dx + dropDy2 <= 1) glint = mul8(env, twinkle);
+        }
+
+        uint8_t r = 5, g = 10, b = 21;
+        r = lerp8(r, 103, body);
+        g = lerp8(g, 124, body);
+        b = lerp8(b, 145, body);
+        r = saturate8(r + static_cast<int32_t>(rim) * 57 / 255);
+        g = saturate8(g + static_cast<int32_t>(rim) * 67 / 255);
+        b = saturate8(b + static_cast<int32_t>(rim) * 76 / 255);
+        r = lerp8(r, 221, heart);
+        g = lerp8(g, 235, heart);
+        b = lerp8(b, 246, heart);
+        r = lerp8(r, 242, glint);
+        g = lerp8(g, 252, glint);
+        b = lerp8(b, 255, glint);
+        out[x - x0] = rgb565(r, g, b);
+    }
+}
+
+static void renderSteamRow(uint16_t* out, int x0, int width, int y, uint32_t tick) {
+    const SteamRow row = steamRow(y, tick);
+    for (int col = 0; col < width; ++col) out[col] = kSteamBackground;
+    for (int s = 0; s < 2; ++s) {
+        const Span span = row.spans[s];
+        if (span.lo < 0) continue;
+        const int lo = span.lo < x0 ? x0 : span.lo;
+        const int hi = span.hi > x0 + width - 1 ? x0 + width - 1 : span.hi;
+        if (lo <= hi) renderSteamSpan(out, x0, lo, hi, y, tick, row);
+    }
 }
 
 static void buildPortraitField(uint32_t tick, unsigned effect) {
@@ -454,45 +667,7 @@ static void buildPortraitField(uint32_t tick, unsigned effect) {
 void prepareVapourFx(uint32_t tick, unsigned effect) {
     if (effect > 1u) return;
     if (!g_preparedPortrait && g_tick == tick && g_effect == effect) return;
-    const uint32_t phase = tick & 0x00ffffffu;
-    const int32_t tA = static_cast<int32_t>(phase * (effect == 0u ? 9u : 14u));
-    const int32_t tB = static_cast<int32_t>(phase * (effect == 0u ? 5u : 9u));
-    for (int gy = 0; gy < kGridHeight; ++gy) {
-        const int y = gy * kStep;
-        for (int gx = 0; gx < kGridWidth; ++gx) {
-            const int x = gx * kStep;
-            int32_t xq, yq, wxq, wyq;
-            uint32_t salt;
-            if (effect == 0u) {
-                xq = x * 256 / 13;
-                yq = y * 256 / 10 + tA;
-                wxq = x * 256 / 27;
-                wyq = y * 256 / 25 + tB;
-                salt = 0x534d4f4bu;
-            } else {
-                xq = x * 256 / 7;
-                yq = y * 256 / 8 + tA;
-                wxq = x * 256 / 19;
-                wyq = y * 256 / 21 + tB;
-                salt = 0x53544541u;
-            }
-            const int32_t warpX = centeredWarp(valueNoise(wxq, wyq, salt + 0x17u));
-            const int32_t warpY = centeredWarp(valueNoise(wxq + 1793, wyq - 941, salt + 0x2bu));
-            const uint16_t mass = fbm3(xq + warpX, yq + warpY, salt + 0x39u);
-            int32_t dxq, dyq;
-            if (effect == 0u) {
-                dxq = x * 256 / 4 + warpY / 2;
-                dyq = y * 256 / 4 + tA * 2 + warpX / 2;
-            } else {
-                dxq = x * 256 / 3 + warpY;
-                dyq = y * 256 / 5 + tA * 2 + warpX;
-            }
-            const uint16_t detail = fbm3(dxq, dyq, salt + 0x73u);
-            FieldPair& out = g_field[gy * kGridWidth + gx];
-            out.mass = toByte(mass);
-            out.detail = toByte(detail);
-        }
-    }
+    prepareLandscapeSparse(tick, effect);
     g_tick = tick;
     g_effect = static_cast<uint8_t>(effect);
     g_preparedPortrait = false;
@@ -506,14 +681,9 @@ void renderVapourFx(uint16_t* dst, int x0, int y0, int width, int rows,
     if (g_preparedPortrait || g_tick != tick || g_effect != effect)
         prepareVapourFx(tick, effect);
     for (int row = 0; row < rows; ++row) {
-        const int y = y0 + row;
-        for (int col = 0; col < width; ++col) {
-            const int x = x0 + col;
-            const FieldPair f = sampleGrid(x, y);
-            dst[row * width + col] = effect == 0u
-                ? packSmokePixel(x, y, f.mass, f.detail, tick)
-                : packSteamPixel(x, y, f.mass, f.detail, tick);
-        }
+        uint16_t* out = dst + row * width;
+        if (effect == 0u) renderSmokeRow(out, x0, width, y0 + row, tick);
+        else renderSteamRow(out, x0, width, y0 + row, tick);
     }
 }
 
