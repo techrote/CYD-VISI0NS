@@ -168,6 +168,16 @@ After the second ten-minute 8×4 maximum-compute soak, the 1×1 workload was rep
 This repeats the earlier post-stress recovery envelope after the longer second maximum-compute run, with intact heap checks and a matching fixed-tick GRAM hash.
 Evidence: [second post-maximum low-work qualification with 2,400 raw frame samples](physical-qualification-064-post-max-lowwork-repeat/README.md).
 
+## Post-20-minute maximum-compute recovery check
+
+After the 20-minute 8×4 live soak, 1×1 completed 20 × 120-frame repeats at 24 fps.
+
+| Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Result |
+| ---: | ---: | :---: | --- | :---: |
+| 20 × 120 | 38.503–38.505 ms | pass | 039d08e5 / 039d08e5 (match) | PASS at 24 fps |
+
+Evidence: [post-20-minute maximum-compute low-work recovery with 2,400 raw samples and paired GRAM captures](physical-qualification-066-post-maxwork-20min-recovery/README.md).
+
 ## Five-minute maximum-compute stability cohort
 
 The 8×4 tuple remained live for 300 seconds before 5 × 120-frame repeats. This stress run is expected to miss 16 fps; its purpose is to qualify sustained maximum compute, heap integrity, serial capture and LCD readback stability.
@@ -188,6 +198,17 @@ The 8×4 tuple ran live for 10 minutes, followed by 5 × 120-frame repeats. The 
 
 The p95 range, heap integrity and fixed-tick GRAM hash reproduce the prior maximum-compute run; there was no reset or serial error.
 Evidence: [ten-minute maximum-compute repeat with 600 raw frame samples and paired GRAM captures](physical-qualification-063-maxwork-10min-repeat/README.md).
+
+## Twenty-minute maximum-compute endurance cohort
+
+The 8×4 tuple ran live for 20 minutes, followed by 5 × 120-frame repeats. The frame-rate target miss is expected; the test checks endurance, heap integrity and LCD/serial stability.
+
+| Live preview | Repeats | p95 range | Heap integrity | Before/after LCD GRAM |
+| ---: | ---: | ---: | :---: | --- |
+| 20 min | 5 × 120 | 312.222–312.223 ms | pass | 9bdf1c5f / 9bdf1c5f (match) |
+
+The result remains comparable with both shorter maximum-compute soaks; see the separate post-stress recovery cohort for the returned 1×1 performance.
+Evidence: [20-minute maximum-compute soak with raw samples and paired native GRAM readbacks](physical-qualification-065-maxwork-20min-soak/README.md).
 
 ## Animation cadence, phase and saturated modulation
 
@@ -246,7 +267,8 @@ Evidence: [physical-qualification-057-live-transition-repeat](physical-qualifica
 Evidence: [physical-qualification-058-return-medium-live](physical-qualification-058-return-medium-live/README.md), with ordered acknowledgments, statuses, timing and GRAM evidence.
 Evidence: [physical-qualification-062-rapid-live-control](physical-qualification-062-rapid-live-control/README.md), with ordered acknowledgments, statuses, timing and GRAM evidence.
 
-The longest measured `PFX SET` round trip was 387.026 ms when the preceding workload was 8×4. This is close to that tuple's approximately 312 ms frame-service time and is consistent with the serial parser servicing commands between completed render iterations; the host round trip also includes UART/USB and scheduling overhead.
+The longest measured `PFX SET` round trip was 387.026 ms when the preceding workload was 8×4. This host measurement includes UART/USB and scheduling overhead and cannot isolate the cause of a long tail.
+In the 46-update live-control cohort, 36 of 38 updates preceded by 8×4 fell within 314.294–315.626 ms (median 314.987 ms); 2 blend updates formed a longer tail (373.790 ms on blend=3, 387.026 ms on blend=1). The capture does not isolate whether that tail came from render-phase alignment or host-side scheduling, so no parameter-specific compute penalty is inferred. Evidence: [physical-qualification-062-rapid-live-control](physical-qualification-062-rapid-live-control/README.md).
 
 ### PFX SET round-trip time by previous compute workload
 

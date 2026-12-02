@@ -511,6 +511,31 @@ def make_continuation_report(cohorts, output):
             'Evidence: [second post-maximum low-work qualification with 2,400 raw frame samples](physical-qualification-064-post-max-lowwork-repeat/README.md).',
             '',
         ]
+    post_max_20m_recovery = by_name.get('physical-qualification-066-post-maxwork-20min-recovery')
+    if post_max_20m_recovery:
+        recovery_summary = post_max_20m_recovery['summary']
+        recovery_receipt = post_max_20m_recovery['receipt']
+        recovery_snaps = recovery_summary.get('snapshots', [])
+        recovery_by_stage = {snap.get('stage'): snap.get('fnv32') for snap in recovery_snaps}
+        recovery_match = bool(recovery_by_stage.get('before') and recovery_by_stage.get('before') == recovery_by_stage.get('after'))
+        recovery_heap_ok = all(config['heap_integrity_all'] for config in post_max_20m_recovery['configs'])
+        recovery_min = min(config['p95_min_us'] for config in post_max_20m_recovery['configs'])
+        recovery_max = max(config['p95_max_us'] for config in post_max_20m_recovery['configs'])
+        recovery_runs = post_max_20m_recovery['repeated_runs']
+        recovery_target = int(recovery_receipt.get('target_fps', 24))
+        recovery_pass = all(row['target_pass_p95'] for row in recovery_summary.get('results', []))
+        lines += [
+            '## Post-20-minute maximum-compute recovery check',
+            '',
+            f"After the 20-minute 8×4 live soak, 1×1 completed {recovery_runs} × 120-frame repeats at {recovery_target} fps.",
+            '',
+            '| Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Result |',
+            '| ---: | ---: | :---: | --- | :---: |',
+            f"| {recovery_runs} × 120 | {recovery_min / 1000:.3f}–{recovery_max / 1000:.3f} ms | {'pass' if recovery_heap_ok else 'fail'} | {recovery_by_stage.get('before', 'missing')} / {recovery_by_stage.get('after', 'missing')} ({'match' if recovery_match else 'different'}) | {'PASS' if recovery_pass else 'MISS'} at {recovery_target} fps |",
+            '',
+            'Evidence: [post-20-minute maximum-compute low-work recovery with 2,400 raw samples and paired GRAM captures](physical-qualification-066-post-maxwork-20min-recovery/README.md).',
+            '',
+        ]
     max_soak = by_name.get('physical-qualification-056-maxwork-5min-soak')
     if max_soak:
         max_summary = max_soak['summary']
@@ -561,6 +586,31 @@ def make_continuation_report(cohorts, output):
             '',
             'The p95 range, heap integrity and fixed-tick GRAM hash reproduce the prior maximum-compute run; there was no reset or serial error.',
             'Evidence: [ten-minute maximum-compute repeat with 600 raw frame samples and paired GRAM captures](physical-qualification-063-maxwork-10min-repeat/README.md).',
+            '',
+        ]
+    max_20m = by_name.get('physical-qualification-065-maxwork-20min-soak')
+    if max_20m:
+        max_summary = max_20m['summary']
+        max_receipt = max_20m['receipt']
+        max_snaps = max_summary.get('snapshots', [])
+        max_by_stage = {snap.get('stage'): snap.get('fnv32') for snap in max_snaps}
+        max_match = bool(max_by_stage.get('before') and max_by_stage.get('before') == max_by_stage.get('after'))
+        max_heap_ok = all(config['heap_integrity_all'] for config in max_20m['configs'])
+        max_min = min(config['p95_min_us'] for config in max_20m['configs'])
+        max_max = max(config['p95_max_us'] for config in max_20m['configs'])
+        max_runs = max_20m['repeated_runs']
+        max_preview = int(max_receipt.get('preview_seconds_per_configuration', 0))
+        lines += [
+            '## Twenty-minute maximum-compute endurance cohort',
+            '',
+            f'The 8×4 tuple ran live for {max_preview // 60} minutes, followed by {max_runs} × 120-frame repeats. The frame-rate target miss is expected; the test checks endurance, heap integrity and LCD/serial stability.',
+            '',
+            '| Live preview | Repeats | p95 range | Heap integrity | Before/after LCD GRAM |',
+            '| ---: | ---: | ---: | :---: | --- |',
+            f"| {max_preview // 60} min | {max_runs} × 120 | {max_min / 1000:.3f}–{max_max / 1000:.3f} ms | {'pass' if max_heap_ok else 'fail'} | {max_by_stage.get('before', 'missing')} / {max_by_stage.get('after', 'missing')} ({'match' if max_match else 'different'}) |",
+            '',
+            'The result remains comparable with both shorter maximum-compute soaks; see the separate post-stress recovery cohort for the returned 1×1 performance.',
+            'Evidence: [20-minute maximum-compute soak with raw samples and paired native GRAM readbacks](physical-qualification-065-maxwork-20min-soak/README.md).',
             '',
         ]
     lines += [
