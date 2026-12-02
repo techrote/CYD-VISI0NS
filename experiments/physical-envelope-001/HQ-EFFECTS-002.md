@@ -3,7 +3,11 @@
 **For:** Luna (physical qualification on the COM28 mission CYD)
 **Branch:** `lab/cyd-retro-hq32-001`, stacked on `lab/cyd-retro-hq-001` (HQ30/HQ16, see [HQ-EFFECTS-001.md](HQ-EFFECTS-001.md)) and on the zero-copy transport
 **Candidate:** [`evidence/retro-hq-candidate-002/`](evidence/retro-hq-candidate-002/README.md), which contains all 212 scenes
-**Status:** host-validated and target-built. **No physical result exists yet.**
+**Status:** host-validated, target-built, and physically exercised on COM28.
+The firmware passes all 212 self-tests. The HQ32 stream/16/PIPE1 run passes
+13/24 scene targets; HQ30 passes 17/24 and HQ16 passes 22/24. See the
+[physical qualification report](evidence/retro-hq-candidate-002/PHYSICAL-QUALIFICATION-001.md).
+Quality-preserving optimization is still pending.
 
 ![HQ32 contact sheet](evidence/retro-hq-candidate-002/previews/hq32-contact.png)
 
@@ -83,3 +87,31 @@ Acceptance:
 - p95 interval ≤ 31,250 µs per scene.
 
 Report any miss as measured. The scenes to watch are lens-ripple-grid, star-pulse, silk-ribbons and sunflower-spiral, which have the highest render share.
+
+## COM28 physical results (2026-12-02)
+
+The O3 package was guarded by MAC `b8:bb:11:82:b2:24`, installed at
+`0x10000`, and verified by esptool. Runtime source digest and sketch MD5
+match the manifest. The identity is ESP32-D0WD-V3 rev3.1, dual core at
+240 MHz, 4 MiB flash, no PSRAM, ILI9341 320×240, SPI write 40 MHz. Clocks were
+not changed.
+
+- `SELFTEST_RESULT,PASS,scenes=212,heap_ok=1`; the 65,536-byte internal DMA
+  allocation probe passed, with `HEAP_INTEGRITY,all=1`.
+- `BENCHHQ32`, stream/16/PIPE1: 13/24 pass, worst p95 49,828 µs. Repeated:
+  13/24 pass, worst p95 49,835 µs, same 11 misses, maximum paired p95 delta
+  12 µs. The miss list is IDs 188, 190, 194, 195, 197, 203, 204, 208–211.
+- `BENCHHQ32`, stream/8/PIPE1: 13/24 pass, worst p95 49,962 µs. Stream/4/PIPE1:
+  11/24 pass, worst p95 50,184 µs. Legacy/4/PIPE0: 0/24 pass, worst p95
+  61,969 µs. The 16-row stream/PIPE1 path remains best.
+- `BENCHHQ`, stream/16/PIPE1: HQ30 17/24 pass (worst p95 44,102 µs); HQ16
+  22/24 pass (worst p95 69,757 µs). Legacy/4/PIPE0: HQ30 9/24 (worst
+  57,269 µs), HQ16 17/24 (worst 84,285 µs).
+- Seven representative HQ32 GRAM readbacks compare exactly to the packaged
+  native-size preview references at all 76,800 RGB565 pixels.
+
+The physical data overturns the host-to-device cost extrapolation for 11 HQ32
+scenes and a subset of HQ30/HQ16. Transport overlap helps, but the renderer
+itself is still the limit in these scenes. Keep the current outputs and
+hashes as the quality baseline; optimize them before changing defaults or
+relaxing the declared target.

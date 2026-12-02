@@ -658,7 +658,8 @@ def validate_snapshot_records(command, records):
     scene_token = args[1] if len(args) in {2, 3} else ''
     scene_name = fields.get('scene', '')
     if scene_token.isdecimal():
-        scene_matches = int(scene_token) < 188 and re.fullmatch(r'[A-Za-z0-9_-]+', scene_name) is not None
+        # Candidate 002 extends the physical catalog through scene 211.
+        scene_matches = int(scene_token) < 212 and re.fullmatch(r'[A-Za-z0-9_-]+', scene_name) is not None
     else:
         scene_matches = scene_name == scene_token
     if (len(args) not in {2, 3} or re.fullmatch(r'[A-Za-z0-9_-]+', scene_token) is None

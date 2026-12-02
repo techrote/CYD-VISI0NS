@@ -1,0 +1,38 @@
+{
+  "port": "COM28",
+  "commands": [
+    "SELFTEST",
+    "MEM",
+    "XFER stream",
+    "ROWS 16",
+    "PIPE 1",
+    "DEMO retro32-shattered-halo"
+  ],
+  "firmware_sha256": "9b9bfb77c28b168262cbb149680138cb45eeecaada358bb8e5ecd84d560ead6c",
+  "start_unix": 1796182754.1074224,
+  "completed": [
+    "SELFTEST",
+    "MEM",
+    "XFER stream",
+    "ROWS 16",
+    "PIPE 1",
+    "DEMO retro32-shattered-halo"
+  ],
+  "status": "complete",
+  "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+  "provenance": "PROVENANCE,source_digest=6ff500db40d3b4e62cc4a42cbd60146606fd905acca4945bd820a24c4563403d,sketch_md5=a9ba8d3cddd4894ce8b3be0a30887657,build=Dec  2 2026 02:10:00",
+  "demo_holds": [
+    {
+      "command": "DEMO retro32-shattered-halo",
+      "requested_seconds": 120.0,
+      "start_unix": 1796182759.383043,
+      "status": "complete",
+      "elapsed_seconds": 120.11800060002133,
+      "end_unix": 1796182879.501502
+    }
+  ],
+  "end_state": "live_demo",
+  "leave_demo": "DEMO retro32-shattered-halo",
+  "end_unix": 1796182879.507097,
+  "serial_rx_sha256": "6d27dc8215e4f7f63d2943018a621acee6e4428f5df5bf8c87ed3f50a44627e4"
+}

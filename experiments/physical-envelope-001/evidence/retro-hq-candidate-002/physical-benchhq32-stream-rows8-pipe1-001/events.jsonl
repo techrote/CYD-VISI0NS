@@ -1,0 +1,45 @@
+{"unix": 1796193114.3956268, "tx": "STOP"}
+{"unix": 1796193114.4303088, "rx": "OK,STOP,idle"}
+{"unix": 1796193114.4303617, "tx": "ID"}
+{"unix": 1796193114.4604247, "rx": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty"}
+{"unix": 1796193114.474228, "rx": "PROVENANCE,source_digest=0937e48fe7d667d605693f73137ff87b68ddb36bc99933cb61e3bb4105f6ed0b,sketch_md5=68405338050ed62a37248b50162d9f4c,build=Dec  2 2026 03:10:55"}
+{"unix": 1796193114.4753833, "tx": "XFER stream"}
+{"unix": 1796193114.4832141, "rx": "OK,XFER,transfer=stream,rows=16,pipe=1,pipe_effective=1"}
+{"unix": 1796193114.4844217, "rx": "END,XFER"}
+{"unix": 1796193114.484905, "tx": "ROWS 8"}
+{"unix": 1796193114.4924138, "rx": "OK,ROWS,transfer=stream,rows=8,pipe=1,pipe_effective=1"}
+{"unix": 1796193114.4925628, "rx": "END,ROWS"}
+{"unix": 1796193114.4930172, "tx": "PIPE 1"}
+{"unix": 1796193114.500331, "rx": "OK,PIPE,transfer=stream,rows=8,pipe=1,pipe_effective=1"}
+{"unix": 1796193114.5005202, "rx": "END,PIPE"}
+{"unix": 1796193114.5011795, "tx": "BENCHHQ32"}
+{"unix": 1796193114.5206687, "rx": "BEGIN,BENCH32,scenes=24,rows=8,samples=40,repetitions=3,warmups=3,frame_timing=render_plus_dma_submit_pipelined,interval_timing=task_yield,target_p95_us=31250,transfer=stream,pipe=1"}
+{"unix": 1796193120.1967034, "rx": "BENCH_RESULT,target=32,id=188,name=hq32-sunflower-spiral,render_p50_us=43867,render_p95_us=43885,interval_p50_us=43885,interval_p95_us=43904,fps_p50_x100=2278,fps_p95_x100=2277,target_pass_p95=0"}
+{"unix": 1796193124.1829052, "rx": "BENCH_RESULT,target=32,id=189,name=hq32-twin-plane,render_p50_us=30806,render_p95_us=30807,interval_p50_us=30812,interval_p95_us=30813,fps_p50_x100=3245,fps_p95_x100=3245,target_pass_p95=1"}
+{"unix": 1796193129.7812426, "rx": "BENCH_RESULT,target=32,id=190,name=hq32-lens-ripple-grid,render_p50_us=43279,render_p95_us=43333,interval_p50_us=43297,interval_p95_us=43351,fps_p50_x100=2309,fps_p95_x100=2306,target_pass_p95=0"}
+{"unix": 1796193133.7662022, "rx": "BENCH_RESULT,target=32,id=191,name=hq32-neon-hexagons,render_p50_us=30806,render_p95_us=30807,interval_p50_us=30812,interval_p95_us=30813,fps_p50_x100=3245,fps_p95_x100=3245,target_pass_p95=1"}
+{"unix": 1796193137.7531145, "rx": "BENCH_RESULT,target=32,id=192,name=hq32-tartan-weave,render_p50_us=30805,render_p95_us=30806,interval_p50_us=30811,interval_p95_us=30813,fps_p50_x100=3245,fps_p95_x100=3245,target_pass_p95=1"}
+{"unix": 1796193141.7386472, "rx": "BENCH_RESULT,target=32,id=193,name=hq32-bubble-rise,render_p50_us=30805,render_p95_us=30806,interval_p50_us=30811,interval_p95_us=30813,fps_p50_x100=3245,fps_p95_x100=3245,target_pass_p95=1"}
+{"unix": 1796193147.0348897, "rx": "BENCH_RESULT,target=32,id=194,name=hq32-neon-ring-tunnel,render_p50_us=40905,render_p95_us=41098,interval_p50_us=40924,interval_p95_us=41115,fps_p50_x100=2443,fps_p95_x100=2432,target_pass_p95=0"}
+{"unix": 1796193152.4083838, "rx": "BENCH_RESULT,target=32,id=195,name=hq32-star-pulse,render_p50_us=41537,render_p95_us=41553,interval_p50_us=41555,interval_p95_us=41574,fps_p50_x100=2406,fps_p95_x100=2405,target_pass_p95=0"}
+{"unix": 1796193156.3945918, "rx": "BENCH_RESULT,target=32,id=196,name=hq32-rainbow-wobble,render_p50_us=30806,render_p95_us=30807,interval_p50_us=30812,interval_p95_us=30813,fps_p50_x100=3245,fps_p95_x100=3245,target_pass_p95=1"}
+{"unix": 1796193162.836511, "rx": "BENCH_RESULT,target=32,id=197,name=hq32-mandala,render_p50_us=49817,render_p95_us=49943,interval_p50_us=49835,interval_p95_us=49962,fps_p50_x100=2006,fps_p95_x100=2001,target_pass_p95=0"}
+{"unix": 1796193166.8363397, "rx": "BENCH_RESULT,target=32,id=198,name=hq32-lake-reflection,render_p50_us=30906,render_p95_us=30909,interval_p50_us=30913,interval_p95_us=30916,fps_p50_x100=3234,fps_p95_x100=3234,target_pass_p95=1"}
+{"unix": 1796193170.8218062, "rx": "BENCH_RESULT,target=32,id=199,name=hq32-checker-twister,render_p50_us=30806,render_p95_us=30807,interval_p50_us=30812,interval_p95_us=30813,fps_p50_x100=3245,fps_p95_x100=3245,target_pass_p95=1"}
+{"unix": 1796193174.836725, "rx": "BENCH_RESULT,target=32,id=200,name=hq32-diamond-rings,render_p50_us=31036,render_p95_us=31042,interval_p50_us=31042,interval_p95_us=31048,fps_p50_x100=3221,fps_p95_x100=3220,target_pass_p95=1"}
+{"unix": 1796193178.823597, "rx": "BENCH_RESULT,target=32,id=201,name=hq32-spark-grid,render_p50_us=30806,render_p95_us=30807,interval_p50_us=30812,interval_p95_us=30813,fps_p50_x100=3245,fps_p95_x100=3245,target_pass_p95=1"}
+{"unix": 1796193182.8137977, "rx": "BENCH_RESULT,target=32,id=202,name=hq32-desert-dunes,render_p50_us=30835,render_p95_us=30842,interval_p50_us=30842,interval_p95_us=30848,fps_p50_x100=3242,fps_p95_x100=3241,target_pass_p95=1"}
+{"unix": 1796193187.5943756, "rx": "BENCH_RESULT,target=32,id=203,name=hq32-wave-layers,render_p50_us=36961,render_p95_us=36972,interval_p50_us=36967,interval_p95_us=36978,fps_p50_x100=2705,fps_p95_x100=2704,target_pass_p95=0"}
+{"unix": 1796193192.7995784, "rx": "BENCH_RESULT,target=32,id=204,name=hq32-polar-checker,render_p50_us=40286,render_p95_us=40502,interval_p50_us=40304,interval_p95_us=40525,fps_p50_x100=2481,fps_p95_x100=2467,target_pass_p95=0"}
+{"unix": 1796193196.7860906, "rx": "BENCH_RESULT,target=32,id=205,name=hq32-smoke-wisps,render_p50_us=30798,render_p95_us=30805,interval_p50_us=30804,interval_p95_us=30812,fps_p50_x100=3246,fps_p95_x100=3245,target_pass_p95=1"}
+{"unix": 1796193200.8080554, "rx": "BENCH_RESULT,target=32,id=206,name=hq32-digital-rain,render_p50_us=31095,render_p95_us=31195,interval_p50_us=31102,interval_p95_us=31202,fps_p50_x100=3215,fps_p95_x100=3204,target_pass_p95=1"}
+{"unix": 1796193204.7937078, "rx": "BENCH_RESULT,target=32,id=207,name=hq32-mirror-tiles,render_p50_us=30797,render_p95_us=30805,interval_p50_us=30803,interval_p95_us=30811,fps_p50_x100=3246,fps_p95_x100=3245,target_pass_p95=1"}
+{"unix": 1796193211.0921547, "rx": "BENCH_RESULT,target=32,id=208,name=hq32-gravity-lens,render_p50_us=48690,render_p95_us=48752,interval_p50_us=48714,interval_p95_us=48770,fps_p50_x100=2052,fps_p95_x100=2050,target_pass_p95=0"}
+{"unix": 1796193216.4548342, "rx": "BENCH_RESULT,target=32,id=209,name=hq32-radar-sweep,render_p50_us=41456,render_p95_us=41479,interval_p50_us=41475,interval_p95_us=41497,fps_p50_x100=2411,fps_p95_x100=2409,target_pass_p95=0"}
+{"unix": 1796193220.787951, "rx": "BENCH_RESULT,target=32,id=210,name=hq32-silk-ribbons,render_p50_us=33489,render_p95_us=33509,interval_p50_us=33495,interval_p95_us=33515,fps_p50_x100=2985,fps_p95_x100=2983,target_pass_p95=0"}
+{"unix": 1796193226.0453286, "rx": "BENCH_RESULT,target=32,id=211,name=hq32-swirl-stripes,render_p50_us=40651,render_p95_us=40676,interval_p50_us=40670,interval_p95_us=40695,fps_p50_x100=2458,fps_p95_x100=2457,target_pass_p95=0"}
+{"unix": 1796193226.0541277, "rx": "BENCH_HEAP,free=236244,largest=110580,min_free=160784,integrity=1"}
+{"unix": 1796193226.0542948, "rx": "END,BENCH32"}
+{"unix": 1796193226.0544717, "rx": "END,BENCHHQ32"}
+{"unix": 1796193226.0552208, "tx": "STOP"}
+{"unix": 1796193226.0902338, "rx": "OK,STOP,idle"}

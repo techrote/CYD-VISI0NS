@@ -36,7 +36,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('capture', type=Path, help='completed tools/capture.py directory')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--target', type=int, choices=GROUPS,
+                        help='report one BENCH target group instead of BENCH140')
     args = parser.parse_args()
+    target_groups = ({args.target: GROUPS[args.target]} if args.target is not None else GROUPS)
     receipt = json.loads((args.capture / 'receipt.json').read_text(encoding='utf-8'))
     raw = (args.capture / 'serial-rx.bin').read_bytes()
     if receipt.get('status') != 'complete' or receipt.get('commands') != receipt.get('completed'):
@@ -51,7 +54,7 @@ def main():
 
     lines = raw.decode('utf-8', errors='replace').splitlines()
     begin_records = {}
-    end_records = {}
+    end_counts = {}
     for line in lines:
         cells = line.split(',')
         if len(cells) >= 2 and cells[0] == 'BEGIN' and cells[1].startswith('BENCH'):
@@ -61,14 +64,14 @@ def main():
             begin_records[group] = fields(line)
         if len(cells) == 2 and cells[0] == 'END' and cells[1].startswith('BENCH'):
             group = cells[1][5:]
-            if group in {str(value) for value in GROUPS}:
-                if group in end_records:
-                    raise SystemExit(f'duplicate benchmark end marker: {group}')
-                end_records[group] = line
-    expected_groups = {str(value) for value in GROUPS}
-    if begin_records.keys() != expected_groups or end_records.keys() != expected_groups:
-        raise SystemExit('capture must include exactly the five target-group benchmarks')
-    for target, (first, count) in GROUPS.items():
+            if group in {str(value) for value in target_groups}:
+                end_counts[group] = end_counts.get(group, 0) + 1
+    expected_groups = {str(value) for value in target_groups}
+    if begin_records.keys() != expected_groups or end_counts.keys() != expected_groups:
+        raise SystemExit('capture benchmark groups differ from requested coverage')
+    if any(count not in (1, 2) for count in end_counts.values()):
+        raise SystemExit('benchmark end marker count must be one or two')
+    for target, (first, count) in target_groups.items():
         f = begin_records[str(target)]
         if (int(f.get('scenes', -1)) != count or int(f.get('rows', -1)) not in (4, 8, 16) or
                 int(f.get('samples', -1)) != 40 or int(f.get('repetitions', -1)) != 3 or
@@ -85,7 +88,7 @@ def main():
     rows_used, transfer, pipe, frame_timing = next(iter(setups))
 
     integrity_lines = [fields(line) for line in lines if line.startswith('BENCH_HEAP,')]
-    if len(integrity_lines) != 5 or any(item.get('integrity') != '1' for item in integrity_lines):
+    if len(integrity_lines) != len(target_groups) or any(item.get('integrity') != '1' for item in integrity_lines):
         raise SystemExit('missing benchmark heap integrity pass')
     selftests = [line for line in lines if line.startswith('SELFTEST_RESULT,')]
     if selftests and selftests != ['SELFTEST_RESULT,PASS,scenes=140,heap_ok=1']:
@@ -113,12 +116,15 @@ def main():
             raise SystemExit(f'inconsistent target status for scene {scene}')
         results.append(item)
 
-    if len(results) != 140 or len({item['id'] for item in results}) != 140:
-        raise SystemExit(f'expected 140 unique result rows, found {len(results)}')
+    expected_count = sum(count for _, count in target_groups.values())
+    if len(results) != expected_count or len({item['id'] for item in results}) != expected_count:
+        raise SystemExit(f'expected {expected_count} unique result rows, found {len(results)}')
     results.sort(key=lambda item: item['id'])
-    if [item['id'] for item in results] != list(range(140)):
-        raise SystemExit('scene ids must cover 0..139 exactly')
-    for target, (first, count) in GROUPS.items():
+    expected_ids = sorted(scene for first, count in target_groups.values()
+                          for scene in range(first, first + count))
+    if [item['id'] for item in results] != expected_ids:
+        raise SystemExit('scene ids do not exactly cover the requested target groups')
+    for target, (first, count) in target_groups.items():
         found = [item for item in results if item['target'] == target]
         if len(found) != count or any(item['id'] not in range(first, first + count) for item in found):
             raise SystemExit(f'incomplete or misassigned {target} fps scene group')
@@ -137,7 +143,7 @@ def main():
         'groups': {},
         'scenes': results,
     }
-    for target, (first, count) in GROUPS.items():
+    for target, (first, count) in target_groups.items():
         group = [item for item in results if item['target'] == target]
         passes = sum(item['target_pass_p95'] for item in group)
         summary['groups'][str(target)] = {
@@ -173,7 +179,7 @@ def main():
         '| Target cohort | p95 passes | Median p50 service rate | Lowest rate at p95 interval | Slowest p95 interval |',
         '| ---: | ---: | ---: | ---: | ---: |',
     ]
-    for target, (first, count) in GROUPS.items():
+    for target, (first, count) in target_groups.items():
         group = summary['groups'][str(target)]
         out.append(f'| {target} fps | {group["p95_target_passes"]}/{count} | '
                    f'{group["median_p50_fps_x100"] / 100:.2f} fps | '
