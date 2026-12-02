@@ -51,7 +51,22 @@ uint8_t lerp8(uint8_t a, uint8_t b, uint8_t t) {
   return static_cast<uint8_t>(v);
 }
 
-uint8_t valueNoise(int32_t xQ8, int32_t yQ8) {
+// Exact memo for one value-noise call site. Field builders visit grid cells in
+// row-major order, so consecutive samples usually share a lattice cell or step
+// one cell right; the four corner hashes are then reused or shifted instead of
+// recomputed. The result is identical to valueNoise() for every input.
+struct NoiseCache {
+  int32_t ix;
+  int32_t iy;
+  uint8_t a, b, c, d;
+  bool valid;
+};
+
+struct Fbm3Cache {
+  NoiseCache octave[3];
+};
+
+uint8_t valueNoiseCached(NoiseCache& cache, int32_t xQ8, int32_t yQ8) {
   const int32_t ix = floorQ8(xQ8);
   const int32_t iy = floorQ8(yQ8);
   const uint8_t fx = static_cast<uint8_t>(xQ8 - ix * 256);
@@ -62,17 +77,28 @@ uint8_t valueNoise(int32_t xQ8, int32_t yQ8) {
   if (syQ > 255U) syQ = 255U;
   const uint8_t sx = static_cast<uint8_t>(sxQ);
   const uint8_t sy = static_cast<uint8_t>(syQ);
-  const uint8_t a = hashCell(ix, iy);
-  const uint8_t b = hashCell(ix + 1, iy);
-  const uint8_t c = hashCell(ix, iy + 1);
-  const uint8_t d = hashCell(ix + 1, iy + 1);
-  return lerp8(lerp8(a, b, sx), lerp8(c, d, sx), sy);
+  if (cache.valid && iy == cache.iy && ix == cache.ix + 1) {
+    cache.a = cache.b;
+    cache.c = cache.d;
+    cache.b = hashCell(ix + 1, iy);
+    cache.d = hashCell(ix + 1, iy + 1);
+    cache.ix = ix;
+  } else if (!cache.valid || iy != cache.iy || ix != cache.ix) {
+    cache.a = hashCell(ix, iy);
+    cache.b = hashCell(ix + 1, iy);
+    cache.c = hashCell(ix, iy + 1);
+    cache.d = hashCell(ix + 1, iy + 1);
+    cache.ix = ix;
+    cache.iy = iy;
+    cache.valid = true;
+  }
+  return lerp8(lerp8(cache.a, cache.b, sx), lerp8(cache.c, cache.d, sx), sy);
 }
 
-uint8_t fbm3(int32_t xQ8, int32_t yQ8) {
-  const uint8_t a = valueNoise(xQ8, yQ8);
-  const uint8_t b = valueNoise(xQ8 * 2 + 4380, yQ8 * 2 + 947);
-  const uint8_t c = valueNoise(xQ8 * 4 + 1357, yQ8 * 4 + 7654);
+uint8_t fbm3Cached(Fbm3Cache& cache, int32_t xQ8, int32_t yQ8) {
+  const uint8_t a = valueNoiseCached(cache.octave[0], xQ8, yQ8);
+  const uint8_t b = valueNoiseCached(cache.octave[1], xQ8 * 2 + 4380, yQ8 * 2 + 947);
+  const uint8_t c = valueNoiseCached(cache.octave[2], xQ8 * 4 + 1357, yQ8 * 4 + 7654);
   return static_cast<uint8_t>((55U * a + 30U * b + 15U * c + 50U) / 100U);
 }
 
@@ -96,21 +122,10 @@ uint8_t smoothByte(uint8_t a, uint8_t b, uint8_t x) {
   return static_cast<uint8_t>(q > 255U ? 255U : q);
 }
 
-uint8_t gridSample(const uint8_t* field, int x, int y) {
-  const int gx = x / kStep;
-  const int gy = y / kStep;
-  const int i = gy * kGridWidth + gx;
-  if (gx >= kGridWidth - 1 || gy >= kGridHeight - 1) return field[i];
-  const uint8_t tx = static_cast<uint8_t>((x & 3) * 64);
-  const uint8_t ty = static_cast<uint8_t>((y & 3) * 64);
-  const uint8_t top = lerp8(field[i], field[i + 1], tx);
-  const uint8_t bottom = lerp8(field[i + kGridWidth], field[i + kGridWidth + 1], tx);
-  return lerp8(top, bottom, ty);
-}
-
 void buildFire(uint32_t tick) {
   const int32_t rise = static_cast<int32_t>(phaseQ8(tick, 150U));
   const int32_t fastRise = static_cast<int32_t>(phaseQ8(tick, 285U));
+  Fbm3Cache bendCache = {}, curlCache = {}, bodyCache = {}, lickCache = {};
   for (int gy = 0; gy < kGridHeight; ++gy) {
     const int y = gy * kStep;
     const int32_t py = y * 256;
@@ -119,11 +134,11 @@ void buildFire(uint32_t tick) {
       const int32_t px = x * 256;
       // Wide, slowly sheared eddies make the outer tongues bend; a second
       // moving octave breaks the edge into finer licks instead of stripes.
-      const uint8_t bend = fbm3(px / 17, py / 19 + rise / 2);
-      const uint8_t curl = fbm3(px / 11 + rise / 5, py / 13 + rise / 3);
-      const uint8_t body = fbm3(px / 6 + (static_cast<int32_t>(bend) - 128) * 3,
+      const uint8_t bend = fbm3Cached(bendCache, px / 17, py / 19 + rise / 2);
+      const uint8_t curl = fbm3Cached(curlCache, px / 11 + rise / 5, py / 13 + rise / 3);
+      const uint8_t body = fbm3Cached(bodyCache, px / 6 + (static_cast<int32_t>(bend) - 128) * 3,
                                 py / 9 + rise);
-      const uint8_t lick = fbm3(px / 3 - (static_cast<int32_t>(curl) - 128) * 2,
+      const uint8_t lick = fbm3Cached(lickCache, px / 3 - (static_cast<int32_t>(curl) - 128) * 2,
                                 py / 4 + fastRise);
 
       const int radius = 18 + (kHeight - y) * 102 / kHeight +
@@ -145,17 +160,18 @@ void buildFire(uint32_t tick) {
 void buildFirePortrait(uint32_t tick) {
   const int32_t rise = static_cast<int32_t>(phaseQ8(tick, 150U));
   const int32_t fastRise = static_cast<int32_t>(phaseQ8(tick, 285U));
+  Fbm3Cache bendCache = {}, curlCache = {}, bodyCache = {}, lickCache = {};
   for (int gy = 0; gy < kPortraitGridHeight; ++gy) {
     const int y = gy * kStep;
     const int32_t py = y * 256;
     for (int gx = 0; gx < kPortraitGridWidth; ++gx) {
       const int x = gx * kStep;
       const int32_t px = x * 256;
-      const uint8_t bend = fbm3(px / 17, py / 19 + rise / 2);
-      const uint8_t curl = fbm3(px / 11 + rise / 5, py / 13 + rise / 3);
-      const uint8_t body = fbm3(px / 6 + (static_cast<int32_t>(bend) - 128) * 3,
+      const uint8_t bend = fbm3Cached(bendCache, px / 17, py / 19 + rise / 2);
+      const uint8_t curl = fbm3Cached(curlCache, px / 11 + rise / 5, py / 13 + rise / 3);
+      const uint8_t body = fbm3Cached(bodyCache, px / 6 + (static_cast<int32_t>(bend) - 128) * 3,
                                 py / 9 + rise);
-      const uint8_t lick = fbm3(px / 3 - (static_cast<int32_t>(curl) - 128) * 2,
+      const uint8_t lick = fbm3Cached(lickCache, px / 3 - (static_cast<int32_t>(curl) - 128) * 2,
                                 py / 4 + fastRise);
       // Portrait-native silhouette: the front spans 240x320 directly, with
       // its width bounded from the 240px panel width instead of remapping the
@@ -181,23 +197,25 @@ void buildLava(uint32_t tick) {
   const int32_t driftY = static_cast<int32_t>(phaseQ8(tick, 25U));
   const int32_t churnX = static_cast<int32_t>(phaseQ8(tick, 68U));
   const int32_t churnY = static_cast<int32_t>(phaseQ8(tick, 43U));
+  Fbm3Cache warpCache = {}, fineCache = {}, churnCache = {};
+  NoiseCache broadCache = {};
   for (int gy = 0; gy < kGridHeight; ++gy) {
     const int y = gy * kStep;
     const int32_t py = y * 256;
     for (int gx = 0; gx < kGridWidth; ++gx) {
       const int x = gx * kStep;
       const int32_t px = x * 256;
-      const uint8_t warp = fbm3(px / 28 + driftX / 2, py / 23 - driftY / 2);
-      const uint8_t broad = valueNoise(px / 27 + driftX +
+      const uint8_t warp = fbm3Cached(warpCache, px / 28 + driftX / 2, py / 23 - driftY / 2);
+      const uint8_t broad = valueNoiseCached(broadCache, px / 27 + driftX +
                                            (static_cast<int32_t>(warp) - 128) * 3,
                                        py / 24 + driftY +
                                            (static_cast<int32_t>(warp) - 128) * 2);
-      const uint8_t fine = fbm3(px / 10 + driftX +
+      const uint8_t fine = fbm3Cached(fineCache, px / 10 + driftX +
                                     (static_cast<int32_t>(warp) - 128) * 2,
                                 py / 9 + driftY -
                                     (static_cast<int32_t>(warp) - 128));
       const uint8_t plates = static_cast<uint8_t>((72U * broad + 28U * fine + 50U) / 100U);
-      const uint8_t churn = fbm3(px / 8 - churnX +
+      const uint8_t churn = fbm3Cached(churnCache, px / 8 - churnX +
                                      (static_cast<int32_t>(warp) - 128) * 2,
                                  py / 8 + churnY -
                                      (static_cast<int32_t>(plates) - 128));
@@ -285,24 +303,6 @@ uint16_t mix565(uint16_t a, uint16_t b, uint8_t t) {
   return static_cast<uint16_t>((r << 11) | (g << 5) | b5);
 }
 
-uint16_t firePixel(int x, int y, uint32_t tick) {
-  int heat = gridSample(g_fieldA, x, y);
-  const int detail = gridSample(g_fieldB, x, y);
-  heat += (detail - 128) / 5;
-  uint8_t h = clamp8(heat);
-
-  // Stable, cell-hashed embers rise slowly through the hot air. Their sparse
-  // 4px lattice is deliberate and costs no particle buffer or per-frame RNG.
-  const int rise = static_cast<int>((tick % 480U) / 8U);
-  const int cy = (y + rise) / 4;
-  const uint8_t ember = hashCell(x / 4, cy);
-  if (ember == 255U && h > 12U && ((x & 3) == ((ember >> 1) & 3)) &&
-      (((y + rise) & 3) == ((ember >> 3) & 3))) {
-    h = 255U;
-  }
-  return fireColour(h);
-}
-
 uint8_t gridSamplePortrait(const uint8_t* field, int x, int y) {
   const int gx = x / kStep;
   const int gy = y / kStep;
@@ -332,46 +332,102 @@ uint16_t firePixelPortrait(int x, int y, uint32_t tick) {
   return fireColour(h);
 }
 
-uint16_t lavaPixel(int x, int y, uint32_t tick) {
-  const uint8_t plate = gridSample(g_fieldA, x, y);
-  const uint8_t churn = gridSample(g_fieldB, x, y);
-  const int distance = plate > 128U ? plate - 128 : 128 - plate;
-  const uint8_t seam = clamp8(255 - distance * 9);
-  const int heat = 35 + (static_cast<int>(churn) - 128) / 3 + seam * 3 / 4;
-  const uint16_t molten = lavaColour(clamp8(heat));
+// Landscape row renderers. renderThermalFx() validates x < 320 and y < 240,
+// so gx <= 79 and gy <= 59 and gridSample()'s edge branch never fires; the
+// interpolation below is the same lerp8 sequence without that branch.
+struct GridRow {
+  const uint8_t* top;
+  const uint8_t* bottom;
+  uint8_t ty;
+};
 
-  // Basalt plates are dark and rough. Their shared scalar boundary keeps
-  // orange seams connected instead of turning the field into independent
-  // decorative stripes.
-  const uint8_t crust = smoothByte(117U, 174U, plate);
-  const uint8_t crustMask = static_cast<uint8_t>(
-      (static_cast<uint16_t>(crust) * (255U - seam) * 220U) / (255U * 255U));
-  const int rough = (static_cast<int>(churn) - 128) / 8;
-  const uint8_t cr = clamp8(18 + rough);
-  const uint8_t cg = clamp8(7 + rough / 3);
-  const uint8_t cb = clamp8(8 + rough / 4);
-  const uint16_t crustColour = pack565(cr, cg, cb);
-  uint16_t colour = mix565(molten, crustColour, crustMask);
+inline GridRow gridRow(const uint8_t* field, int y) {
+  const int gy = y / kStep;
+  GridRow row;
+  row.top = field + gy * kGridWidth;
+  row.bottom = row.top + kGridWidth;
+  row.ty = static_cast<uint8_t>((y & 3) * 64);
+  return row;
+}
 
-  // A few independently phased pin glints suggest bubbles pushing under the
-  // crust. Their positions and timing are deterministic for captures.
-  const uint8_t seed = hashCell(x / 12, y / 12);
-  if (seed > 251U) {
-    const uint32_t phase = (tick / 2U + seed) % 96U;
-    const int lx = x % 12;
-    const int ly = y % 12;
-    const int cx = 3 + (seed & 3U);
-    const int cy = 3 + ((seed >> 2) & 3U);
-    const int dx = lx - cx;
-    const int dy = ly - cy;
-    const int radius2 = dx * dx + dy * dy;
-    if (phase >= 88U && radius2 <= 2 && seam > 55U) {
-      colour = pack565(255U, 238U, 142U);
-    } else if (phase >= 86U && radius2 <= 5 && seam > 85U) {
-      colour = mix565(colour, pack565(255U, 126U, 22U), 150U);
+inline uint8_t gridRowSample(const GridRow& row, int x) {
+  const int gx = x / kStep;
+  const uint8_t tx = static_cast<uint8_t>((x & 3) * 64);
+  const uint8_t top = lerp8(row.top[gx], row.top[gx + 1], tx);
+  const uint8_t bottom = lerp8(row.bottom[gx], row.bottom[gx + 1], tx);
+  return lerp8(top, bottom, row.ty);
+}
+
+void renderFireRow(uint16_t* out, int x0, int width, int y, uint32_t tick) {
+  const GridRow heatRow = gridRow(g_fieldA, y);
+  const GridRow detailRow = gridRow(g_fieldB, y);
+  const int rise = static_cast<int>((tick % 480U) / 8U);
+  const int cy = (y + rise) / 4;
+  const int emberY = (y + rise) & 3;
+  int block = -1;
+  uint8_t ember = 0;
+  for (int col = 0; col < width; ++col) {
+    const int x = x0 + col;
+    int heat = gridRowSample(heatRow, x);
+    const int detail = gridRowSample(detailRow, x);
+    heat += (detail - 128) / 5;
+    uint8_t h = clamp8(heat);
+    if (x / 4 != block) {
+      block = x / 4;
+      ember = hashCell(block, cy);
     }
+    if (ember == 255U && h > 12U && ((x & 3) == ((ember >> 1) & 3)) &&
+        (emberY == ((ember >> 3) & 3))) {
+      h = 255U;
+    }
+    out[col] = fireColour(h);
   }
-  return colour;
+}
+
+void renderLavaRow(uint16_t* out, int x0, int width, int y, uint32_t tick) {
+  const GridRow plateRow = gridRow(g_fieldA, y);
+  const GridRow churnRow = gridRow(g_fieldB, y);
+  const int ly = y % 12;
+  int block = -1;
+  uint8_t seed = 0;
+  for (int col = 0; col < width; ++col) {
+    const int x = x0 + col;
+    const uint8_t plate = gridRowSample(plateRow, x);
+    const uint8_t churn = gridRowSample(churnRow, x);
+    const int distance = plate > 128U ? plate - 128 : 128 - plate;
+    const uint8_t seam = clamp8(255 - distance * 9);
+    const int heat = 35 + (static_cast<int>(churn) - 128) / 3 + seam * 3 / 4;
+    const uint16_t molten = lavaColour(clamp8(heat));
+    const uint8_t crust = smoothByte(117U, 174U, plate);
+    const uint8_t crustMask = static_cast<uint8_t>(
+        (static_cast<uint16_t>(crust) * (255U - seam) * 220U) / (255U * 255U));
+    const int rough = (static_cast<int>(churn) - 128) / 8;
+    const uint8_t cr = clamp8(18 + rough);
+    const uint8_t cg = clamp8(7 + rough / 3);
+    const uint8_t cb = clamp8(8 + rough / 4);
+    const uint16_t crustColour = pack565(cr, cg, cb);
+    uint16_t colour = mix565(molten, crustColour, crustMask);
+
+    if (x / 12 != block) {
+      block = x / 12;
+      seed = hashCell(block, y / 12);
+    }
+    if (seed > 251U) {
+      const uint32_t phase = (tick / 2U + seed) % 96U;
+      const int lx = x % 12;
+      const int cx = 3 + (seed & 3U);
+      const int cy = 3 + ((seed >> 2) & 3U);
+      const int dx = lx - cx;
+      const int dy = ly - cy;
+      const int radius2 = dx * dx + dy * dy;
+      if (phase >= 88U && radius2 <= 2 && seam > 55U) {
+        colour = pack565(255U, 238U, 142U);
+      } else if (phase >= 86U && radius2 <= 5 && seam > 85U) {
+        colour = mix565(colour, pack565(255U, 126U, 22U), 150U);
+      }
+    }
+    out[col] = colour;
+  }
 }
 
 }  // namespace
@@ -397,10 +453,8 @@ void renderThermalFx(uint16_t* dst, int x0, int y0, int width, int rows,
   for (int row = 0; row < rows; ++row) {
     const int y = y0 + row;
     uint16_t* out = dst + static_cast<size_t>(row) * width;
-    for (int col = 0; col < width; ++col) {
-      const int x = x0 + col;
-      out[col] = effect == 0U ? firePixel(x, y, tick) : lavaPixel(x, y, tick);
-    }
+    if (effect == 0U) renderFireRow(out, x0, width, y, tick);
+    else renderLavaRow(out, x0, width, y, tick);
   }
 }
 
