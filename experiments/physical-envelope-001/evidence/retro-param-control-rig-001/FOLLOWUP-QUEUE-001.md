@@ -95,6 +95,33 @@ quality-preserving 26 fps tuple only when firmware changes are practical. Do not
 claim that target until p95 is at most 38.461 ms. Any quality reduction remains
 explicitly separate.
 
+### Prepared next: fast live-control modulation under peak compute
+
+Once cohort 061 closes COM28, start from its qualified live medium tuple and use
+the no-STOP update mode to move to 8×4, sweep all seven controls through their
+representative limits while PFX stays active, then restore medium and capture
+the final native GRAM frame. Each update gets a 250 ms settle; every set is
+acknowledged and followed by active-status and tick checks. This measures live
+control throughput across the compute extremes without treating it as a frame
+rate benchmark.
+
+```powershell
+$fw = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001/firmware-o3.bin'
+$out = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001'
+python experiments/physical-envelope-001/tools/retro_param_sweep.py `
+  --firmware $fw --profile O3 --output "$out/physical-qualification-062-rapid-live-control" `
+  --live-updates --preview-seconds 0.25 --snapshot-final --leave-live `
+  --set layers=8 --set detail=4 `
+  --set phase=0 --set phase=16384 --set phase=32768 --set phase=49152 --set phase=65535 --set phase=0 `
+  --set speed=0 --set speed=8 --set speed=1 --set speed=7 --set speed=4 `
+  --set hue=0 --set hue=51 --set hue=102 --set hue=153 --set hue=204 --set hue=255 --set hue=128 `
+  --set scale_q8=64 --set scale_q8=256 --set scale_q8=512 --set scale_q8=768 --set scale_q8=1024 --set scale_q8=512 `
+  --set blend=0 --set blend=1 --set blend=2 --set blend=3 --set blend=1 `
+  --set layers=1 --set layers=4 --set layers=8 --set layers=8 `
+  --set detail=1 --set detail=2 --set detail=4 --set detail=4 `
+  --set phase=0 --set speed=8 --set hue=128 --set scale_q8=512 --set layers=2 --set blend=1 --set detail=1
+```
+
 ## Current binding and safe operating limits
 
 - COM28 is the CH340 mission port. Every new cohort records the full runtime
