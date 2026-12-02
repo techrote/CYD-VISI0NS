@@ -178,6 +178,16 @@ After the 20-minute 8×4 live soak, 1×1 completed 20 × 120-frame repeats at 24
 
 Evidence: [post-20-minute maximum-compute low-work recovery with 2,400 raw samples and paired GRAM captures](physical-qualification-066-post-maxwork-20min-recovery/README.md).
 
+## Post-one-hour maximum-compute recovery check
+
+After the one-hour 8×4 live soak, 1×1 completed 20 × 120-frame repeats at 24 fps.
+
+| Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Result |
+| ---: | ---: | :---: | --- | :---: |
+| 20 × 120 | 38.503–38.504 ms | pass | 039d08e5 / 039d08e5 (match) | PASS at 24 fps |
+
+Evidence: [post-one-hour maximum-compute low-work recovery with raw samples and paired GRAM captures](physical-qualification-068-post-maxwork-1h-recovery/README.md).
+
 ## Five-minute maximum-compute stability cohort
 
 The 8×4 tuple remained live for 300 seconds before 5 × 120-frame repeats. This stress run is expected to miss 16 fps; its purpose is to qualify sustained maximum compute, heap integrity, serial capture and LCD readback stability.
@@ -209,6 +219,110 @@ The 8×4 tuple ran live for 20 minutes, followed by 5 × 120-frame repeats. The 
 
 The result remains comparable with both shorter maximum-compute soaks; see the separate post-stress recovery cohort for the returned 1×1 performance.
 Evidence: [20-minute maximum-compute soak with raw samples and paired native GRAM readbacks](physical-qualification-065-maxwork-20min-soak/README.md).
+
+## One-hour maximum-compute endurance cohort
+
+The 8×4 tuple ran live for 60 minutes, followed by 5 × 120-frame repeats. The frame-rate target miss is expected; the test checks endurance, heap integrity and LCD/serial stability.
+
+| Live preview | Repeats | p95 range | Heap integrity | Before/after LCD GRAM |
+| ---: | ---: | ---: | :---: | --- |
+| 60 min | 5 × 120 | 312.222–312.223 ms | pass | 9bdf1c5f / 9bdf1c5f (match) |
+
+The 16 fps miss is expected for the maximum workload; interpret this alongside the subsequent 1×1 recovery result.
+Evidence: [one-hour maximum-compute soak with paired GRAM captures and raw samples](physical-qualification-067-maxwork-1h-soak/README.md).
+
+## Ten-minute 4×2 intermediate-compute stability
+
+The 4×2, blend-1 tuple ran live for 10 minutes before 5 × 120-frame repeats. This workload is descriptive because the available acceptance floor is 16 fps.
+
+| Repeats | p95 range | Approx. fps | Heap integrity | Frame hash | Before/after GRAM | 16 fps |
+| ---: | ---: | ---: | :---: | --- | --- | :---: |
+| 5 × 120 | 109.755–109.755 ms | 9.11 | pass | `7a1d4852` | `e24d065d` / `e24d065d` (match) | MISS |
+
+The image and heap remained stable, but this visually richer tuple services only about 9.11 frames per second. The 1×1 recovery immediately afterward passed 20/20 at 24 fps and restored GRAM `039d08e5`.
+Evidence: [4×2 ten-minute soak](physical-qualification-069-l4d2-10min-soak/README.md), [post-soak 1×1 recovery](physical-qualification-070-l4d2-lowwork-recovery/README.md).
+
+## Post-4×2 intermediate-load recovery
+
+| Repeats | p95 range | Heap integrity | Frame hash | Before/after GRAM | 24 fps |
+| ---: | ---: | :---: | --- | --- | :---: |
+| 20 × 120 | 38.503–38.505 ms | pass | `91c5c6d9` | `039d08e5` / `039d08e5` (match) | PASS |
+
+Evidence: [post-4×2 1×1 recovery with 2,400 samples](physical-qualification-070-l4d2-lowwork-recovery/README.md).
+
+## 4×2 blend-mode cost comparison
+
+All four blend operators were compared at four layers × detail 2, with five 120-frame repeats and paired native LCD GRAM readbacks per operator.
+
+| Blend | Repeats | p95 (ms) | Approx. fps | Heap minimum | Repeat-stable | GRAM before/after |
+| --- | ---: | ---: | ---: | ---: | :---: | :---: |
+| average-sum | 5 | 127.808 | 7.82 | 160,776 B | yes | `8307903b` match |
+| product interference | 5 | 109.755 | 9.11 | 160,776 B | yes | `e24d065d` match |
+| absolute difference | 5 | 123.937 | 8.07 | 160,776 B | yes | `05b2d54f` match |
+| sign-gated | 5 | 109.755 | 9.11 | 160,776 B | yes | `35314e2b` match |
+
+Product interference and sign-gated blend are tied at 109.755 ms. Average-sum costs 16.5% more time and absolute difference 12.9% more than that pair at this tuple. These operators produce distinct captured output, so blend 3 is a quality alternative with no measured timing penalty relative to blend 1 in this test.
+Evidence: [4×2 four-mode blend comparison](physical-qualification-071-l4d2-blend-modes/README.md).
+
+## Detail-cost comparison at four layers
+
+Detail varied from 1 through 4 at four layers and product interference, with five 120-frame repeats per setting.
+
+| Detail | Repeats | p95 (ms) | Approx. fps | Heap minimum | Repeat-stable | GRAM |
+| ---: | ---: | ---: | ---: | ---: | :---: | --- |
+| 1 | 5 | 69.777 | 14.33 | 160,776 B | yes | `231f0ebd` |
+| 2 | 5 | 109.755 | 9.11 | 160,776 B | yes | `e24d065d` |
+| 3 | 5 | 139.415 | 7.17 | 160,776 B | yes | `49036687` |
+| 4 | 5 | 170.365 | 5.87 | 160,776 B | yes | `edbeeb3c` |
+
+Reducing detail from 2 to 1 lowers p95 by 36.4% at four layers, but still misses 16 fps at 69.777 ms. Detail 3 and 4 cost 27.0% and 55.2% more than detail 2. These are explicit quality-control tradeoffs; the higher detail settings remain available.
+Evidence: [four-layer detail sweep](physical-qualification-072-l4-detail-sweep/README.md).
+
+## Layer-count cost curve at detail 1
+
+Layer count varied from 1 through 8 while speed, scale, hue, blend and detail stayed fixed. Five 120-frame repeats and before/after GRAM captures were collected per point.
+
+| Layers | Repeats | p95 (ms) | Approx. fps | 16 fps target | Heap minimum | Repeat-stable |
+| ---: | ---: | ---: | ---: | :---: | ---: | :---: |
+| 1 | 5 | 38.504 | 25.97 | PASS | 160,776 B | yes |
+| 2 | 5 | 49.147 | 20.35 | PASS | 160,776 B | yes |
+| 3 | 5 | 59.473 | 16.81 | PASS | 160,776 B | yes |
+| 4 | 5 | 69.777 | 14.33 | MISS | 160,776 B | yes |
+| 5 | 5 | 80.097 | 12.48 | MISS | 160,776 B | yes |
+| 6 | 5 | 90.410 | 11.06 | MISS | 160,776 B | yes |
+| 7 | 5 | 100.731 | 9.93 | MISS | 160,776 B | yes |
+| 8 | 5 | 111.042 | 9.01 | MISS | 160,776 B | yes |
+
+Evidence: [layer-count sweep at detail 1](physical-qualification-073-layer-sweep-detail1/README.md).
+
+## Post-layer-sweep recovery qualification
+
+The 1×1 baseline completed 20 × 120-frame repeats after the 40-block layer-count sweep.
+
+| p95 range | Heap integrity | Before/after GRAM | 24 fps |
+| ---: | :---: | --- | :---: |
+| 38.503–38.505 ms | pass | `039d08e5` / `039d08e5` (match) | PASS |
+
+Evidence: [post-layer-sweep 1×1 recovery with 2,400 samples](physical-qualification-074-layer-sweep-lowwork-recovery/README.md).
+
+## One-hour 3×1 detail-1 qualification
+
+The three-layer, detail-1 product-blend tuple remained live for 60 minutes, followed by 5 × 120-frame repeats.
+
+| Live preview | Repeats | p95 range | Approx. fps | Heap integrity | Frame hash | GRAM pair | 16 fps |
+| ---: | ---: | ---: | ---: | :---: | --- | --- | :---: |
+| 60 min | 5 × 120 | 59.473–59.473 ms | 16.81 | pass | `bf7fde51` | `5812dbe1` / `5812dbe1` (match) | PASS |
+
+This is the first sustained hour-scale result for the highest measured detail-1 point inside the 16 fps floor; the margin is about 3.03 ms per frame. It remains below 18 fps and is an explicit detail-quality setting.
+Evidence: [one-hour 3×1 detail-1 soak](physical-qualification-075-l3d1-1h-soak/README.md).
+
+## Post-one-hour 3×1 recovery
+
+| Repeats | p95 range | Heap integrity | Before/after GRAM | 24 fps |
+| ---: | ---: | :---: | --- | :---: |
+| 20 × 120 | 38.503–38.505 ms | pass | `039d08e5` / `039d08e5` (match) | PASS |
+
+Evidence: [post-one-hour 1×1 recovery](physical-qualification-076-l3d1-1h-recovery/README.md).
 
 ## Animation cadence, phase and saturated modulation
 

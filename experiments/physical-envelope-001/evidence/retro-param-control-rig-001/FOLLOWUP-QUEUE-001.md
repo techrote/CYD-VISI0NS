@@ -49,6 +49,36 @@ sending `STOP` or changing parameters. COM16 and COM27 remain untouched.
   `9bdf1c5f`.
 - **Post-20-minute recovery:** 1×1 again passed all 20 repeats at 24 fps with
   38.503–38.505 ms p95, intact heap, and paired `039d08e5` hashes.
+- **One-hour maximum-compute endurance:** 8×4 remained live for 3,600 seconds;
+  five repeats stayed at 312.222–312.223 ms p95. Heap checks passed with no
+  reset/error records, and the GRAM pair matched `9bdf1c5f`.
+- **Post-one-hour recovery:** 1×1 passed all 20 repeats at 24 fps with
+  38.503–38.504 ms p95, intact heap, and matching `039d08e5` captures.
+- **Ten-minute 4×2 stability:** the intermediate 4×2 tuple remained live for
+  600 seconds. Five repeats measured 109.753–109.755 ms p95 (~9.11 fps), with
+  identical `7a1d4852` frame hashes, intact heap, and matching `e24d065d` GRAM.
+  This is a stability characterization and expected 16 fps miss.
+- **4×2 recovery:** after the intermediate soak, 1×1 passed 20/20 at 24 fps;
+  p95 was 38.503–38.505 ms and GRAM returned to `039d08e5`.
+- **4×2 blend-mode comparison:** with four layers and detail 2, product and
+  sign-gated each measured 109.755 ms p95; absolute difference measured
+  123.937 ms; average-sum 127.808 ms. Five repeats per mode, heap floor
+  160,776 B, deterministic hashes, and matching before/after GRAM captures.
+- **Four-layer detail sweep:** detail 1–4 measured 69.776–69.777,
+  109.755, 139.415, and 170.365 ms p95. Each point had five consistent
+  repeats, intact heap and a paired LCD capture.
+- **Layer-count sweep at detail 1:** layers 1–8 measured 38.503–38.504,
+  49.147, 59.473, 69.776–69.777, 80.097, 90.409–90.410, 100.730–100.731,
+  and 111.041–111.042 ms p95. Three layers pass the 16 fps floor at 16.81 fps;
+  four layers and above miss it. All 40 repeats were stable with intact heap.
+- **Post-layer-sweep recovery:** 1×1 passed 20/20 at 24 fps with p95
+  38.503–38.505 ms, stable frame hash `91c5c6d9`, and matching `039d08e5` GRAM.
+- **One-hour 3×1 detail-1 qualification:** three layers, detail 1 and product
+  blend stayed live for 3,600 seconds. All five repeats measured 59.473 ms p95
+  (16.81 fps), with intact heap, stable `bf7fde51` frame hash and matching
+  `5812dbe1` GRAM captures. No reset or serial errors occurred.
+- **Post-one-hour 3×1 recovery:** 1×1 passed 20/20 at 24 fps; p95 was
+  38.503–38.505 ms, frame hash `91c5c6d9`, and paired GRAM `039d08e5` matched.
 - **Active external controls:** 18 ordered `PFX SET` operations across all
   seven parameters stayed active throughout; every 0.5-second settle advanced
   the frame tick. The final tuple returned exactly to baseline and its tick-17
@@ -86,37 +116,36 @@ sending `STOP` or changing parameters. COM16 and COM27 remain untouched.
 
 Evidence and raw UART data are in `PHYSICAL-QUALIFICATION-001.md`,
 `PHYSICAL-QUALIFICATION-002-PIPELINE-AND-BLENDS.md`, and cohort directories
-039–066. The report generator regenerates aggregate tables and CSVs:
+039–076. The report generator regenerates aggregate tables and CSVs:
 
 ```powershell
 python experiments/physical-envelope-001/tools/retro_param_report.py
 python -m unittest discover -s experiments/physical-envelope-001/tools -p test_retro_param_sweep.py -v
 ```
 
-## Next: one-hour maximum-compute endurance
+## Next: 3×1 blend cost and appearance
 
-The twenty-minute 8×4 run reproduced the five- and ten-minute results exactly.
-Extend the uninterrupted live interval to one hour, retain paired GRAM captures
-and five repeated benchmark blocks, then repeat 1×1 recovery. The maximum tuple
-is expected to miss 16 fps; use this run to measure stability, heap integrity,
-and image determinism, not to claim that target.
+The one-hour three-layer, detail-1 product-blend test passed the 16 fps service
+floor and recovered cleanly. Compare all four blend operators at this same
+workload with paired captures to see which alternatives preserve that margin
+and visual character. Detail 1 remains an explicit quality setting; retain
+full-detail modes separately.
 
 ```powershell
 $fw = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001/firmware-o3.bin'
 $out = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001'
 python experiments/physical-envelope-001/tools/retro_param_sweep.py `
-  --firmware $fw --profile O3 --output "$out/physical-qualification-067-maxwork-1h-soak" `
+  --firmware $fw --profile O3 --output "$out/physical-qualification-077-l3d1-blend-modes" `
   --target-fps 16 --set phase=0 --set speed=4 --set hue=128 --set scale_q8=512 `
-  --set layers=8 --set blend=1 --set detail=4 --frames 120 --repetitions 5 `
-  --preview-seconds 3600 `
+  --set layers=3 --set detail=1 --sweep blend=0:3:1 --frames 120 --repetitions 5 `
   --transfer stream --rows 16 --pipe 1 --snapshot-before --snapshot --leave-live
 ```
 
-After 067, run another 1×1 post-stress recovery cohort at the 24 fps threshold
-with 20 × 120-frame repeats and paired GRAM captures. Continue the search for a
-quality-preserving 26 fps tuple only when firmware changes are practical. Do not
-claim that target until p95 is at most 38.461 ms; any quality reduction remains
-explicitly separate.
+Then run 1×1 recovery in `physical-qualification-078-l3d1-blend-recovery`:
+24 fps, 20 × 120-frame repeats, with before/after GRAM captures. Keep the
+measured 24/18/16 fps limits separate: the present 3×1 point is qualified at
+16 fps only. Continue looking for quality-preserving speedups separately and
+do not claim 26 fps until p95 is at most 38.461 ms.
 
 ## Current binding and safe operating limits
 

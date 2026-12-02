@@ -663,6 +663,167 @@ def make_continuation_report(cohorts, output):
             'Evidence: [one-hour maximum-compute soak with paired GRAM captures and raw samples](physical-qualification-067-maxwork-1h-soak/README.md).',
             '',
         ]
+    intermediate = by_name.get('physical-qualification-069-l4d2-10min-soak')
+    if intermediate:
+        summary = intermediate['summary']
+        receipt = intermediate['receipt']
+        config = intermediate['configs'][0]
+        snaps = summary.get('snapshots', [])
+        by_stage = {snap.get('stage'): snap.get('fnv32') for snap in snaps}
+        hashes = {row.get('frame_hash') for row in summary.get('results', [])}
+        heap_ok = all(item['heap_integrity_all'] for item in intermediate['configs'])
+        lines += [
+            '## Ten-minute 4×2 intermediate-compute stability',
+            '',
+            f"The 4×2, blend-1 tuple ran live for {int(receipt.get('preview_seconds_per_configuration', 0)) // 60} minutes before {intermediate['repeated_runs']} × 120-frame repeats. This workload is descriptive because the available acceptance floor is 16 fps.",
+            '',
+            '| Repeats | p95 range | Approx. fps | Heap integrity | Frame hash | Before/after GRAM | 16 fps |',
+            '| ---: | ---: | ---: | :---: | --- | --- | :---: |',
+            f"| {intermediate['repeated_runs']} × 120 | {config['p95_min_us'] / 1000:.3f}–{config['p95_max_us'] / 1000:.3f} ms | {1_000_000 / config['p95_max_us']:.2f} | {'pass' if heap_ok else 'fail'} | `{next(iter(hashes)) if len(hashes) == 1 else 'unstable'}` | `{by_stage.get('before', 'missing')}` / `{by_stage.get('after', 'missing')}` ({'match' if by_stage.get('before') == by_stage.get('after') else 'different'}) | {'PASS' if config['pass_16fps'] else 'MISS'} |",
+            '',
+            'The image and heap remained stable, but this visually richer tuple services only about 9.11 frames per second. The 1×1 recovery immediately afterward passed 20/20 at 24 fps and restored GRAM `039d08e5`.',
+            'Evidence: [4×2 ten-minute soak](physical-qualification-069-l4d2-10min-soak/README.md), [post-soak 1×1 recovery](physical-qualification-070-l4d2-lowwork-recovery/README.md).',
+            '',
+        ]
+    post_intermediate = by_name.get('physical-qualification-070-l4d2-lowwork-recovery')
+    if post_intermediate:
+        summary = post_intermediate['summary']
+        config = post_intermediate['configs'][0]
+        snaps = summary.get('snapshots', [])
+        by_stage = {snap.get('stage'): snap.get('fnv32') for snap in snaps}
+        hashes = {row.get('frame_hash') for row in summary.get('results', [])}
+        lines += [
+            '## Post-4×2 intermediate-load recovery',
+            '',
+            '| Repeats | p95 range | Heap integrity | Frame hash | Before/after GRAM | 24 fps |',
+            '| ---: | ---: | :---: | --- | --- | :---: |',
+            f"| {post_intermediate['repeated_runs']} × 120 | {config['p95_min_us'] / 1000:.3f}–{config['p95_max_us'] / 1000:.3f} ms | {'pass' if all(item['heap_integrity_all'] for item in post_intermediate['configs']) else 'fail'} | `{next(iter(hashes)) if len(hashes) == 1 else 'unstable'}` | `{by_stage.get('before', 'missing')}` / `{by_stage.get('after', 'missing')}` ({'match' if by_stage.get('before') == by_stage.get('after') else 'different'}) | {'PASS' if config['pass_24fps'] else 'MISS'} |",
+            '',
+            'Evidence: [post-4×2 1×1 recovery with 2,400 samples](physical-qualification-070-l4d2-lowwork-recovery/README.md).',
+            '',
+        ]
+    blend_stress = by_name.get('physical-qualification-071-l4d2-blend-modes')
+    if blend_stress:
+        summary = blend_stress['summary']
+        lines += [
+            '## 4×2 blend-mode cost comparison',
+            '',
+            'All four blend operators were compared at four layers × detail 2, with five 120-frame repeats and paired native LCD GRAM readbacks per operator.',
+            '',
+            '| Blend | Repeats | p95 (ms) | Approx. fps | Heap minimum | Repeat-stable | GRAM before/after |',
+            '| --- | ---: | ---: | ---: | ---: | :---: | :---: |',
+        ]
+        for config in sorted(blend_stress['configs'], key=lambda item: int(item['blend'])):
+            rows = [row for row in summary.get('results', []) if int(row['blend']) == int(config['blend'])]
+            hashes = {row['frame_hash'] for row in rows}
+            snaps = [snap for snap in summary.get('snapshots', [])
+                     if int(snap.get('params', {}).get('blend', -1)) == int(config['blend'])]
+            snap_hashes = {snap.get('fnv32') for snap in snaps}
+            gramh = next(iter(snap_hashes)) if len(snap_hashes) == 1 else 'mixed/missing'
+            lines.append(f"| {blend_labels.get(int(config['blend']), config['blend'])} | {config['repeats']} | {config['p95_max_us'] / 1000:.3f} | {1_000_000 / config['p95_max_us']:.2f} | {config['heap_min_free_min']:,} B | {'yes' if len(hashes) == 1 else 'no'} | `{gramh}` {'match' if len(snaps) == 2 and len(snap_hashes) == 1 else 'check'} |")
+        lines += [
+            '',
+            'Product interference and sign-gated blend are tied at 109.755 ms. Average-sum costs 16.5% more time and absolute difference 12.9% more than that pair at this tuple. These operators produce distinct captured output, so blend 3 is a quality alternative with no measured timing penalty relative to blend 1 in this test.',
+            'Evidence: [4×2 four-mode blend comparison](physical-qualification-071-l4d2-blend-modes/README.md).',
+            '',
+        ]
+    detail_stress = by_name.get('physical-qualification-072-l4-detail-sweep')
+    if detail_stress:
+        summary = detail_stress['summary']
+        lines += [
+            '## Detail-cost comparison at four layers',
+            '',
+            'Detail varied from 1 through 4 at four layers and product interference, with five 120-frame repeats per setting.',
+            '',
+            '| Detail | Repeats | p95 (ms) | Approx. fps | Heap minimum | Repeat-stable | GRAM |',
+            '| ---: | ---: | ---: | ---: | ---: | :---: | --- |',
+        ]
+        for config in sorted(detail_stress['configs'], key=lambda item: int(item['detail'])):
+            rows = [row for row in summary.get('results', []) if int(row['detail']) == int(config['detail'])]
+            hashes = {row['frame_hash'] for row in rows}
+            snaps = [snap for snap in summary.get('snapshots', [])
+                     if int(snap.get('params', {}).get('detail', -1)) == int(config['detail'])]
+            snap_hashes = {snap.get('fnv32') for snap in snaps}
+            gramh = next(iter(snap_hashes)) if len(snaps) == 2 and len(snap_hashes) == 1 else 'unstable/missing'
+            lines.append(f"| {int(config['detail'])} | {config['repeats']} | {config['p95_max_us'] / 1000:.3f} | {1_000_000 / config['p95_max_us']:.2f} | {config['heap_min_free_min']:,} B | {'yes' if len(hashes) == 1 else 'no'} | `{gramh}` |")
+        lines += [
+            '',
+            'Reducing detail from 2 to 1 lowers p95 by 36.4% at four layers, but still misses 16 fps at 69.777 ms. Detail 3 and 4 cost 27.0% and 55.2% more than detail 2. These are explicit quality-control tradeoffs; the higher detail settings remain available.',
+            'Evidence: [four-layer detail sweep](physical-qualification-072-l4-detail-sweep/README.md).',
+            '',
+        ]
+    layer_stress = by_name.get('physical-qualification-073-layer-sweep-detail1')
+    if layer_stress:
+        summary = layer_stress['summary']
+        lines += [
+            '## Layer-count cost curve at detail 1',
+            '',
+            'Layer count varied from 1 through 8 while speed, scale, hue, blend and detail stayed fixed. Five 120-frame repeats and before/after GRAM captures were collected per point.',
+            '',
+            '| Layers | Repeats | p95 (ms) | Approx. fps | 16 fps target | Heap minimum | Repeat-stable |',
+            '| ---: | ---: | ---: | ---: | :---: | ---: | :---: |',
+        ]
+        for config in sorted(layer_stress['configs'], key=lambda item: int(item['layers'])):
+            rows = [row for row in summary.get('results', []) if int(row['layers']) == int(config['layers'])]
+            hashes = {row['frame_hash'] for row in rows}
+            lines.append(f"| {int(config['layers'])} | {config['repeats']} | {config['p95_max_us'] / 1000:.3f} | {1_000_000 / config['p95_max_us']:.2f} | {'PASS' if config['pass_16fps'] else 'MISS'} | {config['heap_min_free_min']:,} B | {'yes' if len(hashes) == 1 else 'no'} |")
+        lines += ['', 'Evidence: [layer-count sweep at detail 1](physical-qualification-073-layer-sweep-detail1/README.md).', '']
+    layer_recovery = by_name.get('physical-qualification-074-layer-sweep-lowwork-recovery')
+    if layer_recovery:
+        summary = layer_recovery['summary']
+        config = layer_recovery['configs'][0]
+        snaps = summary.get('snapshots', [])
+        by_stage = {snap.get('stage'): snap.get('fnv32') for snap in snaps}
+        lines += [
+            '## Post-layer-sweep recovery qualification',
+            '',
+            f"The 1×1 baseline completed {layer_recovery['repeated_runs']} × 120-frame repeats after the 40-block layer-count sweep.",
+            '',
+            '| p95 range | Heap integrity | Before/after GRAM | 24 fps |',
+            '| ---: | :---: | --- | :---: |',
+            f"| {config['p95_min_us'] / 1000:.3f}–{config['p95_max_us'] / 1000:.3f} ms | {'pass' if all(item['heap_integrity_all'] for item in layer_recovery['configs']) else 'fail'} | `{by_stage.get('before', 'missing')}` / `{by_stage.get('after', 'missing')}` ({'match' if by_stage.get('before') == by_stage.get('after') else 'different'}) | {'PASS' if config['pass_24fps'] else 'MISS'} |",
+            '',
+            'Evidence: [post-layer-sweep 1×1 recovery with 2,400 samples](physical-qualification-074-layer-sweep-lowwork-recovery/README.md).',
+            '',
+        ]
+    layer_1h = by_name.get('physical-qualification-075-l3d1-1h-soak')
+    if layer_1h:
+        summary = layer_1h['summary']
+        receipt = layer_1h['receipt']
+        config = layer_1h['configs'][0]
+        snaps = summary.get('snapshots', [])
+        by_stage = {snap.get('stage'): snap.get('fnv32') for snap in snaps}
+        hashes = {row.get('frame_hash') for row in summary.get('results', [])}
+        preview_min = int(receipt.get('preview_seconds_per_configuration', 0)) // 60
+        lines += [
+            '## One-hour 3×1 detail-1 qualification',
+            '',
+            f"The three-layer, detail-1 product-blend tuple remained live for {preview_min} minutes, followed by {layer_1h['repeated_runs']} × 120-frame repeats.",
+            '',
+            '| Live preview | Repeats | p95 range | Approx. fps | Heap integrity | Frame hash | GRAM pair | 16 fps |',
+            '| ---: | ---: | ---: | ---: | :---: | --- | --- | :---: |',
+            f"| {preview_min} min | {layer_1h['repeated_runs']} × 120 | {config['p95_min_us'] / 1000:.3f}–{config['p95_max_us'] / 1000:.3f} ms | {1_000_000 / config['p95_max_us']:.2f} | {'pass' if config['heap_integrity_all'] else 'fail'} | `{next(iter(hashes)) if len(hashes) == 1 else 'unstable'}` | `{by_stage.get('before', 'missing')}` / `{by_stage.get('after', 'missing')}` ({'match' if by_stage.get('before') == by_stage.get('after') else 'different'}) | {'PASS' if config['pass_16fps'] else 'MISS'} |",
+            '',
+            'This is the first sustained hour-scale result for the highest measured detail-1 point inside the 16 fps floor; the margin is about 3.03 ms per frame. It remains below 18 fps and is an explicit detail-quality setting.',
+            'Evidence: [one-hour 3×1 detail-1 soak](physical-qualification-075-l3d1-1h-soak/README.md).',
+            '',
+        ]
+    layer_1h_recovery = by_name.get('physical-qualification-076-l3d1-1h-recovery')
+    if layer_1h_recovery:
+        summary = layer_1h_recovery['summary']
+        config = layer_1h_recovery['configs'][0]
+        snaps = summary.get('snapshots', [])
+        by_stage = {snap.get('stage'): snap.get('fnv32') for snap in snaps}
+        lines += [
+            '## Post-one-hour 3×1 recovery',
+            '',
+            '| Repeats | p95 range | Heap integrity | Before/after GRAM | 24 fps |',
+            '| ---: | ---: | :---: | --- | :---: |',
+            f"| {layer_1h_recovery['repeated_runs']} × 120 | {config['p95_min_us'] / 1000:.3f}–{config['p95_max_us'] / 1000:.3f} ms | {'pass' if config['heap_integrity_all'] else 'fail'} | `{by_stage.get('before', 'missing')}` / `{by_stage.get('after', 'missing')}` ({'match' if by_stage.get('before') == by_stage.get('after') else 'different'}) | {'PASS' if config['pass_24fps'] else 'MISS'} |",
+            '',
+            'Evidence: [post-one-hour 1×1 recovery](physical-qualification-076-l3d1-1h-recovery/README.md).',
+            '',
+        ]
     lines += [
         '## Animation cadence, phase and saturated modulation',
         '',
