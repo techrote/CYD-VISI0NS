@@ -9,13 +9,13 @@ from unittest.mock import patch
 try:
     from retro_param_sweep import (
         Capture, PARAMETER_RANGES, PARAMETER_ORDER, build_configs, parse_assignment,
-        parse_benchmark, parse_record, parse_samples, param_tuple, param_tuple_hash,
+        parse_benchmark, parse_record, parse_samples, check_preview_seconds, param_tuple, param_tuple_hash,
         sweep_values, write_report,
     )
 except ModuleNotFoundError:
     from tools.retro_param_sweep import (
         Capture, PARAMETER_RANGES, PARAMETER_ORDER, build_configs, parse_assignment,
-        parse_benchmark, parse_record, parse_samples, param_tuple, param_tuple_hash,
+        parse_benchmark, parse_record, parse_samples, check_preview_seconds, param_tuple, param_tuple_hash,
         sweep_values, write_report,
     )
 
@@ -71,6 +71,14 @@ class ParameterSweepTests(unittest.TestCase):
         self.assertEqual(sweep_values('phase=9:3:-3'), ('phase', [9, 6, 3]))
         with self.assertRaises(ValueError):
             sweep_values('hue=0:8:-1')
+
+    def test_preview_limit_allows_long_physical_soak(self):
+        self.assertEqual(check_preview_seconds(600), 600.0)
+        self.assertEqual(check_preview_seconds(3600), 3600.0)
+        with self.assertRaises(ValueError):
+            check_preview_seconds(3600.1)
+        with self.assertRaises(ValueError):
+            check_preview_seconds(float('nan'))
 
     def test_cartesian_configurations_are_bounded(self):
         baseline = {name: low for name, (low, _) in PARAMETER_RANGES.items()}

@@ -14,6 +14,7 @@ import csv
 import hashlib
 import itertools
 import json
+import math
 from pathlib import Path
 import re
 import time
@@ -28,6 +29,7 @@ except ModuleNotFoundError:
 
 ROOT = Path(__file__).resolve().parents[1]
 PORT = 'COM28'
+MAX_PREVIEW_SECONDS = 3600.0
 PARAMETER_RANGES = {
     'phase': (0, 65535),
     'speed': (0, 8),
@@ -50,6 +52,13 @@ def parse_int(text, label):
         return int(text, 10)
     except ValueError as exc:
         raise ValueError(f'{label} must be an integer: {text!r}') from exc
+
+
+def check_preview_seconds(value):
+    value = float(value)
+    if not math.isfinite(value) or not 0 <= value <= MAX_PREVIEW_SECONDS:
+        raise ValueError(f'--preview-seconds must be within 0..{int(MAX_PREVIEW_SECONDS)}')
+    return value
 
 
 def check_parameter(name, value):
@@ -517,7 +526,7 @@ def main():
                         help='capture each tuple before live preview and benchmarks; combine with --snapshot for before/after')
     parser.add_argument('--snapshot-tick', type=int, default=17)
     parser.add_argument('--preview-seconds', type=float, default=0,
-                        help='show each setting live before benchmarking (0..120 seconds per tuple)')
+                        help='show each setting live before benchmarking (0..3600 seconds per tuple)')
     parser.add_argument('--timeout', type=float, default=0, help='PFX BENCH command timeout; 0 derives it from frames')
     parser.add_argument('--leave-live', action='store_true', help='leave the final PFX effect running after capture')
     parser.add_argument('--plan-only', action='store_true', help='validate command-line ranges and show sweep size without opening COM28')
@@ -530,8 +539,10 @@ def main():
         parser.error('--max-configs must be positive')
     if not 0 <= args.snapshot_tick <= 0xffffffff:
         parser.error('--snapshot-tick must fit uint32')
-    if not 0 <= args.preview_seconds <= 120:
-        parser.error('--preview-seconds must be within 0..120')
+    try:
+        args.preview_seconds = check_preview_seconds(args.preview_seconds)
+    except ValueError as exc:
+        parser.error(str(exc))
     if args.timeout < 0:
         parser.error('--timeout cannot be negative')
     if not args.firmware.is_file():

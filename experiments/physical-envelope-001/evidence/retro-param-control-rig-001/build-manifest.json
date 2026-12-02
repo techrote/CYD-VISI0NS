@@ -124,7 +124,7 @@
   },
   "validation": {
     "host_renderer": "PASS: 8 tuples per O2/O3, deterministic, tile-equivalent at 4/8/16 rows, offset tile 37x9",
-    "host_protocol": "PASS: 10 offline Python tests, including target identity and firmware MD5 checks before state changes plus distinct before/after GRAM snapshot capture",
+    "host_protocol": "PASS: 11 offline Python tests, including target identity and firmware MD5 checks before state changes, distinct before/after GRAM snapshots, and bounded long-preview control",
     "target_builds": "PASS: cyd-retro-pfx-o2 and cyd-retro-pfx-o3",
     "physical_uart_display_performance": "PASS: COM28 parameter control, live updates, bounds rejection, native LCD readback and timing matrix; 1/32 tuples at 24 fps and 0/32 at 26 fps or higher",
     "hardware_accessed": true,
@@ -157,6 +157,7 @@
       "parameter_modulation_sweeps": "scale_q8 64-1024 at five values and hue 0-255 at six values at 2x2; speed 0-8 at five values at 4x2; four phase offsets at 2x2; hue 0/127/254 and scale 64/544/1024 at 8x2; all settings change output hashes with flat timing at each workload",
       "repeat_soaks": "1x1 and 2x1 each received 120 seconds live, 20 x 120-frame repeats, and before/after native GRAM captures; all 40 runs passed their 24/18 fps targets, heaps intact, before/after hashes match",
       "host_sweep_capture": "snapshot-before option emits a separately named pre-preview capture; optional post-run capture remains unchanged",
+      "maximum_preview_seconds": 3600,
       "reconnect_preflight": "COM28 read-only ID and PFX STATUS; exact O3 image/source provenance matched; no MAC command, reset, or flash",
       "status": "physically installed and protocol-qualified; optimization campaign ongoing"
     }
