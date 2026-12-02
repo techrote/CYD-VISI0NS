@@ -20,12 +20,14 @@
 namespace {
 constexpr int kWidth = 320;
 constexpr int kHeight = 240;
-constexpr int kTileRows = 4;
+constexpr int kTileRows = 4;       // qualified default and SELFTEST hash tiling
+constexpr int kMaxTileRows = 16;   // DMA buffers are sized for the largest ROWS option
 constexpr int kSamples = 40;
 constexpr int kRepetitions = 3;
 constexpr uint32_t kWriteHz = 40000000;
 constexpr uint32_t kReadHz = 4000000;
 constexpr size_t kTilePixels = static_cast<size_t>(kWidth) * kTileRows;
+constexpr size_t kMaxTilePixels = static_cast<size_t>(kWidth) * kMaxTileRows;
 
 class CydDisplay final : public lgfx::LGFX_Device {
     lgfx::Bus_SPI bus_;
@@ -64,6 +66,29 @@ unsigned g_gallery_first = 0;
 unsigned g_gallery_count = 0;
 int64_t g_gallery_start = 0;
 char g_line[96];
+
+// Display transport. All modes put the same RGB565 bytes into LCD GRAM.
+//  legacy: candidate-001 path. LovyanGFX byte-swaps each tile (setSwapBytes)
+//          inside pushImageDMA, in chunks, blocking the CPU until the last chunk
+//          is queued; rendering overlaps only the tail of each transfer.
+//  direct: the tile is byte-swapped in place right after rendering (overlapped
+//          with the previous DMA) and sent zero-copy as swap565 with one
+//          address window per tile.
+//  stream: as direct, but one address window per frame; tiles continue the same
+//          RAMWR, so no per-tile window commands are sent.
+// PIPE 1 (direct/stream only) renders the next frame's first tile while the
+// previous frame's final DMA drains; every frame is still sent completely.
+enum class Transfer : uint8_t { Legacy = 0, Direct = 1, Stream = 2 };
+Transfer g_transfer = Transfer::Legacy;
+int g_rows = kTileRows;
+bool g_pipe = false;
+bool g_pipe_open = false;      // a startWrite() transaction held across frames
+bool g_dma_in_flight = false;  // a frame's final DMA may still be running
+uint8_t g_next_buffer = 0;
+
+const char *transferName(Transfer mode) {
+    return mode == Transfer::Legacy ? "legacy" : (mode == Transfer::Direct ? "direct" : "stream");
+}
 size_t g_line_length = 0;
 
 #ifdef VLAB_OPT_O3
@@ -75,7 +100,7 @@ constexpr const char *kOptimization = "O2";
 bool allocateTiles() {
     for (uint8_t i = 0; i < 2; ++i) {
         g_tiles[i] = static_cast<uint16_t *>(heap_caps_malloc(
-            kTilePixels * sizeof(uint16_t),
+            kMaxTilePixels * sizeof(uint16_t),
             MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA | MALLOC_CAP_8BIT));
         if (!g_tiles[i]) break;
         ++g_tile_count;
@@ -99,20 +124,74 @@ void releaseTiles() {
     g_tile_count = 0;
 }
 
-bool renderDisplayedFrame(unsigned scene, uint32_t tick) {
-    if (scene >= vl::kRetroShowcaseCount || g_tile_count != 2) return false;
+// Byte-swap one tile in place (rgb565 -> panel swap565). Equivalent to the
+// conversion LovyanGFX applies when swap bytes is enabled. Tiles are 32-bit
+// aligned heap buffers holding an even number of pixels.
+typedef uint32_t __attribute__((__may_alias__)) AliasWord;
+
+inline void swapTileBytes(uint16_t *tile, size_t pixels) {
+    AliasWord *word = reinterpret_cast<AliasWord *>(tile);
+    for (size_t i = 0; i < pixels / 2; ++i) {
+        const uint32_t v = word[i];
+        word[i] = ((v & 0x00ff00ffU) << 8) | ((v >> 8) & 0x00ff00ffU);
+    }
+}
+
+// Complete any frame left in flight by PIPE 1 and close the held transaction.
+void flushPipeline() {
+    if (g_dma_in_flight) lcd.waitDMA();
+    g_dma_in_flight = false;
+    if (g_pipe_open) {
+        lcd.endWrite();
+        g_pipe_open = false;
+    }
+}
+
+bool renderDisplayedFrameLegacy(unsigned scene, uint32_t tick) {
     lcd.startWrite();
     bool pending = false;
-    for (int y = 0; y < kHeight; y += kTileRows) {
-        const uint8_t index = static_cast<uint8_t>((y / kTileRows) & 1);
-        vl::renderRetroShowcase(g_tiles[index], 0, y, kWidth, kTileRows, tick, scene);
+    for (int y = 0; y < kHeight; y += g_rows) {
+        const uint8_t index = static_cast<uint8_t>((y / g_rows) & 1);
+        vl::renderRetroShowcase(g_tiles[index], 0, y, kWidth, g_rows, tick, scene);
         if (pending) lcd.waitDMA();
-        lcd.pushImageDMA(0, y, kWidth, kTileRows, g_tiles[index]);
+        lcd.pushImageDMA(0, y, kWidth, g_rows, g_tiles[index]);
         pending = true;
     }
     if (pending) lcd.waitDMA();
     lcd.endWrite();
     return true;
+}
+
+bool renderDisplayedFrameFast(unsigned scene, uint32_t tick) {
+    const size_t pixels = static_cast<size_t>(kWidth) * g_rows;
+    const bool stream = g_transfer == Transfer::Stream;
+    if (!g_pipe_open) {
+        lcd.startWrite();
+        g_pipe_open = true;
+    }
+    for (int y = 0; y < kHeight; y += g_rows) {
+        uint16_t *tile = g_tiles[g_next_buffer];
+        vl::renderRetroShowcase(tile, 0, y, kWidth, g_rows, tick, scene);
+        swapTileBytes(tile, pixels);
+        if (g_dma_in_flight) lcd.waitDMA();
+        const auto *raw = reinterpret_cast<const lgfx::swap565_t *>(tile);
+        if (!stream) {
+            lcd.pushImageDMA(0, y, kWidth, g_rows, raw);
+        } else {
+            if (y == 0) lcd.setAddrWindow(0, 0, kWidth, kHeight);
+            lcd.writePixelsDMA(raw, static_cast<int32_t>(pixels));
+        }
+        g_dma_in_flight = true;
+        g_next_buffer ^= 1U;
+    }
+    if (!g_pipe) flushPipeline();
+    return true;
+}
+
+bool renderDisplayedFrame(unsigned scene, uint32_t tick) {
+    if (scene >= vl::kRetroShowcaseCount || g_tile_count != 2) return false;
+    if (g_transfer == Transfer::Legacy) return renderDisplayedFrameLegacy(scene, tick);
+    return renderDisplayedFrameFast(scene, tick);
 }
 
 uint32_t hashScene(unsigned scene, uint32_t tick) {
@@ -151,7 +230,7 @@ void runMemory() {
     Serial.printf("HEAP,internal-dma,free=%lu,largest=%lu,min_free=%lu,tile_bytes=%lu,tile_count=%u,probe_bytes=%u,probe_ok=%u,probe_dma=%u,psram=%llu\n",
                   static_cast<unsigned long>(free_now), static_cast<unsigned long>(largest),
                   static_cast<unsigned long>(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)),
-                  static_cast<unsigned long>(kTilePixels * sizeof(uint16_t)),
+                  static_cast<unsigned long>(kMaxTilePixels * sizeof(uint16_t)),
                   static_cast<unsigned>(g_tile_count), probe ? 65536U : 0U, probe ? 1U : 0U,
                   probe && esp_ptr_dma_capable(probe) ? 1U : 0U,
                   static_cast<unsigned long long>(ESP.getPsramSize()));
@@ -200,9 +279,12 @@ void benchGroup(unsigned first_scene, unsigned scene_count) {
     if (g_tile_count != 2 || !target) { Serial.printf("ERROR,BENCH%u,dma_tile_allocation\n", target); return; }
     uint32_t render_us[kSamples * kRepetitions];
     uint32_t interval_us[kSamples * kRepetitions];
-    Serial.printf("BEGIN,BENCH%u,scenes=%u,rows=%d,samples=%d,repetitions=%d,warmups=3,frame_timing=render_plus_dma_wait,interval_timing=task_yield,target_p95_us=%lu\n",
-                  target, scene_count, kTileRows, kSamples, kRepetitions,
-                  static_cast<unsigned long>(1000000U / target));
+    flushPipeline();
+    Serial.printf("BEGIN,BENCH%u,scenes=%u,rows=%d,samples=%d,repetitions=%d,warmups=3,frame_timing=%s,interval_timing=task_yield,target_p95_us=%lu,transfer=%s,pipe=%u\n",
+                  target, scene_count, g_rows, kSamples, kRepetitions,
+                  g_pipe && g_transfer != Transfer::Legacy ? "render_plus_dma_submit_pipelined" : "render_plus_dma_wait",
+                  static_cast<unsigned long>(1000000U / target), transferName(g_transfer),
+                  g_pipe && g_transfer != Transfer::Legacy ? 1U : 0U);
     for (unsigned scene = first_scene; scene < first_scene + scene_count; ++scene) {
         size_t count = 0;
         uint32_t frame = 0;
@@ -221,6 +303,7 @@ void benchGroup(unsigned first_scene, unsigned scene_count) {
                 ++count;
             }
         }
+        flushPipeline();
         const uint32_t render_p50 = percentile(render_us, count, 50);
         const uint32_t render_p95 = percentile(render_us, count, 95);
         const uint32_t interval_p50 = percentile(interval_us, count, 50);
@@ -274,6 +357,7 @@ void runSnapshot(char *args) {
     }
     g_live = false;
     renderDisplayedFrame(scene, tick);
+    flushPipeline();
     const auto *info = vl::retroShowcaseInfo(scene);
     Serial.printf("BEGIN,SNAP,scene=%s,frame=%lu,width=320,height=240,orientation=landscape,rotation=5,format=rgb565,source=lcd-gram\n",
                   info->name, static_cast<unsigned long>(tick));
@@ -301,14 +385,54 @@ void runSnapshot(char *args) {
 void handleCommand(char *line) {
     while (*line == ' ' || *line == '\t') ++line;
     if (!*line) return;
+    // Every command first completes a frame left in flight by PIPE 1, so no
+    // command can reuse a tile buffer while DMA still reads it.
+    flushPipeline();
     if (strcasecmp(line, "STOP") == 0) {
         g_live = false;
         g_gallery = false;
+        flushPipeline();
         lcd.fillScreen(0x0000);
         Serial.println("OK,STOP,idle");
         return;
     }
     if (strcasecmp(line, "ID") == 0) { printIdentity(); return; }
+    if (strncasecmp(line, "XFER", 4) == 0 || strncasecmp(line, "ROWS", 4) == 0 ||
+        strncasecmp(line, "PIPE", 4) == 0) {
+        const bool xfer = strncasecmp(line, "XFER", 4) == 0;
+        const bool rows = strncasecmp(line, "ROWS", 4) == 0;
+        const char *marker = xfer ? "XFER" : (rows ? "ROWS" : "PIPE");
+        char *arg = line + 4;
+        while (*arg == ' ' || *arg == '\t') ++arg;
+        bool okay = true;
+        flushPipeline();
+        if (*arg) {
+            if (xfer) {
+                if (strcasecmp(arg, "legacy") == 0) g_transfer = Transfer::Legacy;
+                else if (strcasecmp(arg, "direct") == 0) g_transfer = Transfer::Direct;
+                else if (strcasecmp(arg, "stream") == 0) g_transfer = Transfer::Stream;
+                else okay = false;
+            } else if (rows) {
+                const int value = atoi(arg);
+                if (value == 4 || value == 8 || value == 16) g_rows = value;
+                else okay = false;
+            } else {
+                if (strcmp(arg, "0") == 0) g_pipe = false;
+                else if (strcmp(arg, "1") == 0) g_pipe = true;
+                else okay = false;
+            }
+        }
+        if (okay) {
+            Serial.printf("OK,%s,transfer=%s,rows=%d,pipe=%u,pipe_effective=%u\n", marker,
+                          transferName(g_transfer), g_rows, g_pipe ? 1U : 0U,
+                          g_pipe && g_transfer != Transfer::Legacy ? 1U : 0U);
+        } else {
+            Serial.printf("ERROR,%s,expected=%s\n", marker,
+                          xfer ? "legacy|direct|stream" : (rows ? "4|8|16" : "0|1"));
+        }
+        Serial.printf("END,%s\n", marker);
+        return;
+    }
     if (strcasecmp(line, "MEM") == 0) { runMemory(); return; }
     if (strcasecmp(line, "SELFTEST") == 0) { runSelfTest(); return; }
     if (strcasecmp(line, "LIST") == 0) {
@@ -433,9 +557,10 @@ void setup() {
     lcd.fillScreen(0x0000);
     Serial.println("RETRO_SHOWCASE,profile=graphics-only,audio=0,network=0,scaled=0,overlay=0");
     printIdentity();
-    Serial.printf("DISPLAY_READY,width=%d,height=%d,rows=%d,tile_count=%u,tile_bytes=%lu\n",
-                  lcd.width(), lcd.height(), kTileRows, static_cast<unsigned>(g_tile_count),
-                  static_cast<unsigned long>(kTilePixels * sizeof(uint16_t)));
+    Serial.printf("DISPLAY_READY,width=%d,height=%d,rows=%d,tile_count=%u,tile_bytes=%lu,transfer=%s,pipe=%u\n",
+                  lcd.width(), lcd.height(), g_rows, static_cast<unsigned>(g_tile_count),
+                  static_cast<unsigned long>(kMaxTilePixels * sizeof(uint16_t)),
+                  transferName(g_transfer), g_pipe ? 1U : 0U);
     if (g_tile_count != 2) Serial.println("ERROR,DISPLAY,dma_tile_allocation");
     Serial.println("READY");
 }

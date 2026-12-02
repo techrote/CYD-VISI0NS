@@ -1,4 +1,5 @@
 """Package the reproducible 140-scene classic ESP32 CYD catalog images."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -13,6 +14,8 @@ APP_PARTITION_BYTES = 3_145_728
 SOURCE_INPUTS = [ROOT / 'platformio.ini', *sorted((ROOT / 'src').glob('*')),
                  ROOT / 'tools/identity.py']
 QUALIFICATION_INPUTS = [ROOT / 'tools/retro_catalog_check.cpp',
+                        ROOT / 'tools/retro_oracle.cpp',
+                        ROOT / 'tools/compare_retro_ab.py',
                         ROOT / 'tools/retro_catalog_report.py',
                         ROOT / 'tools/package_retro_catalog.py']
 
@@ -25,7 +28,14 @@ def digest_inputs(paths):
 
 
 def main():
-    output = ROOT / 'evidence/retro-catalog-candidate-001'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--candidate', default='retro-catalog-candidate-001')
+    parser.add_argument('--usage-o2', type=int, default=403_489)
+    parser.add_argument('--usage-o3', type=int, default=403_693)
+    parser.add_argument('--static-ram', type=int, default=29_584)
+    parser.add_argument('--rendering', default='native 320x240; no scaling, overlay, audio or network; row-4 double-buffered DMA')
+    args = parser.parse_args()
+    output = ROOT / 'evidence' / args.candidate
     if output.exists() and any(output.iterdir()):
         raise SystemExit(f'refusing to overwrite non-empty candidate directory: {output}')
     output.mkdir(parents=True, exist_ok=True)
@@ -73,7 +83,7 @@ def main():
             'psram_bytes': 0,
             'display': 'ILI9341 320x240 RGB565, SPI2, write 40 MHz, read 4 MHz',
         },
-        'rendering': 'native 320x240; no scaling, overlay, audio or network; row-4 double-buffered DMA',
+        'rendering': args.rendering,
         'scene_ranges': {
             '24_fps_target': [0, 15],
             '30_fps_target': [16, 31],
@@ -90,9 +100,9 @@ def main():
             'physical_required': True,
         },
         'toolchain': 'PlatformIO espressif32 7.1.3, Arduino ESP32 2.0.17, Xtensa GCC 8.4, LovyanGFX 1.2.32',
-        'build_usage_bytes': {'O2': 403_489, 'O3': 403_693},
+        'build_usage_bytes': {'O2': args.usage_o2, 'O3': args.usage_o3},
         'application_partition_bytes': APP_PARTITION_BYTES,
-        'static_ram_bytes': {'O2': 29_584, 'O3': 29_584},
+        'static_ram_bytes': {'O2': args.static_ram, 'O3': args.static_ram},
         'images': images,
         'source_snapshot': {'file': snapshot.name,
                             'sha256': hashlib.sha256(snapshot.read_bytes()).hexdigest()},

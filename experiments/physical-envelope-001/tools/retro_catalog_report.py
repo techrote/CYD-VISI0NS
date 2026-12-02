@@ -70,11 +70,19 @@ def main():
         raise SystemExit('capture must include exactly the five target-group benchmarks')
     for target, (first, count) in GROUPS.items():
         f = begin_records[str(target)]
-        if (int(f.get('scenes', -1)) != count or int(f.get('rows', -1)) != 4 or
+        if (int(f.get('scenes', -1)) != count or int(f.get('rows', -1)) not in (4, 8, 16) or
                 int(f.get('samples', -1)) != 40 or int(f.get('repetitions', -1)) != 3 or
                 f.get('interval_timing') != 'task_yield' or
                 int(f.get('target_p95_us', -1)) != 1000000 // target):
             raise SystemExit(f'benchmark setup differs from the qualified protocol for {target} fps')
+
+    # Transport configuration (candidate 002+). Older captures have no fields
+    # and used the legacy transport. All five groups must share one setup.
+    setups = {(f['rows'], f.get('transfer', 'legacy'), f.get('pipe', '0'), f.get('frame_timing'))
+              for f in begin_records.values()}
+    if len(setups) != 1:
+        raise SystemExit('benchmark groups used different transport settings')
+    rows_used, transfer, pipe, frame_timing = next(iter(setups))
 
     integrity_lines = [fields(line) for line in lines if line.startswith('BENCH_HEAP,')]
     if len(integrity_lines) != 5 or any(item.get('integrity') != '1' for item in integrity_lines):
@@ -124,6 +132,8 @@ def main():
         'provenance': receipt.get('provenance'),
         'capture': args.capture.as_posix(),
         'scene_count': len(results),
+        'transport': {'rows': int(rows_used), 'transfer': transfer, 'pipe': int(pipe),
+                      'frame_timing': frame_timing},
         'groups': {},
         'scenes': results,
     }
@@ -152,7 +162,10 @@ def main():
 
     out = [
         '# Retro catalog physical benchmark', '',
-        'Native 320×240 RGB565, row-4 ping-pong DMA, three repetitions of 40 timed frames per scene.',
+        f'Native 320×240 RGB565, row-{rows_used} ping-pong DMA, transfer `{transfer}`, pipe {pipe}; three repetitions of 40 timed frames per scene.',
+        ("With pipe 1, the next frame's first tile renders while the previous frame's final DMA drains; "
+         '"render" then excludes that final drain, and the interval is the authoritative frame-service time.'
+         if pipe == '1' else 'Render time includes the final DMA drain.'),
         'Frame interval includes a cooperative task yield, not a forced 1 ms sleep. It measures completed-frame service, not optical scanout.',
         '', f'Firmware SHA-256: `{summary["firmware_sha256"]}`  ',
         f'Source digest: `{summary["source_digest"]}`  ',
