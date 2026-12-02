@@ -1,6 +1,7 @@
 // Exact-output oracle and host timing proxy for the 26-effect material packet.
 //
 //   material_oracle hashes  > hashes.csv   # every effect x 24 ticks, rows 16/4/7/1, portrait
+//   material_oracle sweep [first] [count] # every consecutive tick, all effects
 //   material_oracle bench [effect] [frames] # host-only timing proxy (not target evidence)
 //
 // The hashes mode is the gate for exact-output optimizations: an optimized build
@@ -73,6 +74,23 @@ int hashes() {
     return 0;
 }
 
+// Every tick in [first, first + count) for every effect at 16-row tiles.
+int sweep(int argc, char** argv) {
+    const uint32_t first = argc > 2 ? static_cast<uint32_t>(strtoul(argv[2], 0, 0)) : 0u;
+    const uint32_t count = argc > 3 ? static_cast<uint32_t>(strtoul(argv[3], 0, 0)) : 512u;
+    std::vector<uint16_t> frame(320 * 240);
+    const int only = argc > 4 ? vl::parseMaterialFx(argv[4]) : -1;
+    printf("effect,tick,fnv32\n");
+    for (unsigned effect = 0; effect < vl::kMaterialFxCount; ++effect) {
+        if (only >= 0 && static_cast<unsigned>(only) != effect) continue;
+        for (uint32_t tick = first; tick < first + count; ++tick) {
+            renderFrame(frame, effect, tick, 16, false);
+            printf("%s,%u,%08x\n", vl::materialFxName(effect), tick, fnv(frame));
+        }
+    }
+    return 0;
+}
+
 int bench(int argc, char** argv) {
     const int only = argc > 2 ? vl::parseMaterialFx(argv[2]) : -1;
     const int frames = argc > 3 ? atoi(argv[3]) : 30;
@@ -80,20 +98,31 @@ int bench(int argc, char** argv) {
     printf("effect,frames,prepare_us_per_frame,raster_us_per_frame\n");
     for (unsigned effect = 0; effect < vl::kMaterialFxCount; ++effect) {
         if (only >= 0 && static_cast<unsigned>(only) != effect) continue;
+        // Per-frame minimum over seven repetitions suppresses host scheduling
+        // noise. A different tick is prepared between repetitions so every
+        // timed prepare recomputes its cache.
         double prep = 0, raster = 0;
         volatile uint16_t sink = 0;
         for (int f = 0; f < frames; ++f) {
             const uint32_t tick = 17u + static_cast<uint32_t>(f);
-            const auto a = std::chrono::steady_clock::now();
-            vl::prepareMaterialFx(tick, effect);
-            const auto b = std::chrono::steady_clock::now();
-            for (int y = 0; y < 240; y += 4) {
-                vl::renderMaterialFx(tile.data(), 0, y, 320, 4, tick, effect);
-                sink ^= tile[y];
+            double bestPrep = 1e30, bestRaster = 1e30;
+            for (int rep = 0; rep < 7; ++rep) {
+                vl::prepareMaterialFx(tick + 100000u, effect);
+                const auto a = std::chrono::steady_clock::now();
+                vl::prepareMaterialFx(tick, effect);
+                const auto b = std::chrono::steady_clock::now();
+                for (int y = 0; y < 240; y += 4) {
+                    vl::renderMaterialFx(tile.data(), 0, y, 320, 4, tick, effect);
+                    sink ^= tile[y];
+                }
+                const auto c = std::chrono::steady_clock::now();
+                const double p = std::chrono::duration<double, std::micro>(b - a).count();
+                const double r = std::chrono::duration<double, std::micro>(c - b).count();
+                if (p < bestPrep) bestPrep = p;
+                if (r < bestRaster) bestRaster = r;
             }
-            const auto c = std::chrono::steady_clock::now();
-            prep += std::chrono::duration<double, std::micro>(b - a).count();
-            raster += std::chrono::duration<double, std::micro>(c - b).count();
+            prep += bestPrep;
+            raster += bestRaster;
         }
         printf("%s,%d,%.1f,%.1f\n", vl::materialFxName(effect), frames, prep / frames, raster / frames);
     }
@@ -104,6 +133,7 @@ int bench(int argc, char** argv) {
 
 int main(int argc, char** argv) {
     if (argc >= 2 && strcmp(argv[1], "hashes") == 0) return hashes();
+    if (argc >= 2 && strcmp(argv[1], "sweep") == 0) return sweep(argc, argv);
     if (argc >= 2 && strcmp(argv[1], "bench") == 0) return bench(argc, argv);
     fprintf(stderr, "usage: material_oracle hashes | bench [effect] [frames]\n");
     return 2;

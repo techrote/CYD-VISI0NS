@@ -78,18 +78,29 @@ uint8_t fbm(uint32_t xQ8, uint32_t yQ8, uint32_t seed) {
     return static_cast<uint8_t>((55u * a + 30u * b + 15u * c + 50u) / 100u);
 }
 
-uint8_t sampleGrid(const uint8_t* field, int x, int y) {
-    const int gx = x >> 2;
+// Exact row form of sampleGrid for in-bounds rows: the vertical weights are
+// applied per grid column once per row, then each pixel applies the horizontal
+// weights. All products are integers before the single final division, so the
+// result equals sampleGrid() bit-for-bit. In-bounds output (x < 320, y < 240)
+// never reaches the padded grid's clamp branches.
+int16_t g_rowA[kGridW];
+int16_t g_rowB[kGridW];
+
+void prepareRowColumns(int y, int gx0, int gx1) {
     const int gy = y >> 2;
-    const int fx = x & 3;
     const int fy = y & 3;
-    const int at = gy * kGridW + gx;
-    const int row = (at + kGridW < kGridCount) ? at + kGridW : at;
-    const int right = (gx + 1 < kGridW) ? at + 1 : at;
-    const int rightRow = (gx + 1 < kGridW && gy + 1 < kGridH) ? row + 1 : row;
-    const int top = field[at] * (4 - fx) + field[right] * fx;
-    const int bottom = field[row] * (4 - fx) + field[rightRow] * fx;
-    return static_cast<uint8_t>((top * (4 - fy) + bottom * fy + 8) / 16);
+    const uint8_t* a0 = g_fieldA + gy * kGridW;
+    const uint8_t* b0 = g_fieldB + gy * kGridW;
+    for (int gx = gx0; gx <= gx1; ++gx) {
+        g_rowA[gx] = static_cast<int16_t>(a0[gx] * (4 - fy) + a0[gx + kGridW] * fy);
+        g_rowB[gx] = static_cast<int16_t>(b0[gx] * (4 - fy) + b0[gx + kGridW] * fy);
+    }
+}
+
+inline uint8_t rowSample(const int16_t* columns, int x) {
+    const int gx = x >> 2;
+    const int fx = x & 3;
+    return static_cast<uint8_t>((columns[gx] * (4 - fx) + columns[gx + 1] * fx + 8) / 16);
 }
 
 inline uint16_t rgb565(int r, int g, int b) {
@@ -238,14 +249,66 @@ uint16_t wetStonePixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick) {
     return color;
 }
 
-uint16_t rustPixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick) {
-    const uint8_t pit = hashCell(static_cast<uint32_t>(x / 4),
-                                 static_cast<uint32_t>(y / 4), 0xc07705u);
-    const uint8_t flake = hashCell(static_cast<uint32_t>(x / 2),
-                                   static_cast<uint32_t>(y / 2), 0x0a57u);
+struct RustRow {
+    int y;
+    uint32_t tick;
+    uint32_t stainIy;
+    uint8_t stainFy;
+    int pitBlock;
+    uint8_t pit;
+    int flakeBlock;
+    uint8_t flake;
+    int columnBlock;
+    uint8_t columnSeed;
+    uint32_t stainIx;
+    uint8_t stainA, stainB, stainC, stainD;
+    bool stainCached;
+};
+
+void beginRustRow(RustRow& r, int y, uint32_t tick) {
     const uint32_t phase = (tick >> 3) & 255u;
-    const uint8_t stain = valueNoise(static_cast<uint32_t>(x * 11 + 0x3000u),
-                                     static_cast<uint32_t>(y * 2 + phase * 8u), 0x71a57u);
+    const uint32_t yQ8 = static_cast<uint32_t>(y * 2 + phase * 8u);
+    r.y = y;
+    r.tick = tick;
+    r.stainIy = yQ8 >> 8;
+    r.stainFy = smooth8(static_cast<uint8_t>(yQ8));
+    r.pitBlock = r.flakeBlock = r.columnBlock = -1;
+    r.pit = r.flake = r.columnSeed = 0;
+    r.stainIx = 0;
+    r.stainA = r.stainB = r.stainC = r.stainD = 0;
+    r.stainCached = false;
+}
+
+// valueNoise(x * 11 + 0x3000, y * 2 + phase * 8, 0x71a57) with the four
+// lattice hashes reused while the cell column is unchanged.
+uint8_t rustStain(RustRow& r, int x) {
+    const uint32_t xQ8 = static_cast<uint32_t>(x * 11 + 0x3000u);
+    const uint32_t ix = xQ8 >> 8;
+    if (!r.stainCached || ix != r.stainIx) {
+        r.stainIx = ix;
+        r.stainCached = true;
+        r.stainA = hashCell(ix, r.stainIy, 0x71a57u);
+        r.stainB = hashCell(ix + 1u, r.stainIy, 0x71a57u);
+        r.stainC = hashCell(ix, r.stainIy + 1u, 0x71a57u);
+        r.stainD = hashCell(ix + 1u, r.stainIy + 1u, 0x71a57u);
+    }
+    const uint8_t fx = smooth8(static_cast<uint8_t>(xQ8));
+    return lerp8(lerp8(r.stainA, r.stainB, fx), lerp8(r.stainC, r.stainD, fx), r.stainFy);
+}
+
+uint16_t rustPixel(RustRow& r, int x, uint8_t a, uint8_t b) {
+    const int y = r.y;
+    const uint32_t tick = r.tick;
+    if ((x >> 2) != r.pitBlock) {
+        r.pitBlock = x >> 2;
+        r.pit = hashCell(static_cast<uint32_t>(x / 4), static_cast<uint32_t>(y / 4), 0xc07705u);
+    }
+    if ((x >> 1) != r.flakeBlock) {
+        r.flakeBlock = x >> 1;
+        r.flake = hashCell(static_cast<uint32_t>(x / 2), static_cast<uint32_t>(y / 2), 0x0a57u);
+    }
+    const uint8_t pit = r.pit;
+    const uint8_t flake = r.flake;
     uint16_t color = rgb565(26, 13, 9);
     const int coverage = clampi((static_cast<int>(a) - 45) * 2, 0, 255);
     color = blend(color, rgb565(86, 35, 17), coverage);
@@ -260,10 +323,14 @@ uint16_t rustPixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick) {
     else if (plateDistance <= 10) color = add(color, 27, 14, 5);
 
     // Water drains leave long uneven runs below a column-specific start point.
-    const uint8_t columnSeed = hashCell(static_cast<uint32_t>(x / 15), 0u, 0xd71u);
+    if (x / 15 != r.columnBlock) {
+        r.columnBlock = x / 15;
+        r.columnSeed = hashCell(static_cast<uint32_t>(x / 15), 0u, 0xd71u);
+    }
+    const uint8_t columnSeed = r.columnSeed;
     const int dripX = (x % 15) - (columnSeed % 15u);
     const int dripStart = 28 + ((columnSeed >> 3) & 63u);
-    if (absi(dripX) <= 1 && y > dripStart && stain > 102u) {
+    if (absi(dripX) <= 1 && y > dripStart && rustStain(r, x) > 102u) {
         color = blend(color, rgb565(45, 21, 13), 126);
         if (absi(dripX) == 1) color = add(color, 24, 12, 4);
     }
@@ -274,25 +341,60 @@ uint16_t rustPixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick) {
     if (flake > 221u) color = add(color, 26, 17, 7);
     if (pit > 233u && a > 95u) color = scale(color, 84);
     const int streakX = static_cast<int>((pit + x / 23) % 11u);
-    if (streakX == 0 && y > (stain / 2) && stain > 130u) color = scale(color, 132);
+    if (streakX == 0) {
+        const uint8_t stain = rustStain(r, x);
+        if (y > (stain / 2) && stain > 130u) color = scale(color, 132);
+    }
     const uint32_t glint = (tick / 21u + pit + x / 7u) & 63u;
     if (glint == 1u && b > 220u) color = add(color, 49, 27, 7);
     return color;
 }
 
-uint16_t plantPixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick) {
+struct PlantRow {
+    int y;
+    uint32_t tick;
+    int stemX[3];
+    int sway[3];
+    int row;
+    int centerY;
+    int side;
+    int moteBlock;
+    uint8_t mote;
+};
+
+void beginPlantRow(PlantRow& p, int y, uint32_t tick) {
     const uint32_t phase = (tick >> 1) & 63u;
+    p.y = y;
+    p.tick = tick;
+    p.stemX[0] = 48 + sin64((static_cast<uint32_t>(y / 6) + phase + 5u) & 63u) * 7 / 127;
+    p.stemX[1] = 160 + sin64((static_cast<uint32_t>(y / 6) + phase) & 63u) * 8 / 127;
+    p.stemX[2] = 272 + sin64((static_cast<uint32_t>(y / 6) + phase + 19u) & 63u) * 7 / 127;
+    p.row = y / 20;
+    p.centerY = p.row * 20 + 10;
+    p.side = (p.row & 1) ? 1 : -1;
+    for (int vine = 0; vine < 3; ++vine)
+        p.sway[vine] = sin64((phase + static_cast<uint32_t>(vine * 13 + p.row * 2)) & 63u) * 2 / 127;
+    p.moteBlock = -1;
+    p.mote = 0;
+}
+
+// A vine can only touch pixels with |x - stem| <= 28: the leaf needs
+// |u| <= 16 and |v| <= 8, and 65 * |dx| = |7 * 8u + 4 * 8v| (before
+// truncation) bounds |dx| <= 18 with |side * (7 + sway)| <= 9; the leaflet
+// bounds |x - stem| <= 19 and the stem marks need |x - stem| <= 1.
+const int kPlantVineReach = 32;
+
+uint16_t plantPixel(PlantRow& p, int x, uint8_t a, uint8_t b) {
+    const int y = p.y;
+    const uint32_t tick = p.tick;
     uint16_t color = blend(rgb565(2, 10, 6), rgb565(7, 26, 10), a / 4);
-    const int stemX[3] = {
-        48 + sin64((static_cast<uint32_t>(y / 6) + phase + 5u) & 63u) * 7 / 127,
-        160 + sin64((static_cast<uint32_t>(y / 6) + phase) & 63u) * 8 / 127,
-        272 + sin64((static_cast<uint32_t>(y / 6) + phase + 19u) & 63u) * 7 / 127};
-    const int row = y / 20;
-    const int centerY = row * 20 + 10;
-    const int side = (row & 1) ? 1 : -1;
+    const int row = p.row;
+    const int centerY = p.centerY;
+    const int side = p.side;
     for (int vine = 0; vine < 3; ++vine) {
-        const int stem = stemX[vine];
-        const int sway = sin64((phase + static_cast<uint32_t>(vine * 13 + row * 2)) & 63u) * 2 / 127;
+        const int stem = p.stemX[vine];
+        if (absi(x - stem) > kPlantVineReach) continue;
+        const int sway = p.sway[vine];
         const int dx = x - stem - side * (7 + sway);
         const int dy = y - centerY;
         const int u = (side * dx * 7 - dy * 4) / 8;
@@ -328,13 +430,17 @@ uint16_t plantPixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick) {
             color = rgb565(154, 176, 69);
         }
     }
-    const uint8_t mote = hashCell(static_cast<uint32_t>(x / 5),
-                                  static_cast<uint32_t>(y / 5), 0x1eaful);
+    if (x / 5 != p.moteBlock) {
+        p.moteBlock = x / 5;
+        p.mote = hashCell(static_cast<uint32_t>(x / 5), static_cast<uint32_t>(y / 5), 0x1eaful);
+    }
+    const uint8_t mote = p.mote;
     if (mote > 251u && ((tick / 15u + mote) & 3u) == 0u) color = add(color, 28, 46, 7);
     return color;
 }
 
-uint16_t fungusPixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick) {
+uint16_t fungusPixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick,
+                     const int* swayByCap) {
     uint16_t color = blend(rgb565(20, 9, 22), rgb565(67, 30, 62), a / 2);
     const int web = absi(static_cast<int>(a) - static_cast<int>(b));
     if (web < 7) color = add(color, 71, 60, 72);
@@ -344,8 +450,7 @@ uint16_t fungusPixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick) {
     const int baseY[3] = {153, 118, 162};
     const int radius[3] = {27, 34, 22};
     for (int i = 0; i < 3; ++i) {
-        const int sway = sin64(((tick >> 2) + static_cast<uint32_t>(i * 17)) & 63u) * 2 / 127;
-        const int dx = x - centersX[i] - sway;
+        const int dx = x - centersX[i] - swayByCap[i];
         const int ry = radius[i] / 2;
         const int capDy = y - (baseY[i] - ry);
         if (absi(dx) <= radius[i] && capDy <= ry && capDy >= -ry &&
@@ -369,13 +474,64 @@ uint16_t fungusPixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick) {
     return color;
 }
 
-uint16_t mitePixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick) {
+struct MiteSegment {
+    int x1, y1, x2, y2;
+    int minX, maxX, minY, maxY;  // bounding box expanded by one pixel
+};
+
+MiteSegment miteSegment(int x1, int y1, int x2, int y2) {
+    MiteSegment s;
+    s.x1 = x1; s.y1 = y1; s.x2 = x2; s.y2 = y2;
+    s.minX = (x1 < x2 ? x1 : x2) - 1;
+    s.maxX = (x1 > x2 ? x1 : x2) + 1;
+    s.minY = (y1 < y2 ? y1 : y2) - 1;
+    s.maxY = (y1 > y2 ? y1 : y2) + 1;
+    return s;
+}
+
+// segmentDistance() projects onto the segment, so the projected point lies in
+// the segment's bounding box, and approximateLength() >= max(|dx|, |dy|).
+// A point outside the box expanded by one pixel therefore has distance >= 2,
+// which fails both the <= 1 and == 0 tests: skipping it is exact.
+inline int miteDistance(const MiteSegment& s, int dx, int dy) {
+    if (dx < s.minX || dx > s.maxX || dy < s.minY || dy > s.maxY) return 2;
+    return segmentDistance(dx, dy, s.x1, s.y1, s.x2, s.y2);
+}
+
+struct MiteFrame {
+    uint32_t tick;
+    uint32_t phase;
+    int cx, cy;
+    MiteSegment right[3];
+    MiteSegment left[3];
+    MiteSegment antennaRight;
+    MiteSegment antennaLeft;
+};
+
+void beginMiteFrame(MiteFrame& m, uint32_t tick) {
+    m.tick = tick;
+    m.phase = (tick >> 1) & 63u;
+    m.cx = 160 + sin64(m.phase) * 8 / 127;
+    m.cy = 121 + sin64((m.phase + 17u) & 63u) * 3 / 127;
+    for (int leg = 0; leg < 3; ++leg) {
+        const int ax = (leg + 1) * 10;
+        const int ay = (leg - 1) * 8;
+        const int fx = ax + 27 + leg * 2;
+        const int fy = ay + 31 + leg * 11;
+        m.right[leg] = miteSegment(ax, ay, fx, fy);
+        m.left[leg] = miteSegment(-ax, ay, -fx, fy);
+    }
+    m.antennaRight = miteSegment(49, -4, 68, -23);
+    m.antennaLeft = miteSegment(49, 4, 68, 23);
+}
+
+uint16_t mitePixel(const MiteFrame& m, int x, int y, uint8_t a, uint8_t b,
+                   int* moteBlock, uint8_t* moteValue) {
+    const uint32_t tick = m.tick;
     uint16_t color = blend(rgb565(3, 7, 20), rgb565(7, 28, 39), a / 3);
-    const uint32_t phase = (tick >> 1) & 63u;
-    const int cx = 160 + sin64(phase) * 8 / 127;
-    const int cy = 121 + sin64((phase + 17u) & 63u) * 3 / 127;
-    const int dx = (x - cx) * 3 / 4;
-    const int dy = (y - cy) * 3 / 4;
+    const uint32_t phase = m.phase;
+    const int dx = (x - m.cx) * 3 / 4;
+    const int dy = (y - m.cy) * 3 / 4;
     const int adx = absi(dx), ady = absi(dy);
     const bool body = ellipse(dx, dy, 36, 21) ||
                       ellipse(dx - 27, dy - 1, 17, 15) ||
@@ -400,40 +556,24 @@ uint16_t mitePixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick) {
 
     if (adx < 69 && ady < 71) {
         for (int leg = 0; leg < 3; ++leg) {
-            const int ax = (leg + 1) * 10;
-            const int ay = (leg - 1) * 8;
-            const int fx = ax + 27 + leg * 2;
-            const int fy = ay + 31 + leg * 11;
-            const int dRight = segmentDistance(dx, dy, ax, ay, fx, fy);
-            const int dLeft = segmentDistance(dx, dy, -ax, ay, -fx, fy);
+            const int dRight = miteDistance(m.right[leg], dx, dy);
+            const int dLeft = miteDistance(m.left[leg], dx, dy);
             if (dRight <= 1 || dLeft <= 1) color = rgb565(116, 151, 173);
             if (dRight == 0 || dLeft == 0) color = add(color, 33, 38, 42);
         }
-        const int antennaRight = segmentDistance(dx, dy, 49, -4, 68, -23);
-        const int antennaLeft = segmentDistance(dx, dy, 49, 4, 68, 23);
+        const int antennaRight = miteDistance(m.antennaRight, dx, dy);
+        const int antennaLeft = miteDistance(m.antennaLeft, dx, dy);
         if (antennaRight <= 1 || antennaLeft <= 1) color = rgb565(159, 194, 209);
     }
 
-    const uint8_t mote = hashCell(static_cast<uint32_t>(x / 8),
-                                  static_cast<uint32_t>(y / 8), 0x6d17eu);
+    if (x / 8 != *moteBlock) {
+        *moteBlock = x / 8;
+        *moteValue = hashCell(static_cast<uint32_t>(x / 8), static_cast<uint32_t>(y / 8), 0x6d17eu);
+    }
+    const uint8_t mote = *moteValue;
     if (mote > 253u && ((tick / 17u + mote) & 7u) == 0u) color = add(color, 12, 30, 44);
     if (b > 245u && ((x + y) & 31) == 0) color = add(color, 8, 22, 29);
     return color;
-}
-
-uint16_t naturePixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick,
-                     unsigned effect) {
-    switch (effect) {
-        case 0: return foamPixel(x, y, a, b, tick);
-        case 1: return powderPixel(x, y, a, b, tick);
-        case 2: return icePixel(x, y, a, b, tick);
-        case 3: return wetStonePixel(x, y, a, b, tick);
-        case 4: return rustPixel(x, y, a, b, tick);
-        case 5: return plantPixel(x, y, a, b, tick);
-        case 6: return fungusPixel(x, y, a, b, tick);
-        case 7: return mitePixel(x, y, a, b, tick);
-        default: return 0;
-    }
 }
 
 }  // namespace
@@ -493,14 +633,80 @@ void renderNatureFx(uint16_t* dst, int x0, int y0, int width, int rows,
         for (int i = 0; i < width * rows; ++i) dst[i] = 0;
         return;
     }
+    const int gx0 = x0 >> 2;
+    const int gx1 = (x0 + width - 1) >> 2;
+    const int lastColumn = gx1 + 1 < kGridW ? gx1 + 1 : kGridW - 1;
+    MiteFrame mite;
+    int fungusSway[3] = {0, 0, 0};
+    if (effect == 7u) beginMiteFrame(mite, tick);
+    if (effect == 6u) {
+        for (int i = 0; i < 3; ++i)
+            fungusSway[i] = sin64(((tick >> 2) + static_cast<uint32_t>(i * 17)) & 63u) * 2 / 127;
+    }
     for (int row = 0; row < rows; ++row) {
         uint16_t* out = dst + row * width;
         const int y = y0 + row;
-        for (int col = 0; col < width; ++col) {
-            const int x = x0 + col;
-            const uint8_t a = sampleGrid(g_fieldA, x, y);
-            const uint8_t b = sampleGrid(g_fieldB, x, y);
-            out[col] = naturePixel(x, y, a, b, tick, effect);
+        prepareRowColumns(y, gx0, lastColumn);
+        switch (effect) {
+            case 0:
+                for (int col = 0; col < width; ++col) {
+                    const int x = x0 + col;
+                    out[col] = foamPixel(x, y, rowSample(g_rowA, x), rowSample(g_rowB, x), tick);
+                }
+                break;
+            case 1:
+                for (int col = 0; col < width; ++col) {
+                    const int x = x0 + col;
+                    out[col] = powderPixel(x, y, rowSample(g_rowA, x), rowSample(g_rowB, x), tick);
+                }
+                break;
+            case 2:
+                for (int col = 0; col < width; ++col) {
+                    const int x = x0 + col;
+                    out[col] = icePixel(x, y, rowSample(g_rowA, x), rowSample(g_rowB, x), tick);
+                }
+                break;
+            case 3:
+                for (int col = 0; col < width; ++col) {
+                    const int x = x0 + col;
+                    out[col] = wetStonePixel(x, y, rowSample(g_rowA, x), rowSample(g_rowB, x), tick);
+                }
+                break;
+            case 4: {
+                RustRow rust;
+                beginRustRow(rust, y, tick);
+                for (int col = 0; col < width; ++col) {
+                    const int x = x0 + col;
+                    out[col] = rustPixel(rust, x, rowSample(g_rowA, x), rowSample(g_rowB, x));
+                }
+                break;
+            }
+            case 5: {
+                PlantRow plant;
+                beginPlantRow(plant, y, tick);
+                for (int col = 0; col < width; ++col) {
+                    const int x = x0 + col;
+                    out[col] = plantPixel(plant, x, rowSample(g_rowA, x), rowSample(g_rowB, x));
+                }
+                break;
+            }
+            case 6:
+                for (int col = 0; col < width; ++col) {
+                    const int x = x0 + col;
+                    out[col] = fungusPixel(x, y, rowSample(g_rowA, x), rowSample(g_rowB, x), tick,
+                                           fungusSway);
+                }
+                break;
+            default: {
+                int moteBlock = -1;
+                uint8_t mote = 0;
+                for (int col = 0; col < width; ++col) {
+                    const int x = x0 + col;
+                    out[col] = mitePixel(mite, x, y, rowSample(g_rowA, x), rowSample(g_rowB, x),
+                                         &moteBlock, &mote);
+                }
+                break;
+            }
         }
     }
 }
