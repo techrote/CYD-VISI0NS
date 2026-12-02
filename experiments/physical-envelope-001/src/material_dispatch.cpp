@@ -9,6 +9,8 @@
 #include "material_wires.h"
 #include "material_signal.h"
 #include "material_nature.h"
+#include "material_caustics.h"
+#include "material_prismatic.h"
 
 namespace vl {
 namespace {
@@ -19,7 +21,7 @@ uint8_t* g_extendedFieldStorage = nullptr;
 uint8_t g_hostExtendedFieldStorage[kExtendedFieldBytes];
 uint8_t* g_extendedFieldStorage = g_hostExtendedFieldStorage;
 #endif
-enum ExtendedOwner { kNoExtendedOwner, kSignalOwner, kNatureOwner };
+enum ExtendedOwner { kNoExtendedOwner, kSignalOwner, kNatureOwner, kCausticsOwner };
 ExtendedOwner g_extendedOwner = kNoExtendedOwner;
 
 bool sameNameIgnoreCase(const char* left, const char* right) {
@@ -46,7 +48,8 @@ const char* materialFxName(unsigned effect) {
     static const char* const names[kMaterialFxCount] = {
         "fire", "smoke", "steam", "acid", "water", "mercury", "lava", "wires",
         "neon", "led", "spark", "charged-metal", "circuitry", "rocket", "pipe", "chainlink",
-        "foam", "powder", "ice", "wet-stone", "rust", "plant", "fungus", "mite"};
+        "foam", "powder", "ice", "wet-stone", "rust", "plant", "fungus", "mite",
+        "caustics", "prismatic"};
     return effect < kMaterialFxCount ? names[effect] : "unknown";
 }
 
@@ -84,6 +87,8 @@ size_t materialFxStateBytes(unsigned effect) {
         case kMaterialPlant:
         case kMaterialFungus:
         case kMaterialMite: return natureFxStateBytes();
+        case kMaterialCaustics: return causticsFxStateBytes();
+        case kMaterialPrismatic: return 0U;
         default: return 0;
     }
 }
@@ -91,12 +96,27 @@ size_t materialFxStateBytes(unsigned effect) {
 size_t materialFxTotalStateBytes() {
     const size_t activeExtended = signalFxStateBytes() > natureFxStateBytes()
                                       ? signalFxStateBytes() : natureFxStateBytes();
+    const size_t activeExtendedState = activeExtended > causticsFxStateBytes()
+                                           ? activeExtended : causticsFxStateBytes();
     return thermalFxStateBytes() + vapourFxStateBytes() + fluidFxStateBytes() +
-           wireFxStateBytes() + activeExtended;
+           wireFxStateBytes() + activeExtendedState;
 }
 
 size_t materialFxWorkspaceBytes() {
     return kExtendedFieldBytes;
+}
+
+bool materialFxSupportsPortrait(unsigned effect) {
+    return effect == kMaterialFire || effect == kMaterialSmoke ||
+           effect == kMaterialSteam;
+}
+
+MaterialViewport materialLandscapeViewport() {
+    return MaterialViewport{kMaterialLandscapeWidth, kMaterialLandscapeHeight};
+}
+
+MaterialViewport materialPortraitViewport() {
+    return MaterialViewport{kMaterialPortraitWidth, kMaterialPortraitHeight};
 }
 
 void prepareMaterialFx(uint32_t tick, unsigned effect) {
@@ -108,6 +128,10 @@ void prepareMaterialFx(uint32_t tick, unsigned effect) {
         uint8_t* storage = extendedStorage();
         if (g_extendedOwner != kNatureOwner) setNatureFxStorage(storage, storage ? kExtendedFieldBytes : 0);
         g_extendedOwner = kNatureOwner;
+    } else if (effect == kMaterialCaustics) {
+        uint8_t* storage = extendedStorage();
+        if (g_extendedOwner != kCausticsOwner) setCausticsFxStorage(storage, storage ? kExtendedFieldBytes : 0);
+        g_extendedOwner = kCausticsOwner;
     }
     switch (effect) {
         case kMaterialFire: prepareThermalFx(tick, 0); break;
@@ -134,6 +158,8 @@ void prepareMaterialFx(uint32_t tick, unsigned effect) {
         case kMaterialPlant: prepareNatureFx(tick, 5); break;
         case kMaterialFungus: prepareNatureFx(tick, 6); break;
         case kMaterialMite: prepareNatureFx(tick, 7); break;
+        case kMaterialCaustics: prepareCausticsFx(tick); break;
+        case kMaterialPrismatic: break;
         default: break;
     }
 }
@@ -165,7 +191,36 @@ void renderMaterialFx(uint16_t* dst, int x0, int y0, int width, int rows,
         case kMaterialPlant: renderNatureFx(dst, x0, y0, width, rows, tick, 5); break;
         case kMaterialFungus: renderNatureFx(dst, x0, y0, width, rows, tick, 6); break;
         case kMaterialMite: renderNatureFx(dst, x0, y0, width, rows, tick, 7); break;
+        case kMaterialCaustics: renderCausticsFx(dst, x0, y0, width, rows, tick); break;
+        case kMaterialPrismatic: renderPrismaticTexture(dst, x0, y0, width, rows, tick); break;
         default: break;
+    }
+}
+
+void renderMaterialFxViewport(uint16_t* dst, int x0, int y0, int width,
+                              int rows, uint32_t tick, unsigned effect,
+                              MaterialViewport viewport) {
+    if (viewport.width == kMaterialLandscapeWidth &&
+        viewport.height == kMaterialLandscapeHeight) {
+        renderMaterialFx(dst, x0, y0, width, rows, tick, effect);
+        return;
+    }
+    if (viewport.width != kMaterialPortraitWidth ||
+        viewport.height != kMaterialPortraitHeight ||
+        !materialFxSupportsPortrait(effect)) return;
+
+    switch (effect) {
+        case kMaterialFire:
+            renderThermalFirePortrait(dst, x0, y0, width, rows, tick);
+            break;
+        case kMaterialSmoke:
+            renderVapourFxPortrait(dst, x0, y0, width, rows, tick, 0U);
+            break;
+        case kMaterialSteam:
+            renderVapourFxPortrait(dst, x0, y0, width, rows, tick, 1U);
+            break;
+        default:
+            break;
     }
 }
 

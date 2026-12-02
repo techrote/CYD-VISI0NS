@@ -31,17 +31,35 @@ enum MaterialFx {
     kMaterialPlant = 21,
     kMaterialFungus = 22,
     kMaterialMite = 23,
-    kMaterialFxCount = 24
+    kMaterialCaustics = 24,
+    kMaterialPrismatic = 25,
+    kMaterialFxCount = 26
 };
+
+struct MaterialViewport {
+    int width;
+    int height;
+};
+
+constexpr int kMaterialLandscapeWidth = 320;
+constexpr int kMaterialLandscapeHeight = 240;
+constexpr int kMaterialPortraitWidth = 240;
+constexpr int kMaterialPortraitHeight = 320;
 
 const char* materialFxName(unsigned effect);
 int parseMaterialFx(const char* name);
 size_t materialFxStateBytes(unsigned effect);
 size_t materialFxTotalStateBytes();
 size_t materialFxWorkspaceBytes();
+bool materialFxSupportsPortrait(unsigned effect);
+MaterialViewport materialLandscapeViewport();
+MaterialViewport materialPortraitViewport();
 void prepareMaterialFx(uint32_t tick, unsigned effect);
 void renderMaterialFx(uint16_t* dst, int x0, int y0, int width, int rows,
                       uint32_t tick, unsigned effect);
+void renderMaterialFxViewport(uint16_t* dst, int x0, int y0, int width,
+                              int rows, uint32_t tick, unsigned effect,
+                              MaterialViewport viewport);
 
 }  // namespace vl
 

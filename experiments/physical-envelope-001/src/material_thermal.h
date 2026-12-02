@@ -19,6 +19,10 @@ constexpr unsigned kThermalFxCount = 2;
 void prepareThermalFx(uint32_t tick, unsigned effect);
 void renderThermalFx(uint16_t* dst, int x0, int y0, int width, int rows,
                      uint32_t tick, unsigned effect);
+// Portrait presentation of Fire only. Coordinates are in a 240x320 logical
+// viewport and are mapped into the stable 320x240 Fire design-space field.
+void renderThermalFirePortrait(uint16_t* dst, int x0, int y0, int width,
+                               int rows, uint32_t tick);
 const char* thermalFxName(unsigned effect);
 size_t thermalFxStateBytes();
 
