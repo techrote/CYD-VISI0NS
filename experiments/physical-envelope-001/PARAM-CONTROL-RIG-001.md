@@ -17,6 +17,11 @@ The HQ candidate environments do not enable the rig. The initial defaults are
 Commands use the existing 115200 baud USB serial link. Each `PFX` command
 returns a record followed by `END,PFX`.
 
+The host sweep tool opens COM28 with DTR/RTS held low, sends the read-only `ID`
+query first, and verifies the classic ESP32 identity and exact packaged-image
+MD5 before sending `STOP` or any other state-changing command. A mismatched
+device therefore receives no command beyond `ID`.
+
 | Command | Meaning |
 | --- | --- |
 | `PFX STATUS` | Read active state and full current tuple. |

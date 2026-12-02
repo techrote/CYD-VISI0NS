@@ -296,7 +296,9 @@ class Capture:
         self.port.open()
         time.sleep(0.3)
         self.port.reset_input_buffer()
-        self.until('STOP', lambda line: line == 'OK,STOP,idle')
+        # Identify the target before sending STOP or any other state-changing
+        # command. If COM28 is reassigned, the only device command sent before
+        # the identity and packaged-image checks pass is the read-only ID query.
         self.send('ID')
         identity = self.until_pending('IDENTITY,', 10)
         provenance = self.until_pending('PROVENANCE,', 10)
@@ -307,6 +309,8 @@ class Capture:
         if 'sketch_md5=' + self.receipt['firmware_md5'] not in provenance:
             raise RuntimeError('running firmware MD5 does not match --firmware image')
         self.receipt.update(identity=identity, provenance=provenance)
+        self.save()
+        self.until('STOP', lambda line: line == 'OK,STOP,idle')
         status_lines = self.transact('PFX STATUS', 'END,PFX')
         status = next((line for line in status_lines if line.startswith('PFX_STATUS,')), None)
         if status is None:

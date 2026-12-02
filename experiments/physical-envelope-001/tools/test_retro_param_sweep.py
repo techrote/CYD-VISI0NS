@@ -4,19 +4,58 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 try:
     from retro_param_sweep import (
-        PARAMETER_RANGES, PARAMETER_ORDER, build_configs, parse_assignment,
+        Capture, PARAMETER_RANGES, PARAMETER_ORDER, build_configs, parse_assignment,
         parse_benchmark, parse_record, parse_samples, param_tuple, param_tuple_hash,
         sweep_values, write_report,
     )
 except ModuleNotFoundError:
     from tools.retro_param_sweep import (
-        PARAMETER_RANGES, PARAMETER_ORDER, build_configs, parse_assignment,
+        Capture, PARAMETER_RANGES, PARAMETER_ORDER, build_configs, parse_assignment,
         parse_benchmark, parse_record, parse_samples, param_tuple, param_tuple_hash,
         sweep_values, write_report,
     )
+
+
+class FakeSerial:
+    def __init__(self, identity, provenance, status):
+        self.dtr = None
+        self.rts = None
+        self.port = None
+        self.is_open = False
+        self.identity = identity
+        self.provenance = provenance
+        self.status = status
+        self.commands = []
+        self.pending = []
+
+    def open(self):
+        self.is_open = True
+
+    def reset_input_buffer(self):
+        pass
+
+    def write(self, raw):
+        command = raw.decode('ascii').strip()
+        self.commands.append(command)
+        if command == 'ID':
+            self.pending.extend((self.identity.encode() + b'\n', self.provenance.encode() + b'\n'))
+        elif command == 'STOP':
+            self.pending.append(b'OK,STOP,idle\n')
+        elif command == 'PFX STATUS':
+            self.pending.extend((self.status.encode() + b'\n', b'END,PFX\n'))
+
+    def flush(self):
+        pass
+
+    def readline(self):
+        return self.pending.pop(0) if self.pending else b''
+
+    def close(self):
+        self.is_open = False
 
 
 class ParameterSweepTests(unittest.TestCase):
@@ -113,6 +152,49 @@ class ParameterSweepTests(unittest.TestCase):
             summary = json.loads((output / 'summary.json').read_text(encoding='utf-8'))
             self.assertEqual(summary['raw_sample_count'], 1)
             self.assertEqual(summary['serial_rx_sha256'], 'c' * 64)
+
+    def test_target_identity_is_checked_before_stop(self):
+        values = {'phase': 0, 'speed': 2, 'hue': 0, 'scale_q8': 256,
+                  'layers': 3, 'blend': 1, 'detail': 2}
+        tuple_hash = param_tuple_hash(values)
+        status = 'PFX_STATUS,active=1,' + ','.join(f'{name}={value}' for name, value in values.items()) + f',tuple={tuple_hash}'
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            image = root / 'firmware.bin'
+            image.write_bytes(b'packaged-image')
+            output = root / 'capture'
+            import hashlib
+            image_md5 = hashlib.md5(image.read_bytes()).hexdigest()
+            port = FakeSerial(
+                'IDENTITY,model=ESP32-D0WD-V3,cpu_mhz=240,flash_bytes=4194304,opt=O3',
+                f'PROVENANCE,source_digest={"a" * 64},sketch_md5={image_md5}',
+                status,
+            )
+            with patch('serial.Serial', return_value=port):
+                capture = Capture(image, 'O3', output)
+                capture.start()
+                self.assertEqual(port.commands, ['ID', 'STOP', 'PFX STATUS'])
+                capture.close(leave_live=True)
+
+    def test_wrong_target_receives_only_read_only_identity_query(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            image = root / 'firmware.bin'
+            image.write_bytes(b'packaged-image')
+            output = root / 'capture'
+            import hashlib
+            image_md5 = hashlib.md5(image.read_bytes()).hexdigest()
+            port = FakeSerial(
+                'IDENTITY,model=ESP32-S3,cpu_mhz=240,flash_bytes=4194304,opt=O3',
+                f'PROVENANCE,source_digest={"a" * 64},sketch_md5={image_md5}',
+                '',
+            )
+            with patch('serial.Serial', return_value=port):
+                capture = Capture(image, 'O3', output)
+                with self.assertRaisesRegex(RuntimeError, 'unexpected target identity'):
+                    capture.start()
+                self.assertEqual(port.commands, ['ID'])
+                capture.close(leave_live=True)
 
 
 if __name__ == '__main__':
