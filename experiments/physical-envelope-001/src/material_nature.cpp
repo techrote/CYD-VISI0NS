@@ -159,6 +159,37 @@ int segmentDistance(int x, int y, int x1, int y1, int x2, int y2) {
     return approximateLength(x - px, y - py);
 }
 
+// Base colour as a pure function of the field byte `a`. For foam, powder,
+// rust, plant, fungus and mite the opening blend chain depends on `a` only, so
+// it is memoised in one shared 256-entry table (512 bytes) that is rebuilt
+// when the selected effect changes. Entries are produced by the exact same
+// blend() expressions, so every pixel is unchanged.
+uint16_t g_baseByA[256];
+uint8_t g_baseEffect = 0xffu;
+
+uint16_t baseColour(unsigned effect, uint8_t a) {
+    switch (effect) {
+        case 0: return blend(rgb565(5, 22, 31), rgb565(9, 59, 68), a / 2);
+        case 1: return blend(rgb565(67, 38, 20), rgb565(121, 77, 37), (a * 2) / 3);
+        case 4: {
+            uint16_t color = rgb565(26, 13, 9);
+            const int coverage = clampi((static_cast<int>(a) - 45) * 2, 0, 255);
+            color = blend(color, rgb565(86, 35, 17), coverage);
+            return blend(color, rgb565(153, 65, 23), clampi((static_cast<int>(a) - 104) * 2, 0, 155));
+        }
+        case 5: return blend(rgb565(2, 10, 6), rgb565(7, 26, 10), a / 4);
+        case 6: return blend(rgb565(20, 9, 22), rgb565(67, 30, 62), a / 2);
+        case 7: return blend(rgb565(3, 7, 20), rgb565(7, 28, 39), a / 3);
+        default: return 0;
+    }
+}
+
+void selectBaseTable(unsigned effect) {
+    if (g_baseEffect == effect) return;
+    for (int a = 0; a < 256; ++a) g_baseByA[a] = baseColour(effect, static_cast<uint8_t>(a));
+    g_baseEffect = static_cast<uint8_t>(effect);
+}
+
 uint16_t foamPixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick) {
     const uint32_t rise = (tick >> 2) & 255u;
     const int yy = (y + static_cast<int>(rise)) % 240;
@@ -172,7 +203,7 @@ uint16_t foamPixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick) {
     const int cy = 6 + ((seed >> 3) & 7u);
     const int d = approximateLength(lx - cx, ly - cy);
     const int radius = 5 + ((seed >> 6) & 3u);
-    uint16_t color = blend(rgb565(5, 22, 31), rgb565(9, 59, 68), a / 2);
+    uint16_t color = g_baseByA[a];
     color = blend(color, rgb565(76, 134, 130), b / 3);
     if (d < radius - 2) color = blend(color, rgb565(102, 155, 148), 135);
     if (absi(d - radius) <= 1) color = add(color, 34, 57, 51);
@@ -193,8 +224,7 @@ uint16_t powderPixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick) {
     const uint8_t grain = hashCell(static_cast<uint32_t>(x / 2),
                                    static_cast<uint32_t>(y / 2), 0x0c1ea7u);
     const int facet = (x * 13 + y * 7 + static_cast<int>(cluster)) & 31;
-    uint16_t color = rgb565(67, 38, 20);
-    color = blend(color, rgb565(121, 77, 37), (a * 2) / 3);
+    uint16_t color = g_baseByA[a];
     color = blend(color, rgb565(192, 139, 78), (cluster / 3) + (facet > 23 ? 24 : 0));
     if ((grain & 31u) == 0u) color = scale(color, 104);
     if (facet < 3 || facet > 28) color = add(color, 14, 10, 3);
@@ -314,10 +344,7 @@ uint16_t rustPixel(RustRow& r, int x, uint8_t a, uint8_t b) {
     }
     const uint8_t pit = r.pit;
     const uint8_t flake = r.flake;
-    uint16_t color = rgb565(26, 13, 9);
-    const int coverage = clampi((static_cast<int>(a) - 45) * 2, 0, 255);
-    color = blend(color, rgb565(86, 35, 17), coverage);
-    color = blend(color, rgb565(153, 65, 23), clampi((static_cast<int>(a) - 104) * 2, 0, 155));
+    uint16_t color = g_baseByA[a];
     color = blend(color, rgb565(191, 111, 39), (b > 166u ? b - 142u : b / 7u));
 
     // The warped field makes discrete corrosion plates; their narrow dark
@@ -392,7 +419,7 @@ const int kPlantVineReach = 32;
 uint16_t plantPixel(PlantRow& p, int x, uint8_t a, uint8_t b) {
     const int y = p.y;
     const uint32_t tick = p.tick;
-    uint16_t color = blend(rgb565(2, 10, 6), rgb565(7, 26, 10), a / 4);
+    uint16_t color = g_baseByA[a];
     const int row = p.row;
     const int centerY = p.centerY;
     const int side = p.side;
@@ -446,7 +473,7 @@ uint16_t plantPixel(PlantRow& p, int x, uint8_t a, uint8_t b) {
 
 uint16_t fungusPixel(int x, int y, uint8_t a, uint8_t b, uint32_t tick,
                      const int* swayByCap) {
-    uint16_t color = blend(rgb565(20, 9, 22), rgb565(67, 30, 62), a / 2);
+    uint16_t color = g_baseByA[a];
     const int web = absi(static_cast<int>(a) - static_cast<int>(b));
     if (web < 7) color = add(color, 71, 60, 72);
     if (web < 3 && b > 100u) color = add(color, 32, 20, 47);
@@ -533,7 +560,7 @@ void beginMiteFrame(MiteFrame& m, uint32_t tick) {
 uint16_t mitePixel(const MiteFrame& m, int x, int y, uint8_t a, uint8_t b,
                    int* moteBlock, uint8_t* moteValue) {
     const uint32_t tick = m.tick;
-    uint16_t color = blend(rgb565(3, 7, 20), rgb565(7, 28, 39), a / 3);
+    uint16_t color = g_baseByA[a];
     const uint32_t phase = m.phase;
     const int dx = (x - m.cx) * 3 / 4;
     const int dy = (y - m.cy) * 3 / 4;
@@ -643,6 +670,7 @@ void renderNatureFx(uint16_t* dst, int x0, int y0, int width, int rows,
     const int gx0 = x0 >> 2;
     const int gx1 = (x0 + width - 1) >> 2;
     const int lastColumn = gx1 + 1 < kGridW ? gx1 + 1 : kGridW - 1;
+    selectBaseTable(effect);
     MiteFrame mite;
     int fungusSway[3] = {0, 0, 0};
     if (effect == 7u) beginMiteFrame(mite, tick);
@@ -725,7 +753,8 @@ const char* natureFxName(unsigned effect) {
 }
 
 size_t natureFxStateBytes() {
-    return 2u * kGridCount + sizeof(g_cachedTick) +
+    return 2u * kGridCount + sizeof(g_rowA) + sizeof(g_rowB) + sizeof(g_baseByA) +
+           sizeof(g_baseEffect) + sizeof(g_cachedTick) +
            sizeof(g_cachedEffect) + sizeof(g_prepared);
 }
 
