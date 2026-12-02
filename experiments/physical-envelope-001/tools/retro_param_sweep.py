@@ -244,6 +244,7 @@ class Capture:
         self.events = None
         self.port = None
         self.records = []
+        self.safe_to_control = False
 
     def save(self):
         self.receipt['updated_unix'] = time.time()
@@ -291,7 +292,7 @@ class Capture:
                 return line
         raise TimeoutError(f'{command}: no expected response before timeout')
 
-    def start(self):
+    def start(self, preserve_live=False):
         import serial
         self.output.mkdir(parents=True, exist_ok=False)
         self.save()
@@ -319,7 +320,9 @@ class Capture:
             raise RuntimeError('running firmware MD5 does not match --firmware image')
         self.receipt.update(identity=identity, provenance=provenance)
         self.save()
-        self.until('STOP', lambda line: line == 'OK,STOP,idle')
+        self.safe_to_control = True
+        if not preserve_live:
+            self.until('STOP', lambda line: line == 'OK,STOP,idle')
         status_lines = self.transact('PFX STATUS', 'END,PFX')
         status = next((line for line in status_lines if line.startswith('PFX_STATUS,')), None)
         if status is None:
@@ -331,6 +334,8 @@ class Capture:
             check_parameter(name, int(initial_params[name]))
         if initial_params.get('tuple') != param_tuple_hash(initial_params):
             raise RuntimeError('initial PFX_STATUS tuple hash does not match its fields')
+        if preserve_live and initial_params.get('active') != '1':
+            raise RuntimeError('live-update mode requires an already active PFX renderer')
         self.receipt['initial_pfx_status'] = status
         self.receipt['initial_params'] = initial_params
         self.save()
@@ -425,7 +430,7 @@ class Capture:
 
     def close(self, leave_live):
         try:
-            if self.port and self.port.is_open and not leave_live:
+            if self.port and self.port.is_open and self.safe_to_control and not leave_live:
                 try:
                     self.transact('PFX STOP', 'END,PFX', timeout=10)
                     self.until('STOP', lambda line: line == 'OK,STOP,idle', timeout=10)
@@ -506,6 +511,179 @@ def write_report(output, receipt, results, samples, snapshots, target_fps):
     (output / 'README.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
+def read_live_status(capture):
+    lines = capture.transact('PFX STATUS', 'END,PFX')
+    line = next((item for item in lines if item.startswith('PFX_STATUS,')), None)
+    if line is None:
+        raise RuntimeError('PFX STATUS returned no PFX_STATUS record')
+    fields = parse_record(line, 'PFX_STATUS')
+    if any(name not in fields for name in ('active', 'tick', *PARAMETER_ORDER, 'tuple')):
+        raise RuntimeError(f'PFX_STATUS omitted fields: {line}')
+    values = {name: check_parameter(name, int(fields[name])) for name in PARAMETER_ORDER}
+    if fields['tuple'] != param_tuple_hash(values):
+        raise RuntimeError(f'PFX_STATUS tuple hash does not match its fields: {line}')
+    fields['tick'] = int(fields['tick'])
+    fields['values'] = values
+    return fields, line
+
+
+def verify_transport_readback(capture):
+    result = {}
+    for command, end_marker, key in (('XFER', 'END,XFER', 'transfer'),
+                                     ('ROWS', 'END,ROWS', 'rows'),
+                                     ('PIPE', 'END,PIPE', 'pipe')):
+        lines = capture.transact(command, end_marker)
+        ack = next((line for line in lines if line.startswith(f'OK,{command},')), None)
+        if ack is None:
+            raise RuntimeError(f'{command} readback did not return a successful acknowledgment')
+        result[key] = parse_record(ack, 'OK').get(key)
+    result['rows'] = int(result['rows'])
+    result['pipe'] = int(result['pipe'])
+    capture.receipt['transport_readback'] = result
+    return result
+
+
+def write_live_update_report(output, receipt):
+    (output / 'live-updates.json').write_text(json.dumps({
+        'classification': 'Live PFX control changes while the renderer remains active; LCD captures are explicit stop/render/readback/restart points.',
+        'firmware_sha256': receipt.get('firmware_sha256'),
+        'identity': receipt.get('identity'),
+        'provenance': receipt.get('provenance'),
+        'transport_readback': receipt.get('transport_readback'),
+        'initial_status': receipt.get('initial_pfx_status'),
+        'settle_seconds': receipt.get('settle_seconds'),
+        'updates': receipt.get('live_updates', []),
+        'final_snapshot': receipt.get('final_snapshot'),
+        'serial_rx_sha256': receipt.get('serial_rx_sha256'),
+        'serial_rx_bytes': receipt.get('serial_rx_bytes'),
+    }, indent=2) + '\n', encoding='utf-8')
+    lines = [
+        '# Live PFX parameter updates', '',
+        'The tool verified the running board identity and exact firmware image before issuing parameter writes.',
+        'Each `PFX SET` was followed by status verification while `active=1`. Optional LCD GRAM captures explicitly stop live animation, render one parameterized frame, read it back, and restart the effect.', '',
+        f"Firmware SHA-256: `{receipt.get('firmware_sha256')}`  ",
+        f"Source: `{receipt.get('provenance')}`  ",
+        f"Transport readback: `{receipt.get('transport_readback')}`  ",
+        f"Raw serial SHA-256: `{receipt.get('serial_rx_sha256')}`", '',
+        '| # | Change | Before tuple | Active status after set | SET round-trip (ms) | Tick delta during settle | GRAM FNV |',
+        '| ---: | --- | --- | ---: | ---: | ---: | --- |',
+    ]
+    for index, item in enumerate(receipt.get('live_updates', [])):
+        before = item.get('before', {})
+        after = item.get('after', {})
+        snap = item.get('snapshot') or {}
+        latency = item.get('set_round_trip_ms')
+        latency_text = f'{latency:.3f}' if latency is not None else ''
+        lines.append(f"| {index} | `{item['name']}={item['value']}` | `{before.get('tuple', '')}` | "
+                     f"active={after.get('active', '?')}, tick={after.get('tick', '?')}, tuple=`{after.get('tuple', '')}` | "
+                     f"{latency_text} | {item.get('settle_tick_delta', '')} | `{snap.get('fnv32', '')}` |")
+    final_snapshot = receipt.get('final_snapshot')
+    if final_snapshot:
+        lines.append(f"| final | restored tuple | — | `{final_snapshot.get('context', {}).get('tuple', '')}` | — | — | `{final_snapshot.get('fnv32', '')}` |")
+    for index, item in enumerate(receipt.get('live_updates', [])):
+        snap = item.get('snapshot')
+        if snap:
+            lines += ['', f"## Update {index}: {item['name']}={item['value']}", '',
+                      f"![LCD GRAM capture after {item['name']}={item['value']}](snapshots/{snap['png']})"]
+    if final_snapshot:
+        lines += ['', '## Final LCD GRAM capture', '',
+                  f"![Final native LCD GRAM capture](snapshots/{final_snapshot['png']})"]
+    lines += ['', 'Raw `serial-rx.bin`, timestamped `events.jsonl`, `receipt.json`, and `live-updates.json` preserve the complete run.']
+    (output / 'README.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
+def run_live_updates(args):
+    if args.sweep:
+        raise ValueError('--sweep cannot be combined with --live-updates')
+    if not args.set:
+        raise ValueError('--live-updates requires at least one --set NAME=INT')
+    if args.snapshot_before:
+        raise ValueError('--snapshot-before is not supported in --live-updates mode')
+    if args.snapshot and args.snapshot_final:
+        raise ValueError('--snapshot and --snapshot-final are mutually exclusive in --live-updates mode')
+    updates = [parse_assignment(spec) for spec in args.set]
+    capture = Capture(args.firmware, args.profile, args.output)
+    try:
+        capture.start(preserve_live=True)
+        capture.receipt.update(mode='live_updates', requested_updates=[{'name': name, 'value': value}
+                                                                       for name, value in updates],
+                               settle_seconds=args.preview_seconds, snapshot_each_update=args.snapshot,
+                               snapshot_final=args.snapshot_final)
+        verify_transport_readback(capture)
+        current_status, _ = read_live_status(capture)
+        if current_status['active'] != '1':
+            raise RuntimeError('live renderer stopped before the first parameter update')
+        current = current_status['values']
+        snapshots = []
+        for index, (name, value) in enumerate(updates):
+            before_status, before_line = read_live_status(capture)
+            if before_status['active'] != '1':
+                raise RuntimeError(f'PFX became inactive before update {index}: {before_line}')
+            set_started = time.monotonic()
+            ack_lines = capture.transact(f'PFX SET {name} {value}', 'END,PFX')
+            set_latency_ms = (time.monotonic() - set_started) * 1000.0
+            ack = next((line for line in ack_lines if line.startswith('OK,PFX_SET,')), None)
+            if ack is None:
+                raise RuntimeError(f'PFX SET {name} {value}: missing successful acknowledgment')
+            ack_fields = parse_record(ack, 'OK')
+            if ack_fields.get('name') != name or ack_fields.get('value') != str(value):
+                raise RuntimeError(f'unexpected PFX SET acknowledgment: {ack}')
+            after_status, after_line = read_live_status(capture)
+            if after_status['active'] != '1' or after_status['values'][name] != value:
+                raise RuntimeError(f'live PFX update did not remain active or apply: {after_line}')
+            before_tick = after_status['tick']
+            if args.preview_seconds:
+                time.sleep(args.preview_seconds)
+            settled_status, settled_line = read_live_status(capture)
+            if settled_status['active'] != '1':
+                raise RuntimeError(f'PFX stopped during live settle: {settled_line}')
+            tick_delta = (settled_status['tick'] - before_tick) & 0xffffffff
+            current = settled_status['values']
+            snap = None
+            if args.snapshot:
+                snap = capture.snapshot(index, current, args.snapshot_tick, stage='after')
+                snapshots.append(snap)
+                restart_lines = capture.transact('PFX START', 'END,PFX')
+                restart = next((line for line in restart_lines if line.startswith('OK,PFX_START,')), None)
+                if restart is None:
+                    raise RuntimeError('PFX failed to restart after GRAM capture')
+                resumed_status, resumed_line = read_live_status(capture)
+                if resumed_status['active'] != '1':
+                    raise RuntimeError(f'PFX did not remain active after GRAM capture: {resumed_line}')
+            record = {
+                'name': name, 'value': value, 'ack': ack,
+                'set_round_trip_ms': set_latency_ms,
+                'before': before_status, 'after': after_status,
+                'settled': settled_status, 'settle_tick_delta': tick_delta,
+                'snapshot': snap,
+            }
+            capture.receipt.setdefault('live_updates', []).append(record)
+            capture.receipt['completed_updates'] = index + 1
+            capture.receipt['completed_snapshots'] = len(snapshots)
+            capture.save()
+        if args.snapshot_final:
+            capture.receipt['final_snapshot'] = capture.snapshot(len(updates), current,
+                                                                 args.snapshot_tick, stage='after')
+            capture.save()
+        if args.leave_live:
+            active_status, active_line = read_live_status(capture)
+            if active_status['active'] != '1':
+                capture.transact('PFX START', 'END,PFX')
+                active_status, active_line = read_live_status(capture)
+            if active_status['active'] != '1':
+                raise RuntimeError(f'could not leave PFX active: {active_line}')
+            capture.receipt['end_state'] = 'live_pfx'
+        capture.receipt['status'] = 'complete'
+    except Exception as exc:
+        capture.receipt['error'] = str(exc)
+        capture.receipt['status'] = 'incomplete'
+        raise
+    finally:
+        capture.close(args.leave_live and capture.receipt.get('status') == 'complete')
+    if capture.receipt.get('status') == 'complete':
+        write_live_update_report(args.output, capture.receipt)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--firmware', type=Path, required=True, help='exact O2/O3 image expected to be running; never flashed')
@@ -515,6 +693,8 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--set', action='append', default=[], metavar='NAME=INT', help='fixed parameter; repeatable')
     parser.add_argument('--sweep', action='append', default=[], metavar='NAME=START:STOP:STEP', help='inclusive integer sweep; repeatable')
+    parser.add_argument('--live-updates', action='store_true',
+                        help='apply each --set in order while PFX is already active; no stop before writes')
     parser.add_argument('--frames', type=int, default=120, help='measured samples per tuple (3..120; firmware adds 3 warmups)')
     parser.add_argument('--repetitions', type=int, default=3, help='deterministic BENCH repetitions per parameter tuple (1..20)')
     parser.add_argument('--max-configs', type=int, default=128)
@@ -522,6 +702,8 @@ def main():
     parser.add_argument('--rows', choices=(4, 8, 16), type=int, default=16)
     parser.add_argument('--pipe', choices=(0, 1), type=int, default=1)
     parser.add_argument('--snapshot', action='store_true', help='capture one native-size LCD GRAM frame per tuple')
+    parser.add_argument('--snapshot-final', action='store_true',
+                        help='in live-update mode, capture one final native GRAM frame after the ordered writes')
     parser.add_argument('--snapshot-before', action='store_true',
                         help='capture each tuple before live preview and benchmarks; combine with --snapshot for before/after')
     parser.add_argument('--snapshot-tick', type=int, default=17)
@@ -547,20 +729,40 @@ def main():
         parser.error('--timeout cannot be negative')
     if not args.firmware.is_file():
         parser.error(f'firmware image not found: {args.firmware}')
+    if args.snapshot_final and not args.live_updates:
+        parser.error('--snapshot-final is only valid with --live-updates')
     if args.plan_only:
         try:
-            configs = build_configs({name: low for name, (low, _) in PARAMETER_RANGES.items()},
-                                    args.set, args.sweep, args.max_configs)
+            if args.live_updates:
+                if args.sweep or not args.set or args.snapshot_before:
+                    raise ValueError('--live-updates requires --set, excludes --sweep, and does not support --snapshot-before')
+                if args.snapshot and args.snapshot_final:
+                    raise ValueError('--snapshot and --snapshot-final are mutually exclusive in --live-updates mode')
+                updates = [parse_assignment(spec) for spec in args.set]
+                config_summary = {'update_count': len(updates), 'ordered_updates': updates}
+            else:
+                configs = build_configs({name: low for name, (low, _) in PARAMETER_RANGES.items()},
+                                        args.set, args.sweep, args.max_configs)
+                config_summary = {'configuration_count': len(configs)}
         except ValueError as exc:
             parser.error(str(exc))
         print(json.dumps({'port': PORT, 'firmware': str(args.firmware), 'frames': args.frames,
                           'repetitions': args.repetitions,
                           'target_fps': args.target_fps,
                           'sweeps': args.sweep, 'fixed': args.set,
-                          'configuration_count': len(configs), 'transport': [args.transfer, args.rows, args.pipe],
+                          **config_summary, 'live_updates': args.live_updates,
+                          'transport': [args.transfer, args.rows, args.pipe],
                           'snapshot_before': args.snapshot_before, 'snapshot_after': args.snapshot,
+                          'snapshot_final': args.snapshot_final,
                           'preview_seconds': args.preview_seconds,
                           'opens_serial': False}, indent=2))
+        return
+
+    if args.live_updates:
+        try:
+            run_live_updates(args)
+        except ValueError as exc:
+            parser.error(str(exc))
         return
 
     capture = Capture(args.firmware, args.profile, args.output)

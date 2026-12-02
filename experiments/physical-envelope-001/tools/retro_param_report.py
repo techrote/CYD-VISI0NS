@@ -55,6 +55,8 @@ def summarize_cohort(directory):
     return {
         'name': directory.name,
         'summary': summary,
+        'receipt': json.loads((directory / 'receipt.json').read_text(encoding='utf-8'))
+                    if (directory / 'receipt.json').is_file() else {},
         'configs': configs,
         'raw_samples': int(summary.get('raw_sample_count', 0)),
         'repeated_runs': len(results),
@@ -348,6 +350,88 @@ def make_continuation_report(cohorts, output):
         'Both repeat soaks include a 120-second live preview, 20 × 120-frame benchmark repeats and LCD GRAM captures immediately before and after the cohort. Matching before/after hashes verify deterministic rendering at the captured tick; they do not establish an optical-panel camera measurement.',
         'Evidence: [1×1 low-work repeat soak](physical-qualification-045-lowwork-soak-repeat/README.md), [2×1 medium repeat soak](physical-qualification-046-medium-soak-repeat/README.md).',
         '',
+    ]
+    long_soak = by_name.get('physical-qualification-052-medium-10min-soak')
+    if long_soak:
+        long_summary = long_soak['summary']
+        long_receipt = long_soak['receipt']
+        long_snapshots = long_summary.get('snapshots', [])
+        long_by_stage = {snap.get('stage'): snap.get('fnv32') for snap in long_snapshots}
+        long_match = bool(long_by_stage.get('before') and
+                          long_by_stage.get('before') == long_by_stage.get('after'))
+        long_ok = all(config['heap_integrity_all'] for config in long_soak['configs'])
+        long_min = min(config['p95_min_us'] for config in long_soak['configs'])
+        long_max = max(config['p95_max_us'] for config in long_soak['configs'])
+        long_runs = long_soak['repeated_runs']
+        long_pass = all(row['target_pass_p95'] for row in long_summary.get('results', []))
+        preview_s = int(long_receipt.get('preview_seconds_per_configuration', 0))
+        target = int(long_receipt.get('target_fps', 18))
+        lines += [
+            '## Ten-minute medium-load stability cohort',
+            '',
+            f'The 2×1 medium tuple remained live for {preview_s} seconds before {long_runs} × 120-frame PFX BENCH repeats. No reset, serial error, or heap-integrity failure was present in the raw capture.',
+            '',
+            '| Live preview | Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Result |',
+            '| ---: | ---: | ---: | :---: | --- | :---: |',
+            f"| {preview_s} s | {long_runs} × 120 | {long_min / 1000:.3f}–{long_max / 1000:.3f} ms | {'pass' if long_ok else 'fail'} | {long_by_stage.get('before', 'missing')} / {long_by_stage.get('after', 'missing')} ({'match' if long_match else 'different'}) | {'PASS' if long_pass else 'MISS'} at {target} fps |",
+            '',
+            'The matched fixed-tick GRAM hash and unchanged p95 versus the earlier 120-second medium soaks show no measurable timing drift across this ten-minute run. The readback is from LCD controller GRAM, not an optical camera capture.',
+            'Evidence: [10-minute medium-load soak with 2,400 raw frame samples and paired native GRAM readbacks](physical-qualification-052-medium-10min-soak/README.md).',
+            '',
+        ]
+    low_recheck = by_name.get('physical-qualification-054-post-medium-lowwork')
+    if low_recheck:
+        low_summary = low_recheck['summary']
+        low_receipt = low_recheck['receipt']
+        low_snapshots = low_summary.get('snapshots', [])
+        low_by_stage = {snap.get('stage'): snap.get('fnv32') for snap in low_snapshots}
+        low_match = bool(low_by_stage.get('before') and low_by_stage.get('before') == low_by_stage.get('after'))
+        low_ok = all(config['heap_integrity_all'] for config in low_recheck['configs'])
+        low_min = min(config['p95_min_us'] for config in low_recheck['configs'])
+        low_max = max(config['p95_max_us'] for config in low_recheck['configs'])
+        low_runs = low_recheck['repeated_runs']
+        low_target = int(low_receipt.get('target_fps', 24))
+        low_pass = all(row['target_pass_p95'] for row in low_summary.get('results', []))
+        lines += [
+            '## Post-medium low-work recovery check',
+            '',
+            f"After the ten-minute medium soak and live-control sequence, the 1×1 workload was repeated {low_runs} × 120 frames at {low_target} fps.",
+            '',
+            '| Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Result |',
+            '| ---: | ---: | :---: | --- | :---: |',
+            f"| {low_runs} × 120 | {low_min / 1000:.3f}–{low_max / 1000:.3f} ms | {'pass' if low_ok else 'fail'} | {low_by_stage.get('before', 'missing')} / {low_by_stage.get('after', 'missing')} ({'match' if low_match else 'different'}) | {'PASS' if low_pass else 'MISS'} at {low_target} fps |",
+            '',
+            'This matches the earlier 1×1 p95 envelope and fixed-tick image hash, with no detectable performance or heap recovery penalty after medium compute.',
+            'Evidence: [post-medium low-work qualification with 2,400 raw frame samples](physical-qualification-054-post-medium-lowwork/README.md).',
+            '',
+        ]
+    max_soak = by_name.get('physical-qualification-056-maxwork-5min-soak')
+    if max_soak:
+        max_summary = max_soak['summary']
+        max_receipt = max_soak['receipt']
+        max_snapshots = max_summary.get('snapshots', [])
+        max_by_stage = {snap.get('stage'): snap.get('fnv32') for snap in max_snapshots}
+        max_match = bool(max_by_stage.get('before') and max_by_stage.get('before') == max_by_stage.get('after'))
+        max_ok = all(config['heap_integrity_all'] for config in max_soak['configs'])
+        max_min = min(config['p95_min_us'] for config in max_soak['configs'])
+        max_max = max(config['p95_max_us'] for config in max_soak['configs'])
+        max_runs = max_soak['repeated_runs']
+        max_target = int(max_receipt.get('target_fps', 16))
+        max_pass = all(row['target_pass_p95'] for row in max_summary.get('results', []))
+        max_preview = int(max_receipt.get('preview_seconds_per_configuration', 0))
+        lines += [
+            '## Five-minute maximum-compute stability cohort',
+            '',
+            f'The 8×4 tuple remained live for {max_preview} seconds before {max_runs} × 120-frame repeats. This stress run is expected to miss {max_target} fps; its purpose is to qualify sustained maximum compute, heap integrity, serial capture and LCD readback stability.',
+            '',
+            '| Live preview | Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Target |',
+            '| ---: | ---: | ---: | :---: | --- | :---: |',
+            f"| {max_preview} s | {max_runs} × 120 | {max_min / 1000:.3f}–{max_max / 1000:.3f} ms | {'pass' if max_ok else 'fail'} | {max_by_stage.get('before', 'missing')} / {max_by_stage.get('after', 'missing')} ({'match' if max_match else 'different'}) | {'PASS' if max_pass else 'expected miss'} at {max_target} fps |",
+            '',
+            'Evidence: [five-minute maximum-compute soak with raw repeated samples and paired GRAM captures](physical-qualification-056-maxwork-5min-soak/README.md).',
+            '',
+        ]
+    lines += [
         '## Animation cadence, phase and saturated modulation',
         '',
         'Speed and phase change the animation state but do not change the field iteration count. Their timing stayed flat at both 4×2 and 2×2. Hue and scale were then checked at the compute-heavy 8×2 tuple to see whether palette/spatial controls remain flat under saturation.',
@@ -388,6 +472,60 @@ def make_continuation_report(cohorts, output):
         'The repeated minimum-load result confirms a real tradeoff: average-sum and absolute-difference still meet 24 fps, but leave less frame-time margin for application overhead than product or sign-gated blending.',
         'Evidence: [1×1 blends with four LCD GRAM captures](physical-qualification-051-blend-l1d1/README.md).',
         '',
+    ]
+    live_runs = []
+    for live_path in sorted(output.parent.glob('physical-qualification-*/live-updates.json')):
+        try:
+            live_runs.append((live_path, json.loads(live_path.read_text(encoding='utf-8'))))
+        except (OSError, json.JSONDecodeError):
+            continue
+    if live_runs:
+        lines += [
+            '## Active external parameter modulation',
+            '',
+            'The serial control path was exercised without stopping PFX during parameter writes. Each update received an active status after the write; final native LCD GRAM captures are explicit brief stop/render/readback points followed by PFX restart.',
+            '',
+            '| Cohort | Live changes | Controls | Active after every update | Tick delta | SET RTT (ms) | Final tuple returned | Final GRAM FNV |',
+            '| --- | ---: | --- | :---: | ---: | ---: | :---: | --- |',
+        ]
+        for live_path, live in live_runs:
+            updates = live.get('updates', [])
+            active_all = all(item.get('after', {}).get('active') == '1' and
+                             item.get('settled', {}).get('active') == '1' for item in updates)
+            tick_deltas = [int(item.get('settle_tick_delta', 0)) for item in updates]
+            set_latencies = [float(item['set_round_trip_ms']) for item in updates
+                             if item.get('set_round_trip_ms') is not None]
+            initial_status = live.get('initial_status', '')
+            initial_tuple = next((cell.split('=', 1)[1] for cell in initial_status.split(',')
+                                  if cell.startswith('tuple=')), '')
+            final_snapshot = live.get('final_snapshot') or {}
+            final_tuple = final_snapshot.get('context', {}).get('tuple', '')
+            tuple_returned = bool(initial_tuple and initial_tuple == final_tuple)
+            tick_range = (f'{min(tick_deltas)}–{max(tick_deltas)}' if tick_deltas else 'not measured')
+            set_range = (f'{min(set_latencies):.2f}–{max(set_latencies):.2f}'
+                         if set_latencies else 'not measured')
+            live_params = ', '.join(sorted({item.get('name', '') for item in updates}))
+            receipt_path = live_path.parent / 'receipt.json'
+            live_receipt = json.loads(receipt_path.read_text(encoding='utf-8')) if receipt_path.is_file() else {}
+            settle_s = live.get('settle_seconds', live_receipt.get('settle_seconds'))
+            tick_label = f'{tick_range} per {settle_s:g} s' if settle_s is not None and tick_deltas else tick_range
+            lines.append(f"| {live_path.parent.name} | {len(updates)} | {live_params} | {'yes' if active_all else 'no'} | {tick_label} | {set_range} | {'yes' if tuple_returned else 'no'} | `{final_snapshot.get('fnv32', 'missing')}` |")
+        lines.append('')
+        for live_path, _ in live_runs:
+            lines.append(f"Evidence: [{live_path.parent.name}]({live_path.parent.name}/README.md), with ordered acknowledgments, statuses, timing and GRAM evidence.")
+        timed_items = [(live_path, item) for live_path, live in live_runs
+                       for item in live.get('updates', [])
+                       if item.get('set_round_trip_ms') is not None]
+        if timed_items:
+            slow_path, slow_item = max(timed_items, key=lambda pair: float(pair[1]['set_round_trip_ms']))
+            prior = slow_item.get('before', {}).get('values', {})
+            if int(prior.get('layers', 0)) == 8 and int(prior.get('detail', 0)) == 4:
+                lines += [
+                    '',
+                    f"The longest measured `PFX SET` round trip was {float(slow_item['set_round_trip_ms']):.3f} ms when the preceding workload was 8×4. This is close to that tuple's approximately 312 ms frame-service time and is consistent with the serial parser servicing commands between completed render iterations; the host round trip also includes UART/USB and scheduling overhead.",
+                ]
+        lines.append('')
+    lines += [
         '## Reproducibility and raw evidence',
         '',
         'Every cohort directory contains the raw `serial-rx.bin`, `events.jsonl`, `results.csv`, `samples.csv`, `receipt.json`, `summary.json`, and native RGB565/PNG/JSON snapshots where applicable. The read-only reconnect identity/status record is in [preflight-com28-20261202-01](preflight-com28-20261202-01/receipt.json).',

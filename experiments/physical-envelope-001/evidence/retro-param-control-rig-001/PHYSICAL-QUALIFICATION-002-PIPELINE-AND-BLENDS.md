@@ -102,6 +102,17 @@ Captures: [scale states](physical-qualification-040-scale-l2d2/README.md), [hue 
 Both repeat soaks include a 120-second live preview, 20 × 120-frame benchmark repeats and LCD GRAM captures immediately before and after the cohort. Matching before/after hashes verify deterministic rendering at the captured tick; they do not establish an optical-panel camera measurement.
 Evidence: [1×1 low-work repeat soak](physical-qualification-045-lowwork-soak-repeat/README.md), [2×1 medium repeat soak](physical-qualification-046-medium-soak-repeat/README.md).
 
+## Ten-minute medium-load stability cohort
+
+The 2×1 medium tuple remained live for 600 seconds before 20 × 120-frame PFX BENCH repeats. No reset, serial error, or heap-integrity failure was present in the raw capture.
+
+| Live preview | Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Result |
+| ---: | ---: | ---: | :---: | --- | :---: |
+| 600 s | 20 × 120 | 49.147–49.147 ms | pass | f860b1b5 / f860b1b5 (match) | PASS at 18 fps |
+
+The matched fixed-tick GRAM hash and unchanged p95 versus the earlier 120-second medium soaks show no measurable timing drift across this ten-minute run. The readback is from LCD controller GRAM, not an optical camera capture.
+Evidence: [10-minute medium-load soak with 2,400 raw frame samples and paired native GRAM readbacks](physical-qualification-052-medium-10min-soak/README.md).
+
 ## Animation cadence, phase and saturated modulation
 
 Speed and phase change the animation state but do not change the field iteration count. Their timing stayed flat at both 4×2 and 2×2. Hue and scale were then checked at the compute-heavy 8×2 tuple to see whether palette/spatial controls remain flat under saturation.
@@ -140,6 +151,20 @@ All four operators were repeated five times at 1×1 and each state received a na
 
 The repeated minimum-load result confirms a real tradeoff: average-sum and absolute-difference still meet 24 fps, but leave less frame-time margin for application overhead than product or sign-gated blending.
 Evidence: [1×1 blends with four LCD GRAM captures](physical-qualification-051-blend-l1d1/README.md).
+
+## Active external parameter modulation
+
+The serial control path was exercised without stopping PFX during parameter writes. Each update received an active status after the write; final native LCD GRAM captures are explicit brief stop/render/readback points followed by PFX restart.
+
+| Cohort | Live changes | Controls | Active after every update | Tick delta | SET RTT (ms) | Final tuple returned | Final GRAM FNV |
+| --- | ---: | --- | :---: | ---: | ---: | :---: | --- |
+
+| physical-qualification-053-live-controls | 18 | blend, detail, hue, layers, phase, scale_q8, speed | yes | 5–11 per 0.5 s | not measured | yes | `f860b1b5` |
+| physical-qualification-055-live-load-controls | 4 | detail, layers | yes | 4–27 per 1 s | 41.34–314.99 | yes | `039d08e5` |
+Evidence: [physical-qualification-053-live-controls](physical-qualification-053-live-controls/README.md), with ordered acknowledgments, statuses, timing and GRAM evidence.
+Evidence: [physical-qualification-055-live-load-controls](physical-qualification-055-live-load-controls/README.md), with ordered acknowledgments, statuses, timing and GRAM evidence.
+
+The longest measured `PFX SET` round trip was 314.990 ms when the preceding workload was 8×4. This is close to that tuple's approximately 312 ms frame-service time and is consistent with the serial parser servicing commands between completed render iterations; the host round trip also includes UART/USB and scheduling overhead.
 
 ## Reproducibility and raw evidence
 

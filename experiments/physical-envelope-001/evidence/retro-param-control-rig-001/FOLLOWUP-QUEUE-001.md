@@ -21,47 +21,59 @@ sending `STOP` or changing parameters. COM16 and COM27 remain untouched.
 - **Repeated soaks:** 1×1 and 2×1 each had a 120-second live preview,
   20 × 120-frame repeats, and before/after GRAM readbacks. All 40 runs pass
   their 24/18 fps limits, heaps stay intact, and start/end hashes match.
+- **Ten-minute stability:** the 2×1 medium tuple had a 600-second live preview
+  and 20 × 120-frame repeats. All 20 pass 18 fps at 49.147 ms p95, with intact
+  heap, no reset/error and matching pre/post GRAM hash `f860b1b5`.
+- **Active external controls:** 18 ordered `PFX SET` operations across all
+  seven parameters stayed active throughout; every 0.5-second settle advanced
+  the frame tick. The final tuple returned exactly to baseline and its tick-17
+  GRAM hash again matched `f860b1b5`. The control tool left PFX running.
+- **Post-medium recovery:** after the 10-minute medium workload, 20 × 120-frame
+  1×1 runs passed 24 fps at 38.503–38.505 ms p95. Heaps stayed intact, paired
+  GRAM reads matched `039d08e5`, and the live PFX renderer was restored.
+- **Live workload transitions:** the active renderer moved 1×1 → 8×1 → 8×4 →
+  8×1 → 1×1 without reset or becoming inactive. Under 8×4, a `PFX SET` round
+  trip took 315 ms and the next one-second settle advanced four frames. The
+  final fixed-tick frame returned to the same `039d08e5` low-work image.
 - **Capture tooling:** `retro_param_sweep.py --snapshot-before` preserves a
   separately named native GRAM readback before preview/benchmark; combine it
   with `--snapshot` for a before/after pair. The firmware image is unchanged.
+- **Live-update host mode:** `retro_param_sweep.py --live-updates` verifies
+  identity and image provenance without sending STOP, requires an active PFX
+  renderer, then applies controls in order and validates status and tick
+  progression. `--snapshot-final` captures one final GRAM frame and verifies
+  the renderer running again.
 
 Evidence and raw UART data are in `PHYSICAL-QUALIFICATION-001.md`,
 `PHYSICAL-QUALIFICATION-002-PIPELINE-AND-BLENDS.md`, and cohort directories
-039–051. The report generator regenerates aggregate tables and CSVs:
+039–055. The report generator regenerates aggregate tables and CSVs:
 
 ```powershell
 python experiments/physical-envelope-001/tools/retro_param_report.py
 python -m unittest discover -s experiments/physical-envelope-001/tools -p test_retro_param_sweep.py -v
 ```
 
-## Next: time-separated stability qualification
+## Next: sustained maximum-compute workload
 
-After a long continuously animated interval, repeat the medium tuple with a
-10-minute preview, 20 × 120-frame repeats and matching pre/post native LCD
-readbacks. This extends the existing 120-second soak and checks for longer-run
-heap, timing, and session drift without changing the image or clock.
+The next cohort holds PFX at 8×4 for five minutes, then runs five 120-frame
+repeats with paired GRAM snapshots. This workload cannot meet 16 fps; the cohort
+deliberately stresses heap, serial control and LCD readback integrity at the
+maximum algorithmic load. CPU and SPI clocks stay at their qualified defaults.
 
 ```powershell
 $fw = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001/firmware-o3.bin'
 $out = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001'
 python experiments/physical-envelope-001/tools/retro_param_sweep.py `
-  --firmware $fw --profile O3 --output "$out/physical-qualification-052-medium-10min-soak" `
-  --target-fps 18 --set phase=0 --set speed=8 --set hue=128 --set scale_q8=512 `
-  --set layers=2 --set blend=1 --set detail=1 --frames 120 --repetitions 20 `
+  --firmware $fw --profile O3 --output "$out/physical-qualification-056-maxwork-5min-soak" `
+  --target-fps 16 --set phase=0 --set speed=4 --set hue=128 --set scale_q8=512 `
+  --set layers=8 --set blend=1 --set detail=4 --frames 120 --repetitions 5 `
   --transfer stream --rows 16 --pipe 1 --snapshot-before --snapshot `
-  --preview-seconds 600 --leave-live
+  --preview-seconds 300 --leave-live
 ```
 
-## Follow-up after the long soak
-
-1. Exercise `PFX SET` while the effect is already active, changing one live
-   parameter at a time and capturing status/GRAM state without restarting the
-   renderer. Preserve exact before/after tuples and serial evidence.
-2. Recheck a low-work 1×1 frame after the medium workload returns to idle; this
-   detects any transient heap or timing drift from higher compute loads.
-3. Continue searching for a quality-preserving 26 fps tuple. Do not claim that
-   target until p95 is at most 38.461 ms. Any quality reduction remains an
-   explicitly separate option.
+After this stress run, continue the search for a quality-preserving 26 fps
+tuple. Do not claim that target until p95 is at most 38.461 ms. Any quality
+reduction remains an explicitly separate option.
 
 ## Current binding and safe operating limits
 

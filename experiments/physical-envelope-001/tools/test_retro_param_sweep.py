@@ -10,13 +10,13 @@ try:
     from retro_param_sweep import (
         Capture, PARAMETER_RANGES, PARAMETER_ORDER, build_configs, parse_assignment,
         parse_benchmark, parse_record, parse_samples, check_preview_seconds, param_tuple, param_tuple_hash,
-        sweep_values, write_report,
+        sweep_values, write_report, read_live_status, write_live_update_report, run_live_updates,
     )
 except ModuleNotFoundError:
     from tools.retro_param_sweep import (
         Capture, PARAMETER_RANGES, PARAMETER_ORDER, build_configs, parse_assignment,
         parse_benchmark, parse_record, parse_samples, check_preview_seconds, param_tuple, param_tuple_hash,
-        sweep_values, write_report,
+        sweep_values, write_report, read_live_status, write_live_update_report, run_live_updates,
     )
 
 
@@ -56,6 +56,57 @@ class FakeSerial:
 
     def close(self):
         self.is_open = False
+
+
+class FakeLiveSerial(FakeSerial):
+    def __init__(self, image_md5):
+        super().__init__(
+            'IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,opt=O3',
+            f'PROVENANCE,source_digest={"a" * 64},sketch_md5={image_md5}',
+            '',
+        )
+        self.params = {'phase': 0, 'speed': 8, 'hue': 128, 'scale_q8': 512,
+                       'layers': 2, 'blend': 1, 'detail': 1}
+        self.active = True
+        self.tick = 100
+
+    def status_line(self):
+        return ('PFX_STATUS,active=' + str(int(self.active)) + f',tick={self.tick},' +
+                ','.join(f'{name}={self.params[name]}' for name in PARAMETER_ORDER) +
+                f',tuple={param_tuple_hash(self.params)}')
+
+    def write(self, raw):
+        command = raw.decode('ascii').strip()
+        self.commands.append(command)
+        if command == 'ID':
+            self.pending.extend((self.identity.encode() + b'\n', self.provenance.encode() + b'\n'))
+        elif command == 'PFX STATUS':
+            if self.active:
+                self.tick += 1
+            self.pending.extend((self.status_line().encode() + b'\n', b'END,PFX\n'))
+        elif command in ('XFER', 'ROWS', 'PIPE'):
+            name = command
+            fields = 'transfer=stream,rows=16,pipe=1,pipe_effective=1'
+            self.pending.extend((f'OK,{name},{fields}\n'.encode(), f'END,{name}\n'.encode()))
+        elif command.startswith('PFX SET '):
+            _, _, name, raw_value = command.split()
+            value = int(raw_value)
+            self.params[name] = value
+            fields = ','.join(f'{key}={self.params[key]}' for key in PARAMETER_ORDER)
+            self.pending.extend((f'OK,PFX_SET,name={name},value={value},{fields},tuple={param_tuple_hash(self.params)}\n'.encode(),
+                                 b'END,PFX\n'))
+        elif command == 'PFX START':
+            self.active = True
+            self.tick = 0
+            self.pending.extend((f'OK,PFX_START,active=1,tick=0,tuple={param_tuple_hash(self.params)}\n'.encode(),
+                                 b'END,PFX\n'))
+        elif command == 'PFX STOP':
+            self.active = False
+            self.pending.extend((f'OK,PFX_STOP,active=0,tick={self.tick},tuple={param_tuple_hash(self.params)}\n'.encode(),
+                                 b'END,PFX\n'))
+        elif command == 'STOP':
+            self.active = False
+            self.pending.append(b'OK,STOP,idle\n')
 
 
 class ParameterSweepTests(unittest.TestCase):
@@ -219,6 +270,104 @@ class ParameterSweepTests(unittest.TestCase):
                 capture.start()
                 self.assertEqual(port.commands, ['ID', 'STOP', 'PFX STATUS'])
                 capture.close(leave_live=True)
+
+    def test_live_update_preflight_does_not_stop_existing_renderer(self):
+        values = {'phase': 0, 'speed': 2, 'hue': 32, 'scale_q8': 256,
+                  'layers': 3, 'blend': 1, 'detail': 2}
+        tuple_hash = param_tuple_hash(values)
+        status = ('PFX_STATUS,active=1,tick=2048,' +
+                  ','.join(f'{name}={value}' for name, value in values.items()) +
+                  f',tuple={tuple_hash}')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            image = root / 'firmware.bin'
+            image.write_bytes(b'packaged-image')
+            import hashlib
+            image_md5 = hashlib.md5(image.read_bytes()).hexdigest()
+            port = FakeSerial(
+                'IDENTITY,model=ESP32-D0WD-V3,cpu_mhz=240,flash_bytes=4194304,opt=O3',
+                f'PROVENANCE,source_digest={"a" * 64},sketch_md5={image_md5}', status,
+            )
+            with patch('serial.Serial', return_value=port):
+                capture = Capture(image, 'O3', root / 'live')
+                capture.start(preserve_live=True)
+                fields, line = read_live_status(capture)
+                self.assertEqual(fields['active'], '1')
+                self.assertEqual(fields['tick'], 2048)
+                self.assertEqual(fields['values'], values)
+                self.assertIn(tuple_hash, line)
+                self.assertEqual(port.commands, ['ID', 'PFX STATUS', 'PFX STATUS'])
+                capture.close(leave_live=True)
+
+    def test_unverified_target_is_not_sent_shutdown_commands(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            image = root / 'firmware.bin'
+            image.write_bytes(b'packaged-image')
+            import hashlib
+            image_md5 = hashlib.md5(image.read_bytes()).hexdigest()
+            port = FakeSerial(
+                'IDENTITY,model=ESP32-S3,cpu_mhz=240,flash_bytes=4194304,opt=O3',
+                f'PROVENANCE,source_digest={"a" * 64},sketch_md5={image_md5}', '',
+            )
+            with patch('serial.Serial', return_value=port):
+                capture = Capture(image, 'O3', root / 'wrong')
+                with self.assertRaisesRegex(RuntimeError, 'unexpected target identity'):
+                    capture.start()
+                capture.close(leave_live=False)
+                self.assertEqual(port.commands, ['ID'])
+
+    def test_live_update_report_preserves_final_gram_capture(self):
+        snapshot = {'fnv32': 'f860b1b5', 'png': 'final.png',
+                    'context': {'tuple': 'c97589a5'}}
+        receipt = {
+            'firmware_sha256': 'a' * 64,
+            'provenance': 'source_digest=' + 'b' * 64,
+            'transport_readback': {'transfer': 'stream', 'rows': 16, 'pipe': 1},
+            'initial_pfx_status': 'PFX_STATUS,active=1,tuple=c97589a5',
+            'live_updates': [{
+                'name': 'hue', 'value': 128,
+                'before': {'tuple': 'c97589a5'},
+                'after': {'active': '1', 'tick': 9, 'tuple': 'c97589a5'},
+                'settle_tick_delta': 8,
+            }],
+            'final_snapshot': snapshot,
+            'serial_rx_sha256': 'c' * 64,
+            'serial_rx_bytes': 123,
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            write_live_update_report(output, receipt)
+            data = json.loads((output / 'live-updates.json').read_text(encoding='utf-8'))
+            readme = (output / 'README.md').read_text(encoding='utf-8')
+            self.assertEqual(data['final_snapshot']['fnv32'], 'f860b1b5')
+            self.assertIn('hue=128', readme)
+            self.assertIn('f860b1b5', readme)
+            self.assertIn('snapshots/final.png', readme)
+
+    def test_live_update_campaign_applies_changes_without_stop(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            image = root / 'firmware.bin'
+            image.write_bytes(b'packaged-image')
+            import hashlib
+            port = FakeLiveSerial(hashlib.md5(image.read_bytes()).hexdigest())
+            args = type('Args', (), {
+                'firmware': image, 'profile': 'O3', 'output': root / 'live',
+                'sweep': [], 'set': ['hue=0', 'speed=4'], 'snapshot_before': False,
+                'snapshot': False, 'snapshot_final': False, 'preview_seconds': 0.0,
+                'snapshot_tick': 17, 'leave_live': True,
+            })()
+            with patch('serial.Serial', return_value=port):
+                run_live_updates(args)
+            receipt = json.loads((root / 'live' / 'receipt.json').read_text(encoding='utf-8'))
+            self.assertEqual(receipt['status'], 'complete')
+            self.assertEqual(receipt['completed_updates'], 2)
+            self.assertEqual(receipt['end_state'], 'live_pfx')
+            self.assertTrue(all(update['after']['active'] == '1' for update in receipt['live_updates']))
+            self.assertTrue(all(update['set_round_trip_ms'] >= 0 for update in receipt['live_updates']))
+            self.assertNotIn('STOP', port.commands)
+            self.assertNotIn('PFX STOP', port.commands)
 
     def test_wrong_target_receives_only_read_only_identity_query(self):
         with tempfile.TemporaryDirectory() as directory:
