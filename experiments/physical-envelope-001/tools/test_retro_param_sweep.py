@@ -153,6 +153,42 @@ class ParameterSweepTests(unittest.TestCase):
             self.assertEqual(summary['raw_sample_count'], 1)
             self.assertEqual(summary['serial_rx_sha256'], 'c' * 64)
 
+    def test_before_and_after_snapshots_use_distinct_stages_and_paths(self):
+        values = {name: PARAMETER_RANGES[name][0] for name in PARAMETER_ORDER}
+        tuple_hash = param_tuple_hash(values)
+        context = {
+            'scene': 'pfx', 'frame': '17', 'width': '320', 'height': '240',
+            'format': 'rgb565', 'source': 'lcd-gram',
+            **{name: str(value) for name, value in values.items()}, 'tuple': tuple_hash,
+        }
+        fnv = 2166136261
+        for _ in range(320 * 240 * 2):
+            fnv = (fnv * 16777619) & 0xffffffff
+        block = [
+            'BEGIN,SNAP,' + ','.join(f'{key}={value}' for key, value in context.items()),
+            *(f'LCDROW,{row},' + '0000' * 320 for row in range(240)),
+            f'SNAP_RESULT,PASS,rows=240,pixels=76800,fnv32={fnv:08x}',
+            'END,SNAP',
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            image = root / 'firmware.bin'
+            image.write_bytes(b'packaged-image')
+            capture = Capture(image, 'O3', root / 'capture')
+            capture.output.mkdir()
+            capture.receipt.update(firmware_sha256='a' * 64,
+                                   identity='ESP32-D0WD-V3',
+                                   provenance='source_digest=' + 'b' * 64)
+            with patch.object(capture, 'transact', return_value=block):
+                before = capture.snapshot(0, values, 17, stage='before')
+                after = capture.snapshot(0, values, 17, stage='after')
+            self.assertEqual(before['stage'], 'before')
+            self.assertEqual(after['stage'], 'after')
+            self.assertTrue(before['png'].endswith('-before.png'))
+            self.assertFalse(after['png'].endswith('-before.png'))
+            self.assertTrue((capture.output / 'snapshots' / before['png']).is_file())
+            self.assertTrue((capture.output / 'snapshots' / after['png']).is_file())
+
     def test_target_identity_is_checked_before_stop(self):
         values = {'phase': 0, 'speed': 2, 'hue': 0, 'scale_q8': 256,
                   'layers': 3, 'blend': 1, 'detail': 2}

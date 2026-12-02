@@ -28,6 +28,9 @@ These five-repeat cohorts compare each remaining transport with stream16/PIPE1 a
 
 | Layers × detail | Transport | Interval p95 (ms) | Delta vs stream16/PIPE1 (ms) |
 | ---: | --- | ---: | ---: |
+| 1×1 | direct16/PIPE1 | 38.712 | +0.207 |
+| 1×1 | stream8/PIPE1 | 38.558 | +0.053 |
+| 1×1 | legacy4/PIPE0 | 51.212 | +12.707 |
 | 4×2 | direct16/PIPE1 | 109.963 | +0.208 |
 | 4×2 | stream8/PIPE1 | 109.809 | +0.054 |
 | 4×2 | legacy4/PIPE0 | 123.712 | +13.957 |
@@ -35,9 +38,9 @@ These five-repeat cohorts compare each remaining transport with stream16/PIPE1 a
 | 8×4 | stream8/PIPE1 | 312.277 | +0.054 |
 | 8×4 | legacy4/PIPE0 | 325.477 | +13.254 |
 
-Direct16/PIPE1 stays about 0.21 ms behind stream16/PIPE1; stream8/PIPE1 stays about 0.054 ms behind. Legacy4/PIPE0 is 13.25–13.96 ms slower at these heavier loads. The relative cost is small beside 8×4 computation, but the legacy gap persists.
+At the repeated 1×1 load, direct16/PIPE1 is about 0.207 ms behind stream16/PIPE1, stream8/PIPE1 is about 0.053 ms behind, and legacy4/PIPE0 is about 12.707 ms behind. At 4×2 and 8×4, direct16/PIPE1 stays about 0.21 ms behind, stream8/PIPE1 about 0.054 ms behind, and legacy4/PIPE0 is 13.25–13.96 ms slower. All variants preserve the same renderer frame hash.
 
-Cohort evidence: [4×2 direct16](physical-qualification-032-pipeline-l4d2-direct16-p1/README.md), [8×4 direct16](physical-qualification-033-pipeline-l8d4-direct16-p1/README.md), [4×2 stream8](physical-qualification-034-pipeline-l4d2-stream8-p1/README.md), [8×4 stream8](physical-qualification-035-pipeline-l8d4-stream8-p1/README.md), [4×2 legacy4](physical-qualification-036-pipeline-l4d2-legacy4-p0/README.md), [8×4 legacy4](physical-qualification-037-pipeline-l8d4-legacy4-p0/README.md).
+Cohort evidence: [1×1 direct16](physical-qualification-042-pipeline-l1d1-direct16-p1/README.md), [1×1 stream8](physical-qualification-043-pipeline-l1d1-stream8-p1/README.md), [1×1 legacy4](physical-qualification-044-pipeline-l1d1-legacy4-p0/README.md), [4×2 direct16](physical-qualification-032-pipeline-l4d2-direct16-p1/README.md), [8×4 direct16](physical-qualification-033-pipeline-l8d4-direct16-p1/README.md), [4×2 stream8](physical-qualification-034-pipeline-l4d2-stream8-p1/README.md), [8×4 stream8](physical-qualification-035-pipeline-l8d4-stream8-p1/README.md), [4×2 legacy4](physical-qualification-036-pipeline-l4d2-legacy4-p0/README.md), [8×4 legacy4](physical-qualification-037-pipeline-l8d4-legacy4-p0/README.md).
 
 ## Blend operators under layered work
 
@@ -53,15 +56,51 @@ The 2×2 and 4×2 sweeps used five repeats and four native LCD GRAM snapshots ea
 | 4×2 | product interference | 5 | 109.755 | 109.749 | 17e76e25 |
 | 4×2 | absolute difference | 5 | 123.937 | 123.931 | 4b0e9bf8 |
 | 4×2 | sign-gated | 5 | 109.755 | 109.749 | 90dbb31a |
+| 8×2 | average-sum | 5 | 227.108 | 227.101 | a1efc639 |
+| 8×2 | product interference | 5 | 190.994 | 190.987 | b39c1543 |
+| 8×2 | absolute difference | 5 | 219.372 | 219.365 | 5545f563 |
+| 8×2 | sign-gated | 5 | 190.994 | 190.987 | 66795728 |
 | 8×4 | average-sum | 3 | 384.439 | 384.433 | 170e318d |
 | 8×4 | product interference | 3 | 312.222 | 312.216 | 06c1e749 |
 | 8×4 | absolute difference | 3 | 371.541 | 371.535 | 0810d7b7 |
 | 8×4 | sign-gated | 3 | 312.222 | 312.216 | ddad4048 |
 
-At both 2×2 and 4×2, product interference and sign-gated blending tie for fastest. The gap between average-sum and product grows from 9.026 ms at 2×2 to 18.053 ms at 4×2. These are materially different algorithms and the GRAM captures show different structures, so performance selection remains a visual-quality decision.
+Product interference and sign-gated blending tie for fastest at every measured layer/detail point: 2×2, 4×2, 8×2 and 8×4. They are materially different algorithms and the GRAM captures show different structures, so performance selection remains a visual-quality decision.
+At 8×2, average-sum is 227.108 ms, absolute difference 219.372 ms, and product/sign-gated both 190.994 ms across five repeats.
 At 8×4, average-sum reaches 384.439 ms and absolute difference 371.541 ms, while product and sign-gated both measure 312.222 ms. Average-sum is 72.217 ms slower than product.
 
-Cohort evidence: [2×2 blend sweep with native GRAM captures](physical-qualification-030-blend-l2d2/README.md), [4×2 blend sweep with native GRAM captures](physical-qualification-031-blend-l4d2/README.md), [8×4 maximum-load blend sweep](physical-qualification-038-blend-l8d4/README.md).
+Cohort evidence: [2×2 blend sweep with native GRAM captures](physical-qualification-030-blend-l2d2/README.md), [4×2 blend sweep with native GRAM captures](physical-qualification-031-blend-l4d2/README.md), [8×2 blend sweep with native GRAM captures](physical-qualification-039-blend-l8d2/README.md), [8×4 maximum-load blend sweep](physical-qualification-038-blend-l8d4/README.md).
+
+## Scale and palette modulation
+
+Scale and hue were swept independently at 2×2 using five 120-frame repeats per value and a native LCD GRAM capture for each value. Output hashes change with every setting while render/interval p95 stays effectively constant; the parameter changes do not alter the work count.
+
+| Control | Value | Repeats | Interval p95 range (ms) | Distinct repeat hashes |
+| --- | ---: | ---: | ---: | ---: |
+| scale_q8 | 64 | 5 | 69.136–69.136 | 1 |
+| scale_q8 | 304 | 5 | 69.136–69.136 | 1 |
+| scale_q8 | 544 | 5 | 69.136–69.136 | 1 |
+| scale_q8 | 784 | 5 | 69.135–69.136 | 1 |
+| scale_q8 | 1024 | 5 | 69.135–69.136 | 1 |
+| hue | 0 | 5 | 69.135–69.136 | 1 |
+| hue | 51 | 5 | 69.136–69.136 | 1 |
+| hue | 102 | 5 | 69.135–69.136 | 1 |
+| hue | 153 | 5 | 69.136–69.136 | 1 |
+| hue | 204 | 5 | 69.136–69.136 | 1 |
+| hue | 255 | 5 | 69.135–69.136 | 1 |
+
+The scale sweep covers 5 values and the hue sweep covers 6. Each repeated tuple has one stable frame hash; scale and hue therefore add visual control without a measurable performance penalty at this load.
+Captures: [scale states](physical-qualification-040-scale-l2d2/README.md), [hue states](physical-qualification-041-hue-l2d2/README.md).
+
+## Repeated endurance qualification
+
+| Workload | Repeats | Interval p95 range (ms) | Heap integrity | Before/after GRAM hash | Result |
+| --- | ---: | ---: | :---: | --- | :---: |
+| 1×1 low work | 20 × 120 | 38.503–38.505 | pass | 039d08e5 / 039d08e5 (match) | PASS at 24 fps |
+| 2×1 medium | 20 × 120 | 49.147–49.147 | pass | f860b1b5 / f860b1b5 (match) | PASS at 18 fps |
+
+Both repeat soaks include a 120-second live preview, 20 × 120-frame benchmark repeats and LCD GRAM captures immediately before and after the cohort. Matching before/after hashes verify deterministic rendering at the captured tick; they do not establish an optical-panel camera measurement.
+Evidence: [1×1 low-work repeat soak](physical-qualification-045-lowwork-soak-repeat/README.md), [2×1 medium repeat soak](physical-qualification-046-medium-soak-repeat/README.md).
 
 ## Reproducibility and raw evidence
 

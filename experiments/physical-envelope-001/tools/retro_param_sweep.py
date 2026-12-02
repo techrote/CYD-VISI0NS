@@ -380,7 +380,9 @@ class Capture:
             if line is not None and (line == 'READY' or line.startswith(('rst:0x', 'boot:0x', 'ets '))):
                 raise RuntimeError(f'device restarted during live preview: {line}')
 
-    def snapshot(self, config_id, values, tick):
+    def snapshot(self, config_id, values, tick, stage='after'):
+        if stage not in ('before', 'after'):
+            raise ValueError(f'invalid snapshot stage {stage!r}')
         lines = self.transact(f'SNAP pfx {tick}', 'END,SNAP', timeout=120)
         context, packed, fnv = parse_blocks(lines)[0]
         if context.get('scene') != 'pfx':
@@ -392,12 +394,14 @@ class Capture:
         name = 'cfg-' + str(config_id).zfill(4) + '-' + '-'.join(f'{k}-{values[k]}' for k in PARAMETER_ORDER)
         out = self.output / 'snapshots'
         out.mkdir(exist_ok=True)
-        stem = out / name
+        # Preserve the historical post-run filename while giving an optional
+        # pre-preview capture a distinct path for before/after soak comparisons.
+        stem = out / (name + ('-before' if stage == 'before' else ''))
         Image.frombytes('RGB', (320, 240), rgb888(packed)).save(stem.with_suffix('.png'))
         stem.with_suffix('.rgb565le').write_bytes(packed)
         record = {
             'scene': 'pfx', 'frame': int(context.get('frame', tick)), 'context': context,
-            'params': values, 'fnv32': f'{fnv:08x}',
+            'params': values, 'stage': stage, 'fnv32': f'{fnv:08x}',
             'rgb565le_sha256': hashlib.sha256(packed).hexdigest(),
             'png_sha256': hashlib.sha256(stem.with_suffix('.png').read_bytes()).hexdigest(),
             'png': stem.with_suffix('.png').name,
@@ -509,6 +513,8 @@ def main():
     parser.add_argument('--rows', choices=(4, 8, 16), type=int, default=16)
     parser.add_argument('--pipe', choices=(0, 1), type=int, default=1)
     parser.add_argument('--snapshot', action='store_true', help='capture one native-size LCD GRAM frame per tuple')
+    parser.add_argument('--snapshot-before', action='store_true',
+                        help='capture each tuple before live preview and benchmarks; combine with --snapshot for before/after')
     parser.add_argument('--snapshot-tick', type=int, default=17)
     parser.add_argument('--preview-seconds', type=float, default=0,
                         help='show each setting live before benchmarking (0..120 seconds per tuple)')
@@ -541,6 +547,7 @@ def main():
                           'target_fps': args.target_fps,
                           'sweeps': args.sweep, 'fixed': args.set,
                           'configuration_count': len(configs), 'transport': [args.transfer, args.rows, args.pipe],
+                          'snapshot_before': args.snapshot_before, 'snapshot_after': args.snapshot,
                           'preview_seconds': args.preview_seconds,
                           'opens_serial': False}, indent=2))
         return
@@ -557,6 +564,7 @@ def main():
         capture.receipt['repetitions_per_configuration'] = args.repetitions
         capture.receipt['target_fps'] = args.target_fps
         capture.receipt['snapshot'] = args.snapshot
+        capture.receipt['snapshot_before'] = args.snapshot_before
         capture.receipt['preview_seconds_per_configuration'] = args.preview_seconds
         capture.set_transport(args.transfer, args.rows, args.pipe)
         baseline = {name: int(capture.receipt['initial_params'][name]) for name in PARAMETER_ORDER}
@@ -569,6 +577,11 @@ def main():
             capture.receipt['active_config_id'] = config_id
             capture.receipt['active_params'] = values
             capture.save()
+            if args.snapshot_before:
+                snap = capture.snapshot(config_id, values, args.snapshot_tick, stage='before')
+                snapshots.append(snap)
+                capture.receipt['completed_snapshots'] = len(snapshots)
+                capture.save()
             if args.preview_seconds:
                 capture.hold_live(args.preview_seconds)
             for repeat in range(args.repetitions):
@@ -598,7 +611,7 @@ def main():
             capture.receipt['completed_configs'] = config_id + 1
             capture.save()
             if args.snapshot:
-                snap = capture.snapshot(config_id, values, args.snapshot_tick)
+                snap = capture.snapshot(config_id, values, args.snapshot_tick, stage='after')
                 snapshots.append(snap)
                 capture.receipt['completed_snapshots'] = len(snapshots)
                 capture.save()

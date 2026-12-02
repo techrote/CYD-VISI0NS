@@ -230,6 +230,10 @@ def make_continuation_report(cohorts, output):
         '| ---: | --- | ---: | ---: |',
     ]
     transport_specs = [
+        ('1×1', 'physical-qualification-025-pipeline-l1d1-stream16-p1', [
+            ('direct16/PIPE1', 'physical-qualification-042-pipeline-l1d1-direct16-p1'),
+            ('stream8/PIPE1', 'physical-qualification-043-pipeline-l1d1-stream8-p1'),
+            ('legacy4/PIPE0', 'physical-qualification-044-pipeline-l1d1-legacy4-p0')]),
         ('4×2', 'physical-qualification-027-pipeline-l4d2-stream16-p1', [
             ('direct16/PIPE1', 'physical-qualification-032-pipeline-l4d2-direct16-p1'),
             ('stream8/PIPE1', 'physical-qualification-034-pipeline-l4d2-stream8-p1'),
@@ -252,9 +256,9 @@ def make_continuation_report(cohorts, output):
             lines.append(f'| {label} | {transport} | {interval_us / 1000:.3f} | {(interval_us - reference_us) / 1000:+.3f} |')
     lines += [
         '',
-        'Direct16/PIPE1 stays about 0.21 ms behind stream16/PIPE1; stream8/PIPE1 stays about 0.054 ms behind. Legacy4/PIPE0 is 13.25–13.96 ms slower at these heavier loads. The relative cost is small beside 8×4 computation, but the legacy gap persists.',
+        'At the repeated 1×1 load, direct16/PIPE1 is about 0.207 ms behind stream16/PIPE1, stream8/PIPE1 is about 0.053 ms behind, and legacy4/PIPE0 is about 12.707 ms behind. At 4×2 and 8×4, direct16/PIPE1 stays about 0.21 ms behind, stream8/PIPE1 about 0.054 ms behind, and legacy4/PIPE0 is 13.25–13.96 ms slower. All variants preserve the same renderer frame hash.',
         '',
-        'Cohort evidence: [4×2 direct16](physical-qualification-032-pipeline-l4d2-direct16-p1/README.md), [8×4 direct16](physical-qualification-033-pipeline-l8d4-direct16-p1/README.md), [4×2 stream8](physical-qualification-034-pipeline-l4d2-stream8-p1/README.md), [8×4 stream8](physical-qualification-035-pipeline-l8d4-stream8-p1/README.md), [4×2 legacy4](physical-qualification-036-pipeline-l4d2-legacy4-p0/README.md), [8×4 legacy4](physical-qualification-037-pipeline-l8d4-legacy4-p0/README.md).',
+        'Cohort evidence: [1×1 direct16](physical-qualification-042-pipeline-l1d1-direct16-p1/README.md), [1×1 stream8](physical-qualification-043-pipeline-l1d1-stream8-p1/README.md), [1×1 legacy4](physical-qualification-044-pipeline-l1d1-legacy4-p0/README.md), [4×2 direct16](physical-qualification-032-pipeline-l4d2-direct16-p1/README.md), [8×4 direct16](physical-qualification-033-pipeline-l8d4-direct16-p1/README.md), [4×2 stream8](physical-qualification-034-pipeline-l4d2-stream8-p1/README.md), [8×4 stream8](physical-qualification-035-pipeline-l8d4-stream8-p1/README.md), [4×2 legacy4](physical-qualification-036-pipeline-l4d2-legacy4-p0/README.md), [8×4 legacy4](physical-qualification-037-pipeline-l8d4-legacy4-p0/README.md).',
         '',
         '## Blend operators under layered work',
         '',
@@ -267,6 +271,7 @@ def make_continuation_report(cohorts, output):
     blend_specs = [
         ('2×2', 'physical-qualification-030-blend-l2d2'),
         ('4×2', 'physical-qualification-031-blend-l4d2'),
+        ('8×2', 'physical-qualification-039-blend-l8d2'),
         ('8×4', 'physical-qualification-038-blend-l8d4'),
     ]
     blend_config_map = {}
@@ -282,13 +287,66 @@ def make_continuation_report(cohorts, output):
     avg8 = blend_config_map.get(('8×4', 0))
     product8 = blend_config_map.get(('8×4', 1))
     difference8 = blend_config_map.get(('8×4', 2))
+    avg82 = blend_config_map.get(('8×2', 0))
+    product82 = blend_config_map.get(('8×2', 1))
+    difference82 = blend_config_map.get(('8×2', 2))
+    gated82 = blend_config_map.get(('8×2', 3))
     lines += [
         '',
-        'At both 2×2 and 4×2, product interference and sign-gated blending tie for fastest. The gap between average-sum and product grows from 9.026 ms at 2×2 to 18.053 ms at 4×2. These are materially different algorithms and the GRAM captures show different structures, so performance selection remains a visual-quality decision.',
+        'Product interference and sign-gated blending tie for fastest at every measured layer/detail point: 2×2, 4×2, 8×2 and 8×4. They are materially different algorithms and the GRAM captures show different structures, so performance selection remains a visual-quality decision.',
+        (f"At 8×2, average-sum is {int(avg82['p95_max_us']) / 1000:.3f} ms, absolute difference {int(difference82['p95_max_us']) / 1000:.3f} ms, and product/sign-gated both {int(product82['p95_max_us']) / 1000:.3f} ms across five repeats."
+         if avg82 and product82 and difference82 and gated82 and int(product82['p95_max_us']) == int(gated82['p95_max_us']) else 'The 8×2 blend comparison is still pending.'),
         (f"At 8×4, average-sum reaches {int(avg8['p95_max_us']) / 1000:.3f} ms and absolute difference {int(difference8['p95_max_us']) / 1000:.3f} ms, while product and sign-gated both measure {int(product8['p95_max_us']) / 1000:.3f} ms. Average-sum is {(int(avg8['p95_max_us']) - int(product8['p95_max_us'])) / 1000:.3f} ms slower than product."
          if avg8 and product8 and difference8 else 'The maximum-load blend comparison is still pending.'),
         '',
-        'Cohort evidence: [2×2 blend sweep with native GRAM captures](physical-qualification-030-blend-l2d2/README.md), [4×2 blend sweep with native GRAM captures](physical-qualification-031-blend-l4d2/README.md), [8×4 maximum-load blend sweep](physical-qualification-038-blend-l8d4/README.md).',
+        'Cohort evidence: [2×2 blend sweep with native GRAM captures](physical-qualification-030-blend-l2d2/README.md), [4×2 blend sweep with native GRAM captures](physical-qualification-031-blend-l4d2/README.md), [8×2 blend sweep with native GRAM captures](physical-qualification-039-blend-l8d2/README.md), [8×4 maximum-load blend sweep](physical-qualification-038-blend-l8d4/README.md).',
+        '',
+        '## Scale and palette modulation',
+        '',
+        'Scale and hue were swept independently at 2×2 using five 120-frame repeats per value and a native LCD GRAM capture for each value. Output hashes change with every setting while render/interval p95 stays effectively constant; the parameter changes do not alter the work count.',
+        '',
+        '| Control | Value | Repeats | Interval p95 range (ms) | Distinct repeat hashes |',
+        '| --- | ---: | ---: | ---: | ---: |',
+    ]
+    for control, cohort_name in (('scale_q8', 'physical-qualification-040-scale-l2d2'),
+                                 ('hue', 'physical-qualification-041-hue-l2d2')):
+        cohort = by_name.get(cohort_name)
+        if not cohort:
+            continue
+        for config in sorted(cohort['configs'], key=lambda row: int(row[control])):
+            lines.append(f"| {control} | {int(config[control])} | {config['repeats']} | {int(config['p95_min_us']) / 1000:.3f}–{int(config['p95_max_us']) / 1000:.3f} | {config['frame_hashes']} |")
+    scale = by_name.get('physical-qualification-040-scale-l2d2')
+    hue = by_name.get('physical-qualification-041-hue-l2d2')
+    lines += [
+        '',
+        f"The scale sweep covers {len(scale['configs']) if scale else 0} values and the hue sweep covers {len(hue['configs']) if hue else 0}. Each repeated tuple has one stable frame hash; scale and hue therefore add visual control without a measurable performance penalty at this load.",
+        'Captures: [scale states](physical-qualification-040-scale-l2d2/README.md), [hue states](physical-qualification-041-hue-l2d2/README.md).',
+        '',
+        '## Repeated endurance qualification',
+        '',
+        '| Workload | Repeats | Interval p95 range (ms) | Heap integrity | Before/after GRAM hash | Result |',
+        '| --- | ---: | ---: | :---: | --- | :---: |',
+    ]
+    for label, cohort_name, target in (
+            ('1×1 low work', 'physical-qualification-045-lowwork-soak-repeat', 24),
+            ('2×1 medium', 'physical-qualification-046-medium-soak-repeat', 18)):
+        cohort = by_name.get(cohort_name)
+        if not cohort:
+            continue
+        summary = cohort['summary']
+        snapshots = summary.get('snapshots', [])
+        by_stage = {snap.get('stage'): snap.get('fnv32') for snap in snapshots}
+        matched = bool(by_stage.get('before') and by_stage.get('before') == by_stage.get('after'))
+        all_ok = all(config['heap_integrity_all'] for config in cohort['configs'])
+        p95_min = min(config['p95_min_us'] for config in cohort['configs'])
+        p95_max = max(config['p95_max_us'] for config in cohort['configs'])
+        runs = cohort['repeated_runs']
+        passed = all(row['target_pass_p95'] for row in summary.get('results', []))
+        lines.append(f"| {label} | {runs} × 120 | {p95_min / 1000:.3f}–{p95_max / 1000:.3f} | {'pass' if all_ok else 'fail'} | {by_stage.get('before', 'missing')} / {by_stage.get('after', 'missing')} ({'match' if matched else 'different'}) | {'PASS' if passed else 'MISS'} at {target} fps |")
+    lines += [
+        '',
+        'Both repeat soaks include a 120-second live preview, 20 × 120-frame benchmark repeats and LCD GRAM captures immediately before and after the cohort. Matching before/after hashes verify deterministic rendering at the captured tick; they do not establish an optical-panel camera measurement.',
+        'Evidence: [1×1 low-work repeat soak](physical-qualification-045-lowwork-soak-repeat/README.md), [2×1 medium repeat soak](physical-qualification-046-medium-soak-repeat/README.md).',
         '',
         '## Reproducibility and raw evidence',
         '',
