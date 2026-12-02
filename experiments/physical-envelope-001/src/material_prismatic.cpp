@@ -21,8 +21,11 @@ inline int floorQ8(int value) {
 }
 
 inline int sine64Q8(int phaseQ8) {
-  const int phase = floorQ8(phaseQ8);
-  const int fraction = phaseQ8 - phase * 256;
+  // Arithmetic right shift is floor division by 256 for every int (GCC
+  // defines >> on negative values as arithmetic for both host and Xtensa),
+  // so this equals floorQ8() without the signed 64-bit path.
+  const int phase = phaseQ8 >> 8;
+  const int fraction = phaseQ8 & 255;
   const int a = sine64(phase);
   const int delta = (sine64(phase + 1) - a) * fraction;
   const int step = delta >= 0 ? (delta + 128) / 256 :
@@ -71,25 +74,45 @@ inline uint32_t latticeHash(int x, int y) {
 
 // Smooth value noise over 48-pixel cells. This low-memory domain warp breaks
 // the regular carrier lattice without introducing framewise random shimmer.
-int warpNoiseQ8(int xQ8, int yQ8) {
-  const int gxQ8 = floorDiv(xQ8, 48);
+// Within one output row the cell row and vertical weight are constant, and
+// the four corner hashes only change when the cell column changes, so they are
+// cached per row. Output is identical to evaluating every hash per pixel.
+struct WarpRow {
+  int gy;
+  int fy;
+  int cachedGx;
+  bool cached;
+  int a, b, c, d;
+};
+
+void beginWarpRow(WarpRow& row, int yQ8) {
   const int gyQ8 = floorDiv(yQ8, 48);
+  row.gy = floorQ8(gyQ8);
+  row.fy = fadeQ8(gyQ8 - row.gy * 256);
+  row.cachedGx = 0;
+  row.cached = false;
+  row.a = row.b = row.c = row.d = 0;
+}
+
+int warpNoiseQ8(WarpRow& row, int xQ8) {
+  const int gxQ8 = floorDiv(xQ8, 48);
   const int gx = floorQ8(gxQ8);
-  const int gy = floorQ8(gyQ8);
   const int fx = fadeQ8(gxQ8 - gx * 256);
-  const int fy = fadeQ8(gyQ8 - gy * 256);
-  const int a = static_cast<int>(latticeHash(gx, gy) >> 24);
-  const int b = static_cast<int>(latticeHash(gx + 1, gy) >> 24);
-  const int c = static_cast<int>(latticeHash(gx, gy + 1) >> 24);
-  const int d = static_cast<int>(latticeHash(gx + 1, gy + 1) >> 24);
-  return lerpQ8(lerpQ8(a, b, fx), lerpQ8(c, d, fx), fy);
+  if (!row.cached || gx != row.cachedGx) {
+    row.cached = true;
+    row.cachedGx = gx;
+    row.a = static_cast<int>(latticeHash(gx, row.gy) >> 24);
+    row.b = static_cast<int>(latticeHash(gx + 1, row.gy) >> 24);
+    row.c = static_cast<int>(latticeHash(gx, row.gy + 1) >> 24);
+    row.d = static_cast<int>(latticeHash(gx + 1, row.gy + 1) >> 24);
+  }
+  return lerpQ8(lerpQ8(row.a, row.b, fx), lerpQ8(row.c, row.d, fx), row.fy);
 }
 
 uint16_t prismaticPixel(int x, int y, uint32_t tick,
-                        int noiseShiftXQ8, int noiseShiftYQ8) {
+                        int noiseShiftXQ8, WarpRow& warpRow) {
   const int fastPhaseQ8 = static_cast<int>((tick & 0x3ffU) * 16U);
-  const int warp = warpNoiseQ8(x * 256 + noiseShiftXQ8,
-                               y * 256 + noiseShiftYQ8) - 128;
+  const int warp = warpNoiseQ8(warpRow, x * 256 + noiseShiftXQ8) - 128;
 
   // Three wider, unequal carriers share the smooth moving warp but bend by
   // different amounts. Their crossings create coherent macro bands and rims.
@@ -155,9 +178,11 @@ void renderPrismaticTexture(uint16_t* dst, int x0, int y0, int width, int rows,
     uint16_t* const out = dst + static_cast<size_t>(row) *
                                     static_cast<size_t>(width);
     const int y = y0 + row;
+    WarpRow warpRow;
+    beginWarpRow(warpRow, y * 256 + noiseShiftYQ8);
     for (int col = 0; col < width; ++col) {
       const int x = x0 + col;
-      out[col] = prismaticPixel(x, y, tick, noiseShiftXQ8, noiseShiftYQ8);
+      out[col] = prismaticPixel(x, y, tick, noiseShiftXQ8, warpRow);
     }
   }
 }
