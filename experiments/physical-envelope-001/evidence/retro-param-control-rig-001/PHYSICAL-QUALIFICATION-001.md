@@ -49,7 +49,7 @@ The maximum allowed tuple (8 layers × 4 harmonics) measures 312.222 ms p95, abo
 
 ## Reproducible evidence
 
-28 completed sweep directories were aggregated into `configuration-results.csv`. Their per-run `README.md`, `summary.json`, `results.csv`, `samples.csv`, `receipt.json`, `events.jsonl` and `serial-rx.bin` remain beside each cohort.
+35 completed sweep directories were aggregated into `configuration-results.csv`. Their per-run `README.md`, `summary.json`, `results.csv`, `samples.csv`, `receipt.json`, `events.jsonl` and `serial-rx.bin` remain beside each cohort.
 The full matrix is also exported as `layer-detail-grid.csv`. From the repository root, run `python experiments/physical-envelope-001/tools/retro_param_report.py` to regenerate this report and both aggregate CSV files.
 
 Important cohorts:
@@ -65,6 +65,7 @@ Important cohorts:
 - [Maximum-load soak and LCD readback](physical-qualification-021-max-load-soak/README.md)
 - [Full 32-point layers×detail grid](physical-qualification-022-full-grid/README.md)
 - [120-second medium-load soak](physical-qualification-023-medium-soak/README.md)
+- [Continued pipeline crossover, higher-load transports and layered blend sweeps](PHYSICAL-QUALIFICATION-002-PIPELINE-AND-BLENDS.md)
 - [Live parameter mutation and bounds rejection](physical-qualification-019-live-control/receipt.json)
 - [Internal DMA heap probe](physical-qualification-015-memory-probe/receipt.json)
 

@@ -22,24 +22,46 @@ PIPE1 reduced the completed-frame p95 by about 2.06 ms at all three loads. Its r
 
 Cohort evidence: [1×1 PIPE0](physical-qualification-024-pipeline-l1d1-stream16-p0/README.md), [1×1 PIPE1](physical-qualification-025-pipeline-l1d1-stream16-p1/README.md), [4×2 PIPE0](physical-qualification-026-pipeline-l4d2-stream16-p0/README.md), [4×2 PIPE1](physical-qualification-027-pipeline-l4d2-stream16-p1/README.md), [8×4 PIPE0](physical-qualification-028-pipeline-l8d4-stream16-p0/README.md), [8×4 PIPE1](physical-qualification-029-pipeline-l8d4-stream16-p1/README.md).
 
+## Higher-load transport variants
+
+These five-repeat cohorts compare each remaining transport with stream16/PIPE1 at the same workload. Positive deltas are slower than the reference.
+
+| Layers × detail | Transport | Interval p95 (ms) | Delta vs stream16/PIPE1 (ms) |
+| ---: | --- | ---: | ---: |
+| 4×2 | direct16/PIPE1 | 109.963 | +0.208 |
+| 4×2 | stream8/PIPE1 | 109.809 | +0.054 |
+| 4×2 | legacy4/PIPE0 | 123.712 | +13.957 |
+| 8×4 | direct16/PIPE1 | 312.431 | +0.208 |
+| 8×4 | stream8/PIPE1 | 312.277 | +0.054 |
+| 8×4 | legacy4/PIPE0 | 325.477 | +13.254 |
+
+Direct16/PIPE1 stays about 0.21 ms behind stream16/PIPE1; stream8/PIPE1 stays about 0.054 ms behind. Legacy4/PIPE0 is 13.25–13.96 ms slower at these heavier loads. The relative cost is small beside 8×4 computation, but the legacy gap persists.
+
+Cohort evidence: [4×2 direct16](physical-qualification-032-pipeline-l4d2-direct16-p1/README.md), [8×4 direct16](physical-qualification-033-pipeline-l8d4-direct16-p1/README.md), [4×2 stream8](physical-qualification-034-pipeline-l4d2-stream8-p1/README.md), [8×4 stream8](physical-qualification-035-pipeline-l8d4-stream8-p1/README.md), [4×2 legacy4](physical-qualification-036-pipeline-l4d2-legacy4-p0/README.md), [8×4 legacy4](physical-qualification-037-pipeline-l8d4-legacy4-p0/README.md).
+
 ## Blend operators under layered work
 
-Each row reports the maximum p95 across five repeats; the frame hash was stable across those repeats. Four native LCD GRAM snapshots were captured at each workload.
+The 2×2 and 4×2 sweeps used five repeats and four native LCD GRAM snapshots each. The maximum 8×4 sweep used three repeats and no readback to limit extra serial traffic. Frame hashes were stable across repeats.
 
-| Layers × detail | Blend | Interval p95 (ms) | Render p95 (ms) | Frame hash |
-| ---: | --- | ---: | ---: | --- |
-| 2×2 | average-sum | 78.162 | 78.156 | b525b00b |
-| 2×2 | product interference | 69.136 | 69.130 | 0c0425ea |
-| 2×2 | absolute difference | 76.225 | 76.219 | 5c688c52 |
-| 2×2 | sign-gated | 69.136 | 69.130 | d150b2aa |
-| 4×2 | average-sum | 127.808 | 127.802 | 31fbd8b8 |
-| 4×2 | product interference | 109.755 | 109.749 | 17e76e25 |
-| 4×2 | absolute difference | 123.937 | 123.931 | 4b0e9bf8 |
-| 4×2 | sign-gated | 109.755 | 109.749 | 90dbb31a |
+| Layers × detail | Blend | Repeats | Interval p95 (ms) | Render p95 (ms) | Frame hash |
+| ---: | --- | ---: | ---: | ---: | --- |
+| 2×2 | average-sum | 5 | 78.162 | 78.156 | b525b00b |
+| 2×2 | product interference | 5 | 69.136 | 69.130 | 0c0425ea |
+| 2×2 | absolute difference | 5 | 76.225 | 76.219 | 5c688c52 |
+| 2×2 | sign-gated | 5 | 69.136 | 69.130 | d150b2aa |
+| 4×2 | average-sum | 5 | 127.808 | 127.802 | 31fbd8b8 |
+| 4×2 | product interference | 5 | 109.755 | 109.749 | 17e76e25 |
+| 4×2 | absolute difference | 5 | 123.937 | 123.931 | 4b0e9bf8 |
+| 4×2 | sign-gated | 5 | 109.755 | 109.749 | 90dbb31a |
+| 8×4 | average-sum | 3 | 384.439 | 384.433 | 170e318d |
+| 8×4 | product interference | 3 | 312.222 | 312.216 | 06c1e749 |
+| 8×4 | absolute difference | 3 | 371.541 | 371.535 | 0810d7b7 |
+| 8×4 | sign-gated | 3 | 312.222 | 312.216 | ddad4048 |
 
 At both 2×2 and 4×2, product interference and sign-gated blending tie for fastest. The gap between average-sum and product grows from 9.026 ms at 2×2 to 18.053 ms at 4×2. These are materially different algorithms and the GRAM captures show different structures, so performance selection remains a visual-quality decision.
+At 8×4, average-sum reaches 384.439 ms and absolute difference 371.541 ms, while product and sign-gated both measure 312.222 ms. Average-sum is 72.217 ms slower than product.
 
-Cohort evidence and the four captured frames for each tuple: [2×2 blend sweep](physical-qualification-030-blend-l2d2/README.md), [4×2 blend sweep](physical-qualification-031-blend-l4d2/README.md).
+Cohort evidence: [2×2 blend sweep with native GRAM captures](physical-qualification-030-blend-l2d2/README.md), [4×2 blend sweep with native GRAM captures](physical-qualification-031-blend-l4d2/README.md), [8×4 maximum-load blend sweep](physical-qualification-038-blend-l8d4/README.md).
 
 ## Reproducibility and raw evidence
 

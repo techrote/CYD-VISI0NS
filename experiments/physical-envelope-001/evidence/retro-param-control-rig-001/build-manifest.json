@@ -134,8 +134,8 @@
       "application_write_verified": true,
       "cpu_mhz": 240,
       "display_write_hz": 40000000,
-      "completed_sweep_directories": 28,
-      "aggregated_parameter_configurations": 94,
+      "completed_sweep_directories": 35,
+      "aggregated_parameter_configurations": 104,
       "full_grid": "32 tuples x 3 repeats x 120 frames",
       "full_grid_pass_counts": {
         "16_fps": "5/32",
@@ -149,9 +149,11 @@
       "max_work_soak": "60 seconds live plus 3 x 120-frame repeats; no reset or heap-integrity failure",
       "report": "PHYSICAL-QUALIFICATION-001.md",
       "continued_report": "PHYSICAL-QUALIFICATION-002-PIPELINE-AND-BLENDS.md",
-      "continued_raw_samples": 41280,
+      "aggregated_raw_samples": 46320,
+      "continued_raw_samples_after_initial_20_sweeps": 13440,
       "continued_pipeline_crossover": "stream16 PIPE0/PIPE1 at 1x1, 4x2, 8x4; 5 x 120 frames each; PIPE1 gain 2.056-2.058 ms; frame hashes match",
-      "continued_blend_sweeps": "4 blend modes at 2x2 and 4x2; 5 x 120 frames per mode; 8 native LCD GRAM snapshots; no heap failures",
+      "continued_transport_variants": "direct16, stream8, and legacy4 compared with stream16/PIPE1 at 4x2 and 8x4; 5 x 120 frames each; no heap failures",
+      "continued_blend_sweeps": "4 blend modes at 2x2 and 4x2 with 5 x 120 frames and 8 native LCD GRAM snapshots; 4 modes at 8x4 with 3 x 120 frames; no heap failures",
       "reconnect_preflight": "COM28 read-only ID and PFX STATUS; exact O3 image/source provenance matched; no MAC command, reset, or flash",
       "status": "physically installed and protocol-qualified; optimization campaign ongoing"
     }

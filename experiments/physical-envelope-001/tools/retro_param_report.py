@@ -154,6 +154,7 @@ def make_report(cohorts, failed, output):
         '- [Maximum-load soak and LCD readback](physical-qualification-021-max-load-soak/README.md)',
         '- [Full 32-point layers×detail grid](physical-qualification-022-full-grid/README.md)',
         '- [120-second medium-load soak](physical-qualification-023-medium-soak/README.md)',
+        '- [Continued pipeline crossover, higher-load transports and layered blend sweeps](PHYSICAL-QUALIFICATION-002-PIPELINE-AND-BLENDS.md)',
         '- [Live parameter mutation and bounds rejection](physical-qualification-019-live-control/receipt.json)',
         '- [Internal DMA heap probe](physical-qualification-015-memory-probe/receipt.json)',
         '',
@@ -221,27 +222,73 @@ def make_continuation_report(cohorts, output):
         '',
         'Cohort evidence: [1×1 PIPE0](physical-qualification-024-pipeline-l1d1-stream16-p0/README.md), [1×1 PIPE1](physical-qualification-025-pipeline-l1d1-stream16-p1/README.md), [4×2 PIPE0](physical-qualification-026-pipeline-l4d2-stream16-p0/README.md), [4×2 PIPE1](physical-qualification-027-pipeline-l4d2-stream16-p1/README.md), [8×4 PIPE0](physical-qualification-028-pipeline-l8d4-stream16-p0/README.md), [8×4 PIPE1](physical-qualification-029-pipeline-l8d4-stream16-p1/README.md).',
         '',
+        '## Higher-load transport variants',
+        '',
+        'These five-repeat cohorts compare each remaining transport with stream16/PIPE1 at the same workload. Positive deltas are slower than the reference.',
+        '',
+        '| Layers × detail | Transport | Interval p95 (ms) | Delta vs stream16/PIPE1 (ms) |',
+        '| ---: | --- | ---: | ---: |',
+    ]
+    transport_specs = [
+        ('4×2', 'physical-qualification-027-pipeline-l4d2-stream16-p1', [
+            ('direct16/PIPE1', 'physical-qualification-032-pipeline-l4d2-direct16-p1'),
+            ('stream8/PIPE1', 'physical-qualification-034-pipeline-l4d2-stream8-p1'),
+            ('legacy4/PIPE0', 'physical-qualification-036-pipeline-l4d2-legacy4-p0')]),
+        ('8×4', 'physical-qualification-029-pipeline-l8d4-stream16-p1', [
+            ('direct16/PIPE1', 'physical-qualification-033-pipeline-l8d4-direct16-p1'),
+            ('stream8/PIPE1', 'physical-qualification-035-pipeline-l8d4-stream8-p1'),
+            ('legacy4/PIPE0', 'physical-qualification-037-pipeline-l8d4-legacy4-p0')]),
+    ]
+    for label, reference_name, variants in transport_specs:
+        reference = by_name.get(reference_name)
+        if not reference or not reference['configs']:
+            continue
+        reference_us = int(reference['configs'][0]['p95_max_us'])
+        for transport, cohort_name in variants:
+            cohort = by_name.get(cohort_name)
+            if not cohort or not cohort['configs']:
+                continue
+            interval_us = int(cohort['configs'][0]['p95_max_us'])
+            lines.append(f'| {label} | {transport} | {interval_us / 1000:.3f} | {(interval_us - reference_us) / 1000:+.3f} |')
+    lines += [
+        '',
+        'Direct16/PIPE1 stays about 0.21 ms behind stream16/PIPE1; stream8/PIPE1 stays about 0.054 ms behind. Legacy4/PIPE0 is 13.25–13.96 ms slower at these heavier loads. The relative cost is small beside 8×4 computation, but the legacy gap persists.',
+        '',
+        'Cohort evidence: [4×2 direct16](physical-qualification-032-pipeline-l4d2-direct16-p1/README.md), [8×4 direct16](physical-qualification-033-pipeline-l8d4-direct16-p1/README.md), [4×2 stream8](physical-qualification-034-pipeline-l4d2-stream8-p1/README.md), [8×4 stream8](physical-qualification-035-pipeline-l8d4-stream8-p1/README.md), [4×2 legacy4](physical-qualification-036-pipeline-l4d2-legacy4-p0/README.md), [8×4 legacy4](physical-qualification-037-pipeline-l8d4-legacy4-p0/README.md).',
+        '',
         '## Blend operators under layered work',
         '',
-        'Each row reports the maximum p95 across five repeats; the frame hash was stable across those repeats. Four native LCD GRAM snapshots were captured at each workload.',
+        'The 2×2 and 4×2 sweeps used five repeats and four native LCD GRAM snapshots each. The maximum 8×4 sweep used three repeats and no readback to limit extra serial traffic. Frame hashes were stable across repeats.',
         '',
-        '| Layers × detail | Blend | Interval p95 (ms) | Render p95 (ms) | Frame hash |',
-        '| ---: | --- | ---: | ---: | --- |',
+        '| Layers × detail | Blend | Repeats | Interval p95 (ms) | Render p95 (ms) | Frame hash |',
+        '| ---: | --- | ---: | ---: | ---: | --- |',
     ]
     blend_labels = {0: 'average-sum', 1: 'product interference', 2: 'absolute difference', 3: 'sign-gated'}
-    for label, cohort_name in [('2×2', 'physical-qualification-030-blend-l2d2'), ('4×2', 'physical-qualification-031-blend-l4d2')]:
+    blend_specs = [
+        ('2×2', 'physical-qualification-030-blend-l2d2'),
+        ('4×2', 'physical-qualification-031-blend-l4d2'),
+        ('8×4', 'physical-qualification-038-blend-l8d4'),
+    ]
+    blend_config_map = {}
+    for label, cohort_name in blend_specs:
         cohort = by_name.get(cohort_name)
         if not cohort:
             continue
         for config in sorted(cohort['configs'], key=lambda row: int(row['blend'])):
+            blend_config_map[(label, int(config['blend']))] = config
             hashes = {row['frame_hash'] for row in cohort['summary'].get('results', [])
                       if int(row['blend']) == int(config['blend'])}
-            lines.append(f"| {label} | {blend_labels.get(int(config['blend']), config['blend'])} | {int(config['p95_max_us']) / 1000:.3f} | {int(config['render_p95_max_us']) / 1000:.3f} | {next(iter(hashes)) if len(hashes) == 1 else 'unstable'} |")
+            lines.append(f"| {label} | {blend_labels.get(int(config['blend']), config['blend'])} | {config['repeats']} | {int(config['p95_max_us']) / 1000:.3f} | {int(config['render_p95_max_us']) / 1000:.3f} | {next(iter(hashes)) if len(hashes) == 1 else 'unstable'} |")
+    avg8 = blend_config_map.get(('8×4', 0))
+    product8 = blend_config_map.get(('8×4', 1))
+    difference8 = blend_config_map.get(('8×4', 2))
     lines += [
         '',
         'At both 2×2 and 4×2, product interference and sign-gated blending tie for fastest. The gap between average-sum and product grows from 9.026 ms at 2×2 to 18.053 ms at 4×2. These are materially different algorithms and the GRAM captures show different structures, so performance selection remains a visual-quality decision.',
+        (f"At 8×4, average-sum reaches {int(avg8['p95_max_us']) / 1000:.3f} ms and absolute difference {int(difference8['p95_max_us']) / 1000:.3f} ms, while product and sign-gated both measure {int(product8['p95_max_us']) / 1000:.3f} ms. Average-sum is {(int(avg8['p95_max_us']) - int(product8['p95_max_us'])) / 1000:.3f} ms slower than product."
+         if avg8 and product8 and difference8 else 'The maximum-load blend comparison is still pending.'),
         '',
-        'Cohort evidence and the four captured frames for each tuple: [2×2 blend sweep](physical-qualification-030-blend-l2d2/README.md), [4×2 blend sweep](physical-qualification-031-blend-l4d2/README.md).',
+        'Cohort evidence: [2×2 blend sweep with native GRAM captures](physical-qualification-030-blend-l2d2/README.md), [4×2 blend sweep with native GRAM captures](physical-qualification-031-blend-l4d2/README.md), [8×4 maximum-load blend sweep](physical-qualification-038-blend-l8d4/README.md).',
         '',
         '## Reproducibility and raw evidence',
         '',
