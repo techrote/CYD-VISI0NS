@@ -85,6 +85,7 @@ bool writePpm(const std::filesystem::path& path, const Frame& frame) {
 
 unsigned expectedTarget(unsigned scene) {
 #if defined(VLAB_RETRO_HQ)
+    if (scene >= vl::kRetroHq32First) return 32;
     if (scene >= vl::kRetroHq16First) return 16;
     if (scene >= vl::kRetroHq30First) return 30;
 #endif
@@ -117,7 +118,7 @@ int main(int argc, char** argv) {
     const std::filesystem::path output = argc > 1 ? argv[1] : ".work/retro_catalog_preview";
     std::filesystem::create_directories(output);
 #if defined(VLAB_RETRO_HQ)
-    constexpr unsigned kExpectedCount = 188U;
+    constexpr unsigned kExpectedCount = 212U;
 #else
     constexpr unsigned kExpectedCount = 140U;
 #endif

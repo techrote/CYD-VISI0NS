@@ -1,4 +1,4 @@
-"""Summarise a physical BENCHHQ / BENCHHQ30 / BENCHHQ16 capture of the HQ effect packs.
+"""Summarise a physical BENCHHQ / BENCHHQ30 / BENCHHQ16 / BENCHHQ32 capture of the HQ effect packs.
 
 Reads a tools/capture.py directory (receipt.json + serial-rx.bin), validates the
 receipt checksum and board identity, and writes summary.json, scenes.csv and
@@ -14,7 +14,7 @@ import json
 import statistics
 from pathlib import Path
 
-HQ30_FIRST, HQ16_FIRST, COUNT = 140, 164, 24
+HQ30_FIRST, HQ16_FIRST, HQ32_FIRST, COUNT = 140, 164, 188, 24
 
 
 def fields(line):
@@ -52,13 +52,13 @@ def main():
             continue
         item = fields(line)
         scene = int(item['id'])
-        if not HQ30_FIRST <= scene < HQ16_FIRST + COUNT:
+        if not HQ30_FIRST <= scene < HQ32_FIRST + COUNT:
             continue
         for key in ('target', 'render_p50_us', 'render_p95_us', 'interval_p50_us', 'interval_p95_us',
                     'fps_p50_x100', 'fps_p95_x100'):
             item[key] = int(item[key])
         item['id'] = scene
-        expected = 30 if scene < HQ16_FIRST else 16
+        expected = 30 if scene < HQ16_FIRST else (16 if scene < HQ32_FIRST else 32)
         if item['target'] != expected:
             raise SystemExit(f'target mismatch for scene {scene}')
         item['target_pass_p95'] = item['interval_p95_us'] * item['target'] <= 1_000_000
@@ -71,7 +71,7 @@ def main():
     results.sort(key=lambda item: item['id'])
 
     groups = {}
-    for target, first in ((30, HQ30_FIRST), (16, HQ16_FIRST)):
+    for target, first in ((30, HQ30_FIRST), (16, HQ16_FIRST), (32, HQ32_FIRST)):
         group = [item for item in results if item['target'] == target]
         if not group:
             continue

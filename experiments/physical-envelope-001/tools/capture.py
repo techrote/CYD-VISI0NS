@@ -655,8 +655,14 @@ def validate_snapshot_records(command, records):
     lines = blocks[0][1]
     fields = _fields(lines[0].split(',', 1)[1])
     args = command.split()
-    if (len(args) not in {2, 3} or args[1] not in set(SCENE_NAMES) | {'mask-' + n for n in MASK_LAYERS} | {'oil', 'oil2', 'oil3', 'oil4'} | set(MATERIAL_NAMES)
-            or fields.get('scene') != args[1] or fields.get('frame') != str(int(args[2]) if len(args) == 3 else 17)
+    scene_token = args[1] if len(args) in {2, 3} else ''
+    scene_name = fields.get('scene', '')
+    if scene_token.isdecimal():
+        scene_matches = int(scene_token) < 188 and re.fullmatch(r'[A-Za-z0-9_-]+', scene_name) is not None
+    else:
+        scene_matches = scene_name == scene_token
+    if (len(args) not in {2, 3} or re.fullmatch(r'[A-Za-z0-9_-]+', scene_token) is None
+            or not scene_matches or fields.get('frame') != str(int(args[2]) if len(args) == 3 else 17)
             or not 0 <= int(fields['frame']) <= 0xffffffff
             or any(fields.get(k) != v for k, v in {'width': '320', 'height': '240', 'format': 'rgb565', 'source': 'lcd-gram'}.items())):
         raise RuntimeError('Snapshot context differs from request')

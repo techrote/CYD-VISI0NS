@@ -15,6 +15,7 @@
 #if defined(VLAB_RETRO_HQ)
 #include "hq16_pack.h"
 #include "hq30_pack.h"
+#include "hq32_pack.h"
 #endif
 
 namespace vl {
@@ -58,8 +59,8 @@ void initializeCatalogExtras() {
 #endif
 
 #if defined(VLAB_RETRO_HQ)
-RetroShowcaseInfo kHqInfo[48]{};
-char kHqNames[48][40]{};
+RetroShowcaseInfo kHqInfo[72]{};
+char kHqNames[72][40]{};
 bool kHqReady = false;
 
 void initializeHq() {
@@ -67,8 +68,10 @@ void initializeHq() {
     for (unsigned i = 0; i < 24U; ++i) {
         std::snprintf(kHqNames[i], sizeof(kHqNames[i]), "hq30-%s", hq30PackName(i));
         std::snprintf(kHqNames[24U + i], sizeof(kHqNames[0]), "hq16-%s", hq16PackName(i));
+        std::snprintf(kHqNames[48U + i], sizeof(kHqNames[0]), "hq32-%s", hq32PackName(i));
         kHqInfo[i] = {kHqNames[i], 30};
         kHqInfo[24U + i] = {kHqNames[24U + i], 16};
+        kHqInfo[48U + i] = {kHqNames[48U + i], 32};
     }
     kHqReady = true;
 }
@@ -132,8 +135,10 @@ void renderRetroShowcase(uint16_t *dst, int x, int y, int w, int h,
 #if defined(VLAB_RETRO_HQ)
     } else if (scene < kRetroHq16First) {
         renderHq30Pack(dst, x, y, w, h, tick, scene - kRetroHq30First);
-    } else {
+    } else if (scene < kRetroHq32First) {
         renderHq16Pack(dst, x, y, w, h, tick, scene - kRetroHq16First);
+    } else {
+        renderHq32Pack(dst, x, y, w, h, tick, scene - kRetroHq32First);
 #endif
     }
 }
