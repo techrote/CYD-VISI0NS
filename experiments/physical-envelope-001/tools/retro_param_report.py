@@ -654,8 +654,27 @@ def make_continuation_report(cohorts, output):
             if int(prior.get('layers', 0)) == 8 and int(prior.get('detail', 0)) == 4:
                 lines += [
                     '',
-                    f"The longest measured `PFX SET` round trip was {float(slow_item['set_round_trip_ms']):.3f} ms when the preceding workload was 8×4. This is close to that tuple's approximately 312 ms frame-service time and is consistent with the serial parser servicing commands between completed render iterations; the host round trip also includes UART/USB and scheduling overhead.",
+                    f"The longest measured `PFX SET` round trip was {float(slow_item['set_round_trip_ms']):.3f} ms when the preceding workload was 8×4. This host measurement includes UART/USB and scheduling overhead and cannot isolate the cause of a long tail.",
                 ]
+        rapid_control = next(((live_path, live) for live_path, live in live_runs
+                              if 'rapid-live-control' in live_path.parent.name), None)
+        if rapid_control:
+            rapid_path, rapid_live = rapid_control
+            max_items = [item for item in rapid_live.get('updates', [])
+                         if int(item.get('before', {}).get('values', {}).get('layers', 0)) == 8
+                         and int(item.get('before', {}).get('values', {}).get('detail', 0)) == 4
+                         and item.get('set_round_trip_ms') is not None]
+            max_values = sorted(float(item['set_round_trip_ms']) for item in max_items)
+            high_tail = [item for item in max_items if float(item['set_round_trip_ms']) > 350.0]
+            if len(max_values) >= 2:
+                median = max_values[len(max_values) // 2]
+                if high_tail:
+                    tail_text = ', '.join(f"{float(item['set_round_trip_ms']):.3f} ms on {item.get('name')}={item.get('value')}"
+                                          for item in sorted(high_tail, key=lambda item: float(item['set_round_trip_ms'])))
+                    ordinary = [value for value in max_values if value <= 350.0]
+                    ordinary_text = (f'{ordinary[0]:.3f}–{ordinary[-1]:.3f} ms'
+                                     if ordinary else 'none')
+                    lines.append(f"In the 46-update live-control cohort, {len(max_values) - len(high_tail)} of {len(max_values)} updates preceded by 8×4 fell within {ordinary_text} (median {median:.3f} ms); {len(high_tail)} blend updates formed a longer tail ({tail_text}). The capture does not isolate whether that tail came from render-phase alignment or host-side scheduling, so no parameter-specific compute penalty is inferred. Evidence: [{rapid_path.parent.name}]({rapid_path.parent.name}/README.md).")
         transition = next(((live_path, live) for live_path, live in live_runs
                            if 'live-transition-repeat' in live_path.parent.name), None)
         grid = by_name.get('physical-qualification-022-full-grid')
