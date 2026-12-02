@@ -332,6 +332,24 @@ uint16_t firePixelPortrait(int x, int y, uint32_t tick) {
   return fireColour(h);
 }
 
+// Colour ramps and the lava crust smoothstep are pure functions of one byte.
+// One shared 256-entry colour table (fire or lava) and one 256-byte crust
+// table are rebuilt from the exact functions when the landscape effect
+// changes, so every pixel is unchanged.
+uint16_t g_colourByHeat[256];
+uint8_t g_crustByPlate[256];
+unsigned g_tableEffect = kThermalFxCount;
+
+void selectThermalTables(unsigned effect) {
+  if (g_tableEffect == effect) return;
+  for (int v = 0; v < 256; ++v) {
+    const uint8_t b = static_cast<uint8_t>(v);
+    g_colourByHeat[v] = effect == 0U ? fireColour(b) : lavaColour(b);
+    g_crustByPlate[v] = smoothByte(117U, 174U, b);
+  }
+  g_tableEffect = effect;
+}
+
 // Landscape row renderers. renderThermalFx() validates x < 320 and y < 240,
 // so gx <= 79 and gy <= 59 and gridSample()'s edge branch never fires; the
 // interpolation below is the same lerp8 sequence without that branch.
@@ -380,7 +398,7 @@ void renderFireRow(uint16_t* out, int x0, int width, int y, uint32_t tick) {
         (emberY == ((ember >> 3) & 3))) {
       h = 255U;
     }
-    out[col] = fireColour(h);
+    out[col] = g_colourByHeat[h];
   }
 }
 
@@ -397,8 +415,8 @@ void renderLavaRow(uint16_t* out, int x0, int width, int y, uint32_t tick) {
     const int distance = plate > 128U ? plate - 128 : 128 - plate;
     const uint8_t seam = clamp8(255 - distance * 9);
     const int heat = 35 + (static_cast<int>(churn) - 128) / 3 + seam * 3 / 4;
-    const uint16_t molten = lavaColour(clamp8(heat));
-    const uint8_t crust = smoothByte(117U, 174U, plate);
+    const uint16_t molten = g_colourByHeat[clamp8(heat)];
+    const uint8_t crust = g_crustByPlate[plate];
     const uint8_t crustMask = static_cast<uint8_t>(
         (static_cast<uint16_t>(crust) * (255U - seam) * 220U) / (255U * 255U));
     const int rough = (static_cast<int>(churn) - 128) / 8;
@@ -450,6 +468,7 @@ void renderThermalFx(uint16_t* dst, int x0, int y0, int width, int rows,
       x0 < 0 || y0 < 0 || width > kWidth || rows > kHeight ||
       x0 > kWidth - width || y0 > kHeight - rows) return;
   prepareThermalFx(tick, effect);
+  selectThermalTables(effect);
   for (int row = 0; row < rows; ++row) {
     const int y = y0 + row;
     uint16_t* out = dst + static_cast<size_t>(row) * width;

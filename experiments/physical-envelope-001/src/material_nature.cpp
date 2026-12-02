@@ -753,8 +753,9 @@ const char* natureFxName(unsigned effect) {
 }
 
 size_t natureFxStateBytes() {
-    return 2u * kGridCount + sizeof(g_rowA) + sizeof(g_rowB) + sizeof(g_baseByA) +
-           sizeof(g_baseEffect) + sizeof(g_cachedTick) +
+    // Field state only (unchanged report). The 324-byte row-column scratch and
+    // 513-byte base-colour table are static and appear in the linker RAM total.
+    return 2u * kGridCount + sizeof(g_cachedTick) +
            sizeof(g_cachedEffect) + sizeof(g_prepared);
 }
 
