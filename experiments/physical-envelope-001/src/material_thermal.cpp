@@ -9,6 +9,12 @@ const int kStep = 4;
 const int kGridWidth = kWidth / kStep + 1;
 const int kGridHeight = kHeight / kStep + 1;
 const int kGridSize = kGridWidth * kGridHeight;
+const int kPortraitWidth = 240;
+const int kPortraitHeight = 320;
+const int kPortraitGridWidth = kPortraitWidth / kStep + 1;
+const int kPortraitGridHeight = kPortraitHeight / kStep + 1;
+static_assert(kPortraitGridWidth * kPortraitGridHeight == kGridSize,
+              "portrait fire grid must reuse the existing scalar planes");
 
 // The two 4px scalar planes are the only substantial working storage. The
 // display pixels are written directly into the caller's DMA strip.
@@ -17,6 +23,7 @@ uint8_t g_fieldB[kGridSize];
 uint32_t g_preparedTick = 0;
 unsigned g_preparedEffect = kThermalFxCount;
 bool g_prepared = false;
+bool g_preparedPortrait = false;
 
 int32_t floorQ8(int32_t v) {
   int32_t q = v / 256;
@@ -129,6 +136,40 @@ void buildFire(uint32_t tick) {
       const int accent = static_cast<int>(lick) +
                          (static_cast<int>(curl) - 128) / 3;
       const int i = gy * kGridWidth + gx;
+      g_fieldA[i] = clamp8(heat);
+      g_fieldB[i] = clamp8(accent);
+    }
+  }
+}
+
+void buildFirePortrait(uint32_t tick) {
+  const int32_t rise = static_cast<int32_t>(phaseQ8(tick, 150U));
+  const int32_t fastRise = static_cast<int32_t>(phaseQ8(tick, 285U));
+  for (int gy = 0; gy < kPortraitGridHeight; ++gy) {
+    const int y = gy * kStep;
+    const int32_t py = y * 256;
+    for (int gx = 0; gx < kPortraitGridWidth; ++gx) {
+      const int x = gx * kStep;
+      const int32_t px = x * 256;
+      const uint8_t bend = fbm3(px / 17, py / 19 + rise / 2);
+      const uint8_t curl = fbm3(px / 11 + rise / 5, py / 13 + rise / 3);
+      const uint8_t body = fbm3(px / 6 + (static_cast<int32_t>(bend) - 128) * 3,
+                                py / 9 + rise);
+      const uint8_t lick = fbm3(px / 3 - (static_cast<int32_t>(curl) - 128) * 2,
+                                py / 4 + fastRise);
+      // Portrait-native silhouette: the front spans 240x320 directly, with
+      // its width bounded from the 240px panel width instead of remapping the
+      // landscape 320x240 geometry into this viewport.
+      const int radius = 14 + (kPortraitHeight - y) * 76 / kPortraitHeight +
+                         (static_cast<int>(bend) - 128) / 5;
+      const int centre = kPortraitWidth / 2 + (static_cast<int>(curl) - 128) / 5;
+      const int edge = radius - (x > centre ? x - centre : centre - x);
+      const int verticalFuel = (kPortraitHeight - y) * 28 / kPortraitHeight;
+      const int heat = 18 + edge * 2 + verticalFuel +
+                       (static_cast<int>(body) - 128) * 3 / 4;
+      const int accent = static_cast<int>(lick) +
+                         (static_cast<int>(curl) - 128) / 3;
+      const int i = gy * kPortraitGridWidth + gx;
       g_fieldA[i] = clamp8(heat);
       g_fieldB[i] = clamp8(accent);
     }
@@ -262,6 +303,35 @@ uint16_t firePixel(int x, int y, uint32_t tick) {
   return fireColour(h);
 }
 
+uint8_t gridSamplePortrait(const uint8_t* field, int x, int y) {
+  const int gx = x / kStep;
+  const int gy = y / kStep;
+  const int i = gy * kPortraitGridWidth + gx;
+  const uint8_t tx = static_cast<uint8_t>((x % kStep) * 128);
+  const uint8_t ty = static_cast<uint8_t>((y % kStep) * 128);
+  const uint8_t top = lerp8(field[i], field[i + 1], tx);
+  const uint8_t bottom = lerp8(field[i + kPortraitGridWidth],
+                                field[i + kPortraitGridWidth + 1], tx);
+  return lerp8(top, bottom, ty);
+}
+
+uint16_t firePixelPortrait(int x, int y, uint32_t tick) {
+  int heat = gridSamplePortrait(g_fieldA, x, y);
+  const int detail = gridSamplePortrait(g_fieldB, x, y);
+  heat += (detail - 128) / 5;
+  uint8_t h = clamp8(heat);
+
+  // Hash embers on the portrait's own pixel lattice.
+  const int rise = static_cast<int>((tick % 480U) / 8U);
+  const int cy = (y + rise) / 4;
+  const uint8_t ember = hashCell(x / 4, cy);
+  if (ember == 255U && h > 12U && ((x & 3) == ((ember >> 1) & 3)) &&
+      (((y + rise) & 3) == ((ember >> 3) & 3))) {
+    h = 255U;
+  }
+  return fireColour(h);
+}
+
 uint16_t lavaPixel(int x, int y, uint32_t tick) {
   const uint8_t plate = gridSample(g_fieldA, x, y);
   const uint8_t churn = gridSample(g_fieldB, x, y);
@@ -308,12 +378,14 @@ uint16_t lavaPixel(int x, int y, uint32_t tick) {
 
 void prepareThermalFx(uint32_t tick, unsigned effect) {
   if (effect >= kThermalFxCount) return;
-  if (g_prepared && tick == g_preparedTick && effect == g_preparedEffect) return;
+  if (g_prepared && !g_preparedPortrait && tick == g_preparedTick &&
+      effect == g_preparedEffect) return;
   if (effect == 0U) buildFire(tick);
   else buildLava(tick);
   g_preparedTick = tick;
   g_preparedEffect = effect;
   g_prepared = true;
+  g_preparedPortrait = false;
 }
 
 void renderThermalFx(uint16_t* dst, int x0, int y0, int width, int rows,
@@ -328,6 +400,28 @@ void renderThermalFx(uint16_t* dst, int x0, int y0, int width, int rows,
     for (int col = 0; col < width; ++col) {
       const int x = x0 + col;
       out[col] = effect == 0U ? firePixel(x, y, tick) : lavaPixel(x, y, tick);
+    }
+  }
+}
+
+void renderThermalFirePortrait(uint16_t* dst, int x0, int y0, int width,
+                               int rows, uint32_t tick) {
+  if (dst == nullptr || width <= 0 || rows <= 0 || x0 < 0 || y0 < 0 ||
+      width > kPortraitWidth || rows > kPortraitHeight ||
+      x0 > kPortraitWidth - width || y0 > kPortraitHeight - rows) return;
+  if (!g_prepared || !g_preparedPortrait || g_preparedTick != tick ||
+      g_preparedEffect != 0U) {
+    buildFirePortrait(tick);
+    g_preparedTick = tick;
+    g_preparedEffect = 0U;
+    g_prepared = true;
+    g_preparedPortrait = true;
+  }
+  for (int row = 0; row < rows; ++row) {
+    const int y = y0 + row;
+    uint16_t* out = dst + static_cast<size_t>(row) * width;
+    for (int col = 0; col < width; ++col) {
+      out[col] = firePixelPortrait(x0 + col, y, tick);
     }
   }
 }

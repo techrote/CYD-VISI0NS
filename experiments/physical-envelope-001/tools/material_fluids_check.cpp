@@ -34,9 +34,10 @@ unsigned differences(const std::vector<uint16_t>& a, const std::vector<uint16_t>
 
 int main(int argc, char** argv) {
   const std::string dumpPrefix = argc > 1 ? argv[1] : "";
+  const std::string acidSequencePrefix = argc > 2 ? argv[2] : "";
   const char* names[vl::kFluidFxCount] = {"acid", "water", "mercury"};
   const uint32_t ticks[vl::kFluidFxCount] = {17U, 83U, 211U};
-  const uint32_t expected[vl::kFluidFxCount] = {0x57068258U, 0x765316d8U, 0xac999ee1U};
+  const uint32_t expected[vl::kFluidFxCount] = {0x1eeac2bdU, 0x765316d8U, 0xac999ee1U};
   std::printf("FLUIDCHECK begin width=%d height=%d state=%lu\n", vl::kFluidFxWidth,
               vl::kFluidFxHeight, static_cast<unsigned long>(vl::fluidFxStateBytes()));
   require(vl::fluidFxStateBytes() <= 24576U, "bounded 24 KiB scalar state");
@@ -108,6 +109,33 @@ int main(int argc, char** argv) {
     vl::renderFluidFx(0, 0, 0, 2, 2, ticks[effect], effect);
     for (unsigned i = 0; i < 6; ++i) require(guard[i] == 0x1234U, "invalid arguments preserve guards");
     vl::prepareFluidFx(ticks[effect], 99U);
+  }
+  if (!acidSequencePrefix.empty()) {
+    std::vector<uint16_t> frame(static_cast<size_t>(vl::kFluidFxWidth) * vl::kFluidFxHeight);
+    for (unsigned sample = 0; sample < 24U; ++sample) {
+      const uint32_t tick = 17U + sample * 4U;
+      vl::renderFluidFx(&frame[0], 0, 0, vl::kFluidFxWidth, vl::kFluidFxHeight, tick, 0U);
+      char path[1024];
+      const int length = std::snprintf(path, sizeof(path), "%s-acid-t%03u.ppm",
+                                       acidSequencePrefix.c_str(), static_cast<unsigned>(tick));
+      require(length > 0 && static_cast<size_t>(length) < sizeof(path),
+              "acid sequence path is bounded");
+      std::ofstream ppm(path, std::ios::binary);
+      require(ppm.good(), "open acid sequence output");
+      ppm << "P6\n" << vl::kFluidFxWidth << " " << vl::kFluidFxHeight << "\n255\n";
+      for (size_t i = 0; i < frame.size(); ++i) {
+        const uint16_t p = frame[i];
+        const unsigned char rgb[3] = {
+          static_cast<unsigned char>(((p >> 11) & 31U) * 255U / 31U),
+          static_cast<unsigned char>(((p >> 5) & 63U) * 255U / 63U),
+          static_cast<unsigned char>((p & 31U) * 255U / 31U)
+        };
+        ppm.write(reinterpret_cast<const char*>(rgb), 3);
+      }
+      require(ppm.good(), "write acid sequence output");
+    }
+    std::printf("FLUIDACIDSEQUENCE frames=24 ticks=17..109 step=4 prefix=%s\n",
+                acidSequencePrefix.c_str());
   }
   std::puts("FLUIDCHECK PASS");
   return 0;

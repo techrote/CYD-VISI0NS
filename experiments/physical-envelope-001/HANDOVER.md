@@ -14,17 +14,167 @@ shared-workspace gallery reproduces all 576 RGB565 frames byte-for-byte. The
 final `cyd-materials-o2` and `cyd-materials-o3` target builds both pass on the
 classic ESP32 target. Each build reports 118,128 bytes RAM use; O2 reports
 500,745 bytes flash use and O3 reports 514,645 bytes. The signal/nature caches
-reuse one lazily allocated 9,882-byte internal workspace; target heap health
-and timing still require COM28 receipts.
+reuse one lazily allocated 9,882-byte internal workspace. The O3 materials
+image is installed and physically qualified on COM28. Its image SHA-256 is
+`0e43e973b37d1da66ac36906924fbd5f25f7b01a20b2d227033655604b6c481b`; source
+digest `e95f0476d9ddccdd0493070703e6a0f32853053b9f7b949269b3569d3438f80b`.
+The 24-scene LCD GRAM captures all match the native RGB565 images with zero
+different pixels. The complete physical timing table is in
+`evidence/material-report-o3-001/README.md` and the raw 24-effect cohort is
+under `evidence/material-frames-o3-001/`.
 
-At this handover point, the new material image is **built but not physically
-installed or qualified**. COM28 remains on its earlier oil audition firmware
-until the owner-designated manual BOOT/reset entry. No physical results should
-be inferred from the native previews or linker report. The final materials
-source and both image hashes are in `evidence/material-image-001/` after the
-package script runs. Physical installation, LCD GRAM screenshots, full 24-scene
-timing, stress and final live scene must be added here before this can leave
-Draft/HOLD.
+The 30-minute `MATERIALSTRESS 1800` completed 10,940 frames with no errors;
+heap integrity passed and free/largest heap were unchanged at 148,472 / 110,580
+bytes. `MATERIALCHECK` and the post-stress `ID SELFTEST MEM MATERIALCHECK`
+capture passed. The full baseline status is in [MATERIALS-001.md](MATERIALS-001.md).
+
+The source and image revisions are preserved in `evidence/material-image-001/`.
+The Draft/HOLD PR remains unmerged. Acid, the 26-scene materials extension,
+portrait framing, and Delta-V world/cockpit work have since received separate
+target builds and physical LCD qualification; detailed receipts follow below.
+The exact-output optimization and 24 FPS plan is
+[OPTIMIZATION-ROADMAP-001.md](OPTIMIZATION-ROADMAP-001.md); a five-hour Astra
+strikeforce prompt is in
+[ASTRA-STRIKEFORCE-PERFORMANCE-BRIEF.md](ASTRA-STRIKEFORCE-PERFORMANCE-BRIEF.md).
+The separate playable tribute scope is
+[DELTAV-FUNCTIONAL-FACSIMILE-001.md](DELTAV-FUNCTIONAL-FACSIMILE-001.md).
+
+## Caustics and prismatic live textures — 2026-12-01
+
+The CyberSand-inspired caustics and prismatic Moire kernels are registered in
+the 26-effect gallery. Caustics reuses the existing 9,882-byte signal/nature
+workspace; prismatic is stateless. Both have native host references, target
+hashes, and matching LCD GRAM readbacks. The physically installed O3 image is
+`evidence/material-caustics-prismatic-candidate-001/firmware-o3.bin`, SHA-256
+`30cdaafd86caca8f97e09d8b046d7d3011926d4121476fc8e2d788dd49aa48b2`, source
+digest `e77ab40b34d178212a552c3dc228adbf2f50a802c160ab2efd0b6baa23128fcb`.
+The full source snapshot, O2/O3 images, serial evidence, exact LCD comparisons,
+and row-4 O3 performance report are retained in that folder. Boot self-test,
+memory, 26-effect hash checks, portrait checks, and heap integrity passed.
+
+The one-versus-two-stream portrait steam A/B is under
+`evidence/material-steam-stream-ab-candidate-001/`. Across 120 measured frames
+per variant at 240×320 with row-4 DMA tiles, one stream reduced raster median
+by 3.91% and full-frame median by 2.31%. The second plume disappears; the
+remaining plume's detailed texture is retained. The two-stream default matches
+its native reference exactly, and the normal default remains unchanged.
+
+The requested plume-free full-screen smoke and steam variants are implemented
+as `DEMO smoke-fullscreen portrait` and `DEMO steam-fullscreen portrait`.
+Their O3 image was physically installed on the same MAC-verified CYD. Each live
+scene ran for 20 seconds; boot/self-test, memory, default material hash, and
+portrait checks passed. Frame-17 LCD GRAM readbacks are preserved in
+`evidence/material-vapour-fullscreen-candidate-001/fullscreen-physical-audition-o3-001/`.
+They show the intended fully populated field: smoke is dark and subdued, steam
+is bright and densely textured. Matched row-4/8/16 O3 cohorts cover all 26
+effects; row-4 has the best median completion time (7.99% faster than row-8,
+9.65% faster than row-16). The 600-second row-4 stress completed 4,067 frames
+with heap integrity intact, followed by passing reboot, self-test, memory,
+material-hash, and portrait checks. Raw timing and stress evidence are retained
+in `evidence/material-vapour-fullscreen-candidate-001/`.
+
+A first frozen-field audition is retained in
+`evidence/material-vapour-no-pan-candidate-001/`. It saves the roughly 116 ms
+field preparation and improved full-frame service time by 38.2% for smoke and
+37.8% for steam, while raster time did not get faster. The owner rejected that
+visual treatment because it read as isolated sparkles without a swirl; its
+timings remain historical and it is not the recommended no-pan rendering.
+
+The corrected fixed-camera swirl is physically qualified in
+`evidence/material-vapour-no-pan-swirl-candidate-002/`. It caches the base
+field, animates a bounded two-axis coordinate warp in place, fades the warp at
+the outer eight pixels, and suppresses soot/glint particles. O3 passed startup,
+memory, all 26 default material hashes, portrait checks, and 3×40-frame timing
+captures on COM28. Median full-frame time is 195,631 µs for smoke and 197,206 µs
+for steam, 34.56% and 35.75% faster than their moving-field variants. Three
+physical steam GRAM snapshots across ticks 17/77/137 changed 93.5% of pixels
+between adjacent samples, confirming broad texture motion. The edge bands seen
+in the first swirl image are removed. COM28 is left live on
+`DEMO steam-fullscreen-no-pan portrait`.
+
+## Delta-V world and cockpit candidate — 2026-12-01
+
+The game world and cockpit are separate full-screen native-resolution scenes.
+`DEMO deltav` shows the world-only trench, `DEMO cockpit` shows the standalone
+cockpit, and `SNAP deltav 17` / `SNAP cockpit 17` capture each independently.
+`PLAY deltav` runs the world with touch-drag steering, tap-to-fire, a brief
+target removal on a successful shot, and collision recoil. `TOUCHCHECK` streams
+normalized touchscreen points for calibration; the target CYD's XPT2046 is
+configured on the separate VSPI pins CS 33, SCLK 25, MOSI 32, MISO 39.
+`FLIGHTFRAMES` collects 3×40 frame samples per scene and separates raster,
+submit/wait, completion interval, and heap observations.
+
+The physical A/B sequence and evidence map are summarized in
+[DELTAV-PHYSICAL-QUALIFICATION-001.md](DELTAV-PHYSICAL-QUALIFICATION-001.md).
+
+The world renderer is allocation-free and direct-to-RGB565 tile based. It has a
+perspective tunnel with four depth-ordered encounter types: a gate, a craft,
+side-wall block, and overhang. It contains no cockpit, text, HUD, reticle,
+scaling, or test-pattern overlay. The cockpit has its own direct renderer and
+is not composited over the route. The Genesis Sonic Special Stage mechanics
+research is recorded in
+[SONIC-GENESIS-SPECIAL-STAGES-RESEARCH-001.md](SONIC-GENESIS-SPECIAL-STAGES-RESEARCH-001.md);
+it remains a separate future scene direction.
+
+The first O3 scene candidate was physically installed on COM28 after MAC
+confirmation (`b8:bb:11:82:b2:24`). Its identity, source digest, firmware MD5,
+self-test, memory report and native LCD screenshots are preserved under
+`evidence/deltav-scenes-qual-o3-001/` and
+`evidence/deltav-scenes-qual-o3-001-screens/`. Both screenshots match the host
+RGB565 references exactly. The frame cohort measured the trench at 4.65 FPS
+and the cockpit at 30.30 FPS. Trench raster computation consumed 88% of its
+pipeline time; the cockpit was transfer limited. Heap free and largest-block
+values were unchanged across the cohort. The original image was read back from
+the board before replacement and is preserved at
+`evidence/deltav-scenes-baseline-o3-001/`.
+
+Optimization history is now physically measured. Exact quotient/remainder
+perspective-ray stepping plus scanline-level encounter culling raised the world
+from 4.65 to 6.53 FPS while preserving the frozen frame and crop outputs. A
+packed 2-bit patch cache and per-row facet-width lookup then raised it to 6.70
+FPS. That O3 image is installed and qualified; the board's previous scanline
+image was read back first and preserved as
+`evidence/deltav-scenes-scanline-o3-qual-001/firmware-readback-001.bin`
+(SHA-256 `a4efe3e5ac49be7d07da2b825c7eea463d58509382cef5ffb7a23c117aae5b2f`).
+
+For the packed-cache O3 image, LCD GRAM matches the host trench and cockpit
+references with 0 differing pixels each. Reproducible 3×40 cohorts measured
+6.70 FPS world (148.09 ms p50 pipeline, 121.76 ms raster, 26.23 ms DMA
+submit/wait) and 29.41 FPS cockpit. Heap integrity passed; in mode 3 the flight
+cohort held free heap at 148,896 bytes and largest block at 110,580 bytes before
+and after, with a 53,412-byte minimum during the cohort. Captures, manifests and
+timings are under `evidence/deltav-scenes-cache-o3-qual-001/`,
+`evidence/deltav-scenes-cache-o3-001-screens/` and
+`evidence/deltav-flight-frames-cache-o3-001/`. Candidate 001's package manifest
+records its qualification.
+
+The latest O3 source adds row-level projected geometry for the gate, craft and
+solid encounters, moving their integer divisions out of the per-pixel loop.
+After confirming the mission MAC and verifying the flash, candidate 002 passed
+ID/provenance, `SELFTEST`, heap checks, and both LCD references with 0 differing
+pixels. Three matched 3×40 cohorts each measured 7.63 FPS for the world
+(130.10 ms p50 pipeline, 103.85 ms raster, 26.16 ms DMA submit/wait) and
+30.30 FPS for the cockpit. The world rate is 13.9% above candidate 001 and 64%
+above the initial world. A monitored 1,800.07-second `DEMO deltav` completed
+without reset; post-run self-test and heap integrity passed. The active image
+has source digest `23139a393e5d3498555f16c7faa27735b8e1162f4425a7a04ed86909ed391660`
+and SHA-256 `bfa652a98b3b51fbb3afe681c2df43248a529717584829dc1c9dc3e39a63c838`.
+Its exact build inputs are archived at
+`evidence/deltav-scenes-target-candidate-002/source-snapshot.zip`; all physical
+receipts, screenshots and frame cohorts are linked in that package manifest.
+The subsequent tile sweep measured 8.33 FPS with 4-row tiles across three
+cohorts, compared with 7.63 at 8 rows and 7.47 at 16. Mode 0 / 4 rows matched
+mode 3 / 4 rows while retaining 3,320 more free bytes; the board is left
+displaying `DEMO deltav` in mode 0 / 4 rows. The row/core measurements are
+summarized in
+`evidence/deltav-flight-frames-rowgeo-o3-rowsweep-summary.md`.
+The ray-step proof remains available at `tools/verify_trench_ray_scanline.py`
+and covers 351,540 full-row and crop cases.
+
+Run `python tools/analyze_flightframes.py <capture-folder>` to reproduce each
+timing table from raw `events.jsonl`. Touch calibration and play feel remain
+open; the display-only world has repeated timing cohorts, a 4/8/16-row sweep,
+and a 30-minute stability run.
 
 ## Oil side mission continuation — 2026-11-30
 

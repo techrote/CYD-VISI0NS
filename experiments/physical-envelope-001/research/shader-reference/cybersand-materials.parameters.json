@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "title": "CYD interpretations of CyberSand material appearances",
-  "classification": "Independent opaque RGB565 procedural scenes; native host frames, not yet physical qualification",
+  "title": "CYD interpretations of 26 CyberSand-inspired material appearances and live textures",
+  "classification": "Independent opaque RGB565 procedural scenes; native references and O2/O3 target builds; physical qualification in progress",
   "target": {
     "width": 320,
     "height": 240,
@@ -25,10 +25,12 @@
     "wires": 3845,
     "signal_family_payload": 9891,
     "nature_family_payload": 9888,
-    "all_family_payload_sum": 92245,
+    "all_family_payload_sum": 102127,
     "active_cache_payload_bytes": 82357,
     "extended_shared_heap_workspace_bytes": 9882,
-    "scope": "The signal and nature families overlay one heap workspace because only one material is selected at a time. Payload totals are source-reported; target linker RAM, current free heap, largest block and allocator health must be read from the actual build/runtime."
+    "scope": "Signal, nature and caustics are mutually exclusive and share one 9,882-byte heap workspace. Prismatic has no persistent field cache. The all-family sum counts the shared workspace users separately; target linker RAM, current free heap, largest block and allocator health must be read from the actual build/runtime.",
+    "caustics_shared_workspace_payload": 9882,
+    "prismatic_persistent_state": 0
   },
   "effects": [
     {
@@ -69,7 +71,7 @@
       "implementation": "src/material_fluids.cpp",
       "grid_spacing_px": 4,
       "model": "Emerald/olive rolling field with lime contour filaments, rising bubbles and sparse fizz.",
-      "frame17_fnv1a_rgb565le": "57068258"
+      "frame17_fnv1a_rgb565le": "1eeac2bd"
     },
     {
       "id": 4,
@@ -105,7 +107,10 @@
       "id": 7,
       "name": "wires",
       "command": "DEMO wires",
-      "donor_flair": [24, 41],
+      "donor_flair": [
+        24,
+        41
+      ],
       "implementation": "src/material_wires.cpp",
       "grid_spacing_px": null,
       "model": "Six bent insulated RGB565 cable strands with round radial shade, parallel jacket filaments, collars and traveling core packets.",
@@ -278,6 +283,28 @@
       "model": "Segmented chitinous arthropod with moving interference colours, bent legs, antennae and eyes.",
       "representative_tick": 293,
       "fnv1a_rgb565le": "75f7b754"
+    },
+    {
+      "id": 24,
+      "name": "caustics",
+      "command": "DEMO caustics",
+      "donor_flair": null,
+      "implementation": "src/material_caustics.cpp",
+      "grid_spacing_px": 4,
+      "model": "Two differently scaled domain-warped scalar fields make coherent cyan/green/violet caustic filaments, broad pools, curved contours and sparse aligned pearls. Reuses the shared 9,882-byte workspace.",
+      "representative_tick": 17,
+      "fnv1a_rgb565le": "2ab09864"
+    },
+    {
+      "id": 25,
+      "name": "prismatic",
+      "command": "DEMO prismatic",
+      "donor_flair": null,
+      "implementation": "src/material_prismatic.cpp",
+      "grid_spacing_px": null,
+      "model": "Three unequal fixed-point carriers cross inside a smooth moving warp; correlated Boolean threshold planes shift channel balance at the crossings. No persistent field state.",
+      "representative_tick": 17,
+      "fnv1a_rgb565le": "3b9b58a3"
     }
   ],
   "gallery": {
@@ -285,8 +312,9 @@
     "seconds_per_effect": 5,
     "native_samples_each": 24,
     "tick_step": 12,
-    "native_manifest": "../../evidence/material-native-002/manifest.csv",
-    "host_contact_sheet": "../../evidence/material-gallery-002/materials-contact.png",
-    "host_previews_are_physical_evidence": false
+    "native_manifest": "../../evidence/material-native-003/manifest.csv",
+    "host_contact_sheet": "../../evidence/material-gallery-003/materials-contact.png",
+    "host_previews_are_physical_evidence": false,
+    "effect_count": 26
   }
 }

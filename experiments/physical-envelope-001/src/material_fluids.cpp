@@ -98,35 +98,60 @@ uint16_t pack565(unsigned r, unsigned g, unsigned b) {
                                ((b * 31U + 127U) / 255U));
 }
 
-uint16_t renderAcid(int x, int y, uint16_t a, uint16_t b, uint32_t tick) {
-  const unsigned line = contour(a, 3, 5600U);
-  const unsigned filament = contour(b, 3, 2400U);
-  unsigned r = 7U + (b >> 12) + (line >> 3);
-  unsigned g = 24U + (a >> 10) + (line * 148U >> 8) + (filament >> 2);
-  unsigned blue = 7U + (b >> 12) + (filament >> 4);
+struct AcidEddy {
+  int centerX;
+  int centerY;
+  int pulse;
+  int radius;
+  unsigned shellWidth;
+};
 
-  // Staggered, slowly rising rings make the toxic pool bubble field legible
-  // over the continuous chemistry underneath it.
-  const int rise = static_cast<int>((tick / 6U) % 32U);
-  const int by = (y + rise) / 32;
-  const int bx = x / 26;
+AcidEddy makeAcidEddy(int bx, int by, int rise, uint32_t tick) {
   const uint32_t seed = hash2(bx + 31, by - 9);
-  const int localX = x - bx * 26;
-  const int localY = (y + rise) - by * 32;
-  const int cx = 4 + static_cast<int>((seed >> 4) % 18U);
-  const int cy = 5 + static_cast<int>((seed >> 12) % 22U);
-  const int dx = localX - cx;
-  const int dy = localY - cy;
-  const int radius = 4 + static_cast<int>((seed >> 21) % 6U);
-  const int d2 = dx * dx + dy * dy;
-  const int r2 = radius * radius;
-  const bool activeBubble = (seed & 7U) < 5U;
-  const unsigned bubble = (activeBubble && d2 >= r2 - radius * 3 && d2 <= r2 + radius * 3) ? 210U : 0U;
-  const unsigned interior = (activeBubble && (seed & 16U) && d2 < r2 / 3) ? 48U : 0U;
-  const unsigned spark = ((hash2(x, y + static_cast<int>(tick / 5U)) & 8191U) == 7U) ? 145U : 0U;
-  g += bubble + interior + spark;
-  r += bubble / 4U + interior / 5U;
-  blue += bubble / 10U + interior / 7U;
+  const unsigned driftX = tri(tick * 31U + (seed >> 8));
+  const unsigned driftY = tri(tick * 23U + (seed >> 17));
+  const int cx = 7 + static_cast<int>((seed >> 4) % 34U) +
+                 static_cast<int>(driftX >> 13) - 4;
+  const int cy = 6 + static_cast<int>((seed >> 12) % 32U) +
+                 static_cast<int>(driftY >> 13) - 4;
+  const int radius = 6 + static_cast<int>((seed >> 21) % 9U) +
+                     static_cast<int>(driftX >> 14);
+  return AcidEddy{bx * 48 + cx, by * 44 + cy - rise,
+                  static_cast<int>(tri(tick * 47U + (seed >> 3)) >> 8) - 128,
+                  radius, static_cast<unsigned>(radius * 18)};
+}
+
+uint16_t renderAcid(int x, int y, uint16_t a, uint16_t b,
+                    const AcidEddy& eddy) {
+  // Broad, moving eddies perturb the two continuous chemistry fields. They
+  // shape the liquid's color and caustics instead of drawing bubble outlines
+  // over a dark background.
+  const int dx = x - eddy.centerX;
+  const int dy = y - eddy.centerY;
+  const int radial = dx * dx + dy * dy - eddy.radius * eddy.radius;
+  const unsigned shell = 255U - smoothRange(
+      static_cast<unsigned>(radial < 0 ? -radial : radial), 0U, eddy.shellWidth);
+  const int warpA = static_cast<int>(shell) * eddy.pulse * 104 / 255;
+  const int warpB = -static_cast<int>(shell) * eddy.pulse * 68 / 255;
+  const uint16_t fieldA = static_cast<uint16_t>(std::min(65535, std::max(0,
+      static_cast<int>(a) + warpA)));
+  const uint16_t fieldB = static_cast<uint16_t>(std::min(65535, std::max(0,
+      static_cast<int>(b) + warpB)));
+
+  const unsigned line = contour(fieldA, 3, 6800U);
+  const unsigned filament = contour(fieldB, 5, 3000U);
+  const unsigned chemistry = (static_cast<unsigned>(fieldA) * 5U +
+                              static_cast<unsigned>(fieldB) * 3U) >> 3;
+  const unsigned activity = chemistry >> 8;
+  const unsigned hot = smoothRange(activity, 176U, 244U);
+  unsigned r = 3U + (fieldB >> 12) + (line >> 4) + (hot * 54U >> 8);
+  unsigned g = 16U + (fieldA >> 9) + (fieldB >> 10) +
+               (line * 74U >> 8) + (filament * 20U >> 8);
+  unsigned blue = 5U + (fieldB >> 12) + (fieldA >> 13) + (filament >> 4);
+  // A soft moving caustic shifts hue and contrast in the liquid itself.
+  r += shell * (64U + (hot >> 1)) >> 10;
+  g += shell * (24U + (activity >> 3)) >> 10;
+  blue += shell * (34U + (filament >> 2)) >> 10;
   return pack565(r, g, blue);
 }
 
@@ -222,6 +247,10 @@ void renderFluidFx(uint16_t* dst, int x0, int y0, int width, int rows,
     const int sy = y0 + y;
     const int gy = sy / kStep;
     const int fy = sy % kStep;
+    const int rise = effect == 0U ? static_cast<int>((tick / 8U) % 44U) : 0;
+    const int acidBy = effect == 0U ? (sy + rise) / 44 : 0;
+    int cachedAcidBx = -1;
+    AcidEddy acidEddy = {};
     for (int x = 0; x < width; ++x) {
       const int sx = x0 + x;
       const int gx = sx / kStep;
@@ -229,7 +258,14 @@ void renderFluidFx(uint16_t* dst, int x0, int y0, int width, int rows,
       const uint16_t a = sample(fieldA, gx, gy, fx, fy);
       const uint16_t b = sample(fieldB, gx, gy, fx, fy);
       uint16_t pixel = 0;
-      if (effect == 0U) pixel = renderAcid(sx, sy, a, b, tick);
+      if (effect == 0U) {
+        const int acidBx = sx / 48;
+        if (acidBx != cachedAcidBx) {
+          acidEddy = makeAcidEddy(acidBx, acidBy, rise, tick);
+          cachedAcidBx = acidBx;
+        }
+        pixel = renderAcid(sx, sy, a, b, acidEddy);
+      }
       else if (effect == 1U) pixel = renderWater(sx, sy, a, b, tick);
       else pixel = renderMercury(sx, sy, a, b, tick);
       dst[static_cast<size_t>(y) * width + x] = pixel;

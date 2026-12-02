@@ -27,6 +27,9 @@
 #endif
 #ifdef VLAB_MATERIALS
 #include "material_dispatch.h"
+#include "material_trench.h"
+#include "material_cockpit.h"
+#include "material_vapour.h"
 #endif
 
 namespace {
@@ -45,6 +48,7 @@ constexpr size_t kTilePixels = static_cast<size_t>(kWidth) * kTileRows;
 class CydDisplay final : public lgfx::LGFX_Device {
     lgfx::Bus_SPI bus_;
     lgfx::Panel_ILI9341_2 panel_;
+    lgfx::Touch_XPT2046 touch_;
 
 public:
     CydDisplay() {
@@ -66,11 +70,31 @@ public:
         panel.invert = true;
         panel.bus_shared = false;
         panel_.config(panel);
+
+        // The CYD's XPT2046 is on the independent VSPI touch header. Keep the
+        // 40 MHz LCD path on SPI2 and poll touch on its own 1 MHz bus.
+        auto touch = touch_.config();
+        touch.x_min = 200;
+        touch.x_max = 3700;
+        touch.y_min = 240;
+        touch.y_max = 3800;
+        touch.bus_shared = false;
+        touch.pin_int = -1;
+        touch.offset_rotation = 0;
+        touch.spi_host = VSPI_HOST;
+        touch.freq = 1000000;
+        touch.pin_sclk = 25;
+        touch.pin_mosi = 32;
+        touch.pin_miso = 39;
+        touch.pin_cs = 33;
+        touch_.config(touch);
+        panel_.setTouch(&touch_);
         setPanel(&panel_);
     }
 };
 
 CydDisplay lcd;
+int g_lcd_rotation = -1;
 uint16_t *g_tiles[2] = {nullptr, nullptr};
 uint8_t g_tile_count = 0;
 vl::Scene g_live_scene = vl::Scene::Plasma;
@@ -93,13 +117,45 @@ uint32_t g_oil_mask_frame = UINT32_MAX;
 bool g_live_flow = false;
 unsigned g_flow_preset = 0;
 int64_t g_flow_start = 0;
+enum class MaterialOrientation { Landscape, Portrait, PortraitFlipped, Gallery };
 #ifdef VLAB_MATERIALS
 bool g_live_material = false;
 bool g_material_gallery = false;
+bool g_material_single_steam = false;
+bool g_material_fullscreen_vapour = false;
+bool g_material_vapour_no_pan = false;
 unsigned g_material_effect = vl::kMaterialFire;
 int64_t g_material_start = 0;
 constexpr uint32_t kMaterialGalleryTicks = 150; // 5 seconds at 30 nominal ticks/s.
+MaterialOrientation g_material_orientation = MaterialOrientation::Landscape;
+enum class StandaloneVisualScene : uint8_t { None, DeltaVWorld, Cockpit };
+StandaloneVisualScene g_live_standalone_scene = StandaloneVisualScene::None;
+int64_t g_standalone_scene_start = 0;
+struct DeltaVPlayState {
+    uint32_t tick = 0;
+    uint32_t progressQ8 = 0;
+    int16_t steeringQ8 = 0;
+    int64_t lastFrameUs = 0;
+    int64_t lastCollisionUs = 0;
+    int64_t shotStartedUs = 0;
+    int64_t targetDisabledUntilUs = 0;
+    int16_t touchPressX = 0;
+    int16_t touchPressY = 0;
+    bool touchWasDown = false;
+    bool touchMoved = false;
+    uint32_t collisions = 0;
+    uint32_t targetsHit = 0;
+} g_deltav_play;
+bool g_live_deltav_play = false;
+bool g_live_touch_check = false;
+void beginDeltaVPlay();
 #endif
+void setDisplayRotation(int rotation) {
+    if (g_lcd_rotation == rotation) return;
+    lcd.waitDMA();
+    lcd.setRotation(rotation);
+    g_lcd_rotation = rotation;
+}
 void renderMaskTileDirect(uint16_t *dst, int y, int rows, uint32_t frame, int layers, bool fast, bool wire) {
     vl::renderFast(dst,0,y,kWidth,rows,vl::Scene::Plasma,nullptr,frame,false);
     const size_t pixels=static_cast<size_t>(kWidth)*rows;
@@ -351,6 +407,7 @@ bool setLiveScene(vl::Scene scene, uint32_t seed = 0x51a7e123U) {
 
 FrameTimes renderFrame(vl::Scene scene, bool pipeline, const vl::DemoState *state,
                        uint32_t frame, uint16_t **buffers) {
+    setDisplayRotation(5);
     pipeline = pipeline && g_tile_count > 1;
     FrameTimes result;
     const int64_t frame_start = esp_timer_get_time();
@@ -835,7 +892,7 @@ void rawScrollCommand(uint8_t command, const uint16_t *values, size_t count) {
 void runHardwareScroll() {
     Serial.println("BEGIN,SCROLL");
     lcd.waitDMA();
-    lcd.setRotation(6);
+    setDisplayRotation(6);
     lcd.fillScreen(0x0000);
     const int width = lcd.width();
     const int height = lcd.height();
@@ -869,7 +926,7 @@ void runHardwareScroll() {
     rawScrollCommand(0x37, zero, 1);
     const uint16_t clear_def[] = {0, static_cast<uint16_t>(height), 0};
     rawScrollCommand(0x33, clear_def, 3);
-    lcd.setRotation(5);
+    setDisplayRotation(5);
     lcd.fillScreen(0x0000);
     Serial.println("END,SCROLL");
 }
@@ -1707,25 +1764,80 @@ struct MaterialFrameTimes {
     uint32_t prepare_us=0, render_us=0, wait_us=0, total_us=0;
 };
 
-MaterialFrameTimes renderMaterialFrame(unsigned effect, uint32_t tick) {
+struct MaterialView {
+    vl::MaterialViewport viewport;
+    int rotation;
+    const char* orientation;
+    bool valid;
+};
+
+MaterialView selectMaterialView(unsigned effect, MaterialOrientation requested) {
+    const bool supported = vl::materialFxSupportsPortrait(effect);
+    if (requested == MaterialOrientation::Gallery && supported) {
+        return {vl::materialPortraitViewport(), 0, "portrait", true};
+    }
+    if (requested == MaterialOrientation::Portrait && supported) {
+        return {vl::materialPortraitViewport(), 0, "portrait", true};
+    }
+    if (requested == MaterialOrientation::PortraitFlipped && supported) {
+        return {vl::materialPortraitViewport(), 2, "portrait-flipped", true};
+    }
+    if (requested == MaterialOrientation::Landscape ||
+        (requested == MaterialOrientation::Gallery && !supported)) {
+        return {vl::materialLandscapeViewport(), 5, "landscape", true};
+    }
+    return {vl::materialLandscapeViewport(), 5, "landscape", false};
+}
+
+MaterialFrameTimes renderMaterialFrame(unsigned effect, uint32_t tick,
+                                       MaterialOrientation orientation = MaterialOrientation::Landscape,
+                                       bool singleSteamPortrait = false,
+                                       bool fullScreenVapourPortrait = false,
+                                       bool noPanVapourPortrait = false) {
+    MaterialView view = selectMaterialView(effect, orientation);
+    if (!view.valid) view = selectMaterialView(effect, MaterialOrientation::Landscape);
+    const int width = view.viewport.width;
+    const int height = view.viewport.height;
     MaterialFrameTimes out;
     const int64_t begin=esp_timer_get_time();
     int64_t mark=begin;
-    vl::prepareMaterialFx(tick,effect);
-    out.prepare_us=static_cast<uint32_t>(esp_timer_get_time()-mark);
+    if(view.viewport.width==vl::kMaterialLandscapeWidth) {
+        vl::prepareMaterialFx(tick,effect);
+        out.prepare_us=static_cast<uint32_t>(esp_timer_get_time()-mark);
+    } else if(effect==vl::kMaterialSmoke || effect==vl::kMaterialSteam) {
+        const unsigned vapourEffect=effect==vl::kMaterialSmoke ? 0U : 1U;
+        vl::prepareVapourFxPortrait(noPanVapourPortrait ? 0U : tick,vapourEffect);
+        out.prepare_us=static_cast<uint32_t>(esp_timer_get_time()-mark);
+    }
+    setDisplayRotation(view.rotation);
     lcd.startWrite();
     bool pending=false;
-    for(int y=0;y<kHeight;y+=g_rows) {
+    for(int y=0;y<height;y+=g_rows) {
+        const int rows = std::min(g_rows, height - y);
         uint16_t *tile=g_tiles[(y/g_rows)&1];
         mark=esp_timer_get_time();
-        vl::renderMaterialFx(tile,0,y,kWidth,g_rows,tick,effect);
+        if(fullScreenVapourPortrait && noPanVapourPortrait &&
+           view.viewport.width==vl::kMaterialPortraitWidth &&
+           (effect==vl::kMaterialSmoke || effect==vl::kMaterialSteam)) {
+            vl::renderVapourFxPortraitFullscreenNoPan(tile,0,y,width,rows,tick,
+                effect==vl::kMaterialSmoke ? 0U : 1U);
+        } else if(fullScreenVapourPortrait && view.viewport.width==vl::kMaterialPortraitWidth &&
+           (effect==vl::kMaterialSmoke || effect==vl::kMaterialSteam)) {
+            vl::renderVapourFxPortraitFullscreen(tile,0,y,width,rows,tick,
+                effect==vl::kMaterialSmoke ? 0U : 1U);
+        } else if(singleSteamPortrait && effect==vl::kMaterialSteam &&
+           view.viewport.width==vl::kMaterialPortraitWidth) {
+            vl::renderSteamPortraitSingleStream(tile,0,y,width,rows,tick);
+        } else {
+            vl::renderMaterialFxViewport(tile,0,y,width,rows,tick,effect,view.viewport);
+        }
         out.render_us+=static_cast<uint32_t>(esp_timer_get_time()-mark);
         if(pending) {
             mark=esp_timer_get_time(); lcd.waitDMA();
             out.wait_us+=static_cast<uint32_t>(esp_timer_get_time()-mark);
         }
         mark=esp_timer_get_time();
-        lcd.pushImageDMA(0,y,kWidth,g_rows,tile);
+        lcd.pushImageDMA(0,y,width,rows,tile);
         out.wait_us+=static_cast<uint32_t>(esp_timer_get_time()-mark);
         pending=true;
     }
@@ -1738,6 +1850,121 @@ MaterialFrameTimes renderMaterialFrame(unsigned effect, uint32_t tick) {
     return out;
 }
 
+MaterialFrameTimes renderStandaloneVisualScene(StandaloneVisualScene scene,
+                                               uint32_t tick,
+                                               int16_t steeringQ8,
+                                               uint32_t progressQ8,
+                                               uint8_t hiddenEncounterMask,
+                                               uint32_t shotAgeTicks) {
+    MaterialFrameTimes out;
+    if (scene == StandaloneVisualScene::None || !g_tiles[0] || !g_tiles[1]) return out;
+    const int64_t begin = esp_timer_get_time();
+    setDisplayRotation(5);
+    lcd.startWrite();
+    bool pending = false;
+    for (int y = 0; y < kHeight; y += g_rows) {
+        const int rows = std::min(g_rows, kHeight - y);
+        uint16_t *tile = g_tiles[(y / g_rows) & 1];
+        const int64_t renderStart = esp_timer_get_time();
+        if (scene == StandaloneVisualScene::DeltaVWorld) {
+            vl::TrenchFlightPose pose{};
+            pose.steeringQ8 = steeringQ8;
+            pose.progressQ8 = progressQ8;
+            vl::renderTrenchFlight(tile, 0, y, kWidth, rows, tick, pose,
+                                   hiddenEncounterMask);
+            if (shotAgeTicks < 8U) {
+                const int headY = 224 - static_cast<int>(shotAgeTicks) * 15;
+                const uint16_t head = 0xffc0u;
+                const uint16_t trail = 0xfd20u;
+                for (int beamY = headY + 1; beamY <= headY + 6; ++beamY) {
+                    if (beamY < y || beamY >= y + rows) continue;
+                    const int beamX = 159 + (224 - beamY) / 28;
+                    if (beamX >= 0 && beamX < kWidth) {
+                        tile[(beamY - y) * kWidth + beamX] = trail;
+                    }
+                }
+                if (headY >= y && headY < y + rows) {
+                    const int center = 160 + (224 - headY) / 28;
+                    for (int dx = -1; dx <= 1; ++dx) {
+                        if (center + dx >= 0 && center + dx < kWidth)
+                            tile[(headY - y) * kWidth + center + dx] = head;
+                    }
+                }
+            }
+        } else {
+            vl::renderCockpitScene(tile, 0, y, kWidth, rows, tick);
+        }
+        out.render_us += static_cast<uint32_t>(esp_timer_get_time() - renderStart);
+        if (pending) {
+            const int64_t waitStart = esp_timer_get_time();
+            lcd.waitDMA();
+            out.wait_us += static_cast<uint32_t>(esp_timer_get_time() - waitStart);
+        }
+        const int64_t submitStart = esp_timer_get_time();
+        lcd.pushImageDMA(0, y, kWidth, rows, tile);
+        out.wait_us += static_cast<uint32_t>(esp_timer_get_time() - submitStart);
+        pending = true;
+    }
+    if (pending) {
+        const int64_t waitStart = esp_timer_get_time();
+        lcd.waitDMA();
+        out.wait_us += static_cast<uint32_t>(esp_timer_get_time() - waitStart);
+    }
+    lcd.endWrite();
+    out.total_us = static_cast<uint32_t>(esp_timer_get_time() - begin);
+    return out;
+}
+
+void runFlightFrames() {
+    Serial.println("BEGIN,FLIGHTFRAMES");
+    Serial.printf("FLIGHT_CONTEXT,width=320,height=240,rows=%d,mode=%d,scenes=deltav|cockpit,samples=%d,repetitions=%d,warmups=3,timing=total|raster|submit_wait|completion_interval,interval_includes_yield=1,output=native_rgb565,pipeline=pingpong,worker=0\n",
+                  g_rows, g_mode, kFrameSamples, kKernelReps);
+    uint32_t total[kFrameSamples], raster[kFrameSamples], wait[kFrameSamples],
+             interval[kFrameSamples];
+    const StandaloneVisualScene scenes[] = {StandaloneVisualScene::DeltaVWorld,
+                                             StandaloneVisualScene::Cockpit};
+    const char* const names[] = {"deltav", "cockpit"};
+    const uint32_t freeBefore = heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    const uint32_t largestBefore = heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    for (size_t scene = 0; scene < 2; ++scene) {
+        for (int rep = 0; rep < kKernelReps; ++rep) {
+            for (int warm = 0; warm < 3; ++warm) {
+                const uint32_t tick = static_cast<uint32_t>(warm + rep * 43);
+                renderStandaloneVisualScene(scenes[scene], tick, 0, tick << 8,
+                                            0, UINT32_MAX);
+            }
+            int64_t previous = esp_timer_get_time();
+            delay(1);
+            for (int i = 0; i < kFrameSamples; ++i) {
+                const uint32_t tick = static_cast<uint32_t>(17 + i + rep * 43);
+                const MaterialFrameTimes timing = renderStandaloneVisualScene(
+                    scenes[scene], tick, 0, tick << 8, 0, UINT32_MAX);
+                const int64_t now = esp_timer_get_time();
+                interval[i] = static_cast<uint32_t>(now - previous);
+                previous = now;
+                total[i] = timing.total_us;
+                raster[i] = timing.render_us;
+                wait[i] = timing.wait_us;
+                delay(1);
+            }
+            printRaw("DVT", names[scene], 0, 0, rep, total, kFrameSamples);
+            printRaw("DVR", names[scene], 0, 0, rep, raster, kFrameSamples);
+            printRaw("DVW", names[scene], 0, 0, rep, wait, kFrameSamples);
+            printRaw("DVI", names[scene], 0, 0, rep, interval, kFrameSamples);
+        }
+    }
+    const uint32_t freeAfter = heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    const uint32_t largestAfter = heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    Serial.printf("FLIGHT_HEAP,integrity=%u,free_before=%lu,free_after=%lu,largest_before=%lu,largest_after=%lu,min_free=%lu\n",
+                  heap_caps_check_integrity_all(true),
+                  static_cast<unsigned long>(freeBefore),
+                  static_cast<unsigned long>(freeAfter),
+                  static_cast<unsigned long>(largestBefore),
+                  static_cast<unsigned long>(largestAfter),
+                  static_cast<unsigned long>(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT)));
+    Serial.println("END,FLIGHTFRAMES");
+}
+
 uint32_t hashMaterialFrame(unsigned effect, uint32_t tick) {
     uint32_t hash=2166136261U;
     vl::prepareMaterialFx(tick,effect);
@@ -1747,6 +1974,26 @@ uint32_t hashMaterialFrame(unsigned effect, uint32_t tick) {
             const uint16_t p=g_tiles[0][i];
             hash=(hash^static_cast<uint8_t>(p))*16777619U;
             hash=(hash^static_cast<uint8_t>(p>>8))*16777619U;
+        }
+    }
+    return hash;
+}
+
+uint32_t hashMaterialFrameView(unsigned effect, uint32_t tick,
+                               MaterialOrientation orientation) {
+    MaterialView view=selectMaterialView(effect,orientation);
+    if(!view.valid) return 0;
+    const int width=view.viewport.width;
+    const int height=view.viewport.height;
+    uint32_t hash=2166136261U;
+    if(width==vl::kMaterialLandscapeWidth) vl::prepareMaterialFx(tick,effect);
+    for(int y=0;y<height;y+=g_rows) {
+        const int rows=std::min(g_rows,height-y);
+        vl::renderMaterialFxViewport(g_tiles[0],0,y,width,rows,tick,effect,view.viewport);
+        for(int i=0;i<width*rows;++i) {
+            const uint16_t pixel=g_tiles[0][i];
+            hash=(hash^static_cast<uint8_t>(pixel))*16777619U;
+            hash=(hash^static_cast<uint8_t>(pixel>>8))*16777619U;
         }
     }
     return hash;
@@ -1773,6 +2020,30 @@ void runMaterialCheck() {
                   static_cast<unsigned long>(vl::materialFxTotalStateBytes()),
                   static_cast<unsigned long>(vl::materialFxWorkspaceBytes()),heap_ok);
     Serial.println("END,MATERIALCHECK");
+}
+
+void runMaterialPortraitCheck() {
+    Serial.println("BEGIN,MATERIALPORTRAITCHECK");
+    Serial.printf("MATERIAL_PORTRAIT_CONTEXT,width=240,height=320,rows=%d,format=rgb565,output=direct,scenes=fire|smoke|steam,rotations=0|2,geometry=native_portrait\n",g_rows);
+    bool okay=true;
+    const unsigned effects[]={vl::kMaterialFire,vl::kMaterialSmoke,vl::kMaterialSteam};
+    for(unsigned effect:effects) {
+        const uint32_t first=hashMaterialFrameView(effect,17,MaterialOrientation::Portrait);
+        const uint32_t replay=hashMaterialFrameView(effect,17,MaterialOrientation::Portrait);
+        const uint32_t next=hashMaterialFrameView(effect,18,MaterialOrientation::Portrait);
+        const uint32_t flipped=hashMaterialFrameView(effect,17,MaterialOrientation::PortraitFlipped);
+        const bool stable=first==replay && first==flipped;
+        const bool animated=first!=next;
+        okay &= stable && animated && first!=0;
+        Serial.printf("MATERIAL_PORTRAIT_HASH,%s,width=240,height=320,tick=17,rotation0=%08lx,rotation2=%08lx,replay=%08lx,next=%08lx,stable=%u,animated=%u\n",
+                      vl::materialFxName(effect),static_cast<unsigned long>(first),
+                      static_cast<unsigned long>(flipped),static_cast<unsigned long>(replay),
+                      static_cast<unsigned long>(next),stable,animated);
+    }
+    const bool heap_ok=heap_caps_check_integrity_all(true);
+    Serial.printf("MATERIALPORTRAITCHECK_RESULT,%s,scenes=3,heap_ok=%u\n",
+                  okay&&heap_ok?"PASS":"FAIL",heap_ok);
+    Serial.println("END,MATERIALPORTRAITCHECK");
 }
 
 void runMaterialFrames() {
@@ -1813,6 +2084,123 @@ void runMaterialFrames() {
                   static_cast<unsigned long>(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
                   static_cast<unsigned long>(free_before),static_cast<unsigned long>(largest_before));
     Serial.println("END,MATERIALFRAMES");
+}
+
+void runSteamPortraitAB() {
+    Serial.println("BEGIN,STEAMAB");
+    Serial.printf("STEAMAB_CONTEXT,width=240,height=320,rows=%d,mode=%d,samples=%d,repetitions=%d,warmups=3,timing=prepare|raster|submit_wait|full_frame|completion_interval,output=native_rgb565,layout=native_portrait,variants=one_stream|two_streams,order=alternating\n",
+                  g_rows,g_mode,kFrameSamples,kKernelReps);
+    uint32_t oneTotal[kFrameSamples],onePrep[kFrameSamples],oneRaster[kFrameSamples];
+    uint32_t oneWait[kFrameSamples],oneInterval[kFrameSamples];
+    uint32_t twoTotal[kFrameSamples],twoPrep[kFrameSamples],twoRaster[kFrameSamples];
+    uint32_t twoWait[kFrameSamples],twoInterval[kFrameSamples];
+    int64_t previous=0;
+    for(int rep=0;rep<kKernelReps;++rep) {
+        for(int warm=0;warm<3;++warm) {
+            const uint32_t tick=static_cast<uint32_t>(warm+rep*43);
+            const bool oneFirst=((warm+rep)&1)==0;
+            if(oneFirst) {
+                renderMaterialFrame(vl::kMaterialSteam,tick,MaterialOrientation::Portrait,true);
+                renderMaterialFrame(vl::kMaterialSteam,tick+10000U,MaterialOrientation::Portrait,false);
+            } else {
+                renderMaterialFrame(vl::kMaterialSteam,tick+10000U,MaterialOrientation::Portrait,false);
+                renderMaterialFrame(vl::kMaterialSteam,tick,MaterialOrientation::Portrait,true);
+            }
+        }
+        previous=esp_timer_get_time();
+        delay(1);
+        for(int i=0;i<kFrameSamples;++i) {
+            const uint32_t tick=static_cast<uint32_t>(17+i+rep*43);
+            const bool oneFirst=((i+rep)&1)==0;
+            auto measure=[&](bool single,uint32_t* total,uint32_t* prep,
+                             uint32_t* raster,uint32_t* wait,uint32_t* interval) {
+                const MaterialFrameTimes times=renderMaterialFrame(
+                    vl::kMaterialSteam,
+                    tick+(single?0U:10000U),
+                    MaterialOrientation::Portrait,single);
+                const int64_t now=esp_timer_get_time();
+                total[i]=times.total_us;
+                prep[i]=times.prepare_us;
+                raster[i]=times.render_us;
+                wait[i]=times.wait_us;
+                interval[i]=static_cast<uint32_t>(now-previous);
+                previous=now;
+                delay(1);
+            };
+            if(oneFirst) {
+                measure(true,oneTotal,onePrep,oneRaster,oneWait,oneInterval);
+                measure(false,twoTotal,twoPrep,twoRaster,twoWait,twoInterval);
+            } else {
+                measure(false,twoTotal,twoPrep,twoRaster,twoWait,twoInterval);
+                measure(true,oneTotal,onePrep,oneRaster,oneWait,oneInterval);
+            }
+        }
+        printRaw("S1T","steam-one",0,0,rep,oneTotal,kFrameSamples);
+        printRaw("S1P","steam-one",0,0,rep,onePrep,kFrameSamples);
+        printRaw("S1R","steam-one",0,0,rep,oneRaster,kFrameSamples);
+        printRaw("S1W","steam-one",0,0,rep,oneWait,kFrameSamples);
+        printRaw("S1I","steam-one",0,0,rep,oneInterval,kFrameSamples);
+        printRaw("S2T","steam-two",0,0,rep,twoTotal,kFrameSamples);
+        printRaw("S2P","steam-two",0,0,rep,twoPrep,kFrameSamples);
+        printRaw("S2R","steam-two",0,0,rep,twoRaster,kFrameSamples);
+        printRaw("S2W","steam-two",0,0,rep,twoWait,kFrameSamples);
+        printRaw("S2I","steam-two",0,0,rep,twoInterval,kFrameSamples);
+    }
+    Serial.printf("STEAMAB_HEAP,integrity=%u,free=%lu,largest=%lu,min_free=%lu\n",
+                  heap_caps_check_integrity_all(true),
+                  static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+                  static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+                  static_cast<unsigned long>(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)));
+    Serial.println("END,STEAMAB");
+}
+
+void runVapourPanAB() {
+    Serial.println("BEGIN,VAPOURPAN");
+    Serial.printf("VAPOURPAN_CONTEXT,width=240,height=320,rows=%d,mode=%d,samples=%d,repetitions=%d,warmups=3,timing=prepare|raster|submit_wait|full_frame|completion_interval,output=native_rgb565,layout=native_portrait,scenes=smoke|steam,variants=pan|fixed,order=alternating_per_repetition\n",
+                  g_rows,g_mode,kFrameSamples,kKernelReps);
+    const unsigned effects[2]={vl::kMaterialSmoke,vl::kMaterialSteam};
+    const char* names[2]={"smoke","steam"};
+    struct Sample { uint32_t prepare,raster,wait,total,interval; };
+    Sample samples[kFrameSamples];
+    for(unsigned scene=0;scene<2;++scene) {
+        for(int rep=0;rep<kKernelReps;++rep) {
+            for(int pass=0;pass<2;++pass) {
+                const bool fixed=((rep&1)==0) ? (pass==1) : (pass==0);
+                const char* variant=fixed ? "fixed" : "pan";
+                for(int warm=0;warm<3;++warm) {
+                    const uint32_t tick=static_cast<uint32_t>(warm+rep*43+(fixed?10000U:0U));
+                    renderMaterialFrame(effects[scene],tick,MaterialOrientation::Portrait,
+                                        false,true,fixed);
+                }
+                delay(1);
+                int64_t previous=esp_timer_get_time();
+                for(int i=0;i<kFrameSamples;++i) {
+                    const uint32_t tick=static_cast<uint32_t>(17+i+rep*43+(fixed?10000U:0U));
+                    const MaterialFrameTimes t=renderMaterialFrame(
+                        effects[scene],tick,MaterialOrientation::Portrait,false,true,fixed);
+                    const int64_t now=esp_timer_get_time();
+                    samples[i]={t.prepare_us,t.render_us,t.wait_us,t.total_us,
+                                static_cast<uint32_t>(now-previous)};
+                    previous=now;
+                    delay(1);
+                }
+                for(int i=0;i<kFrameSamples;++i) {
+                    Serial.printf("VAPOURPAN_SAMPLE,scene=%s,variant=%s,rep=%d,sample=%d,prepare_us=%lu,raster_us=%lu,submit_wait_us=%lu,full_frame_us=%lu,completion_interval_us=%lu\n",
+                        names[scene],variant,rep,i,static_cast<unsigned long>(samples[i].prepare),
+                        static_cast<unsigned long>(samples[i].raster),
+                        static_cast<unsigned long>(samples[i].wait),
+                        static_cast<unsigned long>(samples[i].total),
+                        static_cast<unsigned long>(samples[i].interval));
+                }
+            }
+        }
+    }
+    Serial.printf("VAPOURPAN_HEAP,integrity=%u,free=%lu,largest=%lu,min_free=%lu\n",
+                  heap_caps_check_integrity_all(true),
+                  static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+                  static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+                  static_cast<unsigned long>(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)));
+    Serial.println("END,VAPOURPAN");
 }
 
 void runMaterialStress(uint32_t seconds) {
@@ -1862,20 +2250,47 @@ void runSnapshot(char *args) {
     while(*args==' ' || *args=='\t') ++args;
     char *name=args;
     while(*args && *args!=' ' && *args!='\t') ++args;
+    if(*args) *args++='\0';
     uint32_t frame=17;
-    if(*args) {
-        *args++='\0'; while(*args==' ' || *args=='\t') ++args;
-        if(*args) {
-            if(*args<'0' || *args>'9') { Serial.println("ERROR,SNAP,frame_uint32_required"); return; }
-            char *end=nullptr; const unsigned long long value=strtoull(args,&end,10);
-            while(*end==' ' || *end=='\t') ++end;
+    bool frame_given=false, orientation_given=false;
+    MaterialOrientation orientation=MaterialOrientation::Landscape;
+    while(*args) {
+        while(*args==' ' || *args=='\t') ++args;
+        if(!*args) break;
+        char *token=args;
+        while(*args && *args!=' ' && *args!='\t') ++args;
+        if(*args) *args++='\0';
+        if(strcasecmp(token,"landscape")==0 || strcasecmp(token,"portrait")==0 ||
+           strcasecmp(token,"portrait-flipped")==0) {
+            if(orientation_given) { Serial.println("ERROR,SNAP,one_orientation_allowed"); return; }
+            orientation_given=true;
+            if(strcasecmp(token,"portrait")==0) orientation=MaterialOrientation::Portrait;
+            else if(strcasecmp(token,"portrait-flipped")==0) orientation=MaterialOrientation::PortraitFlipped;
+            else orientation=MaterialOrientation::Landscape;
+        } else {
+            if(frame_given || *token<'0' || *token>'9') { Serial.println("ERROR,SNAP,frame_or_orientation_required"); return; }
+            char *end=nullptr; const unsigned long long value=strtoull(token,&end,10);
             if(*end || value>UINT32_MAX) { Serial.println("ERROR,SNAP,frame_uint32_required"); return; }
-            frame=static_cast<uint32_t>(value);
+            frame=static_cast<uint32_t>(value); frame_given=true;
         }
     }
     int scene=-1,layers=0,flow=-1; bool oil=false;
 #ifdef VLAB_MATERIALS
-    const int material=vl::parseMaterialFx(name);
+    const bool singleSteam=strcasecmp(name,"steam-single")==0;
+    const bool fullScreenSmoke=strcasecmp(name,"smoke-fullscreen")==0;
+    const bool fullScreenSteam=strcasecmp(name,"steam-fullscreen")==0;
+    const bool fullScreenSmokeNoPan=strcasecmp(name,"smoke-fullscreen-no-pan")==0 ||
+                                    strcasecmp(name,"smoke-fullscreen-static")==0;
+    const bool fullScreenSteamNoPan=strcasecmp(name,"steam-fullscreen-no-pan")==0 ||
+                                    strcasecmp(name,"steam-fullscreen-static")==0;
+    const bool noPanVapour=fullScreenSmokeNoPan || fullScreenSteamNoPan;
+    const bool fullScreenVapour=fullScreenSmoke || fullScreenSteam || noPanVapour;
+    const int material=singleSteam || fullScreenSteam || fullScreenSteamNoPan ? vl::kMaterialSteam :
+                       fullScreenSmoke || fullScreenSmokeNoPan ? vl::kMaterialSmoke :
+                       vl::parseMaterialFx(name);
+    const bool deltavWorld = strcasecmp(name, "deltav") == 0 ||
+                             strcasecmp(name, "trench") == 0;
+    const bool cockpitScene = strcasecmp(name, "cockpit") == 0;
 #endif
     for(int i=0;i<vl::kCompositeSceneCount;++i)
         if(strcmp(name,vl::compositeName(static_cast<vl::CompositeScene>(i)))==0) scene=i;
@@ -1889,9 +2304,34 @@ void runSnapshot(char *args) {
 #endif
     if(scene<0 && !layers && !oil && flow<0
 #ifdef VLAB_MATERIALS
-       && material<0
+       && material<0 && !deltavWorld && !cockpitScene
 #endif
        ) { Serial.println("ERROR,SNAP,unknown_effect"); return; }
+    int snapshotWidth=kWidth, snapshotHeight=kHeight, snapshotRotation=5;
+    const char* snapshotOrientation="landscape";
+#ifdef VLAB_MATERIALS
+    if(material>=0) {
+        const MaterialView view=selectMaterialView(static_cast<unsigned>(material),orientation);
+        if(!view.valid) { Serial.println("ERROR,SNAP,portrait_supported_for_fire_smoke_steam"); return; }
+        if((singleSteam || fullScreenVapour) && orientation!=MaterialOrientation::Portrait &&
+           orientation!=MaterialOrientation::PortraitFlipped) {
+            Serial.println("ERROR,SNAP,vapour_variant_requires_portrait"); return;
+        }
+        snapshotWidth=view.viewport.width; snapshotHeight=view.viewport.height;
+        snapshotRotation=view.rotation; snapshotOrientation=view.orientation;
+    } else if(orientation_given && orientation!=MaterialOrientation::Landscape) {
+        Serial.println("ERROR,SNAP,orientation_only_supported_for_materials"); return;
+    }
+    if ((deltavWorld || cockpitScene) && orientation_given &&
+        orientation != MaterialOrientation::Landscape) {
+        Serial.println("ERROR,SNAP,orientation_only_supported_for_materials"); return;
+    }
+#else
+    if(orientation_given && orientation!=MaterialOrientation::Landscape) {
+        Serial.println("ERROR,SNAP,orientation_only_supported_for_materials"); return;
+    }
+#endif
+    setDisplayRotation(snapshotRotation);
     if(layers && !allocateMaskPlanes(layers)) return;
 #ifdef VLAB_OILSLICK
     if(oil && !ensureOilPlanes(4)) return;
@@ -1908,35 +2348,44 @@ void runSnapshot(char *args) {
     else
 #endif
 #ifdef VLAB_MATERIALS
-    if(material>=0) renderMaterialFrame(static_cast<unsigned>(material),frame);
+    if (deltavWorld) renderStandaloneVisualScene(StandaloneVisualScene::DeltaVWorld,
+                                                frame, 0, frame << 8, 0, UINT32_MAX);
+    else if (cockpitScene) renderStandaloneVisualScene(StandaloneVisualScene::Cockpit,
+                                                       frame, 0, 0, 0, UINT32_MAX);
+    else if(material>=0) renderMaterialFrame(static_cast<unsigned>(material),frame,orientation,
+                                              singleSteam,fullScreenVapour,noPanVapour);
     else
 #endif
     if(layers) renderMaskFrame(layers,true,true,frame);
     else if(scene>=0 && scene<vl::kCompositeSceneCount) renderCompositeFrame(static_cast<vl::CompositeScene>(scene),2,true,frame);
     else { releaseMaskPlanes(); Serial.println("ERROR,SNAP,invalid_scene"); return; }
     lcd.waitDMA();
-    Serial.printf("BEGIN,SNAP,scene=%s,frame=%lu,width=320,height=240,format=rgb565,source=lcd-gram\n",name,static_cast<unsigned long>(frame));
+    Serial.printf("BEGIN,SNAP,scene=%s,frame=%lu,width=%d,height=%d,orientation=%s,rotation=%d,format=rgb565,source=lcd-gram\n",
+                  name,static_cast<unsigned long>(frame),snapshotWidth,snapshotHeight,
+                  snapshotOrientation,snapshotRotation);
     uint32_t hash=2166136261U; bool consistent=true;
     const char hex[]="0123456789abcdef";
     // No framebuffer: one existing DMA row and a bounded 1281-byte serial line.
     char row[1281];
-    for(int y=0;y<kHeight;++y) {
-        lcd.readRect(0,y,kWidth,1,g_tiles[0]);
+    for(int y=0;y<snapshotHeight;++y) {
+        lcd.readRect(0,y,snapshotWidth,1,g_tiles[0]);
         // Verify the typed native RGB565 read path against readPixel at four corners.
-        if(y==0 || y==kHeight-1) {
+        if(y==0 || y==snapshotHeight-1) {
             consistent &= g_tiles[0][0]==lcd.readPixel(0,y);
-            consistent &= g_tiles[0][kWidth-1]==lcd.readPixel(kWidth-1,y);
+            consistent &= g_tiles[0][snapshotWidth-1]==lcd.readPixel(snapshotWidth-1,y);
         }
-        for(int x=0;x<kWidth;++x) {
+        for(int x=0;x<snapshotWidth;++x) {
             const uint16_t pixel=g_tiles[0][x];
             hash=(hash ^ static_cast<uint8_t>(pixel))*16777619U;
             hash=(hash ^ static_cast<uint8_t>(pixel>>8))*16777619U;
             for(int nibble=0;nibble<4;++nibble) row[x*4+nibble]=hex[(pixel>>(12-4*nibble))&15];
         }
-        row[1280]='\0'; Serial.printf("LCDROW,%d,%s\n",y,row); delay(1);
+        row[snapshotWidth*4]='\0'; Serial.printf("LCDROW,%d,%s\n",y,row); delay(1);
     }
     releaseMaskPlanes();
-    Serial.printf("SNAP_RESULT,%s,rows=240,pixels=76800,fnv32=%08lx\n",consistent ? "PASS" : "FAIL",static_cast<unsigned long>(hash));
+    Serial.printf("SNAP_RESULT,%s,rows=%d,pixels=%lu,fnv32=%08lx\n",consistent ? "PASS" : "FAIL",
+                  snapshotHeight,static_cast<unsigned long>(snapshotWidth*snapshotHeight),
+                  static_cast<unsigned long>(hash));
     Serial.println("END,SNAP");
 }
 
@@ -1950,7 +2399,9 @@ void printHelp() {
     Serial.println("OILFLOW,FLOWCHECK,FLOWFRAMES,DEMO oil2|oil3|oil4,SNAP oil2|oil3|oil4 [frame]");
 #endif
 #ifdef VLAB_MATERIALS
-    Serial.println("MATERIALS,MATERIALCHECK,MATERIALFRAMES,MATERIALSTRESS seconds,DEMO <material>|materials,SNAP <material> [tick]");
+    Serial.println("MATERIALS,MATERIALCHECK,MATERIALPORTRAITCHECK,MATERIALFRAMES,MATERIALSTRESS seconds,DEMO <material> [landscape|portrait|portrait-flipped]|materials,SNAP <material> [tick] [orientation]");
+    Serial.println("STEAMAB,portrait steam streams; VAPOURPAN,fullscreen moving-vs-fixed smoke/steam; DEMO smoke-fullscreen[-no-pan]|steam-fullscreen[-no-pan] portrait");
+    Serial.println("FLIGHT,DEMO deltav|cockpit,SNAP deltav|cockpit [tick],PLAY deltav,TOUCHCHECK,FLIGHTFRAMES (drag steers; a tap fires)");
 #endif
     Serial.println("SNAPSHOT,SNAP composite-name|mask-1|mask-2|mask-4|mask-8|oil [frame_uint32]");
 }
@@ -1963,11 +2414,15 @@ void handleCommand(char *line) {
         g_live_oil = false;
         g_live_flow = false;
 #ifdef VLAB_MATERIALS
-        g_live_material=false; g_material_gallery=false;
+        g_live_material=false; g_material_gallery=false; g_material_single_steam=false;
+        g_material_fullscreen_vapour=false; g_material_vapour_no_pan=false;
+        g_live_standalone_scene=StandaloneVisualScene::None;
+        g_live_deltav_play=false; g_live_touch_check=false;
 #endif
         releaseMaskPlanes(); g_oil_mask_frame=UINT32_MAX;
         vl::releaseDemoState(&g_live_state);
         g_live_state_ready = false;
+        setDisplayRotation(5);
         Serial.println("OK,STOP,idle");
         return;
     }
@@ -1977,15 +2432,21 @@ void handleCommand(char *line) {
     g_live_oil = false;
     g_live_flow = false;
 #ifdef VLAB_MATERIALS
-    g_live_material=false; g_material_gallery=false;
+    g_live_material=false; g_material_gallery=false; g_material_single_steam=false;
+    g_material_fullscreen_vapour=false; g_material_vapour_no_pan=false;
+    g_live_standalone_scene=StandaloneVisualScene::None;
+    g_live_deltav_play=false; g_live_touch_check=false;
 #endif
+    setDisplayRotation(5);
     vl::releaseDemoState(&g_live_state);
     g_live_state_ready = false;
     if(g_tile_count<2 && (strcasecmp(line,"SELFTEST")==0 || strcasecmp(line,"VERIFY")==0 ||
         strcasecmp(line,"OPT")==0 || strcasecmp(line,"SCENES")==0 || strncasecmp(line,"COMP",4)==0 || strncasecmp(line,"MASK",4)==0 || strncasecmp(line,"OIL",3)==0 || strncasecmp(line,"FLOW",4)==0 ||
         strncasecmp(line,"STRESS",6)==0 || strncasecmp(line,"DEMO",4)==0 || strncasecmp(line,"SNAP",4)==0
 #ifdef VLAB_MATERIALS
-        || strncasecmp(line,"MATERIAL",8)==0
+        || strncasecmp(line,"MATERIAL",8)==0 || strncasecmp(line,"PLAY",4)==0 ||
+           strcasecmp(line,"TOUCHCHECK")==0 || strcasecmp(line,"FLIGHTFRAMES")==0 ||
+           strcasecmp(line,"STEAMAB")==0 || strcasecmp(line,"VAPOURPAN")==0
 #endif
         )) {
         Serial.println("ERROR,display,two_dma_tiles_required"); return;
@@ -2033,14 +2494,27 @@ void handleCommand(char *line) {
     }
 #endif
 #ifdef VLAB_MATERIALS
+    else if (strcasecmp(line,"FLIGHTFRAMES")==0) runFlightFrames();
     else if (strcasecmp(line,"MATERIALCHECK")==0) runMaterialCheck();
+    else if (strcasecmp(line,"MATERIALPORTRAITCHECK")==0) runMaterialPortraitCheck();
     else if (strcasecmp(line,"MATERIALFRAMES")==0) runMaterialFrames();
+    else if (strcasecmp(line,"STEAMAB")==0) runSteamPortraitAB();
+    else if (strcasecmp(line,"VAPOURPAN")==0) runVapourPanAB();
     else if (strncasecmp(line,"MATERIALSTRESS",14)==0 && (line[14]=='\0' || line[14]==' ')) {
         char *arg=line+14; while(*arg==' ') ++arg;
         char *end=nullptr; const unsigned long seconds=*arg?strtoul(arg,&end,10):600;
         if((*arg && (end==arg || *end)) || seconds<1 || seconds>7200)
             Serial.println("ERROR,MATERIALSTRESS,seconds_1_to_7200");
         else runMaterialStress(static_cast<uint32_t>(seconds));
+    }
+    else if (strcasecmp(line,"PLAY deltav")==0) {
+        beginDeltaVPlay();
+        Serial.println("OK,PLAY,deltav,input=touch-drag-steer,tap-fire,scene=world-only");
+    }
+    else if (strcasecmp(line,"TOUCHCHECK")==0) {
+        g_live_touch_check=true;
+        g_live_enabled=true;
+        Serial.println("OK,TOUCHCHECK,tap-screen-to-stream-normalized-coordinates,STOP-to-exit");
     }
 #endif
     else if (strncasecmp(line,"SNAP ",5)==0) runSnapshot(line+5);
@@ -2055,20 +2529,95 @@ void handleCommand(char *line) {
         while (*name == ' ' || *name == '\t') ++name;
 #ifdef VLAB_MATERIALS
         if(strcasecmp(name,"materials")==0) {
-            g_material_gallery=true; g_live_material=true; g_material_start=esp_timer_get_time();
-            renderMaterialFrame(vl::kMaterialFire,0);
+            g_material_gallery=true; g_material_orientation=MaterialOrientation::Gallery;
+            g_material_single_steam=false;
+            g_material_fullscreen_vapour=false;
+            g_material_vapour_no_pan=false;
+            g_live_material=true; g_material_start=esp_timer_get_time();
+            renderMaterialFrame(vl::kMaterialFire,0,g_material_orientation);
             g_live_enabled=true;
-            Serial.printf("OK,DEMO,materials,rotation_seconds=5,effects=%u\n",static_cast<unsigned>(vl::kMaterialFxCount));
+            Serial.printf("OK,DEMO,materials,rotation_seconds=5,effects=%u,portrait=fire|smoke|steam\n",static_cast<unsigned>(vl::kMaterialFxCount));
             Serial.flush(); return;
         }
-        const int material=vl::parseMaterialFx(name);
-        if(material>=0) {
-            g_material_gallery=false; g_material_effect=static_cast<unsigned>(material);
-            g_material_start=esp_timer_get_time();
-            renderMaterialFrame(g_material_effect,0);
-            g_live_material=true; g_live_enabled=true;
-            Serial.printf("OK,DEMO,%s\n",vl::materialFxName(g_material_effect));
+        if (strcasecmp(name, "deltav") == 0 || strcasecmp(name, "trench") == 0) {
+            g_live_standalone_scene = StandaloneVisualScene::DeltaVWorld;
+            g_standalone_scene_start = esp_timer_get_time();
+            renderStandaloneVisualScene(g_live_standalone_scene, 0, 0, 0, 0,
+                                        UINT32_MAX);
+            g_live_enabled = true;
+            Serial.println("OK,DEMO,deltav,scene=world-only,width=320,height=240");
             Serial.flush(); return;
+        }
+        if (strcasecmp(name, "cockpit") == 0) {
+            g_live_standalone_scene = StandaloneVisualScene::Cockpit;
+            g_standalone_scene_start = esp_timer_get_time();
+            renderStandaloneVisualScene(g_live_standalone_scene, 0, 0, 0, 0,
+                                        UINT32_MAX);
+            g_live_enabled = true;
+            Serial.println("OK,DEMO,cockpit,scene=standalone,width=320,height=240");
+            Serial.flush(); return;
+        }
+        char *orientationText=nullptr;
+        char *separator=strchr(name,' ');
+        if(separator) {
+            *separator++='\0'; while(*separator==' ' || *separator=='\t') ++separator;
+            orientationText=separator;
+            while(*separator && *separator!=' ' && *separator!='\t') ++separator;
+            if(*separator) {
+                *separator++='\0'; while(*separator==' ' || *separator=='\t') ++separator;
+                if(*separator) { Serial.println("ERROR,DEMO,one_orientation_allowed"); return; }
+            }
+        }
+        MaterialOrientation requested=MaterialOrientation::Landscape;
+        if(orientationText) {
+            if(strcasecmp(orientationText,"landscape")==0) requested=MaterialOrientation::Landscape;
+            else if(strcasecmp(orientationText,"portrait")==0) requested=MaterialOrientation::Portrait;
+            else if(strcasecmp(orientationText,"portrait-flipped")==0) requested=MaterialOrientation::PortraitFlipped;
+            else { Serial.println("ERROR,DEMO,orientation_landscape_portrait_or_portrait_flipped"); return; }
+        }
+        const bool singleSteam=strcasecmp(name,"steam-single")==0;
+        const bool fullScreenSmoke=strcasecmp(name,"smoke-fullscreen")==0;
+        const bool fullScreenSteam=strcasecmp(name,"steam-fullscreen")==0;
+        const bool fullScreenSmokeNoPan=strcasecmp(name,"smoke-fullscreen-no-pan")==0 ||
+                                        strcasecmp(name,"smoke-fullscreen-static")==0;
+        const bool fullScreenSteamNoPan=strcasecmp(name,"steam-fullscreen-no-pan")==0 ||
+                                        strcasecmp(name,"steam-fullscreen-static")==0;
+        const bool noPanVapour=fullScreenSmokeNoPan || fullScreenSteamNoPan;
+        const bool fullScreenVapour=fullScreenSmoke || fullScreenSteam || noPanVapour;
+        const int material=singleSteam || fullScreenSteam || fullScreenSteamNoPan ? vl::kMaterialSteam :
+                           fullScreenSmoke || fullScreenSmokeNoPan ? vl::kMaterialSmoke :
+                           vl::parseMaterialFx(name);
+        if(material>=0) {
+            const MaterialView view=selectMaterialView(static_cast<unsigned>(material),requested);
+            if(!view.valid) { Serial.println("ERROR,DEMO,portrait_supported_for_fire_smoke_steam"); return; }
+            if((singleSteam || fullScreenVapour) && requested!=MaterialOrientation::Portrait &&
+               requested!=MaterialOrientation::PortraitFlipped) {
+                Serial.println("ERROR,DEMO,vapour_variant_requires_portrait"); return;
+            }
+            g_material_gallery=false; g_material_effect=static_cast<unsigned>(material);
+            g_material_single_steam=singleSteam;
+            g_material_fullscreen_vapour=fullScreenVapour;
+            g_material_vapour_no_pan=noPanVapour;
+            g_material_orientation=requested;
+            g_material_start=esp_timer_get_time();
+            renderMaterialFrame(g_material_effect,0,g_material_orientation,
+                                g_material_single_steam,g_material_fullscreen_vapour,
+                                g_material_vapour_no_pan);
+            g_live_material=true; g_live_enabled=true;
+            const char* demoName=singleSteam ? "steam-single" :
+                fullScreenSmoke ? "smoke-fullscreen" :
+                fullScreenSteam ? "steam-fullscreen" :
+                fullScreenSmokeNoPan ? "smoke-fullscreen-no-pan" :
+                fullScreenSteamNoPan ? "steam-fullscreen-no-pan" :
+                vl::materialFxName(g_material_effect);
+            Serial.printf("OK,DEMO,%s,orientation=%s,rotation=%d,width=%d,height=%d\n",
+                          demoName,view.orientation,view.rotation,
+                          view.viewport.width,view.viewport.height);
+            Serial.flush(); return;
+        }
+        if(orientationText) {
+            Serial.println("ERROR,DEMO,orientation_only_supported_for_materials");
+            return;
         }
 #endif
 #ifdef VLAB_OILSLICK
@@ -2091,6 +2640,7 @@ void handleCommand(char *line) {
 #endif
         vl::Scene scene;
         if (vl::parseScene(name, &scene) && setLiveScene(scene)) {
+            setDisplayRotation(5);
             g_live_enabled = true;
             Serial.printf("OK,DEMO,%s\n", vl::sceneName(scene));
         } else {
@@ -2115,6 +2665,126 @@ void readCommands() {
     }
 }
 
+#ifdef VLAB_MATERIALS
+bool readCydTouch(int16_t* x, int16_t* y) {
+    if (!x || !y) return false;
+    lgfx::touch_point_t point;
+    if (lcd.getTouch(&point, 1) == 0) return false;
+    *x = point.x;
+    *y = point.y;
+    return true;
+}
+
+int16_t clampFlightSteering(int value) {
+    if (value < -256) value = -256;
+    if (value > 256) value = 256;
+    return static_cast<int16_t>(value);
+}
+
+void beginDeltaVPlay() {
+    g_deltav_play = DeltaVPlayState{};
+    const int64_t now = esp_timer_get_time();
+    g_deltav_play.lastFrameUs = now;
+    g_deltav_play.lastCollisionUs = now;
+    g_standalone_scene_start = now;
+    g_live_standalone_scene = StandaloneVisualScene::DeltaVWorld;
+    g_live_deltav_play = true;
+    g_live_touch_check = false;
+    g_live_enabled = true;
+    renderStandaloneVisualScene(StandaloneVisualScene::DeltaVWorld, 0, 0, 0,
+                                0, UINT32_MAX);
+}
+
+void updateDeltaVPlay(int64_t now) {
+    int16_t touchX = 0, touchY = 0;
+    const bool down = readCydTouch(&touchX, &touchY);
+    int targetSteering = g_deltav_play.steeringQ8;
+    if (down) {
+        if (!g_deltav_play.touchWasDown) {
+            g_deltav_play.touchPressX = touchX;
+            g_deltav_play.touchPressY = touchY;
+            g_deltav_play.touchMoved = false;
+        }
+        const int dx = static_cast<int>(touchX) - g_deltav_play.touchPressX;
+        const int dy = static_cast<int>(touchY) - g_deltav_play.touchPressY;
+        if (dx * dx + dy * dy > 196) g_deltav_play.touchMoved = true;
+        targetSteering = ((static_cast<int>(touchX) - 160) * 256) / 140;
+        targetSteering = clampFlightSteering(targetSteering);
+    } else if (g_deltav_play.touchWasDown && !g_deltav_play.touchMoved) {
+        // A short stationary contact fires; a drag only steers.
+        g_deltav_play.shotStartedUs = now;
+        vl::TrenchFlightPose pose{};
+        pose.steeringQ8 = g_deltav_play.steeringQ8;
+        pose.progressQ8 = g_deltav_play.progressQ8;
+        vl::TrenchFlightObstacle obstacles[vl::kTrenchFlightObstacleCount];
+        vl::queryTrenchFlightObstacles(g_deltav_play.tick, pose, obstacles);
+        const vl::TrenchFlightObstacle& craft = obstacles[1];
+        const int playerX = static_cast<int>(g_deltav_play.steeringQ8) * 48 / 256;
+        const int craftX = static_cast<int>(craft.lateralCenterQ8) / 256;
+        const int dx = playerX - craftX;
+        const uint32_t depth = craft.depthQ8 >> 8;
+        const int halfWidth = craft.halfWidthQ8 >> 8;
+        if (depth >= 80U && depth <= 280U &&
+            (dx < 0 ? -dx : dx) <= halfWidth) {
+            g_deltav_play.targetDisabledUntilUs = now + 1200000;
+            ++g_deltav_play.targetsHit;
+        }
+    }
+    g_deltav_play.touchWasDown = down;
+
+    int64_t deltaUs = now - g_deltav_play.lastFrameUs;
+    g_deltav_play.lastFrameUs = now;
+    if (deltaUs < 0) deltaUs = 0;
+    if (deltaUs > 100000) deltaUs = 100000;
+    const uint64_t progressAdvance =
+        static_cast<uint64_t>(deltaUs) * 90U * 256U / 1000000U;
+    g_deltav_play.progressQ8 += static_cast<uint32_t>(progressAdvance);
+    g_deltav_play.tick = static_cast<uint32_t>(
+        (now - g_standalone_scene_start) / 33333);
+
+    const int steerDelta = targetSteering - g_deltav_play.steeringQ8;
+    int steerStep = steerDelta / 3;
+    if (steerStep == 0 && steerDelta != 0) steerStep = steerDelta > 0 ? 1 : -1;
+    g_deltav_play.steeringQ8 = clampFlightSteering(
+        g_deltav_play.steeringQ8 + steerStep);
+
+    vl::TrenchFlightPose pose{};
+    pose.steeringQ8 = g_deltav_play.steeringQ8;
+    pose.progressQ8 = g_deltav_play.progressQ8;
+    vl::TrenchFlightObstacle obstacles[vl::kTrenchFlightObstacleCount];
+    vl::queryTrenchFlightObstacles(g_deltav_play.tick, pose, obstacles);
+    if (now - g_deltav_play.lastCollisionUs >= 650000) {
+        const int playerX = static_cast<int>(g_deltav_play.steeringQ8) * 48 / 256;
+        for (size_t i = 0; i < vl::kTrenchFlightObstacleCount; ++i) {
+            if (now < g_deltav_play.targetDisabledUntilUs && i == 1U) continue;
+            const vl::TrenchFlightObstacle& obstacle = obstacles[i];
+            const uint32_t depth = obstacle.depthQ8 >> 8;
+            if (depth > 104U) continue;
+            const int objectX = static_cast<int>(obstacle.lateralCenterQ8) / 256;
+            const int difference = playerX - objectX;
+            const int distance = difference < 0 ? -difference : difference;
+            bool collision = false;
+            if (obstacle.type == vl::kTrenchFlightGate) {
+                const int opening = obstacle.openingWidthQ8 >> 9;
+                collision = distance > opening - 6;
+            } else if (obstacle.type == vl::kTrenchFlightCraft) {
+                collision = distance < (obstacle.halfWidthQ8 >> 9);
+            } else if (obstacle.type == vl::kTrenchFlightWallBlock) {
+                collision = distance < ((obstacle.halfWidthQ8 >> 8) + 6);
+            }
+            if (collision) {
+                g_deltav_play.progressQ8 =
+                    g_deltav_play.progressQ8 > (12U * 256U)
+                        ? g_deltav_play.progressQ8 - 12U * 256U : 0U;
+                g_deltav_play.lastCollisionUs = now;
+                ++g_deltav_play.collisions;
+                break;
+            }
+        }
+    }
+}
+#endif
+
 void liveDraw() {
     if (!g_live_enabled || !g_tile_count) { delay(1); return; }
 #ifdef VLAB_OILSLICK
@@ -2125,11 +2795,46 @@ void liveDraw() {
     if (g_live_oil) { renderOilFrame(g_live_oil_layers,g_live_frame++,true); delay(1); return; }
 #endif
 #ifdef VLAB_MATERIALS
+    if (g_live_touch_check) {
+        static int64_t lastTouchPrintUs = 0;
+        int16_t x = 0, y = 0;
+        const int64_t now = esp_timer_get_time();
+        if (readCydTouch(&x, &y) && now - lastTouchPrintUs >= 50000) {
+            Serial.printf("TOUCH,%d,%d\n", static_cast<int>(x), static_cast<int>(y));
+            lastTouchPrintUs = now;
+        }
+        delay(10); return;
+    }
+    if (g_live_deltav_play) {
+        const int64_t now = esp_timer_get_time();
+        updateDeltaVPlay(now);
+        int steering = g_deltav_play.steeringQ8;
+        const bool impact = now - g_deltav_play.lastCollisionUs < 220000;
+        if (impact) steering += (g_deltav_play.tick & 1U) ? 70 : -70;
+        const int16_t renderSteering = clampFlightSteering(steering);
+        const uint8_t hidden = now < g_deltav_play.targetDisabledUntilUs ? 0x02u : 0u;
+        const uint32_t shotAge = g_deltav_play.shotStartedUs > 0 &&
+            now - g_deltav_play.shotStartedUs < 8 * 33333
+                ? static_cast<uint32_t>((now - g_deltav_play.shotStartedUs) / 33333)
+                : UINT32_MAX;
+        renderStandaloneVisualScene(StandaloneVisualScene::DeltaVWorld,
+            g_deltav_play.tick, renderSteering, g_deltav_play.progressQ8,
+            hidden, shotAge);
+        delay(1); return;
+    }
     if(g_live_material) {
         const uint32_t elapsed=static_cast<uint32_t>((esp_timer_get_time()-g_material_start)/33333);
         const unsigned effect=g_material_gallery ? (elapsed/kMaterialGalleryTicks)%vl::kMaterialFxCount : g_material_effect;
         const uint32_t tick=g_material_gallery ? elapsed%kMaterialGalleryTicks : elapsed;
-        renderMaterialFrame(effect,tick); delay(1); return;
+        renderMaterialFrame(effect,tick,g_material_orientation,g_material_single_steam,
+                            g_material_fullscreen_vapour,g_material_vapour_no_pan); delay(1); return;
+    }
+    if (g_live_standalone_scene != StandaloneVisualScene::None) {
+        const uint32_t tick = static_cast<uint32_t>(
+            (esp_timer_get_time() - g_standalone_scene_start) / 33333);
+        renderStandaloneVisualScene(g_live_standalone_scene, tick, 0, tick << 8,
+                                    0, UINT32_MAX);
+        delay(1); return;
     }
 #endif
     if ((g_live_scene == vl::Scene::Cellular || g_live_scene == vl::Scene::Feedback) && !g_live_state_ready) {
@@ -2153,7 +2858,7 @@ void setup() {
     lcd.initDMA();
     lcd.setSwapBytes(true);
     lcd.setColorDepth(16);
-    lcd.setRotation(5);
+    setDisplayRotation(5);
     lcd.setBrightness(255);
     lcd.fillScreen(0x0000);
     allocateTiles();

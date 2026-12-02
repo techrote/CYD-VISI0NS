@@ -10,7 +10,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 RAW_TAGS = {'KR', 'LCR', 'PRAW', 'FR', 'FRC', 'FRW', 'FRI', 'FRB', 'COR', 'SCR', 'CKR', 'CBR', 'CFR', 'CFC', 'CFW', 'CFI',
             'MKR', 'MGR', 'MFR', 'MFC', 'MFU', 'MFW', 'MFI', 'OFR', 'OFB', 'OFM', 'OFA', 'OFW',
-            'MFT', 'MFP'}
+            'MFT', 'MFP', 'DVT', 'DVR', 'DVW', 'DVI'}
 OIL_COMMANDS = {'OILCHECK', 'OILFRAMES', 'OILSTRESS'}
 OIL_RAW_TAGS = {'OFR','OFB','OFM','OFA','OFW','OFI'}
 RAW_TAGS |= OIL_RAW_TAGS
@@ -20,15 +20,18 @@ OIL_POLICIES = ('regenerated', 'persistent')
 FLOW_COMMANDS = {'FLOWCHECK', 'FLOWFRAMES'}
 FLOW_RAW_TAGS = {'FLR', 'FLG', 'FLA', 'FLW', 'FLI'}
 RAW_TAGS |= FLOW_RAW_TAGS
-MATERIAL_COMMANDS = {'MATERIALCHECK', 'MATERIALFRAMES', 'MATERIALSTRESS'}
+MATERIAL_COMMANDS = {'MATERIALCHECK', 'MATERIALPORTRAITCHECK', 'MATERIALFRAMES', 'MATERIALSTRESS', 'STEAMAB'}
 MATERIAL_RAW_TAGS = {'MFT', 'MFP', 'MFR', 'MFW', 'MFI'}
+STEAMAB_RAW_TAGS = {'S1T', 'S1P', 'S1R', 'S1W', 'S1I',
+                    'S2T', 'S2P', 'S2R', 'S2W', 'S2I'}
 MATERIAL_NAMES = (
     'fire', 'smoke', 'steam', 'acid', 'water', 'mercury', 'lava', 'wires',
     'neon', 'led', 'spark', 'charged-metal', 'circuitry', 'rocket', 'pipe', 'chainlink',
-    'foam', 'powder', 'ice', 'wet-stone', 'rust', 'plant', 'fungus', 'mite')
+    'foam', 'powder', 'ice', 'wet-stone', 'rust', 'plant', 'fungus', 'mite',
+    'caustics', 'prismatic')
 MATERIAL_FRAME17_HASHES = {
     'fire': '4d7cb600', 'smoke': 'ffda810b', 'steam': '42308b82',
-    'acid': '57068258', 'water': '727b6931', 'mercury': '85f60c6c',
+    'acid': '1eeac2bd', 'water': '727b6931', 'mercury': '85f60c6c',
     'lava': '767302ec', 'wires': '83e02ce2',
     'neon': '31319bdb', 'led': '7caa5717', 'spark': 'e77dd9fb',
     'charged-metal': '1311fdf5', 'circuitry': '4257661c', 'rocket': '6eee1a57',
@@ -36,8 +39,12 @@ MATERIAL_FRAME17_HASHES = {
     'foam': '7eb39b29', 'powder': '68c63cae', 'ice': '3100ddcf',
     'wet-stone': '242fdf80', 'rust': 'cfe68661', 'plant': '5eb7a01b',
     'fungus': '53b33a7a', 'mite': '2fe0804e',
+    'caustics': '2ab09864', 'prismatic': '3b9b58a3',
 }
-RAW_TAGS |= MATERIAL_RAW_TAGS
+MATERIAL_PORTRAIT_FRAME17_HASHES = {
+    'fire': '185a2e02', 'smoke': 'ab05705a', 'steam': 'e10308e5',
+}
+RAW_TAGS |= MATERIAL_RAW_TAGS | STEAMAB_RAW_TAGS
 OIL_CHECK_ORACLE_HASHES = {
     ('1', '0'): '000f1771', ('1', '1'): '51f43586',
     ('1', '17'): '4ca7c0d5', ('1', '255'): '2a0e3b42',
@@ -540,6 +547,7 @@ def validate_material_records(command, records):
         return
     tags = MATERIAL_RAW_TAGS | {
         'MATERIAL_CONTEXT', 'MATERIAL_HASH', 'MATERIALCHECK_RESULT',
+        'MATERIAL_PORTRAIT_CONTEXT', 'MATERIAL_PORTRAIT_HASH', 'MATERIALPORTRAITCHECK_RESULT',
         'MATERIAL_FRAMES_CONTEXT', 'MATERIAL_FRAME_HASH', 'MATERIAL_HEAP',
         'MATERIALSTRESS', 'MATERIALSTRESS_END'}
     blocks = composite_blocks(records, MATERIAL_COMMANDS, tags, set())
@@ -552,8 +560,11 @@ def validate_material_records(command, records):
         raise RuntimeError('Material command reported failure')
     allowed = {
         'MATERIALCHECK': {'MATERIAL_CONTEXT', 'MATERIAL_HASH', 'MATERIALCHECK_RESULT'},
+        'MATERIALPORTRAITCHECK': {'MATERIAL_PORTRAIT_CONTEXT', 'MATERIAL_PORTRAIT_HASH',
+                                  'MATERIALPORTRAITCHECK_RESULT'},
         'MATERIALFRAMES': MATERIAL_RAW_TAGS | {'MATERIAL_FRAMES_CONTEXT', 'MATERIAL_FRAME_HASH', 'MATERIAL_HEAP'},
         'MATERIALSTRESS': {'MATERIALSTRESS', 'MATERIALSTRESS_END'},
+        'STEAMAB': STEAMAB_RAW_TAGS | {'STEAMAB_CONTEXT', 'STEAMAB_HEAP'},
     }[name]
     if any(line.split(',')[0] in tags - allowed for line in lines):
         raise RuntimeError('Unexpected material evidence tag')
@@ -583,14 +594,45 @@ def validate_material_records(command, records):
             if len(results) != 1 or not results[0].startswith('MATERIALCHECK_RESULT,PASS,'):
                 raise RuntimeError('Material check lacks PASS')
             result = _fields(results[0].replace('MATERIALCHECK_RESULT,PASS,', 'RESULT,', 1))
-            if (result.get('effects') != '24' or result.get('heap_ok') != '1'
+            if (result.get('effects') != '26' or result.get('heap_ok') != '1'
                     or int(result.get('active_cache_payload_bytes', '0')) != 82357
                     or int(result.get('extended_workspace_bytes', '0')) != 9882):
                 raise RuntimeError('Unexpected material check state/heap result')
+        elif name == 'MATERIALPORTRAITCHECK':
+            context = _oil_one(lines, 'MATERIAL_PORTRAIT_CONTEXT')
+            if any(context.get(key) != value for key, value in {
+                    'width': '240', 'height': '320', 'format': 'rgb565',
+                    'rotations': '0|2', 'geometry': 'native_portrait'}.items()):
+                raise RuntimeError('Unexpected native portrait context')
+            found = {}
+            for line in lines:
+                if not line.startswith('MATERIAL_PORTRAIT_HASH,'):
+                    continue
+                cells = line.split(',')
+                scene = cells[1]
+                fields = dict(cell.split('=', 1) for cell in cells[2:])
+                expected = MATERIAL_PORTRAIT_FRAME17_HASHES.get(scene)
+                if (len(cells) < 3 or expected is None or scene in found
+                        or fields.get('width') != '240' or fields.get('height') != '320'
+                        or fields.get('tick') != '17' or fields.get('rotation0') != expected
+                        or fields.get('rotation2') != expected or fields.get('replay') != expected
+                        or not re.fullmatch('[0-9a-fA-F]{8}', fields.get('next', ''))
+                        or fields.get('next') == expected or fields.get('stable') != '1'
+                        or fields.get('animated') != '1'):
+                    raise RuntimeError('Native portrait frame differs from its frozen oracle')
+                found[scene] = expected
+            if found.keys() != set(MATERIAL_PORTRAIT_FRAME17_HASHES):
+                raise RuntimeError('Incomplete portrait material hash coverage')
+            results = [line for line in lines if line.startswith('MATERIALPORTRAITCHECK_RESULT,')]
+            if len(results) != 1 or not results[0].startswith('MATERIALPORTRAITCHECK_RESULT,PASS,'):
+                raise RuntimeError('Portrait material check lacks PASS')
+            result = _fields(results[0].replace('MATERIALPORTRAITCHECK_RESULT,PASS,', 'RESULT,', 1))
+            if result.get('scenes') != '3' or result.get('heap_ok') != '1':
+                raise RuntimeError('Unexpected portrait material check result')
         elif name == 'MATERIALFRAMES':
             context = _oil_one(lines, 'MATERIAL_FRAMES_CONTEXT')
             if any(context.get(key) != value for key, value in {
-                    'width': '320', 'height': '240', 'effects': '24', 'samples': '40',
+                    'width': '320', 'height': '240', 'effects': '26', 'samples': '40',
                     'repetitions': '3', 'warmups': '3', 'interval_includes_yield': '1',
                     'output': 'native_rgb565', 'pipeline': 'pingpong', 'worker': '0'}.items()):
                 raise RuntimeError('Unexpected material timing contract')
@@ -634,6 +676,46 @@ def validate_material_records(command, records):
                     or not 0 <= int(heap['largest']) <= int(heap['free'])
                     or int(heap['min_free']) > min(int(heap['free']), int(heap['free_before']))):
                 raise RuntimeError('Material heap integrity/accounting failed')
+        elif name == 'STEAMAB':
+            context = _oil_one(lines, 'STEAMAB_CONTEXT')
+            if any(context.get(key) != value for key, value in {
+                    'width': '240', 'height': '320', 'samples': '40',
+                    'repetitions': '3', 'warmups': '3', 'layout': 'native_portrait',
+                    'variants': 'one_stream|two_streams', 'order': 'alternating'}.items()):
+                raise RuntimeError('Unexpected portrait steam A/B timing contract')
+            rows = context.get('rows')
+            if rows not in {'4', '8', '16'}:
+                raise RuntimeError('Invalid portrait steam row count')
+            names = ('steam-one', 'steam-two')
+            tags_by_variant = {
+                'steam-one': ('S1T', 'S1P', 'S1R', 'S1W', 'S1I'),
+                'steam-two': ('S2T', 'S2P', 'S2R', 'S2W', 'S2I'),
+            }
+            for tag in STEAMAB_RAW_TAGS:
+                variant = 'steam-one' if tag.startswith('S1') else 'steam-two'
+                expected_variant = set(itertools.product((variant,), ('0',), ('0',), ('0', '1', '2')))
+                _raw_grid(lines, tag, expected_variant, 40)
+            samples = {tag: {} for tag in STEAMAB_RAW_TAGS}
+            for line in lines:
+                parsed = raw_record(line)
+                if parsed and parsed[0] in STEAMAB_RAW_TAGS:
+                    tag, key, values = parsed
+                    samples[tag][key] = values
+            for name, (total_tag, prep_tag, raster_tag, wait_tag, interval_tag) in tags_by_variant.items():
+                expected_variant = set(itertools.product((name,), ('0',), ('0',), ('0', '1', '2')))
+                for key in expected_variant:
+                    for value_tag in (total_tag, interval_tag):
+                        if any(value <= 0 for value in samples[value_tag][key]):
+                            raise RuntimeError('Portrait steam timing values must be positive')
+                    for part_tag in (prep_tag, raster_tag, wait_tag):
+                        if any(part > total for part, total in zip(samples[part_tag][key], samples[total_tag][key])):
+                            raise RuntimeError('Portrait steam phase time exceeds full frame time')
+                    if any(total > interval for total, interval in zip(samples[total_tag][key], samples[interval_tag][key])):
+                        raise RuntimeError('Portrait steam completion interval is shorter than frame time')
+            heap = _oil_one(lines, 'STEAMAB_HEAP')
+            if (heap.get('integrity') != '1' or int(heap['free']) < 0
+                    or not 0 <= int(heap['largest']) <= int(heap['free'])):
+                raise RuntimeError('Portrait steam heap integrity/accounting failed')
         else:
             ends = [line for line in lines if line.startswith('MATERIALSTRESS_END,')]
             if len(ends) != 1:
@@ -655,27 +737,59 @@ def validate_snapshot_records(command, records):
     lines = blocks[0][1]
     fields = _fields(lines[0].split(',', 1)[1])
     args = command.split()
-    if (len(args) not in {2, 3} or args[1] not in set(SCENE_NAMES) | {'mask-' + n for n in MASK_LAYERS} | {'oil', 'oil2', 'oil3', 'oil4'} | set(MATERIAL_NAMES)
-            or fields.get('scene') != args[1] or fields.get('frame') != str(int(args[2]) if len(args) == 3 else 17)
-            or not 0 <= int(fields['frame']) <= 0xffffffff
-            or any(fields.get(k) != v for k, v in {'width': '320', 'height': '240', 'format': 'rgb565', 'source': 'lcd-gram'}.items())):
+    allowed_names = set(SCENE_NAMES) | {'mask-' + n for n in MASK_LAYERS} | {'oil', 'oil2', 'oil3', 'oil4', 'deltav', 'trench', 'cockpit', 'steam-single', 'smoke-fullscreen', 'steam-fullscreen', 'smoke-fullscreen-static', 'steam-fullscreen-static', 'smoke-fullscreen-no-pan', 'steam-fullscreen-no-pan'} | set(MATERIAL_NAMES)
+    if len(args) < 2 or len(args) > 4 or args[1] not in allowed_names:
+        raise RuntimeError('Invalid snapshot request syntax')
+    frame = 17
+    frame_given = False
+    orientation = 'landscape'
+    orientation_given = False
+    for token in args[2:]:
+        if token.lower() in {'landscape', 'portrait', 'portrait-flipped'}:
+            if orientation_given:
+                raise RuntimeError('Snapshot request has multiple orientations')
+            orientation = token.lower()
+            orientation_given = True
+        else:
+            if frame_given or not token.isdigit():
+                raise RuntimeError('Snapshot frame/orientation argument is malformed')
+            frame = int(token)
+            frame_given = True
+    if not 0 <= frame <= 0xffffffff:
+        raise RuntimeError('Snapshot frame is out of range')
+    width, height, rotation = {
+        'landscape': (320, 240, 5),
+        'portrait': (240, 320, 0),
+        'portrait-flipped': (240, 320, 2),
+    }[orientation]
+    if orientation != 'landscape' and args[1] not in {'fire', 'smoke', 'steam', 'steam-single', 'smoke-fullscreen', 'steam-fullscreen', 'smoke-fullscreen-static', 'steam-fullscreen-static', 'smoke-fullscreen-no-pan', 'steam-fullscreen-no-pan'}:
+        raise RuntimeError('Portrait snapshots are supported only for fire/smoke/steam')
+    if args[1] in {'steam-single', 'smoke-fullscreen', 'steam-fullscreen', 'smoke-fullscreen-static', 'steam-fullscreen-static', 'smoke-fullscreen-no-pan', 'steam-fullscreen-no-pan'} and orientation == 'landscape':
+        raise RuntimeError('Vapour variants require portrait orientation')
+    if (fields.get('scene') != args[1] or fields.get('frame') != str(frame)
+            or fields.get('width') != str(width) or fields.get('height') != str(height)
+            or fields.get('orientation', 'landscape') != orientation
+            or fields.get('rotation', str(rotation)) != str(rotation)
+            or fields.get('format') != 'rgb565' or fields.get('source') != 'lcd-gram'):
         raise RuntimeError('Snapshot context differs from request')
     pixels, found, hash_value = bytearray(), set(), 2166136261
     for line in lines:
         if not line.startswith('LCDROW,'):
             continue
         cells = line.split(',')
+        payload_chars = width * 4
         if (len(cells) != 3 or not cells[1].isdigit() or int(cells[1]) != len(found)
-                or int(cells[1]) in found or len(cells[2]) != 1280 or re.fullmatch('[0-9a-fA-F]+', cells[2]) is None):
+                or int(cells[1]) in found or len(cells[2]) != payload_chars
+                or re.fullmatch('[0-9a-fA-F]+', cells[2]) is None):
             raise RuntimeError('Duplicate/missing/malformed snapshot row')
         found.add(int(cells[1]))
-        for offset in range(0, 1280, 4):
+        for offset in range(0, payload_chars, 4):
             value = int(cells[2][offset:offset+4], 16)
             for byte in (value & 255, value >> 8):
                 pixels.append(byte)
                 hash_value = ((hash_value ^ byte) * 16777619) & 0xffffffff
-    expected = f'SNAP_RESULT,PASS,rows=240,pixels=76800,fnv32={hash_value:08x}'
-    if found != set(range(240)) or [line for line in lines if line.startswith('SNAP_RESULT,')] != [expected]:
+    expected = f'SNAP_RESULT,PASS,rows={height},pixels={width * height},fnv32={hash_value:08x}'
+    if found != set(range(height)) or [line for line in lines if line.startswith('SNAP_RESULT,')] != [expected]:
         raise RuntimeError('Snapshot row coverage/hash/result mismatch')
     return fields, bytes(pixels)
 
@@ -689,12 +803,12 @@ def main():
     p.add_argument('--firmware', type=Path, default=ROOT / '.pio/build/cyd-materials-o2/firmware.bin')
     p.add_argument('--profile', choices=['O2','O3'], default='O2')
     p.add_argument('--demo-seconds', type=float, default=0,
-                   help='Hold each acknowledged DEMO for 0..120 seconds while monitoring RX')
+                   help='Hold each acknowledged DEMO for 0..7200 seconds while monitoring RX')
     p.add_argument('--leave-demo', action='store_true',
                    help='Leave the final acknowledged DEMO running after successful capture')
     a = p.parse_args()
-    if not 0 <= a.demo_seconds <= 120:
-        p.error('--demo-seconds must be within 0..120')
+    if not 0 <= a.demo_seconds <= 7200:
+        p.error('--demo-seconds must be within 0..7200')
     if a.leave_demo and a.commands[-1].split()[0].upper() != 'DEMO':
         p.error('--leave-demo requires the final command to be DEMO')
     a.output.mkdir(parents=True, exist_ok=False)

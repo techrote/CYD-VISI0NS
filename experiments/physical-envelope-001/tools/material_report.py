@@ -30,6 +30,11 @@ def main():
         raise ValueError('Capture is incomplete, changed, or lacks MATERIALFRAMES')
     lines = raw.decode('utf-8', errors='replace').splitlines()
     capture.validate_material_records('MATERIALFRAMES', lines)
+    context_line = next(line for line in lines if line.startswith('MATERIAL_FRAMES_CONTEXT,'))
+    context_fields = dict(item.split('=', 1) for item in context_line.split(',')[1:])
+    height = int(context_fields['height'])
+    rows_per_tile = int(context_fields['rows'])
+    tile_count = (height + rows_per_tile - 1) // rows_per_tile
 
     data = {tag: {} for tag in capture.MATERIAL_RAW_TAGS}
     for line in lines:
@@ -68,12 +73,12 @@ def main():
         'serial_rx_sha256': hashlib.sha256(raw).hexdigest(),
         'identity': identity,
         'provenance': provenance,
-        'context': next(line for line in lines if line.startswith('MATERIAL_FRAMES_CONTEXT,')),
+        'context': context_line,
         'effects': effects,
         'heap': next(line for line in lines if line.startswith('MATERIAL_HEAP,')),
         'timing_scope': {
             'prepare': 'material cache/grid update before tile raster',
-            'raster': 'summed CPU time in renderMaterialFx calls across 15 row tiles',
+            'raster': f'summed CPU time in renderMaterialFx calls across {tile_count} tiles of up to {rows_per_tile} rows',
             'submit_wait': 'DMA submission and waits including final drain; may overlap compute between tiles',
             'total': 'full frame from prepare start through final DMA drain',
             'interval': 'completion interval including an explicit 1ms yield; not a panel refresh measurement',

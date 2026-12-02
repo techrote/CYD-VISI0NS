@@ -7,6 +7,12 @@ finished [oil side mission](OIL-FLOW-QUALIFICATION.md), with the original
 CyberSand-style live presets. Its exact installed image and physical results
 are recorded separately from the inherited lab checkpoint below. Portable
 models are indexed in the [shader reference cards](research/shader-reference/INDEX.md).
+The baseline physical qualification, measured follow-up experiments and Astra
+brief are in [HANDOVER.md](HANDOVER.md),
+[OPTIMIZATION-ROADMAP-001.md](OPTIMIZATION-ROADMAP-001.md), and
+[ASTRA-STRIKEFORCE-PERFORMANCE-BRIEF.md](ASTRA-STRIKEFORCE-PERFORMANCE-BRIEF.md).
+The native-resolution playable tribute is scoped in
+[DELTAV-FUNCTIONAL-FACSIMILE-001.md](DELTAV-FUNCTIONAL-FACSIMILE-001.md).
 
 This is an isolated, graphics-only PlatformIO project for characterising the
 classic ESP32 CYD. It is independent of the main application firmware and the
@@ -14,9 +20,15 @@ VISIONS foundation branch.
 
 ## Preparation status
 
-The inherited physical-envelope and OILSLICK checkpoints are complete. The
-current 24-scene expansion has passing host evidence tests; its full target
-build and physical audition are recorded separately in `HANDOVER.md` and
+The inherited physical-envelope and OILSLICK checkpoints and the 24-scene
+materials baseline are physically qualified on COM28. The native-resolution
+Delta-V world and standalone cockpit renderers now have separate `DEMO` and
+`SNAP` commands; `PLAY deltav` adds touch steering, tap-fire and collision
+recoil. `FLIGHTFRAMES` separates raster, DMA submit/wait, completion intervals,
+and heap for both scenes. O2 and O3 target images compile and are preserved in
+`evidence/deltav-scenes-target-candidate-001/`. These scenes and per-scene
+portrait framing still need LCD GRAM and physical input qualification. The
+24-scene baseline evidence remains recorded in `HANDOVER.md` and
 `MATERIALS-001.md`.
 The initial build and 8 MHz readback captures in `evidence/validation-01` and
 `validation-02` are diagnostic history and are not final performance results.
@@ -70,12 +82,12 @@ The board starts idle. Open a 115200 baud serial connection and send one command
 | `STRESS seconds` | Continuous four-scene rotation with heap and frame-rate checkpoints, up to 2 hours |
 | `DEMO name` | Leave one procedural scene running on the display |
 
-The materials extension retains oil and adds a 24-effect gallery,
+The materials extension retains oil and adds a 26-effect gallery,
 `MATERIALCHECK`, `MATERIALFRAMES`, `MATERIALSTRESS seconds`, and
 `SNAP <material> [tick]`. `DEMO materials` rotates through every effect for
-five seconds. The signal and nature portfolios share one 9,882-byte internal
-field workspace, allocated lazily on first use; `MATERIALCHECK` reports its
-size alongside the active cache payload.
+five seconds. Signal, nature, and caustics share one 9,882-byte internal field
+workspace, allocated lazily on first use; prismatic is stateless.
+`MATERIALCHECK` reports the workspace alongside the active cache payload.
 
 `KERNELS` returns per-sample timings, not only summaries. Each case uses three
 warmups and 256 timed steps. Allocation, initialization, and output checks are

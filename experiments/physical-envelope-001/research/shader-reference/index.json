@@ -6,97 +6,217 @@
       "id": "cybersand-fire-lava",
       "title": "CyberSand Fire and Lava: rising tongues, basalt plates and luminous seams",
       "destination": "cybersand-fire-lava.md",
-      "tags": ["fire", "lava", "heat ramp", "flame tongues", "basalt", "molten seams", "RGB565", "classic ESP32"],
+      "tags": [
+        "fire",
+        "lava",
+        "heat ramp",
+        "flame tongues",
+        "basalt",
+        "molten seams",
+        "RGB565",
+        "classic ESP32"
+      ],
       "source": {
         "repository": "https://github.com/techrote/cybersand",
         "path": "godot/shaders/material_palette.gdshader",
         "local_snapshot_commit": "5ae183cf2bce98fe667801a7b609a586bfc274be",
         "local_shader_sha256": "f686ca416b5b011751ddd5d38a24824742d01cb8d489b46710ee1f1fbb2a09c1",
-        "branches": ["flair 30 Fire", "flair 31 Lava"]
+        "branches": [
+          "flair 30 Fire",
+          "flair 31 Lava"
+        ]
       },
-      "implementation": ["../../src/material_thermal.h", "../../src/material_thermal.cpp", "../../tools/material_thermal_check.cpp"],
+      "implementation": [
+        "../../src/material_thermal.h",
+        "../../src/material_thermal.cpp",
+        "../../tools/material_thermal_check.cpp"
+      ],
       "evidence_kind": "Independent RGB565 appearance interpretation; see native hash table and physical qualification record"
     },
     {
       "id": "cybersand-smoke-steam",
       "title": "CyberSand Smoke and Steam: billows, curled rims and bright vapour",
       "destination": "cybersand-smoke-steam.md",
-      "tags": ["smoke", "steam", "vapour", "billows", "plume", "soot", "condensation", "RGB565"],
+      "tags": [
+        "smoke",
+        "steam",
+        "vapour",
+        "billows",
+        "plume",
+        "soot",
+        "condensation",
+        "RGB565"
+      ],
       "source": {
         "repository": "https://github.com/techrote/cybersand",
         "path": "godot/shaders/material_palette.gdshader",
         "local_snapshot_commit": "5ae183cf2bce98fe667801a7b609a586bfc274be",
         "local_shader_sha256": "f686ca416b5b011751ddd5d38a24824742d01cb8d489b46710ee1f1fbb2a09c1",
-        "branches": ["flair 34 Smoke", "flair 35 Steam"]
+        "branches": [
+          "flair 34 Smoke",
+          "flair 35 Steam"
+        ]
       },
-      "implementation": ["../../src/material_vapour.h", "../../src/material_vapour.cpp", "../../tools/material_vapour_check.cpp"],
+      "implementation": [
+        "../../src/material_vapour.h",
+        "../../src/material_vapour.cpp",
+        "../../tools/material_vapour_check.cpp"
+      ],
       "evidence_kind": "Independent RGB565 appearance interpretation; host preview is not physical evidence"
     },
     {
       "id": "cybersand-liquids",
       "title": "CyberSand Acid, Water and Mercury: caustic, bubble and reflection fields",
       "destination": "cybersand-acid-water-mercury.md",
-      "tags": ["acid", "water", "mercury", "caustics", "bubbles", "liquid metal", "RGB565"],
+      "tags": [
+        "acid",
+        "water",
+        "mercury",
+        "caustics",
+        "bubbles",
+        "liquid metal",
+        "RGB565"
+      ],
       "source": {
         "repository": "https://github.com/techrote/cybersand",
         "path": "godot/shaders/material_palette.gdshader",
         "local_snapshot_commit": "5ae183cf2bce98fe667801a7b609a586bfc274be",
         "local_shader_sha256": "f686ca416b5b011751ddd5d38a24824742d01cb8d489b46710ee1f1fbb2a09c1",
-        "branches": ["flair 39 Acid/Sludge", "flair 29 Water", "flair 40 Mercury"]
+        "branches": [
+          "flair 39 Acid/Sludge",
+          "flair 29 Water",
+          "flair 40 Mercury"
+        ]
       },
-      "implementation": ["../../src/material_fluids.h", "../../src/material_fluids.cpp", "../../tools/material_fluids_check.cpp"],
+      "implementation": [
+        "../../src/material_fluids.h",
+        "../../src/material_fluids.cpp",
+        "../../tools/material_fluids_check.cpp"
+      ],
       "evidence_kind": "Independent RGB565 appearance interpretation; not physical fluid simulation"
     },
     {
       "id": "cybersand-wires",
       "title": "CyberSand cable and charged-wire study: jacketed strands and moving current",
       "destination": "cybersand-wires.md",
-      "tags": ["wires", "cables", "charged metal", "circuit", "RGB565", "CYD"],
+      "tags": [
+        "wires",
+        "cables",
+        "charged metal",
+        "circuit",
+        "RGB565",
+        "CYD"
+      ],
       "source": {
         "repository": "https://github.com/techrote/cybersand",
         "path": "godot/shaders/material_palette.gdshader",
         "local_snapshot_commit": "5ae183cf2bce98fe667801a7b609a586bfc274be",
         "local_shader_sha256": "f686ca416b5b011751ddd5d38a24824742d01cb8d489b46710ee1f1fbb2a09c1",
-        "branches": ["flair 24 cable bundle", "flair 41 charged metal"]
+        "branches": [
+          "flair 24 cable bundle",
+          "flair 41 charged metal"
+        ]
       },
-      "implementation": ["../../src/material_wires.h", "../../src/material_wires.cpp", "../../tools/material_wires_check.cpp"],
+      "implementation": [
+        "../../src/material_wires.h",
+        "../../src/material_wires.cpp",
+        "../../tools/material_wires_check.cpp"
+      ],
       "evidence_kind": "Independent procedural cable scene; decorative current packets, not circuit simulation"
     },
     {
       "id": "cybersand-electric-industrial",
       "title": "CyberSand electric and industrial finishes: neon, data, charged surfaces and fireworks",
       "destination": "cybersand-electric-industrial.md",
-      "tags": ["neon", "LED", "spark", "charged metal", "circuitry", "rocket", "pipe", "chainlink", "RGB565"],
+      "tags": [
+        "neon",
+        "LED",
+        "spark",
+        "charged metal",
+        "circuitry",
+        "rocket",
+        "pipe",
+        "chainlink",
+        "RGB565"
+      ],
       "source": {
         "repository": "https://github.com/techrote/cybersand",
         "path": "godot/shaders/material_palette.gdshader",
         "local_snapshot_commit": "5ae183cf2bce98fe667801a7b609a586bfc274be",
         "local_shader_sha256": "f686ca416b5b011751ddd5d38a24824742d01cb8d489b46710ee1f1fbb2a09c1",
-        "branches": ["flair 27 Neon", "28 LED", "32 Spark", "41 Charged Metal", "42 Cloner", "50 Rocket", "20 Pipe", "19 Chainlink"]
+        "branches": [
+          "flair 27 Neon",
+          "28 LED",
+          "32 Spark",
+          "41 Charged Metal",
+          "42 Cloner",
+          "50 Rocket",
+          "20 Pipe",
+          "19 Chainlink"
+        ]
       },
-      "implementation": ["../../src/material_signal.h", "../../src/material_signal.cpp", "../../tools/material_signal_check.cpp"],
+      "implementation": [
+        "../../src/material_signal.h",
+        "../../src/material_signal.cpp",
+        "../../tools/material_signal_check.cpp"
+      ],
       "evidence_kind": "Eight independent RGB565 material scenes; deterministic host references, physical target pending"
     },
     {
       "id": "cybersand-organic-surface",
       "title": "CyberSand organic and surface finishes: foam, grains, ice, wet stone, rust, growth and chitin",
       "destination": "cybersand-organic-surface.md",
-      "tags": ["foam", "powder", "ice", "wet stone", "rust", "plant", "fungus", "mite", "mycelium", "RGB565"],
+      "tags": [
+        "foam",
+        "powder",
+        "ice",
+        "wet stone",
+        "rust",
+        "plant",
+        "fungus",
+        "mite",
+        "mycelium",
+        "RGB565"
+      ],
       "source": {
         "repository": "https://github.com/techrote/cybersand",
         "path": "godot/shaders/material_palette.gdshader",
         "local_snapshot_commit": "5ae183cf2bce98fe667801a7b609a586bfc274be",
         "local_shader_sha256": "f686ca416b5b011751ddd5d38a24824742d01cb8d489b46710ee1f1fbb2a09c1",
-        "branches": ["flair 36 Foam", "33 Powder", "38 Ice", "45 Wet Surface", "17 Rust", "47 Plant", "48 Fungus", "49 Mite"]
+        "branches": [
+          "flair 36 Foam",
+          "33 Powder",
+          "38 Ice",
+          "45 Wet Surface",
+          "17 Rust",
+          "47 Plant",
+          "48 Fungus",
+          "49 Mite"
+        ]
       },
-      "implementation": ["../../src/material_nature.h", "../../src/material_nature.cpp", "../../tools/material_nature_check.cpp"],
+      "implementation": [
+        "../../src/material_nature.h",
+        "../../src/material_nature.cpp",
+        "../../tools/material_nature_check.cpp"
+      ],
       "evidence_kind": "Eight independent opaque RGB565 scenes; deterministic host references, physical target pending"
     },
     {
       "id": "cybersand-oil",
       "title": "CyberSand oil: domain-warped marbled film and correlated iridescent contours",
       "destination": "cybersand-oil.md",
-      "tags": ["oil", "CyberSand", "swirl_field", "domain warp", "FBM", "value noise", "thin-film", "iridescence", "RGB565", "fixed-point"],
+      "tags": [
+        "oil",
+        "CyberSand",
+        "swirl_field",
+        "domain warp",
+        "FBM",
+        "value noise",
+        "thin-film",
+        "iridescence",
+        "RGB565",
+        "fixed-point"
+      ],
       "source": {
         "repository": "https://github.com/techrote/cybersand",
         "path": "godot/shaders/material_palette.gdshader",
@@ -105,14 +225,28 @@
         "local_shader_sha256": "f686ca416b5b011751ddd5d38a24824742d01cb8d489b46710ee1f1fbb2a09c1"
       },
       "portable_source_commit": "1849515e88b6590e0f4641f05ca924766c6d9864",
-      "implementation": ["../../src/oil_flow.h", "../../src/oil_flow.cpp", "../../tools/oil_flow_check.cpp", "../../tools/oil_flow_preview.py"],
+      "implementation": [
+        "../../src/oil_flow.h",
+        "../../src/oil_flow.cpp",
+        "../../tools/oil_flow_check.cpp",
+        "../../tools/oil_flow_preview.py"
+      ],
       "evidence_kind": "Source equations and labelled host appearance reference; consult physical receipts for target qualification"
     },
     {
       "id": "iridescent-bands-001",
       "title": "Preserved original OILSLICK-001 sparse chromatic semantic-bitplane specimen",
       "destination": "iridescent-bands-001.md",
-      "tags": ["IRIDESCENT-BANDS-001", "OILSLICK-001", "semantic bitplanes", "packed masks", "ordered operators", "XOR", "RGB565", "chromatic interference"],
+      "tags": [
+        "IRIDESCENT-BANDS-001",
+        "OILSLICK-001",
+        "semantic bitplanes",
+        "packed masks",
+        "ordered operators",
+        "XOR",
+        "RGB565",
+        "chromatic interference"
+      ],
       "source": {
         "repository": "https://github.com/techrote/CYD-VISI0NS",
         "source_commit": "c2d9183c42845cb127788174a73964df46a0aaf3",
@@ -120,8 +254,66 @@
         "source_digest": "37f5310c34dbdd1058d51bc478845dafadbc7354fb0c12f9412a642c9d18fdbb",
         "firmware_sha256": "b2a452552b37367070d233aac6d08668613e153084e156ea3c1a99c13b7d8dae"
       },
-      "implementation": ["../../src/oil_kernels.h", "../../src/oil_kernels.cpp", "../../IRIDESCENT-BANDS-001.md"],
+      "implementation": [
+        "../../src/oil_kernels.h",
+        "../../src/oil_kernels.cpp",
+        "../../IRIDESCENT-BANDS-001.md"
+      ],
       "evidence_kind": "Owner-praised physical appearance and exact LCD-GRAM/native reference checkpoint"
+    },
+    {
+      "id": "caustics-live-texture-001",
+      "title": "Warped caustics live texture: liquid filaments, marbled pools, and iridescence",
+      "destination": "caustics-live-texture-001.md",
+      "tags": [
+        "caustics",
+        "water",
+        "glass",
+        "domain warp",
+        "fixed-point noise",
+        "RGB565",
+        "ESP32",
+        "live texture"
+      ],
+      "source": {
+        "repository": "https://github.com/techrote/cybersand",
+        "path": "godot/shaders/material_palette.gdshader",
+        "local_snapshot_commit": "5ae183cf2bce98fe667801a7b609a586bfc274be",
+        "local_shader_sha256": "f686ca416b5b011751ddd5d38a24824742d01cb8d489b46710ee1f1fbb2a09c1",
+        "role": "visual inspiration only; no donor shader code copied"
+      },
+      "implementation": [
+        "../../src/material_caustics.h",
+        "../../src/material_caustics.cpp",
+        "../../tools/material_caustics_check.cpp"
+      ],
+      "evidence_kind": "Native RGB565 reference and O2/O3 target builds; live LCD timing and physical qualification in progress"
+    },
+    {
+      "id": "prismatic-moire-live-texture-001",
+      "title": "Prismatic Moire live texture: warped carriers and Boolean channel-control planes",
+      "destination": "prismatic-moire-live-texture-001.md",
+      "tags": [
+        "prismatic",
+        "moire mapping",
+        "bitplane shaders",
+        "interference",
+        "Boolean modifiers",
+        "RGB565",
+        "ESP32",
+        "live texture"
+      ],
+      "source": {
+        "repository": "Local owner-directed visual research",
+        "path": "research/shader-reference/prismatic-moire-live-texture-001.md",
+        "role": "Original Moire and bitplane experiment; no donor shader code copied"
+      },
+      "implementation": [
+        "../../src/material_prismatic.h",
+        "../../src/material_prismatic.cpp",
+        "../../tools/material_prismatic_check.cpp"
+      ],
+      "evidence_kind": "Native RGB565 reference and O2/O3 target builds; live LCD timing and physical qualification in progress"
     }
   ]
 }
