@@ -139,7 +139,7 @@ def make_report(cohorts, failed, output):
         '## Reproducible evidence',
         '',
         f"{len(cohorts)} completed sweep directories were aggregated into `configuration-results.csv`. Their per-run `README.md`, `summary.json`, `results.csv`, `samples.csv`, `receipt.json`, `events.jsonl` and `serial-rx.bin` remain beside each cohort.",
-        'The full matrix is also exported as `layer-detail-grid.csv`. Run `python tools/retro_param_report.py` from this directory to regenerate this report and both aggregate CSV files.',
+        'The full matrix is also exported as `layer-detail-grid.csv`. From the repository root, run `python experiments/physical-envelope-001/tools/retro_param_report.py` to regenerate this report and both aggregate CSV files.',
         '',
         'Important cohorts:',
         '',
