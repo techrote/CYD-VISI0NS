@@ -137,7 +137,13 @@ bool renderTile(uint16_t *tile, int x, int y, int w, int h, uint32_t tick,
                 unsigned scene) {
 #if defined(VLAB_RETRO_PFX)
     if (scene == kPfxScene) {
+#if defined(VLAB_RETRO_PFX_PHASE_CACHE)
+        vl::renderRetroParamLabCachedPhases(tile, x, y, w, h, tick, g_pfx_params);
+#elif defined(VLAB_RETRO_PFX_SPECIALIZED_BLEND)
+        vl::renderRetroParamLabSpecializedBlend(tile, x, y, w, h, tick, g_pfx_params);
+#else
         vl::renderRetroParamLab(tile, x, y, w, h, tick, g_pfx_params);
+#endif
         return true;
     }
 #endif

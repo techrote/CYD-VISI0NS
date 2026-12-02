@@ -21,4 +21,17 @@ uint32_t retroParamLabTupleHash(const RetroParamLabParams& params);
 void renderRetroParamLab(uint16_t* dst, int x, int y, int w, int h,
                          uint32_t tick, const RetroParamLabParams& params);
 
+#if defined(VLAB_RETRO_PFX_SPECIALIZED_BLEND)
+// Experimental path that selects the blend operator once per tile and emits
+// a compile-time-specialized wave loop without a per-term runtime switch.
+void renderRetroParamLabSpecializedBlend(uint16_t* dst, int x, int y, int w, int h,
+                                         uint32_t tick, const RetroParamLabParams& params);
+#endif
+
+// Experimental exact phase-index cache. The cached path moves the scale and
+// coordinate multiplications out of the per-pixel loop; it must remain pixel
+// identical to renderRetroParamLab and is built only in the cache candidate.
+void renderRetroParamLabCachedPhases(uint16_t* dst, int x, int y, int w, int h,
+                                     uint32_t tick, const RetroParamLabParams& params);
+
 }  // namespace vl

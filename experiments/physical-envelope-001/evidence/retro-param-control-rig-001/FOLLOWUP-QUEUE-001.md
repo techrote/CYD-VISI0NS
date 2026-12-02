@@ -1,172 +1,106 @@
 # PFX physical campaign continuation queue 001
 
-This is the live execution queue for the COM28 mission CYD. It is independent
-of the HQ scene campaign and does not flash firmware. All sweeps verify the
-classic ESP32 identity, profile, clocks, and exact packaged O3 image MD5 before
-sending `STOP` or changing parameters. COM16 and COM27 remain untouched.
+This is the active execution record for the graphics-only PFX rig on the mission CYD. The tested board is the classic ESP32-D0WD-V3 rev3 at 240 MHz with ILI9341 320×240 RGB565, 40 MHz write SPI and no PSRAM. COM16 and COM27 are other specimens and remain untouched.
 
-## Completed in this continuation
+## Campaign state
 
-- **1×1 transport repeats:** stream16/PIPE1 reference 38.505 ms p95; direct16
-  38.712 ms (+0.207 ms); stream8 38.558 ms (+0.053 ms); legacy4/PIPE0
-  51.212 ms (+12.707 ms). Five 120-frame repeats each; hashes match.
-- **1×1 and layered blends:** four blend modes at 1×1, 2×2, 4×2, 8×2 and
-  8×4. Product and sign-gated are fastest at every measured point. 1×1
-  average-sum and absolute difference still meet 24 fps, but leave less frame
-  budget than product or sign-gated.
-- **Scale, hue, speed and phase:** all four controls change the output hash
-  without measurable timing changes. Speed 0–8 at 4×2 stays at 109.755 ms;
-  phase offsets at 2×2 stay at 69.136 ms; hue and scale at compute-heavy 8×2
-  both stay at 190.994 ms. Repeated hashes and heap measurements are stable.
-- **Repeated soaks:** 1×1 and 2×1 each had a 120-second live preview,
-  20 × 120-frame repeats, and before/after GRAM readbacks. All 40 runs pass
-  their 24/18 fps limits, heaps stay intact, and start/end hashes match.
-- **Ten-minute stability:** the 2×1 medium tuple had a 600-second live preview
-  and 20 × 120-frame repeats. All 20 pass 18 fps at 49.147 ms p95, with intact
-  heap, no reset/error and matching pre/post GRAM hash `f860b1b5`.
-- **Repeated ten-minute stability:** an independent second 600-second 2×1
-  preview and 20 × 120-frame repeats again produced 49.147 ms p95, intact heap,
-  and matching pre/post GRAM hash `f860b1b5`.
-- **One-hour medium stability:** a 3,600-second live preview followed by another
-  20 × 120-frame cohort reproduced 49.147 ms p95 in every block. Heap integrity
-  passed, there were no reset or serial-error records, and paired LCD GRAM
-  hashes again matched `f860b1b5`.
-- **Rapid live controls:** 46 ordered parameter changes across all seven
-  controls remained active and advanced 1–6 frame ticks during each settle.
-  Thirty-eight updates occurred at 8×4; median `PFX SET` round trip was
-  314.987 ms there (maximum 387.026 ms). The final medium tuple reproduced
-  `f860b1b5` and PFX remained live.
-- **Repeated ten-minute maximum-compute stability:** 8×4 remained live for
-  600 seconds, then completed five 120-frame repeats at 312.222–312.223 ms p95.
-  Heap integrity passed, there were no reset/error records, and paired GRAM
-  reads matched `9bdf1c5f`. The 16 fps miss is expected for this ~3.2 fps case.
-- **Second post-maximum recovery:** after that 10-minute stress, 1×1 passed all
-  20 × 120-frame repeats at 24 fps, 38.503–38.505 ms p95, with intact heap and
-  matching `039d08e5` before/after GRAM hashes.
-- **Twenty-minute maximum-compute endurance:** 8×4 remained live for 1,200
-  seconds; five 120-frame repeats stayed at 312.222–312.223 ms p95. Heap checks
-  passed, no reset or serial errors were present, and both GRAM captures matched
-  `9bdf1c5f`.
-- **Post-20-minute recovery:** 1×1 again passed all 20 repeats at 24 fps with
-  38.503–38.505 ms p95, intact heap, and paired `039d08e5` hashes.
-- **One-hour maximum-compute endurance:** 8×4 remained live for 3,600 seconds;
-  five repeats stayed at 312.222–312.223 ms p95. Heap checks passed with no
-  reset/error records, and the GRAM pair matched `9bdf1c5f`.
-- **Post-one-hour recovery:** 1×1 passed all 20 repeats at 24 fps with
-  38.503–38.504 ms p95, intact heap, and matching `039d08e5` captures.
-- **Ten-minute 4×2 stability:** the intermediate 4×2 tuple remained live for
-  600 seconds. Five repeats measured 109.753–109.755 ms p95 (~9.11 fps), with
-  identical `7a1d4852` frame hashes, intact heap, and matching `e24d065d` GRAM.
-  This is a stability characterization and expected 16 fps miss.
-- **4×2 recovery:** after the intermediate soak, 1×1 passed 20/20 at 24 fps;
-  p95 was 38.503–38.505 ms and GRAM returned to `039d08e5`.
-- **4×2 blend-mode comparison:** with four layers and detail 2, product and
-  sign-gated each measured 109.755 ms p95; absolute difference measured
-  123.937 ms; average-sum 127.808 ms. Five repeats per mode, heap floor
-  160,776 B, deterministic hashes, and matching before/after GRAM captures.
-- **Four-layer detail sweep:** detail 1–4 measured 69.776–69.777,
-  109.755, 139.415, and 170.365 ms p95. Each point had five consistent
-  repeats, intact heap and a paired LCD capture.
-- **Layer-count sweep at detail 1:** layers 1–8 measured 38.503–38.504,
-  49.147, 59.473, 69.776–69.777, 80.097, 90.409–90.410, 100.730–100.731,
-  and 111.041–111.042 ms p95. Three layers pass the 16 fps floor at 16.81 fps;
-  four layers and above miss it. All 40 repeats were stable with intact heap.
-- **Post-layer-sweep recovery:** 1×1 passed 20/20 at 24 fps with p95
-  38.503–38.505 ms, stable frame hash `91c5c6d9`, and matching `039d08e5` GRAM.
-- **One-hour 3×1 detail-1 qualification:** three layers, detail 1 and product
-  blend stayed live for 3,600 seconds. All five repeats measured 59.473 ms p95
-  (16.81 fps), with intact heap, stable `bf7fde51` frame hash and matching
-  `5812dbe1` GRAM captures. No reset or serial errors occurred.
-- **Post-one-hour 3×1 recovery:** 1×1 passed 20/20 at 24 fps; p95 was
-  38.503–38.505 ms, frame hash `91c5c6d9`, and paired GRAM `039d08e5` matched.
-- **3×1 blend comparison:** product and sign-gated each measured 59.473 ms
-  p95 (16.81 fps) and passed the 16 fps floor. Absolute difference measured
-  64.291 ms (15.55 fps), and average-sum 66.233–66.234 ms (15.10 fps); both
-  missed. All four modes were repeat-stable and each before/after GRAM pair
-  matched its own fixed-tick hash.
-- **Post-blend recovery:** 1×1 passed 20/20 at 24 fps, 38.503–38.504 ms p95,
-  with stable `91c5c6d9` frame output and matching `039d08e5` GRAM.
-- **Active external controls:** 18 ordered `PFX SET` operations across all
-  seven parameters stayed active throughout; every 0.5-second settle advanced
-  the frame tick. The final tuple returned exactly to baseline and its tick-17
-  GRAM hash again matched `f860b1b5`. The control tool left PFX running.
-- **Post-medium recovery:** after the 10-minute medium workload, 20 × 120-frame
-  1×1 runs passed 24 fps at 38.503–38.505 ms p95. Heaps stayed intact, paired
-  GRAM reads matched `039d08e5`, and the live PFX renderer was restored.
-- **Live workload transitions:** the active renderer moved 1×1 → 8×1 → 8×4 →
-  8×1 → 1×1 without reset or becoming inactive. Under 8×4, a `PFX SET` round
-  trip took 315 ms and the next one-second settle advanced four frames. The
-  final fixed-tick frame returned to the same `039d08e5` low-work image.
-- **Maximum-compute stability:** 8×4 ran live for 300 seconds, then completed
-  five 120-frame repeats. p95 stayed 312.222–312.223 ms, heap checks passed,
-  the paired GRAM reads matched `9bdf1c5f`, and no reset or serial error occurred.
-  The 16 fps target miss is expected for this 3.2 fps stress tuple.
-- **Repeated live transitions:** five cycles of 1×1→1×4→8×1→8×4 stayed active
-  through all 20 changes. One-second ticks advanced 4–27 frames; `PFX SET` RTT
-  medians ranged from 41.426 ms at 1×1 to 315.037 ms after 8×4. Returning to
-  the max tuple reproduced `9bdf1c5f`.
-- **Return to medium live:** 8×4→2×4→2×1 remained active after each of the three
-  ordered updates; the tick advanced 6–11 frames over the settles. The final
-  2×1 medium frame reproduced `f860b1b5`, and PFX was left running.
-- **Post-maximum recovery:** after the five-minute 8×4 soak and repeated live
-  transitions, 1×1 again passed all 20 × 120-frame repeats at 24 fps. p95 was
-  38.503–38.505 ms, heap checks remained intact, and paired LCD GRAM reads
-  matched `039d08e5`.
-- **Capture tooling:** `retro_param_sweep.py --snapshot-before` preserves a
-  separately named native GRAM readback before preview/benchmark; combine it
-  with `--snapshot` for a before/after pair. The firmware image is unchanged.
-- **Live-update host mode:** `retro_param_sweep.py --live-updates` verifies
-  identity and image provenance without sending STOP, requires an active PFX
-  renderer, then applies controls in order and validates status and tick
-  progression. `--snapshot-final` captures one final GRAM frame and verifies
-  the renderer running again.
+- The original O3 PFX application remains the comparison baseline: SHA-256 `41712a10ce51d73f3c014cc52cbf0fabb24af102abfe68b750d396b0001613bb`, source digest `b82aaa4007cc0d745adc0cbf7e03555136ad852cc9e7dbbb35739e78787e054a`.
+- Through cohort 108, 97 completed benchmark directories contain 223 parameter configurations and 157,320 raw frame samples. Two incomplete records are retained and separately explained. There are 204 native LCD GRAM readbacks across completed cohorts.
+- The user observed a still-looking effect and accepted that benchmark states can be static. PFX speed 0 intentionally freezes phase; speed 4 can make the animation subtle; fixed-tick `SNAP` frames repeat by design. Read-only status checks and live controls showed tick progression while the renderer was active.
+- Following manual app restart, the exact baseline image answered on COM28 but returned `PFX_STATUS active=0,tick=0`. That read-only check changed nothing. The controlled benchmark harness subsequently started PFX and left it running at the final workload.
+- No direct board access has occurred on COM16 or COM27.
 
-Evidence and raw UART data are in `PHYSICAL-QUALIFICATION-001.md`,
-`PHYSICAL-QUALIFICATION-002-PIPELINE-AND-BLENDS.md`, and cohort directories
-039–078. The report generator regenerates aggregate tables and CSVs:
+## Results added after the prior queue update
+
+| Cohort | Workload | Interval p95 | Interpretation |
+| --- | --- | ---: | --- |
+| 103 | 4×2, speed 4 | 109.755 ms | 8 equal harmonics distributed across four layers; paired GRAM `e24d065d`. |
+| 104 | 8×1, speed 8 | 111.041–111.044 ms | Same 8 harmonics concentrated across eight layers. |
+| 105 | 1×2, speed 8 | 48.499–48.500 ms | Equal 2-term work, fewer layers. |
+| 106 | 2×1, speed 8 | 49.147 ms | Equal 2-term work, more layers. |
+| 107 | 1×2, all blends | 48.499–53.012 ms | All four modes meet 18 fps; product and sign-gated are fastest. |
+| 108 | 2×1, all blends | 49.147–53.658 ms | All four modes meet 18 fps; product and sign-gated are fastest. |
+
+At equal work, 1×2 is 0.647 ms faster than 2×1 at speed 8. The 4×2 run is 1.289 ms faster than 8×1 using maximum p95 across ten repeats. Treat these as small measured differences for these tuples, not a general layer-count rule. Cohorts 107 and 108 contain after-only GRAM captures, not before/after pairs.
+
+The live control evidence includes a speed 0→8→4 preview whose tick advanced by 92 frames during each 10-second settle, a hue cycle and a scale orbit ending back at scale 512. These controls left PFX active. The read-only tick receipts 001–006 sampled a moving renderer without changing parameters.
+
+Full aggregate timing tables and per-cohort evidence are in [PFX physical qualification 001](PHYSICAL-QUALIFICATION-001.md) and [the continuation report](PHYSICAL-QUALIFICATION-002-PIPELINE-AND-BLENDS.md). Reproduce aggregate tables with:
 
 ```powershell
 python experiments/physical-envelope-001/tools/retro_param_report.py
-python -m unittest discover -s experiments/physical-envelope-001/tools -p test_retro_param_sweep.py -v
 ```
 
-## Next: ten-minute 3×1 sign-gated endurance
+## Exact phase-index cache candidate 001 — complete and rejected
 
-Both product and sign-gated blending pass the 16 fps floor at 3×1 detail 1 with
-identical p95. The four-mode sweep showed distinct native images, so qualify
-sign-gated for a ten-minute live interval plus repeated blocks before comparing
-its visual structure with product again. Detail 1 remains an explicit quality
-setting; retain full-detail modes separately.
+Candidate O3 SHA-256 `52d133b5deeecc62055486b33f9717d7befe1a171006ce2b39035083c06ae7cd` was installed on mission COM28 after MAC verification, exercised at CPU 240 MHz / LCD SPI 40 MHz, then replaced by the retained baseline. Candidate package, image/source archive and all physical evidence are in `evidence/retro-phase-index-cache-001/`.
 
-```powershell
-$fw = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001/firmware-o3.bin'
-$out = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001'
-python experiments/physical-envelope-001/tools/retro_param_sweep.py `
-  --firmware $fw --profile O3 --output "$out/physical-qualification-079-l3d1-signgated-10min" `
-  --target-fps 16 --set phase=0 --set speed=4 --set hue=128 --set scale_q8=512 `
-  --set layers=3 --set blend=3 --set detail=1 --frames 120 --repetitions 5 `
-  --preview-seconds 600 `
-  --transfer stream --rows 16 --pipe 1 --snapshot-before --snapshot --leave-live
-```
+The matched test used phase 0, speed 8, hue 128, scale 512, product blend, stream16/PIPE1, five 120-frame repeats, and frame-17 GRAM readbacks before and after. All three workloads produced identical RGB565 frame hashes and GRAM readbacks, and every heap integrity check passed. However, candidate 001 was slower at every load:
 
-Then run 1×1 recovery in `physical-qualification-080-l3d1-signgated-recovery`:
-24 fps, 20 × 120-frame repeats, with before/after GRAM captures. Keep the
-measured 24/18/16 fps limits separate: the present 3×1 point is qualified at
-16 fps only. Continue looking for quality-preserving speedups separately and
-do not claim 26 fps until p95 is at most 38.461 ms.
+| Workload | Baseline interval p95 | Cache interval p95 | Change | Candidate free heap | Frame/GRAM match |
+| --- | ---: | ---: | ---: | ---: | :---: |
+| 1×1, detail 1 | 38.505 ms | 44.318 ms | +15.10% time | 222,796 B (−13,440 B) | yes |
+| 4×2, detail 2 | 109.755 ms | 145.546 ms | +32.61% time | 222,796 B (−13,440 B) | yes |
+| 8×4, detail 4 | 312.222 ms | 437.009 ms | +39.97% time | 222,796 B (−13,440 B) | yes |
 
-## Current binding and safe operating limits
+The largest free block stayed 110,580 B. The 1×1 candidate crossed above the 24 FPS interval budget; 8×4 dropped from about 3.20 to 2.29 FPS. At 8×4, separate render/interval p95s were 312.216/312.222 ms on baseline and 437.003/437.009 ms with cache, so computation dominates the LCD transfer cost. The coordinate tables add four memory loads per wave term and 13,440 B static RAM; on this ESP32 that cost outweighs the saved multiplications. **Do not adopt this table-cache strategy for PFX.**
 
-- COM28 is the CH340 mission port. Every new cohort records the full runtime
-  identity and confirms the exact O3 image/source digest before state changes.
-- The historically verified mission MAC is `b8:bb:11:82:b2:24`. The last
-  reconnect preflight read the running app's exact image/source identity and
-  status without reset, flash, or MAC probe.
-- Leave COM16 and COM27 unopened. Do not open any other port as a fallback.
-- The board remains at 240 MHz CPU and 40 MHz SPI. Do not change either clock
-  for this campaign.
-- Qualified medium idle tuple:
-  `phase=0,speed=8,hue=128,scale_q8=512,layers=2,blend=1,detail=1`.
-- Stop a cohort on unexpected model/profile/image provenance, any reset,
-  malformed serial record, heap-integrity failure, or serial port loss. Do not
-  flash, erase, change fuses, or alter hardware clocks as part of these runs.
+The report and precise raw evidence are in [`physical-ab-001`](../retro-phase-index-cache-001/physical-ab-001/README.md). The report validator now binds the optimization profile, per-workload transport, receipts, raw UART bytes, snapshot metadata and RGB565/PNG payload hashes. Six synthetic tests cover transport cross-assignment, profile mismatch and corrupted evidence.
+
+## Baseline restoration and repeated recovery
+
+The original baseline O3 image (`41712a10ce51d73f3c014cc52cbf0fabb24af102abfe68b750d396b0001613bb`) was restored at application offset `0x10000`. COM28 matched the mission MAC `b8:bb:11:82:b2:24`; esptool verified the written image hash. Post-flash ID/source provenance matched the retained baseline. Other USB specimens were not opened.
+
+A 20-repeat, 120-frame recovery cohort at the same 1×1 workload passed the 24 FPS p95 threshold 20/20 times. Frame hash `650e8815`, frame-17 GRAM snapshot hashes and heap readings matched the earlier baseline run; interval p95 ranged 38.503–38.505 ms and heap integrity remained clean. The full capture is `evidence/retro-phase-index-cache-001/recovery-baseline-after-cache-001/`. A final one-repeat resume check left PFX active with that same parameter tuple.
+
+The A/B package’s bounded host equivalence tests passed 129 cases at O2/O3, but an independent review found signed 32-bit overflow near `INT32_MAX` in both reference and cache phase-offset expressions. The current test checks a uint32 phase wrap, not the signed boundary. Fix both paths with unsigned modulo-1024 arithmetic and add boundary cases before claiming full tick-domain equivalence or rebuilding the cache candidate. The archived v001 source and binaries are preserved in `source-inputs-v001.zip` and `firmware-*.bin`.
+
+## Next optimisation sequence
+
+1. Keep the mission board on the restored baseline O3 at 240 MHz / 40 MHz, with the 1×1 speed-8 PFX scene running.
+2. Address signed phase overflow in both renderers and add O2/O3 host checks around the `INT32_MAX` phase boundary and uint32 wrap. Record a new source digest; keep candidate 001’s slower result intact.
+3. Test a no-table, no-extra-RAM optimisation first: inspect Xtensa O3 assembly for multiply hoisting and compare loop-invariant/coordinate factoring against the reference at 1×1, 4×2 and 8×4. Reject any version that only saves CPU cycles in isolated kernels but worsens complete frame intervals.
+4. For each candidate, keep the same fixed parameters, 5×120-frame measurements, stream16/PIPE1, native frame-17 GRAM captures, hashes and heap checks. Install only after the guard verifies the mission MAC; write only the application partition and restore baseline after each A/B.
+
+Keep the CPU at 240 MHz and display SPI at 40 MHz. No overclocking, erase, fuse changes or access to COM16/COM27 is authorized.
+
+All serial tools keep DTR/RTS low, identify COM28 before state changes, retain raw UART evidence and use no on-screen text or scaling. Preserve live animation outside explicit benchmark/snapshot windows. No overclocking is approved.
+
+## Follow-on O3 blend specialization — physically qualified
+
+The reference O3 disassembly placed a four-way runtime blend branch in the
+inner harmonic loop. Candidate `retro-pfx-special-blend-001` dispatches once to
+one of four compile-time blend kernels. Native O2/O3/UBSan equivalence passed
+128 layer/detail/blend tuples and 64 high-tick boundary cases. ESP32 O2/O3
+builds passed. The target image adds 1,868 bytes of O3 flash occupancy and no
+static RAM; benchmark free heap and largest contiguous block remained
+236,236/110,580 bytes.
+
+Physical COM28 O3 measurements used 240 MHz CPU, 40 MHz ILI9341 writes,
+stream16/PIPE1, 120 frames × 5 repeats per tuple, paired tick-17 LCD GRAM
+captures, and identical PFX parameters apart from workload/blend:
+
+| Tuple | Blend | Baseline p95 ms | Specialized p95 ms | Speedup | Frame/GRAM | Heap |
+| --- | --- | ---: | ---: | ---: | :---: | :---: |
+| 1×1 | average-sum | 40.772 | 35.272 | 13.49% | exact | pass |
+| 1×1 | product | 38.504 | 36.249 | 5.86% | exact | pass |
+| 1×1 | absolute-difference | 40.123 | 33.988 | 15.29% | exact | pass |
+| 1×1 | sign-gated | 38.504 | 33.976 | 11.76% | exact | pass |
+| 4×2 | product | 109.755 | 99.756 | 9.11% | exact | pass |
+| 8×4 | product | 312.223 | 290.601 | 6.92% | exact | pass |
+
+Candidate and restored-baseline 20×120-frame product cohorts both met the
+24 fps p95 budget 20/20 times. Candidate p95 was 36.248–36.249 ms; baseline
+was 38.503–38.505 ms. The exact baseline O3 image is back on the CYD, and its
+1×1 product scene was left running. The guarded flash logs identify mission
+MAC `b8:bb:11:82:b2:24`; COM16 and COM27 were not accessed.
+
+Complete raw UART/snapshot evidence, build artifacts, exact source archive,
+assembly listings, and the reproducible strict comparator are under
+`evidence/retro-pfx-special-blend-001/`. See its `README.md`, `build-manifest.json`,
+`TARGET-ASSEMBLY-REVIEW-001.md`, and `physical-ab-001/README.md`. Recommendation:
+carry the specialization as an opt-in O3 PFX kernel for integration review;
+retain the reference kernel for O2 until O2 receives its own physical timing
+comparison. At peak 8×4 work the optimized image remains compute-bound at about
+3.44 completed frames per second, so this is a useful efficiency win, not a
+claim that maximum-detail PFX meets interactive frame rates.

@@ -53,6 +53,16 @@ bool checkTiles(const std::vector<uint16_t>& full, uint32_t tick,
             vl::renderRetroParamLab(tile.data(), 0, y, kWidth, rows, tick, params);
             if (!same(tile.data(), full.data() + static_cast<size_t>(y) * kWidth,
                       static_cast<size_t>(kWidth) * rows)) return false;
+#if defined(VLAB_RETRO_PFX_PHASE_CACHE)
+            vl::renderRetroParamLabCachedPhases(tile.data(), 0, y, kWidth, rows, tick, params);
+            if (!same(tile.data(), full.data() + static_cast<size_t>(y) * kWidth,
+                      static_cast<size_t>(kWidth) * rows)) return false;
+#endif
+#if defined(VLAB_RETRO_PFX_SPECIALIZED_BLEND)
+            vl::renderRetroParamLabSpecializedBlend(tile.data(), 0, y, kWidth, rows, tick, params);
+            if (!same(tile.data(), full.data() + static_cast<size_t>(y) * kWidth,
+                      static_cast<size_t>(kWidth) * rows)) return false;
+#endif
         }
     }
     std::vector<uint16_t> offset(37U * 9U);
@@ -61,6 +71,20 @@ bool checkTiles(const std::vector<uint16_t>& full, uint32_t tick,
         if (!same(offset.data() + static_cast<size_t>(y) * 37,
                   full.data() + static_cast<size_t>(73 + y) * kWidth + 41, 37)) return false;
     }
+#if defined(VLAB_RETRO_PFX_PHASE_CACHE)
+    vl::renderRetroParamLabCachedPhases(offset.data(), 41, 73, 37, 9, tick, params);
+    for (int y = 0; y < 9; ++y) {
+        if (!same(offset.data() + static_cast<size_t>(y) * 37,
+                  full.data() + static_cast<size_t>(73 + y) * kWidth + 41, 37)) return false;
+    }
+#endif
+#if defined(VLAB_RETRO_PFX_SPECIALIZED_BLEND)
+    vl::renderRetroParamLabSpecializedBlend(offset.data(), 41, 73, 37, 9, tick, params);
+    for (int y = 0; y < 9; ++y) {
+        if (!same(offset.data() + static_cast<size_t>(y) * 37,
+                  full.data() + static_cast<size_t>(73 + y) * kWidth + 41, 37)) return false;
+    }
+#endif
     return true;
 }
 }  // namespace
@@ -88,12 +112,44 @@ int main() {
             std::fprintf(stderr, "determinism failure at case %u\n", static_cast<unsigned>(index));
             return 1;
         }
+#if defined(VLAB_RETRO_PFX_PHASE_CACHE)
+        std::vector<uint16_t> cached(frame.size());
+        vl::renderRetroParamLabCachedPhases(cached.data(), 0, 0, kWidth, kHeight, 17, params);
+        if (frame != cached) {
+            std::fprintf(stderr, "cached/reference mismatch at case %u\n", static_cast<unsigned>(index));
+            return 1;
+        }
+#endif
+#if defined(VLAB_RETRO_PFX_SPECIALIZED_BLEND)
+        std::vector<uint16_t> specialized(frame.size());
+        vl::renderRetroParamLabSpecializedBlend(specialized.data(), 0, 0, kWidth, kHeight, 17, params);
+        if (frame != specialized) {
+            std::fprintf(stderr, "specialized/reference mismatch at case %u\n", static_cast<unsigned>(index));
+            return 1;
+        }
+#endif
         if (params.speed != 0) {
             vl::renderRetroParamLab(next.data(), 0, 0, kWidth, kHeight, 18, params);
             if (frame == next) {
                 std::fprintf(stderr, "motion failure at case %u\n", static_cast<unsigned>(index));
                 return 1;
             }
+#if defined(VLAB_RETRO_PFX_PHASE_CACHE)
+            vl::renderRetroParamLabCachedPhases(cached.data(), 0, 0, kWidth, kHeight, 18, params);
+            if (next != cached) {
+                std::fprintf(stderr, "next-frame cached/reference mismatch at case %u\n",
+                             static_cast<unsigned>(index));
+                return 1;
+            }
+#endif
+#if defined(VLAB_RETRO_PFX_SPECIALIZED_BLEND)
+            vl::renderRetroParamLabSpecializedBlend(specialized.data(), 0, 0, kWidth, kHeight, 18, params);
+            if (next != specialized) {
+                std::fprintf(stderr, "next-frame specialized/reference mismatch at case %u\n",
+                             static_cast<unsigned>(index));
+                return 1;
+            }
+#endif
         }
         if (countColors(frame) < 16 || !checkTiles(frame, 17, params)) {
             std::fprintf(stderr, "color/tile failure at case %u\n", static_cast<unsigned>(index));
@@ -114,6 +170,157 @@ int main() {
             return 1;
         }
     }
+    const vl::RetroParamLabParams physical_baseline{0, 8, 128, 512, 1, 1, 1};
+    std::vector<uint16_t> physical_reference(static_cast<size_t>(kWidth) * kHeight);
+    vl::renderRetroParamLab(physical_reference.data(), 0, 0, kWidth, kHeight,
+                            17, physical_baseline);
+    constexpr uint32_t kPhysicalFrame17Hash = 0x5dae1f81U;
+    if (frameHash(physical_reference) != kPhysicalFrame17Hash) {
+        std::fprintf(stderr, "baseline source changed physical tick-17 RGB565 hash: %08lx\n",
+                     static_cast<unsigned long>(frameHash(physical_reference)));
+        return 1;
+    }
+#if defined(VLAB_RETRO_PFX_PHASE_CACHE)
+    std::vector<uint16_t> physical_cached(physical_reference.size());
+    vl::renderRetroParamLabCachedPhases(physical_cached.data(), 0, 0, kWidth, kHeight,
+                                        17, physical_baseline);
+    if (physical_cached != physical_reference) {
+        std::fputs("cache differs from the physically captured tick-17 RGB565 baseline\n", stderr);
+        return 1;
+    }
+#endif
+#if defined(VLAB_RETRO_PFX_SPECIALIZED_BLEND)
+    std::vector<uint16_t> physical_specialized(physical_reference.size());
+    vl::renderRetroParamLabSpecializedBlend(physical_specialized.data(), 0, 0, kWidth, kHeight,
+                                            17, physical_baseline);
+    if (physical_specialized != physical_reference) {
+        std::fputs("specialized kernel differs from the physically captured tick-17 RGB565 baseline\n", stderr);
+        return 1;
+    }
+#endif
+    std::printf("PFX_PHYSICAL_BASELINE,PASS,tick=17,hash=%08lx\n",
+                static_cast<unsigned long>(frameHash(physical_reference)));
+#if defined(VLAB_RETRO_PFX_PHASE_CACHE)
+    constexpr int scales[] = {64, 256, 512, 768, 1024};
+    unsigned checked = 0;
+    for (int layers = 1; layers <= 8; ++layers) {
+        for (int detail = 1; detail <= 4; ++detail) {
+            for (int blend = 0; blend <= 3; ++blend) {
+                const unsigned selector = static_cast<unsigned>(layers + detail + blend);
+                const vl::RetroParamLabParams params{
+                    static_cast<uint16_t>((layers * 8191 + detail * 1237 + blend * 4001) & 65535),
+                    static_cast<uint8_t>(selector % 9),
+                    static_cast<uint8_t>((layers * 37 + detail * 53 + blend * 71) & 255),
+                    static_cast<uint16_t>(scales[selector % 5]),
+                    static_cast<uint8_t>(layers),
+                    static_cast<uint8_t>(blend),
+                    static_cast<uint8_t>(detail),
+                };
+                const uint32_t tick = static_cast<uint32_t>(layers * 179 + detail * 73 + blend * 31);
+                std::vector<uint16_t> reference(static_cast<size_t>(kWidth) * kHeight);
+                std::vector<uint16_t> cached(reference.size());
+                vl::renderRetroParamLab(reference.data(), 0, 0, kWidth, kHeight, tick, params);
+                vl::renderRetroParamLabCachedPhases(cached.data(), 0, 0, kWidth, kHeight, tick, params);
+                if (reference != cached) {
+                    std::fprintf(stderr, "exhaustive cached/reference mismatch at layers=%d detail=%d blend=%d scale=%u\n",
+                                 layers, detail, blend, static_cast<unsigned>(params.scale_q8));
+                    return 1;
+                }
+                ++checked;
+            }
+        }
+    }
+
+    constexpr uint32_t boundary_ticks[] = {
+        0x0fffffffU, 0x10000000U, 0x10000001U,
+        0x1fffffffU, 0x20000000U,
+        0xffffffefU, 0xfffffff0U, 0xfffffff1U,
+    };
+    unsigned boundary_checks = 0;
+    for (uint16_t phase : {uint16_t{0}, uint16_t{65535}}) {
+        const vl::RetroParamLabParams boundary_case{phase, 8, 255, 1024, 8, 2, 4};
+        std::vector<uint16_t> boundary_reference(static_cast<size_t>(kWidth) * kHeight);
+        std::vector<uint16_t> boundary_cached(boundary_reference.size());
+        for (uint32_t tick : boundary_ticks) {
+            vl::renderRetroParamLab(boundary_reference.data(), 0, 0, kWidth, kHeight,
+                                    tick, boundary_case);
+            vl::renderRetroParamLabCachedPhases(boundary_cached.data(), 0, 0, kWidth, kHeight,
+                                                tick, boundary_case);
+            if (boundary_reference != boundary_cached) {
+                std::fprintf(stderr,
+                             "cached/reference mismatch at phase-boundary tick=%08lx phase=%u\n",
+                             static_cast<unsigned long>(tick), static_cast<unsigned>(phase));
+                return 1;
+            }
+            ++boundary_checks;
+        }
+    }
+    std::printf("PFX_CACHE_EQUIVALENCE,PASS,tuples=%u,scale_values=5,blends=4,boundary_checks=%u\n",
+                checked, boundary_checks);
+#endif
+#if defined(VLAB_RETRO_PFX_SPECIALIZED_BLEND)
+    constexpr int specialized_scales[] = {64, 256, 512, 768, 1024};
+    unsigned specialized_checked = 0;
+    for (int layers = 1; layers <= 8; ++layers) {
+        for (int detail = 1; detail <= 4; ++detail) {
+            for (int blend = 0; blend <= 3; ++blend) {
+                const unsigned selector = static_cast<unsigned>(layers + detail + blend);
+                const vl::RetroParamLabParams params{
+                    static_cast<uint16_t>((layers * 8191 + detail * 1237 + blend * 4001) & 65535),
+                    static_cast<uint8_t>(selector % 9),
+                    static_cast<uint8_t>((layers * 37 + detail * 53 + blend * 71) & 255),
+                    static_cast<uint16_t>(specialized_scales[selector % 5]),
+                    static_cast<uint8_t>(layers),
+                    static_cast<uint8_t>(blend),
+                    static_cast<uint8_t>(detail),
+                };
+                const uint32_t tick = static_cast<uint32_t>(layers * 179 + detail * 73 + blend * 31);
+                std::vector<uint16_t> reference(static_cast<size_t>(kWidth) * kHeight);
+                std::vector<uint16_t> specialized(reference.size());
+                vl::renderRetroParamLab(reference.data(), 0, 0, kWidth, kHeight, tick, params);
+                vl::renderRetroParamLabSpecializedBlend(specialized.data(), 0, 0, kWidth, kHeight,
+                                                        tick, params);
+                if (reference != specialized) {
+                    std::fprintf(stderr,
+                                 "exhaustive specialized/reference mismatch at layers=%d detail=%d blend=%d scale=%u\n",
+                                 layers, detail, blend, static_cast<unsigned>(params.scale_q8));
+                    return 1;
+                }
+                ++specialized_checked;
+            }
+        }
+    }
+
+    constexpr uint32_t specialized_boundary_ticks[] = {
+        0x0fffffffU, 0x10000000U, 0x10000001U,
+        0x1fffffffU, 0x20000000U,
+        0xffffffefU, 0xfffffff0U, 0xfffffff1U,
+    };
+    unsigned specialized_boundary_checks = 0;
+    for (uint16_t phase : {uint16_t{0}, uint16_t{65535}}) {
+        for (int blend = 0; blend <= 3; ++blend) {
+            const vl::RetroParamLabParams boundary_case{phase, 8, 255, 1024, 8,
+                                                        static_cast<uint8_t>(blend), 4};
+            std::vector<uint16_t> boundary_reference(static_cast<size_t>(kWidth) * kHeight);
+            std::vector<uint16_t> boundary_specialized(boundary_reference.size());
+            for (uint32_t tick : specialized_boundary_ticks) {
+                vl::renderRetroParamLab(boundary_reference.data(), 0, 0, kWidth, kHeight,
+                                        tick, boundary_case);
+                vl::renderRetroParamLabSpecializedBlend(boundary_specialized.data(), 0, 0,
+                                                        kWidth, kHeight, tick, boundary_case);
+                if (boundary_reference != boundary_specialized) {
+                    std::fprintf(stderr,
+                                 "specialized/reference mismatch at phase-boundary tick=%08lx phase=%u blend=%d\n",
+                                 static_cast<unsigned long>(tick), static_cast<unsigned>(phase), blend);
+                    return 1;
+                }
+                ++specialized_boundary_checks;
+            }
+        }
+    }
+    std::printf("PFX_SPECIALIZED_EQUIVALENCE,PASS,tuples=%u,scale_values=5,blends=4,boundary_checks=%u\n",
+                specialized_checked, specialized_boundary_checks);
+#endif
     std::puts("PFX_CHECK_RESULT,PASS,cases=8,native=320x240,tile_rows=4|8|16,offset_tile=37x9");
     return 0;
 }

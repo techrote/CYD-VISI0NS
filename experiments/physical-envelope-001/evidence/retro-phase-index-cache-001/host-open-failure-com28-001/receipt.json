@@ -1,0 +1,46 @@
+{
+  "port": "COM28",
+  "firmware_path": "C:/cyd-diviner/CYD-VISI0NS-retro-perf-016/experiments/physical-envelope-001/evidence/retro-param-control-rig-001/firmware-o3.bin",
+  "firmware_bytes": 594800,
+  "firmware_sha256": "41712a10ce51d73f3c014cc52cbf0fabb24af102abfe68b750d396b0001613bb",
+  "firmware_md5": "e6e0a6448d335461735a252963c699c1",
+  "profile": "O3",
+  "parameter_ranges": {
+    "phase": [
+      0,
+      65535
+    ],
+    "speed": [
+      0,
+      8
+    ],
+    "hue": [
+      0,
+      255
+    ],
+    "scale_q8": [
+      64,
+      1024
+    ],
+    "layers": [
+      1,
+      8
+    ],
+    "blend": [
+      0,
+      3
+    ],
+    "detail": [
+      1,
+      4
+    ]
+  },
+  "started_unix": 1796242275.5980768,
+  "settings": [],
+  "status": "incomplete",
+  "updated_unix": 1796242275.6110647,
+  "error": "could not open port 'COM28': PermissionError(13, 'Access is denied.', None, 5)",
+  "serial_rx_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "serial_rx_bytes": 0,
+  "ended_unix": 1796242275.611064
+}

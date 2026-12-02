@@ -1,0 +1,329 @@
+{
+  "candidate": "retro-phase-index-cache-002",
+  "source_digest": "756e64214085883a9202fb443a0de43faea0dbd0c02a1cba88e9f07566a80481",
+  "archive": "source-inputs-v002.zip",
+  "archive_bytes": 310818,
+  "archive_sha256": "9b1f9e3a324f2c7971f5bdbc9bc8edf33c47ed01f54ed2e2863afa7e75ed8aa9",
+  "inputs": [
+    {
+      "path": "platformio.ini",
+      "bytes": 4997,
+      "sha256": "765c56fe00f45c6aa8a8e5b6330e40e3b981ec1b3312ff20226be265be078d45"
+    },
+    {
+      "path": "src/composite_kernels.cpp",
+      "bytes": 22488,
+      "sha256": "342aea1813bab8562ce56c2f2d864b7affea7df9c2af5a7f240b921441503b78"
+    },
+    {
+      "path": "src/composite_kernels.h",
+      "bytes": 5244,
+      "sha256": "224e95ca9abf0c69988c4de7021ffe4e83ff856d18d6cb534e1afa1a016c05ee"
+    },
+    {
+      "path": "src/hq16_pack.cpp",
+      "bytes": 36274,
+      "sha256": "44303fd2068c9e9280ef2c4b6ddc6b2dceabb5507a2feb061d9fe6f357d8d7c4"
+    },
+    {
+      "path": "src/hq16_pack.h",
+      "bytes": 519,
+      "sha256": "4f72d9d6597495d9d2dfd80263b14a273fd4bca5a2c61ece5ac3c24d516497e3"
+    },
+    {
+      "path": "src/hq30_pack.cpp",
+      "bytes": 26363,
+      "sha256": "cc5f5409546d97d2e097400dae18613f5c98cdeef1ad7421b1927162178ef4e9"
+    },
+    {
+      "path": "src/hq30_pack.h",
+      "bytes": 522,
+      "sha256": "95851bf87ccab60219f51f92fc2b831b2eb599ea2cff5857bc253aea47d81c01"
+    },
+    {
+      "path": "src/hq32_pack.cpp",
+      "bytes": 26822,
+      "sha256": "1915d47dc97854ad7f4e46907fa493e288b4efed9c5daca188fec3e40086298b"
+    },
+    {
+      "path": "src/hq32_pack.h",
+      "bytes": 550,
+      "sha256": "615aac3e555bca70aec28bfda9fca4aad36fd96df3ac7039d4b8a6d24ee30768"
+    },
+    {
+      "path": "src/hq_kit.h",
+      "bytes": 7116,
+      "sha256": "77f877cddf5b5ca9afed22bafe7b947404c6cc3af5284ba7ee15c4c9bbf22ef8"
+    },
+    {
+      "path": "src/hq_tables.cpp",
+      "bytes": 451560,
+      "sha256": "59ae0260caeec490481f511694c3c9e72bc22ffa51c485ba34b8f4275b97038e"
+    },
+    {
+      "path": "src/lab_kernels.cpp",
+      "bytes": 21221,
+      "sha256": "6501ff13f94fa43716ec8b0968d1713e805e7f8f38bc72a4417df98d9722c049"
+    },
+    {
+      "path": "src/lab_kernels.h",
+      "bytes": 2578,
+      "sha256": "815c13e8d09817c7c378d95b09b2dc4767a517fe22e2e0db10f84a2d15d59b52"
+    },
+    {
+      "path": "src/life_bits.cpp",
+      "bytes": 5132,
+      "sha256": "e057318b88c77e411371c69c7d0e5dac898d50e0b784a062acfdcf88c437bab4"
+    },
+    {
+      "path": "src/life_bits.h",
+      "bytes": 677,
+      "sha256": "25e1778c95049ddd696418619d3e1f6a7a23dab976000bc6dd70413d4d4ece52"
+    },
+    {
+      "path": "src/main.cpp",
+      "bytes": 158630,
+      "sha256": "88e9c00e746f0d498fc8bc8d0bb395c14e764007bafd396e031cfd5b7e7db150"
+    },
+    {
+      "path": "src/mask_kernels.cpp",
+      "bytes": 8269,
+      "sha256": "804059878d048a556d6b25e146d58794df35184bcfbf1b92c417dfb3796c9388"
+    },
+    {
+      "path": "src/mask_kernels.h",
+      "bytes": 2292,
+      "sha256": "112c196026ead82633f7d285ffc035d87037874379caca25163036c4870a6da7"
+    },
+    {
+      "path": "src/material_caustics.cpp",
+      "bytes": 9069,
+      "sha256": "3d4c0a34d112132ef1c2a977c5cdf6999848b39e2e1c1a1b586301a95353d698"
+    },
+    {
+      "path": "src/material_caustics.h",
+      "bytes": 1041,
+      "sha256": "5e89efe2d98d0b467f19661042ddd3d1dd722fd168296a6d9c47c0f03cec53c9"
+    },
+    {
+      "path": "src/material_cockpit.cpp",
+      "bytes": 8973,
+      "sha256": "93007bbd1dda215bc674d304e9c715176ecca32ca0ba0e1445c606f4198ef523"
+    },
+    {
+      "path": "src/material_cockpit.h",
+      "bytes": 651,
+      "sha256": "2db927d24aecd65362515e23a7525d60a3c86c11e682c2e69fd920e676ea8a72"
+    },
+    {
+      "path": "src/material_dispatch.cpp",
+      "bytes": 10019,
+      "sha256": "28785e6becf2a5e918ea5ab5a882bfd83a477bdc18c25380ee281a0e80a291d8"
+    },
+    {
+      "path": "src/material_dispatch.h",
+      "bytes": 1843,
+      "sha256": "b88b93e345ea674b6781c76455e7ed1ad27c731997bca848533acb1e969b7001"
+    },
+    {
+      "path": "src/material_fluids.cpp",
+      "bytes": 11436,
+      "sha256": "6e55199dc251c12132890a813faa1ab6e967907f9cb2720915e0021a6d42568f"
+    },
+    {
+      "path": "src/material_fluids.h",
+      "bytes": 988,
+      "sha256": "829ad4bd292387e92f1246f9197d687806a469e2a4bd57d5b1244c0d503c8141"
+    },
+    {
+      "path": "src/material_holocraft.cpp",
+      "bytes": 25324,
+      "sha256": "b0cfc69c2cd426f466e31369a72210b858534bd5377c080785009b033431ed28"
+    },
+    {
+      "path": "src/material_holocraft.h",
+      "bytes": 2239,
+      "sha256": "17936eb5feaa6c639559ad316b53d1028ac451f54bbec45b3bfe8431bda0b1ee"
+    },
+    {
+      "path": "src/material_nature.cpp",
+      "bytes": 23554,
+      "sha256": "666d3058e0922b43a69336dedca9a64042d1e2ea12cfbd9801a2367f67aec391"
+    },
+    {
+      "path": "src/material_nature.h",
+      "bytes": 806,
+      "sha256": "36b1a62f17eff4bcd4511843364caee3df724420d5ffb9a410b43e42fe180769"
+    },
+    {
+      "path": "src/material_prismatic.cpp",
+      "bytes": 5837,
+      "sha256": "dbc043417b7938b5af055b0198e486a0a28cef5eddd26bac4fa3db6bf634ccc6"
+    },
+    {
+      "path": "src/material_prismatic.h",
+      "bytes": 713,
+      "sha256": "f4cb852262212b35418d6d91abd5cb0c2b6b5f1a7ef4621671ab6b3972c5dcb9"
+    },
+    {
+      "path": "src/material_signal.cpp",
+      "bytes": 22643,
+      "sha256": "02c813c6ffdc72d5a55d1526113bf13508dec402004b389393581dea2c44db10"
+    },
+    {
+      "path": "src/material_signal.h",
+      "bytes": 881,
+      "sha256": "0650d45f6db5b1b534a20f0ec14a08808cae6c19ee806676e87c81ac2a729dfc"
+    },
+    {
+      "path": "src/material_thermal.cpp",
+      "bytes": 17403,
+      "sha256": "fd3c1bbd8a0d72d8cb1730905a62405bc2867343a166ac2e39d5bb7611bd9f10"
+    },
+    {
+      "path": "src/material_thermal.h",
+      "bytes": 1253,
+      "sha256": "1c16dc25777111195c2122edf3ae3ab6ad5e797d84cba7f454640ce087a09bf6"
+    },
+    {
+      "path": "src/material_trench.cpp",
+      "bytes": 28237,
+      "sha256": "cb0af827c015b4dd8f73b5c7c4537e29def8d2557818fea516a96cbe49e3da6d"
+    },
+    {
+      "path": "src/material_trench.h",
+      "bytes": 3014,
+      "sha256": "bdd72e5d4a61e49178aa6603cd8419e3cc0b6e7ce4b10a4f9f78d5e4481ebbba"
+    },
+    {
+      "path": "src/material_vapour.cpp",
+      "bytes": 26972,
+      "sha256": "39f278fd619dc8985a518161187df172b989313d10f7fa6884e3da8c1dfc84b6"
+    },
+    {
+      "path": "src/material_vapour.h",
+      "bytes": 2038,
+      "sha256": "0b3324fd0ac6686d5cc0a28ddb891ba34a8444b80cef7959d504293548f962a9"
+    },
+    {
+      "path": "src/material_wires.cpp",
+      "bytes": 7295,
+      "sha256": "0fc36a98574239d02721172fab2e09ec012f7af3b853d6f18cb68565c2d9d675"
+    },
+    {
+      "path": "src/material_wires.h",
+      "bytes": 779,
+      "sha256": "77e275f806a642c04782a18e010f86784a16b5e6403e86750a50671a8f8df17e"
+    },
+    {
+      "path": "src/oil_flow.cpp",
+      "bytes": 5349,
+      "sha256": "d6b1aa7c380e06c033e163aa13f909a4c9de7f5afdea8d5ac2338cc7c3c7efce"
+    },
+    {
+      "path": "src/oil_flow.h",
+      "bytes": 1101,
+      "sha256": "c4e80df07b55ef503882bd12060d3316f4c695ce132942b984240349a0782d17"
+    },
+    {
+      "path": "src/oil_kernels.cpp",
+      "bytes": 2537,
+      "sha256": "dee2ec425de3fca11536cdece1c28c285c96c39bdab3a98ba93bdf90054c93d3"
+    },
+    {
+      "path": "src/oil_kernels.h",
+      "bytes": 1111,
+      "sha256": "06f87f80ce6eb8ace7686dbc8d4e70f5d74b822df623f9f4e7152c446fb9b0e2"
+    },
+    {
+      "path": "src/retro18_pack.cpp",
+      "bytes": 29281,
+      "sha256": "c6eaee0ece72d6f41c6ce776ddfb5e4c4fd4624342420109af1c242824372e9d"
+    },
+    {
+      "path": "src/retro18_pack.h",
+      "bytes": 498,
+      "sha256": "4b09c2fd0236661aaf56b4924bb8432c162d52c42e75a867354b07d18172a04f"
+    },
+    {
+      "path": "src/retro24_fields.cpp",
+      "bytes": 13876,
+      "sha256": "97996a74bae8206676e8f7ff6931f5050d5d4230d2012873fe24d964c4499fa7"
+    },
+    {
+      "path": "src/retro24_fields.h",
+      "bytes": 410,
+      "sha256": "dfcfe630be2351d1902b9c4ad2ef199a085dceeb253390736a39246371d23973"
+    },
+    {
+      "path": "src/retro24_masks.cpp",
+      "bytes": 12292,
+      "sha256": "88a50fda36f33feeef13c4ad7d180390a6fc7555f5ac53de11eeeaa9060cdf7f"
+    },
+    {
+      "path": "src/retro24_masks.h",
+      "bytes": 379,
+      "sha256": "4db4f6a6178881e8e0f500e798f5e11f9ab4f7446c8c933283062be63dfc3a51"
+    },
+    {
+      "path": "src/retro26_pack.cpp",
+      "bytes": 26153,
+      "sha256": "3cf7477679a5491f1f26cf2d5bdc7e2f5ea07c0051a02abe9a74c9c9633384e8"
+    },
+    {
+      "path": "src/retro26_pack.h",
+      "bytes": 467,
+      "sha256": "d73c5741027a1c463f180da12d4e035ec966c95185be63f2c600af0b390cfc8a"
+    },
+    {
+      "path": "src/retro30_pack.cpp",
+      "bytes": 12823,
+      "sha256": "86dbcc51f5d123c626aad95b9d2a049e58f888c25ad6af6ef2d8e447e156df55"
+    },
+    {
+      "path": "src/retro30_pack.h",
+      "bytes": 403,
+      "sha256": "d18766ddbde2b99c9bd1bc24667fc99912eb522bbc85279113a9c93cbe496eb4"
+    },
+    {
+      "path": "src/retro32_pack.cpp",
+      "bytes": 23575,
+      "sha256": "ea009c40d8f0aa79639cfb0bd9cd3317018aa1922b7264f9a1435844dc4ca17a"
+    },
+    {
+      "path": "src/retro32_pack.h",
+      "bytes": 557,
+      "sha256": "e2494a2949cd2ae75565d737151e585bcc8d08c9a2a6ed70f908bf2d0a8c39e2"
+    },
+    {
+      "path": "src/retro_param_lab.cpp",
+      "bytes": 9639,
+      "sha256": "2676eead66805f2c40e3ddc1e8fc5160497c4e2dc27f409bdaca0fecf58fa21e"
+    },
+    {
+      "path": "src/retro_param_lab.h",
+      "bytes": 1329,
+      "sha256": "28796b145cda02bb5a03a184062ecb957f446ebba1ed3245dc7fd06cc16c21f9"
+    },
+    {
+      "path": "src/retro_showcase_dispatch.cpp",
+      "bytes": 5207,
+      "sha256": "3f25218563c281ef80bb3360287c2d641a67716ea019e067c3b12b2412fda56a"
+    },
+    {
+      "path": "src/retro_showcase_dispatch.h",
+      "bytes": 818,
+      "sha256": "3162eede8f4de21e5212ec182404870d185d1a764450921c079e37a2852b0ea9"
+    },
+    {
+      "path": "src/retro_showcase_main.cpp",
+      "bytes": 38316,
+      "sha256": "fcc096a5c3881e720e423caae20cac8d99c58b3308df55b28dce7ca4374c2b0a"
+    },
+    {
+      "path": "tools/identity.py",
+      "bytes": 379,
+      "sha256": "b0b98ebc378ef8e90dd0ce480c314c27eb83d9489e3a52cdb44c726c40004da9"
+    }
+  ]
+}
