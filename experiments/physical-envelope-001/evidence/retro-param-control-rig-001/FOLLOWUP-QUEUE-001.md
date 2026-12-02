@@ -36,6 +36,13 @@ sending `STOP` or changing parameters. COM16 and COM27 remain untouched.
   Thirty-eight updates occurred at 8×4; median `PFX SET` round trip was
   314.987 ms there (maximum 387.026 ms). The final medium tuple reproduced
   `f860b1b5` and PFX remained live.
+- **Repeated ten-minute maximum-compute stability:** 8×4 remained live for
+  600 seconds, then completed five 120-frame repeats at 312.222–312.223 ms p95.
+  Heap integrity passed, there were no reset/error records, and paired GRAM
+  reads matched `9bdf1c5f`. The 16 fps miss is expected for this ~3.2 fps case.
+- **Second post-maximum recovery:** after that 10-minute stress, 1×1 passed all
+  20 × 120-frame repeats at 24 fps, 38.503–38.505 ms p95, with intact heap and
+  matching `039d08e5` before/after GRAM hashes.
 - **Active external controls:** 18 ordered `PFX SET` operations across all
   seven parameters stayed active throughout; every 0.5-second settle advanced
   the frame tick. The final tuple returned exactly to baseline and its tick-17
@@ -73,34 +80,34 @@ sending `STOP` or changing parameters. COM16 and COM27 remain untouched.
 
 Evidence and raw UART data are in `PHYSICAL-QUALIFICATION-001.md`,
 `PHYSICAL-QUALIFICATION-002-PIPELINE-AND-BLENDS.md`, and cohort directories
-039–062. The report generator regenerates aggregate tables and CSVs:
+039–064. The report generator regenerates aggregate tables and CSVs:
 
 ```powershell
 python experiments/physical-envelope-001/tools/retro_param_report.py
 python -m unittest discover -s experiments/physical-envelope-001/tools -p test_retro_param_sweep.py -v
 ```
 
-## Next: repeat maximum-compute endurance
+## Next: twenty-minute maximum-compute endurance
 
-The 8×4 maximum tuple previously completed a five-minute live soak with intact
-heap and matching before/after GRAM. Repeat it for ten minutes after the rapid
-control sequence, then run the 1×1 recovery check. The maximum tuple is expected
-to miss 16 fps; use this run to measure stability, heap integrity, and image
-determinism, not to claim that target.
+The second 10-minute 8×4 run reproduced the five-minute baseline exactly. Extend
+the uninterrupted live interval to 20 minutes, retain paired GRAM captures and
+five repeated benchmark blocks, then repeat 1×1 recovery. The maximum tuple is
+expected to miss 16 fps; use this run to measure stability, heap integrity, and
+image determinism, not to claim that target.
 
 ```powershell
 $fw = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001/firmware-o3.bin'
 $out = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001'
 python experiments/physical-envelope-001/tools/retro_param_sweep.py `
-  --firmware $fw --profile O3 --output "$out/physical-qualification-063-maxwork-10min-repeat" `
+  --firmware $fw --profile O3 --output "$out/physical-qualification-065-maxwork-20min-soak" `
   --target-fps 16 --set phase=0 --set speed=4 --set hue=128 --set scale_q8=512 `
   --set layers=8 --set blend=1 --set detail=4 --frames 120 --repetitions 5 `
-  --preview-seconds 600 `
+  --preview-seconds 1200 `
   --transfer stream --rows 16 --pipe 1 --snapshot-before --snapshot --leave-live
 ```
 
-After 063, run a 1×1 post-stress recovery cohort at the 24 fps threshold with
-20 × 120-frame repeats and paired GRAM captures. Continue the search for a
+After 065, run another 1×1 post-stress recovery cohort at the 24 fps threshold
+with 20 × 120-frame repeats and paired GRAM captures. Continue the search for a
 quality-preserving 26 fps tuple only when firmware changes are practical. Do not
 claim that target until p95 is at most 38.461 ms; any quality reduction remains
 explicitly separate.

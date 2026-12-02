@@ -157,6 +157,17 @@ After the five-minute 8×4 maximum-compute soak and repeated live transitions, t
 The repeated low-work result returned to the earlier 38.503–38.505 ms p95 envelope and matching tick-17 GRAM hash, with intact heap checks after the sustained maximum workload.
 Evidence: [post-maximum low-work qualification with 2,400 raw frame samples](physical-qualification-059-post-max-lowwork/README.md).
 
+## Repeated post-maximum low-work recovery check
+
+After the second ten-minute 8×4 maximum-compute soak, the 1×1 workload was repeated 20 × 120 frames at 24 fps.
+
+| Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Result |
+| ---: | ---: | :---: | --- | :---: |
+| 20 × 120 | 38.503–38.505 ms | pass | 039d08e5 / 039d08e5 (match) | PASS at 24 fps |
+
+This repeats the earlier post-stress recovery envelope after the longer second maximum-compute run, with intact heap checks and a matching fixed-tick GRAM hash.
+Evidence: [second post-maximum low-work qualification with 2,400 raw frame samples](physical-qualification-064-post-max-lowwork-repeat/README.md).
+
 ## Five-minute maximum-compute stability cohort
 
 The 8×4 tuple remained live for 300 seconds before 5 × 120-frame repeats. This stress run is expected to miss 16 fps; its purpose is to qualify sustained maximum compute, heap integrity, serial capture and LCD readback stability.
@@ -166,6 +177,17 @@ The 8×4 tuple remained live for 300 seconds before 5 × 120-frame repeats. This
 | 300 s | 5 × 120 | 312.222–312.223 ms | pass | 9bdf1c5f / 9bdf1c5f (match) | expected miss at 16 fps |
 
 Evidence: [five-minute maximum-compute soak with raw repeated samples and paired GRAM captures](physical-qualification-056-maxwork-5min-soak/README.md).
+
+## Ten-minute maximum-compute repeat
+
+The 8×4 tuple ran live for 10 minutes, followed by 5 × 120-frame repeats. The 16 fps target miss is expected at this compute load; this is a stability and recovery test.
+
+| Live preview | Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Target |
+| ---: | ---: | ---: | :---: | --- | :---: |
+| 10 min | 5 × 120 | 312.222–312.223 ms | pass | 9bdf1c5f / 9bdf1c5f (match) | expected miss at 16 fps |
+
+The p95 range, heap integrity and fixed-tick GRAM hash reproduce the prior maximum-compute run; there was no reset or serial error.
+Evidence: [ten-minute maximum-compute repeat with 600 raw frame samples and paired GRAM captures](physical-qualification-063-maxwork-10min-repeat/README.md).
 
 ## Animation cadence, phase and saturated modulation
 

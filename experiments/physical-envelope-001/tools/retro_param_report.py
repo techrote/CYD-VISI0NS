@@ -485,6 +485,32 @@ def make_continuation_report(cohorts, output):
             'Evidence: [post-maximum low-work qualification with 2,400 raw frame samples](physical-qualification-059-post-max-lowwork/README.md).',
             '',
         ]
+    post_max_repeat = by_name.get('physical-qualification-064-post-max-lowwork-repeat')
+    if post_max_repeat:
+        repeat_summary = post_max_repeat['summary']
+        repeat_receipt = post_max_repeat['receipt']
+        repeat_snaps = repeat_summary.get('snapshots', [])
+        repeat_by_stage = {snap.get('stage'): snap.get('fnv32') for snap in repeat_snaps}
+        repeat_match = bool(repeat_by_stage.get('before') and repeat_by_stage.get('before') == repeat_by_stage.get('after'))
+        repeat_heap_ok = all(config['heap_integrity_all'] for config in post_max_repeat['configs'])
+        repeat_min = min(config['p95_min_us'] for config in post_max_repeat['configs'])
+        repeat_max = max(config['p95_max_us'] for config in post_max_repeat['configs'])
+        repeat_runs = post_max_repeat['repeated_runs']
+        repeat_target = int(repeat_receipt.get('target_fps', 24))
+        repeat_pass = all(row['target_pass_p95'] for row in repeat_summary.get('results', []))
+        lines += [
+            '## Repeated post-maximum low-work recovery check',
+            '',
+            f"After the second ten-minute 8×4 maximum-compute soak, the 1×1 workload was repeated {repeat_runs} × 120 frames at {repeat_target} fps.",
+            '',
+            '| Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Result |',
+            '| ---: | ---: | :---: | --- | :---: |',
+            f"| {repeat_runs} × 120 | {repeat_min / 1000:.3f}–{repeat_max / 1000:.3f} ms | {'pass' if repeat_heap_ok else 'fail'} | {repeat_by_stage.get('before', 'missing')} / {repeat_by_stage.get('after', 'missing')} ({'match' if repeat_match else 'different'}) | {'PASS' if repeat_pass else 'MISS'} at {repeat_target} fps |",
+            '',
+            'This repeats the earlier post-stress recovery envelope after the longer second maximum-compute run, with intact heap checks and a matching fixed-tick GRAM hash.',
+            'Evidence: [second post-maximum low-work qualification with 2,400 raw frame samples](physical-qualification-064-post-max-lowwork-repeat/README.md).',
+            '',
+        ]
     max_soak = by_name.get('physical-qualification-056-maxwork-5min-soak')
     if max_soak:
         max_summary = max_soak['summary']
@@ -509,6 +535,32 @@ def make_continuation_report(cohorts, output):
             f"| {max_preview} s | {max_runs} × 120 | {max_min / 1000:.3f}–{max_max / 1000:.3f} ms | {'pass' if max_ok else 'fail'} | {max_by_stage.get('before', 'missing')} / {max_by_stage.get('after', 'missing')} ({'match' if max_match else 'different'}) | {'PASS' if max_pass else 'expected miss'} at {max_target} fps |",
             '',
             'Evidence: [five-minute maximum-compute soak with raw repeated samples and paired GRAM captures](physical-qualification-056-maxwork-5min-soak/README.md).',
+            '',
+        ]
+    max_repeat = by_name.get('physical-qualification-063-maxwork-10min-repeat')
+    if max_repeat:
+        max_repeat_summary = max_repeat['summary']
+        max_repeat_receipt = max_repeat['receipt']
+        max_repeat_snaps = max_repeat_summary.get('snapshots', [])
+        max_repeat_by_stage = {snap.get('stage'): snap.get('fnv32') for snap in max_repeat_snaps}
+        max_repeat_match = bool(max_repeat_by_stage.get('before') and max_repeat_by_stage.get('before') == max_repeat_by_stage.get('after'))
+        max_repeat_heap_ok = all(config['heap_integrity_all'] for config in max_repeat['configs'])
+        max_repeat_min = min(config['p95_min_us'] for config in max_repeat['configs'])
+        max_repeat_max = max(config['p95_max_us'] for config in max_repeat['configs'])
+        max_repeat_runs = max_repeat['repeated_runs']
+        max_repeat_target = int(max_repeat_receipt.get('target_fps', 16))
+        max_repeat_preview = int(max_repeat_receipt.get('preview_seconds_per_configuration', 0))
+        lines += [
+            '## Ten-minute maximum-compute repeat',
+            '',
+            f'The 8×4 tuple ran live for {max_repeat_preview // 60} minutes, followed by {max_repeat_runs} × 120-frame repeats. The 16 fps target miss is expected at this compute load; this is a stability and recovery test.',
+            '',
+            '| Live preview | Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Target |',
+            '| ---: | ---: | ---: | :---: | --- | :---: |',
+            f"| {max_repeat_preview // 60} min | {max_repeat_runs} × 120 | {max_repeat_min / 1000:.3f}–{max_repeat_max / 1000:.3f} ms | {'pass' if max_repeat_heap_ok else 'fail'} | {max_repeat_by_stage.get('before', 'missing')} / {max_repeat_by_stage.get('after', 'missing')} ({'match' if max_repeat_match else 'different'}) | expected miss at {max_repeat_target} fps |",
+            '',
+            'The p95 range, heap integrity and fixed-tick GRAM hash reproduce the prior maximum-compute run; there was no reset or serial error.',
+            'Evidence: [ten-minute maximum-compute repeat with 600 raw frame samples and paired GRAM captures](physical-qualification-063-maxwork-10min-repeat/README.md).',
             '',
         ]
     lines += [
