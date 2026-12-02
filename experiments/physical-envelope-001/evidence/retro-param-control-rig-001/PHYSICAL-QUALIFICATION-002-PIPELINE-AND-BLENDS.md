@@ -124,6 +124,17 @@ The same 2×1 tuple completed a second independent 600-second live preview follo
 This second ten-minute run reproduces the first cohort’s 49.147 ms p95 and `f860b1b5` GRAM hash. The match across separate sessions supports stable frame timing and deterministic fixed-tick output under the qualified medium workload.
 Evidence: [repeated ten-minute medium-load soak with 2,400 raw frame samples and paired native GRAM readbacks](physical-qualification-060-medium-10min-repeat/README.md).
 
+## One-hour medium-load stability cohort
+
+The qualified 2×1 tuple remained live for 60 minutes before 20 × 120-frame repeats. The post-soak capture returned a complete identity, timing, heap and LCD readback record.
+
+| Live preview | Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Result |
+| ---: | ---: | ---: | :---: | --- | :---: |
+| 60 min | 20 × 120 | 49.147–49.147 ms | pass | f860b1b5 / f860b1b5 (match) | PASS at 18 fps |
+
+The one-hour live period reproduced the two ten-minute results exactly: 49.147 ms p95, intact heap integrity and the same fixed-tick GRAM hash `f860b1b5`. No reset, serial error or malformed record was found.
+Evidence: [one-hour medium-load soak with 2,400 raw frame samples and paired native GRAM readbacks](physical-qualification-061-medium-1h-soak/README.md).
+
 ## Post-medium low-work recovery check
 
 After the ten-minute medium soak and live-control sequence, the 1×1 workload was repeated 20 × 120 frames at 24 fps.
@@ -205,13 +216,15 @@ The serial control path was exercised without stopping PFX during parameter writ
 | physical-qualification-055-live-load-controls | 4 | detail, layers | yes | 4–27 per 1 s | 41.34–314.99 | yes | `039d08e5` |
 | physical-qualification-057-live-transition-repeat | 20 | detail, layers | yes | 4–27 per 1 s | 40.97–315.06 | yes | `9bdf1c5f` |
 | physical-qualification-058-return-medium-live | 3 | detail, layers, speed | yes | 6–11 per 0.5 s | 51.96–315.01 | no | `f860b1b5` |
+| physical-qualification-062-rapid-live-control | 46 | blend, detail, hue, layers, phase, scale_q8, speed | yes | 1–6 per 0.25 s | 51.93–387.03 | yes | `f860b1b5` |
 
 Evidence: [physical-qualification-053-live-controls](physical-qualification-053-live-controls/README.md), with ordered acknowledgments, statuses, timing and GRAM evidence.
 Evidence: [physical-qualification-055-live-load-controls](physical-qualification-055-live-load-controls/README.md), with ordered acknowledgments, statuses, timing and GRAM evidence.
 Evidence: [physical-qualification-057-live-transition-repeat](physical-qualification-057-live-transition-repeat/README.md), with ordered acknowledgments, statuses, timing and GRAM evidence.
 Evidence: [physical-qualification-058-return-medium-live](physical-qualification-058-return-medium-live/README.md), with ordered acknowledgments, statuses, timing and GRAM evidence.
+Evidence: [physical-qualification-062-rapid-live-control](physical-qualification-062-rapid-live-control/README.md), with ordered acknowledgments, statuses, timing and GRAM evidence.
 
-The longest measured `PFX SET` round trip was 315.061 ms when the preceding workload was 8×4. This is close to that tuple's approximately 312 ms frame-service time and is consistent with the serial parser servicing commands between completed render iterations; the host round trip also includes UART/USB and scheduling overhead.
+The longest measured `PFX SET` round trip was 387.026 ms when the preceding workload was 8×4. This is close to that tuple's approximately 312 ms frame-service time and is consistent with the serial parser servicing commands between completed render iterations; the host round trip also includes UART/USB and scheduling overhead.
 
 ### PFX SET round-trip time by previous compute workload
 

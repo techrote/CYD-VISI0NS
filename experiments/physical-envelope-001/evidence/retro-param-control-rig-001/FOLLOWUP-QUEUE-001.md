@@ -27,6 +27,15 @@ sending `STOP` or changing parameters. COM16 and COM27 remain untouched.
 - **Repeated ten-minute stability:** an independent second 600-second 2×1
   preview and 20 × 120-frame repeats again produced 49.147 ms p95, intact heap,
   and matching pre/post GRAM hash `f860b1b5`.
+- **One-hour medium stability:** a 3,600-second live preview followed by another
+  20 × 120-frame cohort reproduced 49.147 ms p95 in every block. Heap integrity
+  passed, there were no reset or serial-error records, and paired LCD GRAM
+  hashes again matched `f860b1b5`.
+- **Rapid live controls:** 46 ordered parameter changes across all seven
+  controls remained active and advanced 1–6 frame ticks during each settle.
+  Thirty-eight updates occurred at 8×4; median `PFX SET` round trip was
+  314.987 ms there (maximum 387.026 ms). The final medium tuple reproduced
+  `f860b1b5` and PFX remained live.
 - **Active external controls:** 18 ordered `PFX SET` operations across all
   seven parameters stayed active throughout; every 0.5-second settle advanced
   the frame tick. The final tuple returned exactly to baseline and its tick-17
@@ -64,63 +73,37 @@ sending `STOP` or changing parameters. COM16 and COM27 remain untouched.
 
 Evidence and raw UART data are in `PHYSICAL-QUALIFICATION-001.md`,
 `PHYSICAL-QUALIFICATION-002-PIPELINE-AND-BLENDS.md`, and cohort directories
-039–060. The report generator regenerates aggregate tables and CSVs:
+039–062. The report generator regenerates aggregate tables and CSVs:
 
 ```powershell
 python experiments/physical-envelope-001/tools/retro_param_report.py
 python -m unittest discover -s experiments/physical-envelope-001/tools -p test_retro_param_sweep.py -v
 ```
 
-## Next: one-hour medium stability qualification
+## Next: repeat maximum-compute endurance
 
-Extend the qualified 2×1 medium live preview to one hour, then repeat the 20 ×
-120-frame benchmark and paired GRAM captures. The second ten-minute cohort
-matched the first exactly; this longer interval checks cumulative stability
-without changing the tested firmware or clocks.
+The 8×4 maximum tuple previously completed a five-minute live soak with intact
+heap and matching before/after GRAM. Repeat it for ten minutes after the rapid
+control sequence, then run the 1×1 recovery check. The maximum tuple is expected
+to miss 16 fps; use this run to measure stability, heap integrity, and image
+determinism, not to claim that target.
 
 ```powershell
 $fw = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001/firmware-o3.bin'
 $out = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001'
 python experiments/physical-envelope-001/tools/retro_param_sweep.py `
-  --firmware $fw --profile O3 --output "$out/physical-qualification-061-medium-1h-soak" `
-  --target-fps 18 --set phase=0 --set speed=8 --set hue=128 --set scale_q8=512 `
-  --set layers=2 --set blend=1 --set detail=1 --frames 120 --repetitions 20 `
-  --preview-seconds 3600 `
+  --firmware $fw --profile O3 --output "$out/physical-qualification-063-maxwork-10min-repeat" `
+  --target-fps 16 --set phase=0 --set speed=4 --set hue=128 --set scale_q8=512 `
+  --set layers=8 --set blend=1 --set detail=4 --frames 120 --repetitions 5 `
+  --preview-seconds 600 `
   --transfer stream --rows 16 --pipe 1 --snapshot-before --snapshot --leave-live
 ```
 
-After the hour soak, continue alternating parameter modulation, low-work
-recovery, and maximum-compute stability cohorts. Continue the search for a
+After 063, run a 1×1 post-stress recovery cohort at the 24 fps threshold with
+20 × 120-frame repeats and paired GRAM captures. Continue the search for a
 quality-preserving 26 fps tuple only when firmware changes are practical. Do not
-claim that target until p95 is at most 38.461 ms. Any quality reduction remains
+claim that target until p95 is at most 38.461 ms; any quality reduction remains
 explicitly separate.
-
-### Prepared next: fast live-control modulation under peak compute
-
-Once cohort 061 closes COM28, start from its qualified live medium tuple and use
-the no-STOP update mode to move to 8×4, sweep all seven controls through their
-representative limits while PFX stays active, then restore medium and capture
-the final native GRAM frame. Each update gets a 250 ms settle; every set is
-acknowledged and followed by active-status and tick checks. This measures live
-control throughput across the compute extremes without treating it as a frame
-rate benchmark.
-
-```powershell
-$fw = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001/firmware-o3.bin'
-$out = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001'
-python experiments/physical-envelope-001/tools/retro_param_sweep.py `
-  --firmware $fw --profile O3 --output "$out/physical-qualification-062-rapid-live-control" `
-  --live-updates --preview-seconds 0.25 --snapshot-final --leave-live `
-  --set layers=8 --set detail=4 `
-  --set phase=0 --set phase=16384 --set phase=32768 --set phase=49152 --set phase=65535 --set phase=0 `
-  --set speed=0 --set speed=8 --set speed=1 --set speed=7 --set speed=4 `
-  --set hue=0 --set hue=51 --set hue=102 --set hue=153 --set hue=204 --set hue=255 --set hue=128 `
-  --set scale_q8=64 --set scale_q8=256 --set scale_q8=512 --set scale_q8=768 --set scale_q8=1024 --set scale_q8=512 `
-  --set blend=0 --set blend=1 --set blend=2 --set blend=3 --set blend=1 `
-  --set layers=1 --set layers=4 --set layers=8 --set layers=8 `
-  --set detail=1 --set detail=2 --set detail=4 --set detail=4 `
-  --set phase=0 --set speed=8 --set hue=128 --set scale_q8=512 --set layers=2 --set blend=1 --set detail=1
-```
 
 ## Current binding and safe operating limits
 

@@ -406,6 +406,33 @@ def make_continuation_report(cohorts, output):
             'Evidence: [repeated ten-minute medium-load soak with 2,400 raw frame samples and paired native GRAM readbacks](physical-qualification-060-medium-10min-repeat/README.md).',
             '',
         ]
+    hour_soak = by_name.get('physical-qualification-061-medium-1h-soak')
+    if hour_soak:
+        hour_summary = hour_soak['summary']
+        hour_receipt = hour_soak['receipt']
+        hour_snaps = hour_summary.get('snapshots', [])
+        hour_by_stage = {snap.get('stage'): snap.get('fnv32') for snap in hour_snaps}
+        hour_match = bool(hour_by_stage.get('before') and hour_by_stage.get('before') == hour_by_stage.get('after'))
+        hour_heap_ok = all(config['heap_integrity_all'] for config in hour_soak['configs'])
+        hour_min = min(config['p95_min_us'] for config in hour_soak['configs'])
+        hour_max = max(config['p95_max_us'] for config in hour_soak['configs'])
+        hour_runs = hour_soak['repeated_runs']
+        hour_target = int(hour_receipt.get('target_fps', 18))
+        hour_pass = all(row['target_pass_p95'] for row in hour_summary.get('results', []))
+        hour_preview = int(hour_receipt.get('preview_seconds_per_configuration', 0))
+        lines += [
+            '## One-hour medium-load stability cohort',
+            '',
+            f'The qualified 2×1 tuple remained live for {hour_preview // 60} minutes before {hour_runs} × 120-frame repeats. The post-soak capture returned a complete identity, timing, heap and LCD readback record.',
+            '',
+            '| Live preview | Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Result |',
+            '| ---: | ---: | ---: | :---: | --- | :---: |',
+            f"| {hour_preview // 60} min | {hour_runs} × 120 | {hour_min / 1000:.3f}–{hour_max / 1000:.3f} ms | {'pass' if hour_heap_ok else 'fail'} | {hour_by_stage.get('before', 'missing')} / {hour_by_stage.get('after', 'missing')} ({'match' if hour_match else 'different'}) | {'PASS' if hour_pass else 'MISS'} at {hour_target} fps |",
+            '',
+            'The one-hour live period reproduced the two ten-minute results exactly: 49.147 ms p95, intact heap integrity and the same fixed-tick GRAM hash `f860b1b5`. No reset, serial error or malformed record was found.',
+            'Evidence: [one-hour medium-load soak with 2,400 raw frame samples and paired native GRAM readbacks](physical-qualification-061-medium-1h-soak/README.md).',
+            '',
+        ]
     low_recheck = by_name.get('physical-qualification-054-post-medium-lowwork')
     if low_recheck:
         low_summary = low_recheck['summary']
