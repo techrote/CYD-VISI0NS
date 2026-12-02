@@ -324,6 +324,30 @@ Evidence: [one-hour 3×1 detail-1 soak](physical-qualification-075-l3d1-1h-soak/
 
 Evidence: [post-one-hour 1×1 recovery](physical-qualification-076-l3d1-1h-recovery/README.md).
 
+## Blend modes at the 3×1 16 fps operating point
+
+Each operator used five 120-frame repeats, with paired native GRAM captures.
+
+| Blend | p95 (ms) | Approx. fps | 16 fps | Repeat-stable | GRAM |
+| --- | ---: | ---: | :---: | :---: | --- |
+| average-sum | 66.234 | 15.10 | MISS | yes | `28f82265` match |
+| product interference | 59.473 | 16.81 | PASS | yes | `5812dbe1` match |
+| absolute difference | 64.291 | 15.55 | MISS | yes | `6f545185` match |
+| sign-gated | 59.473 | 16.81 | PASS | yes | `d472f96d` match |
+
+Product and sign-gated are tied at 59.473 ms and pass 16 fps. Average-sum and absolute difference miss the floor at 66.234 and 64.291 ms. Their 6.76 and 4.82 ms penalties explain why operator choice matters near the qualified edge; all four captured appearances remain available.
+Evidence: [four blend modes at 3×1 detail 1](physical-qualification-077-l3d1-blend-modes/README.md).
+
+## Post-3×1 blend-sweep recovery
+
+The 1×1 baseline completed 20 × 120-frame repeats after the four-operator comparison.
+
+| p95 range | Heap integrity | Before/after GRAM | 24 fps |
+| ---: | :---: | --- | :---: |
+| 38.503–38.504 ms | pass | `039d08e5` / `039d08e5` (match) | PASS |
+
+Evidence: [post-blend-sweep 1×1 recovery](physical-qualification-078-l3d1-blend-recovery/README.md).
+
 ## Animation cadence, phase and saturated modulation
 
 Speed and phase change the animation state but do not change the field iteration count. Their timing stayed flat at both 4×2 and 2×2. Hue and scale were then checked at the compute-heavy 8×2 tuple to see whether palette/spatial controls remain flat under saturation.

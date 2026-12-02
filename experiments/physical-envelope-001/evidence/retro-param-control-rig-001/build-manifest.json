@@ -134,8 +134,8 @@
       "application_write_verified": true,
       "cpu_mhz": 240,
       "display_write_hz": 40000000,
-      "completed_sweep_directories": 68,
-      "aggregated_parameter_configurations": 176,
+      "completed_sweep_directories": 70,
+      "aggregated_parameter_configurations": 181,
       "full_grid": "32 tuples x 3 repeats x 120 frames",
       "full_grid_pass_counts": {
         "16_fps": "5/32",
@@ -143,7 +143,7 @@
         "24_fps": "1/32",
         "26_fps_or_higher": "0/32"
       },
-      "lcd_gram_readbacks": 122,
+      "lcd_gram_readbacks": 132,
       "low_work_soak": "120 seconds live plus 20 x 120-frame repeats; 24 fps pass",
       "medium_work_soak": "120 seconds live plus 20 x 120-frame repeats; 18 fps pass",
       "max_work_soak": "60 seconds live plus 3 x 120-frame repeats; no reset or heap-integrity failure",
@@ -156,8 +156,8 @@
       "one_hour_maximum_compute_soak": "3600 seconds live at 8x4 plus 5 x 120-frame repeats; 312.222-312.223 ms p95, expected miss at 16 fps, heap intact and matching GRAM hash 9bdf1c5f, no reset or serial error",
       "report": "PHYSICAL-QUALIFICATION-001.md",
       "continued_report": "PHYSICAL-QUALIFICATION-002-PIPELINE-AND-BLENDS.md",
-      "aggregated_raw_samples": 110520,
-      "continued_raw_samples_after_initial_20_sweeps": 56040,
+      "aggregated_raw_samples": 115320,
+      "continued_raw_samples_after_initial_20_sweeps": 60840,
       "continued_pipeline_crossover": "stream16 PIPE0/PIPE1 at 1x1, 4x2, 8x4; 5 x 120 frames each; PIPE1 gain 2.056-2.058 ms; frame hashes match",
       "continued_transport_variants": "direct16, stream8, and legacy4 compared with stream16/PIPE1 at 1x1, 4x2, and 8x4; five repeats each; frame hashes match",
       "continued_blend_sweeps": "4 blend modes at 1x1, 2x2, 4x2, and 8x2 with five x 120-frame repeats and 16 native LCD GRAM snapshots; 4 modes at 8x4 with three x 120 frames; no heap failures",
@@ -186,7 +186,9 @@
       "detail1_layer_count_sweep": "1-8 layers at detail 1; five x 120-frame repeats per point; p95 38.503-38.504, 49.147, 59.473, 69.776-69.777, 80.097, 90.409-90.410, 100.730-100.731, and 111.041-111.042 ms; three layers pass 16 fps, all repeats deterministic and heaps intact",
       "post_layer_sweep_recovery": "20 x 120-frame 1x1 repeats passed 24 fps at 38.503-38.505 ms p95; heap intact, stable frame hash 91c5c6d9 and paired GRAM 039d08e5",
       "one_hour_3x1_detail1_soak": "3600 seconds live at 3x1 detail1 plus 5 x 120-frame repeats; 59.473 ms p95 (16.81 fps), 3.03 ms below the 16 fps interval limit, heap intact, stable frame hash bf7fde51 and paired GRAM 5812dbe1, no reset or serial errors",
-      "post_one_hour_3x1_recovery": "20 x 120-frame 1x1 repeats passed 24 fps at 38.503-38.505 ms p95; heap intact, frame hash 91c5c6d9 and paired GRAM 039d08e5"
+      "post_one_hour_3x1_recovery": "20 x 120-frame 1x1 repeats passed 24 fps at 38.503-38.505 ms p95; heap intact, frame hash 91c5c6d9 and paired GRAM 039d08e5",
+      "3x1_blend_comparison": "five x 120-frame repeats at layers=3/detail=1; product and sign-gated 59.473 ms (16.81 fps, pass16), absolute difference 64.291 ms (15.55 fps, miss16), average-sum 66.233-66.234 ms (15.10 fps, miss16); deterministic per-mode hashes and matching GRAM pairs",
+      "post_3x1_blend_recovery": "20 x 120-frame 1x1 repeats passed 24 fps at 38.503-38.504 ms p95; heap intact, frame hash 91c5c6d9 and paired GRAM 039d08e5"
     }
   },
   "status": "physically installed and qualified for external parameter control; performance envelope recorded; optimization campaign ongoing"

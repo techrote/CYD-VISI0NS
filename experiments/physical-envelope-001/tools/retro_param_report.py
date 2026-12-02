@@ -824,6 +824,49 @@ def make_continuation_report(cohorts, output):
             'Evidence: [post-one-hour 1×1 recovery](physical-qualification-076-l3d1-1h-recovery/README.md).',
             '',
         ]
+    layer_blends = by_name.get('physical-qualification-077-l3d1-blend-modes')
+    if layer_blends:
+        summary = layer_blends['summary']
+        lines += [
+            '## Blend modes at the 3×1 16 fps operating point',
+            '',
+            'Each operator used five 120-frame repeats, with paired native GRAM captures.',
+            '',
+            '| Blend | p95 (ms) | Approx. fps | 16 fps | Repeat-stable | GRAM |',
+            '| --- | ---: | ---: | :---: | :---: | --- |',
+        ]
+        for config in sorted(layer_blends['configs'], key=lambda item: int(item['blend'])):
+            rows = [row for row in summary.get('results', []) if int(row['blend']) == int(config['blend'])]
+            hashes = {row['frame_hash'] for row in rows}
+            snaps = [snap for snap in summary.get('snapshots', [])
+                     if int(snap.get('params', {}).get('blend', -1)) == int(config['blend'])]
+            snap_hashes = {snap.get('fnv32') for snap in snaps}
+            gramh = next(iter(snap_hashes)) if len(snaps) == 2 and len(snap_hashes) == 1 else 'unstable/missing'
+            lines.append(f"| {blend_labels.get(int(config['blend']), config['blend'])} | {config['p95_max_us'] / 1000:.3f} | {1_000_000 / config['p95_max_us']:.2f} | {'PASS' if config['pass_16fps'] else 'MISS'} | {'yes' if len(hashes) == 1 else 'no'} | `{gramh}` match |")
+        lines += [
+            '',
+            'Product and sign-gated are tied at 59.473 ms and pass 16 fps. Average-sum and absolute difference miss the floor at 66.234 and 64.291 ms. Their 6.76 and 4.82 ms penalties explain why operator choice matters near the qualified edge; all four captured appearances remain available.',
+            'Evidence: [four blend modes at 3×1 detail 1](physical-qualification-077-l3d1-blend-modes/README.md).',
+            '',
+        ]
+    layer_blend_recovery = by_name.get('physical-qualification-078-l3d1-blend-recovery')
+    if layer_blend_recovery:
+        summary = layer_blend_recovery['summary']
+        config = layer_blend_recovery['configs'][0]
+        snaps = summary.get('snapshots', [])
+        by_stage = {snap.get('stage'): snap.get('fnv32') for snap in snaps}
+        lines += [
+            '## Post-3×1 blend-sweep recovery',
+            '',
+            f"The 1×1 baseline completed {layer_blend_recovery['repeated_runs']} × 120-frame repeats after the four-operator comparison.",
+            '',
+            '| p95 range | Heap integrity | Before/after GRAM | 24 fps |',
+            '| ---: | :---: | --- | :---: |',
+            f"| {config['p95_min_us'] / 1000:.3f}–{config['p95_max_us'] / 1000:.3f} ms | {'pass' if config['heap_integrity_all'] else 'fail'} | `{by_stage.get('before', 'missing')}` / `{by_stage.get('after', 'missing')}` ({'match' if by_stage.get('before') == by_stage.get('after') else 'different'}) | {'PASS' if config['pass_24fps'] else 'MISS'} |",
+            '',
+            'Evidence: [post-blend-sweep 1×1 recovery](physical-qualification-078-l3d1-blend-recovery/README.md).',
+            '',
+        ]
     lines += [
         '## Animation cadence, phase and saturated modulation',
         '',

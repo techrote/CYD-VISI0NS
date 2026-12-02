@@ -79,6 +79,13 @@ sending `STOP` or changing parameters. COM16 and COM27 remain untouched.
   `5812dbe1` GRAM captures. No reset or serial errors occurred.
 - **Post-one-hour 3×1 recovery:** 1×1 passed 20/20 at 24 fps; p95 was
   38.503–38.505 ms, frame hash `91c5c6d9`, and paired GRAM `039d08e5` matched.
+- **3×1 blend comparison:** product and sign-gated each measured 59.473 ms
+  p95 (16.81 fps) and passed the 16 fps floor. Absolute difference measured
+  64.291 ms (15.55 fps), and average-sum 66.233–66.234 ms (15.10 fps); both
+  missed. All four modes were repeat-stable and each before/after GRAM pair
+  matched its own fixed-tick hash.
+- **Post-blend recovery:** 1×1 passed 20/20 at 24 fps, 38.503–38.504 ms p95,
+  with stable `91c5c6d9` frame output and matching `039d08e5` GRAM.
 - **Active external controls:** 18 ordered `PFX SET` operations across all
   seven parameters stayed active throughout; every 0.5-second settle advanced
   the frame tick. The final tuple returned exactly to baseline and its tick-17
@@ -116,32 +123,33 @@ sending `STOP` or changing parameters. COM16 and COM27 remain untouched.
 
 Evidence and raw UART data are in `PHYSICAL-QUALIFICATION-001.md`,
 `PHYSICAL-QUALIFICATION-002-PIPELINE-AND-BLENDS.md`, and cohort directories
-039–076. The report generator regenerates aggregate tables and CSVs:
+039–078. The report generator regenerates aggregate tables and CSVs:
 
 ```powershell
 python experiments/physical-envelope-001/tools/retro_param_report.py
 python -m unittest discover -s experiments/physical-envelope-001/tools -p test_retro_param_sweep.py -v
 ```
 
-## Next: 3×1 blend cost and appearance
+## Next: ten-minute 3×1 sign-gated endurance
 
-The one-hour three-layer, detail-1 product-blend test passed the 16 fps service
-floor and recovered cleanly. Compare all four blend operators at this same
-workload with paired captures to see which alternatives preserve that margin
-and visual character. Detail 1 remains an explicit quality setting; retain
-full-detail modes separately.
+Both product and sign-gated blending pass the 16 fps floor at 3×1 detail 1 with
+identical p95. The four-mode sweep showed distinct native images, so qualify
+sign-gated for a ten-minute live interval plus repeated blocks before comparing
+its visual structure with product again. Detail 1 remains an explicit quality
+setting; retain full-detail modes separately.
 
 ```powershell
 $fw = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001/firmware-o3.bin'
 $out = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001'
 python experiments/physical-envelope-001/tools/retro_param_sweep.py `
-  --firmware $fw --profile O3 --output "$out/physical-qualification-077-l3d1-blend-modes" `
+  --firmware $fw --profile O3 --output "$out/physical-qualification-079-l3d1-signgated-10min" `
   --target-fps 16 --set phase=0 --set speed=4 --set hue=128 --set scale_q8=512 `
-  --set layers=3 --set detail=1 --sweep blend=0:3:1 --frames 120 --repetitions 5 `
+  --set layers=3 --set blend=3 --set detail=1 --frames 120 --repetitions 5 `
+  --preview-seconds 600 `
   --transfer stream --rows 16 --pipe 1 --snapshot-before --snapshot --leave-live
 ```
 
-Then run 1×1 recovery in `physical-qualification-078-l3d1-blend-recovery`:
+Then run 1×1 recovery in `physical-qualification-080-l3d1-signgated-recovery`:
 24 fps, 20 × 120-frame repeats, with before/after GRAM captures. Keep the
 measured 24/18/16 fps limits separate: the present 3×1 point is qualified at
 16 fps only. Continue looking for quality-preserving speedups separately and
