@@ -162,7 +162,16 @@ inline uint16_t darkBackground(uint8_t field, uint8_t detail) {
 
 inline int distToLine(int value, int center) { return absI(value - center); }
 
+// Curves stay within 116 +/- 44, and every neon term (smoothBand, core and
+// sweep) is zero once the pixel is >= 10 rows from all three curves. Adding a
+// zero RGB triple is an exact identity for every RGB565 value (the 5/6-bit
+// expand-and-truncate round trip is lossless), so such pixels equal the dark
+// background colour.
+const int kNeonBandTop = 116 - 44 - 10;
+const int kNeonBandBottom = 116 + 44 + 10;
+
 uint16_t renderNeon(int x, int y, uint32_t tick, uint8_t field, uint8_t detail) {
+    if (y <= kNeonBandTop || y >= kNeonBandBottom) return darkBackground(field, detail);
     const int phase = tickPhase(tick);
     const int curveA = 116 + sine64((x / 5 + phase) & 63) * 36 / 127;
     const int curveB = 116 + sine64((x / 7 + phase + 24) & 63) * 26 / 127;
@@ -170,6 +179,7 @@ uint16_t renderNeon(int x, int y, uint32_t tick, uint8_t field, uint8_t detail) 
     const int da = distToLine(y, curveA);
     const int db = distToLine(y, curveB);
     const int dc = distToLine(y, curveC);
+    if (da >= 10 && db >= 10 && dc >= 10) return darkBackground(field, detail);
     const int pulse = 72 + sine64((phase + x / 18) & 63) * 20 / 127;
     const int activeA = smoothBand(da, 10) * pulse / 100;
     const int activeB = smoothBand(db, 10) * (84 + detail / 16) / 100;
@@ -216,32 +226,52 @@ uint16_t renderLed(int x, int y, uint32_t tick, uint8_t field, uint8_t detail) {
     return color;
 }
 
-uint16_t renderSpark(int x, int y, uint32_t tick, uint8_t field, uint8_t detail) {
-    const int cellX = x >> 3;
+struct SparkParticle {
+    bool live;
+    int centerX;
+    int centerY;
+    int radius;
+    int twinkle;
+};
+
+// Particle parameters depend only on the 8-pixel lane and the tick.
+void sparkLane(SparkParticle* particles, int cellX, uint32_t tick) {
+    const int phase = tickPhase(tick);
+    for (int particle = 0; particle < 4; ++particle) {
+        const uint32_t seed = latticeHash(cellX, particle, 0x2758341bu);
+        SparkParticle& p = particles[particle];
+        p.live = (seed & 7u) < 6u;
+        const int startY = static_cast<int>((seed >> 8) % 240u);
+        const int speed = 1 + static_cast<int>((seed >> 20) & 1u);
+        p.centerX = cellX * 8 + static_cast<int>(seed & 7u);
+        p.centerY = modPositive(startY - phase * speed + particle * 67, 240);
+        p.radius = 1 + static_cast<int>((seed >> 22) & 3u);
+        p.twinkle = 58 + sine64((phase + static_cast<int>(seed & 63u)) & 63) * 32 / 127;
+    }
+}
+
+uint16_t renderSpark(int x, int y, uint32_t tick, uint8_t field, uint8_t detail,
+                     const SparkParticle* particles) {
     const int phase = tickPhase(tick);
     uint16_t color = rgb565(1 + field / 60, 3 + detail / 32, 8 + field / 18);
     // Four particles per 8-pixel x lane rise through the whole display; the
     // y position is not derived from the current pixel's y-cell, so motion
     // remains continuous across tile boundaries and never loses its source.
     for (int particle = 0; particle < 4; ++particle) {
-        const uint32_t seed = latticeHash(cellX, particle, 0x2758341bu);
-        if ((seed & 7u) >= 6u) continue;
-        const int centerX = cellX * 8 + static_cast<int>(seed & 7u);
-        const int startY = static_cast<int>((seed >> 8) % 240u);
-        const int speed = 1 + static_cast<int>((seed >> 20) & 1u);
-        const int centerY = modPositive(startY - phase * speed + particle * 67, 240);
-        const int dx = absI(x - centerX);
-        int signedDy = y - centerY;
+        const SparkParticle& p = particles[particle];
+        if (!p.live) continue;
+        const int dx = absI(x - p.centerX);
+        if (dx > p.radius) continue;  // both terms below need dx <= radius
+        int signedDy = y - p.centerY;
         if (signedDy > 120) signedDy -= 240;
         else if (signedDy < -120) signedDy += 240;
-        const int radius = 1 + static_cast<int>((seed >> 22) & 3u);
-        const int twinkle = 58 + sine64((phase + static_cast<int>(seed & 63u)) & 63) * 32 / 127;
+        const int radius = p.radius;
         if (dx == 0 && signedDy >= 0 && signedDy <= radius + 5) {
             const int tail = 105 - signedDy * 13;
             color = addColor(color, maxI(0, tail + 35), maxI(0, tail * 3 / 4), maxI(0, tail / 4));
         }
         if (dx <= radius && absI(signedDy) <= radius) {
-            color = addColor(color, twinkle + 45, twinkle + 38, twinkle + 12);
+            color = addColor(color, p.twinkle + 45, p.twinkle + 38, p.twinkle + 12);
         }
     }
     const int emberPhase = modPositive(x * 3 - y * 2 + phase, 97);
@@ -468,23 +498,38 @@ void renderSignalFx(uint16_t* dst, int x0, int y0, int width, int rows,
     for (int row = 0; row < rows; ++row) {
         const int y = y0 + row;
         uint16_t* out = dst + row * width;
-        for (int col = 0; col < width; ++col) {
-            const int x = x0 + col;
-            const uint8_t field = sampleField(g_fieldA, x, y);
-            const uint8_t detail = sampleField(g_fieldB, x, y);
-            uint16_t color;
-            switch (effect) {
-                case 0: color = renderNeon(x, y, tick, field, detail); break;
-                case 1: color = renderLed(x, y, tick, field, detail); break;
-                case 2: color = renderSpark(x, y, tick, field, detail); break;
-                case 3: color = renderChargedMetal(x, y, tick, field, detail); break;
-                case 4: color = renderCircuitry(x, y, tick, field, detail); break;
-                case 5: color = renderRocket(x, y, tick, field, detail); break;
-                case 6: color = renderPipe(x, y, tick, field, detail); break;
-                default: color = renderChainlink(x, y, tick, field, detail); break;
-            }
-            out[col] = color;
+#define VL_SIGNAL_ROW(EXPR)                                         \
+        for (int col = 0; col < width; ++col) {                     \
+            const int x = x0 + col;                                 \
+            const uint8_t field = sampleField(g_fieldA, x, y);      \
+            const uint8_t detail = sampleField(g_fieldB, x, y);     \
+            out[col] = (EXPR);                                      \
         }
+        switch (effect) {
+            case 0: VL_SIGNAL_ROW(renderNeon(x, y, tick, field, detail)) break;
+            case 1: VL_SIGNAL_ROW(renderLed(x, y, tick, field, detail)) break;
+            case 2: {
+                SparkParticle particles[4];
+                int lane = -1;
+                for (int col = 0; col < width; ++col) {
+                    const int x = x0 + col;
+                    if ((x >> 3) != lane) {
+                        lane = x >> 3;
+                        sparkLane(particles, lane, tick);
+                    }
+                    const uint8_t field = sampleField(g_fieldA, x, y);
+                    const uint8_t detail = sampleField(g_fieldB, x, y);
+                    out[col] = renderSpark(x, y, tick, field, detail, particles);
+                }
+                break;
+            }
+            case 3: VL_SIGNAL_ROW(renderChargedMetal(x, y, tick, field, detail)) break;
+            case 4: VL_SIGNAL_ROW(renderCircuitry(x, y, tick, field, detail)) break;
+            case 5: VL_SIGNAL_ROW(renderRocket(x, y, tick, field, detail)) break;
+            case 6: VL_SIGNAL_ROW(renderPipe(x, y, tick, field, detail)) break;
+            default: VL_SIGNAL_ROW(renderChainlink(x, y, tick, field, detail)) break;
+        }
+#undef VL_SIGNAL_ROW
     }
 }
 
