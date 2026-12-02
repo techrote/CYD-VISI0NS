@@ -113,6 +113,17 @@ The 2×1 medium tuple remained live for 600 seconds before 20 × 120-frame PFX B
 The matched fixed-tick GRAM hash and unchanged p95 versus the earlier 120-second medium soaks show no measurable timing drift across this ten-minute run. The readback is from LCD controller GRAM, not an optical camera capture.
 Evidence: [10-minute medium-load soak with 2,400 raw frame samples and paired native GRAM readbacks](physical-qualification-052-medium-10min-soak/README.md).
 
+## Repeated ten-minute medium stability cohort
+
+The same 2×1 tuple completed a second independent 600-second live preview followed by 20 × 120-frame repeats.
+
+| Live preview | Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Result |
+| ---: | ---: | ---: | :---: | --- | :---: |
+| 600 s | 20 × 120 | 49.147–49.147 ms | pass | f860b1b5 / f860b1b5 (match) | PASS at 18 fps |
+
+This second ten-minute run reproduces the first cohort’s 49.147 ms p95 and `f860b1b5` GRAM hash. The match across separate sessions supports stable frame timing and deterministic fixed-tick output under the qualified medium workload.
+Evidence: [repeated ten-minute medium-load soak with 2,400 raw frame samples and paired native GRAM readbacks](physical-qualification-060-medium-10min-repeat/README.md).
+
 ## Post-medium low-work recovery check
 
 After the ten-minute medium soak and live-control sequence, the 1×1 workload was repeated 20 × 120 frames at 24 fps.

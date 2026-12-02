@@ -379,6 +379,33 @@ def make_continuation_report(cohorts, output):
             'Evidence: [10-minute medium-load soak with 2,400 raw frame samples and paired native GRAM readbacks](physical-qualification-052-medium-10min-soak/README.md).',
             '',
         ]
+    long_repeat = by_name.get('physical-qualification-060-medium-10min-repeat')
+    if long_repeat:
+        repeat_summary = long_repeat['summary']
+        repeat_receipt = long_repeat['receipt']
+        repeat_snaps = repeat_summary.get('snapshots', [])
+        repeat_by_stage = {snap.get('stage'): snap.get('fnv32') for snap in repeat_snaps}
+        repeat_match = bool(repeat_by_stage.get('before') and repeat_by_stage.get('before') == repeat_by_stage.get('after'))
+        repeat_heap_ok = all(config['heap_integrity_all'] for config in long_repeat['configs'])
+        repeat_min = min(config['p95_min_us'] for config in long_repeat['configs'])
+        repeat_max = max(config['p95_max_us'] for config in long_repeat['configs'])
+        repeat_runs = long_repeat['repeated_runs']
+        repeat_target = int(repeat_receipt.get('target_fps', 18))
+        repeat_pass = all(row['target_pass_p95'] for row in repeat_summary.get('results', []))
+        repeat_preview = int(repeat_receipt.get('preview_seconds_per_configuration', 0))
+        lines += [
+            '## Repeated ten-minute medium stability cohort',
+            '',
+            f'The same 2×1 tuple completed a second independent {repeat_preview}-second live preview followed by {repeat_runs} × 120-frame repeats.',
+            '',
+            '| Live preview | Repeats | p95 range | Heap integrity | Before/after LCD GRAM | Result |',
+            '| ---: | ---: | ---: | :---: | --- | :---: |',
+            f"| {repeat_preview} s | {repeat_runs} × 120 | {repeat_min / 1000:.3f}–{repeat_max / 1000:.3f} ms | {'pass' if repeat_heap_ok else 'fail'} | {repeat_by_stage.get('before', 'missing')} / {repeat_by_stage.get('after', 'missing')} ({'match' if repeat_match else 'different'}) | {'PASS' if repeat_pass else 'MISS'} at {repeat_target} fps |",
+            '',
+            'This second ten-minute run reproduces the first cohort’s 49.147 ms p95 and `f860b1b5` GRAM hash. The match across separate sessions supports stable frame timing and deterministic fixed-tick output under the qualified medium workload.',
+            'Evidence: [repeated ten-minute medium-load soak with 2,400 raw frame samples and paired native GRAM readbacks](physical-qualification-060-medium-10min-repeat/README.md).',
+            '',
+        ]
     low_recheck = by_name.get('physical-qualification-054-post-medium-lowwork')
     if low_recheck:
         low_summary = low_recheck['summary']

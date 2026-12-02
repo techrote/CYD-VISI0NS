@@ -24,6 +24,9 @@ sending `STOP` or changing parameters. COM16 and COM27 remain untouched.
 - **Ten-minute stability:** the 2×1 medium tuple had a 600-second live preview
   and 20 × 120-frame repeats. All 20 pass 18 fps at 49.147 ms p95, with intact
   heap, no reset/error and matching pre/post GRAM hash `f860b1b5`.
+- **Repeated ten-minute stability:** an independent second 600-second 2×1
+  preview and 20 × 120-frame repeats again produced 49.147 ms p95, intact heap,
+  and matching pre/post GRAM hash `f860b1b5`.
 - **Active external controls:** 18 ordered `PFX SET` operations across all
   seven parameters stayed active throughout; every 0.5-second settle advanced
   the frame tick. The final tuple returned exactly to baseline and its tick-17
@@ -61,36 +64,36 @@ sending `STOP` or changing parameters. COM16 and COM27 remain untouched.
 
 Evidence and raw UART data are in `PHYSICAL-QUALIFICATION-001.md`,
 `PHYSICAL-QUALIFICATION-002-PIPELINE-AND-BLENDS.md`, and cohort directories
-039–059. The report generator regenerates aggregate tables and CSVs:
+039–060. The report generator regenerates aggregate tables and CSVs:
 
 ```powershell
 python experiments/physical-envelope-001/tools/retro_param_report.py
 python -m unittest discover -s experiments/physical-envelope-001/tools -p test_retro_param_sweep.py -v
 ```
 
-## Next: repeat medium stability qualification
+## Next: one-hour medium stability qualification
 
-Repeat the ten-minute 2×1 medium live soak and its 20 × 120-frame qualification
-after the completed maximum-compute and post-maximum low-work return. This checks
-whether the very stable 49.147 ms result persists across a separate all-day run
-and whether the before/after LCD GRAM image stays deterministic.
+Extend the qualified 2×1 medium live preview to one hour, then repeat the 20 ×
+120-frame benchmark and paired GRAM captures. The second ten-minute cohort
+matched the first exactly; this longer interval checks cumulative stability
+without changing the tested firmware or clocks.
 
 ```powershell
 $fw = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001/firmware-o3.bin'
 $out = 'experiments/physical-envelope-001/evidence/retro-param-control-rig-001'
 python experiments/physical-envelope-001/tools/retro_param_sweep.py `
-  --firmware $fw --profile O3 --output "$out/physical-qualification-060-medium-10min-repeat" `
+  --firmware $fw --profile O3 --output "$out/physical-qualification-061-medium-1h-soak" `
   --target-fps 18 --set phase=0 --set speed=8 --set hue=128 --set scale_q8=512 `
   --set layers=2 --set blend=1 --set detail=1 --frames 120 --repetitions 20 `
-  --preview-seconds 600 `
+  --preview-seconds 3600 `
   --transfer stream --rows 16 --pipe 1 --snapshot-before --snapshot --leave-live
 ```
 
-If the repeated medium soak remains stable, continue alternating controlled
-parameter changes and known low-work recoveries with sustained medium and
-maximum-compute runs. Continue the search for a quality-preserving 26 fps tuple
-only when firmware changes are practical. Do not claim that target until p95 is
-at most 38.461 ms. Any quality reduction remains explicitly separate.
+After the hour soak, continue alternating parameter modulation, low-work
+recovery, and maximum-compute stability cohorts. Continue the search for a
+quality-preserving 26 fps tuple only when firmware changes are practical. Do not
+claim that target until p95 is at most 38.461 ms. Any quality reduction remains
+explicitly separate.
 
 ## Current binding and safe operating limits
 
