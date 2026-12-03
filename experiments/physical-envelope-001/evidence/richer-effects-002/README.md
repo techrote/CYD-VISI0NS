@@ -5,12 +5,15 @@ runtime FLASH/SRAM lookup selection. The new 36 remain IDs 0–35; Claude HQ30/H
 remain 36–107. Native 320×240 RGB565 throughout; no image approximation.
 
 **Status:** host exactness/forced-allocation-failure checks and target O2/O3
-builds passed. O3 has been installed on the mission CYD. The SRAM screen is
-running; its initial 36-scene results have 35 scenes passing both the 30 fps
-p95 and p99 thresholds. `pearl-shell` misses at approximately 34.65 ms.
-Longer qualification remains pending, so these initial windows do not establish
-sustained smoothness. The completed candidate 001 baseline screen and both PFX
-comparison cohorts remain in their original evidence package.
+builds passed. O3 is installed on the mission CYD. The 108-scene screen and all
+36 longer new-scene runs are complete. Each new scene ran 600 contiguous frames;
+35 had zero 30 fps deadline misses, while `pearl-shell` measured 34.709 ms p95.
+All 36 native LCD readbacks match their host references byte-for-byte, with raw
+SNAP/receipt membership verified. Free heap remained 150,932 bytes across all
+36 runs. This is frame-service evidence rather than optical panel timing.
+See [the complete report](PHYSICAL-RESULTS-001.md),
+[the physical atlas](physical-new600-snapshots-001/physical-atlas/README.md), and
+[the outcomes investigation](../../RICHER-OUTCOMES-001.md).
 
 O3 app: 587,056 B, SHA-256
 `70493ac8d9136df384b106c5d18f1e4b1e821fb5176f3c8fd74b6483ddab9648`.
@@ -29,8 +32,9 @@ copy. Every command drains pending DMA before selection. `RICH STATUS` reports
 
 Native O2/O3/UBSan checks compare all 108 candidate 001 references exactly, 216 full frames
 between modes, 76,800 point lookups, 76,800 row lookups, and 648 tile comparisons.
-The candidate's own physical results must establish whether the SRAM placement
-improves throughput. Design notes:
+Matched physical FLASH/SRAM controls confirm improvements with exact frame
+hashes; misses and the unresolved cross-image Mandala regression are retained.
+Design notes:
 [RICHER-POLAR-LUT-001](../../research/RICHER-POLAR-LUT-001.md).
 
 Use the same `tools/richer_campaign.py` with this packaged firmware and explicit

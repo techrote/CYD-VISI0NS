@@ -1,6 +1,6 @@
 {
   "mission": "RICHER-EFFECTS-001",
-  "status": "INSTALLED_PHYSICAL_COMPARISON_RUNNING",
+  "status": "PHYSICAL_108_SCREEN_AND_36X600_LCD_CAPTURE_COMPLETE_TARGET_MISSES_RECORDED",
   "board": {
     "port": "COM28",
     "mac": "b8:bb:11:82:b2:24",
@@ -654,5 +654,7 @@
       "md5": "be9851ac78e6e1f4f4ca80d9141a0fff"
     }
   ],
-  "physical_flash": "MAC b8:bb:11:82:b2:24 matched; app-only 0x10000; esptool hash verified"
+  "physical_flash": "MAC b8:bb:11:82:b2:24 matched; app-only 0x10000; esptool hash verified",
+  "physical_report": "PHYSICAL-RESULTS-001.md",
+  "physical_atlas": "physical-new600-snapshots-001/physical-atlas/README.md"
 }

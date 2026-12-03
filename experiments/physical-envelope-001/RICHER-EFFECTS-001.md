@@ -6,6 +6,9 @@ RGB565 output, no scaled framebuffer or display text overlays. Quality 0 is
 the intended image; quality 1 currently aliases it exactly. No quality reduction
 is silently selected.
 
+Measured results, memory/bandwidth budgets and the remaining candidate-003
+hardware step are summarized in [RICHER-OUTCOMES-001](RICHER-OUTCOMES-001.md).
+
 | IDs | Group | Target |
 | --- | --- | --- |
 | 0–17 | New optical fields, moire and bitplane compositions | 30 fps |
