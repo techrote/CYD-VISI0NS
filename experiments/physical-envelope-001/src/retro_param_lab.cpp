@@ -203,9 +203,66 @@ static void renderRetroParamLabBlendSpecializedImpl(
     }
 }
 
+// Exact 1x1 micro-kernel. With one plane and one harmonic, the nested loops,
+// layer multipliers, harmonic offsets and Q12 averaging all reduce to these
+// two phase-table reads and one blend. Keep the general renderer as the
+// reference and use this path only when the validated tuple is exactly 1x1.
+template <int Blend>
+static void renderRetroParamLabSingleTermImpl(
+    uint16_t* dst, int x0, int y0, int w, int h, uint32_t tick,
+    const RetroParamLabParams& input) {
+    if (!dst || w <= 0 || h <= 0) return;
+
+    const unsigned speed = static_cast<unsigned>(clamp(input.speed, 0, 8));
+    const unsigned hue = input.hue;
+    const int scale_q8 = clamp(input.scale_q8, 64, 1024);
+    const uint32_t phase = static_cast<uint32_t>(input.phase >> 6) + tick * speed;
+    const uint32_t phase3 = phase * 3U;
+    const uint32_t* palette = kPalette[kPrism];
+
+    for (int row = 0; row < h; ++row) {
+        const int y = y0 + row;
+        const uint32_t* dither = kDither[y & 3];
+        uint16_t* out = dst + row * w;
+        const int v = ((y - 120) * scale_q8) >> 5;
+        for (int col = 0; col < w; ++col) {
+            const int x = x0 + col;
+            const int u = ((x - 160) * scale_q8) >> 5;
+            const int a = sinQ12(static_cast<uint32_t>(u + v) + phase);
+            const int b = sinQ12(static_cast<uint32_t>(v * 2 - u) + phase3);
+            int accumulated;
+            if constexpr (Blend == 0) {
+                accumulated = (a + b) >> 1;
+            } else if constexpr (Blend == 1) {
+                accumulated = (a * b) >> 12;
+            } else if constexpr (Blend == 2) {
+                accumulated = (absValue(a - b) >> 1) - 2048;
+            } else {
+                accumulated = a >= 0 ? b : -b;
+            }
+
+            // For one term, reciprocal_q12 is exactly 4096, so the existing
+            // mean expression ((accumulated * 4096) >> 12) is accumulated.
+            const int index = (128 + (accumulated >> 5) + static_cast<int>(hue)) & 255;
+            out[col] = pal(palette, static_cast<unsigned>(index), dither, x);
+        }
+    }
+}
+
 void renderRetroParamLabSpecializedBlend(uint16_t* dst, int x0, int y0, int w, int h,
                                          uint32_t tick, const RetroParamLabParams& input) {
-    switch (clamp(input.blend, 0, 3)) {
+    const int blend = clamp(input.blend, 0, 3);
+    if (clamp(input.layers, 1, 8) == 1 && clamp(input.detail, 1, 4) == 1) {
+        switch (blend) {
+            case 0: renderRetroParamLabSingleTermImpl<0>(dst, x0, y0, w, h, tick, input); break;
+            case 1: renderRetroParamLabSingleTermImpl<1>(dst, x0, y0, w, h, tick, input); break;
+            case 2: renderRetroParamLabSingleTermImpl<2>(dst, x0, y0, w, h, tick, input); break;
+            default: renderRetroParamLabSingleTermImpl<3>(dst, x0, y0, w, h, tick, input); break;
+        }
+        return;
+    }
+
+    switch (blend) {
         case 0: renderRetroParamLabBlendSpecializedImpl<0>(dst, x0, y0, w, h, tick, input); break;
         case 1: renderRetroParamLabBlendSpecializedImpl<1>(dst, x0, y0, w, h, tick, input); break;
         case 2: renderRetroParamLabBlendSpecializedImpl<2>(dst, x0, y0, w, h, tick, input); break;
