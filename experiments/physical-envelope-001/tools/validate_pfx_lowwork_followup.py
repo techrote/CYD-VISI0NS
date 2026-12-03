@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "evidence" / "retro-pfx-lowwork-002"
 BASELINE_RUN = EVIDENCE / "physical-baseline-post-reset-001"
 SCALE_RUN = EVIDENCE / "physical-scale-sweep-post-reset-001"
+LIVE_RUN = EVIDENCE / "live-modulation-post-reset-001"
 FIRMWARE_SHA256 = "52994501c944adfd5f9ac0341f64657d43f844b0a660efa29f3df06caf15644e"
 BASE_PARAMETERS = {
     "phase": 0,
@@ -138,10 +139,60 @@ def validate_scale_sweep() -> dict:
     }
 
 
+def validate_live_updates() -> dict:
+    receipt = load_json(LIVE_RUN / "receipt.json")
+    compact = load_json(LIVE_RUN / "live-updates.json")
+    require(receipt.get("status") == "complete", "live-update receipt is incomplete")
+    require(receipt.get("mode") == "live_updates", "capture is not a live-update run")
+    require(receipt.get("port") == "COM28", "unexpected live-update port")
+    require(receipt.get("firmware_sha256") == FIRMWARE_SHA256, "wrong live-update firmware")
+    require(receipt.get("end_state") == "live_pfx", "PFX was not left active")
+    require(sha256(LIVE_RUN / "serial-rx.bin") == receipt.get("serial_rx_sha256"),
+            "live-update serial RX hash mismatch")
+    updates = receipt.get("live_updates", [])
+    expected = [
+        ("hue", 0), ("hue", 64), ("hue", 128), ("hue", 192), ("hue", 255),
+        ("scale_q8", 64), ("scale_q8", 512), ("scale_q8", 1024),
+        ("speed", 0), ("speed", 4), ("speed", 8),
+        ("scale_q8", 544), ("hue", 192),
+    ]
+    require([(item.get("name"), item.get("value")) for item in updates] == expected,
+            "live-update sequence differs")
+    for item in updates:
+        require(item.get("after", {}).get("active") == "1", "PFX stopped after a parameter write")
+        require(item.get("settled", {}).get("active") == "1", "PFX stopped during settle")
+        require(item.get("settle_tick_delta") == 30, "unexpected tick advance during one-second settle")
+        require(item.get("ack", "").startswith("OK,PFX_SET,"), "missing PFX_SET acknowledgment")
+        require(float(item.get("set_round_trip_ms", 0)) > 0, "invalid SET round-trip time")
+    final = receipt.get("final_snapshot", {})
+    require(final.get("params") == {
+        "phase": 0, "speed": 8, "hue": 192, "scale_q8": 544,
+        "layers": 1, "blend": 3, "detail": 1,
+    }, "final live tuple differs")
+    require(compact.get("serial_rx_sha256") == receipt.get("serial_rx_sha256"),
+            "compact live-update report raw hash mismatch")
+    snapshot_path = LIVE_RUN / "snapshots" / f"{final['png'][:-4]}.json"
+    snapshot = validate_snapshot(LIVE_RUN, snapshot_path)
+    require(snapshot.get("rgb565le_sha256") == final.get("rgb565le_sha256"),
+            "final live snapshot metadata differs")
+    latencies = [float(item["set_round_trip_ms"]) for item in updates]
+    return {
+        "updates": len(updates),
+        "tick_delta_per_one_second_settle": 30,
+        "set_round_trip_ms_min": round(min(latencies), 3),
+        "set_round_trip_ms_max": round(max(latencies), 3),
+        "end_state": receipt["end_state"],
+        "final_tuple": final["params"],
+        "final_gram_sha256": snapshot["rgb565le_sha256"],
+        "raw_serial_sha256": receipt["serial_rx_sha256"],
+    }
+
+
 def main() -> None:
     result = {
         "baseline": validate_baseline(),
         "scale_sweep": validate_scale_sweep(),
+        "live_updates": validate_live_updates(),
         "result": "PASS",
     }
     print(json.dumps(result, indent=2))

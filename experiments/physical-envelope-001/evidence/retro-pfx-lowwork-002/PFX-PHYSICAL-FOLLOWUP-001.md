@@ -62,6 +62,27 @@ ms/frame; measured p95 is about 33.98 ms. Reaching 30 fps requires at least
 separate SPI wait from renderer and scheduling costs; the candidate A/B will
 measure the effect of removing single-term loop and averaging overhead.
 
+## Live control during animation
+
+Without rebooting or stopping the renderer, 13 serial `PFX SET` changes were
+applied across hue (0, 64, 128, 192, 255), scale (64, 512, 1024, then 544),
+and speed (0, 4, 8). Every write was acknowledged and followed by a status
+query reporting `active=1`. During each one-second settle, the frame tick
+advanced exactly 30. `PFX SET` host round-trip times ranged from 36.297 to
+37.099 ms; these include serial transport and host scheduling and are not an
+isolated kernel timing.
+
+The run ended with the renderer still active at phase=0, speed=8, hue=192,
+scale_q8=544, layers=1, sign-gated blend, detail=1. Its final tick-17 LCD GRAM
+readback has FNV-32 `2f909c6f` and SHA-256
+`bd6b527a3185cc12f0b1f944dacb3136b6665688b97df1bc82ac10d6255967e3`; the raw
+serial capture SHA-256 is
+`50bffbab5a4570ac90f5d561fa33d45c957b3a0b24933cdcc3771d49c936817f`. The full
+serial update sequence and response timings are retained in
+[`live-modulation-post-reset-001`](live-modulation-post-reset-001/README.md).
+This checks live control continuity; frame-p95 results remain those in the
+separate benchmark captures above.
+
 ## Raw evidence and captures
 
 The post-reset baseline capture is in
@@ -81,6 +102,7 @@ python tools/validate_pfx_lowwork_followup.py
 ```
 
 It prints the verified ranges and SHA-256 values and exits nonzero on mismatch.
+The validator covers the baseline, scale sweep, and live-update capture.
 
 The candidate must be flashed only after a no-reset bootloader probe on COM28
 returns mission MAC `b8:bb:11:82:b2:24`; the approved write is the application

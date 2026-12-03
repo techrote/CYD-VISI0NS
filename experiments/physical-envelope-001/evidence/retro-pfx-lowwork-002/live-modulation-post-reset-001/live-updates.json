@@ -1,0 +1,981 @@
+{
+  "classification": "Live PFX control changes while the renderer remains active; LCD captures are explicit stop/render/readback/restart points.",
+  "firmware_sha256": "52994501c944adfd5f9ac0341f64657d43f844b0a660efa29f3df06caf15644e",
+  "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+  "provenance": "PROVENANCE,source_digest=ff769721be5a7bd2e5c350f3f1cccd66e38586874116269ab1afd4cae7dcf2d8,sketch_md5=6cf85b1ae2b8f9fe61adf98b03f7ccff,build=Dec  2 2026 21:15:50",
+  "transport_readback": {
+    "transfer": "stream",
+    "rows": 16,
+    "pipe": 1
+  },
+  "initial_status": "PFX_STATUS,active=1,tick=10166,phase=0,speed=8,hue=128,scale_q8=1024,layers=1,blend=3,detail=1,tuple=51cccf1a",
+  "settle_seconds": 1.0,
+  "updates": [
+    {
+      "name": "hue",
+      "value": 0,
+      "ack": "OK,PFX_SET,name=hue,value=0,phase=0,speed=8,hue=0,scale_q8=1024,layers=1,blend=3,detail=1,tuple=95ac139a",
+      "set_round_trip_ms": 36.29740001633763,
+      "before": {
+        "active": "1",
+        "tick": 10171,
+        "phase": "0",
+        "speed": "8",
+        "hue": "128",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "51cccf1a",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 128,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "after": {
+        "active": "1",
+        "tick": 10173,
+        "phase": "0",
+        "speed": "8",
+        "hue": "0",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "95ac139a",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 0,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settled": {
+        "active": "1",
+        "tick": 10203,
+        "phase": "0",
+        "speed": "8",
+        "hue": "0",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "95ac139a",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 0,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settle_tick_delta": 30,
+      "snapshot": null
+    },
+    {
+      "name": "hue",
+      "value": 64,
+      "ack": "OK,PFX_SET,name=hue,value=64,phase=0,speed=8,hue=64,scale_q8=1024,layers=1,blend=3,detail=1,tuple=73bc715a",
+      "set_round_trip_ms": 36.504499963484704,
+      "before": {
+        "active": "1",
+        "tick": 10204,
+        "phase": "0",
+        "speed": "8",
+        "hue": "0",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "95ac139a",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 0,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "after": {
+        "active": "1",
+        "tick": 10206,
+        "phase": "0",
+        "speed": "8",
+        "hue": "64",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "73bc715a",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 64,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settled": {
+        "active": "1",
+        "tick": 10236,
+        "phase": "0",
+        "speed": "8",
+        "hue": "64",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "73bc715a",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 64,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settle_tick_delta": 30,
+      "snapshot": null
+    },
+    {
+      "name": "hue",
+      "value": 128,
+      "ack": "OK,PFX_SET,name=hue,value=128,phase=0,speed=8,hue=128,scale_q8=1024,layers=1,blend=3,detail=1,tuple=51cccf1a",
+      "set_round_trip_ms": 36.81640001013875,
+      "before": {
+        "active": "1",
+        "tick": 10237,
+        "phase": "0",
+        "speed": "8",
+        "hue": "64",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "73bc715a",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 64,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "after": {
+        "active": "1",
+        "tick": 10239,
+        "phase": "0",
+        "speed": "8",
+        "hue": "128",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "51cccf1a",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 128,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settled": {
+        "active": "1",
+        "tick": 10269,
+        "phase": "0",
+        "speed": "8",
+        "hue": "128",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "51cccf1a",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 128,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settle_tick_delta": 30,
+      "snapshot": null
+    },
+    {
+      "name": "hue",
+      "value": 192,
+      "ack": "OK,PFX_SET,name=hue,value=192,phase=0,speed=8,hue=192,scale_q8=1024,layers=1,blend=3,detail=1,tuple=2fdd2cda",
+      "set_round_trip_ms": 36.546200048178434,
+      "before": {
+        "active": "1",
+        "tick": 10270,
+        "phase": "0",
+        "speed": "8",
+        "hue": "128",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "51cccf1a",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 128,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "after": {
+        "active": "1",
+        "tick": 10272,
+        "phase": "0",
+        "speed": "8",
+        "hue": "192",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "2fdd2cda",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 192,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settled": {
+        "active": "1",
+        "tick": 10302,
+        "phase": "0",
+        "speed": "8",
+        "hue": "192",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "2fdd2cda",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 192,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settle_tick_delta": 30,
+      "snapshot": null
+    },
+    {
+      "name": "hue",
+      "value": 255,
+      "ack": "OK,PFX_SET,name=hue,value=255,phase=0,speed=8,hue=255,scale_q8=1024,layers=1,blend=3,detail=1,tuple=5f232105",
+      "set_round_trip_ms": 36.33929998613894,
+      "before": {
+        "active": "1",
+        "tick": 10303,
+        "phase": "0",
+        "speed": "8",
+        "hue": "192",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "2fdd2cda",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 192,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "after": {
+        "active": "1",
+        "tick": 10305,
+        "phase": "0",
+        "speed": "8",
+        "hue": "255",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "5f232105",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 255,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settled": {
+        "active": "1",
+        "tick": 10335,
+        "phase": "0",
+        "speed": "8",
+        "hue": "255",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "5f232105",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 255,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settle_tick_delta": 30,
+      "snapshot": null
+    },
+    {
+      "name": "scale_q8",
+      "value": 64,
+      "ack": "OK,PFX_SET,name=scale_q8,value=64,phase=0,speed=8,hue=255,scale_q8=64,layers=1,blend=3,detail=1,tuple=88d05d31",
+      "set_round_trip_ms": 36.551999975927174,
+      "before": {
+        "active": "1",
+        "tick": 10336,
+        "phase": "0",
+        "speed": "8",
+        "hue": "255",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "5f232105",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 255,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "after": {
+        "active": "1",
+        "tick": 10338,
+        "phase": "0",
+        "speed": "8",
+        "hue": "255",
+        "scale_q8": "64",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "88d05d31",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 255,
+          "scale_q8": 64,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settled": {
+        "active": "1",
+        "tick": 10368,
+        "phase": "0",
+        "speed": "8",
+        "hue": "255",
+        "scale_q8": "64",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "88d05d31",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 255,
+          "scale_q8": 64,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settle_tick_delta": 30,
+      "snapshot": null
+    },
+    {
+      "name": "scale_q8",
+      "value": 512,
+      "ack": "OK,PFX_SET,name=scale_q8,value=512,phase=0,speed=8,hue=255,scale_q8=512,layers=1,blend=3,detail=1,tuple=087ed73f",
+      "set_round_trip_ms": 36.9333999697119,
+      "before": {
+        "active": "1",
+        "tick": 10369,
+        "phase": "0",
+        "speed": "8",
+        "hue": "255",
+        "scale_q8": "64",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "88d05d31",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 255,
+          "scale_q8": 64,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "after": {
+        "active": "1",
+        "tick": 10371,
+        "phase": "0",
+        "speed": "8",
+        "hue": "255",
+        "scale_q8": "512",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "087ed73f",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 255,
+          "scale_q8": 512,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settled": {
+        "active": "1",
+        "tick": 10401,
+        "phase": "0",
+        "speed": "8",
+        "hue": "255",
+        "scale_q8": "512",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "087ed73f",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 255,
+          "scale_q8": 512,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settle_tick_delta": 30,
+      "snapshot": null
+    },
+    {
+      "name": "scale_q8",
+      "value": 1024,
+      "ack": "OK,PFX_SET,name=scale_q8,value=1024,phase=0,speed=8,hue=255,scale_q8=1024,layers=1,blend=3,detail=1,tuple=5f232105",
+      "set_round_trip_ms": 37.09909995086491,
+      "before": {
+        "active": "1",
+        "tick": 10402,
+        "phase": "0",
+        "speed": "8",
+        "hue": "255",
+        "scale_q8": "512",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "087ed73f",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 255,
+          "scale_q8": 512,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "after": {
+        "active": "1",
+        "tick": 10404,
+        "phase": "0",
+        "speed": "8",
+        "hue": "255",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "5f232105",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 255,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settled": {
+        "active": "1",
+        "tick": 10434,
+        "phase": "0",
+        "speed": "8",
+        "hue": "255",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "5f232105",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 255,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settle_tick_delta": 30,
+      "snapshot": null
+    },
+    {
+      "name": "speed",
+      "value": 0,
+      "ack": "OK,PFX_SET,name=speed,value=0,phase=0,speed=0,hue=255,scale_q8=1024,layers=1,blend=3,detail=1,tuple=3ea8877d",
+      "set_round_trip_ms": 36.34380002040416,
+      "before": {
+        "active": "1",
+        "tick": 10435,
+        "phase": "0",
+        "speed": "8",
+        "hue": "255",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "5f232105",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 255,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "after": {
+        "active": "1",
+        "tick": 10437,
+        "phase": "0",
+        "speed": "0",
+        "hue": "255",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "3ea8877d",
+        "values": {
+          "phase": 0,
+          "speed": 0,
+          "hue": 255,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settled": {
+        "active": "1",
+        "tick": 10467,
+        "phase": "0",
+        "speed": "0",
+        "hue": "255",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "3ea8877d",
+        "values": {
+          "phase": 0,
+          "speed": 0,
+          "hue": 255,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settle_tick_delta": 30,
+      "snapshot": null
+    },
+    {
+      "name": "speed",
+      "value": 4,
+      "ack": "OK,PFX_SET,name=speed,value=4,phase=0,speed=4,hue=255,scale_q8=1024,layers=1,blend=3,detail=1,tuple=f190bc19",
+      "set_round_trip_ms": 36.55219997745007,
+      "before": {
+        "active": "1",
+        "tick": 10468,
+        "phase": "0",
+        "speed": "0",
+        "hue": "255",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "3ea8877d",
+        "values": {
+          "phase": 0,
+          "speed": 0,
+          "hue": 255,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "after": {
+        "active": "1",
+        "tick": 10470,
+        "phase": "0",
+        "speed": "4",
+        "hue": "255",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "f190bc19",
+        "values": {
+          "phase": 0,
+          "speed": 4,
+          "hue": 255,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settled": {
+        "active": "1",
+        "tick": 10500,
+        "phase": "0",
+        "speed": "4",
+        "hue": "255",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "f190bc19",
+        "values": {
+          "phase": 0,
+          "speed": 4,
+          "hue": 255,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settle_tick_delta": 30,
+      "snapshot": null
+    },
+    {
+      "name": "speed",
+      "value": 8,
+      "ack": "OK,PFX_SET,name=speed,value=8,phase=0,speed=8,hue=255,scale_q8=1024,layers=1,blend=3,detail=1,tuple=5f232105",
+      "set_round_trip_ms": 36.51170001830906,
+      "before": {
+        "active": "1",
+        "tick": 10501,
+        "phase": "0",
+        "speed": "4",
+        "hue": "255",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "f190bc19",
+        "values": {
+          "phase": 0,
+          "speed": 4,
+          "hue": 255,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "after": {
+        "active": "1",
+        "tick": 10503,
+        "phase": "0",
+        "speed": "8",
+        "hue": "255",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "5f232105",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 255,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settled": {
+        "active": "1",
+        "tick": 10533,
+        "phase": "0",
+        "speed": "8",
+        "hue": "255",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "5f232105",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 255,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settle_tick_delta": 30,
+      "snapshot": null
+    },
+    {
+      "name": "scale_q8",
+      "value": 544,
+      "ack": "OK,PFX_SET,name=scale_q8,value=544,phase=0,speed=8,hue=255,scale_q8=544,layers=1,blend=3,detail=1,tuple=b4aabb5f",
+      "set_round_trip_ms": 36.96900000795722,
+      "before": {
+        "active": "1",
+        "tick": 10534,
+        "phase": "0",
+        "speed": "8",
+        "hue": "255",
+        "scale_q8": "1024",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "5f232105",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 255,
+          "scale_q8": 1024,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "after": {
+        "active": "1",
+        "tick": 10536,
+        "phase": "0",
+        "speed": "8",
+        "hue": "255",
+        "scale_q8": "544",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "b4aabb5f",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 255,
+          "scale_q8": 544,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settled": {
+        "active": "1",
+        "tick": 10566,
+        "phase": "0",
+        "speed": "8",
+        "hue": "255",
+        "scale_q8": "544",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "b4aabb5f",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 255,
+          "scale_q8": 544,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settle_tick_delta": 30,
+      "snapshot": null
+    },
+    {
+      "name": "hue",
+      "value": 192,
+      "ack": "OK,PFX_SET,name=hue,value=192,phase=0,speed=8,hue=192,scale_q8=544,layers=1,blend=3,detail=1,tuple=0402ceac",
+      "set_round_trip_ms": 36.41920001246035,
+      "before": {
+        "active": "1",
+        "tick": 10567,
+        "phase": "0",
+        "speed": "8",
+        "hue": "255",
+        "scale_q8": "544",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "b4aabb5f",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 255,
+          "scale_q8": 544,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "after": {
+        "active": "1",
+        "tick": 10569,
+        "phase": "0",
+        "speed": "8",
+        "hue": "192",
+        "scale_q8": "544",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "0402ceac",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 192,
+          "scale_q8": 544,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settled": {
+        "active": "1",
+        "tick": 10599,
+        "phase": "0",
+        "speed": "8",
+        "hue": "192",
+        "scale_q8": "544",
+        "layers": "1",
+        "blend": "3",
+        "detail": "1",
+        "tuple": "0402ceac",
+        "values": {
+          "phase": 0,
+          "speed": 8,
+          "hue": 192,
+          "scale_q8": 544,
+          "layers": 1,
+          "blend": 3,
+          "detail": 1
+        }
+      },
+      "settle_tick_delta": 30,
+      "snapshot": null
+    }
+  ],
+  "final_snapshot": {
+    "scene": "pfx",
+    "frame": 17,
+    "context": {
+      "scene": "pfx",
+      "frame": "17",
+      "width": "320",
+      "height": "240",
+      "orientation": "landscape",
+      "rotation": "5",
+      "format": "rgb565",
+      "source": "lcd-gram",
+      "phase": "0",
+      "speed": "8",
+      "hue": "192",
+      "scale_q8": "544",
+      "layers": "1",
+      "blend": "3",
+      "detail": "1",
+      "tuple": "0402ceac"
+    },
+    "params": {
+      "phase": 0,
+      "speed": 8,
+      "hue": 192,
+      "scale_q8": 544,
+      "layers": 1,
+      "blend": 3,
+      "detail": 1
+    },
+    "stage": "after",
+    "fnv32": "2f909c6f",
+    "rgb565le_sha256": "bd6b527a3185cc12f0b1f944dacb3136b6665688b97df1bc82ac10d6255967e3",
+    "png_sha256": "88c368a5b25e5e6aca8e65425989e37d4e1e4b8c5fce4f4385c20a6dca460e84",
+    "png": "cfg-0013-phase-0-speed-8-hue-192-scale_q8-544-layers-1-blend-3-detail-1.png",
+    "rgb565le": "cfg-0013-phase-0-speed-8-hue-192-scale_q8-544-layers-1-blend-3-detail-1.rgb565le",
+    "firmware_sha256": "52994501c944adfd5f9ac0341f64657d43f844b0a660efa29f3df06caf15644e",
+    "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+    "provenance": "PROVENANCE,source_digest=ff769721be5a7bd2e5c350f3f1cccd66e38586874116269ab1afd4cae7dcf2d8,sketch_md5=6cf85b1ae2b8f9fe61adf98b03f7ccff,build=Dec  2 2026 21:15:50",
+    "classification": "LCD controller GRAM readback; not a camera photograph"
+  },
+  "serial_rx_sha256": "50bffbab5a4570ac90f5d561fa33d45c957b3a0b24933cdcc3771d49c936817f",
+  "serial_rx_bytes": 317694
+}
