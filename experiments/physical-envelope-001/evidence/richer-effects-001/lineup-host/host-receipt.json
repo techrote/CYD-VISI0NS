@@ -1,0 +1,68 @@
+{
+  "classification": "Native host integration qualification; no physical FPS claim",
+  "compiler": "clang 22.1.7 g++ driver targeting x86_64-w64-windows-gnu",
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-DVLAB_RICHER_EFFECTS=1"
+  ],
+  "result": "PASS",
+  "scenes": 108,
+  "dispatch_reference_checks": 216,
+  "native_tile_checks": 648,
+  "new_motion_checks": 36,
+  "preserved_hq_frames": 144,
+  "source_files": [
+    {
+      "path": "tools/richer_lineup_check.cpp",
+      "sha256": "de90178da9b4d6afa3154b604e765098184c10b8483f9cb820054f8f69a735d3"
+    },
+    {
+      "path": "tools/richer_atlas.py",
+      "sha256": "cc2ceb4201122d8fdacd4ae0881cc01c1e92ca1d9d82f80c806a53cb97ef208b"
+    },
+    {
+      "path": "src/richer_dispatch.cpp",
+      "sha256": "61d61cd20ce9ac369ef49d9d026d51fb5aa8f3af6cd0bd55bf627fe7f994227d"
+    },
+    {
+      "path": "src/richer_effects.h",
+      "sha256": "62951376762d445b516b7e3680be67be0c91685e014467dfd9a45576d1915e16"
+    },
+    {
+      "path": "src/richer_fields.cpp",
+      "sha256": "13fd06e2b201ce9bb2f499e4389c672af68661bb23a9eaba4b02d3d2f19ad054"
+    },
+    {
+      "path": "src/richer_surfaces.cpp",
+      "sha256": "a1990f60479969b3220b3f05568272b9f1934f416aab53dc81aaa482e3459595"
+    },
+    {
+      "path": "src/hq30_pack.cpp",
+      "sha256": "cc5f5409546d97d2e097400dae18613f5c98cdeef1ad7421b1927162178ef4e9"
+    },
+    {
+      "path": "src/hq16_pack.cpp",
+      "sha256": "44303fd2068c9e9280ef2c4b6ddc6b2dceabb5507a2feb061d9fe6f357d8d7c4"
+    },
+    {
+      "path": "src/hq32_pack.cpp",
+      "sha256": "1915d47dc97854ad7f4e46907fa493e288b4efed9c5daca188fec3e40086298b"
+    },
+    {
+      "path": "src/hq_tables.cpp",
+      "sha256": "59ae0260caeec490481f511694c3c9e72bc22ffa51c485ba34b8f4275b97038e"
+    },
+    {
+      "path": "src/hq_kit.h",
+      "sha256": "77f877cddf5b5ca9afed22bafe7b947404c6cc3af5284ba7ee15c4c9bbf22ef8"
+    },
+    {
+      "path": "src/retro_showcase_dispatch.h",
+      "sha256": "a141fcd28fa5f2fdf58dbb60de3af2214595069730dbfefbea0f42622db107fc"
+    }
+  ]
+}

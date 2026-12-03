@@ -1,0 +1,65 @@
+IMAGE,C:\cyd-diviner\CYD-VISI0NS-richer-effects-001\experiments\physical-envelope-001\evidence\richer-effects-001\firmware-o3.bin,sha256=084e5fcb9af41ba1bd23cbdf9cfb356ca4e414342cf0a16e67f830a12d8fe13d
+esptool v5.6.0
+Serial port COM28:
+NOTE: Pre-connection option "no-reset" was selected. Connection may fail if the chip is not in bootloader or flasher stub mode.
+Connecting....
+Connected to ESP32 on COM28:
+Chip type:          ESP32-D0WD-V3 (revision v3.1)
+Features:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+Crystal frequency:  40MHz
+MAC:                b8:bb:11:82:b2:24
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+
+MAC:                b8:bb:11:82:b2:24
+
+Staying in bootloader.
+WARNING: ESP32 has no chip ID. Reading MAC address instead.
+esptool v5.6.0
+Serial port COM28:
+NOTE: Pre-connection option "no-reset" was selected. Connection may fail if the chip is not in bootloader or flasher stub mode.
+Connecting...
+Connected to ESP32 on COM28:
+Chip type:          ESP32-D0WD-V3 (revision v3.1)
+Features:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+Crystal frequency:  48MHz
+MAC:                b8:bb:11:82:b2:24
+
+Stub flasher is already running. No upload is necessary.
+Changing baud rate to 460800...
+Changed.
+
+Configuring flash size...
+Flash will be erased from 0x00010000 to 0x0009ffff...
+Compressed 586240 bytes to 361853...
+Writing at 0x0001501e =                                4.5% 16.00kB/353.37kB [0s] 
+Writing at 0x0001af9f ==>                              9.1% 32.00kB/353.37kB [0s] 
+Writing at 0x000205a4 ====                            13.6% 48.00kB/353.37kB [1s] 
+Writing at 0x00026169 =====                           18.1% 64.00kB/353.37kB [1s] 
+Writing at 0x0002ba20 ======>                         22.6% 80.00kB/353.37kB [1s] 
+Writing at 0x000309f8 ========                        27.2% 96.00kB/353.37kB [2s] 
+Writing at 0x0003c353 =========>                      31.7% 112.00kB/353.37kB [2s] 
+Writing at 0x0004d142 ==========>                     36.2% 128.00kB/353.37kB [3s] 
+Writing at 0x00052f28 ============                    40.8% 144.00kB/353.37kB [3s] 
+Writing at 0x00058253 =============>                  45.3% 160.00kB/353.37kB [3s] 
+Writing at 0x0005cfcd ==============>                 49.8% 176.00kB/353.37kB [4s] 
+Writing at 0x000620ab ================                54.3% 192.00kB/353.37kB [4s] 
+Writing at 0x00067a69 =================>              58.9% 208.00kB/353.37kB [5s] 
+Writing at 0x0006ceb5 ===================             63.4% 224.00kB/353.37kB [5s] 
+Writing at 0x000725e2 ====================            67.9% 240.00kB/353.37kB [5s] 
+Writing at 0x0007790d =====================>          72.4% 256.00kB/353.37kB [6s] 
+Writing at 0x0007ced7 =======================         77.0% 272.00kB/353.37kB [6s] 
+Writing at 0x0008274a ========================        81.5% 288.00kB/353.37kB [7s] 
+Writing at 0x0008ad6b =========================>      86.0% 304.00kB/353.37kB [7s] 
+Writing at 0x00093ae9 ===========================     90.6% 320.00kB/353.37kB [7s] 
+Writing at 0x00098f76 ============================>   95.1% 336.00kB/353.37kB [8s] 
+Writing at 0x0009e905 =============================>  99.6% 352.00kB/353.37kB [8s] 
+Writing at 0x0009f200 ============================== 100.0% 353.37kB/353.37kB [8s] 
+Wrote 586240 bytes (361853 compressed) at 0x00010000 in 8.8 seconds (534.6 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Hard resetting via RTS pin...
+WARNING: Detected crystal freq 79.95 MHz is quite different to normalized freq 48 MHz. Unsupported crystal in use?
