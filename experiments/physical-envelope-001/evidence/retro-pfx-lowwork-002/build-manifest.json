@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "candidate": "retro-pfx-lowwork-002",
-  "status": "READY_FOR_GUARDED_PHYSICAL_AB",
+  "status": "PHYSICALLY_QUALIFIED_30FPS_FOR_1X1_DETAIL1;_10MIN_LIVE_SOAK_AND_POST_SOAK_PASS",
   "optimization": "When layers=1 and detail=1, bypass layer/harmonic loops, runtime term averaging and per-term setup; retain exact blend operators and palette expansion.",
   "working_tree_source_digest": "2984eeb7444cb58b0b561089dfbe02d2b86009e0e964429925d71dc4f5e47d04",
   "embedded_firmware_source_digest": "a5aaa771c4d3d73d1922ce9bb765d87a6a76baae639f713dd10893c0b33e0ef3",
@@ -483,5 +483,39 @@
     "write_hz": 40000000,
     "psram": false
   },
-  "physical_flash": "not yet flashed; MAC guard required before application-only write at 0x10000"
+  "physical_flash": "COM28 MAC b8:bb:11:82:b2:24 verified; O3 app-only image flashed at 0x10000 and esptool hash-verified",
+  "physical_ab": {
+    "report": "PHYSICAL-QUALIFICATION-002.md",
+    "capture": "physical-ab-002",
+    "transport": "stream16/PIPE1",
+    "repetitions": 5,
+    "frames_per_repetition": 120,
+    "interval_p95_us": [30770, 30770, 30770, 30770, 30770],
+    "frame_hash": "9ec29442",
+    "lcd_gram_sha256": "f4229b0f9e6b812d21deea6a202499f37cc1931b8f12f3313e971653fabe6d05",
+    "heap_integrity": "pass"
+  },
+  "physical_live_soak_600s": {
+    "capture": "physical-live-soak-600s-001",
+    "duration_seconds": 600,
+    "tick_delta": 19504,
+    "tick_rate_fps": 32.507,
+    "active_at_end": true,
+    "final_gram_sha256": "f4229b0f9e6b812d21deea6a202499f37cc1931b8f12f3313e971653fabe6d05"
+  },
+  "physical_post_soak": {
+    "capture": "post-soak-requalification-001",
+    "repetitions": 20,
+    "frames_per_repetition": 120,
+    "interval_p95_us": [30770, 30771],
+    "p95_passes": 20,
+    "frame_hash": "9ec29442",
+    "heap_integrity": "pass"
+  },
+  "physical_live_modulation": {
+    "capture": "candidate-live-modulation-001",
+    "updates": ["phase=8192", "hue=240", "scale_q8=768", "speed=4"],
+    "distinct_gram_images": 4,
+    "end_state": "live_pfx"
+  }
 }

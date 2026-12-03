@@ -1,0 +1,186 @@
+{
+  "port": "COM28",
+  "firmware_path": "C:/cyd-diviner/CYD-VISI0NS-retro-perf-016/experiments/physical-envelope-001/evidence/retro-pfx-lowwork-002/firmware-o3.bin",
+  "firmware_bytes": 597856,
+  "firmware_sha256": "9cf57d3dd401e3621ee680fe119effbe59d5312d37f1d71f7fd7a71f0d35fefe",
+  "firmware_md5": "b9d170cf7fecf17751fcf267e22e40e2",
+  "profile": "O3",
+  "parameter_ranges": {
+    "phase": [
+      0,
+      65535
+    ],
+    "speed": [
+      0,
+      8
+    ],
+    "hue": [
+      0,
+      255
+    ],
+    "scale_q8": [
+      64,
+      1024
+    ],
+    "layers": [
+      1,
+      8
+    ],
+    "blend": [
+      0,
+      3
+    ],
+    "detail": [
+      1,
+      4
+    ]
+  },
+  "started_unix": 1796281842.909682,
+  "settings": [],
+  "status": "complete",
+  "updated_unix": 1796281857.7801697,
+  "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+  "provenance": "PROVENANCE,source_digest=a5aaa771c4d3d73d1922ce9bb765d87a6a76baae639f713dd10893c0b33e0ef3,sketch_md5=b9d170cf7fecf17751fcf267e22e40e2,build=Dec  3 2026 02:31:09",
+  "initial_pfx_status": "PFX_STATUS,active=0,tick=505,phase=0,speed=8,hue=128,scale_q8=512,layers=1,blend=3,detail=1,tuple=79c68ccc",
+  "initial_params": {
+    "active": "0",
+    "tick": "505",
+    "phase": "0",
+    "speed": "8",
+    "hue": "128",
+    "scale_q8": "512",
+    "layers": "1",
+    "blend": "3",
+    "detail": "1",
+    "tuple": "79c68ccc"
+  },
+  "requested_sweeps": [],
+  "requested_fixed": [
+    "phase=0",
+    "speed=8",
+    "hue=128",
+    "scale_q8=512",
+    "layers=1",
+    "blend=3",
+    "detail=1"
+  ],
+  "frames_per_configuration": 120,
+  "repetitions_per_configuration": 3,
+  "target_fps": 30,
+  "snapshot": false,
+  "snapshot_before": false,
+  "preview_seconds_per_configuration": 0.0,
+  "transport_acks": [
+    "OK,XFER,transfer=stream,rows=8,pipe=1,pipe_effective=1",
+    "OK,ROWS,transfer=stream,rows=16,pipe=1,pipe_effective=1",
+    "OK,PIPE,transfer=stream,rows=16,pipe=0,pipe_effective=0"
+  ],
+  "transport": {
+    "transfer": "stream",
+    "rows": 16,
+    "pipe": 0
+  },
+  "configuration_count": 1,
+  "active_config_id": 0,
+  "active_params": {
+    "phase": 0,
+    "speed": 8,
+    "hue": 128,
+    "scale_q8": 512,
+    "layers": 1,
+    "blend": 3,
+    "detail": 1
+  },
+  "bench_records": [
+    "PFX_BENCH,frames=120,warmups=3,render_p50_us=32066,render_p95_us=32074,interval_p50_us=32073,interval_p95_us=32080,fps_p95_x100=3117,frame_tick=122,frame_hash=9ec29442,heap_free=236236,heap_largest=110580,heap_min_free=226328,heap_integrity=1,phase=0,speed=8,hue=128,scale_q8=512,layers=1,blend=3,detail=1,tuple=79c68ccc",
+    "PFX_BENCH,frames=120,warmups=3,render_p50_us=32066,render_p95_us=32074,interval_p50_us=32072,interval_p95_us=32080,fps_p95_x100=3117,frame_tick=122,frame_hash=9ec29442,heap_free=236236,heap_largest=110580,heap_min_free=226328,heap_integrity=1,phase=0,speed=8,hue=128,scale_q8=512,layers=1,blend=3,detail=1,tuple=79c68ccc",
+    "PFX_BENCH,frames=120,warmups=3,render_p50_us=32066,render_p95_us=32074,interval_p50_us=32073,interval_p95_us=32080,fps_p95_x100=3117,frame_tick=122,frame_hash=9ec29442,heap_free=236236,heap_largest=110580,heap_min_free=226328,heap_integrity=1,phase=0,speed=8,hue=128,scale_q8=512,layers=1,blend=3,detail=1,tuple=79c68ccc"
+  ],
+  "completed_measurements": 3,
+  "completed_raw_samples": 360,
+  "completed_configs": 1,
+  "results": [
+    {
+      "config_id": 0,
+      "repeat": 0,
+      "phase": 0,
+      "speed": 8,
+      "hue": 128,
+      "scale_q8": 512,
+      "layers": 1,
+      "blend": 3,
+      "detail": 1,
+      "frames": 120,
+      "warmups": "3",
+      "render_p50_us": 32066,
+      "render_p95_us": 32074,
+      "interval_p50_us": 32073,
+      "interval_p95_us": 32080,
+      "fps_p95_x100": 3117,
+      "frame_tick": 122,
+      "frame_hash": "9ec29442",
+      "heap_free": 236236,
+      "heap_largest": 110580,
+      "heap_min_free": 226328,
+      "heap_integrity": 1,
+      "tuple": "79c68ccc",
+      "target_pass_p95": true
+    },
+    {
+      "config_id": 0,
+      "repeat": 1,
+      "phase": 0,
+      "speed": 8,
+      "hue": 128,
+      "scale_q8": 512,
+      "layers": 1,
+      "blend": 3,
+      "detail": 1,
+      "frames": 120,
+      "warmups": "3",
+      "render_p50_us": 32066,
+      "render_p95_us": 32074,
+      "interval_p50_us": 32072,
+      "interval_p95_us": 32080,
+      "fps_p95_x100": 3117,
+      "frame_tick": 122,
+      "frame_hash": "9ec29442",
+      "heap_free": 236236,
+      "heap_largest": 110580,
+      "heap_min_free": 226328,
+      "heap_integrity": 1,
+      "tuple": "79c68ccc",
+      "target_pass_p95": true
+    },
+    {
+      "config_id": 0,
+      "repeat": 2,
+      "phase": 0,
+      "speed": 8,
+      "hue": 128,
+      "scale_q8": 512,
+      "layers": 1,
+      "blend": 3,
+      "detail": 1,
+      "frames": 120,
+      "warmups": "3",
+      "render_p50_us": 32066,
+      "render_p95_us": 32074,
+      "interval_p50_us": 32073,
+      "interval_p95_us": 32080,
+      "fps_p95_x100": 3117,
+      "frame_tick": 122,
+      "frame_hash": "9ec29442",
+      "heap_free": 236236,
+      "heap_largest": 110580,
+      "heap_min_free": 226328,
+      "heap_integrity": 1,
+      "tuple": "79c68ccc",
+      "target_pass_p95": true
+    }
+  ],
+  "end_state": "live_pfx",
+  "serial_rx_sha256": "e20507bfd1ab26e7c42ea5a3db2fbcd2d2cc42cc4e290aa2cf21df2c4cc44333",
+  "serial_rx_bytes": 27958,
+  "ended_unix": 1796281857.7801676
+}

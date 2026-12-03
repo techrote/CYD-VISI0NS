@@ -1,8 +1,11 @@
-# PFX post-reset baseline and scale sweep
+# PFX post-reset baseline and initial parameter sweeps
 
-**Status:** incumbent physical reference repeated successfully; the low-work
-O3 candidate is still not installed. The candidate A/B remains pending a
-mission-board downloader session and guarded MAC match.
+**Status:** historical incumbent baseline and initial parameter sweeps. The
+subsequent guarded O3 candidate flash, matched A/B, transport screen, and
+workload sweeps are documented in
+[`PHYSICAL-QUALIFICATION-002.md`](PHYSICAL-QUALIFICATION-002.md). Earlier
+identity-guard stops and install attempts below are superseded by that verified
+install record.
 
 ## Method and board state
 
@@ -132,34 +135,21 @@ It prints the verified ranges and SHA-256 values and exits nonzero on mismatch.
 The validator covers the baseline, scale, hue and speed sweeps, and live-update
 capture.
 
-The candidate must be flashed only after a no-reset bootloader probe on COM28
-returns mission MAC `b8:bb:11:82:b2:24`; the approved write is the application
-image at `0x10000`. The exact O3 candidate and build/source provenance are
-[`retro-pfx-lowwork-002`](README.md). No candidate flash has occurred at the
-time of this report.
+## Superseded pre-install guard attempts
 
-After the captures above, a read-only direct serial status query caused the
-COM28 CH340 auto-reset circuit to restart the app, clearing live PFX state and
-restoring the app's default inactive tuple (3×2, product, speed 2, scale 256,
-hue 0). A subsequent esptool v5.6 `default-reset` read-only chip probe returned
-`Wrong boot mode detected (0x13)`. No image write was attempted. Thus, opening
-COM28 can restart the app but does not enter the ROM downloader; the next
-candidate install still requires holding BOOT across RESET, followed by the
-mission-MAC guard.
+The following failures happened before the successful guarded install; they
+are retained only as audit evidence. They are superseded by the MAC-verified,
+hash-verified application write and physical results in
+[`PHYSICAL-QUALIFICATION-002.md`](PHYSICAL-QUALIFICATION-002.md):
 
-The next guarded phase-sweep attempt sent only the read-only `ID` command and
-received `ERROR,COMMAND,unknown`. The capture is retained at
-[`physical-phase-sweep-post-reset-001`](physical-phase-sweep-post-reset-001/).
-It is marked incomplete and contains no `PFX SET`, benchmark, or image write;
-it is not included in measurement counts. Windows still enumerates COM28 as a
-CH340 port, but the response is not the expected PFX application identity, so
-the board's current firmware and mission MAC remain unconfirmed. Do not use
-COM28 for further PFX controls or install until the bootloader MAC matches the
-mission CYD.
+- The read-only `default-reset` probe returned `Wrong boot mode detected
+  (0x13)` and did not write an image.
+- The phase-sweep probe received `ERROR,COMMAND,unknown`; it is retained at
+  [`physical-phase-sweep-post-reset-001`](physical-phase-sweep-post-reset-001/)
+  and contains no parameter write or benchmark.
+- A guarded install attempt stopped when the no-reset chip-ID probe got no
+  serial data. It did not reach the MAC check or call `write-flash`; see
+  [`flash-lowwork-002-guarded-001.log`](flash-lowwork-002-guarded-001.log).
 
-The later guarded install attempt verified candidate O3 SHA-256
-`9cf57d3dd401e3621ee680fe119effbe59d5312d37f1d71f7fd7a71f0d35fefe`, then
-stopped at the no-reset chip-ID probe because COM28 returned no serial data.
-The flasher did not reach the MAC check or issue `write-flash`. Its complete
-output is retained in
-[`flash-lowwork-002-guarded-001.log`](flash-lowwork-002-guarded-001.log).
+The completed guarded flash is separately recorded in
+[`flash-lowwork-002-guarded-002.log`](flash-lowwork-002-guarded-002.log).
