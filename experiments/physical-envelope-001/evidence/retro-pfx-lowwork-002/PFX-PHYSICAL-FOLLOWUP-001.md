@@ -1,0 +1,89 @@
+# PFX post-reset baseline and scale sweep
+
+**Status:** incumbent physical reference repeated successfully; the low-work
+O3 candidate is still not installed. The candidate A/B remains pending a
+mission-board downloader session and guarded MAC match.
+
+## Method and board state
+
+The board on COM28 answered the app identity query with the retained
+specialized-blend O3 image: SHA-256
+`52994501c944adfd5f9ac0341f64657d43f844b0a660efa29f3df06caf15644e`, sketch
+MD5 `6cf85b1ae2b8f9fe61adf98b03f7ccff`. Identity reports a classic
+ESP32-D0WD-V3 at 240 MHz, ILI9341 320×240 RGB565, no PSRAM, and 40 MHz LCD
+write clock. Both campaigns used stream16/PIPE1. COM16 and COM27 were not
+opened.
+
+The fresh incumbent comparison used phase=0, speed=8, hue=128, scale_q8=512,
+layers=1, sign-gated blend=3, detail=1. It ran five independent `PFX BENCH
+120` measurements, with three warmups per measurement and native LCD GRAM
+snapshots immediately before and after the cohort.
+
+| Repeat | Render p95 (µs) | Frame interval p95 (µs) | p95 fps | Frame hash | Heap integrity |
+| ---: | ---: | ---: | ---: | --- | :---: |
+| 1 | 33,969 | 33,975 | 29.43 | `9ec29442` | pass |
+| 2 | 33,969 | 33,976 | 29.43 | `9ec29442` | pass |
+| 3 | 33,969 | 33,976 | 29.43 | `9ec29442` | pass |
+| 4 | 33,969 | 33,976 | 29.43 | `9ec29442` | pass |
+| 5 | 33,969 | 33,976 | 29.43 | `9ec29442` | pass |
+
+Across the cohort, free heap was 236,236 B, largest block 110,580 B, and
+minimum free heap 226,380 B. The tick-17 before/after GRAM images are byte
+identical: FNV-32 `fdb1ba79`, RGB565 little-endian SHA-256
+`f4229b0f9e6b812d21deea6a202499f37cc1931b8f12f3313e971653fabe6d05`. The raw
+serial capture SHA-256 is
+`ed9c4e66b9b79ddbe2de6dc481e24b03711aac07b07a186a0ea2efafcbd6e2f7`.
+
+## Scale sensitivity
+
+With every other parameter fixed at the same 1×1 sign-gated tuple, scale was
+sampled from 64 through 1024 in five steps. Each setting had three independent
+120-frame runs and one native LCD GRAM snapshot at tick 17.
+
+| `scale_q8` | Interval p95 range (µs) | p95 fps | Frame hash | GRAM SHA-256 (prefix) |
+| ---: | ---: | ---: | --- | --- |
+| 64 | 33,975 | 29.43 | `cafe0930` | `08eacffe6fd3` |
+| 304 | 33,975–33,976 | 29.43 | `99896016` | `46dc502fc25b` |
+| 544 | 33,975 | 29.43 | `dc5e4b22` | `52c6e5636108` |
+| 784 | 33,975–33,976 | 29.43 | `527e7ba0` | `78694286319f` |
+| 1024 | 33,975 | 29.43 | `8147dc1d` | `bfa6096e8802` |
+
+All 15/15 measured repeats pass 29 fps and heap integrity. All five image hashes
+are distinct. LCD GRAM snapshots show the expected visible progression from
+broad bands at scale 64 to a fine interference carrier at scale 1024, while
+frame time remains within 1 µs across the entire scale range. In this tuple,
+scale changes the appearance substantially without a measurable frame-cost
+change at the instrument's resolution.
+
+This fixed timing floor is consistent with a display/transport-dominated
+frame. At 320×240 RGB565 and 40 MHz, the ideal wire-time lower bound is 30.72
+ms/frame; measured p95 is about 33.98 ms. Reaching 30 fps requires at least
+0.642 ms from the current worst baseline interval. This does not by itself
+separate SPI wait from renderer and scheduling costs; the candidate A/B will
+measure the effect of removing single-term loop and averaging overhead.
+
+## Raw evidence and captures
+
+The post-reset baseline capture is in
+[`physical-baseline-post-reset-001`](physical-baseline-post-reset-001/README.md).
+The five-scale measurements and all five native LCD GRAM captures are in
+[`physical-scale-sweep-post-reset-001`](physical-scale-sweep-post-reset-001/README.md).
+Both directories retain raw `serial-rx.bin`, `events.jsonl`, `samples.csv`,
+`results.csv`, `receipt.json`, `summary.json`, and snapshot RGB565 dumps. These
+are controller-GRAM readbacks, not camera photographs.
+
+Recheck the retained capture hashes, tuple membership, repeat counts, heap
+flags, paired baseline readbacks, and distinct per-scale frame/readback hashes
+from the experiment root with:
+
+```powershell
+python tools/validate_pfx_lowwork_followup.py
+```
+
+It prints the verified ranges and SHA-256 values and exits nonzero on mismatch.
+
+The candidate must be flashed only after a no-reset bootloader probe on COM28
+returns mission MAC `b8:bb:11:82:b2:24`; the approved write is the application
+image at `0x10000`. The exact O3 candidate and build/source provenance are
+[`retro-pfx-lowwork-002`](README.md). No candidate flash has occurred at the
+time of this report.

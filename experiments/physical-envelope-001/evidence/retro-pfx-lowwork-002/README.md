@@ -19,13 +19,20 @@ checks pass 128 tuples over five scales, 64 phase-boundary cases, 4/8/16-row
 tiling, the 37x9 offset tile, and the retained physical reference frame hash
 `5dae1f81`.
 
+The incumbent was requalified after reboot in
+[`physical-baseline-post-reset-001`](physical-baseline-post-reset-001/README.md).
+At the exact comparison tuple (phase=0, speed=8, hue=128, scale_q8=512,
+layers=1, sign-gated blend=3, detail=1), five 120-frame repeats measured
+33,975–33,976 µs p95 (29.43 fps). Its frame hash is `9ec29442`; paired tick-17
+GRAM readbacks match at SHA-256
+`f4229b0f9e6b812d21deea6a202499f37cc1931b8f12f3313e971653fabe6d05`.
+
 Next physical comparison: install O3 only after COM28 matches the mission MAC
 `b8:bb:11:82:b2:24`; flash only application offset `0x10000`. On stream16/PIPE1
 at 240/40 MHz, repeat sign-gated 1x1 for 5×120 frames with paired LCD GRAM
-readback. The incumbent physical p95 was 33,975–33,976 µs (29.43 fps); the
-candidate must preserve frame hash `b45387e9` and GRAM SHA-256
-`c6c4895d79324a0c00087aaf1eaf882caa4ba2a97a4c92222cdeecdbe7a98157`. If it
-reaches 30 fps, follow with product and 3x1 checks; otherwise report the exact
-change and keep quality intact.
+readback. Require exact frame hash `9ec29442` and the GRAM SHA-256 above; if it
+reaches 30 fps, follow with product and 3x1 checks. The scale sweep and its
+distinct native images are documented in
+[`PFX-PHYSICAL-FOLLOWUP-001.md`](PFX-PHYSICAL-FOLLOWUP-001.md).
 
 See `build-manifest.json`, `build/`, and `host-*.log` for provenance.
