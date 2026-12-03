@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "model": "CyberSand decorative oil bulk appearance",
+  "source_git_blob": "e6e44669ac248b103623d934497ab2a4756cb113",
+  "coordinates": "logical material pixels",
+  "time": "elapsed seconds",
+  "value_noise": {"interpolation": "cubic smoothstep", "lattice_corners": 4},
+  "fbm": {"weights": [0.55, 0.30, 0.15], "scales": [1.0, 2.03, 4.11], "offsets": [[0, 0], [17.1, 3.7], [5.3, 29.9]]},
+  "domain_warp": {"noise_scale": 0.55, "amplitude": 3.2, "drift": [0.30, -0.18], "second_offset": [5.2, 1.3]},
+  "swirl": {"pixel_divisor": 9, "speed": 0.1254},
+  "eddy": {"pixel_divisor": 4, "offset": [7.7, 2.9], "speed": 0.2052},
+  "contour": {"count": 3, "width": 0.16},
+  "substrate": {"representative_hex": "4B4348", "mix_rgb": [0.20, 0.18, 0.21], "mix_amount": 0.55, "shade": {"constant": 0.72, "swirl": 0.42, "eddy": 0.10}},
+  "rainbow": {"phase_swirl": 1.9, "phase_eddy": 0.6, "rgb_offsets_cycles": [0.0, 0.33, 0.67], "amplitude_base": 0.03, "amplitude_contours": 0.26, "amplitude_eddy": 0.10, "eddy_thresholds": [0.58, 0.80]},
+  "portable": {"scalar_grid_spacing_pixels": 4, "nominal_tick_hz": 30, "noise_hash": "deterministic integer realization differs from donor", "cosine_lut_entries": 256, "presets": [{"command": "oil2", "name": "marbled-film", "zoom": 2, "speed_multiplier": 1.0}, {"command": "oil3", "name": "broad-slick", "zoom": 4, "speed_multiplier": 0.75}, {"command": "oil4", "name": "fine-eddies", "zoom": 1, "speed_multiplier": 1.0}], "omits": ["sparkles", "burning", "surrounding material pipeline", "liquid simulation"]}
+}

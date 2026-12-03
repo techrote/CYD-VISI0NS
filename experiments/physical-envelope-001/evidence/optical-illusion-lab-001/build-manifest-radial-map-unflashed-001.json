@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "status": "BOTH_PROFILES_BUILT_NOT_FLASHED",
+  "target": "Classic ESP32 CYD, ILI9341 320x240",
+  "platformio_platform": "espressif32 @ 7.1.3",
+  "framework": "Arduino ESP32 2.0.17 / ESP-IDF 4.4.7 family",
+  "xtensa_toolchain": "8.4.0+2021r2-patch5",
+  "display_write_hz": 40000000,
+  "runtime_cpu_mhz": 240,
+  "tile_buffers": {
+    "count": 2,
+    "rows_each": 16,
+    "bytes_each": 10240,
+    "total_internal_dma_bytes": 20480
+  },
+  "source_digest": "8eebddd4bdd9624be3a843407c3dd6b9737b518709112badd94163fc0549d1ec",
+  "source_inputs": [
+    "firmware/platformio.ini",
+    "firmware/src/contrast_inversion.cpp",
+    "firmware/src/main.cpp",
+    "firmware/src/motion_illusions.cpp",
+    "firmware/tools/identity.py",
+    "geometric/illusion_geometry.h",
+    "contrast-inversion/contrast_inversion.h",
+    "contrast-inversion/contrast_inversion.cpp",
+    "motion/motion_illusions.h",
+    "motion/motion_illusions.cpp"
+  ],
+  "evidence_bundle": "experiments/physical-envelope-001/evidence/optical-illusion-lab-001",
+  "profiles": [
+    {
+      "environment": "cyd-illusion-o2",
+      "profile": "O2",
+      "status": "PASS",
+      "compile_flags": [
+        "-std=gnu++17",
+        "-O2",
+        "-DLGFX_USE_V1",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "firmware_bin": ".pio/build/cyd-illusion-o2/firmware.bin",
+      "evidence_firmware_bin": "experiments/physical-envelope-001/evidence/optical-illusion-lab-001/firmware-o2.bin",
+      "firmware_sha256": "078e312960f0cdaa031a07db4e79da40ad14473699a27bb5bb3f0264e375cb00",
+      "firmware_bytes": 373152,
+      "elf_bytes": 11704776,
+      "pio_ram_used_bytes": 24448,
+      "pio_flash_used_bytes": 372781,
+      "embedded_source_digest": "8eebddd4bdd9624be3a843407c3dd6b9737b518709112badd94163fc0549d1ec",
+      "build_log": "results/build-o2.log"
+    },
+    {
+      "environment": "cyd-illusion-o3",
+      "profile": "O3",
+      "status": "PASS",
+      "compile_flags": [
+        "-std=gnu++17",
+        "-O2",
+        "-DLGFX_USE_V1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "source -O3"
+      ],
+      "firmware_bin": ".pio/build/cyd-illusion-o3/firmware.bin",
+      "evidence_firmware_bin": "experiments/physical-envelope-001/evidence/optical-illusion-lab-001/firmware-o3.bin",
+      "firmware_sha256": "d226d090466889aed4e01285dd544859f934acd40ced84079ccf53a635d2f6e3",
+      "firmware_bytes": 373712,
+      "elf_bytes": 11736224,
+      "pio_ram_used_bytes": 24448,
+      "pio_flash_used_bytes": 373345,
+      "embedded_source_digest": "8eebddd4bdd9624be3a843407c3dd6b9737b518709112badd94163fc0549d1ec",
+      "build_log": "results/build-o3.log"
+    }
+  ]
+}

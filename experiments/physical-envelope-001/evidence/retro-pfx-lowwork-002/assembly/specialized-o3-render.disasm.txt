@@ -1,0 +1,1456 @@
+400ea3d4 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)>:
+400ea3d4:	012136        	entry	a1, 144
+400ea3d7:	6159      	s32i.n	a5, a1, 24
+400ea3d9:	6198      	l32i.n	a9, a1, 24
+400ea3db:	d169      	s32i.n	a6, a1, 52
+400ea3dd:	d1a8      	l32i.n	a10, a1, 52
+400ea3df:	242152        	l32i	a5, a1, 144
+400ea3e2:	890b      	addi.n	a8, a9, -1
+400ea3e4:	660b      	addi.n	a6, a6, -1
+400ea3e6:	206a60        	or	a6, a10, a6
+400ea3e9:	208980        	or	a8, a9, a8
+400ea3ec:	208680        	or	a8, a6, a8
+400ea3ef:	0705e2        	l8ui	a14, a5, 7
+400ea3f2:	190c      	movi.n	a9, 1
+400ea3f4:	0a0c      	movi.n	a10, 0
+400ea3f6:	060562        	l8ui	a6, a5, 6
+400ea3f9:	058f80        	extui	a8, a8, 31, 1
+400ea3fc:	939a20        	movnez	a9, a10, a2
+400ea3ff:	5139      	s32i.n	a3, a1, 20
+400ea401:	116142        	s32i	a4, a1, 68
+400ea404:	03a032        	movi	a3, 3
+400ea407:	43ee30        	min	a14, a14, a3
+400ea40a:	203980        	or	a3, a9, a8
+400ea40d:	2026f6        	bgeui	a6, 2, 400ea431 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x5d>
+400ea410:	080542        	l8ui	a4, a5, 8
+400ea413:	1a24f6        	bgeui	a4, 2, 400ea431 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x5d>
+400ea416:	021e66        	bnei	a14, 1, 400ea41c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x48>
+400ea419:	02d3c6        	j	400eaf6c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xb98>
+400ea41c:	022e66        	bnei	a14, 2, 400ea422 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x4e>
+400ea41f:	028a46        	j	400eae4c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xa78>
+400ea422:	1ecc      	bnez.n	a14, 400ea427 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x53>
+400ea424:	023c46        	j	400ead19 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x945>
+400ea427:	13cc      	bnez.n	a3, 400ea42c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x58>
+400ea429:	032306        	j	400eb0b9 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xce5>
+400ea42c:	f01d      	retw.n
+400ea42e:	00          	.byte 00
+400ea42f:	00          	.byte 00
+400ea430:	00          	.byte 00
+400ea431:	021e66        	bnei	a14, 1, 400ea437 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x63>
+400ea434:	01a946        	j	400eaadd <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x709>
+400ea437:	022e66        	bnei	a14, 2, 400ea43d <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x69>
+400ea43a:	008f86        	j	400ea67c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x2a8>
+400ea43d:	477e16        	beqz	a14, 400ea8b8 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x4e4>
+400ea440:	fe8356        	bnez	a3, 400ea42c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x58>
+400ea443:	021582        	l16ui	a8, a5, 4
+400ea446:	020592        	l8ui	a9, a5, 2
+400ea449:	7189      	s32i.n	a8, a1, 28
+400ea44b:	71a8      	l32i.n	a10, a1, 28
+400ea44d:	00a482        	movi	a8, 0x400
+400ea450:	43aa80        	min	a10, a10, a8
+400ea453:	71a9      	s32i.n	a10, a1, 28
+400ea455:	830c      	movi.n	a3, 8
+400ea457:	71c8      	l32i.n	a12, a1, 28
+400ea459:	43b630        	min	a11, a6, a3
+400ea45c:	080542        	l8ui	a4, a5, 8
+400ea45f:	1a0c      	movi.n	a10, 1
+400ea461:	001582        	l16ui	a8, a5, 0
+400ea464:	439930        	min	a9, a9, a3
+400ea467:	030532        	l8ui	a3, a5, 3
+400ea46a:	054c      	movi.n	a5, 64
+400ea46c:	53cc50        	max	a12, a12, a5
+400ea46f:	83ba60        	moveqz	a11, a10, a6
+400ea472:	71c9      	s32i.n	a12, a1, 28
+400ea474:	1461b2        	s32i	a11, a1, 80
+400ea477:	148c      	beqz.n	a4, 400ea47c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xa8>
+400ea479:	030bc6        	j	400eb0ac <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xcd8>
+400ea47c:	0b4d      	mov.n	a4, a11
+400ea47e:	21a9      	s32i.n	a10, a1, 8
+400ea480:	827790        	mull	a7, a7, a9
+400ea483:	51e8      	l32i.n	a14, a1, 20
+400ea485:	7198      	l32i.n	a9, a1, 28
+400ea487:	218680        	srai	a8, a8, 6
+400ea48a:	60af52        	movi	a5, -160
+400ea48d:	887a      	add.n	a8, a8, a7
+400ea48f:	5e5a      	add.n	a5, a14, a5
+400ea491:	136182        	s32i	a8, a1, 76
+400ea494:	825590        	mull	a5, a5, a9
+400ea497:	1121d2        	l32i	a13, a1, 68
+400ea49a:	1321e2        	l32i	a14, a1, 76
+400ea49d:	196152        	s32i	a5, a1, 100
+400ea4a0:	b129      	s32i.n	a2, a1, 44
+400ea4a2:	97fb51        	l32r	a5, 400d0490 <_stext+0x470>
+400ea4a5:	8ea022        	movi	a2, 142
+400ea4a8:	88cd62        	addi	a6, a13, -120
+400ea4ab:	2e2a      	add.n	a2, a14, a2
+400ea4ad:	1178f0        	slli	a7, a8, 1
+400ea4b0:	61c8      	l32i.n	a12, a1, 24
+400ea4b2:	878a      	add.n	a8, a7, a8
+400ea4b4:	d25540        	quos	a5, a5, a4
+400ea4b7:	826690        	mull	a6, a6, a9
+400ea4ba:	981ca1        	l32r	a10, 400d052c <_stext+0x50c>
+400ea4bd:	97e1b1        	l32r	a11, 400d0444 <_stext+0x424>
+400ea4c0:	80a042        	movi	a4, 128
+400ea4c3:	1a6122        	s32i	a2, a1, 104
+400ea4c6:	e2a022        	movi	a2, 226
+400ea4c9:	434a      	add.n	a4, a3, a4
+400ea4cb:	11ccf0        	slli	a12, a12, 1
+400ea4ce:	0d0c      	movi.n	a13, 0
+400ea4d0:	282a      	add.n	a2, a8, a2
+400ea4d2:	97f2f1        	l32r	a15, 400d049c <_stext+0x47c>
+400ea4d5:	156182        	s32i	a8, a1, 84
+400ea4d8:	c169      	s32i.n	a6, a1, 48
+400ea4da:	a1a9      	s32i.n	a10, a1, 40
+400ea4dc:	81b9      	s32i.n	a11, a1, 32
+400ea4de:	166152        	s32i	a5, a1, 88
+400ea4e1:	176142        	s32i	a4, a1, 92
+400ea4e4:	1861c2        	s32i	a12, a1, 96
+400ea4e7:	31d9      	s32i.n	a13, a1, 12
+400ea4e9:	1b6122        	s32i	a2, a1, 108
+400ea4ec:	c128      	l32i.n	a2, a1, 48
+400ea4ee:	3148      	l32i.n	a4, a1, 12
+400ea4f0:	212520        	srai	a2, a2, 5
+400ea4f3:	1132f0        	slli	a3, a2, 1
+400ea4f6:	1139      	s32i.n	a3, a1, 4
+400ea4f8:	112152        	l32i	a5, a1, 68
+400ea4fb:	1168      	l32i.n	a6, a1, 4
+400ea4fd:	0129      	s32i.n	a2, a1, 0
+400ea4ff:	345a      	add.n	a3, a4, a5
+400ea501:	1a21a2        	l32i	a10, a1, 104
+400ea504:	1b21d2        	l32i	a13, a1, 108
+400ea507:	01e8      	l32i.n	a14, a1, 0
+400ea509:	143030        	extui	a3, a3, 0, 2
+400ea50c:	262a      	add.n	a2, a6, a2
+400ea50e:	bfa082        	movi	a8, 191
+400ea511:	1133c0        	slli	a3, a3, 4
+400ea514:	868a      	add.n	a8, a6, a8
+400ea516:	2a2a      	add.n	a2, a10, a2
+400ea518:	dd6a      	add.n	a13, a13, a6
+400ea51a:	47cee2        	addi	a14, a14, 71
+400ea51d:	f139      	s32i.n	a3, a1, 60
+400ea51f:	4189      	s32i.n	a8, a1, 16
+400ea521:	b1c8      	l32i.n	a12, a1, 44
+400ea523:	1921b2        	l32i	a11, a1, 100
+400ea526:	090c      	movi.n	a9, 0
+400ea528:	106122        	s32i	a2, a1, 64
+400ea52b:	1261d2        	s32i	a13, a1, 72
+400ea52e:	e1e9      	s32i.n	a14, a1, 56
+400ea530:	001b86        	j	400ea5a2 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x1ce>
+400ea533:	00          	.byte 00
+400ea534:	00          	.byte 00
+400ea535:	41d8      	l32i.n	a13, a1, 16
+400ea537:	446a      	add.n	a4, a4, a6
+400ea539:	33da      	add.n	a3, a3, a13
+400ea53b:	886a      	add.n	a8, a8, a6
+400ea53d:	55da      	add.n	a5, a5, a13
+400ea53f:	aa0b      	addi.n	a10, a10, -1
+400ea541:	093a56        	bnez	a10, 400ea5d8 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x204>
+400ea544:	1621e2        	l32i	a14, a1, 88
+400ea547:	5158      	l32i.n	a5, a1, 20
+400ea549:	822e20        	mull	a2, a14, a2
+400ea54c:	172162        	l32i	a6, a1, 92
+400ea54f:	395a      	add.n	a3, a9, a5
+400ea551:	312120        	srai	a2, a2, 17
+400ea554:	226a      	add.n	a2, a2, a6
+400ea556:	8188      	l32i.n	a8, a1, 32
+400ea558:	143030        	extui	a3, a3, 0, 2
+400ea55b:	742020        	extui	a2, a2, 0, 8
+400ea55e:	1133e0        	slli	a3, a3, 2
+400ea561:	a1a8      	l32i.n	a10, a1, 40
+400ea563:	f1d8      	l32i.n	a13, a1, 60
+400ea565:	383a      	add.n	a3, a8, a3
+400ea567:	1122e0        	slli	a2, a2, 2
+400ea56a:	2a2a      	add.n	a2, a10, a2
+400ea56c:	33da      	add.n	a3, a3, a13
+400ea56e:	0228      	l32i.n	a2, a2, 0
+400ea570:	0338      	l32i.n	a3, a3, 0
+400ea572:	00a8e2        	movi	a14, 0xfffff800
+400ea575:	323a      	add.n	a3, a2, a3
+400ea577:	414d30        	srli	a4, a3, 13
+400ea57a:	412730        	srli	a2, a3, 7
+400ea57d:	e0a752        	movi	a5, 0x7e0
+400ea580:	1044e0        	and	a4, a4, a14
+400ea583:	102250        	and	a2, a2, a5
+400ea586:	202420        	or	a2, a4, a2
+400ea589:	443330        	extui	a3, a3, 3, 5
+400ea58c:	202230        	or	a2, a2, a3
+400ea58f:	7168      	l32i.n	a6, a1, 28
+400ea591:	6188      	l32i.n	a8, a1, 24
+400ea593:	005c22        	s16i	a2, a12, 0
+400ea596:	991b      	addi.n	a9, a9, 1
+400ea598:	bb6a      	add.n	a11, a11, a6
+400ea59a:	cc2b      	addi.n	a12, a12, 2
+400ea59c:	022987        	blt	a9, a8, 400ea5a2 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x1ce>
+400ea59f:	031c46        	j	400eb214 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xe40>
+400ea5a2:	1158      	l32i.n	a5, a1, 4
+400ea5a4:	2175b0        	srai	a7, a11, 5
+400ea5a7:	1521a2        	l32i	a10, a1, 84
+400ea5aa:	c03570        	sub	a3, a5, a7
+400ea5ad:	0128      	l32i.n	a2, a1, 0
+400ea5af:	33aa      	add.n	a3, a3, a10
+400ea5b1:	71a0a2        	movi	a10, 113
+400ea5b4:	1167f0        	slli	a6, a7, 1
+400ea5b7:	132182        	l32i	a8, a1, 76
+400ea5ba:	c0aa70        	sub	a10, a10, a7
+400ea5bd:	1021d2        	l32i	a13, a1, 64
+400ea5c0:	1221e2        	l32i	a14, a1, 72
+400ea5c3:	427a      	add.n	a4, a2, a7
+400ea5c5:	567a      	add.n	a5, a6, a7
+400ea5c7:	91a9      	s32i.n	a10, a1, 36
+400ea5c9:	1421a2        	l32i	a10, a1, 80
+400ea5cc:	448a      	add.n	a4, a4, a8
+400ea5ce:	7fc662        	addi	a6, a6, 127
+400ea5d1:	8d7a      	add.n	a8, a13, a7
+400ea5d3:	c05e50        	sub	a5, a14, a5
+400ea5d6:	020c      	movi.n	a2, 0
+400ea5d8:	947030        	extui	a7, a3, 0, 10
+400ea5db:	94d040        	extui	a13, a4, 0, 10
+400ea5de:	1177f0        	slli	a7, a7, 1
+400ea5e1:	7f7a      	add.n	a7, a15, a7
+400ea5e3:	11ddf0        	slli	a13, a13, 1
+400ea5e6:	009772        	l16si	a7, a7, 0
+400ea5e9:	dfda      	add.n	a13, a15, a13
+400ea5eb:	009de2        	l16si	a14, a13, 0
+400ea5ee:	60d070        	neg	a13, a7
+400ea5f1:	a37de0        	movltz	a7, a13, a14
+400ea5f4:	21d8      	l32i.n	a13, a1, 8
+400ea5f6:	227a      	add.n	a2, a2, a7
+400ea5f8:	021d66        	bnei	a13, 1, 400ea5fe <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x22a>
+400ea5fb:	ffcd86        	j	400ea535 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x161>
+400ea5fe:	91e8      	l32i.n	a14, a1, 36
+400ea600:	73ea      	add.n	a7, a3, a14
+400ea602:	e1e8      	l32i.n	a14, a1, 56
+400ea604:	947070        	extui	a7, a7, 0, 10
+400ea607:	de4a      	add.n	a13, a14, a4
+400ea609:	1177f0        	slli	a7, a7, 1
+400ea60c:	94d0d0        	extui	a13, a13, 0, 10
+400ea60f:	7f7a      	add.n	a7, a15, a7
+400ea611:	11ddf0        	slli	a13, a13, 1
+400ea614:	009772        	l16si	a7, a7, 0
+400ea617:	dfda      	add.n	a13, a15, a13
+400ea619:	009de2        	l16si	a14, a13, 0
+400ea61c:	60d070        	neg	a13, a7
+400ea61f:	a37de0        	movltz	a7, a13, a14
+400ea622:	21d8      	l32i.n	a13, a1, 8
+400ea624:	227a      	add.n	a2, a2, a7
+400ea626:	022d66        	bnei	a13, 2, 400ea62c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x258>
+400ea629:	ffc206        	j	400ea535 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x161>
+400ea62c:	947050        	extui	a7, a5, 0, 10
+400ea62f:	94d080        	extui	a13, a8, 0, 10
+400ea632:	1177f0        	slli	a7, a7, 1
+400ea635:	7f7a      	add.n	a7, a15, a7
+400ea637:	11ddf0        	slli	a13, a13, 1
+400ea63a:	009772        	l16si	a7, a7, 0
+400ea63d:	dfda      	add.n	a13, a15, a13
+400ea63f:	009de2        	l16si	a14, a13, 0
+400ea642:	60d070        	neg	a13, a7
+400ea645:	a37de0        	movltz	a7, a13, a14
+400ea648:	21e8      	l32i.n	a14, a1, 8
+400ea64a:	227a      	add.n	a2, a2, a7
+400ea64c:	023e66        	bnei	a14, 3, 400ea652 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x27e>
+400ea64f:	ffb886        	j	400ea535 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x161>
+400ea652:	91d8      	l32i.n	a13, a1, 36
+400ea654:	e1e8      	l32i.n	a14, a1, 56
+400ea656:	7d5a      	add.n	a7, a13, a5
+400ea658:	947070        	extui	a7, a7, 0, 10
+400ea65b:	de8a      	add.n	a13, a14, a8
+400ea65d:	1177f0        	slli	a7, a7, 1
+400ea660:	94d0d0        	extui	a13, a13, 0, 10
+400ea663:	7f7a      	add.n	a7, a15, a7
+400ea665:	11ddf0        	slli	a13, a13, 1
+400ea668:	009772        	l16si	a7, a7, 0
+400ea66b:	dfda      	add.n	a13, a15, a13
+400ea66d:	009de2        	l16si	a14, a13, 0
+400ea670:	60d070        	neg	a13, a7
+400ea673:	a37de0        	movltz	a7, a13, a14
+400ea676:	227a      	add.n	a2, a2, a7
+400ea678:	ffae46        	j	400ea535 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x161>
+400ea67b:	00          	.byte 00
+400ea67c:	dac356        	bnez	a3, 400ea42c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x58>
+400ea67f:	0215c2        	l16ui	a12, a5, 4
+400ea682:	020542        	l8ui	a4, a5, 2
+400ea685:	830c      	movi.n	a3, 8
+400ea687:	00a482        	movi	a8, 0x400
+400ea68a:	43cc80        	min	a12, a12, a8
+400ea68d:	43b630        	min	a11, a6, a3
+400ea690:	0805a2        	l8ui	a10, a5, 8
+400ea693:	190c      	movi.n	a9, 1
+400ea695:	001582        	l16ui	a8, a5, 0
+400ea698:	434430        	min	a4, a4, a3
+400ea69b:	030532        	l8ui	a3, a5, 3
+400ea69e:	054c      	movi.n	a5, 64
+400ea6a0:	53cc50        	max	a12, a12, a5
+400ea6a3:	83b960        	moveqz	a11, a9, a6
+400ea6a6:	11c9      	s32i.n	a12, a1, 4
+400ea6a8:	1261b2        	s32i	a11, a1, 72
+400ea6ab:	1a8c      	beqz.n	a10, 400ea6b0 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x2dc>
+400ea6ad:	027b46        	j	400eb09e <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xcca>
+400ea6b0:	09ad      	mov.n	a10, a9
+400ea6b2:	0b5d      	mov.n	a5, a11
+400ea6b4:	0c9d      	mov.n	a9, a12
+400ea6b6:	827740        	mull	a7, a7, a4
+400ea6b9:	51e8      	l32i.n	a14, a1, 20
+400ea6bb:	218680        	srai	a8, a8, 6
+400ea6be:	887a      	add.n	a8, a8, a7
+400ea6c0:	1121d2        	l32i	a13, a1, 68
+400ea6c3:	60af62        	movi	a6, -160
+400ea6c6:	106182        	s32i	a8, a1, 64
+400ea6c9:	6e6a      	add.n	a6, a14, a6
+400ea6cb:	88cd72        	addi	a7, a13, -120
+400ea6ce:	826690        	mull	a6, a6, a9
+400ea6d1:	1021d2        	l32i	a13, a1, 64
+400ea6d4:	1148f0        	slli	a4, a8, 1
+400ea6d7:	1188      	l32i.n	a8, a1, 4
+400ea6d9:	44da      	add.n	a4, a4, a13
+400ea6db:	186162        	s32i	a6, a1, 96
+400ea6de:	61e8      	l32i.n	a14, a1, 24
+400ea6e0:	976c61        	l32r	a6, 400d0490 <_stext+0x470>
+400ea6e3:	2129      	s32i.n	a2, a1, 8
+400ea6e5:	020c      	movi.n	a2, 0
+400ea6e7:	828780        	mull	a8, a7, a8
+400ea6ea:	9790b1        	l32r	a11, 400d052c <_stext+0x50c>
+400ea6ed:	9755c1        	l32r	a12, 400d0444 <_stext+0x424>
+400ea6f0:	166142        	s32i	a4, a1, 88
+400ea6f3:	0129      	s32i.n	a2, a1, 0
+400ea6f5:	80a042        	movi	a4, 128
+400ea6f8:	8ea022        	movi	a2, 142
+400ea6fb:	11eef0        	slli	a14, a14, 1
+400ea6fe:	d26650        	quos	a6, a6, a5
+400ea701:	434a      	add.n	a4, a3, a4
+400ea703:	2d2a      	add.n	a2, a13, a2
+400ea705:	9765f1        	l32r	a15, 400d049c <_stext+0x47c>
+400ea708:	1761e2        	s32i	a14, a1, 92
+400ea70b:	3189      	s32i.n	a8, a1, 12
+400ea70d:	a1b9      	s32i.n	a11, a1, 40
+400ea70f:	81c9      	s32i.n	a12, a1, 32
+400ea711:	146162        	s32i	a6, a1, 80
+400ea714:	156142        	s32i	a4, a1, 84
+400ea717:	196122        	s32i	a2, a1, 100
+400ea71a:	0aed      	mov.n	a14, a10
+400ea71c:	3138      	l32i.n	a3, a1, 12
+400ea71e:	0158      	l32i.n	a5, a1, 0
+400ea720:	21a530        	srai	a10, a3, 5
+400ea723:	112162        	l32i	a6, a1, 68
+400ea726:	113af0        	slli	a3, a10, 1
+400ea729:	1921c2        	l32i	a12, a1, 100
+400ea72c:	23aa      	add.n	a2, a3, a10
+400ea72e:	456a      	add.n	a4, a5, a6
+400ea730:	162192        	l32i	a9, a1, 88
+400ea733:	2c2a      	add.n	a2, a12, a2
+400ea735:	144040        	extui	a4, a4, 0, 2
+400ea738:	bfa082        	movi	a8, 191
+400ea73b:	838a      	add.n	a8, a3, a8
+400ea73d:	1144c0        	slli	a4, a4, 4
+400ea740:	393a      	add.n	a3, a9, a3
+400ea742:	c129      	s32i.n	a2, a1, 48
+400ea744:	47ca22        	addi	a2, a10, 71
+400ea747:	b189      	s32i.n	a8, a1, 44
+400ea749:	9149      	s32i.n	a4, a1, 36
+400ea74b:	21b8      	l32i.n	a11, a1, 8
+400ea74d:	1821d2        	l32i	a13, a1, 96
+400ea750:	080c      	movi.n	a8, 0
+400ea752:	e139      	s32i.n	a3, a1, 56
+400ea754:	7129      	s32i.n	a2, a1, 28
+400ea756:	f1a9      	s32i.n	a10, a1, 60
+400ea758:	001ac6        	j	400ea7c7 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x3f3>
+400ea75b:	00          	.byte 00
+400ea75c:	b148      	l32i.n	a4, a1, 44
+400ea75e:	77ca      	add.n	a7, a7, a12
+400ea760:	554a      	add.n	a5, a5, a4
+400ea762:	99ca      	add.n	a9, a9, a12
+400ea764:	aa0b      	addi.n	a10, a10, -1
+400ea766:	090a56        	bnez	a10, 400ea7fa <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x426>
+400ea769:	142152        	l32i	a5, a1, 80
+400ea76c:	5168      	l32i.n	a6, a1, 20
+400ea76e:	822520        	mull	a2, a5, a2
+400ea771:	152192        	l32i	a9, a1, 84
+400ea774:	386a      	add.n	a3, a8, a6
+400ea776:	312120        	srai	a2, a2, 17
+400ea779:	229a      	add.n	a2, a2, a9
+400ea77b:	81a8      	l32i.n	a10, a1, 32
+400ea77d:	143030        	extui	a3, a3, 0, 2
+400ea780:	9148      	l32i.n	a4, a1, 36
+400ea782:	742020        	extui	a2, a2, 0, 8
+400ea785:	1133e0        	slli	a3, a3, 2
+400ea788:	a1c8      	l32i.n	a12, a1, 40
+400ea78a:	3a3a      	add.n	a3, a10, a3
+400ea78c:	1122e0        	slli	a2, a2, 2
+400ea78f:	334a      	add.n	a3, a3, a4
+400ea791:	2c2a      	add.n	a2, a12, a2
+400ea793:	0248      	l32i.n	a4, a2, 0
+400ea795:	0328      	l32i.n	a2, a3, 0
+400ea797:	00a852        	movi	a5, 0xfffff800
+400ea79a:	342a      	add.n	a3, a4, a2
+400ea79c:	412d30        	srli	a2, a3, 13
+400ea79f:	414730        	srli	a4, a3, 7
+400ea7a2:	e0a762        	movi	a6, 0x7e0
+400ea7a5:	102250        	and	a2, a2, a5
+400ea7a8:	104460        	and	a4, a4, a6
+400ea7ab:	202240        	or	a2, a2, a4
+400ea7ae:	443330        	extui	a3, a3, 3, 5
+400ea7b1:	202230        	or	a2, a2, a3
+400ea7b4:	1198      	l32i.n	a9, a1, 4
+400ea7b6:	61a8      	l32i.n	a10, a1, 24
+400ea7b8:	005b22        	s16i	a2, a11, 0
+400ea7bb:	881b      	addi.n	a8, a8, 1
+400ea7bd:	dd9a      	add.n	a13, a13, a9
+400ea7bf:	bb2b      	addi.n	a11, a11, 2
+400ea7c1:	0228a7        	blt	a8, a10, 400ea7c7 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x3f3>
+400ea7c4:	028b06        	j	400eb1f4 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xe20>
+400ea7c7:	f138      	l32i.n	a3, a1, 60
+400ea7c9:	2165d0        	srai	a6, a13, 5
+400ea7cc:	102142        	l32i	a4, a1, 64
+400ea7cf:	e198      	l32i.n	a9, a1, 56
+400ea7d1:	c1a8      	l32i.n	a10, a1, 48
+400ea7d3:	1156f0        	slli	a5, a6, 1
+400ea7d6:	736a      	add.n	a7, a3, a6
+400ea7d8:	7fc5c2        	addi	a12, a5, 127
+400ea7db:	053d      	mov.n	a3, a5
+400ea7dd:	774a      	add.n	a7, a7, a4
+400ea7df:	c05950        	sub	a5, a9, a5
+400ea7e2:	e2a042        	movi	a4, 226
+400ea7e5:	9a6a      	add.n	a9, a10, a6
+400ea7e7:	53a1a2        	movi	a10, 0x153
+400ea7ea:	c03a30        	sub	a3, a10, a3
+400ea7ed:	c04460        	sub	a4, a4, a6
+400ea7f0:	1221a2        	l32i	a10, a1, 72
+400ea7f3:	020c      	movi.n	a2, 0
+400ea7f5:	4149      	s32i.n	a4, a1, 16
+400ea7f7:	136132        	s32i	a3, a1, 76
+400ea7fa:	465a      	add.n	a4, a6, a5
+400ea7fc:	943070        	extui	a3, a7, 0, 10
+400ea7ff:	944040        	extui	a4, a4, 0, 10
+400ea802:	1133f0        	slli	a3, a3, 1
+400ea805:	1144f0        	slli	a4, a4, 1
+400ea808:	3f3a      	add.n	a3, a15, a3
+400ea80a:	4f4a      	add.n	a4, a15, a4
+400ea80c:	009332        	l16si	a3, a3, 0
+400ea80f:	009442        	l16si	a4, a4, 0
+400ea812:	c03340        	sub	a3, a3, a4
+400ea815:	603130        	abs	a3, a3
+400ea818:	213130        	srai	a3, a3, 1
+400ea81b:	f8d332        	addmi	a3, a3, 0xfffff800
+400ea81e:	223a      	add.n	a2, a2, a3
+400ea820:	021e66        	bnei	a14, 1, 400ea826 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x452>
+400ea823:	ffcd46        	j	400ea75c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x388>
+400ea826:	7148      	l32i.n	a4, a1, 28
+400ea828:	347a      	add.n	a3, a4, a7
+400ea82a:	71c542        	addi	a4, a5, 113
+400ea82d:	943030        	extui	a3, a3, 0, 10
+400ea830:	944040        	extui	a4, a4, 0, 10
+400ea833:	1133f0        	slli	a3, a3, 1
+400ea836:	1144f0        	slli	a4, a4, 1
+400ea839:	3f3a      	add.n	a3, a15, a3
+400ea83b:	4f4a      	add.n	a4, a15, a4
+400ea83d:	009332        	l16si	a3, a3, 0
+400ea840:	009442        	l16si	a4, a4, 0
+400ea843:	c03340        	sub	a3, a3, a4
+400ea846:	603130        	abs	a3, a3
+400ea849:	213130        	srai	a3, a3, 1
+400ea84c:	f8d332        	addmi	a3, a3, 0xfffff800
+400ea84f:	223a      	add.n	a2, a2, a3
+400ea851:	022e66        	bnei	a14, 2, 400ea857 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x483>
+400ea854:	ffc106        	j	400ea75c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x388>
+400ea857:	4138      	l32i.n	a3, a1, 16
+400ea859:	435a      	add.n	a4, a3, a5
+400ea85b:	944040        	extui	a4, a4, 0, 10
+400ea85e:	943090        	extui	a3, a9, 0, 10
+400ea861:	1133f0        	slli	a3, a3, 1
+400ea864:	1144f0        	slli	a4, a4, 1
+400ea867:	3f3a      	add.n	a3, a15, a3
+400ea869:	4f4a      	add.n	a4, a15, a4
+400ea86b:	009332        	l16si	a3, a3, 0
+400ea86e:	009442        	l16si	a4, a4, 0
+400ea871:	c03340        	sub	a3, a3, a4
+400ea874:	603130        	abs	a3, a3
+400ea877:	213130        	srai	a3, a3, 1
+400ea87a:	f8d332        	addmi	a3, a3, 0xfffff800
+400ea87d:	223a      	add.n	a2, a2, a3
+400ea87f:	023e66        	bnei	a14, 3, 400ea885 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x4b1>
+400ea882:	ffb586        	j	400ea75c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x388>
+400ea885:	7148      	l32i.n	a4, a1, 28
+400ea887:	349a      	add.n	a3, a4, a9
+400ea889:	132142        	l32i	a4, a1, 76
+400ea88c:	943030        	extui	a3, a3, 0, 10
+400ea88f:	445a      	add.n	a4, a4, a5
+400ea891:	1a6142        	s32i	a4, a1, 104
+400ea894:	944040        	extui	a4, a4, 0, 10
+400ea897:	1133f0        	slli	a3, a3, 1
+400ea89a:	1144f0        	slli	a4, a4, 1
+400ea89d:	3f3a      	add.n	a3, a15, a3
+400ea89f:	4f4a      	add.n	a4, a15, a4
+400ea8a1:	009332        	l16si	a3, a3, 0
+400ea8a4:	009442        	l16si	a4, a4, 0
+400ea8a7:	c03340        	sub	a3, a3, a4
+400ea8aa:	603130        	abs	a3, a3
+400ea8ad:	213130        	srai	a3, a3, 1
+400ea8b0:	f8d332        	addmi	a3, a3, 0xfffff800
+400ea8b3:	223a      	add.n	a2, a2, a3
+400ea8b5:	ffa8c6        	j	400ea75c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x388>
+400ea8b8:	b70356        	bnez	a3, 400ea42c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x58>
+400ea8bb:	021592        	l16ui	a9, a5, 4
+400ea8be:	00a482        	movi	a8, 0x400
+400ea8c1:	439980        	min	a9, a9, a8
+400ea8c4:	1199      	s32i.n	a9, a1, 4
+400ea8c6:	020532        	l8ui	a3, a5, 2
+400ea8c9:	840c      	movi.n	a4, 8
+400ea8cb:	11c8      	l32i.n	a12, a1, 4
+400ea8cd:	43b640        	min	a11, a6, a4
+400ea8d0:	0805a2        	l8ui	a10, a5, 8
+400ea8d3:	190c      	movi.n	a9, 1
+400ea8d5:	001582        	l16ui	a8, a5, 0
+400ea8d8:	433340        	min	a3, a3, a4
+400ea8db:	030542        	l8ui	a4, a5, 3
+400ea8de:	054c      	movi.n	a5, 64
+400ea8e0:	53cc50        	max	a12, a12, a5
+400ea8e3:	83b960        	moveqz	a11, a9, a6
+400ea8e6:	11c9      	s32i.n	a12, a1, 4
+400ea8e8:	1361b2        	s32i	a11, a1, 76
+400ea8eb:	7a2a56        	bnez	a10, 400eb091 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xcbd>
+400ea8ee:	09ad      	mov.n	a10, a9
+400ea8f0:	0b5d      	mov.n	a5, a11
+400ea8f2:	0c9d      	mov.n	a9, a12
+400ea8f4:	827730        	mull	a7, a7, a3
+400ea8f7:	218680        	srai	a8, a8, 6
+400ea8fa:	887a      	add.n	a8, a8, a7
+400ea8fc:	1121d2        	l32i	a13, a1, 68
+400ea8ff:	126182        	s32i	a8, a1, 72
+400ea902:	5138      	l32i.n	a3, a1, 20
+400ea904:	88cd72        	addi	a7, a13, -120
+400ea907:	60af62        	movi	a6, -160
+400ea90a:	1221d2        	l32i	a13, a1, 72
+400ea90d:	636a      	add.n	a6, a3, a6
+400ea90f:	1138f0        	slli	a3, a8, 1
+400ea912:	33da      	add.n	a3, a3, a13
+400ea914:	826690        	mull	a6, a6, a9
+400ea917:	176132        	s32i	a3, a1, 92
+400ea91a:	80a032        	movi	a3, 128
+400ea91d:	343a      	add.n	a3, a4, a3
+400ea91f:	1188      	l32i.n	a8, a1, 4
+400ea921:	196162        	s32i	a6, a1, 100
+400ea924:	166132        	s32i	a3, a1, 88
+400ea927:	96da61        	l32r	a6, 400d0490 <_stext+0x470>
+400ea92a:	6138      	l32i.n	a3, a1, 24
+400ea92c:	828780        	mull	a8, a7, a8
+400ea92f:	96ffb1        	l32r	a11, 400d052c <_stext+0x50c>
+400ea932:	96c4c1        	l32r	a12, 400d0444 <_stext+0x424>
+400ea935:	2129      	s32i.n	a2, a1, 8
+400ea937:	8ea022        	movi	a2, 142
+400ea93a:	d26650        	quos	a6, a6, a5
+400ea93d:	1133f0        	slli	a3, a3, 1
+400ea940:	2d2a      	add.n	a2, a13, a2
+400ea942:	96d6f1        	l32r	a15, 400d049c <_stext+0x47c>
+400ea945:	01e9      	s32i.n	a14, a1, 0
+400ea947:	91e9      	s32i.n	a14, a1, 36
+400ea949:	3189      	s32i.n	a8, a1, 12
+400ea94b:	a1b9      	s32i.n	a11, a1, 40
+400ea94d:	81c9      	s32i.n	a12, a1, 32
+400ea94f:	156162        	s32i	a6, a1, 84
+400ea952:	186132        	s32i	a3, a1, 96
+400ea955:	1a6122        	s32i	a2, a1, 104
+400ea958:	0aed      	mov.n	a14, a10
+400ea95a:	3148      	l32i.n	a4, a1, 12
+400ea95c:	0158      	l32i.n	a5, a1, 0
+400ea95e:	21a540        	srai	a10, a4, 5
+400ea961:	112162        	l32i	a6, a1, 68
+400ea964:	113af0        	slli	a3, a10, 1
+400ea967:	1a21c2        	l32i	a12, a1, 104
+400ea96a:	23aa      	add.n	a2, a3, a10
+400ea96c:	456a      	add.n	a4, a5, a6
+400ea96e:	172192        	l32i	a9, a1, 92
+400ea971:	2c2a      	add.n	a2, a12, a2
+400ea973:	144040        	extui	a4, a4, 0, 2
+400ea976:	bfa082        	movi	a8, 191
+400ea979:	838a      	add.n	a8, a3, a8
+400ea97b:	1144c0        	slli	a4, a4, 4
+400ea97e:	393a      	add.n	a3, a9, a3
+400ea980:	e129      	s32i.n	a2, a1, 56
+400ea982:	47ca22        	addi	a2, a10, 71
+400ea985:	c189      	s32i.n	a8, a1, 48
+400ea987:	b149      	s32i.n	a4, a1, 44
+400ea989:	21b8      	l32i.n	a11, a1, 8
+400ea98b:	1921d2        	l32i	a13, a1, 100
+400ea98e:	9188      	l32i.n	a8, a1, 36
+400ea990:	f139      	s32i.n	a3, a1, 60
+400ea992:	7129      	s32i.n	a2, a1, 28
+400ea994:	1061a2        	s32i	a10, a1, 64
+400ea997:	001b46        	j	400eaa08 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x634>
+400ea99a:	c188      	l32i.n	a8, a1, 48
+400ea99c:	77ca      	add.n	a7, a7, a12
+400ea99e:	558a      	add.n	a5, a5, a8
+400ea9a0:	99ca      	add.n	a9, a9, a12
+400ea9a2:	aa0b      	addi.n	a10, a10, -1
+400ea9a4:	098a56        	bnez	a10, 400eaa40 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x66c>
+400ea9a7:	152192        	l32i	a9, a1, 84
+400ea9aa:	1b2182        	l32i	a8, a1, 108
+400ea9ad:	822290        	mull	a2, a2, a9
+400ea9b0:	51a8      	l32i.n	a10, a1, 20
+400ea9b2:	1621c2        	l32i	a12, a1, 88
+400ea9b5:	38aa      	add.n	a3, a8, a10
+400ea9b7:	312120        	srai	a2, a2, 17
+400ea9ba:	22ca      	add.n	a2, a2, a12
+400ea9bc:	8148      	l32i.n	a4, a1, 32
+400ea9be:	143030        	extui	a3, a3, 0, 2
+400ea9c1:	a158      	l32i.n	a5, a1, 40
+400ea9c3:	742020        	extui	a2, a2, 0, 8
+400ea9c6:	1133e0        	slli	a3, a3, 2
+400ea9c9:	b168      	l32i.n	a6, a1, 44
+400ea9cb:	343a      	add.n	a3, a4, a3
+400ea9cd:	1122e0        	slli	a2, a2, 2
+400ea9d0:	252a      	add.n	a2, a5, a2
+400ea9d2:	336a      	add.n	a3, a3, a6
+400ea9d4:	0248      	l32i.n	a4, a2, 0
+400ea9d6:	0328      	l32i.n	a2, a3, 0
+400ea9d8:	00a892        	movi	a9, 0xfffff800
+400ea9db:	342a      	add.n	a3, a4, a2
+400ea9dd:	412d30        	srli	a2, a3, 13
+400ea9e0:	414730        	srli	a4, a3, 7
+400ea9e3:	e0a7a2        	movi	a10, 0x7e0
+400ea9e6:	102290        	and	a2, a2, a9
+400ea9e9:	1044a0        	and	a4, a4, a10
+400ea9ec:	202240        	or	a2, a2, a4
+400ea9ef:	443330        	extui	a3, a3, 3, 5
+400ea9f2:	202230        	or	a2, a2, a3
+400ea9f5:	11c8      	l32i.n	a12, a1, 4
+400ea9f7:	6158      	l32i.n	a5, a1, 24
+400ea9f9:	005b22        	s16i	a2, a11, 0
+400ea9fc:	881b      	addi.n	a8, a8, 1
+400ea9fe:	ddca      	add.n	a13, a13, a12
+400eaa00:	bb2b      	addi.n	a11, a11, 2
+400eaa02:	022857        	blt	a8, a5, 400eaa08 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x634>
+400eaa05:	01f306        	j	400eb1d5 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xe01>
+400eaa08:	102132        	l32i	a3, a1, 64
+400eaa0b:	2165d0        	srai	a6, a13, 5
+400eaa0e:	122142        	l32i	a4, a1, 72
+400eaa11:	f198      	l32i.n	a9, a1, 60
+400eaa13:	e1a8      	l32i.n	a10, a1, 56
+400eaa15:	1156f0        	slli	a5, a6, 1
+400eaa18:	736a      	add.n	a7, a3, a6
+400eaa1a:	7fc5c2        	addi	a12, a5, 127
+400eaa1d:	053d      	mov.n	a3, a5
+400eaa1f:	774a      	add.n	a7, a7, a4
+400eaa21:	c05950        	sub	a5, a9, a5
+400eaa24:	e2a042        	movi	a4, 226
+400eaa27:	9a6a      	add.n	a9, a10, a6
+400eaa29:	53a1a2        	movi	a10, 0x153
+400eaa2c:	c03a30        	sub	a3, a10, a3
+400eaa2f:	c04460        	sub	a4, a4, a6
+400eaa32:	9128      	l32i.n	a2, a1, 36
+400eaa34:	1321a2        	l32i	a10, a1, 76
+400eaa37:	046142        	s32i	a4, a1, 16
+400eaa3a:	146132        	s32i	a3, a1, 80
+400eaa3d:	1b6182        	s32i	a8, a1, 108
+400eaa40:	365a      	add.n	a3, a6, a5
+400eaa42:	944070        	extui	a4, a7, 0, 10
+400eaa45:	943030        	extui	a3, a3, 0, 10
+400eaa48:	1133f0        	slli	a3, a3, 1
+400eaa4b:	1144f0        	slli	a4, a4, 1
+400eaa4e:	3f3a      	add.n	a3, a15, a3
+400eaa50:	4f4a      	add.n	a4, a15, a4
+400eaa52:	009332        	l16si	a3, a3, 0
+400eaa55:	009442        	l16si	a4, a4, 0
+400eaa58:	334a      	add.n	a3, a3, a4
+400eaa5a:	213130        	srai	a3, a3, 1
+400eaa5d:	223a      	add.n	a2, a2, a3
+400eaa5f:	021e66        	bnei	a14, 1, 400eaa65 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x691>
+400eaa62:	ffcd06        	j	400ea99a <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x5c6>
+400eaa65:	7188      	l32i.n	a8, a1, 28
+400eaa67:	71c542        	addi	a4, a5, 113
+400eaa6a:	378a      	add.n	a3, a7, a8
+400eaa6c:	944040        	extui	a4, a4, 0, 10
+400eaa6f:	943030        	extui	a3, a3, 0, 10
+400eaa72:	1144f0        	slli	a4, a4, 1
+400eaa75:	1133f0        	slli	a3, a3, 1
+400eaa78:	4f4a      	add.n	a4, a15, a4
+400eaa7a:	3f3a      	add.n	a3, a15, a3
+400eaa7c:	009442        	l16si	a4, a4, 0
+400eaa7f:	009332        	l16si	a3, a3, 0
+400eaa82:	343a      	add.n	a3, a4, a3
+400eaa84:	213130        	srai	a3, a3, 1
+400eaa87:	223a      	add.n	a2, a2, a3
+400eaa89:	022e66        	bnei	a14, 2, 400eaa8f <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x6bb>
+400eaa8c:	ffc286        	j	400ea99a <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x5c6>
+400eaa8f:	4148      	l32i.n	a4, a1, 16
+400eaa91:	345a      	add.n	a3, a4, a5
+400eaa93:	943030        	extui	a3, a3, 0, 10
+400eaa96:	944090        	extui	a4, a9, 0, 10
+400eaa99:	1133f0        	slli	a3, a3, 1
+400eaa9c:	1144f0        	slli	a4, a4, 1
+400eaa9f:	3f3a      	add.n	a3, a15, a3
+400eaaa1:	4f4a      	add.n	a4, a15, a4
+400eaaa3:	009332        	l16si	a3, a3, 0
+400eaaa6:	009442        	l16si	a4, a4, 0
+400eaaa9:	334a      	add.n	a3, a3, a4
+400eaaab:	213130        	srai	a3, a3, 1
+400eaaae:	223a      	add.n	a2, a2, a3
+400eaab0:	023e66        	bnei	a14, 3, 400eaab6 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x6e2>
+400eaab3:	ffb8c6        	j	400ea99a <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x5c6>
+400eaab6:	142132        	l32i	a3, a1, 80
+400eaab9:	435a      	add.n	a4, a3, a5
+400eaabb:	398a      	add.n	a3, a9, a8
+400eaabd:	944040        	extui	a4, a4, 0, 10
+400eaac0:	943030        	extui	a3, a3, 0, 10
+400eaac3:	1144f0        	slli	a4, a4, 1
+400eaac6:	1133f0        	slli	a3, a3, 1
+400eaac9:	4f4a      	add.n	a4, a15, a4
+400eaacb:	3f3a      	add.n	a3, a15, a3
+400eaacd:	009442        	l16si	a4, a4, 0
+400eaad0:	009332        	l16si	a3, a3, 0
+400eaad3:	343a      	add.n	a3, a4, a3
+400eaad5:	213130        	srai	a3, a3, 1
+400eaad8:	223a      	add.n	a2, a2, a3
+400eaada:	ffaf06        	j	400ea99a <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x5c6>
+400eaadd:	94b356        	bnez	a3, 400ea42c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x58>
+400eaae0:	0215c2        	l16ui	a12, a5, 4
+400eaae3:	020582        	l8ui	a8, a5, 2
+400eaae6:	830c      	movi.n	a3, 8
+400eaae8:	00a4a2        	movi	a10, 0x400
+400eaaeb:	434630        	min	a4, a6, a3
+400eaaee:	43cca0        	min	a12, a12, a10
+400eaaf1:	438830        	min	a8, a8, a3
+400eaaf4:	034c      	movi.n	a3, 64
+400eaaf6:	834e60        	moveqz	a4, a14, a6
+400eaaf9:	53cc30        	max	a12, a12, a3
+400eaafc:	080592        	l8ui	a9, a5, 8
+400eaaff:	126142        	s32i	a4, a1, 72
+400eab02:	11c9      	s32i.n	a12, a1, 4
+400eab04:	001562        	l16ui	a6, a5, 0
+400eab07:	030542        	l8ui	a4, a5, 3
+400eab0a:	122132        	l32i	a3, a1, 72
+400eab0d:	573956        	bnez	a9, 400eb084 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xcb0>
+400eab10:	827780        	mull	a7, a7, a8
+400eab13:	216660        	srai	a6, a6, 6
+400eab16:	667a      	add.n	a6, a6, a7
+400eab18:	5188      	l32i.n	a8, a1, 20
+400eab1a:	106162        	s32i	a6, a1, 64
+400eab1d:	11b8      	l32i.n	a11, a1, 4
+400eab1f:	60af62        	movi	a6, -160
+400eab22:	686a      	add.n	a6, a8, a6
+400eab24:	8266b0        	mull	a6, a6, a11
+400eab27:	112152        	l32i	a5, a1, 68
+400eab2a:	186162        	s32i	a6, a1, 96
+400eab2d:	965861        	l32r	a6, 400d0490 <_stext+0x470>
+400eab30:	102192        	l32i	a9, a1, 64
+400eab33:	d26630        	quos	a6, a6, a3
+400eab36:	80a032        	movi	a3, 128
+400eab39:	343a      	add.n	a3, a4, a3
+400eab3b:	11a8      	l32i.n	a10, a1, 4
+400eab3d:	88c572        	addi	a7, a5, -120
+400eab40:	156132        	s32i	a3, a1, 84
+400eab43:	6138      	l32i.n	a3, a1, 24
+400eab45:	1159f0        	slli	a5, a9, 1
+400eab48:	82a7a0        	mull	a10, a7, a10
+400eab4b:	9678c1        	l32r	a12, 400d052c <_stext+0x50c>
+400eab4e:	963dd1        	l32r	a13, 400d0444 <_stext+0x424>
+400eab51:	2129      	s32i.n	a2, a1, 8
+400eab53:	8ea022        	movi	a2, 142
+400eab56:	559a      	add.n	a5, a5, a9
+400eab58:	1133f0        	slli	a3, a3, 1
+400eab5b:	040c      	movi.n	a4, 0
+400eab5d:	292a      	add.n	a2, a9, a2
+400eab5f:	964ff1        	l32r	a15, 400d049c <_stext+0x47c>
+400eab62:	31a9      	s32i.n	a10, a1, 12
+400eab64:	a1c9      	s32i.n	a12, a1, 40
+400eab66:	81d9      	s32i.n	a13, a1, 32
+400eab68:	146162        	s32i	a6, a1, 80
+400eab6b:	166152        	s32i	a5, a1, 88
+400eab6e:	176132        	s32i	a3, a1, 92
+400eab71:	0149      	s32i.n	a4, a1, 0
+400eab73:	196122        	s32i	a2, a1, 100
+400eab76:	3158      	l32i.n	a5, a1, 12
+400eab78:	112182        	l32i	a8, a1, 68
+400eab7b:	21a550        	srai	a10, a5, 5
+400eab7e:	0168      	l32i.n	a6, a1, 0
+400eab80:	1621c2        	l32i	a12, a1, 88
+400eab83:	113af0        	slli	a3, a10, 1
+400eab86:	bfa092        	movi	a9, 191
+400eab89:	468a      	add.n	a4, a6, a8
+400eab8b:	23aa      	add.n	a2, a3, a10
+400eab8d:	939a      	add.n	a9, a3, a9
+400eab8f:	3c3a      	add.n	a3, a12, a3
+400eab91:	144040        	extui	a4, a4, 0, 2
+400eab94:	e139      	s32i.n	a3, a1, 56
+400eab96:	192132        	l32i	a3, a1, 100
+400eab99:	1144c0        	slli	a4, a4, 4
+400eab9c:	9149      	s32i.n	a4, a1, 36
+400eab9e:	232a      	add.n	a2, a3, a2
+400eaba0:	47ca42        	addi	a4, a10, 71
+400eaba3:	b199      	s32i.n	a9, a1, 44
+400eaba5:	21b8      	l32i.n	a11, a1, 8
+400eaba7:	1821d2        	l32i	a13, a1, 96
+400eabaa:	080c      	movi.n	a8, 0
+400eabac:	c129      	s32i.n	a2, a1, 48
+400eabae:	7149      	s32i.n	a4, a1, 28
+400eabb0:	f1a9      	s32i.n	a10, a1, 60
+400eabb2:	001b46        	j	400eac23 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x84f>
+400eabb5:	b188      	l32i.n	a8, a1, 44
+400eabb7:	77ca      	add.n	a7, a7, a12
+400eabb9:	558a      	add.n	a5, a5, a8
+400eabbb:	99ca      	add.n	a9, a9, a12
+400eabbd:	aa0b      	addi.n	a10, a10, -1
+400eabbf:	096a56        	bnez	a10, 400eac59 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x885>
+400eabc2:	142192        	l32i	a9, a1, 80
+400eabc5:	1a2182        	l32i	a8, a1, 104
+400eabc8:	822920        	mull	a2, a9, a2
+400eabcb:	51a8      	l32i.n	a10, a1, 20
+400eabcd:	1521c2        	l32i	a12, a1, 84
+400eabd0:	38aa      	add.n	a3, a8, a10
+400eabd2:	312120        	srai	a2, a2, 17
+400eabd5:	22ca      	add.n	a2, a2, a12
+400eabd7:	8148      	l32i.n	a4, a1, 32
+400eabd9:	143030        	extui	a3, a3, 0, 2
+400eabdc:	a158      	l32i.n	a5, a1, 40
+400eabde:	742020        	extui	a2, a2, 0, 8
+400eabe1:	1133e0        	slli	a3, a3, 2
+400eabe4:	9168      	l32i.n	a6, a1, 36
+400eabe6:	343a      	add.n	a3, a4, a3
+400eabe8:	1122e0        	slli	a2, a2, 2
+400eabeb:	252a      	add.n	a2, a5, a2
+400eabed:	336a      	add.n	a3, a3, a6
+400eabef:	0248      	l32i.n	a4, a2, 0
+400eabf1:	0328      	l32i.n	a2, a3, 0
+400eabf3:	00a892        	movi	a9, 0xfffff800
+400eabf6:	342a      	add.n	a3, a4, a2
+400eabf8:	412d30        	srli	a2, a3, 13
+400eabfb:	414730        	srli	a4, a3, 7
+400eabfe:	e0a7a2        	movi	a10, 0x7e0
+400eac01:	102290        	and	a2, a2, a9
+400eac04:	1044a0        	and	a4, a4, a10
+400eac07:	202240        	or	a2, a2, a4
+400eac0a:	443330        	extui	a3, a3, 3, 5
+400eac0d:	202230        	or	a2, a2, a3
+400eac10:	11c8      	l32i.n	a12, a1, 4
+400eac12:	6158      	l32i.n	a5, a1, 24
+400eac14:	005b22        	s16i	a2, a11, 0
+400eac17:	881b      	addi.n	a8, a8, 1
+400eac19:	ddca      	add.n	a13, a13, a12
+400eac1b:	bb2b      	addi.n	a11, a11, 2
+400eac1d:	022857        	blt	a8, a5, 400eac23 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x84f>
+400eac20:	003586        	j	400eacfa <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x926>
+400eac23:	f198      	l32i.n	a9, a1, 60
+400eac25:	2165d0        	srai	a6, a13, 5
+400eac28:	1021a2        	l32i	a10, a1, 64
+400eac2b:	796a      	add.n	a7, a9, a6
+400eac2d:	c148      	l32i.n	a4, a1, 48
+400eac2f:	1156f0        	slli	a5, a6, 1
+400eac32:	77aa      	add.n	a7, a7, a10
+400eac34:	e2a0a2        	movi	a10, 226
+400eac37:	053d      	mov.n	a3, a5
+400eac39:	e128      	l32i.n	a2, a1, 56
+400eac3b:	c0aa60        	sub	a10, a10, a6
+400eac3e:	946a      	add.n	a9, a4, a6
+400eac40:	53a142        	movi	a4, 0x153
+400eac43:	41a9      	s32i.n	a10, a1, 16
+400eac45:	c03430        	sub	a3, a4, a3
+400eac48:	1221a2        	l32i	a10, a1, 72
+400eac4b:	7fc5c2        	addi	a12, a5, 127
+400eac4e:	136132        	s32i	a3, a1, 76
+400eac51:	c05250        	sub	a5, a2, a5
+400eac54:	1a6182        	s32i	a8, a1, 104
+400eac57:	020c      	movi.n	a2, 0
+400eac59:	365a      	add.n	a3, a6, a5
+400eac5b:	944070        	extui	a4, a7, 0, 10
+400eac5e:	943030        	extui	a3, a3, 0, 10
+400eac61:	1133f0        	slli	a3, a3, 1
+400eac64:	1144f0        	slli	a4, a4, 1
+400eac67:	3f3a      	add.n	a3, a15, a3
+400eac69:	4f4a      	add.n	a4, a15, a4
+400eac6b:	001332        	l16ui	a3, a3, 0
+400eac6e:	001442        	l16ui	a4, a4, 0
+400eac71:	d13340        	mul16s	a3, a3, a4
+400eac74:	213c30        	srai	a3, a3, 12
+400eac77:	223a      	add.n	a2, a2, a3
+400eac79:	021e66        	bnei	a14, 1, 400eac7f <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x8ab>
+400eac7c:	ffcd46        	j	400eabb5 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x7e1>
+400eac7f:	7188      	l32i.n	a8, a1, 28
+400eac81:	71c542        	addi	a4, a5, 113
+400eac84:	387a      	add.n	a3, a8, a7
+400eac86:	944040        	extui	a4, a4, 0, 10
+400eac89:	943030        	extui	a3, a3, 0, 10
+400eac8c:	1144f0        	slli	a4, a4, 1
+400eac8f:	1133f0        	slli	a3, a3, 1
+400eac92:	4f4a      	add.n	a4, a15, a4
+400eac94:	3f3a      	add.n	a3, a15, a3
+400eac96:	001442        	l16ui	a4, a4, 0
+400eac99:	001332        	l16ui	a3, a3, 0
+400eac9c:	d13430        	mul16s	a3, a4, a3
+400eac9f:	213c30        	srai	a3, a3, 12
+400eaca2:	223a      	add.n	a2, a2, a3
+400eaca4:	022e66        	bnei	a14, 2, 400eacaa <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x8d6>
+400eaca7:	ffc286        	j	400eabb5 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x7e1>
+400eacaa:	4148      	l32i.n	a4, a1, 16
+400eacac:	345a      	add.n	a3, a4, a5
+400eacae:	943030        	extui	a3, a3, 0, 10
+400eacb1:	944090        	extui	a4, a9, 0, 10
+400eacb4:	1133f0        	slli	a3, a3, 1
+400eacb7:	1144f0        	slli	a4, a4, 1
+400eacba:	3f3a      	add.n	a3, a15, a3
+400eacbc:	4f4a      	add.n	a4, a15, a4
+400eacbe:	001332        	l16ui	a3, a3, 0
+400eacc1:	001442        	l16ui	a4, a4, 0
+400eacc4:	d13340        	mul16s	a3, a3, a4
+400eacc7:	213c30        	srai	a3, a3, 12
+400eacca:	223a      	add.n	a2, a2, a3
+400eaccc:	023e66        	bnei	a14, 3, 400eacd2 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x8fe>
+400eaccf:	ffb886        	j	400eabb5 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x7e1>
+400eacd2:	132132        	l32i	a3, a1, 76
+400eacd5:	435a      	add.n	a4, a3, a5
+400eacd7:	389a      	add.n	a3, a8, a9
+400eacd9:	944040        	extui	a4, a4, 0, 10
+400eacdc:	943030        	extui	a3, a3, 0, 10
+400eacdf:	1144f0        	slli	a4, a4, 1
+400eace2:	1133f0        	slli	a3, a3, 1
+400eace5:	4f4a      	add.n	a4, a15, a4
+400eace7:	3f3a      	add.n	a3, a15, a3
+400eace9:	001442        	l16ui	a4, a4, 0
+400eacec:	001332        	l16ui	a3, a3, 0
+400eacef:	d13430        	mul16s	a3, a4, a3
+400eacf2:	213c30        	srai	a3, a3, 12
+400eacf5:	223a      	add.n	a2, a2, a3
+400eacf7:	ffae86        	j	400eabb5 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x7e1>
+400eacfa:	0168      	l32i.n	a6, a1, 0
+400eacfc:	3188      	l32i.n	a8, a1, 12
+400eacfe:	2198      	l32i.n	a9, a1, 8
+400ead00:	1721a2        	l32i	a10, a1, 92
+400ead03:	661b      	addi.n	a6, a6, 1
+400ead05:	88ca      	add.n	a8, a8, a12
+400ead07:	99aa      	add.n	a9, a9, a10
+400ead09:	d1b8      	l32i.n	a11, a1, 52
+400ead0b:	0169      	s32i.n	a6, a1, 0
+400ead0d:	3189      	s32i.n	a8, a1, 12
+400ead0f:	2199      	s32i.n	a9, a1, 8
+400ead11:	02a6b7        	bge	a6, a11, 400ead17 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x943>
+400ead14:	ff9786        	j	400eab76 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x7a2>
+400ead17:	f01d      	retw.n
+400ead19:	138c      	beqz.n	a3, 400ead1e <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x94a>
+400ead1b:	fdc346        	j	400ea42c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x58>
+400ead1e:	020532        	l8ui	a3, a5, 2
+400ead21:	840c      	movi.n	a4, 8
+400ead23:	433340        	min	a3, a3, a4
+400ead26:	001542        	l16ui	a4, a5, 0
+400ead29:	827370        	mull	a7, a3, a7
+400ead2c:	214640        	srai	a4, a4, 6
+400ead2f:	0215a2        	l16ui	a10, a5, 4
+400ead32:	474a      	add.n	a4, a7, a4
+400ead34:	00a432        	movi	a3, 0x400
+400ead37:	0149      	s32i.n	a4, a1, 0
+400ead39:	51c8      	l32i.n	a12, a1, 20
+400ead3b:	1121b2        	l32i	a11, a1, 68
+400ead3e:	01d8      	l32i.n	a13, a1, 0
+400ead40:	43aa30        	min	a10, a10, a3
+400ead43:	030542        	l8ui	a4, a5, 3
+400ead46:	034c      	movi.n	a3, 64
+400ead48:	60af52        	movi	a5, -160
+400ead4b:	53aa30        	max	a10, a10, a3
+400ead4e:	5c5a      	add.n	a5, a12, a5
+400ead50:	88cb62        	addi	a6, a11, -120
+400ead53:	113df0        	slli	a3, a13, 1
+400ead56:	8266a0        	mull	a6, a6, a10
+400ead59:	8255a0        	mull	a5, a5, a10
+400ead5c:	33da      	add.n	a3, a3, a13
+400ead5e:	6188      	l32i.n	a8, a1, 24
+400ead60:	4169      	s32i.n	a6, a1, 16
+400ead62:	9159      	s32i.n	a5, a1, 36
+400ead64:	95b861        	l32r	a6, 400d0444 <_stext+0x424>
+400ead67:	95f151        	l32r	a5, 400d052c <_stext+0x50c>
+400ead6a:	1139      	s32i.n	a3, a1, 4
+400ead6c:	80a032        	movi	a3, 128
+400ead6f:	343a      	add.n	a3, a4, a3
+400ead71:	1188f0        	slli	a8, a8, 1
+400ead74:	95caf1        	l32r	a15, 400d049c <_stext+0x47c>
+400ead77:	a159      	s32i.n	a5, a1, 40
+400ead79:	8169      	s32i.n	a6, a1, 32
+400ead7b:	2139      	s32i.n	a3, a1, 8
+400ead7d:	7189      	s32i.n	a8, a1, 28
+400ead7f:	3129      	s32i.n	a2, a1, 12
+400ead81:	0ecd      	mov.n	a12, a14
+400ead83:	b1e9      	s32i.n	a14, a1, 44
+400ead85:	20d550        	or	a13, a5, a5
+400ead88:	112192        	l32i	a9, a1, 68
+400ead8b:	41b8      	l32i.n	a11, a1, 16
+400ead8d:	8c9a      	add.n	a8, a12, a9
+400ead8f:	6148      	l32i.n	a4, a1, 24
+400ead91:	148080        	extui	a8, a8, 0, 2
+400ead94:	2195b0        	srai	a9, a11, 5
+400ead97:	120c      	movi.n	a2, 1
+400ead99:	1188c0        	slli	a8, a8, 4
+400ead9c:	401200        	ssl	a2
+400ead9f:	a1b900        	sll	a11, a9
+400eada2:	3168      	l32i.n	a6, a1, 12
+400eada4:	9178      	l32i.n	a7, a1, 36
+400eada6:	b158      	l32i.n	a5, a1, 44
+400eada8:	02a427        	bge	a4, a2, 400eadae <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x9da>
+400eadab:	0107c6        	j	400eb1ce <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xdfa>
+400eadae:	956c21        	l32r	a2, 400d0360 <_stext+0x340>
+400eadb1:	029427        	bne	a4, a2, 400eadb7 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x9e3>
+400eadb4:	010586        	j	400eb1ce <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xdfa>
+400eadb7:	a1c9      	s32i.n	a12, a1, 40
+400eadb9:	212570        	srai	a2, a7, 5
+400eadbc:	01c8      	l32i.n	a12, a1, 0
+400eadbe:	e92a      	add.n	a14, a9, a2
+400eadc0:	c03b20        	sub	a3, a11, a2
+400eadc3:	2eca      	add.n	a2, a14, a12
+400eadc5:	11e8      	l32i.n	a14, a1, 4
+400eadc7:	942020        	extui	a2, a2, 0, 10
+400eadca:	33ea      	add.n	a3, a3, a14
+400eadcc:	943030        	extui	a3, a3, 0, 10
+400eadcf:	1122f0        	slli	a2, a2, 1
+400eadd2:	1133f0        	slli	a3, a3, 1
+400eadd5:	3f3a      	add.n	a3, a15, a3
+400eadd7:	2f2a      	add.n	a2, a15, a2
+400eadd9:	0093e2        	l16si	a14, a3, 0
+400eaddc:	009222        	l16si	a2, a2, 0
+400eaddf:	51c8      	l32i.n	a12, a1, 20
+400eade1:	22ea      	add.n	a2, a2, a14
+400eade3:	21e8      	l32i.n	a14, a1, 8
+400eade5:	35ca      	add.n	a3, a5, a12
+400eade7:	212620        	srai	a2, a2, 6
+400eadea:	22ea      	add.n	a2, a2, a14
+400eadec:	81c8      	l32i.n	a12, a1, 32
+400eadee:	143030        	extui	a3, a3, 0, 2
+400eadf1:	742020        	extui	a2, a2, 0, 8
+400eadf4:	1133e0        	slli	a3, a3, 2
+400eadf7:	3c3a      	add.n	a3, a12, a3
+400eadf9:	1122e0        	slli	a2, a2, 2
+400eadfc:	2d2a      	add.n	a2, a13, a2
+400eadfe:	338a      	add.n	a3, a3, a8
+400eae00:	02e8      	l32i.n	a14, a2, 0
+400eae02:	0328      	l32i.n	a2, a3, 0
+400eae04:	00a8c2        	movi	a12, 0xfffff800
+400eae07:	3e2a      	add.n	a3, a14, a2
+400eae09:	412d30        	srli	a2, a3, 13
+400eae0c:	41e730        	srli	a14, a3, 7
+400eae0f:	1022c0        	and	a2, a2, a12
+400eae12:	e0a7c2        	movi	a12, 0x7e0
+400eae15:	10eec0        	and	a14, a14, a12
+400eae18:	2022e0        	or	a2, a2, a14
+400eae1b:	443330        	extui	a3, a3, 3, 5
+400eae1e:	202230        	or	a2, a2, a3
+400eae21:	005622        	s16i	a2, a6, 0
+400eae24:	551b      	addi.n	a5, a5, 1
+400eae26:	77aa      	add.n	a7, a7, a10
+400eae28:	662b      	addi.n	a6, a6, 2
+400eae2a:	440b      	addi.n	a4, a4, -1
+400eae2c:	f89456        	bnez	a4, 400eadb9 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x9e5>
+400eae2f:	41e8      	l32i.n	a14, a1, 16
+400eae31:	3128      	l32i.n	a2, a1, 12
+400eae33:	7138      	l32i.n	a3, a1, 28
+400eae35:	a1c8      	l32i.n	a12, a1, 40
+400eae37:	eeaa      	add.n	a14, a14, a10
+400eae39:	223a      	add.n	a2, a2, a3
+400eae3b:	d158      	l32i.n	a5, a1, 52
+400eae3d:	cc1b      	addi.n	a12, a12, 1
+400eae3f:	41e9      	s32i.n	a14, a1, 16
+400eae41:	3129      	s32i.n	a2, a1, 12
+400eae43:	02ac57        	bge	a12, a5, 400eae49 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xa75>
+400eae46:	ffcf86        	j	400ead88 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x9b4>
+400eae49:	f01d      	retw.n
+400eae4b:	00          	.byte 00
+400eae4c:	138c      	beqz.n	a3, 400eae51 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xa7d>
+400eae4e:	fd7686        	j	400ea42c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x58>
+400eae51:	020542        	l8ui	a4, a5, 2
+400eae54:	860c      	movi.n	a6, 8
+400eae56:	434460        	min	a4, a4, a6
+400eae59:	001562        	l16ui	a6, a5, 0
+400eae5c:	827470        	mull	a7, a4, a7
+400eae5f:	0215b2        	l16ui	a11, a5, 4
+400eae62:	00a442        	movi	a4, 0x400
+400eae65:	216660        	srai	a6, a6, 6
+400eae68:	51a8      	l32i.n	a10, a1, 20
+400eae6a:	d76a      	add.n	a13, a7, a6
+400eae6c:	43bb40        	min	a11, a11, a4
+400eae6f:	60af62        	movi	a6, -160
+400eae72:	044c      	movi.n	a4, 64
+400eae74:	53bb40        	max	a11, a11, a4
+400eae77:	112192        	l32i	a9, a1, 68
+400eae7a:	6a6a      	add.n	a6, a10, a6
+400eae7c:	8266b0        	mull	a6, a6, a11
+400eae7f:	114df0        	slli	a4, a13, 1
+400eae82:	44da      	add.n	a4, a4, a13
+400eae84:	030552        	l8ui	a5, a5, 3
+400eae87:	88c972        	addi	a7, a9, -120
+400eae8a:	6188      	l32i.n	a8, a1, 24
+400eae8c:	82c7b0        	mull	a12, a7, a11
+400eae8f:	7169      	s32i.n	a6, a1, 28
+400eae91:	95a6e1        	l32r	a14, 400d052c <_stext+0x50c>
+400eae94:	956c61        	l32r	a6, 400d0444 <_stext+0x424>
+400eae97:	0149      	s32i.n	a4, a1, 0
+400eae99:	80a042        	movi	a4, 128
+400eae9c:	454a      	add.n	a4, a5, a4
+400eae9e:	1188f0        	slli	a8, a8, 1
+400eaea1:	957ef1        	l32r	a15, 400d049c <_stext+0x47c>
+400eaea4:	31c9      	s32i.n	a12, a1, 12
+400eaea6:	a1e9      	s32i.n	a14, a1, 40
+400eaea8:	8169      	s32i.n	a6, a1, 32
+400eaeaa:	1149      	s32i.n	a4, a1, 4
+400eaeac:	4189      	s32i.n	a8, a1, 16
+400eaeae:	2129      	s32i.n	a2, a1, 8
+400eaeb0:	1121a2        	l32i	a10, a1, 68
+400eaeb3:	31c8      	l32i.n	a12, a1, 12
+400eaeb5:	93aa      	add.n	a9, a3, a10
+400eaeb7:	61e8      	l32i.n	a14, a1, 24
+400eaeb9:	149090        	extui	a9, a9, 0, 2
+400eaebc:	21a5c0        	srai	a10, a12, 5
+400eaebf:	150c      	movi.n	a5, 1
+400eaec1:	2188      	l32i.n	a8, a1, 8
+400eaec3:	7178      	l32i.n	a7, a1, 28
+400eaec5:	1199c0        	slli	a9, a9, 4
+400eaec8:	11caf0        	slli	a12, a10, 1
+400eaecb:	060c      	movi.n	a6, 0
+400eaecd:	5355e0        	max	a5, a5, a14
+400eaed0:	9139      	s32i.n	a3, a1, 36
+400eaed2:	7a8576        	loop	a5, 400eaf50 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xb7c>
+400eaed5:	214570        	srai	a4, a7, 5
+400eaed8:	0138      	l32i.n	a3, a1, 0
+400eaeda:	2a4a      	add.n	a2, a10, a4
+400eaedc:	c04c40        	sub	a4, a12, a4
+400eaedf:	443a      	add.n	a4, a4, a3
+400eaee1:	22da      	add.n	a2, a2, a13
+400eaee3:	942020        	extui	a2, a2, 0, 10
+400eaee6:	944040        	extui	a4, a4, 0, 10
+400eaee9:	1122f0        	slli	a2, a2, 1
+400eaeec:	1144f0        	slli	a4, a4, 1
+400eaeef:	4f4a      	add.n	a4, a15, a4
+400eaef1:	2f2a      	add.n	a2, a15, a2
+400eaef3:	0094e2        	l16si	a14, a4, 0
+400eaef6:	009222        	l16si	a2, a2, 0
+400eaef9:	5138      	l32i.n	a3, a1, 20
+400eaefb:	c022e0        	sub	a2, a2, a14
+400eaefe:	602120        	abs	a2, a2
+400eaf01:	212120        	srai	a2, a2, 1
+400eaf04:	11e8      	l32i.n	a14, a1, 4
+400eaf06:	f8d222        	addmi	a2, a2, 0xfffff800
+400eaf09:	463a      	add.n	a4, a6, a3
+400eaf0b:	212520        	srai	a2, a2, 5
+400eaf0e:	22ea      	add.n	a2, a2, a14
+400eaf10:	8138      	l32i.n	a3, a1, 32
+400eaf12:	144040        	extui	a4, a4, 0, 2
+400eaf15:	a1e8      	l32i.n	a14, a1, 40
+400eaf17:	742020        	extui	a2, a2, 0, 8
+400eaf1a:	1144e0        	slli	a4, a4, 2
+400eaf1d:	434a      	add.n	a4, a3, a4
+400eaf1f:	1122e0        	slli	a2, a2, 2
+400eaf22:	2e2a      	add.n	a2, a14, a2
+400eaf24:	449a      	add.n	a4, a4, a9
+400eaf26:	0228      	l32i.n	a2, a2, 0
+400eaf28:	0448      	l32i.n	a4, a4, 0
+400eaf2a:	00a832        	movi	a3, 0xfffff800
+400eaf2d:	424a      	add.n	a4, a2, a4
+400eaf2f:	41ed40        	srli	a14, a4, 13
+400eaf32:	412740        	srli	a2, a4, 7
+400eaf35:	10ee30        	and	a14, a14, a3
+400eaf38:	e0a732        	movi	a3, 0x7e0
+400eaf3b:	102230        	and	a2, a2, a3
+400eaf3e:	202e20        	or	a2, a14, a2
+400eaf41:	444340        	extui	a4, a4, 3, 5
+400eaf44:	202240        	or	a2, a2, a4
+400eaf47:	005822        	s16i	a2, a8, 0
+400eaf4a:	661b      	addi.n	a6, a6, 1
+400eaf4c:	77ba      	add.n	a7, a7, a11
+400eaf4e:	882b      	addi.n	a8, a8, 2
+400eaf50:	3148      	l32i.n	a4, a1, 12
+400eaf52:	2158      	l32i.n	a5, a1, 8
+400eaf54:	4168      	l32i.n	a6, a1, 16
+400eaf56:	9138      	l32i.n	a3, a1, 36
+400eaf58:	44ba      	add.n	a4, a4, a11
+400eaf5a:	556a      	add.n	a5, a5, a6
+400eaf5c:	d188      	l32i.n	a8, a1, 52
+400eaf5e:	331b      	addi.n	a3, a3, 1
+400eaf60:	3149      	s32i.n	a4, a1, 12
+400eaf62:	2159      	s32i.n	a5, a1, 8
+400eaf64:	02a387        	bge	a3, a8, 400eaf6a <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xb96>
+400eaf67:	ffd146        	j	400eaeb0 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xadc>
+400eaf6a:	f01d      	retw.n
+400eaf6c:	138c      	beqz.n	a3, 400eaf71 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xb9d>
+400eaf6e:	fd2e86        	j	400ea42c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x58>
+400eaf71:	020542        	l8ui	a4, a5, 2
+400eaf74:	860c      	movi.n	a6, 8
+400eaf76:	434460        	min	a4, a4, a6
+400eaf79:	001562        	l16ui	a6, a5, 0
+400eaf7c:	827470        	mull	a7, a4, a7
+400eaf7f:	0215b2        	l16ui	a11, a5, 4
+400eaf82:	216660        	srai	a6, a6, 6
+400eaf85:	d76a      	add.n	a13, a7, a6
+400eaf87:	00a442        	movi	a4, 0x400
+400eaf8a:	112162        	l32i	a6, a1, 68
+400eaf8d:	43bb40        	min	a11, a11, a4
+400eaf90:	5188      	l32i.n	a8, a1, 20
+400eaf92:	044c      	movi.n	a4, 64
+400eaf94:	53bb40        	max	a11, a11, a4
+400eaf97:	88c672        	addi	a7, a6, -120
+400eaf9a:	114df0        	slli	a4, a13, 1
+400eaf9d:	60af62        	movi	a6, -160
+400eafa0:	44da      	add.n	a4, a4, a13
+400eafa2:	030552        	l8ui	a5, a5, 3
+400eafa5:	686a      	add.n	a6, a8, a6
+400eafa7:	61e8      	l32i.n	a14, a1, 24
+400eafa9:	8297b0        	mull	a9, a7, a11
+400eafac:	8266b0        	mull	a6, a6, a11
+400eafaf:	955fa1        	l32r	a10, 400d052c <_stext+0x50c>
+400eafb2:	9524c1        	l32r	a12, 400d0444 <_stext+0x424>
+400eafb5:	0149      	s32i.n	a4, a1, 0
+400eafb7:	80a042        	movi	a4, 128
+400eafba:	454a      	add.n	a4, a5, a4
+400eafbc:	11eef0        	slli	a14, a14, 1
+400eafbf:	9537f1        	l32r	a15, 400d049c <_stext+0x47c>
+400eafc2:	3199      	s32i.n	a9, a1, 12
+400eafc4:	7169      	s32i.n	a6, a1, 28
+400eafc6:	a1a9      	s32i.n	a10, a1, 40
+400eafc8:	81c9      	s32i.n	a12, a1, 32
+400eafca:	1149      	s32i.n	a4, a1, 4
+400eafcc:	41e9      	s32i.n	a14, a1, 16
+400eafce:	2129      	s32i.n	a2, a1, 8
+400eafd0:	112122        	l32i	a2, a1, 68
+400eafd3:	3148      	l32i.n	a4, a1, 12
+400eafd5:	932a      	add.n	a9, a3, a2
+400eafd7:	61e8      	l32i.n	a14, a1, 24
+400eafd9:	149090        	extui	a9, a9, 0, 2
+400eafdc:	21a540        	srai	a10, a4, 5
+400eafdf:	150c      	movi.n	a5, 1
+400eafe1:	2188      	l32i.n	a8, a1, 8
+400eafe3:	7178      	l32i.n	a7, a1, 28
+400eafe5:	1199c0        	slli	a9, a9, 4
+400eafe8:	11caf0        	slli	a12, a10, 1
+400eafeb:	060c      	movi.n	a6, 0
+400eafed:	5355e0        	max	a5, a5, a14
+400eaff0:	9139      	s32i.n	a3, a1, 36
+400eaff2:	718576        	loop	a5, 400eb067 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xc93>
+400eaff5:	212570        	srai	a2, a7, 5
+400eaff8:	0138      	l32i.n	a3, a1, 0
+400eaffa:	4a2a      	add.n	a4, a10, a2
+400eaffc:	c02c20        	sub	a2, a12, a2
+400eafff:	223a      	add.n	a2, a2, a3
+400eb001:	44da      	add.n	a4, a4, a13
+400eb003:	944040        	extui	a4, a4, 0, 10
+400eb006:	942020        	extui	a2, a2, 0, 10
+400eb009:	1144f0        	slli	a4, a4, 1
+400eb00c:	1122f0        	slli	a2, a2, 1
+400eb00f:	4f4a      	add.n	a4, a15, a4
+400eb011:	2f2a      	add.n	a2, a15, a2
+400eb013:	0014e2        	l16ui	a14, a4, 0
+400eb016:	001222        	l16ui	a2, a2, 0
+400eb019:	5138      	l32i.n	a3, a1, 20
+400eb01b:	d12e20        	mul16s	a2, a14, a2
+400eb01e:	11e8      	l32i.n	a14, a1, 4
+400eb020:	463a      	add.n	a4, a6, a3
+400eb022:	312120        	srai	a2, a2, 17
+400eb025:	22ea      	add.n	a2, a2, a14
+400eb027:	8138      	l32i.n	a3, a1, 32
+400eb029:	144040        	extui	a4, a4, 0, 2
+400eb02c:	a1e8      	l32i.n	a14, a1, 40
+400eb02e:	742020        	extui	a2, a2, 0, 8
+400eb031:	1144e0        	slli	a4, a4, 2
+400eb034:	434a      	add.n	a4, a3, a4
+400eb036:	1122e0        	slli	a2, a2, 2
+400eb039:	2e2a      	add.n	a2, a14, a2
+400eb03b:	449a      	add.n	a4, a4, a9
+400eb03d:	0228      	l32i.n	a2, a2, 0
+400eb03f:	0448      	l32i.n	a4, a4, 0
+400eb041:	00a832        	movi	a3, 0xfffff800
+400eb044:	424a      	add.n	a4, a2, a4
+400eb046:	41ed40        	srli	a14, a4, 13
+400eb049:	412740        	srli	a2, a4, 7
+400eb04c:	10ee30        	and	a14, a14, a3
+400eb04f:	e0a732        	movi	a3, 0x7e0
+400eb052:	102230        	and	a2, a2, a3
+400eb055:	202e20        	or	a2, a14, a2
+400eb058:	444340        	extui	a4, a4, 3, 5
+400eb05b:	202240        	or	a2, a2, a4
+400eb05e:	005822        	s16i	a2, a8, 0
+400eb061:	661b      	addi.n	a6, a6, 1
+400eb063:	77ba      	add.n	a7, a7, a11
+400eb065:	882b      	addi.n	a8, a8, 2
+400eb067:	3148      	l32i.n	a4, a1, 12
+400eb069:	2158      	l32i.n	a5, a1, 8
+400eb06b:	4168      	l32i.n	a6, a1, 16
+400eb06d:	9138      	l32i.n	a3, a1, 36
+400eb06f:	44ba      	add.n	a4, a4, a11
+400eb071:	556a      	add.n	a5, a5, a6
+400eb073:	d188      	l32i.n	a8, a1, 52
+400eb075:	331b      	addi.n	a3, a3, 1
+400eb077:	3149      	s32i.n	a4, a1, 12
+400eb079:	2159      	s32i.n	a5, a1, 8
+400eb07b:	02a387        	bge	a3, a8, 400eb081 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xcad>
+400eb07e:	ffd386        	j	400eafd0 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xbfc>
+400eb081:	f01d      	retw.n
+400eb083:	00          	.byte 00
+400eb084:	03dd      	mov.n	a13, a3
+400eb086:	430c      	movi.n	a3, 4
+400eb088:	43e930        	min	a14, a9, a3
+400eb08b:	823de0        	mull	a3, a13, a14
+400eb08e:	fe9f86        	j	400eab10 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x73c>
+400eb091:	450c      	movi.n	a5, 4
+400eb093:	43aa50        	min	a10, a10, a5
+400eb096:	825ba0        	mull	a5, a11, a10
+400eb099:	0c9d      	mov.n	a9, a12
+400eb09b:	fe1546        	j	400ea8f4 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x520>
+400eb09e:	450c      	movi.n	a5, 4
+400eb0a0:	43aa50        	min	a10, a10, a5
+400eb0a3:	825ba0        	mull	a5, a11, a10
+400eb0a6:	0c9d      	mov.n	a9, a12
+400eb0a8:	fd8286        	j	400ea6b6 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x2e2>
+400eb0ab:	00          	.byte 00
+400eb0ac:	450c      	movi.n	a5, 4
+400eb0ae:	435450        	min	a5, a4, a5
+400eb0b1:	2159      	s32i.n	a5, a1, 8
+400eb0b3:	824b50        	mull	a4, a11, a5
+400eb0b6:	fcf186        	j	400ea480 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xac>
+400eb0b9:	020542        	l8ui	a4, a5, 2
+400eb0bc:	860c      	movi.n	a6, 8
+400eb0be:	434460        	min	a4, a4, a6
+400eb0c1:	001562        	l16ui	a6, a5, 0
+400eb0c4:	827470        	mull	a7, a4, a7
+400eb0c7:	0215b2        	l16ui	a11, a5, 4
+400eb0ca:	00a442        	movi	a4, 0x400
+400eb0cd:	216660        	srai	a6, a6, 6
+400eb0d0:	51a8      	l32i.n	a10, a1, 20
+400eb0d2:	d76a      	add.n	a13, a7, a6
+400eb0d4:	43bb40        	min	a11, a11, a4
+400eb0d7:	60af62        	movi	a6, -160
+400eb0da:	044c      	movi.n	a4, 64
+400eb0dc:	53bb40        	max	a11, a11, a4
+400eb0df:	112192        	l32i	a9, a1, 68
+400eb0e2:	6a6a      	add.n	a6, a10, a6
+400eb0e4:	8266b0        	mull	a6, a6, a11
+400eb0e7:	114df0        	slli	a4, a13, 1
+400eb0ea:	44da      	add.n	a4, a4, a13
+400eb0ec:	030552        	l8ui	a5, a5, 3
+400eb0ef:	88c972        	addi	a7, a9, -120
+400eb0f2:	6188      	l32i.n	a8, a1, 24
+400eb0f4:	82c7b0        	mull	a12, a7, a11
+400eb0f7:	7169      	s32i.n	a6, a1, 28
+400eb0f9:	950ce1        	l32r	a14, 400d052c <_stext+0x50c>
+400eb0fc:	94d261        	l32r	a6, 400d0444 <_stext+0x424>
+400eb0ff:	0149      	s32i.n	a4, a1, 0
+400eb101:	80a042        	movi	a4, 128
+400eb104:	454a      	add.n	a4, a5, a4
+400eb106:	1188f0        	slli	a8, a8, 1
+400eb109:	94e4f1        	l32r	a15, 400d049c <_stext+0x47c>
+400eb10c:	31c9      	s32i.n	a12, a1, 12
+400eb10e:	a1e9      	s32i.n	a14, a1, 40
+400eb110:	8169      	s32i.n	a6, a1, 32
+400eb112:	1149      	s32i.n	a4, a1, 4
+400eb114:	4189      	s32i.n	a8, a1, 16
+400eb116:	2129      	s32i.n	a2, a1, 8
+400eb118:	1121a2        	l32i	a10, a1, 68
+400eb11b:	31c8      	l32i.n	a12, a1, 12
+400eb11d:	93aa      	add.n	a9, a3, a10
+400eb11f:	61e8      	l32i.n	a14, a1, 24
+400eb121:	149090        	extui	a9, a9, 0, 2
+400eb124:	21a5c0        	srai	a10, a12, 5
+400eb127:	150c      	movi.n	a5, 1
+400eb129:	2188      	l32i.n	a8, a1, 8
+400eb12b:	7178      	l32i.n	a7, a1, 28
+400eb12d:	1199c0        	slli	a9, a9, 4
+400eb130:	11caf0        	slli	a12, a10, 1
+400eb133:	060c      	movi.n	a6, 0
+400eb135:	5355e0        	max	a5, a5, a14
+400eb138:	9139      	s32i.n	a3, a1, 36
+400eb13a:	748576        	loop	a5, 400eb1b2 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xdde>
+400eb13d:	214570        	srai	a4, a7, 5
+400eb140:	0138      	l32i.n	a3, a1, 0
+400eb142:	c02c40        	sub	a2, a12, a4
+400eb145:	223a      	add.n	a2, a2, a3
+400eb147:	44aa      	add.n	a4, a4, a10
+400eb149:	942020        	extui	a2, a2, 0, 10
+400eb14c:	44da      	add.n	a4, a4, a13
+400eb14e:	1122f0        	slli	a2, a2, 1
+400eb151:	944040        	extui	a4, a4, 0, 10
+400eb154:	2f2a      	add.n	a2, a15, a2
+400eb156:	1144f0        	slli	a4, a4, 1
+400eb159:	009222        	l16si	a2, a2, 0
+400eb15c:	4f4a      	add.n	a4, a15, a4
+400eb15e:	0094e2        	l16si	a14, a4, 0
+400eb161:	604020        	neg	a4, a2
+400eb164:	a324e0        	movltz	a2, a4, a14
+400eb167:	51e8      	l32i.n	a14, a1, 20
+400eb169:	1138      	l32i.n	a3, a1, 4
+400eb16b:	46ea      	add.n	a4, a6, a14
+400eb16d:	212520        	srai	a2, a2, 5
+400eb170:	223a      	add.n	a2, a2, a3
+400eb172:	81e8      	l32i.n	a14, a1, 32
+400eb174:	144040        	extui	a4, a4, 0, 2
+400eb177:	a138      	l32i.n	a3, a1, 40
+400eb179:	1144e0        	slli	a4, a4, 2
+400eb17c:	742020        	extui	a2, a2, 0, 8
+400eb17f:	4e4a      	add.n	a4, a14, a4
+400eb181:	1122e0        	slli	a2, a2, 2
+400eb184:	232a      	add.n	a2, a3, a2
+400eb186:	449a      	add.n	a4, a4, a9
+400eb188:	0228      	l32i.n	a2, a2, 0
+400eb18a:	0448      	l32i.n	a4, a4, 0
+400eb18c:	e0a732        	movi	a3, 0x7e0
+400eb18f:	442a      	add.n	a4, a4, a2
+400eb191:	41e740        	srli	a14, a4, 7
+400eb194:	412d40        	srli	a2, a4, 13
+400eb197:	10ee30        	and	a14, a14, a3
+400eb19a:	00a832        	movi	a3, 0xfffff800
+400eb19d:	102230        	and	a2, a2, a3
+400eb1a0:	202e20        	or	a2, a14, a2
+400eb1a3:	444340        	extui	a4, a4, 3, 5
+400eb1a6:	202240        	or	a2, a2, a4
+400eb1a9:	005822        	s16i	a2, a8, 0
+400eb1ac:	661b      	addi.n	a6, a6, 1
+400eb1ae:	77ba      	add.n	a7, a7, a11
+400eb1b0:	882b      	addi.n	a8, a8, 2
+400eb1b2:	3148      	l32i.n	a4, a1, 12
+400eb1b4:	2158      	l32i.n	a5, a1, 8
+400eb1b6:	4168      	l32i.n	a6, a1, 16
+400eb1b8:	9138      	l32i.n	a3, a1, 36
+400eb1ba:	44ba      	add.n	a4, a4, a11
+400eb1bc:	556a      	add.n	a5, a5, a6
+400eb1be:	d188      	l32i.n	a8, a1, 52
+400eb1c0:	331b      	addi.n	a3, a3, 1
+400eb1c2:	3149      	s32i.n	a4, a1, 12
+400eb1c4:	2159      	s32i.n	a5, a1, 8
+400eb1c6:	02a387        	bge	a3, a8, 400eb1cc <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xdf8>
+400eb1c9:	ffd2c6        	j	400eb118 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xd44>
+400eb1cc:	f01d      	retw.n
+400eb1ce:	140c      	movi.n	a4, 1
+400eb1d0:	a1c9      	s32i.n	a12, a1, 40
+400eb1d2:	fef8c6        	j	400eadb9 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x9e5>
+400eb1d5:	0168      	l32i.n	a6, a1, 0
+400eb1d7:	3188      	l32i.n	a8, a1, 12
+400eb1d9:	2198      	l32i.n	a9, a1, 8
+400eb1db:	1821a2        	l32i	a10, a1, 96
+400eb1de:	661b      	addi.n	a6, a6, 1
+400eb1e0:	88ca      	add.n	a8, a8, a12
+400eb1e2:	99aa      	add.n	a9, a9, a10
+400eb1e4:	d1b8      	l32i.n	a11, a1, 52
+400eb1e6:	0169      	s32i.n	a6, a1, 0
+400eb1e8:	3189      	s32i.n	a8, a1, 12
+400eb1ea:	2199      	s32i.n	a9, a1, 8
+400eb1ec:	02a6b7        	bge	a6, a11, 400eb1f2 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xe1e>
+400eb1ef:	fdd9c6        	j	400ea95a <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x586>
+400eb1f2:	f01d      	retw.n
+400eb1f4:	01b8      	l32i.n	a11, a1, 0
+400eb1f6:	31c8      	l32i.n	a12, a1, 12
+400eb1f8:	21d8      	l32i.n	a13, a1, 8
+400eb1fa:	172122        	l32i	a2, a1, 92
+400eb1fd:	bb1b      	addi.n	a11, a11, 1
+400eb1ff:	cc9a      	add.n	a12, a12, a9
+400eb201:	dd2a      	add.n	a13, a13, a2
+400eb203:	d158      	l32i.n	a5, a1, 52
+400eb205:	01b9      	s32i.n	a11, a1, 0
+400eb207:	31c9      	s32i.n	a12, a1, 12
+400eb209:	21d9      	s32i.n	a13, a1, 8
+400eb20b:	02ab57        	bge	a11, a5, 400eb211 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xe3d>
+400eb20e:	fd4286        	j	400ea71c <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x348>
+400eb211:	f01d      	retw.n
+400eb213:	00          	.byte 00
+400eb214:	3198      	l32i.n	a9, a1, 12
+400eb216:	c1a8      	l32i.n	a10, a1, 48
+400eb218:	b1b8      	l32i.n	a11, a1, 44
+400eb21a:	1821c2        	l32i	a12, a1, 96
+400eb21d:	991b      	addi.n	a9, a9, 1
+400eb21f:	aa6a      	add.n	a10, a10, a6
+400eb221:	bbca      	add.n	a11, a11, a12
+400eb223:	d1d8      	l32i.n	a13, a1, 52
+400eb225:	3199      	s32i.n	a9, a1, 12
+400eb227:	c1a9      	s32i.n	a10, a1, 48
+400eb229:	b1b9      	s32i.n	a11, a1, 44
+400eb22b:	02a9d7        	bge	a9, a13, 400eb231 <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0xe5d>
+400eb22e:	fcae86        	j	400ea4ec <vl::renderRetroParamLabSpecializedBlend(unsigned short*, int, int, int, int, unsigned int, vl::RetroParamLabParams const&)+0x118>
+400eb231:	f01d      	retw.n
+	...
+

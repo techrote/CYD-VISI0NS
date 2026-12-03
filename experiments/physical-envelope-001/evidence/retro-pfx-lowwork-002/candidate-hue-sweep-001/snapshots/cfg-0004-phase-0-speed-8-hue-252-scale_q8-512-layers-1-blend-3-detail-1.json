@@ -1,0 +1,41 @@
+{
+  "scene": "pfx",
+  "frame": 17,
+  "context": {
+    "scene": "pfx",
+    "frame": "17",
+    "width": "320",
+    "height": "240",
+    "orientation": "landscape",
+    "rotation": "5",
+    "format": "rgb565",
+    "source": "lcd-gram",
+    "phase": "0",
+    "speed": "8",
+    "hue": "252",
+    "scale_q8": "512",
+    "layers": "1",
+    "blend": "3",
+    "detail": "1",
+    "tuple": "caedb5d0"
+  },
+  "params": {
+    "phase": 0,
+    "speed": 8,
+    "hue": 252,
+    "scale_q8": 512,
+    "layers": 1,
+    "blend": 3,
+    "detail": 1
+  },
+  "stage": "after",
+  "fnv32": "7d6d0a61",
+  "rgb565le_sha256": "294b17e3f50fd1ab5a8a5b6c8c7a7ef8cfcc39555cbc9d78c213ebda4b49c357",
+  "png_sha256": "012da2854a9b6a6a75b6fbd8b869d008106c47f083ed8d6eb63974279bf0946e",
+  "png": "cfg-0004-phase-0-speed-8-hue-252-scale_q8-512-layers-1-blend-3-detail-1.png",
+  "rgb565le": "cfg-0004-phase-0-speed-8-hue-252-scale_q8-512-layers-1-blend-3-detail-1.rgb565le",
+  "firmware_sha256": "9cf57d3dd401e3621ee680fe119effbe59d5312d37f1d71f7fd7a71f0d35fefe",
+  "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+  "provenance": "PROVENANCE,source_digest=a5aaa771c4d3d73d1922ce9bb765d87a6a76baae639f713dd10893c0b33e0ef3,sketch_md5=b9d170cf7fecf17751fcf267e22e40e2,build=Dec  3 2026 02:31:09",
+  "classification": "LCD controller GRAM readback; not a camera photograph"
+}

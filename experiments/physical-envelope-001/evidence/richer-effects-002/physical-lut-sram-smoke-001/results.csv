@@ -1,0 +1,6 @@
+scene_id,kernel,repeat,scene,kind,frames,start_tick,end_tick,p50_us,p95_us,p99_us,max_us,render_p95_us,total_us,over30,over24,max_consecutive_over30,drain_us,frame_hash,heap_before,heap_after,heap_largest,heap_integrity,target_fps,target_p95_pass,target_p99_pass,over_target
+9,2,0,aperture-spiral,service,120,8,127,30763,30770,30772,30772,30758,3691610,0,0,0,2078,737189db,150932,150932,110580,1,30,True,True,0
+17,2,0,chromatic-petals,service,120,8,127,30763,30765,30771,30771,30757,3691574,0,0,0,2063,6601cb9b,150932,150932,110580,1,30,True,True,0
+23,2,0,cobalt-eddies,service,120,8,127,31743,31744,31745,31748,31738,3808996,0,0,0,2063,bcf09846,150932,150932,110580,1,30,True,True,0
+32,2,0,pearl-shell,service,120,8,127,34340,34654,34670,34671,34648,4127965,120,0,120,2043,f9ca5bac,150932,150932,110580,1,30,False,False,120
+84,2,0,hq32-sunflower-spiral,service,120,8,127,30764,30772,30772,30772,30765,3691730,0,0,0,2063,fc5390b5,150932,150932,110580,1,32,True,True,0

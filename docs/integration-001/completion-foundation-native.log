@@ -1,0 +1,164 @@
+Collecting cmake==3.31.6
+  Using cached cmake-3.31.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.3 kB)
+Collecting ninja==1.11.1.4
+  Using cached ninja-1.11.1.4-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (5.0 kB)
+Collecting Pillow==11.1.0
+  Using cached pillow-11.1.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting numpy
+  Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Using cached cmake-3.31.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (27.8 MB)
+Using cached ninja-1.11.1.4-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (422 kB)
+Using cached pillow-11.1.0-cp312-cp312-manylinux_2_28_x86_64.whl (4.5 MB)
+Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+Installing collected packages: Pillow, numpy, ninja, cmake
+Successfully installed Pillow-11.1.0 cmake-3.31.6 ninja-1.11.1.4 numpy-2.5.5
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (3.3s)
+-- Generating done (0.6s)
+-- Build files have been written to: /mnt/c/cyd-diviner/CYD-VISI0NS-pr-completion-001/experiments/physical-envelope-001/.work/foundation-wsl
+[0/2] Re-checking globbed directories...
+[1/92] cd /mnt/c/cyd-diviner/CYD-VISI0NS-pr-completion-001/experiments/physical-envelope-001/.work/foundation-wsl && /mnt/c/cyd-diviner/CYD-VISI0NS-pr-completion-001/experiments/physical-envelope-001/.work/linux-tools/lib/python3.12/site-packages/cmake/data/bin/cmake -DSOURCE_DIR=/mnt/c/cyd-diviner/CYD-VISI0NS-pr-completion-001 -DOUTPUT_DIR=/mnt/c/cyd-diviner/CYD-VISI0NS-pr-completion-001/experiments/physical-envelope-001/.work/foundation-wsl/generated -P /mnt/c/cyd-diviner/CYD-VISI0NS-pr-completion-001/cmake/SourceIdentity.cmake
+[2/92] Building CXX object CMakeFiles/visions_core.dir/src/app/palette.cpp.o
+[3/92] Building CXX object CMakeFiles/visions_core.dir/src/app/overlay.cpp.o
+[4/92] Building CXX object CMakeFiles/visions_core.dir/src/display/byte_order.cpp.o
+[5/92] Building CXX object CMakeFiles/visions_core.dir/src/app/presentation.cpp.o
+[6/92] Building CXX object CMakeFiles/visions_core.dir/src/app/app.cpp.o
+[7/92] Building CXX object CMakeFiles/visions_core.dir/src/app/command.cpp.o
+[8/92] Building CXX object CMakeFiles/visions_core.dir/src/display/damage.cpp.o
+[9/92] Building CXX object CMakeFiles/visions_core.dir/src/display/native_rows.cpp.o
+[10/92] Building CXX object CMakeFiles/visions_core.dir/src/display/pipeline.cpp.o
+[11/92] Building CXX object CMakeFiles/visions_core.dir/src/kernel_scenes/interference.cpp.o
+[12/92] Building CXX object CMakeFiles/visions_core.dir/src/kernel_scenes/fractal.cpp.o
+[13/92] Building CXX object CMakeFiles/visions_core.dir/src/kernel_scenes/registry.cpp.o
+[14/92] Building CXX object CMakeFiles/visions_core.dir/src/kernel_scenes/plasma.cpp.o
+[15/92] Building CXX object CMakeFiles/visions_core.dir/src/kernel_scenes/spectral.cpp.o
+[16/92] Building CXX object CMakeFiles/visions_core.dir/src/kernel_scenes/warp.cpp.o
+[17/92] Building CXX object CMakeFiles/visions_core.dir/src/kernels/sine_table.cpp.o
+[18/92] Building CXX object CMakeFiles/visions_core.dir/src/kernels/fractal.cpp.o
+[19/92] Building CXX object CMakeFiles/visions_core.dir/src/population/ashfire.cpp.o
+[20/92] Building CXX object CMakeFiles/visions_core.dir/src/kernels/math.cpp.o
+[21/92] Building CXX object CMakeFiles/visions_core.dir/src/population/attractor.cpp.o
+[22/92] Building CXX object CMakeFiles/visions_core.dir/src/kernels/benchmark.cpp.o
+[23/92] Building CXX object CMakeFiles/visions_core.dir/src/population/excitable.cpp.o
+[24/92] Building CXX object CMakeFiles/visions_core.dir/src/population/flowfield.cpp.o
+[25/92] Building CXX object CMakeFiles/visions_core.dir/src/population/feedback.cpp.o
+[26/92] Building CXX object CMakeFiles/visions_core.dir/src/population/gate.cpp.o
+[27/92] Building CXX object CMakeFiles/visions_core.dir/src/population/glyphfall.cpp.o
+[28/92] Building CXX object CMakeFiles/visions_core.dir/src/population/fluid_kernels.cpp.o
+[29/92] Building CXX object CMakeFiles/visions_core.dir/src/population/morphogen_raster.cpp.o
+[30/92] Building CXX object CMakeFiles/visions_core.dir/src/population/fluid.cpp.o
+[31/92] Building CXX object CMakeFiles/visions_core.dir/src/population/population.cpp.o
+[32/92] Building CXX object CMakeFiles/visions_core.dir/src/population/kaleido.cpp.o
+[33/92] Building CXX object CMakeFiles/visions_core.dir/src/population/sine.cpp.o
+[34/92] Building CXX object CMakeFiles/visions_core.dir/src/population/organism.cpp.o
+[35/92] Building CXX object CMakeFiles/visions_core.dir/src/population/morphogen.cpp.o
+[36/92] Building CXX object CMakeFiles/visions_core.dir/src/population/reticulum.cpp.o
+[37/92] Building CXX object CMakeFiles/visions_core.dir/src/population/voxel.cpp.o
+[38/92] Building CXX object CMakeFiles/command_tests.dir/tests/command_tests.cpp.o
+[39/92] Building CXX object CMakeFiles/visions_tests.dir/tests/app_tests.cpp.o
+[40/92] Linking CXX static library libvisions_core.a
+[41/92] Building CXX object CMakeFiles/display_allocation_tests.dir/tests/display/test_allocations.cpp.o
+[42/92] Linking CXX executable command_tests
+[43/92] Linking CXX executable visions_tests
+[44/92] Linking CXX executable display_allocation_tests
+[45/92] Building CXX object CMakeFiles/display_tests.dir/tests/display/test_pipeline.cpp.o
+[46/92] Building CXX object CMakeFiles/visions.dir/src/platform/native/main.cpp.o
+[47/92] Linking CXX executable display_tests
+[48/92] Building CXX object CMakeFiles/kernel_benchmark.dir/tests/kernels/benchmark_main.cpp.o
+[49/92] Linking CXX executable kernel_benchmark
+[50/92] Linking CXX executable visions
+[51/92] Building CXX object CMakeFiles/display_benchmark.dir/tests/display/bench_pipeline.cpp.o
+[52/92] Linking CXX executable display_benchmark
+[53/92] Building CXX object CMakeFiles/kernel_tests.dir/tests/kernels/test_kernels.cpp.o
+[54/92] Building CXX object CMakeFiles/population_tests.dir/tests/population/test_population.cpp.o
+[55/92] Building CXX object CMakeFiles/population_morphology.dir/tests/population/compare_morphology.cpp.o
+[56/92] Linking CXX executable kernel_tests
+[57/92] Linking CXX executable population_tests
+[58/92] Linking CXX executable population_morphology
+[59/92] Building CXX object CMakeFiles/population_raster_benchmark.dir/tests/population/benchmark_raster.cpp.o
+[60/92] Linking CXX executable population_raster_benchmark
+[61/92] Building CXX object CMakeFiles/interference_comparison.dir/tests/kernels/compare_interference.cpp.o
+[62/92] Building CXX object CMakeFiles/population_fluid_parallel_tests.dir/tests/population/reference/fluid_serial_kernels.cpp.o
+[63/92] Linking CXX executable interference_comparison
+[64/92] Building CXX object CMakeFiles/population_fluid_parallel_tests.dir/tests/population/reference/fluid_serial_scene.cpp.o
+[65/92] Building CXX object CMakeFiles/population_fluid_parallel_tests.dir/tests/population/test_fluid_parallel.cpp.o
+[66/92] Building CXX object CMakeFiles/fluid_phase_tests.dir/tests/kernels/test_fluid_phase.cpp.o
+[67/92] Linking CXX executable fluid_phase_tests
+[68/92] Linking CXX executable population_fluid_parallel_tests
+[69/92] Building CXX object CMakeFiles/population_fluid_tests.dir/tests/population/test_fluid.cpp.o
+[70/92] Building CXX object CMakeFiles/population_projection.dir/tests/population/compare_projection.cpp.o
+[71/92] Linking CXX executable population_fluid_tests
+[72/92] Linking CXX executable population_projection
+[73/92] Building CXX object CMakeFiles/display_adapter_tests.dir/tests/display/esp32_mock/freertos_mock.cpp.o
+[74/92] Building CXX object CMakeFiles/display_adapter_tests.dir/tests/display/test_esp32_adapter.cpp.o
+[75/92] Building CXX object CMakeFiles/display_scene_tests.dir/tests/display/test_scenes.cpp.o
+[76/92] Building CXX object CMakeFiles/display_adapter_tests.dir/src/display/esp32.cpp.o
+[77/92] Building CXX object CMakeFiles/profiler_tests.dir/src/platform/esp32/profiler.cpp.o
+[78/92] Building CXX object CMakeFiles/profiler_tests.dir/tests/display/test_profiler.cpp.o
+[79/92] Linking CXX executable display_adapter_tests
+[80/92] Linking CXX executable profiler_tests
+[81/92] Linking CXX executable display_scene_tests
+[82/92] Building CXX object CMakeFiles/display_scene_benchmark.dir/tests/display/bench_scenes.cpp.o
+[83/92] Building CXX object CMakeFiles/display_compute_benchmark.dir/tests/display/bench_compute.cpp.o
+[84/92] Linking CXX executable display_scene_benchmark
+[85/92] Building CXX object CMakeFiles/compute_integration_tests.dir/tests/compute_integration.cpp.o
+[86/92] Linking CXX executable display_compute_benchmark
+[87/92] Linking CXX executable compute_integration_tests
+[88/92] Building CXX object CMakeFiles/firmware_source_tests.dir/tests/firmware/rtos_model.cpp.o
+[89/92] Building CXX object CMakeFiles/firmware_source_tests.dir/tests/firmware/model.cpp.o
+[90/92] Building CXX object CMakeFiles/firmware_source_tests.dir/src/display/esp32.cpp.o
+[91/92] Building CXX object CMakeFiles/firmware_source_tests.dir/tests/firmware/test_main.cpp.o
+[92/92] Linking CXX executable firmware_source_tests
+Internal ctest changing into directory: /mnt/c/cyd-diviner/CYD-VISI0NS-pr-completion-001/experiments/physical-envelope-001/.work/foundation-wsl
+Test project /mnt/c/cyd-diviner/CYD-VISI0NS-pr-completion-001/experiments/physical-envelope-001/.work/foundation-wsl
+      Start  1: app_qualification
+ 1/19 Test  #1: app_qualification .................   Passed    8.60 sec
+      Start  2: command_protocol
+ 2/19 Test  #2: command_protocol ..................   Passed    0.02 sec
+      Start  3: display_pipeline
+ 3/19 Test  #3: display_pipeline ..................   Passed    0.32 sec
+      Start  4: display_allocations
+ 4/19 Test  #4: display_allocations ...............   Passed    0.28 sec
+      Start  5: kernel_numerical
+ 5/19 Test  #5: kernel_numerical ..................   Passed    5.15 sec
+      Start  6: population_qualification
+ 6/19 Test  #6: population_qualification ..........   Passed   15.82 sec
+      Start  7: fluid_corrected_qualification
+ 7/19 Test  #7: fluid_corrected_qualification .....   Passed   20.05 sec
+      Start  8: fluid_first_order_qualification
+ 8/19 Test  #8: fluid_first_order_qualification ...   Passed   12.42 sec
+      Start  9: fluid_parallel_reference
+ 9/19 Test  #9: fluid_parallel_reference ..........   Passed   12.99 sec
+      Start 10: fluid_projection_spectrum
+10/19 Test #10: fluid_projection_spectrum .........   Passed    0.08 sec
+      Start 11: fluid_phase_rollover
+11/19 Test #11: fluid_phase_rollover ..............   Passed    0.01 sec
+      Start 12: display_actual_scenes
+12/19 Test #12: display_actual_scenes .............   Passed   11.50 sec
+      Start 13: display_esp32_adapter_model
+13/19 Test #13: display_esp32_adapter_model .......   Passed    0.15 sec
+      Start 14: cpu_sampler_source_model
+14/19 Test #14: cpu_sampler_source_model ..........   Passed    0.04 sec
+      Start 15: compute_render_integration
+15/19 Test #15: compute_render_integration ........   Passed    9.68 sec
+      Start 16: firmware_source_normal
+16/19 Test #16: firmware_source_normal ............   Passed    3.07 sec
+      Start 17: firmware_source_lcd-fail
+17/19 Test #17: firmware_source_lcd-fail ..........   Passed    0.03 sec
+      Start 18: firmware_source_heap-fail
+18/19 Test #18: firmware_source_heap-fail .........   Passed    0.03 sec
+      Start 19: firmware_source_touch-fail
+19/19 Test #19: firmware_source_touch-fail ........   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 19
+
+Total Test time (real) = 100.45 sec
+FOUNDATION_COMPLETION_RESULT,PASS

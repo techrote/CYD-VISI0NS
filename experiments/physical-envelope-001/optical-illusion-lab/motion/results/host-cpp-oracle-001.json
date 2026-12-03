@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "compiler": "clang version 23.1.4 (https://github.com/llvm/llvm-project 7a941dfb2877a0b8cf30323fefa85ad019e0b0f5)",
+  "compile_flags": [
+    "-std=c++11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "cases": 31,
+  "full_frame_pixels_compared": 2380800,
+  "renderPixel_probe_samples": 20,
+  "compared_bytes": 4761640,
+  "cafe_wrap_frames": [
+    0,
+    322,
+    643
+  ],
+  "pillow_required": false,
+  "oracle_checks": [
+    "deterministic fixed-frame output",
+    "four distinct RGB565 patterns",
+    "all-pixel neutral cancel endpoint",
+    "speed zero freezes animation",
+    "pixel oracle matches full-frame samples",
+    "strip/full-frame equivalence",
+    "default frame-to-frame animation",
+    "speed clamp",
+    "native dimensions",
+    "radial axes, exact slope buckets, and fourfold octant symmetry",
+    "Caf\u00e9-wall 40px pattern period and phase-wrap continuity"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "status": "XTENSA_COMPILE_ONLY_VISUAL_REVIEW_PENDING",
+  "target": "classic ESP32 LX6",
+  "compiled_source": "approx_candidates.cpp",
+  "source_inputs_sha256": {
+    "src/approx_candidates.cpp": "a5872106158af717be3a9194643c753a099f729acc8614ae3ac4041d14dc4e23",
+    "src/approx_candidates.h": "34e9e36caf0659dd9de5a6f4a8356ad8a7670f1ae0154af5244bf5450fcb8dc9",
+    "baseline/shader_textures.h": "a6f3eb6bcc39902b9a72c5011d7617421128449c0db64a6c35ff817055033f10",
+    "baseline/shader_tables.h": "b837d6cfee8b21384ecde408e26b354f4ba6b317cdf2db457cdffe6764a4dcef",
+    "baseline/shader_textures.cpp": "eff05ce55537d701c048f70be2b0705a42b331a0ffc801f1bb41a55acf2c81db"
+  },
+  "source_digest": "072918d97662060350d42d6e4edebcc0c32566185c0db8b87c9b956c42f9b5f7",
+  "compiler": "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+  "compiler_version": "xtensa-esp32-elf-g++.exe (crosstool-NG esp-2021r2-patch5) 8.4.0",
+  "builds": [
+    {
+      "optimization": "O2",
+      "status": "PASS",
+      "object_bytes": 4344,
+      "section_bytes": {
+        ".literal": 20,
+        ".text": 802,
+        ".data": 0,
+        ".bss": 0,
+        ".rodata": 1280,
+        ".comment": 45,
+        ".xtensa.info": 56,
+        ".xt.lit": 8,
+        ".xt.prop": 168
+      },
+      "renderer_symbol_bytes": {
+        "shader_caustics_approx::renderRect(shader_caustics::Effect, shader_caustics::Controls const&, unsigned int, int, int, int, int, unsigned short*)": 802
+      },
+      "object_sha256": "c217480a65d5b0a23f5b684ccb760a03d8cb4b9215e82532779b8155f7c1c4f1",
+      "log": "xtensa-o2.log"
+    },
+    {
+      "optimization": "O3",
+      "status": "PASS",
+      "object_bytes": 4344,
+      "section_bytes": {
+        ".literal": 20,
+        ".text": 802,
+        ".data": 0,
+        ".bss": 0,
+        ".rodata": 1280,
+        ".comment": 45,
+        ".xtensa.info": 56,
+        ".xt.lit": 8,
+        ".xt.prop": 168
+      },
+      "renderer_symbol_bytes": {
+        "shader_caustics_approx::renderRect(shader_caustics::Effect, shader_caustics::Controls const&, unsigned int, int, int, int, int, unsigned short*)": 802
+      },
+      "object_sha256": "c8a7235218e39e07c492ef337acd317237804f06d6e07a22360f664171aab0b8",
+      "log": "xtensa-o3.log"
+    }
+  ],
+  "baseline_builds": [
+    {
+      "optimization": "O2",
+      "status": "PASS",
+      "object_bytes": 4368,
+      "section_bytes": {
+        ".literal": 24,
+        ".text": 894,
+        ".data": 0,
+        ".bss": 0,
+        ".rodata": 1280,
+        ".comment": 45,
+        ".xtensa.info": 56,
+        ".xt.lit": 8,
+        ".xt.prop": 156
+      },
+      "renderer_symbol_bytes": {
+        "shader_caustics::renderRect(shader_caustics::Effect, shader_caustics::Controls const&, unsigned int, int, int, int, int, unsigned short*)": 894
+      },
+      "object_sha256": "6539a29dc4c2f04496dcb1cef07e9fbcc6df0fce4fc21dfbe24f8a3bc2b20a2a"
+    },
+    {
+      "optimization": "O3",
+      "status": "PASS",
+      "object_bytes": 4292,
+      "section_bytes": {
+        ".literal": 20,
+        ".text": 858,
+        ".data": 0,
+        ".bss": 0,
+        ".rodata": 1280,
+        ".comment": 45,
+        ".xtensa.info": 56,
+        ".xt.lit": 8,
+        ".xt.prop": 144
+      },
+      "renderer_symbol_bytes": {
+        "shader_caustics::renderRect(shader_caustics::Effect, shader_caustics::Controls const&, unsigned int, int, int, int, int, unsigned short*)": 858
+      },
+      "object_sha256": "2a6b06a239e163d90f4b3d928ce4c77c27e0b7d9b24354273095acbfb738b886"
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "status": "PASS",
+  "method": "For each scene, render and display fixed-control frames; each value is a per-cohort percentile over the requested samples.",
+  "interpretation": "fps_at_frame_p95_x100 is the reciprocal rate implied by p95 completed-frame service time; it is a conservative rate, not a percentile of per-frame FPS.",
+  "receipt": {
+    "status": "complete",
+    "started_utc": "2026-12-03T00:57:40.459553+00:00",
+    "port": "COM28",
+    "expected_mac": "b8:bb:11:82:b2:24",
+    "firmware_sha256": "14cfb858dda9e1054123c0254e598feaca4a1a5be2f0067563653500542e76e9",
+    "source_digest_expected": "58ab9978c1bd96f0cacd3279283bf86a78d3b1aeffd654ca9cfd1d2be0d405c8",
+    "profile": "O3",
+    "native_size": "320x240",
+    "cpu_mhz": 240,
+    "lcd_write_hz": 40000000,
+    "samples_per_bench": 120,
+    "repeats": 3,
+    "scene_ids": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "controls": {
+      "mode": "augment",
+      "quality": "reference",
+      "strength": 220,
+      "cancel": 255,
+      "hue": 0,
+      "phase": 64,
+      "speed": 1,
+      "cores": 2,
+      "radial_mode": "reference"
+    },
+    "completed_benches": 18,
+    "initial_status": {
+      "scene": "17",
+      "name": "thin_film_moire",
+      "mode": "augment",
+      "quality": "smooth",
+      "auto": "1",
+      "strength": "220",
+      "cancel": "255",
+      "hue": "0",
+      "speed": "1",
+      "phase": "64",
+      "render_cores": "1",
+      "frame": "10314",
+      "frame_us": "70998",
+      "kernel_us": "66023",
+      "dma_wait_us": "2063",
+      "free_heap": "316536",
+      "largest_block": "110580",
+      "largest_dma_block": "110580",
+      "radial_mode": "reference",
+      "radial_map_bytes": "0",
+      "source_digest": "58ab9978c1bd96f0cacd3279283bf86a78d3b1aeffd654ca9cfd1d2be0d405c8"
+    },
+    "source_digest_running": "58ab9978c1bd96f0cacd3279283bf86a78d3b1aeffd654ca9cfd1d2be0d405c8",
+    "last_scene": {
+      "repeat": 3,
+      "id": 17,
+      "name": "thin_film_moire",
+      "bench": {
+        "scene": "17",
+        "name": "thin_film_moire",
+        "samples": "120",
+        "kernel_p50_us": "51693",
+        "kernel_p95_us": "51726",
+        "frame_p50_us": "57079",
+        "frame_p95_us": "57086",
+        "fps_at_frame_p95_x100": "1751",
+        "heap_free": "316536",
+        "heap_largest": "110580",
+        "heap_largest_dma": "110580",
+        "mode": "augment",
+        "quality": "reference",
+        "strength": "220",
+        "cancel": "255",
+        "hue": "0",
+        "speed": "1",
+        "phase": "64",
+        "render_cores": "2",
+        "radial_mode": "reference",
+        "radial_map_bytes": "0",
+        "heap_integrity": "1"
+      },
+      "done": {
+        "tick": "486997",
+        "source_digest": "58ab9978c1bd96f0cacd3279283bf86a78d3b1aeffd654ca9cfd1d2be0d405c8"
+      }
+    },
+    "updated_utc": "2026-12-03T00:59:20.816001+00:00",
+    "end_state": "live_auto_tour",
+    "ended_utc": "2026-12-03T00:59:20.868580+00:00",
+    "serial_rx_sha256": "821c68c907080501f1284caac50d0ee7890b36e70e3087e5ab4b92ea7eeb5bfc",
+    "events_jsonl": "events.jsonl",
+    "serial_capture": "serial-rx.bin",
+    "csv": "benchmarks.csv"
+  },
+  "raw_serial_sha256_verified": "821c68c907080501f1284caac50d0ee7890b36e70e3087e5ab4b92ea7eeb5bfc",
+  "scene_summaries": [
+    {
+      "scene_id": 12,
+      "name": "silk_flow",
+      "repeats": 3,
+      "frame_p95_us": {
+        "min": 48967,
+        "median": 48987,
+        "max": 48989
+      },
+      "kernel_p95_us": {
+        "min": 44010,
+        "median": 44039,
+        "max": 44041
+      },
+      "fps_at_frame_p95_x100": {
+        "min": 2041,
+        "median": 2041,
+        "max": 2042
+      },
+      "heap_free_bytes": {
+        "min": 316536,
+        "max": 316536
+      },
+      "largest_dma_block_bytes": {
+        "min": 110580,
+        "max": 110580
+      },
+      "all_heap_integrity_passed": true
+    },
+    {
+      "scene_id": 13,
+      "name": "braided_currents",
+      "repeats": 3,
+      "frame_p95_us": {
+        "min": 42812,
+        "median": 42813,
+        "max": 42815
+      },
+      "kernel_p95_us": {
+        "min": 37861,
+        "median": 37862,
+        "max": 37863
+      },
+      "fps_at_frame_p95_x100": {
+        "min": 2335,
+        "median": 2335,
+        "max": 2335
+      },
+      "heap_free_bytes": {
+        "min": 316536,
+        "max": 316536
+      },
+      "largest_dma_block_bytes": {
+        "min": 110580,
+        "max": 110580
+      },
+      "all_heap_integrity_passed": true
+    },
+    {
+      "scene_id": 14,
+      "name": "pool_caustics",
+      "repeats": 3,
+      "frame_p95_us": {
+        "min": 33009,
+        "median": 33009,
+        "max": 33010
+      },
+      "kernel_p95_us": {
+        "min": 17861,
+        "median": 17862,
+        "max": 17864
+      },
+      "fps_at_frame_p95_x100": {
+        "min": 3029,
+        "median": 3029,
+        "max": 3029
+      },
+      "heap_free_bytes": {
+        "min": 316536,
+        "max": 316536
+      },
+      "largest_dma_block_bytes": {
+        "min": 110580,
+        "max": 110580
+      },
+      "all_heap_integrity_passed": true
+    },
+    {
+      "scene_id": 15,
+      "name": "turbulent_marble",
+      "repeats": 3,
+      "frame_p95_us": {
+        "min": 32687,
+        "median": 32688,
+        "max": 32688
+      },
+      "kernel_p95_us": {
+        "min": 18412,
+        "median": 18413,
+        "max": 18414
+      },
+      "fps_at_frame_p95_x100": {
+        "min": 3059,
+        "median": 3059,
+        "max": 3059
+      },
+      "heap_free_bytes": {
+        "min": 316536,
+        "max": 316536
+      },
+      "largest_dma_block_bytes": {
+        "min": 110580,
+        "max": 110580
+      },
+      "all_heap_integrity_passed": true
+    },
+    {
+      "scene_id": 16,
+      "name": "liquid_crystal",
+      "repeats": 3,
+      "frame_p95_us": {
+        "min": 38421,
+        "median": 38425,
+        "max": 38426
+      },
+      "kernel_p95_us": {
+        "min": 33110,
+        "median": 33112,
+        "max": 33112
+      },
+      "fps_at_frame_p95_x100": {
+        "min": 2602,
+        "median": 2602,
+        "max": 2602
+      },
+      "heap_free_bytes": {
+        "min": 316536,
+        "max": 316536
+      },
+      "largest_dma_block_bytes": {
+        "min": 110580,
+        "max": 110580
+      },
+      "all_heap_integrity_passed": true
+    },
+    {
+      "scene_id": 17,
+      "name": "thin_film_moire",
+      "repeats": 3,
+      "frame_p95_us": {
+        "min": 57085,
+        "median": 57086,
+        "max": 57087
+      },
+      "kernel_p95_us": {
+        "min": 51722,
+        "median": 51726,
+        "max": 51726
+      },
+      "fps_at_frame_p95_x100": {
+        "min": 1751,
+        "median": 1751,
+        "max": 1751
+      },
+      "heap_free_bytes": {
+        "min": 316536,
+        "max": 316536
+      },
+      "largest_dma_block_bytes": {
+        "min": 110580,
+        "max": 110580
+      },
+      "all_heap_integrity_passed": true
+    }
+  ]
+}

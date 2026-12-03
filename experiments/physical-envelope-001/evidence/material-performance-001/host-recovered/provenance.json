@@ -1,0 +1,131 @@
+{
+  "schema": "cyd24-retained-host-abba-v1",
+  "scope": "Linux x86 native process CPU and wall time; no ESP32, DMA or display measurements",
+  "baseline_revision": "32c947c5e2af850839770aad5ac444c78c8ebe0a",
+  "platform": {
+    "system": "Linux",
+    "release": "6.18.57",
+    "machine": "x86_64"
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "flags": [
+    "-std=c++11",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "warmups": 12,
+  "samples_per_repeat": 72,
+  "repeats_per_effect": 4,
+  "effects": [
+    "ice",
+    "mercury",
+    "lava",
+    "led"
+  ],
+  "execution_order": [
+    "baseline_B1",
+    "candidate_C1",
+    "candidate_C2",
+    "baseline_B2"
+  ],
+  "display_phase": "NOT_MEASURED",
+  "physical_24hz_gate": "NOT_RUN",
+  "versions": {
+    "baseline": {
+      "source_files_sha256": {
+        "src/material_dispatch.cpp": "f61cbf1826b951de1a40063c182f3b59be1a77d32d8d01a6e89db47be2a74f62",
+        "src/material_dispatch.h": "5678584d35f7a6e500139b7727d36e810ec1f69561234d15a3c4bb1dc70a71b8",
+        "src/material_fluids.cpp": "4a80989d62e6d363c395f8d293f740e3158b85ab8853643c75b231ab14511f42",
+        "src/material_fluids.h": "829ad4bd292387e92f1246f9197d687806a469e2a4bd57d5b1244c0d503c8141",
+        "src/material_nature.cpp": "666d3058e0922b43a69336dedca9a64042d1e2ea12cfbd9801a2367f67aec391",
+        "src/material_nature.h": "36b1a62f17eff4bcd4511843364caee3df724420d5ffb9a410b43e42fe180769",
+        "src/material_signal.cpp": "02c813c6ffdc72d5a55d1526113bf13508dec402004b389393581dea2c44db10",
+        "src/material_signal.h": "0650d45f6db5b1b534a20f0ec14a08808cae6c19ee806676e87c81ac2a729dfc",
+        "src/material_thermal.cpp": "cd6f28fbb244ff5598f42df1061aba2a90aa570fa65ebfbdf6f0f7a77861883b",
+        "src/material_thermal.h": "183700eb3f41e8d6dfb0822b619d1ab3bdd6d280842b4e271dbf13f288f1151d",
+        "src/material_vapour.cpp": "64b2d75d98949998f64b82bc53ae3835b73ef824ed094edd0dbcca64fc66101c",
+        "src/material_vapour.h": "84604f00028856dde8a9653bc296fdb6a1f4704cd2580f6d65115ccadd02a09c",
+        "src/material_wires.cpp": "0fc36a98574239d02721172fab2e09ec012f7af3b853d6f18cb68565c2d9d675",
+        "src/material_wires.h": "77e275f806a642c04782a18e010f86784a16b5e6403e86750a50671a8f8df17e",
+        "tools/material_kernel_benchmark.cpp": "4bf737b384ac931173689256d4f5bd5768c56dfe2d9f45fa50cd831f438c358b"
+      },
+      "binary_sha256": "50d37720d64c5d9a6ce782fb761cae97ecf18f760c5c7e94f468d69941d03467",
+      "compile_argv": [
+        "g++",
+        "-std=c++11",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "baseline/src/material_dispatch.cpp",
+        "baseline/src/material_thermal.cpp",
+        "baseline/src/material_vapour.cpp",
+        "baseline/src/material_fluids.cpp",
+        "baseline/src/material_wires.cpp",
+        "baseline/src/material_signal.cpp",
+        "baseline/src/material_nature.cpp",
+        "baseline/tools/material_kernel_benchmark.cpp",
+        "-o",
+        "baseline-profile"
+      ]
+    },
+    "candidate": {
+      "source_files_sha256": {
+        "src/material_dispatch.cpp": "f61cbf1826b951de1a40063c182f3b59be1a77d32d8d01a6e89db47be2a74f62",
+        "src/material_dispatch.h": "5678584d35f7a6e500139b7727d36e810ec1f69561234d15a3c4bb1dc70a71b8",
+        "src/material_exact_luts.h": "faac1ac4ea4fcc7f1a3aaf3c79ed2caed7145277293687c9fe6ff2d7f0199343",
+        "src/material_fluids.cpp": "28c09191a65f88862601c10b23f59abdb12677926ca683cafa62bf2d51fce3ae",
+        "src/material_fluids.h": "829ad4bd292387e92f1246f9197d687806a469e2a4bd57d5b1244c0d503c8141",
+        "src/material_nature.cpp": "396108e57f25051e551d1e296f9d0846af1009b63fdeb95ae21437af457ced11",
+        "src/material_nature.h": "36b1a62f17eff4bcd4511843364caee3df724420d5ffb9a410b43e42fe180769",
+        "src/material_signal.cpp": "02c813c6ffdc72d5a55d1526113bf13508dec402004b389393581dea2c44db10",
+        "src/material_signal.h": "0650d45f6db5b1b534a20f0ec14a08808cae6c19ee806676e87c81ac2a729dfc",
+        "src/material_thermal.cpp": "6a16ad0c8fdbcbd209f1c8ef6a3cefdc411655cfae6e7ef599f39cf8442e3fa2",
+        "src/material_thermal.h": "183700eb3f41e8d6dfb0822b619d1ab3bdd6d280842b4e271dbf13f288f1151d",
+        "src/material_vapour.cpp": "64b2d75d98949998f64b82bc53ae3835b73ef824ed094edd0dbcca64fc66101c",
+        "src/material_vapour.h": "84604f00028856dde8a9653bc296fdb6a1f4704cd2580f6d65115ccadd02a09c",
+        "src/material_wires.cpp": "0fc36a98574239d02721172fab2e09ec012f7af3b853d6f18cb68565c2d9d675",
+        "src/material_wires.h": "77e275f806a642c04782a18e010f86784a16b5e6403e86750a50671a8f8df17e",
+        "tools/material_kernel_benchmark.cpp": "4bf737b384ac931173689256d4f5bd5768c56dfe2d9f45fa50cd831f438c358b"
+      },
+      "binary_sha256": "acaaaf53f32ccd0cf0f6d518dfd3885a623bca6b67c95da74e9d99ddb901240f",
+      "compile_argv": [
+        "g++",
+        "-std=c++11",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "candidate/src/material_dispatch.cpp",
+        "candidate/src/material_thermal.cpp",
+        "candidate/src/material_vapour.cpp",
+        "candidate/src/material_fluids.cpp",
+        "candidate/src/material_wires.cpp",
+        "candidate/src/material_signal.cpp",
+        "candidate/src/material_nature.cpp",
+        "candidate/tools/material_kernel_benchmark.cpp",
+        "-o",
+        "candidate-profile"
+      ]
+    }
+  },
+  "files_sha256": {
+    "B1.csv": "503ba2233ea1df6274c6fc5e3654a74d87c03afc1585d2346d4d7840b237bcd7",
+    "B2.csv": "f60ee44858032d81a3b1055b15f0fdd82df39b2bbb7be60b5c59183b29449992",
+    "C1.csv": "1c00f022794d006054d7a7c631cccefac5a996b3eab1de5b9811a492e55ebde0",
+    "C2.csv": "bd1b3bc2983d67b07e5a9d1cd54aa35c2de6cd7cd1208c9b3cb25ae3ecb342a5",
+    "summary.json": "90bc1e3f1efc5bde35bab049113fa1953dd08fb1242c299268b9fc43d9493a04"
+  },
+  "candidate_revision": "88478ac234ea2960c75e3eddf5e48aa1267daeb6",
+  "candidate_identity_check": "All 16 compiled source/header/profiler input SHA256 values match the hydrated candidate revision byte-for-byte.",
+  "recovery_run": "Fresh measurements after executor restoration; these are not reconstructed pre-outage samples.",
+  "source_recovery_production_sha256_verified": true,
+  "raw_file_modification_time_utc": {
+    "B1.csv": "2026-12-01T02:00:27.752179+00:00",
+    "C1.csv": "2026-12-01T02:00:30.500150+00:00",
+    "C2.csv": "2026-12-01T02:00:33.336121+00:00",
+    "B2.csv": "2026-12-01T02:00:37.016083+00:00"
+  }
+}

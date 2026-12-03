@@ -1,0 +1,74 @@
+name: Richer effects qualification
+
+permissions:
+  contents: read
+
+concurrency:
+  group: richer-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  pull_request:
+    paths:
+      - 'experiments/physical-envelope-001/**'
+      - '.github/workflows/richer.yml'
+  workflow_dispatch:
+
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [2, 3]
+    defaults:
+      run:
+        working-directory: experiments/physical-envelope-001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pillow pyserial
+      - name: Check the 114 native scenes and SRAM allocation fallback
+        shell: bash
+        run: |
+          set -euo pipefail
+          rich_sources=(
+            src/richer_dispatch.cpp src/richer_fields.cpp src/richer_surfaces.cpp
+            src/richer_lut.cpp src/hq_tables.cpp src/hq30_pack.cpp
+            src/hq16_pack.cpp src/hq32_pack.cpp
+            src/richer_claude30_derivatives.cpp src/richer_claude16_derivatives.cpp
+            src/richer_claude32_derivatives.cpp
+          )
+          rich_flags=(-std=c++17 -O${{ matrix.opt }} -Wall -Wextra -Werror
+            -fsanitize=address,undefined -fno-omit-frame-pointer -DVLAB_RICHER_EFFECTS=1)
+          g++ "${rich_flags[@]}" "${rich_sources[@]}" tools/richer_lineup_check.cpp -o /tmp/richer-lineup
+          /tmp/richer-lineup /tmp/richer-host
+          g++ "${rich_flags[@]}" "${rich_sources[@]}" tools/richer_lut_check.cpp -o /tmp/richer-lut
+          /tmp/richer-lut /tmp/richer-host
+          g++ "${rich_flags[@]}" -DVLAB_RICHER_LUT_FORCE_ALLOC_FAILURE=1 "${rich_sources[@]}" tools/richer_lut_check.cpp -o /tmp/richer-lut-failure
+          /tmp/richer-lut-failure
+          python tools/richer_atlas.py /tmp/richer-host
+      - name: Verify retained source and image packages
+        if: matrix.opt == 3
+        run: python tools/richer_package_check.py evidence/richer-effects-001 evidence/richer-effects-002 evidence/richer-effects-003 evidence/richer-effects-004
+      - name: Check capture and report tools without serial access
+        if: matrix.opt == 3
+        run: python -m unittest discover -s tools -p 'test_*.py' -v
+
+  firmware:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [cyd-richer-o2, cyd-richer-o3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install platformio==6.1.18
+      - name: Build the classic ESP32 firmware
+        working-directory: experiments/physical-envelope-001
+        run: python -m platformio run -e ${{ matrix.env }}

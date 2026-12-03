@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/techrote/CYD-VISI0NS",
+  "branch": "lab/cyd-materials-001",
+  "source_commit": "78a7639e4fc6258a490e6f6feeb233032dee8036",
+  "source_digest": "e95f0476d9ddccdd0493070703e6a0f32853053b9f7b949269b3569d3438f80b",
+  "source_sha256": {
+    "platformio.ini": "86374e338c2a50c8bb408c70bf790f525dd0b3cb92b2207308b050520f8c3b23",
+    "src/composite_kernels.cpp": "342aea1813bab8562ce56c2f2d864b7affea7df9c2af5a7f240b921441503b78",
+    "src/composite_kernels.h": "224e95ca9abf0c69988c4de7021ffe4e83ff856d18d6cb534e1afa1a016c05ee",
+    "src/lab_kernels.cpp": "6501ff13f94fa43716ec8b0968d1713e805e7f8f38bc72a4417df98d9722c049",
+    "src/lab_kernels.h": "815c13e8d09817c7c378d95b09b2dc4767a517fe22e2e0db10f84a2d15d59b52",
+    "src/life_bits.cpp": "e057318b88c77e411371c69c7d0e5dac898d50e0b784a062acfdcf88c437bab4",
+    "src/life_bits.h": "25e1778c95049ddd696418619d3e1f6a7a23dab976000bc6dd70413d4d4ece52",
+    "src/main.cpp": "68bc082d3435fa7f651e3f744f179b7226a7dfc1693d57ccc31a3e0e95ea2784",
+    "src/mask_kernels.cpp": "804059878d048a556d6b25e146d58794df35184bcfbf1b92c417dfb3796c9388",
+    "src/mask_kernels.h": "112c196026ead82633f7d285ffc035d87037874379caca25163036c4870a6da7",
+    "src/material_dispatch.cpp": "f61cbf1826b951de1a40063c182f3b59be1a77d32d8d01a6e89db47be2a74f62",
+    "src/material_dispatch.h": "5678584d35f7a6e500139b7727d36e810ec1f69561234d15a3c4bb1dc70a71b8",
+    "src/material_fluids.cpp": "4a80989d62e6d363c395f8d293f740e3158b85ab8853643c75b231ab14511f42",
+    "src/material_fluids.h": "829ad4bd292387e92f1246f9197d687806a469e2a4bd57d5b1244c0d503c8141",
+    "src/material_nature.cpp": "666d3058e0922b43a69336dedca9a64042d1e2ea12cfbd9801a2367f67aec391",
+    "src/material_nature.h": "36b1a62f17eff4bcd4511843364caee3df724420d5ffb9a410b43e42fe180769",
+    "src/material_signal.cpp": "02c813c6ffdc72d5a55d1526113bf13508dec402004b389393581dea2c44db10",
+    "src/material_signal.h": "0650d45f6db5b1b534a20f0ec14a08808cae6c19ee806676e87c81ac2a729dfc",
+    "src/material_thermal.cpp": "cd6f28fbb244ff5598f42df1061aba2a90aa570fa65ebfbdf6f0f7a77861883b",
+    "src/material_thermal.h": "183700eb3f41e8d6dfb0822b619d1ab3bdd6d280842b4e271dbf13f288f1151d",
+    "src/material_vapour.cpp": "64b2d75d98949998f64b82bc53ae3835b73ef824ed094edd0dbcca64fc66101c",
+    "src/material_vapour.h": "84604f00028856dde8a9653bc296fdb6a1f4704cd2580f6d65115ccadd02a09c",
+    "src/material_wires.cpp": "0fc36a98574239d02721172fab2e09ec012f7af3b853d6f18cb68565c2d9d675",
+    "src/material_wires.h": "77e275f806a642c04782a18e010f86784a16b5e6403e86750a50671a8f8df17e",
+    "src/oil_flow.cpp": "d6b1aa7c380e06c033e163aa13f909a4c9de7f5afdea8d5ac2338cc7c3c7efce",
+    "src/oil_flow.h": "c4e80df07b55ef503882bd12060d3316f4c695ce132942b984240349a0782d17",
+    "src/oil_kernels.cpp": "dee2ec425de3fca11536cdece1c28c285c96c39bdab3a98ba93bdf90054c93d3",
+    "src/oil_kernels.h": "06f87f80ce6eb8ace7686dbc8d4e70f5d74b822df623f9f4e7152c446fb9b0e2",
+    "tools/identity.py": "b0b98ebc378ef8e90dd0ce480c314c27eb83d9489e3a52cdb44c726c40004da9"
+  },
+  "board": {
+    "model": "ESP32-D0WD-V3 revision 3.1",
+    "mac": "b8:bb:11:82:b2:24",
+    "cpu_mhz": 240,
+    "flash_bytes": 4194304,
+    "psram": false,
+    "display": "320x240 ILI9341 RGB565, 40MHz SPI writes, 4MHz reads"
+  },
+  "platform": "Espressif32 7.1.3 / PlatformIO 6.2.0",
+  "framework": "Arduino ESP32 2.0.17 / ESP-IDF 4.4.7",
+  "toolchain": "Xtensa ESP32 GCC 8.4.0+2021r2-patch5",
+  "display_library": "LovyanGFX 1.2.32",
+  "builds": [
+    {
+      "environment": "cyd-materials-o2",
+      "optimization": "O2",
+      "firmware_bytes": 501104,
+      "sha256": "d53f06650e8b3e7623dcade087df2eeb606b45287f191f889b98fd3227e7cbcc",
+      "md5": "39be66daabd201b15f4365b3dc93c6da",
+      "pio_reported_ram_bytes": 118128,
+      "pio_reported_flash_bytes": 500745
+    },
+    {
+      "environment": "cyd-materials-o3",
+      "optimization": "O3",
+      "firmware_bytes": 515008,
+      "sha256": "0e43e973b37d1da66ac36906924fbd5f25f7b01a20b2d227033655604b6c481b",
+      "md5": "9d030e299e678ca52704de68936c7e43",
+      "pio_reported_ram_bytes": 118128,
+      "pio_reported_flash_bytes": 514645
+    }
+  ],
+  "status": "Built and native-qualified; installation and physical qualification are recorded by COM28 receipts.",
+  "flash_policy": "Flash application image only at 0x10000 after positively checking the COM28 MAC; no bootloader/partition write."
+}

@@ -1,0 +1,1738 @@
+{
+  "classification": "physical frame-service intervals; not optical panel cadence",
+  "captures": [
+    {
+      "capture": "physical-derivatives-600-001",
+      "status": "VERIFIED",
+      "measurements": 18,
+      "raw_samples": 10800,
+      "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+      "serial_rx_sha256": "d6638f8d95f8c981caf200bec90b737ee5b525df36d1d2dd20001c1036c34071",
+      "events_sha256": "87ff3c032b41ec0e437868106d2be2b94425aea6d9328dadd14c5656db2067df",
+      "results_csv_sha256": "fb330f229ab101a0336744798f932d67aad677eafe40f189fbd26a8a3daa6b92",
+      "samples_csv_sha256": "2673dce703473d8a8872f74742797836f21a623d0826cd4e4b791d0b92aa3731",
+      "snapshots": [
+        {
+          "raw": "scene-108-kernel-2-tick-17.rgb565le",
+          "rgb565le_sha256": "9c9531278d418a95774f78aa8bed086f59f5b7447b9f51c74dc36247be834f89",
+          "png": "scene-108-kernel-2-tick-17.png",
+          "png_sha256": "ff7507926538d83e3ccc622c0e45f78335eb5b382003f71d994bb4f08c8ec3bc"
+        },
+        {
+          "raw": "scene-109-kernel-2-tick-17.rgb565le",
+          "rgb565le_sha256": "cd85c39456c43ddfe0e2ea65016d12dc3d0c876efaec1b6913dfe8c59aff22f7",
+          "png": "scene-109-kernel-2-tick-17.png",
+          "png_sha256": "31ecf3f5f7069565502be5f6a10246a872d375d1fcd11348eb843a9048ffa04d"
+        },
+        {
+          "raw": "scene-110-kernel-2-tick-17.rgb565le",
+          "rgb565le_sha256": "3584b4da3dbff6936eba4b8c1a9f0df3cc3637969d0f10659afd500091fd8d20",
+          "png": "scene-110-kernel-2-tick-17.png",
+          "png_sha256": "06c19b8b094f6ed232602dcd4d95576a910dc3a6346ff876714f7a319ab8f5cd"
+        },
+        {
+          "raw": "scene-111-kernel-2-tick-17.rgb565le",
+          "rgb565le_sha256": "b94d45eb3adc59052b1ec5e3b76e2af139374d3c03165bd12114fb25c6b7e82d",
+          "png": "scene-111-kernel-2-tick-17.png",
+          "png_sha256": "756f48af262fbd7b2ad91cdd93cbe9b82d1d9721b7441a9503d078152b841897"
+        },
+        {
+          "raw": "scene-112-kernel-2-tick-17.rgb565le",
+          "rgb565le_sha256": "27840358824b3efb1806158267d945e36c2cd7f6cd500a4bcf3cdf1729e77072",
+          "png": "scene-112-kernel-2-tick-17.png",
+          "png_sha256": "5fe1e3f59cdbc9345c5f4123a21f2b6bae5fd333abc9c9bda7be5dda597208cd"
+        },
+        {
+          "raw": "scene-113-kernel-2-tick-17.rgb565le",
+          "rgb565le_sha256": "f0dfebaacba98c8b7c02f10534e640ecf85f0d374b3152219190fa9f39d9a3b9",
+          "png": "scene-113-kernel-2-tick-17.png",
+          "png_sha256": "75b808758998e2527ff76d9cdbdcb31fb3976242032fe67bc04be9895c444556"
+        }
+      ],
+      "runs": [
+        {
+          "scene_id": 108,
+          "kernel": 2,
+          "repeat": 0,
+          "scene": "aurora-throne",
+          "kind": "service",
+          "frames": 600,
+          "start_tick": 25,
+          "end_tick": 624,
+          "p50_us": 46168,
+          "p95_us": 46216,
+          "p99_us": 46222,
+          "max_us": 46230,
+          "render_p95_us": 46209,
+          "total_us": 27703352,
+          "over30": 600,
+          "over24": 600,
+          "max_consecutive_over30": 600,
+          "drain_us": "2059",
+          "frame_hash": "f6e4a020",
+          "heap_before": "145776",
+          "heap_after": "145776",
+          "heap_largest": "110580",
+          "heap_integrity": "1",
+          "target_fps": 30,
+          "target_p95_pass": false,
+          "target_p99_pass": false,
+          "over_target": 600,
+          "configuration": {
+            "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+            "profile": "O3",
+            "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+            "transport": {
+              "transfer": "stream",
+              "rows": 16,
+              "pipe": 1
+            },
+            "parameters": {
+              "phase": 0,
+              "scale_q8": 256,
+              "speed": 2,
+              "hue": 0,
+              "amount": 128,
+              "quality": 0
+            },
+            "runtime_renderer_controls": {
+              "phase": "0",
+              "speed": "2",
+              "hue": "0",
+              "scale_q8": "256",
+              "amount": "128",
+              "quality": "0",
+              "touch": "three-zone",
+              "polar_sram": "1",
+              "polar_bytes": "76800"
+            },
+            "kind": "service",
+            "kernel": 2,
+            "frames_per_run": 600,
+            "first_tick": 17,
+            "target_fps": 30
+          },
+          "capture": "physical-derivatives-600-001"
+        },
+        {
+          "scene_id": 108,
+          "kernel": 2,
+          "repeat": 1,
+          "scene": "aurora-throne",
+          "kind": "service",
+          "frames": 600,
+          "start_tick": 25,
+          "end_tick": 624,
+          "p50_us": 46168,
+          "p95_us": 46216,
+          "p99_us": 46223,
+          "max_us": 46229,
+          "render_p95_us": 46210,
+          "total_us": 27703336,
+          "over30": 600,
+          "over24": 600,
+          "max_consecutive_over30": 600,
+          "drain_us": "2051",
+          "frame_hash": "f6e4a020",
+          "heap_before": "145776",
+          "heap_after": "145776",
+          "heap_largest": "110580",
+          "heap_integrity": "1",
+          "target_fps": 30,
+          "target_p95_pass": false,
+          "target_p99_pass": false,
+          "over_target": 600,
+          "configuration": {
+            "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+            "profile": "O3",
+            "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+            "transport": {
+              "transfer": "stream",
+              "rows": 16,
+              "pipe": 1
+            },
+            "parameters": {
+              "phase": 0,
+              "scale_q8": 256,
+              "speed": 2,
+              "hue": 0,
+              "amount": 128,
+              "quality": 0
+            },
+            "runtime_renderer_controls": {
+              "phase": "0",
+              "speed": "2",
+              "hue": "0",
+              "scale_q8": "256",
+              "amount": "128",
+              "quality": "0",
+              "touch": "three-zone",
+              "polar_sram": "1",
+              "polar_bytes": "76800"
+            },
+            "kind": "service",
+            "kernel": 2,
+            "frames_per_run": 600,
+            "first_tick": 17,
+            "target_fps": 30
+          },
+          "capture": "physical-derivatives-600-001"
+        },
+        {
+          "scene_id": 108,
+          "kernel": 2,
+          "repeat": 2,
+          "scene": "aurora-throne",
+          "kind": "service",
+          "frames": 600,
+          "start_tick": 25,
+          "end_tick": 624,
+          "p50_us": 46168,
+          "p95_us": 46216,
+          "p99_us": 46222,
+          "max_us": 46230,
+          "render_p95_us": 46210,
+          "total_us": 27703330,
+          "over30": 600,
+          "over24": 600,
+          "max_consecutive_over30": 600,
+          "drain_us": "2051",
+          "frame_hash": "f6e4a020",
+          "heap_before": "145776",
+          "heap_after": "145776",
+          "heap_largest": "110580",
+          "heap_integrity": "1",
+          "target_fps": 30,
+          "target_p95_pass": false,
+          "target_p99_pass": false,
+          "over_target": 600,
+          "configuration": {
+            "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+            "profile": "O3",
+            "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+            "transport": {
+              "transfer": "stream",
+              "rows": 16,
+              "pipe": 1
+            },
+            "parameters": {
+              "phase": 0,
+              "scale_q8": 256,
+              "speed": 2,
+              "hue": 0,
+              "amount": 128,
+              "quality": 0
+            },
+            "runtime_renderer_controls": {
+              "phase": "0",
+              "speed": "2",
+              "hue": "0",
+              "scale_q8": "256",
+              "amount": "128",
+              "quality": "0",
+              "touch": "three-zone",
+              "polar_sram": "1",
+              "polar_bytes": "76800"
+            },
+            "kind": "service",
+            "kernel": 2,
+            "frames_per_run": 600,
+            "first_tick": 17,
+            "target_fps": 30
+          },
+          "capture": "physical-derivatives-600-001"
+        },
+        {
+          "scene_id": 109,
+          "kernel": 2,
+          "repeat": 0,
+          "scene": "ecliptic-crown",
+          "kind": "service",
+          "frames": 600,
+          "start_tick": 25,
+          "end_tick": 624,
+          "p50_us": 75317,
+          "p95_us": 75324,
+          "p99_us": 75326,
+          "max_us": 75329,
+          "render_p95_us": 75318,
+          "total_us": 45190988,
+          "over30": 600,
+          "over24": 600,
+          "max_consecutive_over30": 600,
+          "drain_us": "2070",
+          "frame_hash": "fffbcc15",
+          "heap_before": "145776",
+          "heap_after": "145776",
+          "heap_largest": "110580",
+          "heap_integrity": "1",
+          "target_fps": 30,
+          "target_p95_pass": false,
+          "target_p99_pass": false,
+          "over_target": 600,
+          "configuration": {
+            "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+            "profile": "O3",
+            "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+            "transport": {
+              "transfer": "stream",
+              "rows": 16,
+              "pipe": 1
+            },
+            "parameters": {
+              "phase": 0,
+              "scale_q8": 256,
+              "speed": 2,
+              "hue": 0,
+              "amount": 128,
+              "quality": 0
+            },
+            "runtime_renderer_controls": {
+              "phase": "0",
+              "speed": "2",
+              "hue": "0",
+              "scale_q8": "256",
+              "amount": "128",
+              "quality": "0",
+              "touch": "three-zone",
+              "polar_sram": "1",
+              "polar_bytes": "76800"
+            },
+            "kind": "service",
+            "kernel": 2,
+            "frames_per_run": 600,
+            "first_tick": 17,
+            "target_fps": 30
+          },
+          "capture": "physical-derivatives-600-001"
+        },
+        {
+          "scene_id": 109,
+          "kernel": 2,
+          "repeat": 1,
+          "scene": "ecliptic-crown",
+          "kind": "service",
+          "frames": 600,
+          "start_tick": 25,
+          "end_tick": 624,
+          "p50_us": 75317,
+          "p95_us": 75324,
+          "p99_us": 75326,
+          "max_us": 75328,
+          "render_p95_us": 75318,
+          "total_us": 45191017,
+          "over30": 600,
+          "over24": 600,
+          "max_consecutive_over30": 600,
+          "drain_us": "2051",
+          "frame_hash": "fffbcc15",
+          "heap_before": "145776",
+          "heap_after": "145776",
+          "heap_largest": "110580",
+          "heap_integrity": "1",
+          "target_fps": 30,
+          "target_p95_pass": false,
+          "target_p99_pass": false,
+          "over_target": 600,
+          "configuration": {
+            "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+            "profile": "O3",
+            "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+            "transport": {
+              "transfer": "stream",
+              "rows": 16,
+              "pipe": 1
+            },
+            "parameters": {
+              "phase": 0,
+              "scale_q8": 256,
+              "speed": 2,
+              "hue": 0,
+              "amount": 128,
+              "quality": 0
+            },
+            "runtime_renderer_controls": {
+              "phase": "0",
+              "speed": "2",
+              "hue": "0",
+              "scale_q8": "256",
+              "amount": "128",
+              "quality": "0",
+              "touch": "three-zone",
+              "polar_sram": "1",
+              "polar_bytes": "76800"
+            },
+            "kind": "service",
+            "kernel": 2,
+            "frames_per_run": 600,
+            "first_tick": 17,
+            "target_fps": 30
+          },
+          "capture": "physical-derivatives-600-001"
+        },
+        {
+          "scene_id": 109,
+          "kernel": 2,
+          "repeat": 2,
+          "scene": "ecliptic-crown",
+          "kind": "service",
+          "frames": 600,
+          "start_tick": 25,
+          "end_tick": 624,
+          "p50_us": 75317,
+          "p95_us": 75325,
+          "p99_us": 75326,
+          "max_us": 75330,
+          "render_p95_us": 75318,
+          "total_us": 45190985,
+          "over30": 600,
+          "over24": 600,
+          "max_consecutive_over30": 600,
+          "drain_us": "2051",
+          "frame_hash": "fffbcc15",
+          "heap_before": "145776",
+          "heap_after": "145776",
+          "heap_largest": "110580",
+          "heap_integrity": "1",
+          "target_fps": 30,
+          "target_p95_pass": false,
+          "target_p99_pass": false,
+          "over_target": 600,
+          "configuration": {
+            "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+            "profile": "O3",
+            "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+            "transport": {
+              "transfer": "stream",
+              "rows": 16,
+              "pipe": 1
+            },
+            "parameters": {
+              "phase": 0,
+              "scale_q8": 256,
+              "speed": 2,
+              "hue": 0,
+              "amount": 128,
+              "quality": 0
+            },
+            "runtime_renderer_controls": {
+              "phase": "0",
+              "speed": "2",
+              "hue": "0",
+              "scale_q8": "256",
+              "amount": "128",
+              "quality": "0",
+              "touch": "three-zone",
+              "polar_sram": "1",
+              "polar_bytes": "76800"
+            },
+            "kind": "service",
+            "kernel": 2,
+            "frames_per_run": 600,
+            "first_tick": 17,
+            "target_fps": 30
+          },
+          "capture": "physical-derivatives-600-001"
+        },
+        {
+          "scene_id": 110,
+          "kernel": 2,
+          "repeat": 0,
+          "scene": "ringed-world",
+          "kind": "service",
+          "frames": 600,
+          "start_tick": 25,
+          "end_tick": 624,
+          "p50_us": 62167,
+          "p95_us": 62272,
+          "p99_us": 62297,
+          "max_us": 62319,
+          "render_p95_us": 62258,
+          "total_us": 37297018,
+          "over30": 600,
+          "over24": 600,
+          "max_consecutive_over30": 600,
+          "drain_us": "2082",
+          "frame_hash": "21f4f86c",
+          "heap_before": "145776",
+          "heap_after": "145776",
+          "heap_largest": "110580",
+          "heap_integrity": "1",
+          "target_fps": 16,
+          "target_p95_pass": true,
+          "target_p99_pass": true,
+          "over_target": 0,
+          "configuration": {
+            "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+            "profile": "O3",
+            "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+            "transport": {
+              "transfer": "stream",
+              "rows": 16,
+              "pipe": 1
+            },
+            "parameters": {
+              "phase": 0,
+              "scale_q8": 256,
+              "speed": 2,
+              "hue": 0,
+              "amount": 128,
+              "quality": 0
+            },
+            "runtime_renderer_controls": {
+              "phase": "0",
+              "speed": "2",
+              "hue": "0",
+              "scale_q8": "256",
+              "amount": "128",
+              "quality": "0",
+              "touch": "three-zone",
+              "polar_sram": "1",
+              "polar_bytes": "76800"
+            },
+            "kind": "service",
+            "kernel": 2,
+            "frames_per_run": 600,
+            "first_tick": 17,
+            "target_fps": 16
+          },
+          "capture": "physical-derivatives-600-001"
+        },
+        {
+          "scene_id": 110,
+          "kernel": 2,
+          "repeat": 1,
+          "scene": "ringed-world",
+          "kind": "service",
+          "frames": 600,
+          "start_tick": 25,
+          "end_tick": 624,
+          "p50_us": 62175,
+          "p95_us": 62278,
+          "p99_us": 62304,
+          "max_us": 62330,
+          "render_p95_us": 62265,
+          "total_us": 37302923,
+          "over30": 600,
+          "over24": 600,
+          "max_consecutive_over30": 600,
+          "drain_us": "2079",
+          "frame_hash": "21f4f86c",
+          "heap_before": "145776",
+          "heap_after": "145776",
+          "heap_largest": "110580",
+          "heap_integrity": "1",
+          "target_fps": 16,
+          "target_p95_pass": true,
+          "target_p99_pass": true,
+          "over_target": 0,
+          "configuration": {
+            "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+            "profile": "O3",
+            "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+            "transport": {
+              "transfer": "stream",
+              "rows": 16,
+              "pipe": 1
+            },
+            "parameters": {
+              "phase": 0,
+              "scale_q8": 256,
+              "speed": 2,
+              "hue": 0,
+              "amount": 128,
+              "quality": 0
+            },
+            "runtime_renderer_controls": {
+              "phase": "0",
+              "speed": "2",
+              "hue": "0",
+              "scale_q8": "256",
+              "amount": "128",
+              "quality": "0",
+              "touch": "three-zone",
+              "polar_sram": "1",
+              "polar_bytes": "76800"
+            },
+            "kind": "service",
+            "kernel": 2,
+            "frames_per_run": 600,
+            "first_tick": 17,
+            "target_fps": 16
+          },
+          "capture": "physical-derivatives-600-001"
+        },
+        {
+          "scene_id": 110,
+          "kernel": 2,
+          "repeat": 2,
+          "scene": "ringed-world",
+          "kind": "service",
+          "frames": 600,
+          "start_tick": 25,
+          "end_tick": 624,
+          "p50_us": 62173,
+          "p95_us": 62278,
+          "p99_us": 62304,
+          "max_us": 62322,
+          "render_p95_us": 62263,
+          "total_us": 37302554,
+          "over30": 600,
+          "over24": 600,
+          "max_consecutive_over30": 600,
+          "drain_us": "2079",
+          "frame_hash": "21f4f86c",
+          "heap_before": "145776",
+          "heap_after": "145776",
+          "heap_largest": "110580",
+          "heap_integrity": "1",
+          "target_fps": 16,
+          "target_p95_pass": true,
+          "target_p99_pass": true,
+          "over_target": 0,
+          "configuration": {
+            "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+            "profile": "O3",
+            "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+            "transport": {
+              "transfer": "stream",
+              "rows": 16,
+              "pipe": 1
+            },
+            "parameters": {
+              "phase": 0,
+              "scale_q8": 256,
+              "speed": 2,
+              "hue": 0,
+              "amount": 128,
+              "quality": 0
+            },
+            "runtime_renderer_controls": {
+              "phase": "0",
+              "speed": "2",
+              "hue": "0",
+              "scale_q8": "256",
+              "amount": "128",
+              "quality": "0",
+              "touch": "three-zone",
+              "polar_sram": "1",
+              "polar_bytes": "76800"
+            },
+            "kind": "service",
+            "kernel": 2,
+            "frames_per_run": 600,
+            "first_tick": 17,
+            "target_fps": 16
+          },
+          "capture": "physical-derivatives-600-001"
+        },
+        {
+          "scene_id": 111,
+          "kernel": 2,
+          "repeat": 0,
+          "scene": "supercell-strike",
+          "kind": "service",
+          "frames": 600,
+          "start_tick": 25,
+          "end_tick": 624,
+          "p50_us": 84270,
+          "p95_us": 85044,
+          "p99_us": 85159,
+          "max_us": 85184,
+          "render_p95_us": 85038,
+          "total_us": 50423025,
+          "over30": 600,
+          "over24": 600,
+          "max_consecutive_over30": 600,
+          "drain_us": "2067",
+          "frame_hash": "f609c6aa",
+          "heap_before": "145776",
+          "heap_after": "145776",
+          "heap_largest": "110580",
+          "heap_integrity": "1",
+          "target_fps": 16,
+          "target_p95_pass": false,
+          "target_p99_pass": false,
+          "over_target": 600,
+          "configuration": {
+            "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+            "profile": "O3",
+            "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+            "transport": {
+              "transfer": "stream",
+              "rows": 16,
+              "pipe": 1
+            },
+            "parameters": {
+              "phase": 0,
+              "scale_q8": 256,
+              "speed": 2,
+              "hue": 0,
+              "amount": 128,
+              "quality": 0
+            },
+            "runtime_renderer_controls": {
+              "phase": "0",
+              "speed": "2",
+              "hue": "0",
+              "scale_q8": "256",
+              "amount": "128",
+              "quality": "0",
+              "touch": "three-zone",
+              "polar_sram": "1",
+              "polar_bytes": "76800"
+            },
+            "kind": "service",
+            "kernel": 2,
+            "frames_per_run": 600,
+            "first_tick": 17,
+            "target_fps": 16
+          },
+          "capture": "physical-derivatives-600-001"
+        },
+        {
+          "scene_id": 111,
+          "kernel": 2,
+          "repeat": 1,
+          "scene": "supercell-strike",
+          "kind": "service",
+          "frames": 600,
+          "start_tick": 25,
+          "end_tick": 624,
+          "p50_us": 84272,
+          "p95_us": 85046,
+          "p99_us": 85155,
+          "max_us": 85185,
+          "render_p95_us": 85040,
+          "total_us": 50423105,
+          "over30": 600,
+          "over24": 600,
+          "max_consecutive_over30": 600,
+          "drain_us": "2047",
+          "frame_hash": "f609c6aa",
+          "heap_before": "145776",
+          "heap_after": "145776",
+          "heap_largest": "110580",
+          "heap_integrity": "1",
+          "target_fps": 16,
+          "target_p95_pass": false,
+          "target_p99_pass": false,
+          "over_target": 600,
+          "configuration": {
+            "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+            "profile": "O3",
+            "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+            "transport": {
+              "transfer": "stream",
+              "rows": 16,
+              "pipe": 1
+            },
+            "parameters": {
+              "phase": 0,
+              "scale_q8": 256,
+              "speed": 2,
+              "hue": 0,
+              "amount": 128,
+              "quality": 0
+            },
+            "runtime_renderer_controls": {
+              "phase": "0",
+              "speed": "2",
+              "hue": "0",
+              "scale_q8": "256",
+              "amount": "128",
+              "quality": "0",
+              "touch": "three-zone",
+              "polar_sram": "1",
+              "polar_bytes": "76800"
+            },
+            "kind": "service",
+            "kernel": 2,
+            "frames_per_run": 600,
+            "first_tick": 17,
+            "target_fps": 16
+          },
+          "capture": "physical-derivatives-600-001"
+        },
+        {
+          "scene_id": 111,
+          "kernel": 2,
+          "repeat": 2,
+          "scene": "supercell-strike",
+          "kind": "service",
+          "frames": 600,
+          "start_tick": 25,
+          "end_tick": 624,
+          "p50_us": 84267,
+          "p95_us": 85046,
+          "p99_us": 85154,
+          "max_us": 85181,
+          "render_p95_us": 85040,
+          "total_us": 50423067,
+          "over30": 600,
+          "over24": 600,
+          "max_consecutive_over30": 600,
+          "drain_us": "2061",
+          "frame_hash": "f609c6aa",
+          "heap_before": "145776",
+          "heap_after": "145776",
+          "heap_largest": "110580",
+          "heap_integrity": "1",
+          "target_fps": 16,
+          "target_p95_pass": false,
+          "target_p99_pass": false,
+          "over_target": 600,
+          "configuration": {
+            "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+            "profile": "O3",
+            "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+            "transport": {
+              "transfer": "stream",
+              "rows": 16,
+              "pipe": 1
+            },
+            "parameters": {
+              "phase": 0,
+              "scale_q8": 256,
+              "speed": 2,
+              "hue": 0,
+              "amount": 128,
+              "quality": 0
+            },
+            "runtime_renderer_controls": {
+              "phase": "0",
+              "speed": "2",
+              "hue": "0",
+              "scale_q8": "256",
+              "amount": "128",
+              "quality": "0",
+              "touch": "three-zone",
+              "polar_sram": "1",
+              "polar_bytes": "76800"
+            },
+            "kind": "service",
+            "kernel": 2,
+            "frames_per_run": 600,
+            "first_tick": 17,
+            "target_fps": 16
+          },
+          "capture": "physical-derivatives-600-001"
+        },
+        {
+          "scene_id": 112,
+          "kernel": 2,
+          "repeat": 0,
+          "scene": "lensing-crown",
+          "kind": "service",
+          "frames": 600,
+          "start_tick": 25,
+          "end_tick": 624,
+          "p50_us": 83704,
+          "p95_us": 86272,
+          "p99_us": 86879,
+          "max_us": 87324,
+          "render_p95_us": 86257,
+          "total_us": 50129416,
+          "over30": 600,
+          "over24": 600,
+          "max_consecutive_over30": 600,
+          "drain_us": "2067",
+          "frame_hash": "7c5a6e80",
+          "heap_before": "145776",
+          "heap_after": "145776",
+          "heap_largest": "110580",
+          "heap_integrity": "1",
+          "target_fps": 32,
+          "target_p95_pass": false,
+          "target_p99_pass": false,
+          "over_target": 600,
+          "configuration": {
+            "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+            "profile": "O3",
+            "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+            "transport": {
+              "transfer": "stream",
+              "rows": 16,
+              "pipe": 1
+            },
+            "parameters": {
+              "phase": 0,
+              "scale_q8": 256,
+              "speed": 2,
+              "hue": 0,
+              "amount": 128,
+              "quality": 0
+            },
+            "runtime_renderer_controls": {
+              "phase": "0",
+              "speed": "2",
+              "hue": "0",
+              "scale_q8": "256",
+              "amount": "128",
+              "quality": "0",
+              "touch": "three-zone",
+              "polar_sram": "1",
+              "polar_bytes": "76800"
+            },
+            "kind": "service",
+            "kernel": 2,
+            "frames_per_run": 600,
+            "first_tick": 17,
+            "target_fps": 32
+          },
+          "capture": "physical-derivatives-600-001"
+        },
+        {
+          "scene_id": 112,
+          "kernel": 2,
+          "repeat": 1,
+          "scene": "lensing-crown",
+          "kind": "service",
+          "frames": 600,
+          "start_tick": 25,
+          "end_tick": 624,
+          "p50_us": 75048,
+          "p95_us": 76470,
+          "p99_us": 76895,
+          "max_us": 77094,
+          "render_p95_us": 76464,
+          "total_us": 44977230,
+          "over30": 600,
+          "over24": 600,
+          "max_consecutive_over30": 600,
+          "drain_us": "2066",
+          "frame_hash": "7c5a6e80",
+          "heap_before": "145776",
+          "heap_after": "145776",
+          "heap_largest": "110580",
+          "heap_integrity": "1",
+          "target_fps": 32,
+          "target_p95_pass": false,
+          "target_p99_pass": false,
+          "over_target": 600,
+          "configuration": {
+            "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+            "profile": "O3",
+            "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+            "transport": {
+              "transfer": "stream",
+              "rows": 16,
+              "pipe": 1
+            },
+            "parameters": {
+              "phase": 0,
+              "scale_q8": 256,
+              "speed": 2,
+              "hue": 0,
+              "amount": 128,
+              "quality": 0
+            },
+            "runtime_renderer_controls": {
+              "phase": "0",
+              "speed": "2",
+              "hue": "0",
+              "scale_q8": "256",
+              "amount": "128",
+              "quality": "0",
+              "touch": "three-zone",
+              "polar_sram": "1",
+              "polar_bytes": "76800"
+            },
+            "kind": "service",
+            "kernel": 2,
+            "frames_per_run": 600,
+            "first_tick": 17,
+            "target_fps": 32
+          },
+          "capture": "physical-derivatives-600-001"
+        },
+        {
+          "scene_id": 112,
+          "kernel": 2,
+          "repeat": 2,
+          "scene": "lensing-crown",
+          "kind": "service",
+          "frames": 600,
+          "start_tick": 25,
+          "end_tick": 624,
+          "p50_us": 83733,
+          "p95_us": 86284,
+          "p99_us": 86889,
+          "max_us": 87350,
+          "render_p95_us": 86275,
+          "total_us": 50129618,
+          "over30": 600,
+          "over24": 600,
+          "max_consecutive_over30": 600,
+          "drain_us": "2059",
+          "frame_hash": "7c5a6e80",
+          "heap_before": "145776",
+          "heap_after": "145776",
+          "heap_largest": "110580",
+          "heap_integrity": "1",
+          "target_fps": 32,
+          "target_p95_pass": false,
+          "target_p99_pass": false,
+          "over_target": 600,
+          "configuration": {
+            "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+            "profile": "O3",
+            "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+            "transport": {
+              "transfer": "stream",
+              "rows": 16,
+              "pipe": 1
+            },
+            "parameters": {
+              "phase": 0,
+              "scale_q8": 256,
+              "speed": 2,
+              "hue": 0,
+              "amount": 128,
+              "quality": 0
+            },
+            "runtime_renderer_controls": {
+              "phase": "0",
+              "speed": "2",
+              "hue": "0",
+              "scale_q8": "256",
+              "amount": "128",
+              "quality": "0",
+              "touch": "three-zone",
+              "polar_sram": "1",
+              "polar_bytes": "76800"
+            },
+            "kind": "service",
+            "kernel": 2,
+            "frames_per_run": 600,
+            "first_tick": 17,
+            "target_fps": 32
+          },
+          "capture": "physical-derivatives-600-001"
+        },
+        {
+          "scene_id": 113,
+          "kernel": 2,
+          "repeat": 0,
+          "scene": "silkstorm-vortex",
+          "kind": "service",
+          "frames": 600,
+          "start_tick": 25,
+          "end_tick": 624,
+          "p50_us": 42744,
+          "p95_us": 42751,
+          "p99_us": 42754,
+          "max_us": 42758,
+          "render_p95_us": 42745,
+          "total_us": 25646074,
+          "over30": 600,
+          "over24": 600,
+          "max_consecutive_over30": 600,
+          "drain_us": "2067",
+          "frame_hash": "617282c8",
+          "heap_before": "145776",
+          "heap_after": "145776",
+          "heap_largest": "110580",
+          "heap_integrity": "1",
+          "target_fps": 32,
+          "target_p95_pass": false,
+          "target_p99_pass": false,
+          "over_target": 600,
+          "configuration": {
+            "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+            "profile": "O3",
+            "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+            "transport": {
+              "transfer": "stream",
+              "rows": 16,
+              "pipe": 1
+            },
+            "parameters": {
+              "phase": 0,
+              "scale_q8": 256,
+              "speed": 2,
+              "hue": 0,
+              "amount": 128,
+              "quality": 0
+            },
+            "runtime_renderer_controls": {
+              "phase": "0",
+              "speed": "2",
+              "hue": "0",
+              "scale_q8": "256",
+              "amount": "128",
+              "quality": "0",
+              "touch": "three-zone",
+              "polar_sram": "1",
+              "polar_bytes": "76800"
+            },
+            "kind": "service",
+            "kernel": 2,
+            "frames_per_run": 600,
+            "first_tick": 17,
+            "target_fps": 32
+          },
+          "capture": "physical-derivatives-600-001"
+        },
+        {
+          "scene_id": 113,
+          "kernel": 2,
+          "repeat": 1,
+          "scene": "silkstorm-vortex",
+          "kind": "service",
+          "frames": 600,
+          "start_tick": 25,
+          "end_tick": 624,
+          "p50_us": 42744,
+          "p95_us": 42751,
+          "p99_us": 42753,
+          "max_us": 42755,
+          "render_p95_us": 42744,
+          "total_us": 25646008,
+          "over30": 600,
+          "over24": 600,
+          "max_consecutive_over30": 600,
+          "drain_us": "2062",
+          "frame_hash": "617282c8",
+          "heap_before": "145776",
+          "heap_after": "145776",
+          "heap_largest": "110580",
+          "heap_integrity": "1",
+          "target_fps": 32,
+          "target_p95_pass": false,
+          "target_p99_pass": false,
+          "over_target": 600,
+          "configuration": {
+            "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+            "profile": "O3",
+            "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+            "transport": {
+              "transfer": "stream",
+              "rows": 16,
+              "pipe": 1
+            },
+            "parameters": {
+              "phase": 0,
+              "scale_q8": 256,
+              "speed": 2,
+              "hue": 0,
+              "amount": 128,
+              "quality": 0
+            },
+            "runtime_renderer_controls": {
+              "phase": "0",
+              "speed": "2",
+              "hue": "0",
+              "scale_q8": "256",
+              "amount": "128",
+              "quality": "0",
+              "touch": "three-zone",
+              "polar_sram": "1",
+              "polar_bytes": "76800"
+            },
+            "kind": "service",
+            "kernel": 2,
+            "frames_per_run": 600,
+            "first_tick": 17,
+            "target_fps": 32
+          },
+          "capture": "physical-derivatives-600-001"
+        },
+        {
+          "scene_id": 113,
+          "kernel": 2,
+          "repeat": 2,
+          "scene": "silkstorm-vortex",
+          "kind": "service",
+          "frames": 600,
+          "start_tick": 25,
+          "end_tick": 624,
+          "p50_us": 42744,
+          "p95_us": 42751,
+          "p99_us": 42752,
+          "max_us": 42755,
+          "render_p95_us": 42744,
+          "total_us": 25645959,
+          "over30": 600,
+          "over24": 600,
+          "max_consecutive_over30": 600,
+          "drain_us": "2063",
+          "frame_hash": "617282c8",
+          "heap_before": "145776",
+          "heap_after": "145776",
+          "heap_largest": "110580",
+          "heap_integrity": "1",
+          "target_fps": 32,
+          "target_p95_pass": false,
+          "target_p99_pass": false,
+          "over_target": 600,
+          "configuration": {
+            "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+            "profile": "O3",
+            "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+            "transport": {
+              "transfer": "stream",
+              "rows": 16,
+              "pipe": 1
+            },
+            "parameters": {
+              "phase": 0,
+              "scale_q8": 256,
+              "speed": 2,
+              "hue": 0,
+              "amount": 128,
+              "quality": 0
+            },
+            "runtime_renderer_controls": {
+              "phase": "0",
+              "speed": "2",
+              "hue": "0",
+              "scale_q8": "256",
+              "amount": "128",
+              "quality": "0",
+              "touch": "three-zone",
+              "polar_sram": "1",
+              "polar_bytes": "76800"
+            },
+            "kind": "service",
+            "kernel": 2,
+            "frames_per_run": 600,
+            "first_tick": 17,
+            "target_fps": 32
+          },
+          "capture": "physical-derivatives-600-001"
+        }
+      ]
+    }
+  ],
+  "aggregates": [
+    {
+      "configuration_id": "0dafdefefecc",
+      "configuration": {
+        "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+        "first_tick": 17,
+        "frames_per_run": 600,
+        "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+        "kernel": 2,
+        "kind": "service",
+        "parameters": {
+          "amount": 128,
+          "hue": 0,
+          "phase": 0,
+          "quality": 0,
+          "scale_q8": 256,
+          "speed": 2
+        },
+        "profile": "O3",
+        "runtime_renderer_controls": {
+          "amount": "128",
+          "hue": "0",
+          "phase": "0",
+          "polar_bytes": "76800",
+          "polar_sram": "1",
+          "quality": "0",
+          "scale_q8": "256",
+          "speed": "2",
+          "touch": "three-zone"
+        },
+        "target_fps": 32,
+        "transport": {
+          "pipe": 1,
+          "rows": 16,
+          "transfer": "stream"
+        }
+      },
+      "scene_id": 112,
+      "scene": "lensing-crown",
+      "group": "Claude HQ32 derivative",
+      "runs": 3,
+      "samples": 1800,
+      "captures": [
+        "physical-derivatives-600-001"
+      ],
+      "p50_us": [
+        75048,
+        83733
+      ],
+      "p95_us": [
+        76470,
+        86284
+      ],
+      "p99_us": [
+        76895,
+        86889
+      ],
+      "render_p95_us": [
+        76464,
+        86275
+      ],
+      "max_us": 87350,
+      "over30": 1800,
+      "over24": 1800,
+      "over_target": 1800,
+      "max_consecutive_over30": 600,
+      "target_p95_passes": 0,
+      "target_p99_passes": 0,
+      "frame_hashes": [
+        "7c5a6e80"
+      ],
+      "heap_before": [
+        145776
+      ],
+      "heap_after": [
+        145776
+      ],
+      "heap_largest": [
+        110580
+      ]
+    },
+    {
+      "configuration_id": "0dafdefefecc",
+      "configuration": {
+        "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+        "first_tick": 17,
+        "frames_per_run": 600,
+        "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+        "kernel": 2,
+        "kind": "service",
+        "parameters": {
+          "amount": 128,
+          "hue": 0,
+          "phase": 0,
+          "quality": 0,
+          "scale_q8": 256,
+          "speed": 2
+        },
+        "profile": "O3",
+        "runtime_renderer_controls": {
+          "amount": "128",
+          "hue": "0",
+          "phase": "0",
+          "polar_bytes": "76800",
+          "polar_sram": "1",
+          "quality": "0",
+          "scale_q8": "256",
+          "speed": "2",
+          "touch": "three-zone"
+        },
+        "target_fps": 32,
+        "transport": {
+          "pipe": 1,
+          "rows": 16,
+          "transfer": "stream"
+        }
+      },
+      "scene_id": 113,
+      "scene": "silkstorm-vortex",
+      "group": "Claude HQ32 derivative",
+      "runs": 3,
+      "samples": 1800,
+      "captures": [
+        "physical-derivatives-600-001"
+      ],
+      "p50_us": [
+        42744,
+        42744
+      ],
+      "p95_us": [
+        42751,
+        42751
+      ],
+      "p99_us": [
+        42752,
+        42754
+      ],
+      "render_p95_us": [
+        42744,
+        42745
+      ],
+      "max_us": 42758,
+      "over30": 1800,
+      "over24": 1800,
+      "over_target": 1800,
+      "max_consecutive_over30": 600,
+      "target_p95_passes": 0,
+      "target_p99_passes": 0,
+      "frame_hashes": [
+        "617282c8"
+      ],
+      "heap_before": [
+        145776
+      ],
+      "heap_after": [
+        145776
+      ],
+      "heap_largest": [
+        110580
+      ]
+    },
+    {
+      "configuration_id": "78d7e47803b0",
+      "configuration": {
+        "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+        "first_tick": 17,
+        "frames_per_run": 600,
+        "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+        "kernel": 2,
+        "kind": "service",
+        "parameters": {
+          "amount": 128,
+          "hue": 0,
+          "phase": 0,
+          "quality": 0,
+          "scale_q8": 256,
+          "speed": 2
+        },
+        "profile": "O3",
+        "runtime_renderer_controls": {
+          "amount": "128",
+          "hue": "0",
+          "phase": "0",
+          "polar_bytes": "76800",
+          "polar_sram": "1",
+          "quality": "0",
+          "scale_q8": "256",
+          "speed": "2",
+          "touch": "three-zone"
+        },
+        "target_fps": 16,
+        "transport": {
+          "pipe": 1,
+          "rows": 16,
+          "transfer": "stream"
+        }
+      },
+      "scene_id": 110,
+      "scene": "ringed-world",
+      "group": "Claude HQ16 derivative",
+      "runs": 3,
+      "samples": 1800,
+      "captures": [
+        "physical-derivatives-600-001"
+      ],
+      "p50_us": [
+        62167,
+        62175
+      ],
+      "p95_us": [
+        62272,
+        62278
+      ],
+      "p99_us": [
+        62297,
+        62304
+      ],
+      "render_p95_us": [
+        62258,
+        62265
+      ],
+      "max_us": 62330,
+      "over30": 1800,
+      "over24": 1800,
+      "over_target": 0,
+      "max_consecutive_over30": 600,
+      "target_p95_passes": 3,
+      "target_p99_passes": 3,
+      "frame_hashes": [
+        "21f4f86c"
+      ],
+      "heap_before": [
+        145776
+      ],
+      "heap_after": [
+        145776
+      ],
+      "heap_largest": [
+        110580
+      ]
+    },
+    {
+      "configuration_id": "78d7e47803b0",
+      "configuration": {
+        "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+        "first_tick": 17,
+        "frames_per_run": 600,
+        "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+        "kernel": 2,
+        "kind": "service",
+        "parameters": {
+          "amount": 128,
+          "hue": 0,
+          "phase": 0,
+          "quality": 0,
+          "scale_q8": 256,
+          "speed": 2
+        },
+        "profile": "O3",
+        "runtime_renderer_controls": {
+          "amount": "128",
+          "hue": "0",
+          "phase": "0",
+          "polar_bytes": "76800",
+          "polar_sram": "1",
+          "quality": "0",
+          "scale_q8": "256",
+          "speed": "2",
+          "touch": "three-zone"
+        },
+        "target_fps": 16,
+        "transport": {
+          "pipe": 1,
+          "rows": 16,
+          "transfer": "stream"
+        }
+      },
+      "scene_id": 111,
+      "scene": "supercell-strike",
+      "group": "Claude HQ16 derivative",
+      "runs": 3,
+      "samples": 1800,
+      "captures": [
+        "physical-derivatives-600-001"
+      ],
+      "p50_us": [
+        84267,
+        84272
+      ],
+      "p95_us": [
+        85044,
+        85046
+      ],
+      "p99_us": [
+        85154,
+        85159
+      ],
+      "render_p95_us": [
+        85038,
+        85040
+      ],
+      "max_us": 85185,
+      "over30": 1800,
+      "over24": 1800,
+      "over_target": 1800,
+      "max_consecutive_over30": 600,
+      "target_p95_passes": 0,
+      "target_p99_passes": 0,
+      "frame_hashes": [
+        "f609c6aa"
+      ],
+      "heap_before": [
+        145776
+      ],
+      "heap_after": [
+        145776
+      ],
+      "heap_largest": [
+        110580
+      ]
+    },
+    {
+      "configuration_id": "fb2cdcf958b3",
+      "configuration": {
+        "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+        "first_tick": 17,
+        "frames_per_run": 600,
+        "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+        "kernel": 2,
+        "kind": "service",
+        "parameters": {
+          "amount": 128,
+          "hue": 0,
+          "phase": 0,
+          "quality": 0,
+          "scale_q8": 256,
+          "speed": 2
+        },
+        "profile": "O3",
+        "runtime_renderer_controls": {
+          "amount": "128",
+          "hue": "0",
+          "phase": "0",
+          "polar_bytes": "76800",
+          "polar_sram": "1",
+          "quality": "0",
+          "scale_q8": "256",
+          "speed": "2",
+          "touch": "three-zone"
+        },
+        "target_fps": 30,
+        "transport": {
+          "pipe": 1,
+          "rows": 16,
+          "transfer": "stream"
+        }
+      },
+      "scene_id": 108,
+      "scene": "aurora-throne",
+      "group": "Claude HQ30 derivative",
+      "runs": 3,
+      "samples": 1800,
+      "captures": [
+        "physical-derivatives-600-001"
+      ],
+      "p50_us": [
+        46168,
+        46168
+      ],
+      "p95_us": [
+        46216,
+        46216
+      ],
+      "p99_us": [
+        46222,
+        46223
+      ],
+      "render_p95_us": [
+        46209,
+        46210
+      ],
+      "max_us": 46230,
+      "over30": 1800,
+      "over24": 1800,
+      "over_target": 1800,
+      "max_consecutive_over30": 600,
+      "target_p95_passes": 0,
+      "target_p99_passes": 0,
+      "frame_hashes": [
+        "f6e4a020"
+      ],
+      "heap_before": [
+        145776
+      ],
+      "heap_after": [
+        145776
+      ],
+      "heap_largest": [
+        110580
+      ]
+    },
+    {
+      "configuration_id": "fb2cdcf958b3",
+      "configuration": {
+        "firmware_sha256": "5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294",
+        "first_tick": 17,
+        "frames_per_run": 600,
+        "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+        "kernel": 2,
+        "kind": "service",
+        "parameters": {
+          "amount": 128,
+          "hue": 0,
+          "phase": 0,
+          "quality": 0,
+          "scale_q8": 256,
+          "speed": 2
+        },
+        "profile": "O3",
+        "runtime_renderer_controls": {
+          "amount": "128",
+          "hue": "0",
+          "phase": "0",
+          "polar_bytes": "76800",
+          "polar_sram": "1",
+          "quality": "0",
+          "scale_q8": "256",
+          "speed": "2",
+          "touch": "three-zone"
+        },
+        "target_fps": 30,
+        "transport": {
+          "pipe": 1,
+          "rows": 16,
+          "transfer": "stream"
+        }
+      },
+      "scene_id": 109,
+      "scene": "ecliptic-crown",
+      "group": "Claude HQ30 derivative",
+      "runs": 3,
+      "samples": 1800,
+      "captures": [
+        "physical-derivatives-600-001"
+      ],
+      "p50_us": [
+        75317,
+        75317
+      ],
+      "p95_us": [
+        75324,
+        75325
+      ],
+      "p99_us": [
+        75326,
+        75326
+      ],
+      "render_p95_us": [
+        75318,
+        75318
+      ],
+      "max_us": 75330,
+      "over30": 1800,
+      "over24": 1800,
+      "over_target": 1800,
+      "max_consecutive_over30": 600,
+      "target_p95_passes": 0,
+      "target_p99_passes": 0,
+      "frame_hashes": [
+        "fffbcc15"
+      ],
+      "heap_before": [
+        145776
+      ],
+      "heap_after": [
+        145776
+      ],
+      "heap_largest": [
+        110580
+      ]
+    }
+  ],
+  "group_aggregates": [
+    {
+      "configuration_id": "0dafdefefecc",
+      "group": "Claude HQ32 derivative",
+      "scenes": 2,
+      "runs": 6,
+      "samples": 3600,
+      "target_p95_passes": 0,
+      "target_p99_passes": 0,
+      "over_target": 3600,
+      "max_us": 87350,
+      "per_run_p99_range_us": [
+        42752,
+        86889
+      ]
+    },
+    {
+      "configuration_id": "78d7e47803b0",
+      "group": "Claude HQ16 derivative",
+      "scenes": 2,
+      "runs": 6,
+      "samples": 3600,
+      "target_p95_passes": 3,
+      "target_p99_passes": 3,
+      "over_target": 1800,
+      "max_us": 85185,
+      "per_run_p99_range_us": [
+        62297,
+        85159
+      ]
+    },
+    {
+      "configuration_id": "fb2cdcf958b3",
+      "group": "Claude HQ30 derivative",
+      "scenes": 2,
+      "runs": 6,
+      "samples": 3600,
+      "target_p95_passes": 0,
+      "target_p99_passes": 0,
+      "over_target": 3600,
+      "max_us": 75330,
+      "per_run_p99_range_us": [
+        46222,
+        75326
+      ]
+    }
+  ],
+  "result": "PASS"
+}

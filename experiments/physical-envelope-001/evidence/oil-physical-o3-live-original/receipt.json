@@ -1,0 +1,38 @@
+{
+  "port": "COM28",
+  "commands": [
+    "MODE 2",
+    "ROWS 8",
+    "ID",
+    "MEM",
+    "DEMO oil",
+    "STOP",
+    "MEM"
+  ],
+  "firmware_sha256": "b2a452552b37367070d233aac6d08668613e153084e156ea3c1a99c13b7d8dae",
+  "start_unix": 1796079757.8060918,
+  "completed": [
+    "MODE 2",
+    "ROWS 8",
+    "ID",
+    "MEM",
+    "DEMO oil",
+    "STOP",
+    "MEM"
+  ],
+  "status": "complete",
+  "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+  "provenance": "PROVENANCE,source_digest=37f5310c34dbdd1058d51bc478845dafadbc7354fb0c12f9412a642c9d18fdbb,sketch_md5=b9801e7c13d2928616eb90c94b7b4c95,build=Nov 30 2026 22:53:50",
+  "demo_holds": [
+    {
+      "command": "DEMO oil",
+      "requested_seconds": 45.0,
+      "start_unix": 1796079758.5225194,
+      "status": "complete",
+      "elapsed_seconds": 45.14099999994505,
+      "end_unix": 1796079803.652689
+    }
+  ],
+  "end_unix": 1796079803.9416006,
+  "serial_rx_sha256": "bba8db49b5a68b8491a040e633e4c4001be56d5ff3d0ae2a92d3e6dc7b3b18f4"
+}

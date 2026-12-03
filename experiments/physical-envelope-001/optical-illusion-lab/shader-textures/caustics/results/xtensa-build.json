@@ -1,0 +1,42 @@
+{
+  "target": "classic ESP32 LX6, compile-only object",
+  "compiled_source": "src/shader_textures.cpp",
+  "source_inputs_sha256": {
+    "src/shader_textures.cpp": "eff05ce55537d701c048f70be2b0705a42b331a0ffc801f1bb41a55acf2c81db",
+    "src/shader_textures.h": "a6f3eb6bcc39902b9a72c5011d7617421128449c0db64a6c35ff817055033f10",
+    "src/shader_tables.h": "b837d6cfee8b21384ecde408e26b354f4ba6b317cdf2db457cdffe6764a4dcef"
+  },
+  "source_digest": "d052fea5b90feadb7e691af81aa506eef2bcc0b8210f2b8d30da8d6d8e5ef42e",
+  "compiler": "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+  "compiler_version": "xtensa-esp32-elf-g++.exe (crosstool-NG esp-2021r2-patch5) 8.4.0",
+  "builds": [
+    {
+      "optimization": "O2",
+      "status": "PASS",
+      "flags": [
+        "-std=gnu++11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "object_bytes": 4368,
+      "object_sha256": "6539a29dc4c2f04496dcb1cef07e9fbcc6df0fce4fc21dfbe24f8a3bc2b20a2a",
+      "log": "xtensa-o2.log"
+    },
+    {
+      "optimization": "O3",
+      "status": "PASS",
+      "flags": [
+        "-std=gnu++11",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "object_bytes": 4292,
+      "object_sha256": "2a6b06a239e163d90f4b3d928ce4c77c27e0b7d9b24354273095acbfb738b886",
+      "log": "xtensa-o3.log"
+    }
+  ]
+}

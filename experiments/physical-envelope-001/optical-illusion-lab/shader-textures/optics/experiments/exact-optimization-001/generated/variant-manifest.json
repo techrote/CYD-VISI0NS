@@ -1,0 +1,53 @@
+{
+  "status": "GENERATED_ISOLATED_VARIANTS",
+  "generator_sha256": "d372594896d4a314a8c4bbdd215a36dd5b874ae5948b5b8b6c8c81de3374e6e2",
+  "baseline": {
+    "source": "shader_textures.cpp",
+    "sha256": "6f329dd94f62ecb080d3fb76acd7420cb0e90b26f8ac2ba51c3af10415bb4b59",
+    "header_sha256": "472f6170f487e25add472957e86cef5a89fcafff557b76f1a0d7427631899f49"
+  },
+  "alternatives": {
+    "optics_full_sine": "Replace the 64-byte quarter-wave table plus quadrant switch/mirror with a 256-byte signed sine table and one indexed load.",
+    "optics_exact_div255": "Replace two rounded constant /255 operations in HSV with the exact identity floor(n/255) = (n + 1 + (n >> 8)) >> 8 for the bounded uint16 numerator.",
+    "optics_combined": "Apply both the full sine lookup and exact div255 identity.",
+    "optics_phase_narrow": "Reduce the once-per-frame phase product modulo 1024 before multiplication; mathematically exact because only phase modulo 256 after division by four is observed.",
+    "optics_full_sine_phase_narrow": "Apply full sine lookup and exact narrow phase product.",
+    "optics_reused_macro": "Optional quality tradeoff: replace independent macro sine fields with means of already-computed modulation fields, removing one sine lookup per pixel while intentionally altering visuals.",
+    "optics_pruned_warp_ripple": "Optional quality tradeoff: derive LCD warp from its existing fields and reuse thin-film turbulence as ripple, removing one sine lookup per pixel while retaining each independent macro oscillator.",
+    "optics_thinfilm_turbulence_reuse": "Optional Thin-Film approximation: reuse the existing turbulence sine for bend and ripple, reducing from seven to five sine lookups per pixel while retaining carrier a/b, beat, and the independent macro plane."
+  },
+  "variants": {
+    "variant_full_sine.cpp": {
+      "sha256": "80908f1fd04afea1ba1f987e469ea932e5ec39e7fffec8aa38725b3473eccfce",
+      "bytes": 6840
+    },
+    "variant_exact_div255.cpp": {
+      "sha256": "adbc75dab6a9cf3b0ca80217489378eddf0d2142f99f1e025731d6a7c4f39940",
+      "bytes": 6451
+    },
+    "variant_combined.cpp": {
+      "sha256": "dc1585c322daa931ddb33b3a63dc4a802c82eb8c6b42aad2ca9ea228567fdb1d",
+      "bytes": 7002
+    },
+    "variant_phase_narrow.cpp": {
+      "sha256": "baeee06d2a82ab9d1d24a275c60fb84d9f034eefb03c458487d80befef8b576c",
+      "bytes": 6339
+    },
+    "variant_full_sine_phase_narrow.cpp": {
+      "sha256": "4be305bf54572b1217a46bba93a5617ca1c01d679795c36160414ad428807f41",
+      "bytes": 6918
+    },
+    "variant_reused_macro.cpp": {
+      "sha256": "6b671ec4adcc485b82934497a6ef3ab2d40c194ef1b33dc6e0800bed079360de",
+      "bytes": 6511
+    },
+    "variant_pruned_warp_ripple.cpp": {
+      "sha256": "715faaf923d826aaa7a18392d51f0927510ba85df1764654b841b47b9e92e0cc",
+      "bytes": 6349
+    },
+    "variant_thinfilm_turbulence_reuse.cpp": {
+      "sha256": "1725bf0416395758420f2cf0c20e1826d795e92eccce9e31c868ab0e596172d3",
+      "bytes": 6343
+    }
+  }
+}

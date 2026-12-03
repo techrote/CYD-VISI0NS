@@ -1,0 +1,45 @@
+{
+  "kind": "host-generated preview; not CYD LCD capture",
+  "dimensions_per_effect": [
+    320,
+    240
+  ],
+  "pixel_format": "RGB565 expanded to RGB888 only for PNG display",
+  "scenes": {
+    "cafe-wall": {
+      "strength": 174,
+      "phase": 128,
+      "motion": "augment",
+      "rgb565_sha256_at_static_ref": "cdd4ceb6556205375466c2a767b2487f264f13d7c5cc9707bd4fbe53c40726c9",
+      "rgb565_sha256_preview_frame": "04a9f98209f45b6d565c00e4922420cda0c6c678992a3a1b76ed9eac0b7cef52"
+    },
+    "zollner": {
+      "strength": 224,
+      "phase": 0,
+      "motion": "static",
+      "rgb565_sha256_at_static_ref": "dd3fbe8405118c75bcf71710ddff345adcdb7edade880aacaad25ee80aa159b5",
+      "rgb565_sha256_preview_frame": "65759969ec461acd8daf9c7fb8627674730cefc3ea3edf7f4a5e727e95999550"
+    },
+    "poggendorff": {
+      "strength": 192,
+      "phase": 128,
+      "motion": "augment",
+      "rgb565_sha256_at_static_ref": "894d3af76f6288380b18fde9ef8b61aa7f6ec049638641116e90b3d7ff866978",
+      "rgb565_sha256_preview_frame": "864d7b6b28bb037c302c71b2962fa9e493706424a34a701bf064f4d0f0b0496f"
+    },
+    "moire-bitplanes": {
+      "strength": 200,
+      "phase": 112,
+      "motion": "augment",
+      "rgb565_sha256_at_static_ref": "7d3f221a14faab0af8c06886676f62dabd8c44e36681e744c942eb31a7a66540",
+      "rgb565_sha256_preview_frame": "dd76e707e7c0f02e26b3dde88801590af9f47a021d501cd4a7340df93d04c1ad"
+    }
+  },
+  "png_sha256": {
+    "cafe-wall.png": "13bcfd954d775898d8600c6e0bd28a451beb99045145fc46d737172faf805914",
+    "zollner.png": "57457ab30eeb71973a10297035901e1e346b63824c6d9ab8f73e25f281b31eea",
+    "poggendorff.png": "b7cfc3b87e1bccf423d530087edf87cbc7abbfd57e031908e7b1603a9538c75d",
+    "moire-bitplanes.png": "fed0b55ff1c60795003b0a89f5c46537d1672cad1ca7b9bdb3704156edabb509",
+    "contact-sheet-host-previews.png": "e0f2a2b042783fabeab22ca5a7a48f660b231b5b4f5385c0c438320f05cb8646"
+  }
+}

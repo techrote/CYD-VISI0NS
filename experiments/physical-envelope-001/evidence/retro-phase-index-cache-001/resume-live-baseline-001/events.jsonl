@@ -1,0 +1,56 @@
+{"unix":1796245007.8451273,"tx":"ID"}
+{"unix":1796245007.874874,"rx":"IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty"}
+{"unix":1796245007.888793,"rx":"PROVENANCE,source_digest=b82aaa4007cc0d745adc0cbf7e03555136ad852cc9e7dbbb35739e78787e054a,sketch_md5=e6e0a6448d335461735a252963c699c1,build=Dec  2 2026 06:55:38"}
+{"unix":1796245007.8892956,"tx":"STOP"}
+{"unix":1796245007.9244075,"rx":"OK,STOP,idle"}
+{"unix":1796245007.9244485,"tx":"PFX STATUS"}
+{"unix":1796245007.9378939,"rx":"PFX_STATUS,active=0,tick=261,phase=0,speed=8,hue=128,scale_q8=512,layers=1,blend=1,detail=1,tuple=1a1f0aee"}
+{"unix":1796245007.9380333,"rx":"END,PFX"}
+{"unix":1796245007.938598,"tx":"XFER stream"}
+{"unix":1796245007.9466076,"rx":"OK,XFER,transfer=stream,rows=16,pipe=1,pipe_effective=1"}
+{"unix":1796245007.947597,"rx":"END,XFER"}
+{"unix":1796245007.947632,"tx":"ROWS 16"}
+{"unix":1796245007.954829,"rx":"OK,ROWS,transfer=stream,rows=16,pipe=1,pipe_effective=1"}
+{"unix":1796245007.956158,"rx":"END,ROWS"}
+{"unix":1796245007.956191,"tx":"PIPE 1"}
+{"unix":1796245007.9634514,"rx":"OK,PIPE,transfer=stream,rows=16,pipe=1,pipe_effective=1"}
+{"unix":1796245007.9645817,"rx":"END,PIPE"}
+{"unix":1796245007.9651544,"tx":"PFX STOP"}
+{"unix":1796245007.9787645,"rx":"OK,PFX_STOP,active=0,tick=261,phase=0,speed=8,hue=128,scale_q8=512,layers=1,blend=1,detail=1,tuple=1a1f0aee"}
+{"unix":1796245007.9789076,"rx":"END,PFX"}
+{"unix":1796245007.9789455,"tx":"PFX SET phase 0"}
+{"unix":1796245007.9928784,"rx":"OK,PFX_SET,name=phase,value=0,phase=0,speed=8,hue=128,scale_q8=512,layers=1,blend=1,detail=1,tuple=1a1f0aee"}
+{"unix":1796245007.9929943,"rx":"END,PFX"}
+{"unix":1796245007.9930224,"tx":"PFX SET speed 8"}
+{"unix":1796245008.007723,"rx":"OK,PFX_SET,name=speed,value=8,phase=0,speed=8,hue=128,scale_q8=512,layers=1,blend=1,detail=1,tuple=1a1f0aee"}
+{"unix":1796245008.0078387,"rx":"END,PFX"}
+{"unix":1796245008.0078657,"tx":"PFX SET hue 128"}
+{"unix":1796245008.0218675,"rx":"OK,PFX_SET,name=hue,value=128,phase=0,speed=8,hue=128,scale_q8=512,layers=1,blend=1,detail=1,tuple=1a1f0aee"}
+{"unix":1796245008.0219808,"rx":"END,PFX"}
+{"unix":1796245008.022005,"tx":"PFX SET scale_q8 512"}
+{"unix":1796245008.037756,"rx":"OK,PFX_SET,name=scale_q8,value=512,phase=0,speed=8,hue=128,scale_q8=512,layers=1,blend=1,detail=1,tuple=1a1f0aee"}
+{"unix":1796245008.037864,"rx":"END,PFX"}
+{"unix":1796245008.0378911,"tx":"PFX SET layers 1"}
+{"unix":1796245008.0524173,"rx":"OK,PFX_SET,name=layers,value=1,phase=0,speed=8,hue=128,scale_q8=512,layers=1,blend=1,detail=1,tuple=1a1f0aee"}
+{"unix":1796245008.0525885,"rx":"END,PFX"}
+{"unix":1796245008.0526233,"tx":"PFX SET blend 1"}
+{"unix":1796245008.0669158,"rx":"OK,PFX_SET,name=blend,value=1,phase=0,speed=8,hue=128,scale_q8=512,layers=1,blend=1,detail=1,tuple=1a1f0aee"}
+{"unix":1796245008.0670455,"rx":"END,PFX"}
+{"unix":1796245008.0670686,"tx":"PFX SET detail 1"}
+{"unix":1796245008.0813036,"rx":"OK,PFX_SET,name=detail,value=1,phase=0,speed=8,hue=128,scale_q8=512,layers=1,blend=1,detail=1,tuple=1a1f0aee"}
+{"unix":1796245008.0814207,"rx":"END,PFX"}
+{"unix":1796245008.0814452,"tx":"PFX STATUS"}
+{"unix":1796245008.094743,"rx":"PFX_STATUS,active=0,tick=261,phase=0,speed=8,hue=128,scale_q8=512,layers=1,blend=1,detail=1,tuple=1a1f0aee"}
+{"unix":1796245008.0949206,"rx":"END,PFX"}
+{"unix":1796245008.0949662,"tx":"PFX START"}
+{"unix":1796245008.1083722,"rx":"OK,PFX_START,active=1,tick=0,phase=0,speed=8,hue=128,scale_q8=512,layers=1,blend=1,detail=1,tuple=1a1f0aee"}
+{"unix":1796245008.1085281,"rx":"END,PFX"}
+{"unix":1796245008.1090975,"tx":"PFX BENCH 3"}
+{"unix":1796245008.4186714,"rx":"PFX_SAMPLE,index=0,render_us=38488,interval_us=38495,tuple=1a1f0aee"}
+{"unix":1796245008.4242723,"rx":"PFX_SAMPLE,index=1,render_us=38497,interval_us=38503,tuple=1a1f0aee"}
+{"unix":1796245008.4297493,"rx":"PFX_SAMPLE,index=2,render_us=38489,interval_us=38496,tuple=1a1f0aee"}
+{"unix":1796245008.45773,"rx":"PFX_BENCH,frames=3,warmups=3,render_p50_us=38489,render_p95_us=38497,interval_p50_us=38496,interval_p95_us=38503,fps_p95_x100=2597,frame_tick=5,frame_hash=ddfe66e1,heap_free=236236,heap_largest=110580,heap_min_free=226328,heap_integrity=1,phase=0,speed=8,hue=128,scale_q8=512,layers=1,blend=1,detail=1,tuple=1a1f0aee"}
+{"unix":1796245008.4578807,"rx":"END,PFX"}
+{"unix":1796245008.458826,"tx":"PFX START"}
+{"unix":1796245008.47231,"rx":"OK,PFX_START,active=1,tick=0,phase=0,speed=8,hue=128,scale_q8=512,layers=1,blend=1,detail=1,tuple=1a1f0aee"}
+{"unix":1796245008.4724348,"rx":"END,PFX"}

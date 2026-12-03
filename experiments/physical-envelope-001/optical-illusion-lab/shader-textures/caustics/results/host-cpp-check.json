@@ -1,0 +1,418 @@
+{
+  "status": "PASS",
+  "compiler": "C:/Program Files/LLVM/bin/clang++.exe",
+  "compile_flags": [
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "full_frame_cases": 32,
+  "pixels_cross_checked": 2457600,
+  "output_bytes": 4915200,
+  "layout_checks": [
+    "PASS,layout,effect=0,strip_rows=16,roi=23:29:73:41",
+    "PASS,layout,effect=1,strip_rows=16,roi=23:29:73:41"
+  ],
+  "control_invariants": [
+    "pool_caustics: speed clamp 9 equals speed 8",
+    "pool_caustics: base phase wraps at 256",
+    "pool_caustics: speed zero freezes across uint32 frame boundary",
+    "pool_caustics: strength 0/255 differ; zero is uniform",
+    "pool_caustics: hue 0/255 rotate output",
+    "pool_caustics: frame 255-to-256 phase step",
+    "turbulent_marble: speed clamp 9 equals speed 8",
+    "turbulent_marble: base phase wraps at 256",
+    "turbulent_marble: speed zero freezes across uint32 frame boundary",
+    "turbulent_marble: strength 0/255 differ; zero is uniform",
+    "turbulent_marble: hue 0/255 rotate output",
+    "turbulent_marble: frame 255-to-256 phase step"
+  ],
+  "cases": [
+    {
+      "effect": "pool_caustics",
+      "case": "phase0",
+      "frame": 0,
+      "controls": {
+        "strength": 220,
+        "speed": 3,
+        "hue": 19,
+        "phase": 37
+      },
+      "rgb565le_sha256": "e479da07bf305cc6fad5abf82aa4a8c5f94278d98c80bc731388a02942f5fb6d"
+    },
+    {
+      "effect": "pool_caustics",
+      "case": "phase47",
+      "frame": 47,
+      "controls": {
+        "strength": 220,
+        "speed": 3,
+        "hue": 19,
+        "phase": 37
+      },
+      "rgb565le_sha256": "d05415ed3b9816e0dbf221658ba403501ee63c24a9fab795e5dbac9fb6aad9e9"
+    },
+    {
+      "effect": "pool_caustics",
+      "case": "phase255",
+      "frame": 255,
+      "controls": {
+        "strength": 220,
+        "speed": 3,
+        "hue": 19,
+        "phase": 37
+      },
+      "rgb565le_sha256": "f7c874073f7191bc1b647a44b6e1523123719f3c0946d0f47c76ea70aba239e4"
+    },
+    {
+      "effect": "pool_caustics",
+      "case": "speed_clamp9",
+      "frame": 47,
+      "controls": {
+        "strength": 220,
+        "speed": 9,
+        "hue": 19,
+        "phase": 37
+      },
+      "rgb565le_sha256": "adc22880bd07a7c5bf00c62da51ca66700c2b8dc0fb745d507a01fac33ba6f67"
+    },
+    {
+      "effect": "pool_caustics",
+      "case": "speed_max8",
+      "frame": 47,
+      "controls": {
+        "strength": 220,
+        "speed": 8,
+        "hue": 19,
+        "phase": 37
+      },
+      "rgb565le_sha256": "adc22880bd07a7c5bf00c62da51ca66700c2b8dc0fb745d507a01fac33ba6f67"
+    },
+    {
+      "effect": "pool_caustics",
+      "case": "hue0",
+      "frame": 47,
+      "controls": {
+        "strength": 220,
+        "speed": 3,
+        "hue": 0,
+        "phase": 37
+      },
+      "rgb565le_sha256": "32188e29b3bb2796eae8846336b8fd6d484193de37ede494001faeaff77cb3fc"
+    },
+    {
+      "effect": "pool_caustics",
+      "case": "hue255",
+      "frame": 47,
+      "controls": {
+        "strength": 220,
+        "speed": 3,
+        "hue": 255,
+        "phase": 37
+      },
+      "rgb565le_sha256": "ff9c21d9e5770557c936d5760ed17931618c88afa02e38c6969cc2bcedea172d"
+    },
+    {
+      "effect": "pool_caustics",
+      "case": "strength0",
+      "frame": 47,
+      "controls": {
+        "strength": 0,
+        "speed": 3,
+        "hue": 19,
+        "phase": 37
+      },
+      "rgb565le_sha256": "207de80d6cc067d1f66de9261258db7451bdf86b3b0945ae4b3ca8c67d52b6a1"
+    },
+    {
+      "effect": "pool_caustics",
+      "case": "strength255",
+      "frame": 47,
+      "controls": {
+        "strength": 255,
+        "speed": 3,
+        "hue": 19,
+        "phase": 37
+      },
+      "rgb565le_sha256": "a9550b662cab2882d24bd6d341d6c2c0f08811446b74d16190cac654bc8ebbf4"
+    },
+    {
+      "effect": "pool_caustics",
+      "case": "phase_boundary_a",
+      "frame": 1,
+      "controls": {
+        "strength": 220,
+        "speed": 1,
+        "hue": 19,
+        "phase": 255
+      },
+      "rgb565le_sha256": "386840e98512456e9d55526f38ab6e5f8a9f37e7bf8456ae5479fcc102671757"
+    },
+    {
+      "effect": "pool_caustics",
+      "case": "phase_boundary_b",
+      "frame": 0,
+      "controls": {
+        "strength": 220,
+        "speed": 1,
+        "hue": 19,
+        "phase": 0
+      },
+      "rgb565le_sha256": "386840e98512456e9d55526f38ab6e5f8a9f37e7bf8456ae5479fcc102671757"
+    },
+    {
+      "effect": "pool_caustics",
+      "case": "speed0_frame0",
+      "frame": 0,
+      "controls": {
+        "strength": 220,
+        "speed": 0,
+        "hue": 19,
+        "phase": 37
+      },
+      "rgb565le_sha256": "e479da07bf305cc6fad5abf82aa4a8c5f94278d98c80bc731388a02942f5fb6d"
+    },
+    {
+      "effect": "pool_caustics",
+      "case": "speed0_u32max",
+      "frame": 4294967295,
+      "controls": {
+        "strength": 220,
+        "speed": 0,
+        "hue": 19,
+        "phase": 37
+      },
+      "rgb565le_sha256": "e479da07bf305cc6fad5abf82aa4a8c5f94278d98c80bc731388a02942f5fb6d"
+    },
+    {
+      "effect": "pool_caustics",
+      "case": "frame255_phase0",
+      "frame": 255,
+      "controls": {
+        "strength": 220,
+        "speed": 1,
+        "hue": 19,
+        "phase": 0
+      },
+      "rgb565le_sha256": "1289ee4f39e8e11e32990f9f271a7218734a4b4740ddeeddba22260f575262b0"
+    },
+    {
+      "effect": "pool_caustics",
+      "case": "frame256_phase0",
+      "frame": 256,
+      "controls": {
+        "strength": 220,
+        "speed": 1,
+        "hue": 19,
+        "phase": 0
+      },
+      "rgb565le_sha256": "386840e98512456e9d55526f38ab6e5f8a9f37e7bf8456ae5479fcc102671757"
+    },
+    {
+      "effect": "pool_caustics",
+      "case": "frame_u32max_speed8",
+      "frame": 4294967295,
+      "controls": {
+        "strength": 255,
+        "speed": 8,
+        "hue": 255,
+        "phase": 129
+      },
+      "rgb565le_sha256": "75e08735defb8a0ee656b9974e8824b14caa86780057bd9da22c624ea94bd573"
+    },
+    {
+      "effect": "turbulent_marble",
+      "case": "phase0",
+      "frame": 0,
+      "controls": {
+        "strength": 220,
+        "speed": 3,
+        "hue": 19,
+        "phase": 37
+      },
+      "rgb565le_sha256": "90b62f317ca461bf1322e58edd7845a8b6ac189e0ecdb2e30512b8e73a4e733f"
+    },
+    {
+      "effect": "turbulent_marble",
+      "case": "phase47",
+      "frame": 47,
+      "controls": {
+        "strength": 220,
+        "speed": 3,
+        "hue": 19,
+        "phase": 37
+      },
+      "rgb565le_sha256": "e1c089843c92aeeb153e3851b1e1adf3826b3721b4ea0cd81a31e99932997660"
+    },
+    {
+      "effect": "turbulent_marble",
+      "case": "phase255",
+      "frame": 255,
+      "controls": {
+        "strength": 220,
+        "speed": 3,
+        "hue": 19,
+        "phase": 37
+      },
+      "rgb565le_sha256": "489a7ce5d2650e55ef5793b55c230bedabc41fdf08654afbf0749892da821588"
+    },
+    {
+      "effect": "turbulent_marble",
+      "case": "speed_clamp9",
+      "frame": 47,
+      "controls": {
+        "strength": 220,
+        "speed": 9,
+        "hue": 19,
+        "phase": 37
+      },
+      "rgb565le_sha256": "949f6e96ad16243bfd0e4154f6692033a241696a134c2723d54c23fce0db4aeb"
+    },
+    {
+      "effect": "turbulent_marble",
+      "case": "speed_max8",
+      "frame": 47,
+      "controls": {
+        "strength": 220,
+        "speed": 8,
+        "hue": 19,
+        "phase": 37
+      },
+      "rgb565le_sha256": "949f6e96ad16243bfd0e4154f6692033a241696a134c2723d54c23fce0db4aeb"
+    },
+    {
+      "effect": "turbulent_marble",
+      "case": "hue0",
+      "frame": 47,
+      "controls": {
+        "strength": 220,
+        "speed": 3,
+        "hue": 0,
+        "phase": 37
+      },
+      "rgb565le_sha256": "ed24391799f121d66249ea67fabae5976e010078564da4e6114a12d2a14c4c7a"
+    },
+    {
+      "effect": "turbulent_marble",
+      "case": "hue255",
+      "frame": 47,
+      "controls": {
+        "strength": 220,
+        "speed": 3,
+        "hue": 255,
+        "phase": 37
+      },
+      "rgb565le_sha256": "600457c3ef0a7b4d6d022dc2e908670d065f05462bcaac32d47e988e2db54ceb"
+    },
+    {
+      "effect": "turbulent_marble",
+      "case": "strength0",
+      "frame": 47,
+      "controls": {
+        "strength": 0,
+        "speed": 3,
+        "hue": 19,
+        "phase": 37
+      },
+      "rgb565le_sha256": "1c259440a73024eeae8fcbb0b5d8b9d77d409f80d9000c39b21091e47150eebe"
+    },
+    {
+      "effect": "turbulent_marble",
+      "case": "strength255",
+      "frame": 47,
+      "controls": {
+        "strength": 255,
+        "speed": 3,
+        "hue": 19,
+        "phase": 37
+      },
+      "rgb565le_sha256": "3c27bbf8b5ce491048586e81a9bd6cf14fcbd5551dcd51c397f53f437be7c648"
+    },
+    {
+      "effect": "turbulent_marble",
+      "case": "phase_boundary_a",
+      "frame": 1,
+      "controls": {
+        "strength": 220,
+        "speed": 1,
+        "hue": 19,
+        "phase": 255
+      },
+      "rgb565le_sha256": "8724ba84229301ca18fed046e28517a343a812e70541b579082d8c07e29629cf"
+    },
+    {
+      "effect": "turbulent_marble",
+      "case": "phase_boundary_b",
+      "frame": 0,
+      "controls": {
+        "strength": 220,
+        "speed": 1,
+        "hue": 19,
+        "phase": 0
+      },
+      "rgb565le_sha256": "8724ba84229301ca18fed046e28517a343a812e70541b579082d8c07e29629cf"
+    },
+    {
+      "effect": "turbulent_marble",
+      "case": "speed0_frame0",
+      "frame": 0,
+      "controls": {
+        "strength": 220,
+        "speed": 0,
+        "hue": 19,
+        "phase": 37
+      },
+      "rgb565le_sha256": "90b62f317ca461bf1322e58edd7845a8b6ac189e0ecdb2e30512b8e73a4e733f"
+    },
+    {
+      "effect": "turbulent_marble",
+      "case": "speed0_u32max",
+      "frame": 4294967295,
+      "controls": {
+        "strength": 220,
+        "speed": 0,
+        "hue": 19,
+        "phase": 37
+      },
+      "rgb565le_sha256": "90b62f317ca461bf1322e58edd7845a8b6ac189e0ecdb2e30512b8e73a4e733f"
+    },
+    {
+      "effect": "turbulent_marble",
+      "case": "frame255_phase0",
+      "frame": 255,
+      "controls": {
+        "strength": 220,
+        "speed": 1,
+        "hue": 19,
+        "phase": 0
+      },
+      "rgb565le_sha256": "ebf5ca27d5bc9f83254af01cf69900ca04ea7fcec8cc23b29c6084d952ae4aed"
+    },
+    {
+      "effect": "turbulent_marble",
+      "case": "frame256_phase0",
+      "frame": 256,
+      "controls": {
+        "strength": 220,
+        "speed": 1,
+        "hue": 19,
+        "phase": 0
+      },
+      "rgb565le_sha256": "8724ba84229301ca18fed046e28517a343a812e70541b579082d8c07e29629cf"
+    },
+    {
+      "effect": "turbulent_marble",
+      "case": "frame_u32max_speed8",
+      "frame": 4294967295,
+      "controls": {
+        "strength": 255,
+        "speed": 8,
+        "hue": 255,
+        "phase": 129
+      },
+      "rgb565le_sha256": "7bbf2d5d235357b1b0682213a96bc95ba707365cbbc8f66c24a1aeb7910fab85"
+    }
+  ]
+}

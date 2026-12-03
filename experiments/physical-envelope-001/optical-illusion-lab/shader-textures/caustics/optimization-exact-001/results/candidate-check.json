@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "scope": "isolated host comparison; no firmware or hardware changes",
+  "compiler": "C:\\Program Files\\LLVM\\bin\\clang++.exe",
+  "compile_flags": [
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "effects": [
+    "pool_caustics",
+    "turbulent_marble"
+  ],
+  "cases": 32,
+  "pixels_per_full_frame_case": 76800,
+  "roi": {
+    "x": 23,
+    "y": 29,
+    "width": 73,
+    "height": 41
+  },
+  "control_cases": [
+    "speed clamp 9 and upper-bound 8",
+    "hue 0 and 255",
+    "strength 0 and 255",
+    "base phase carry 255 to 0",
+    "speed zero at frame 0 and UINT32_MAX",
+    "frame 255 to 256",
+    "UINT32_MAX frame at speed 8"
+  ],
+  "candidates": [
+    {
+      "candidate": "palette_map",
+      "status": "PASS",
+      "complete_frames": 32,
+      "roi_cases": 32,
+      "stitched_strip_renders": 480,
+      "full_output_bytes": 4915200,
+      "roi_output_bytes": 191552,
+      "full_stream_sha256": "1072c22bc60913e7d8794ffbb592aae451c424aecb80bc3d66fe2428329e7cef",
+      "roi_stream_sha256": "906482823e3701c220ad080e63fadd5b637b14897bcd350fb4e1ba4543abec4b",
+      "cpp_baseline_equality": true,
+      "python_oracle_equality": true
+    },
+    {
+      "candidate": "row_hoisted",
+      "status": "PASS",
+      "complete_frames": 32,
+      "roi_cases": 32,
+      "stitched_strip_renders": 480,
+      "full_output_bytes": 4915200,
+      "roi_output_bytes": 191552,
+      "full_stream_sha256": "1072c22bc60913e7d8794ffbb592aae451c424aecb80bc3d66fe2428329e7cef",
+      "roi_stream_sha256": "906482823e3701c220ad080e63fadd5b637b14897bcd350fb4e1ba4543abec4b",
+      "cpp_baseline_equality": true,
+      "python_oracle_equality": true
+    },
+    {
+      "candidate": "row_mapped",
+      "status": "PASS",
+      "complete_frames": 32,
+      "roi_cases": 32,
+      "stitched_strip_renders": 480,
+      "full_output_bytes": 4915200,
+      "roi_output_bytes": 191552,
+      "full_stream_sha256": "1072c22bc60913e7d8794ffbb592aae451c424aecb80bc3d66fe2428329e7cef",
+      "roi_stream_sha256": "906482823e3701c220ad080e63fadd5b637b14897bcd350fb4e1ba4543abec4b",
+      "cpp_baseline_equality": true,
+      "python_oracle_equality": true
+    }
+  ]
+}

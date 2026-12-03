@@ -1,0 +1,53 @@
+name: OILSLICK qualification
+permissions:
+  contents: read
+concurrency:
+  group: oilslick-${{ github.ref }}
+  cancel-in-progress: true
+on:
+  pull_request:
+    paths:
+      - 'experiments/physical-envelope-001/**'
+      - '.github/workflows/oilslick.yml'
+  workflow_dispatch:
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install offline evidence tool dependencies
+        run: python -m pip install numpy pillow pyserial
+      - name: Build and run oil smoke check
+        working-directory: experiments/physical-envelope-001
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror src/oil_kernels.cpp tools/oil_check.cpp -o /tmp/oil_check
+          /tmp/oil_check --preview evidence/preview-oil
+          /tmp/oil_check
+      - name: Validate oil evidence parser
+        working-directory: experiments/physical-envelope-001
+        run: python -m unittest discover -s tools -v
+      - name: Qualify portable oil flow at O2 and O3
+        working-directory: experiments/physical-envelope-001
+        run: |
+          for opt in 2 3; do
+            g++ -std=c++17 -O${opt} -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/oil_flow.cpp tools/oil_flow_check.cpp -o /tmp/oil_flow_check
+            /tmp/oil_flow_check
+          done
+  firmware:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [cyd-oil-o2, cyd-oil-o3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install platformio==6.1.18
+      - name: Build firmware
+        working-directory: experiments/physical-envelope-001
+        run: pio run -e ${{ matrix.env }}

@@ -1,0 +1,69 @@
+{
+  "port": "COM28",
+  "commands": [
+    "MODE 2",
+    "ROWS 8",
+    "ID",
+    "MEM",
+    "DEMO oil3",
+    "STOP",
+    "MEM",
+    "DEMO oil2",
+    "STOP",
+    "MEM",
+    "DEMO oil4",
+    "STOP",
+    "SELFTEST",
+    "MEM"
+  ],
+  "firmware_sha256": "723dccc6b36bceb983beef74970de66074096606486424253baf98d67b25acf2",
+  "start_unix": 1796080205.2950523,
+  "completed": [
+    "MODE 2",
+    "ROWS 8",
+    "ID",
+    "MEM",
+    "DEMO oil3",
+    "STOP",
+    "MEM",
+    "DEMO oil2",
+    "STOP",
+    "MEM",
+    "DEMO oil4",
+    "STOP",
+    "SELFTEST",
+    "MEM"
+  ],
+  "status": "complete",
+  "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+  "provenance": "PROVENANCE,source_digest=d85669b61e50b9dd3f54a804fa9ff5f4e2d05078291530418f44326d48b5d5e2,sketch_md5=3b5cbf22bd808d5dadca14e33efc8ef0,build=Nov 30 2026 23:07:28",
+  "demo_holds": [
+    {
+      "command": "DEMO oil3",
+      "requested_seconds": 35.0,
+      "start_unix": 1796080205.9684405,
+      "status": "complete",
+      "elapsed_seconds": 35.04700000002049,
+      "end_unix": 1796080241.016059
+    },
+    {
+      "command": "DEMO oil2",
+      "requested_seconds": 35.0,
+      "start_unix": 1796080241.3554347,
+      "status": "complete",
+      "elapsed_seconds": 35.125,
+      "end_unix": 1796080276.491759
+    },
+    {
+      "command": "DEMO oil4",
+      "requested_seconds": 35.0,
+      "start_unix": 1796080276.737398,
+      "status": "complete",
+      "elapsed_seconds": 35.18700000003446,
+      "end_unix": 1796080311.9155018
+    }
+  ],
+  "end_state": "idle",
+  "end_unix": 1796080312.2194028,
+  "serial_rx_sha256": "33a80c4b7fcdc4c9738e0577e54762fbe9d31ea3e3d571115bc54ea04396a536"
+}

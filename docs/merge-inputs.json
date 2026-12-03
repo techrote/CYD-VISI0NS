@@ -1,0 +1,122 @@
+[
+  {
+    "number": 9,
+    "url": "https://github.com/techrote/CYD-VISI0NS/pull/9",
+    "title": "[DRAFT/HOLD] VISIONS-FOUNDATION-001 — standalone CYD graphics laboratory",
+    "head": "mission/visions-foundation-001",
+    "head_sha": "dcedf8de0a88697f63e917a6f1498d986bf7b489",
+    "base": "main",
+    "base_sha": "aaac69c62c14d5f8bf601f9b2dea09ff304b11ad",
+    "draft_at_start": true
+  },
+  {
+    "number": 10,
+    "url": "https://github.com/techrote/CYD-VISI0NS/pull/10",
+    "title": "[HOLD] PHYSICAL-ENVELOPE-001: measured graphics and Luna handover",
+    "head": "lab/visions-physical-envelope-001",
+    "head_sha": "6f365d3208ccd9554582d96dd05c1834fe2a1b2d",
+    "base": "main",
+    "base_sha": "aaac69c62c14d5f8bf601f9b2dea09ff304b11ad",
+    "draft_at_start": true
+  },
+  {
+    "number": 11,
+    "url": "https://github.com/techrote/CYD-VISI0NS/pull/11",
+    "title": "[HOLD] OILSLICK-001: semantic-bitplane iridescence prototype",
+    "head": "experiment/oilslick-001",
+    "head_sha": "3079136664aaa84b2d5f665c975796fd4e1c0bc6",
+    "base": "lab/visions-physical-envelope-001",
+    "base_sha": "6f365d3208ccd9554582d96dd05c1834fe2a1b2d",
+    "draft_at_start": true
+  },
+  {
+    "number": 12,
+    "url": "https://github.com/techrote/CYD-VISI0NS/pull/12",
+    "title": "[HOLD] Physically qualified oil auditions and reusable shader references",
+    "head": "lab/oilslick-physical-001",
+    "head_sha": "20dc3aafe921455482ca889df9d8e634eac41312",
+    "base": "experiment/oilslick-001",
+    "base_sha": "3079136664aaa84b2d5f665c975796fd4e1c0bc6",
+    "draft_at_start": true
+  },
+  {
+    "number": 13,
+    "url": "https://github.com/techrote/CYD-VISI0NS/pull/13",
+    "title": "Draft/HOLD: Visual Compute Renaissance 001 — exact, fast and rich standalone CYD oil",
+    "head": "integration/visual-compute-renaissance-001",
+    "head_sha": "05f4b7d16cab00dacf7ae2753c6b3975b5840bd0",
+    "base": "lab/oilslick-physical-001",
+    "base_sha": "20dc3aafe921455482ca889df9d8e634eac41312",
+    "draft_at_start": true
+  },
+  {
+    "number": 14,
+    "url": "https://github.com/techrote/CYD-VISI0NS/pull/14",
+    "title": "[DRAFT/HOLD] CYD-VISI0NS: expand the material gallery to 24 scenes",
+    "head": "lab/cyd-materials-001",
+    "head_sha": "32c947c5e2af850839770aad5ac444c78c8ebe0a",
+    "base": "lab/oilslick-physical-001",
+    "base_sha": "20dc3aafe921455482ca889df9d8e634eac41312",
+    "draft_at_start": true
+  },
+  {
+    "number": 15,
+    "url": "https://github.com/techrote/CYD-VISI0NS/pull/15",
+    "title": "[DRAFT/HOLD] CYD-24FPS-PERFORMANCE-001: exact kernels, DMA accounting and explicit BLOCK2",
+    "head": "lab/cyd-24fps-performance-001",
+    "head_sha": "f17c02618bed92b04cd3e4e1007af55d473da694",
+    "base": "lab/cyd-materials-001",
+    "base_sha": "32c947c5e2af850839770aad5ac444c78c8ebe0a",
+    "draft_at_start": true
+  },
+  {
+    "number": 17,
+    "url": "https://github.com/techrote/CYD-VISI0NS/pull/17",
+    "title": "[DRAFT/HOLD] CYD-MATERIALS-PERF-016: exact-output 26-effect optimization candidate (issue #16)",
+    "head": "lab/cyd-materials-perf-016",
+    "head_sha": "97948e16c15c9621502cda87eded677a219127ba",
+    "base": "lab/cyd-materials-001",
+    "base_sha": "32c947c5e2af850839770aad5ac444c78c8ebe0a",
+    "draft_at_start": true
+  },
+  {
+    "number": 18,
+    "url": "https://github.com/techrote/CYD-VISI0NS/pull/18",
+    "title": "[DRAFT/HOLD] RETRO-CATALOG-PERF-016: zero-copy DMA transport options for the 140-scene catalog (candidate 002)",
+    "head": "lab/cyd-retro-perf-016",
+    "head_sha": "dec53e22f7e4af8137a5aa35514e5d426ceb49eb",
+    "base": "lab/cyd-materials-001",
+    "base_sha": "32c947c5e2af850839770aad5ac444c78c8ebe0a",
+    "draft_at_start": true
+  },
+  {
+    "number": 19,
+    "url": "https://github.com/techrote/CYD-VISI0NS/pull/19",
+    "title": "[DRAFT/HOLD] RETRO-HQ-001: 24 high-fidelity ~30 fps + 24 ~16 fps effects with dithered-palette toolkit",
+    "head": "lab/cyd-retro-hq-001",
+    "head_sha": "b0e7ece0731534dedd19c3f685ec0c36ffd4569e",
+    "base": "lab/cyd-retro-perf-016",
+    "base_sha": "dec53e22f7e4af8137a5aa35514e5d426ceb49eb",
+    "draft_at_start": true
+  },
+  {
+    "number": 20,
+    "url": "https://github.com/techrote/CYD-VISI0NS/pull/20",
+    "title": "[DRAFT/HOLD] RETRO-HQ32-001: 24 high-fidelity effects aimed at 32 fps (zero-copy transport)",
+    "head": "lab/cyd-retro-hq32-001",
+    "head_sha": "b7635dd636153702f7b00680bc3c2e95ea92fed7",
+    "base": "lab/cyd-retro-hq-001",
+    "base_sha": "b0e7ece0731534dedd19c3f685ec0c36ffd4569e",
+    "draft_at_start": true
+  },
+  {
+    "number": 23,
+    "url": "https://github.com/techrote/CYD-VISI0NS/pull/23",
+    "title": "[DRAFT/HOLD] Richer effects: 114 scenes, Claude derivatives and touch controls",
+    "head": "lab/cyd-richer-effects-001",
+    "head_sha": "68c135034f8a12aaf6300a338bef11813f398caf",
+    "base": "lab/cyd-retro-hq32-001",
+    "base_sha": "b7635dd636153702f7b00680bc3c2e95ea92fed7",
+    "draft_at_start": true
+  }
+]

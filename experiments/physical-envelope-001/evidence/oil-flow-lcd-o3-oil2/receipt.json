@@ -1,0 +1,25 @@
+{
+  "port": "COM28",
+  "commands": [
+    "MODE 2",
+    "ROWS 8",
+    "ID",
+    "SELFTEST",
+    "SNAP oil2 17"
+  ],
+  "firmware_sha256": "723dccc6b36bceb983beef74970de66074096606486424253baf98d67b25acf2",
+  "start_unix": 1796080423.8753715,
+  "completed": [
+    "MODE 2",
+    "ROWS 8",
+    "ID",
+    "SELFTEST",
+    "SNAP oil2 17"
+  ],
+  "status": "complete",
+  "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+  "provenance": "PROVENANCE,source_digest=d85669b61e50b9dd3f54a804fa9ff5f4e2d05078291530418f44326d48b5d5e2,sketch_md5=3b5cbf22bd808d5dadca14e33efc8ef0,build=Nov 30 2026 23:07:28",
+  "end_state": "idle",
+  "end_unix": 1796080451.6228356,
+  "serial_rx_sha256": "e21ba92763849b87067432b9aa646331223fdb86eddf9235f6fc1839810b6ac1"
+}

@@ -1,0 +1,290 @@
+{
+  "status": "PASS_HOST_ONLY_VISUAL_ACCEPTANCE_PENDING",
+  "scope": "experimental approximations; baseline renderer untouched; no hardware",
+  "compiler": "C:\\Program Files\\LLVM\\bin\\clang++.exe",
+  "compile_flags": [
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "native_resolution": [
+    320,
+    240
+  ],
+  "roi": {
+    "x": 23,
+    "y": 29,
+    "width": 73,
+    "height": 41
+  },
+  "controls": {
+    "strength": 220,
+    "speed": 3,
+    "hue": 19,
+    "phase": 37
+  },
+  "effects": {
+    "pool_caustics": {
+      "formula": "two-wave",
+      "host_case_count": 16,
+      "host_full_frame_oracle_equality": true,
+      "host_roi_oracle_equality": true,
+      "full_stream_sha256": "9e799dc318e9f080a10cd6b3a8762368c6709cbb12dcd0f36564e4472a158ba9",
+      "roi_stream_sha256": "d0d1e6527b3f7a8f742330bf97a9d719a1eececaf49fb2faed35f001f94a55d7",
+      "frame_errors_vs_baseline": [
+        {
+          "case": "phase0",
+          "mean_absolute_rgb_error": 35.37831163194444,
+          "max_absolute_channel_error": 202,
+          "changed_pixel_fraction": 0.9660677083333333
+        },
+        {
+          "case": "phase47",
+          "mean_absolute_rgb_error": 34.818988715277776,
+          "max_absolute_channel_error": 198,
+          "changed_pixel_fraction": 0.9657161458333333
+        },
+        {
+          "case": "phase255",
+          "mean_absolute_rgb_error": 35.320559895833334,
+          "max_absolute_channel_error": 198,
+          "changed_pixel_fraction": 0.96546875
+        },
+        {
+          "case": "speed_clamp9",
+          "mean_absolute_rgb_error": 34.992664930555556,
+          "max_absolute_channel_error": 202,
+          "changed_pixel_fraction": 0.9668619791666667
+        },
+        {
+          "case": "speed_max8",
+          "mean_absolute_rgb_error": 34.992664930555556,
+          "max_absolute_channel_error": 202,
+          "changed_pixel_fraction": 0.9668619791666667
+        },
+        {
+          "case": "hue0",
+          "mean_absolute_rgb_error": 34.05031684027778,
+          "max_absolute_channel_error": 214,
+          "changed_pixel_fraction": 0.9676432291666667
+        },
+        {
+          "case": "hue255",
+          "mean_absolute_rgb_error": 33.99223090277778,
+          "max_absolute_channel_error": 214,
+          "changed_pixel_fraction": 0.9687369791666667
+        },
+        {
+          "case": "strength0",
+          "mean_absolute_rgb_error": 0.0,
+          "max_absolute_channel_error": 0,
+          "changed_pixel_fraction": 0.0
+        },
+        {
+          "case": "strength255",
+          "mean_absolute_rgb_error": 39.349283854166664,
+          "max_absolute_channel_error": 231,
+          "changed_pixel_fraction": 0.972734375
+        },
+        {
+          "case": "phase_boundary_a",
+          "mean_absolute_rgb_error": 35.631588541666666,
+          "max_absolute_channel_error": 198,
+          "changed_pixel_fraction": 0.967578125
+        },
+        {
+          "case": "phase_boundary_b",
+          "mean_absolute_rgb_error": 35.631588541666666,
+          "max_absolute_channel_error": 198,
+          "changed_pixel_fraction": 0.967578125
+        },
+        {
+          "case": "speed0_frame0",
+          "mean_absolute_rgb_error": 35.37831163194444,
+          "max_absolute_channel_error": 202,
+          "changed_pixel_fraction": 0.9660677083333333
+        },
+        {
+          "case": "speed0_u32max",
+          "mean_absolute_rgb_error": 35.37831163194444,
+          "max_absolute_channel_error": 202,
+          "changed_pixel_fraction": 0.9660677083333333
+        },
+        {
+          "case": "frame255_phase0",
+          "mean_absolute_rgb_error": 35.639361979166665,
+          "max_absolute_channel_error": 202,
+          "changed_pixel_fraction": 0.9673828125
+        },
+        {
+          "case": "frame256_phase0",
+          "mean_absolute_rgb_error": 35.631588541666666,
+          "max_absolute_channel_error": 198,
+          "changed_pixel_fraction": 0.967578125
+        },
+        {
+          "case": "frame_u32max_speed8",
+          "mean_absolute_rgb_error": 38.801540798611114,
+          "max_absolute_channel_error": 214,
+          "changed_pixel_fraction": 0.9725520833333333
+        }
+      ],
+      "temporal_frames": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "temporal_distinct_frames": 4,
+      "temporal_changed_pixels_between_samples": [
+        73947,
+        74397,
+        73677
+      ],
+      "baseline_temporal_changed_pixels_between_samples": [
+        74425,
+        74638,
+        74437
+      ],
+      "temporal_sample_sha256": [
+        "24a63f995e1c05b9696d0d30cc93ae1dcb43d884caf7080afde062805aab816a",
+        "6f59fa6168d5a186b26c21bb28c34206d6eb8c5ebf7c8c9eb53fcee8ea344285",
+        "b62bc2d715c49f9dd896f8f534355b6a708e8719588af501aa6dc768a66c907b",
+        "a93f420c16bb5c494f2b0c3dc4a2f37cc5ecb58c91877b291b7884007ceb2912"
+      ],
+      "preview_panel": "previews/pool_caustics-temporal-comparison.png"
+    },
+    "turbulent_marble": {
+      "formula": "no-cloud",
+      "host_case_count": 16,
+      "host_full_frame_oracle_equality": true,
+      "host_roi_oracle_equality": true,
+      "full_stream_sha256": "ef1ab1f1f7df27f4a412d013e91345a5112c5c63ffe317fb084db9c8eccc7c54",
+      "roi_stream_sha256": "9ed5fe7a81989cba612e14e6c1c5b067f0fad0a2a524409e608b4fc101260475",
+      "frame_errors_vs_baseline": [
+        {
+          "case": "phase0",
+          "mean_absolute_rgb_error": 37.340381944444445,
+          "max_absolute_channel_error": 115,
+          "changed_pixel_fraction": 0.9745572916666667
+        },
+        {
+          "case": "phase47",
+          "mean_absolute_rgb_error": 37.26232638888889,
+          "max_absolute_channel_error": 115,
+          "changed_pixel_fraction": 0.9762890625
+        },
+        {
+          "case": "phase255",
+          "mean_absolute_rgb_error": 37.908589409722225,
+          "max_absolute_channel_error": 115,
+          "changed_pixel_fraction": 0.9771484375
+        },
+        {
+          "case": "speed_clamp9",
+          "mean_absolute_rgb_error": 37.86131076388889,
+          "max_absolute_channel_error": 115,
+          "changed_pixel_fraction": 0.9764583333333333
+        },
+        {
+          "case": "speed_max8",
+          "mean_absolute_rgb_error": 37.86131076388889,
+          "max_absolute_channel_error": 115,
+          "changed_pixel_fraction": 0.9764583333333333
+        },
+        {
+          "case": "hue0",
+          "mean_absolute_rgb_error": 38.29741753472222,
+          "max_absolute_channel_error": 115,
+          "changed_pixel_fraction": 0.9761197916666666
+        },
+        {
+          "case": "hue255",
+          "mean_absolute_rgb_error": 38.40476996527778,
+          "max_absolute_channel_error": 115,
+          "changed_pixel_fraction": 0.9760026041666666
+        },
+        {
+          "case": "strength0",
+          "mean_absolute_rgb_error": 0.0,
+          "max_absolute_channel_error": 0,
+          "changed_pixel_fraction": 0.0
+        },
+        {
+          "case": "strength255",
+          "mean_absolute_rgb_error": 43.760655381944446,
+          "max_absolute_channel_error": 132,
+          "changed_pixel_fraction": 0.9792578125
+        },
+        {
+          "case": "phase_boundary_a",
+          "mean_absolute_rgb_error": 38.42987847222222,
+          "max_absolute_channel_error": 115,
+          "changed_pixel_fraction": 0.9765885416666666
+        },
+        {
+          "case": "phase_boundary_b",
+          "mean_absolute_rgb_error": 38.42987847222222,
+          "max_absolute_channel_error": 115,
+          "changed_pixel_fraction": 0.9765885416666666
+        },
+        {
+          "case": "speed0_frame0",
+          "mean_absolute_rgb_error": 37.340381944444445,
+          "max_absolute_channel_error": 115,
+          "changed_pixel_fraction": 0.9745572916666667
+        },
+        {
+          "case": "speed0_u32max",
+          "mean_absolute_rgb_error": 37.340381944444445,
+          "max_absolute_channel_error": 115,
+          "changed_pixel_fraction": 0.9745572916666667
+        },
+        {
+          "case": "frame255_phase0",
+          "mean_absolute_rgb_error": 38.449053819444444,
+          "max_absolute_channel_error": 115,
+          "changed_pixel_fraction": 0.9754296875
+        },
+        {
+          "case": "frame256_phase0",
+          "mean_absolute_rgb_error": 38.42987847222222,
+          "max_absolute_channel_error": 115,
+          "changed_pixel_fraction": 0.9765885416666666
+        },
+        {
+          "case": "frame_u32max_speed8",
+          "mean_absolute_rgb_error": 44.67363715277778,
+          "max_absolute_channel_error": 132,
+          "changed_pixel_fraction": 0.9795703125
+        }
+      ],
+      "temporal_frames": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "temporal_distinct_frames": 4,
+      "temporal_changed_pixels_between_samples": [
+        75815,
+        75812,
+        75780
+      ],
+      "baseline_temporal_changed_pixels_between_samples": [
+        75857,
+        75863,
+        75849
+      ],
+      "temporal_sample_sha256": [
+        "cd56dbde69cc2333ce7eedd4f05d9545f7e1bd9eefe27453fce17b9987318e44",
+        "9abdcf1548a32ce420e3e570ac56237ce41894ab20262d934b0bf4f60247dc5b",
+        "1a715427638abc6026839508eca57f59446741e2fdacdccac87e8b5bae673fc7",
+        "e202ff4e7d40752e3df3a46df74fe12a8621e304c4a6aa41f939861d174cbf1b"
+      ],
+      "preview_panel": "previews/turbulent_marble-temporal-comparison.png"
+    }
+  }
+}

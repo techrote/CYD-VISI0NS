@@ -1,0 +1,105 @@
+{
+  "scope": "Host CPU only; adjacent B-C pair comparisons; negative is lower time",
+  "sampled_frames": 4608,
+  "hash_comparisons_against_B1": 3456,
+  "hash_mismatches": 0,
+  "physical_24hz_gate": "NOT_RUN",
+  "effects": {
+    "ice": {
+      "raster_cpu_median_ms": {
+        "B1": 1.48288,
+        "C1": 0.5864705,
+        "C2": 0.621853,
+        "B2": 1.4620245
+      },
+      "raster_cpu_adjacent_pair_delta_percent": {
+        "C1_vs_B1": -60.45057590634442,
+        "C2_vs_B2": -57.466307849150276
+      },
+      "raster_cpu_worst_ms": {
+        "B1": 4.312409,
+        "C1": 1.539234,
+        "C2": 1.794532,
+        "B2": 2.682991
+      },
+      "total_wall_worst_ms": {
+        "B1": 7.444641,
+        "C1": 2.037533,
+        "C2": 2.672388,
+        "B2": 3.458466
+      }
+    },
+    "mercury": {
+      "raster_cpu_median_ms": {
+        "B1": 1.91376,
+        "C1": 1.4905865,
+        "C2": 1.482275,
+        "B2": 1.9478905000000002
+      },
+      "raster_cpu_adjacent_pair_delta_percent": {
+        "C1_vs_B1": -22.112150948917307,
+        "C2_vs_B2": -23.903576715426254
+      },
+      "raster_cpu_worst_ms": {
+        "B1": 4.726553,
+        "C1": 4.101862,
+        "C2": 4.203653,
+        "B2": 7.172292
+      },
+      "total_wall_worst_ms": {
+        "B1": 5.325869,
+        "C1": 4.708234,
+        "C2": 4.799658,
+        "B2": 7.826904
+      }
+    },
+    "lava": {
+      "raster_cpu_median_ms": {
+        "B1": 2.4312525000000003,
+        "C1": 1.3076555,
+        "C2": 1.3120664999999998,
+        "B2": 2.481091
+      },
+      "raster_cpu_adjacent_pair_delta_percent": {
+        "C1_vs_B1": -46.21473911080811,
+        "C2_vs_B2": -47.11735684019652
+      },
+      "raster_cpu_worst_ms": {
+        "B1": 5.137513,
+        "C1": 4.038372,
+        "C2": 15.538646,
+        "B2": 11.237264
+      },
+      "total_wall_worst_ms": {
+        "B1": 7.280009,
+        "C1": 6.384358,
+        "C2": 16.661824,
+        "B2": 16.687001
+      }
+    },
+    "led": {
+      "raster_cpu_median_ms": {
+        "B1": 1.0399885,
+        "C1": 1.0379755,
+        "C2": 1.06461,
+        "B2": 1.0485955
+      },
+      "raster_cpu_adjacent_pair_delta_percent": {
+        "C1_vs_B1": -0.19355983263277254,
+        "C2_vs_B2": 1.5272333325863086
+      },
+      "raster_cpu_worst_ms": {
+        "B1": 3.487776,
+        "C1": 3.17411,
+        "C2": 2.753215,
+        "B2": 3.331604
+      },
+      "total_wall_worst_ms": {
+        "B1": 3.822123,
+        "C1": 3.675176,
+        "C2": 3.563071,
+        "B2": 4.323061
+      }
+    }
+  }
+}

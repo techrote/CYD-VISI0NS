@@ -1,0 +1,85 @@
+{
+  "classification": "Software timing; native controls matched; optical scanout unmeasured",
+  "capture": "C:\\cyd-diviner\\CYD-VISI0NS-oil-physical-001\\experiments\\physical-envelope-001\\evidence\\oil-flow-o3-m2-r0",
+  "firmware": "C:\\cyd-diviner\\CYD-VISI0NS-oil-physical-001\\experiments\\physical-envelope-001\\evidence\\oil-flow-image\\cyd-oil-o3.bin",
+  "receipt": {
+    "port": "COM28",
+    "commands": [
+      "REBOOT",
+      "MODE 2",
+      "ROWS 8",
+      "ID",
+      "SELFTEST",
+      "FLOWCHECK",
+      "FLOWFRAMES",
+      "FLOWCHECK",
+      "MEM"
+    ],
+    "firmware_sha256": "723dccc6b36bceb983beef74970de66074096606486424253baf98d67b25acf2",
+    "start_unix": 1796080326.2689462,
+    "completed": [
+      "REBOOT",
+      "MODE 2",
+      "ROWS 8",
+      "ID",
+      "SELFTEST",
+      "FLOWCHECK",
+      "FLOWFRAMES",
+      "FLOWCHECK",
+      "MEM"
+    ],
+    "status": "complete",
+    "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+    "provenance": "PROVENANCE,source_digest=d85669b61e50b9dd3f54a804fa9ff5f4e2d05078291530418f44326d48b5d5e2,sketch_md5=3b5cbf22bd808d5dadca14e33efc8ef0,build=Nov 30 2026 23:07:28",
+    "end_state": "idle",
+    "end_unix": 1796080369.6632862,
+    "serial_rx_sha256": "15d4a30b2b2266a8dd6f622c8920d7df1ac3c19d358334704eeb3b9f9222bbff"
+  },
+  "context": {
+    "width": "320",
+    "height": "240",
+    "rows": "8",
+    "presets": "0:1:2",
+    "worker": "0",
+    "samples": "40",
+    "repetitions": "3",
+    "clock": "30_ticks_per_second",
+    "warmups": "3",
+    "interval_scope": "completion_including_yield",
+    "output": "native_rgb565",
+    "strategy": "pingpong"
+  },
+  "native_log": "C:\\cyd-diviner\\CYD-VISI0NS-oil-physical-001\\experiments\\physical-envelope-001\\evidence\\oil-flow-native\\native-o2.log",
+  "native_log_sha256": "31d7f2520915b006244792d025d9fe9521ab4a327b24cba2f40c698c0d99fc6c",
+  "native_hashes": {
+    "0": "3db6142e",
+    "1": "e8d39a2e",
+    "2": "6418ae66"
+  },
+  "state_bytes": 20542,
+  "state_byte_scope": "Kernel-reported storage includes mutable fields and const cosine LUT; target map determines SRAM placement/padding",
+  "heap": {
+    "integrity": "1",
+    "free": "230788",
+    "largest": "110580",
+    "state_bytes": "20542"
+  },
+  "check_blocks": [
+    [
+      "BEGIN,FLOWCHECK",
+      "FLOW_CHECK_HASH,preset=0,frame=17,rows=8,fnv32=3db6142e",
+      "FLOW_CHECK_HASH,preset=1,frame=17,rows=8,fnv32=e8d39a2e",
+      "FLOW_CHECK_HASH,preset=2,frame=17,rows=8,fnv32=6418ae66",
+      "FLOWCHECK_RESULT,PASS,scope=hashes_require_native_comparison,state_bytes=20542",
+      "END,FLOWCHECK"
+    ],
+    [
+      "BEGIN,FLOWCHECK",
+      "FLOW_CHECK_HASH,preset=0,frame=17,rows=8,fnv32=3db6142e",
+      "FLOW_CHECK_HASH,preset=1,frame=17,rows=8,fnv32=e8d39a2e",
+      "FLOW_CHECK_HASH,preset=2,frame=17,rows=8,fnv32=6418ae66",
+      "FLOWCHECK_RESULT,PASS,scope=hashes_require_native_comparison,state_bytes=20542",
+      "END,FLOWCHECK"
+    ]
+  ]
+}

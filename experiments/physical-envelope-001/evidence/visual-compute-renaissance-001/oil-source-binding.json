@@ -1,0 +1,108 @@
+{
+  "source_commit": "92201346f578607934c5347b536fc43f7e2f2728",
+  "classification": "native-host only; physical NOT-RUN",
+  "source_sha256": {
+    "src/oil_flow.cpp": "ef789019d92c301f90ba92102b58b416e2f19641e302a13625f4e339b0bd15a9",
+    "src/oil_flow.h": "e2625838c8923c91786a84bd34e2e78140c2216345e86192adf6c378fe36f5bf",
+    "src/visual_noise.cpp": "bcf5d8241137d4a63c5880e7898be8e0cbc92fa17a5e5c9322f881550e39e739",
+    "src/visual_noise.h": "0da626f79cb3bc268422a75d4af3e859d1731e80fbaa141c5665fceb75d64774",
+    "tools/reference/oil_flow_predecessor.cpp": "59ca79c15d57970f7495169a26a3426d7ada4da08c7ca808d4fc0f0cb19352dd",
+    "tools/vcr_oil_study.cpp": "022fe35a64fd8def34ab049de6dd49670e575b0f31fc745c7a0fe8b238fca40b",
+    "tools/vcr_oil_report.py": "2144e8c7a00344ce58965fba1ed9b35d3abde25edabb074b037425743287b990"
+  },
+  "compiler_flags": "-std=c++17 -O2 -Wall -Wextra -Werror",
+  "benchmark_binary_sha256": "93d5b94eafdb873301d9455a0d43af3473a22c6a2813d2906314724287d39fd1",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "preview_tick_formula": "17 + 3 * sample",
+  "frames_per_model_preset": 48,
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "raw_timing_git_blob": "f06dbca50bf8b87dcee49cc39f5e48cfffb90ef2",
+  "oracle_git_blob": "778f07b858b5f35f4555c280efe72251dc926831",
+  "quality_git_blob": "911be6eb7e02677ea367724f256df5b7b2cd6bb8",
+  "paired_speedup": [
+    {
+      "preset": 0,
+      "variant": "reference",
+      "paired_speedup_median": 1.081765266448498,
+      "paired_speedup_p10": 0.9742637902350092,
+      "paired_speedup_p90": 1.4005801004816905
+    },
+    {
+      "preset": 0,
+      "variant": "exact",
+      "paired_speedup_median": 1.6257240439998228,
+      "paired_speedup_p10": 1.4599811791563644,
+      "paired_speedup_p90": 2.0231790925797406
+    },
+    {
+      "preset": 0,
+      "variant": "fast",
+      "paired_speedup_median": 2.750727086637313,
+      "paired_speedup_p10": 2.308006132248787,
+      "paired_speedup_p90": 3.3394382920254193
+    },
+    {
+      "preset": 0,
+      "variant": "rich",
+      "paired_speedup_median": 1.240170965843543,
+      "paired_speedup_p10": 1.0857684279907722,
+      "paired_speedup_p90": 1.5992834602190962
+    },
+    {
+      "preset": 1,
+      "variant": "reference",
+      "paired_speedup_median": 1.1023548222578905,
+      "paired_speedup_p10": 0.9475609014927109,
+      "paired_speedup_p90": 1.1767494228396167
+    },
+    {
+      "preset": 1,
+      "variant": "exact",
+      "paired_speedup_median": 1.606587502157008,
+      "paired_speedup_p10": 1.3687803328019295,
+      "paired_speedup_p90": 1.740652192270778
+    },
+    {
+      "preset": 1,
+      "variant": "fast",
+      "paired_speedup_median": 2.6587605648967285,
+      "paired_speedup_p10": 2.132033158587919,
+      "paired_speedup_p90": 2.83491353545041
+    },
+    {
+      "preset": 1,
+      "variant": "rich",
+      "paired_speedup_median": 1.2817819272391147,
+      "paired_speedup_p10": 0.914601972872257,
+      "paired_speedup_p90": 1.5187603142542196
+    },
+    {
+      "preset": 2,
+      "variant": "reference",
+      "paired_speedup_median": 1.0761772377314716,
+      "paired_speedup_p10": 0.8213634982621487,
+      "paired_speedup_p90": 1.3253268049332534
+    },
+    {
+      "preset": 2,
+      "variant": "exact",
+      "paired_speedup_median": 1.5694930855238893,
+      "paired_speedup_p10": 1.2118048200862759,
+      "paired_speedup_p90": 2.066832238451633
+    },
+    {
+      "preset": 2,
+      "variant": "fast",
+      "paired_speedup_median": 2.5764179269438356,
+      "paired_speedup_p10": 2.0254885584047004,
+      "paired_speedup_p90": 3.3093685900886087
+    },
+    {
+      "preset": 2,
+      "variant": "rich",
+      "paired_speedup_median": 1.1957054505804798,
+      "paired_speedup_p10": 0.9531606358250934,
+      "paired_speedup_p90": 1.5354240917942608
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "port": "COM28",
+  "commands": [
+    "XFER legacy",
+    "ROWS 4",
+    "PIPE 0",
+    "BENCHHQ"
+  ],
+  "firmware_sha256": "3d59cc11cb550a4f452d018133c9a82ef4b025bdd0becde8219d19368eb56300",
+  "start_unix": 1796194074.149225,
+  "completed": [
+    "XFER legacy",
+    "ROWS 4",
+    "PIPE 0",
+    "BENCHHQ"
+  ],
+  "status": "complete",
+  "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+  "provenance": "PROVENANCE,source_digest=0937e48fe7d667d605693f73137ff87b68ddb36bc99933cb61e3bb4105f6ed0b,sketch_md5=68405338050ed62a37248b50162d9f4c,build=Dec  2 2026 03:10:55",
+  "end_state": "idle",
+  "end_unix": 1796194372.463812,
+  "serial_rx_sha256": "3fa2ea160d630c56b4c5b43aefeced834d9e31afdb5932b0a4c0e0495df10ec9"
+}

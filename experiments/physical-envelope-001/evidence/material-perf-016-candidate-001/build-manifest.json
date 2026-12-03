@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "candidate": "material-perf-016-candidate-001",
+  "issue": "https://github.com/techrote/CYD-VISI0NS/issues/16",
+  "repository": "https://github.com/techrote/CYD-VISI0NS",
+  "branch": "lab/cyd-materials-perf-016",
+  "baseline_source_digest": "783627e54296c1b94fc1c1bb737f0f535532b8f17960e7b94d31d0a2f3cdbb08",
+  "baseline_images": {
+    "O3": "3b1426f4f237942cc0ad11954c21bd212fb87736032962c6961c2db821207f49 (evidence/material-vapour-no-pan-swirl-candidate-002/firmware-o3.bin on lab/cyd-materials-001)",
+    "issue_measured_O3": "29716673baaafcbce7b8b6fa3106a66c0be98a413aad4c6e3b0662f767c5cd86 (source 53e9e7bd; same 26 default effect kernels)"
+  },
+  "build_source_digest": "319cd3b41ee6b3f2121873a620f50dd18e216231ebc87206b0b11898a390c6f6",
+  "digest_inputs": [
+    "platformio.ini",
+    "src/composite_kernels.cpp",
+    "src/composite_kernels.h",
+    "src/lab_kernels.cpp",
+    "src/lab_kernels.h",
+    "src/life_bits.cpp",
+    "src/life_bits.h",
+    "src/main.cpp",
+    "src/mask_kernels.cpp",
+    "src/mask_kernels.h",
+    "src/material_caustics.cpp",
+    "src/material_caustics.h",
+    "src/material_cockpit.cpp",
+    "src/material_cockpit.h",
+    "src/material_dispatch.cpp",
+    "src/material_dispatch.h",
+    "src/material_fluids.cpp",
+    "src/material_fluids.h",
+    "src/material_holocraft.cpp",
+    "src/material_holocraft.h",
+    "src/material_nature.cpp",
+    "src/material_nature.h",
+    "src/material_noise_cache.h",
+    "src/material_prismatic.cpp",
+    "src/material_prismatic.h",
+    "src/material_signal.cpp",
+    "src/material_signal.h",
+    "src/material_thermal.cpp",
+    "src/material_thermal.h",
+    "src/material_trench.cpp",
+    "src/material_trench.h",
+    "src/material_vapour.cpp",
+    "src/material_vapour.h",
+    "src/material_wires.cpp",
+    "src/material_wires.h",
+    "src/oil_flow.cpp",
+    "src/oil_flow.h",
+    "src/oil_kernels.cpp",
+    "src/oil_kernels.h",
+    "tools/identity.py"
+  ],
+  "board_target": "classic ESP32 CYD, ESP32-D0WD-V3 rev3, no PSRAM, 320x240 ILI9341 SPI2 40MHz",
+  "expected_mission_mac": "b8:bb:11:82:b2:24",
+  "optimization": {
+    "O2": "-O2 application",
+    "O3": "-O3 project sources; framework/library release flags inherited"
+  },
+  "toolchain": {
+    "platform": "espressif32 7.1.3",
+    "framework": "Arduino ESP32 2.0.17",
+    "xtensa": "8.4.0+2021r2-patch5",
+    "LovyanGFX": "1.2.32"
+  },
+  "linker": {
+    "baseline_static_ram_bytes": 123184,
+    "candidate_static_ram_bytes": 123528,
+    "baseline_flash_bytes": {
+      "O2": 535093,
+      "O3": 560637
+    },
+    "candidate_flash_bytes": {
+      "O2": 542525,
+      "O3": 573369
+    },
+    "note": "dram0_0_seg has about 1 KB of static headroom left; nature (512 B) and thermal (768 B) byte tables are one-time heap allocations with an exact fallback"
+  },
+  "images": [
+    {
+      "file": "firmware-o2.bin",
+      "bytes": 542896,
+      "sha256": "a796005aa05181f89ce48acc98a2cb6b216b67669c4111a76695c7f6d2f46f1e",
+      "md5": "a7b9685bf3730587da89815eebdea291"
+    },
+    {
+      "file": "firmware-o3.bin",
+      "bytes": 573728,
+      "sha256": "c01609008de56fc99f1e4e5f6e3ca28207ca7fa185ef52e8b6dfe8e5d9d60579",
+      "md5": "2103c4dd845f89308e42de63d47012d5"
+    }
+  ],
+  "source_snapshot": {
+    "file": "source-snapshot.zip",
+    "bytes": 127629,
+    "sha256": "100aa55f8b1417e5881aad13d755e9647a74f56f9af24d914a03a3d65a0debc0"
+  },
+  "host_oracle": {
+    "host-proxy-interleaved.txt": "ca4a2b75b4d540b26e3bb3dcfcaf9137be14090419392a9b90693670d8df3865",
+    "oracle-hashes.csv": "1d0039a4a16410dc08311fdad7fcb367e1249a8d584de7fe17fef9926cd674f7",
+    "sweep-ticks-0-511.csv": "eeab5a7acb709fd1a58e73b9564c558aaf139cabed1d292fc8975d473172a3b1"
+  }
+}

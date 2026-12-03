@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/techrote/CYD-VISI0NS",
+  "upstream_pr": 11,
+  "upstream_head": "3079136664aaa84b2d5f665c975796fd4e1c0bc6",
+  "source_commit": "1849515e88b6590e0f4641f05ca924766c6d9864",
+  "source_digest": "d85669b61e50b9dd3f54a804fa9ff5f4e2d05078291530418f44326d48b5d5e2",
+  "builds": [
+    {
+      "environment": "cyd-oil-o2",
+      "firmware_bytes": 456400,
+      "sha256": "8f47c5fca600f8236bf7f1c59c872771f2fb86c07abc317fbf2eb92fc86fc314",
+      "md5": "1282fa1e3c5cf35571886c40195a84ed"
+    },
+    {
+      "environment": "cyd-oil-o3",
+      "firmware_bytes": 464192,
+      "sha256": "723dccc6b36bceb983beef74970de66074096606486424253baf98d67b25acf2",
+      "md5": "3b5cbf22bd808d5dadca14e33efc8ef0"
+    },
+    {
+      "environment": "cyd-lab-o2",
+      "firmware_bytes": 445520,
+      "sha256": "18a960a4d108922774747c9d66b395077fb16b9b0d95fdcd885e815e3250a9cb",
+      "md5": "96bbd000174e0fbefc811edc9dd0c723"
+    },
+    {
+      "environment": "cyd-lab-o3",
+      "firmware_bytes": 453808,
+      "sha256": "327caa7a9eb56bed551259f4978c8ed8d233e80e90493f795fd8ae4c2eb1bd97",
+      "md5": "8ceb6d771885617f96db66740143b087"
+    }
+  ],
+  "source_sha256": {
+    "platformio.ini": "2a8280b8ff5fd00f3a0059c1635cc4e6b2fbecc9b7161787154d511c1c3d95a1",
+    "src/composite_kernels.cpp": "342aea1813bab8562ce56c2f2d864b7affea7df9c2af5a7f240b921441503b78",
+    "src/composite_kernels.h": "224e95ca9abf0c69988c4de7021ffe4e83ff856d18d6cb534e1afa1a016c05ee",
+    "src/lab_kernels.cpp": "6501ff13f94fa43716ec8b0968d1713e805e7f8f38bc72a4417df98d9722c049",
+    "src/lab_kernels.h": "815c13e8d09817c7c378d95b09b2dc4767a517fe22e2e0db10f84a2d15d59b52",
+    "src/life_bits.cpp": "e057318b88c77e411371c69c7d0e5dac898d50e0b784a062acfdcf88c437bab4",
+    "src/life_bits.h": "25e1778c95049ddd696418619d3e1f6a7a23dab976000bc6dd70413d4d4ece52",
+    "src/main.cpp": "4fec81bc24e2d1b0e2c2c2181b473cab7cf270a59f8ef818334336ee49205cb1",
+    "src/mask_kernels.cpp": "804059878d048a556d6b25e146d58794df35184bcfbf1b92c417dfb3796c9388",
+    "src/mask_kernels.h": "112c196026ead82633f7d285ffc035d87037874379caca25163036c4870a6da7",
+    "src/oil_flow.cpp": "d6b1aa7c380e06c033e163aa13f909a4c9de7f5afdea8d5ac2338cc7c3c7efce",
+    "src/oil_flow.h": "c4e80df07b55ef503882bd12060d3316f4c695ce132942b984240349a0782d17",
+    "src/oil_kernels.cpp": "dee2ec425de3fca11536cdece1c28c285c96c39bdab3a98ba93bdf90054c93d3",
+    "src/oil_kernels.h": "06f87f80ce6eb8ace7686dbc8d4e70f5d74b822df623f9f4e7152c446fb9b0e2",
+    "tools/identity.py": "b0b98ebc378ef8e90dd0ce480c314c27eb83d9489e3a52cdb44c726c40004da9"
+  },
+  "sdk": "Arduino ESP32 2.0.17 / IDF v4.4.7-dirty",
+  "toolchain": "Xtensa GCC 8.4.0+2021r2-patch5",
+  "platform": "espressif32@7.1.3",
+  "library": "LovyanGFX@1.2.32",
+  "optimization": "O2; application-only O3 with O2 framework/library",
+  "status": "Built; installation is established by flash log and runtime receipts"
+}

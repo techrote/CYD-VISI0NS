@@ -1,0 +1,675 @@
+{
+  "schema": 1,
+  "candidate": "retro-pfx-special-blend-001",
+  "repository": "https://github.com/techrote/CYD-VISI0NS",
+  "branch": "lab/cyd-retro-hq32-001",
+  "base_commit": "a499899ccf2b83107a1b841c86dccaf8c8cc1e72",
+  "working_tree_source_digest": "b816d44ad7eca5fcf26b00278166acf24a77e464a9cd7ccfb4ad0daef1e4332c",
+  "source_digest": "b816d44ad7eca5fcf26b00278166acf24a77e464a9cd7ccfb4ad0daef1e4332c",
+  "embedded_firmware_source_digest": "ff769721be5a7bd2e5c350f3f1cccd66e38586874116269ab1afd4cae7dcf2d8",
+  "source_digest_inputs": [
+    "platformio.ini",
+    "src/composite_kernels.cpp",
+    "src/composite_kernels.h",
+    "src/hq16_pack.cpp",
+    "src/hq16_pack.h",
+    "src/hq30_pack.cpp",
+    "src/hq30_pack.h",
+    "src/hq32_pack.cpp",
+    "src/hq32_pack.h",
+    "src/hq_kit.h",
+    "src/hq_tables.cpp",
+    "src/lab_kernels.cpp",
+    "src/lab_kernels.h",
+    "src/life_bits.cpp",
+    "src/life_bits.h",
+    "src/main.cpp",
+    "src/mask_kernels.cpp",
+    "src/mask_kernels.h",
+    "src/material_caustics.cpp",
+    "src/material_caustics.h",
+    "src/material_cockpit.cpp",
+    "src/material_cockpit.h",
+    "src/material_dispatch.cpp",
+    "src/material_dispatch.h",
+    "src/material_fluids.cpp",
+    "src/material_fluids.h",
+    "src/material_holocraft.cpp",
+    "src/material_holocraft.h",
+    "src/material_nature.cpp",
+    "src/material_nature.h",
+    "src/material_prismatic.cpp",
+    "src/material_prismatic.h",
+    "src/material_signal.cpp",
+    "src/material_signal.h",
+    "src/material_thermal.cpp",
+    "src/material_thermal.h",
+    "src/material_trench.cpp",
+    "src/material_trench.h",
+    "src/material_vapour.cpp",
+    "src/material_vapour.h",
+    "src/material_wires.cpp",
+    "src/material_wires.h",
+    "src/oil_flow.cpp",
+    "src/oil_flow.h",
+    "src/oil_kernels.cpp",
+    "src/oil_kernels.h",
+    "src/retro18_pack.cpp",
+    "src/retro18_pack.h",
+    "src/retro24_fields.cpp",
+    "src/retro24_fields.h",
+    "src/retro24_masks.cpp",
+    "src/retro24_masks.h",
+    "src/retro26_pack.cpp",
+    "src/retro26_pack.h",
+    "src/retro30_pack.cpp",
+    "src/retro30_pack.h",
+    "src/retro32_pack.cpp",
+    "src/retro32_pack.h",
+    "src/retro_param_lab.cpp",
+    "src/retro_param_lab.h",
+    "src/retro_showcase_dispatch.cpp",
+    "src/retro_showcase_dispatch.h",
+    "src/retro_showcase_main.cpp",
+    "tools/identity.py",
+    "tools/retro_param_lab_check.cpp",
+    "tools/retro_param_sweep.py"
+  ],
+  "source_sha256": {
+    "platformio.ini": "372e935eae8138898f50fce8b4667376f8167240d937d1cb1aad5b6ccd900d33",
+    "src/composite_kernels.cpp": "342aea1813bab8562ce56c2f2d864b7affea7df9c2af5a7f240b921441503b78",
+    "src/composite_kernels.h": "224e95ca9abf0c69988c4de7021ffe4e83ff856d18d6cb534e1afa1a016c05ee",
+    "src/hq16_pack.cpp": "44303fd2068c9e9280ef2c4b6ddc6b2dceabb5507a2feb061d9fe6f357d8d7c4",
+    "src/hq16_pack.h": "4f72d9d6597495d9d2dfd80263b14a273fd4bca5a2c61ece5ac3c24d516497e3",
+    "src/hq30_pack.cpp": "cc5f5409546d97d2e097400dae18613f5c98cdeef1ad7421b1927162178ef4e9",
+    "src/hq30_pack.h": "95851bf87ccab60219f51f92fc2b831b2eb599ea2cff5857bc253aea47d81c01",
+    "src/hq32_pack.cpp": "1915d47dc97854ad7f4e46907fa493e288b4efed9c5daca188fec3e40086298b",
+    "src/hq32_pack.h": "615aac3e555bca70aec28bfda9fca4aad36fd96df3ac7039d4b8a6d24ee30768",
+    "src/hq_kit.h": "77f877cddf5b5ca9afed22bafe7b947404c6cc3af5284ba7ee15c4c9bbf22ef8",
+    "src/hq_tables.cpp": "59ae0260caeec490481f511694c3c9e72bc22ffa51c485ba34b8f4275b97038e",
+    "src/lab_kernels.cpp": "6501ff13f94fa43716ec8b0968d1713e805e7f8f38bc72a4417df98d9722c049",
+    "src/lab_kernels.h": "815c13e8d09817c7c378d95b09b2dc4767a517fe22e2e0db10f84a2d15d59b52",
+    "src/life_bits.cpp": "e057318b88c77e411371c69c7d0e5dac898d50e0b784a062acfdcf88c437bab4",
+    "src/life_bits.h": "25e1778c95049ddd696418619d3e1f6a7a23dab976000bc6dd70413d4d4ece52",
+    "src/main.cpp": "88e9c00e746f0d498fc8bc8d0bb395c14e764007bafd396e031cfd5b7e7db150",
+    "src/mask_kernels.cpp": "804059878d048a556d6b25e146d58794df35184bcfbf1b92c417dfb3796c9388",
+    "src/mask_kernels.h": "112c196026ead82633f7d285ffc035d87037874379caca25163036c4870a6da7",
+    "src/material_caustics.cpp": "3d4c0a34d112132ef1c2a977c5cdf6999848b39e2e1c1a1b586301a95353d698",
+    "src/material_caustics.h": "5e89efe2d98d0b467f19661042ddd3d1dd722fd168296a6d9c47c0f03cec53c9",
+    "src/material_cockpit.cpp": "93007bbd1dda215bc674d304e9c715176ecca32ca0ba0e1445c606f4198ef523",
+    "src/material_cockpit.h": "2db927d24aecd65362515e23a7525d60a3c86c11e682c2e69fd920e676ea8a72",
+    "src/material_dispatch.cpp": "28785e6becf2a5e918ea5ab5a882bfd83a477bdc18c25380ee281a0e80a291d8",
+    "src/material_dispatch.h": "b88b93e345ea674b6781c76455e7ed1ad27c731997bca848533acb1e969b7001",
+    "src/material_fluids.cpp": "6e55199dc251c12132890a813faa1ab6e967907f9cb2720915e0021a6d42568f",
+    "src/material_fluids.h": "829ad4bd292387e92f1246f9197d687806a469e2a4bd57d5b1244c0d503c8141",
+    "src/material_holocraft.cpp": "b0cfc69c2cd426f466e31369a72210b858534bd5377c080785009b033431ed28",
+    "src/material_holocraft.h": "17936eb5feaa6c639559ad316b53d1028ac451f54bbec45b3bfe8431bda0b1ee",
+    "src/material_nature.cpp": "666d3058e0922b43a69336dedca9a64042d1e2ea12cfbd9801a2367f67aec391",
+    "src/material_nature.h": "36b1a62f17eff4bcd4511843364caee3df724420d5ffb9a410b43e42fe180769",
+    "src/material_prismatic.cpp": "dbc043417b7938b5af055b0198e486a0a28cef5eddd26bac4fa3db6bf634ccc6",
+    "src/material_prismatic.h": "f4cb852262212b35418d6d91abd5cb0c2b6b5f1a7ef4621671ab6b3972c5dcb9",
+    "src/material_signal.cpp": "02c813c6ffdc72d5a55d1526113bf13508dec402004b389393581dea2c44db10",
+    "src/material_signal.h": "0650d45f6db5b1b534a20f0ec14a08808cae6c19ee806676e87c81ac2a729dfc",
+    "src/material_thermal.cpp": "fd3c1bbd8a0d72d8cb1730905a62405bc2867343a166ac2e39d5bb7611bd9f10",
+    "src/material_thermal.h": "1c16dc25777111195c2122edf3ae3ab6ad5e797d84cba7f454640ce087a09bf6",
+    "src/material_trench.cpp": "cb0af827c015b4dd8f73b5c7c4537e29def8d2557818fea516a96cbe49e3da6d",
+    "src/material_trench.h": "bdd72e5d4a61e49178aa6603cd8419e3cc0b6e7ce4b10a4f9f78d5e4481ebbba",
+    "src/material_vapour.cpp": "39f278fd619dc8985a518161187df172b989313d10f7fa6884e3da8c1dfc84b6",
+    "src/material_vapour.h": "0b3324fd0ac6686d5cc0a28ddb891ba34a8444b80cef7959d504293548f962a9",
+    "src/material_wires.cpp": "0fc36a98574239d02721172fab2e09ec012f7af3b853d6f18cb68565c2d9d675",
+    "src/material_wires.h": "77e275f806a642c04782a18e010f86784a16b5e6403e86750a50671a8f8df17e",
+    "src/oil_flow.cpp": "d6b1aa7c380e06c033e163aa13f909a4c9de7f5afdea8d5ac2338cc7c3c7efce",
+    "src/oil_flow.h": "c4e80df07b55ef503882bd12060d3316f4c695ce132942b984240349a0782d17",
+    "src/oil_kernels.cpp": "dee2ec425de3fca11536cdece1c28c285c96c39bdab3a98ba93bdf90054c93d3",
+    "src/oil_kernels.h": "06f87f80ce6eb8ace7686dbc8d4e70f5d74b822df623f9f4e7152c446fb9b0e2",
+    "src/retro18_pack.cpp": "c6eaee0ece72d6f41c6ce776ddfb5e4c4fd4624342420109af1c242824372e9d",
+    "src/retro18_pack.h": "4b09c2fd0236661aaf56b4924bb8432c162d52c42e75a867354b07d18172a04f",
+    "src/retro24_fields.cpp": "97996a74bae8206676e8f7ff6931f5050d5d4230d2012873fe24d964c4499fa7",
+    "src/retro24_fields.h": "dfcfe630be2351d1902b9c4ad2ef199a085dceeb253390736a39246371d23973",
+    "src/retro24_masks.cpp": "88a50fda36f33feeef13c4ad7d180390a6fc7555f5ac53de11eeeaa9060cdf7f",
+    "src/retro24_masks.h": "4db4f6a6178881e8e0f500e798f5e11f9ab4f7446c8c933283062be63dfc3a51",
+    "src/retro26_pack.cpp": "3cf7477679a5491f1f26cf2d5bdc7e2f5ea07c0051a02abe9a74c9c9633384e8",
+    "src/retro26_pack.h": "d73c5741027a1c463f180da12d4e035ec966c95185be63f2c600af0b390cfc8a",
+    "src/retro30_pack.cpp": "86dbcc51f5d123c626aad95b9d2a049e58f888c25ad6af6ef2d8e447e156df55",
+    "src/retro30_pack.h": "d18766ddbde2b99c9bd1bc24667fc99912eb522bbc85279113a9c93cbe496eb4",
+    "src/retro32_pack.cpp": "ea009c40d8f0aa79639cfb0bd9cd3317018aa1922b7264f9a1435844dc4ca17a",
+    "src/retro32_pack.h": "e2494a2949cd2ae75565d737151e585bcc8d08c9a2a6ed70f908bf2d0a8c39e2",
+    "src/retro_param_lab.cpp": "0ffcbbfefdd53e92cd4227bb899ab9397bf2c4dbbdb675713bf3c516065ca1c5",
+    "src/retro_param_lab.h": "6f48cfd1dd90970e59fd8220dd44d267999df416355f90c5a6c6436adc5916b6",
+    "src/retro_showcase_dispatch.cpp": "3f25218563c281ef80bb3360287c2d641a67716ea019e067c3b12b2412fda56a",
+    "src/retro_showcase_dispatch.h": "3162eede8f4de21e5212ec182404870d185d1a764450921c079e37a2852b0ea9",
+    "src/retro_showcase_main.cpp": "d60a62cba0a265628f4b9babd42660725c1b6b3cf7f9b11cd29176adb0bf559b",
+    "tools/identity.py": "b0b98ebc378ef8e90dd0ce480c314c27eb83d9489e3a52cdb44c726c40004da9",
+    "tools/retro_param_lab_check.cpp": "6bd4d8158242ac2055204c8415c273cddabd37f46772fb10751b7ceb7bc6bbb5",
+    "tools/retro_param_sweep.py": "5faaceb806f08ea99c2fffae248c1f35afd9bc8778672f5ab349e299ca4f1ce6"
+  },
+  "source_archive": {
+    "file": "source-inputs-v001.zip",
+    "bytes": 325332,
+    "sha256": "23a9c729f84dbddc7445d0fdc4b1fd0b2ad88f9d1597ecbb55f92e1914cfba3e",
+    "inputs": [
+      {
+        "path": "platformio.ini",
+        "bytes": 5554,
+        "sha256": "372e935eae8138898f50fce8b4667376f8167240d937d1cb1aad5b6ccd900d33"
+      },
+      {
+        "path": "src/composite_kernels.cpp",
+        "bytes": 22488,
+        "sha256": "342aea1813bab8562ce56c2f2d864b7affea7df9c2af5a7f240b921441503b78"
+      },
+      {
+        "path": "src/composite_kernels.h",
+        "bytes": 5244,
+        "sha256": "224e95ca9abf0c69988c4de7021ffe4e83ff856d18d6cb534e1afa1a016c05ee"
+      },
+      {
+        "path": "src/hq16_pack.cpp",
+        "bytes": 36274,
+        "sha256": "44303fd2068c9e9280ef2c4b6ddc6b2dceabb5507a2feb061d9fe6f357d8d7c4"
+      },
+      {
+        "path": "src/hq16_pack.h",
+        "bytes": 519,
+        "sha256": "4f72d9d6597495d9d2dfd80263b14a273fd4bca5a2c61ece5ac3c24d516497e3"
+      },
+      {
+        "path": "src/hq30_pack.cpp",
+        "bytes": 26363,
+        "sha256": "cc5f5409546d97d2e097400dae18613f5c98cdeef1ad7421b1927162178ef4e9"
+      },
+      {
+        "path": "src/hq30_pack.h",
+        "bytes": 522,
+        "sha256": "95851bf87ccab60219f51f92fc2b831b2eb599ea2cff5857bc253aea47d81c01"
+      },
+      {
+        "path": "src/hq32_pack.cpp",
+        "bytes": 26822,
+        "sha256": "1915d47dc97854ad7f4e46907fa493e288b4efed9c5daca188fec3e40086298b"
+      },
+      {
+        "path": "src/hq32_pack.h",
+        "bytes": 550,
+        "sha256": "615aac3e555bca70aec28bfda9fca4aad36fd96df3ac7039d4b8a6d24ee30768"
+      },
+      {
+        "path": "src/hq_kit.h",
+        "bytes": 7116,
+        "sha256": "77f877cddf5b5ca9afed22bafe7b947404c6cc3af5284ba7ee15c4c9bbf22ef8"
+      },
+      {
+        "path": "src/hq_tables.cpp",
+        "bytes": 451560,
+        "sha256": "59ae0260caeec490481f511694c3c9e72bc22ffa51c485ba34b8f4275b97038e"
+      },
+      {
+        "path": "src/lab_kernels.cpp",
+        "bytes": 21221,
+        "sha256": "6501ff13f94fa43716ec8b0968d1713e805e7f8f38bc72a4417df98d9722c049"
+      },
+      {
+        "path": "src/lab_kernels.h",
+        "bytes": 2578,
+        "sha256": "815c13e8d09817c7c378d95b09b2dc4767a517fe22e2e0db10f84a2d15d59b52"
+      },
+      {
+        "path": "src/life_bits.cpp",
+        "bytes": 5132,
+        "sha256": "e057318b88c77e411371c69c7d0e5dac898d50e0b784a062acfdcf88c437bab4"
+      },
+      {
+        "path": "src/life_bits.h",
+        "bytes": 677,
+        "sha256": "25e1778c95049ddd696418619d3e1f6a7a23dab976000bc6dd70413d4d4ece52"
+      },
+      {
+        "path": "src/main.cpp",
+        "bytes": 158630,
+        "sha256": "88e9c00e746f0d498fc8bc8d0bb395c14e764007bafd396e031cfd5b7e7db150"
+      },
+      {
+        "path": "src/mask_kernels.cpp",
+        "bytes": 8269,
+        "sha256": "804059878d048a556d6b25e146d58794df35184bcfbf1b92c417dfb3796c9388"
+      },
+      {
+        "path": "src/mask_kernels.h",
+        "bytes": 2292,
+        "sha256": "112c196026ead82633f7d285ffc035d87037874379caca25163036c4870a6da7"
+      },
+      {
+        "path": "src/material_caustics.cpp",
+        "bytes": 9069,
+        "sha256": "3d4c0a34d112132ef1c2a977c5cdf6999848b39e2e1c1a1b586301a95353d698"
+      },
+      {
+        "path": "src/material_caustics.h",
+        "bytes": 1041,
+        "sha256": "5e89efe2d98d0b467f19661042ddd3d1dd722fd168296a6d9c47c0f03cec53c9"
+      },
+      {
+        "path": "src/material_cockpit.cpp",
+        "bytes": 8973,
+        "sha256": "93007bbd1dda215bc674d304e9c715176ecca32ca0ba0e1445c606f4198ef523"
+      },
+      {
+        "path": "src/material_cockpit.h",
+        "bytes": 651,
+        "sha256": "2db927d24aecd65362515e23a7525d60a3c86c11e682c2e69fd920e676ea8a72"
+      },
+      {
+        "path": "src/material_dispatch.cpp",
+        "bytes": 10019,
+        "sha256": "28785e6becf2a5e918ea5ab5a882bfd83a477bdc18c25380ee281a0e80a291d8"
+      },
+      {
+        "path": "src/material_dispatch.h",
+        "bytes": 1843,
+        "sha256": "b88b93e345ea674b6781c76455e7ed1ad27c731997bca848533acb1e969b7001"
+      },
+      {
+        "path": "src/material_fluids.cpp",
+        "bytes": 11436,
+        "sha256": "6e55199dc251c12132890a813faa1ab6e967907f9cb2720915e0021a6d42568f"
+      },
+      {
+        "path": "src/material_fluids.h",
+        "bytes": 988,
+        "sha256": "829ad4bd292387e92f1246f9197d687806a469e2a4bd57d5b1244c0d503c8141"
+      },
+      {
+        "path": "src/material_holocraft.cpp",
+        "bytes": 25324,
+        "sha256": "b0cfc69c2cd426f466e31369a72210b858534bd5377c080785009b033431ed28"
+      },
+      {
+        "path": "src/material_holocraft.h",
+        "bytes": 2239,
+        "sha256": "17936eb5feaa6c639559ad316b53d1028ac451f54bbec45b3bfe8431bda0b1ee"
+      },
+      {
+        "path": "src/material_nature.cpp",
+        "bytes": 23554,
+        "sha256": "666d3058e0922b43a69336dedca9a64042d1e2ea12cfbd9801a2367f67aec391"
+      },
+      {
+        "path": "src/material_nature.h",
+        "bytes": 806,
+        "sha256": "36b1a62f17eff4bcd4511843364caee3df724420d5ffb9a410b43e42fe180769"
+      },
+      {
+        "path": "src/material_prismatic.cpp",
+        "bytes": 5837,
+        "sha256": "dbc043417b7938b5af055b0198e486a0a28cef5eddd26bac4fa3db6bf634ccc6"
+      },
+      {
+        "path": "src/material_prismatic.h",
+        "bytes": 713,
+        "sha256": "f4cb852262212b35418d6d91abd5cb0c2b6b5f1a7ef4621671ab6b3972c5dcb9"
+      },
+      {
+        "path": "src/material_signal.cpp",
+        "bytes": 22643,
+        "sha256": "02c813c6ffdc72d5a55d1526113bf13508dec402004b389393581dea2c44db10"
+      },
+      {
+        "path": "src/material_signal.h",
+        "bytes": 881,
+        "sha256": "0650d45f6db5b1b534a20f0ec14a08808cae6c19ee806676e87c81ac2a729dfc"
+      },
+      {
+        "path": "src/material_thermal.cpp",
+        "bytes": 17403,
+        "sha256": "fd3c1bbd8a0d72d8cb1730905a62405bc2867343a166ac2e39d5bb7611bd9f10"
+      },
+      {
+        "path": "src/material_thermal.h",
+        "bytes": 1253,
+        "sha256": "1c16dc25777111195c2122edf3ae3ab6ad5e797d84cba7f454640ce087a09bf6"
+      },
+      {
+        "path": "src/material_trench.cpp",
+        "bytes": 28237,
+        "sha256": "cb0af827c015b4dd8f73b5c7c4537e29def8d2557818fea516a96cbe49e3da6d"
+      },
+      {
+        "path": "src/material_trench.h",
+        "bytes": 3014,
+        "sha256": "bdd72e5d4a61e49178aa6603cd8419e3cc0b6e7ce4b10a4f9f78d5e4481ebbba"
+      },
+      {
+        "path": "src/material_vapour.cpp",
+        "bytes": 26972,
+        "sha256": "39f278fd619dc8985a518161187df172b989313d10f7fa6884e3da8c1dfc84b6"
+      },
+      {
+        "path": "src/material_vapour.h",
+        "bytes": 2038,
+        "sha256": "0b3324fd0ac6686d5cc0a28ddb891ba34a8444b80cef7959d504293548f962a9"
+      },
+      {
+        "path": "src/material_wires.cpp",
+        "bytes": 7295,
+        "sha256": "0fc36a98574239d02721172fab2e09ec012f7af3b853d6f18cb68565c2d9d675"
+      },
+      {
+        "path": "src/material_wires.h",
+        "bytes": 779,
+        "sha256": "77e275f806a642c04782a18e010f86784a16b5e6403e86750a50671a8f8df17e"
+      },
+      {
+        "path": "src/oil_flow.cpp",
+        "bytes": 5349,
+        "sha256": "d6b1aa7c380e06c033e163aa13f909a4c9de7f5afdea8d5ac2338cc7c3c7efce"
+      },
+      {
+        "path": "src/oil_flow.h",
+        "bytes": 1101,
+        "sha256": "c4e80df07b55ef503882bd12060d3316f4c695ce132942b984240349a0782d17"
+      },
+      {
+        "path": "src/oil_kernels.cpp",
+        "bytes": 2537,
+        "sha256": "dee2ec425de3fca11536cdece1c28c285c96c39bdab3a98ba93bdf90054c93d3"
+      },
+      {
+        "path": "src/oil_kernels.h",
+        "bytes": 1111,
+        "sha256": "06f87f80ce6eb8ace7686dbc8d4e70f5d74b822df623f9f4e7152c446fb9b0e2"
+      },
+      {
+        "path": "src/retro18_pack.cpp",
+        "bytes": 29281,
+        "sha256": "c6eaee0ece72d6f41c6ce776ddfb5e4c4fd4624342420109af1c242824372e9d"
+      },
+      {
+        "path": "src/retro18_pack.h",
+        "bytes": 498,
+        "sha256": "4b09c2fd0236661aaf56b4924bb8432c162d52c42e75a867354b07d18172a04f"
+      },
+      {
+        "path": "src/retro24_fields.cpp",
+        "bytes": 13876,
+        "sha256": "97996a74bae8206676e8f7ff6931f5050d5d4230d2012873fe24d964c4499fa7"
+      },
+      {
+        "path": "src/retro24_fields.h",
+        "bytes": 410,
+        "sha256": "dfcfe630be2351d1902b9c4ad2ef199a085dceeb253390736a39246371d23973"
+      },
+      {
+        "path": "src/retro24_masks.cpp",
+        "bytes": 12292,
+        "sha256": "88a50fda36f33feeef13c4ad7d180390a6fc7555f5ac53de11eeeaa9060cdf7f"
+      },
+      {
+        "path": "src/retro24_masks.h",
+        "bytes": 379,
+        "sha256": "4db4f6a6178881e8e0f500e798f5e11f9ab4f7446c8c933283062be63dfc3a51"
+      },
+      {
+        "path": "src/retro26_pack.cpp",
+        "bytes": 26153,
+        "sha256": "3cf7477679a5491f1f26cf2d5bdc7e2f5ea07c0051a02abe9a74c9c9633384e8"
+      },
+      {
+        "path": "src/retro26_pack.h",
+        "bytes": 467,
+        "sha256": "d73c5741027a1c463f180da12d4e035ec966c95185be63f2c600af0b390cfc8a"
+      },
+      {
+        "path": "src/retro30_pack.cpp",
+        "bytes": 12823,
+        "sha256": "86dbcc51f5d123c626aad95b9d2a049e58f888c25ad6af6ef2d8e447e156df55"
+      },
+      {
+        "path": "src/retro30_pack.h",
+        "bytes": 403,
+        "sha256": "d18766ddbde2b99c9bd1bc24667fc99912eb522bbc85279113a9c93cbe496eb4"
+      },
+      {
+        "path": "src/retro32_pack.cpp",
+        "bytes": 23575,
+        "sha256": "ea009c40d8f0aa79639cfb0bd9cd3317018aa1922b7264f9a1435844dc4ca17a"
+      },
+      {
+        "path": "src/retro32_pack.h",
+        "bytes": 557,
+        "sha256": "e2494a2949cd2ae75565d737151e585bcc8d08c9a2a6ed70f908bf2d0a8c39e2"
+      },
+      {
+        "path": "src/retro_param_lab.cpp",
+        "bytes": 13063,
+        "sha256": "0ffcbbfefdd53e92cd4227bb899ab9397bf2c4dbbdb675713bf3c516065ca1c5"
+      },
+      {
+        "path": "src/retro_param_lab.h",
+        "bytes": 1711,
+        "sha256": "6f48cfd1dd90970e59fd8220dd44d267999df416355f90c5a6c6436adc5916b6"
+      },
+      {
+        "path": "src/retro_showcase_dispatch.cpp",
+        "bytes": 5207,
+        "sha256": "3f25218563c281ef80bb3360287c2d641a67716ea019e067c3b12b2412fda56a"
+      },
+      {
+        "path": "src/retro_showcase_dispatch.h",
+        "bytes": 818,
+        "sha256": "3162eede8f4de21e5212ec182404870d185d1a764450921c079e37a2852b0ea9"
+      },
+      {
+        "path": "src/retro_showcase_main.cpp",
+        "bytes": 38451,
+        "sha256": "d60a62cba0a265628f4b9babd42660725c1b6b3cf7f9b11cd29176adb0bf559b"
+      },
+      {
+        "path": "tools/identity.py",
+        "bytes": 379,
+        "sha256": "b0b98ebc378ef8e90dd0ce480c314c27eb83d9489e3a52cdb44c726c40004da9"
+      },
+      {
+        "path": "tools/retro_param_lab_check.cpp",
+        "bytes": 16001,
+        "sha256": "6bd4d8158242ac2055204c8415c273cddabd37f46772fb10751b7ceb7bc6bbb5"
+      },
+      {
+        "path": "tools/retro_param_sweep.py",
+        "bytes": 44200,
+        "sha256": "5faaceb806f08ea99c2fffae248c1f35afd9bc8778672f5ab349e299ca4f1ce6"
+      }
+    ]
+  },
+  "target": {
+    "mcu": "Classic ESP32-D0WD-V3 rev3, dual-core LX6 at 240 MHz",
+    "flash_bytes": 4194304,
+    "psram_bytes": 0,
+    "display": "ILI9341 320x240 RGB565, SPI2, write 40 MHz, read 4 MHz"
+  },
+  "operating_limits": {
+    "cpu_mhz": 240,
+    "display_write_hz": 40000000
+  },
+  "optimization": "Select one of four blend modes before entering the pixel/tap loops; compile-time specialize each mode to remove per-harmonic runtime blend dispatch.",
+  "baseline_o3": {
+    "file": "firmware-o3.bin",
+    "bytes": 594800,
+    "sha256": "41712a10ce51d73f3c014cc52cbf0fabb24af102abfe68b750d396b0001613bb",
+    "md5": "e6e0a6448d335461735a252963c699c1",
+    "app_partition_occupancy_percent": 18.908
+  },
+  "comparison_reference_build_o3": {
+    "environment": "cyd-retro-pfx-o3",
+    "build_usage": {
+      "ram_used_bytes": 40936,
+      "ram_total_bytes": 327680,
+      "flash_used_bytes": 594405,
+      "flash_total_bytes": 3145728
+    }
+  },
+  "images": {
+    "O2": {
+      "environment": "cyd-retro-pfx-special-o2",
+      "file": "firmware-o2.bin",
+      "bytes": 586304,
+      "sha256": "704f7dfbf9c0b81377e347cbb0a99a04fcdc6dc0471d47190fb46233475f41a5",
+      "md5": "e8ace7098bb9ee4d3a6d8e56957be8a0"
+    },
+    "O3": {
+      "environment": "cyd-retro-pfx-special-o3",
+      "file": "firmware-o3.bin",
+      "bytes": 596640,
+      "sha256": "52994501c944adfd5f9ac0341f64657d43f844b0a660efa29f3df06caf15644e",
+      "md5": "6cf85b1ae2b8f9fe61adf98b03f7ccff"
+    }
+  },
+  "build_logs": {
+    "target_o2": {
+      "file": "build/target-o2.log",
+      "bytes": 9015,
+      "sha256": "1e0771acbf1b75ec943277df8d0509e03d80d8a38de7030728e312de743b3ea3",
+      "target_build_success": true
+    },
+    "target_o3": {
+      "file": "build/target-o3.log",
+      "bytes": 9015,
+      "sha256": "8259d70f520d0e4fcdb48f5a8651947718bb8fc883927528b9149c5c72f77d4a",
+      "target_build_success": true
+    },
+    "reference_o3": {
+      "file": "build/reference-o3.log",
+      "bytes": 8112,
+      "sha256": "e78512f1d83e60ed20c1e6f91589b7338d40b8e66af346952b1590bf0480cd33",
+      "target_build_success": true
+    },
+    "host_o2": {
+      "file": "host-o2.log",
+      "bytes": 679,
+      "sha256": "f5e942eecf4db4a403f52cb861df16a64868d315746f454787bd482ed3fc94be",
+      "passed": true,
+      "equivalence_marker": true,
+      "physical_frame_regression": true
+    },
+    "host_o3": {
+      "file": "host-o3.log",
+      "bytes": 679,
+      "sha256": "f5e942eecf4db4a403f52cb861df16a64868d315746f454787bd482ed3fc94be",
+      "passed": true,
+      "equivalence_marker": true,
+      "physical_frame_regression": true
+    },
+    "host_ubsan": {
+      "file": "host-ubsan.log",
+      "bytes": 679,
+      "sha256": "f5e942eecf4db4a403f52cb861df16a64868d315746f454787bd482ed3fc94be",
+      "passed": true,
+      "equivalence_marker": true,
+      "physical_frame_regression": true
+    }
+  },
+  "build_usage": {
+    "target_o2": {
+      "ram_used_bytes": 40936,
+      "ram_total_bytes": 327680,
+      "flash_used_bytes": 585933,
+      "flash_total_bytes": 3145728
+    },
+    "target_o3": {
+      "ram_used_bytes": 40936,
+      "ram_total_bytes": 327680,
+      "flash_used_bytes": 596273,
+      "flash_total_bytes": 3145728
+    }
+  },
+  "target_builds": "PASS",
+  "disassembly": {
+    "reference_o3_render": {
+      "file": "assembly/reference_o3_render.s",
+      "bytes": 19454,
+      "sha256": "341233d59832753cf73b20961144e90f241c5974c4749be40cd4eaf2d540e733"
+    },
+    "special_o3_render": {
+      "file": "assembly/special_o3_render.s",
+      "bytes": 50294,
+      "sha256": "3d0798325affd7d26a220e7ae1eda098f5b2767dccdbfb33315fd2b933f36e76"
+    }
+  },
+  "host_equivalence": {
+    "status": "PASS_O2_O3_UBSAN_BOUNDARY",
+    "representative_full_frame_tuples": 8,
+    "exhaustive_layer_detail_blend_tuples": 128,
+    "scale_values": [
+      64,
+      256,
+      512,
+      768,
+      1024
+    ],
+    "phase_boundary_cases": 64,
+    "physical_frame17_rgb565_hash": "5dae1f81",
+    "additional_checks": [
+      "determinism",
+      "motion",
+      "4/8/16-row tile equivalence",
+      "offset 37x9 tile equivalence",
+      "palette diversity"
+    ]
+  },
+  "physical_qualification": {
+    "status": "A_B_COMPLETE_EQUIVALENT_SPEEDUP",
+    "report": "evidence/retro-pfx-special-blend-001/physical-ab-001/summary.json",
+    "report_sha256": "11bb49044a7ea160447268fb507c48b85682efa28a4da18192baff69c451e904",
+    "all_frame_hashes_match": true,
+    "all_gram_snapshots_match": true,
+    "all_heap_checks_pass": true,
+    "all_workloads_faster": true,
+    "repeatability": {
+      "baseline": {
+        "summary": "evidence/retro-pfx-special-blend-001/physical-ab-001/baseline-repeat-1x1/summary.json",
+        "summary_sha256": "8b086b09702c7095586bacc51c4545f99814839e9c47cda98d63fe1f9bd2f57d",
+        "repetitions": 20,
+        "frames_per_repetition": 120,
+        "target_fps": 24,
+        "p95_passes": 20,
+        "interval_p95_min_us": 38503,
+        "interval_p95_max_us": 38505,
+        "frame_hashes": [
+          "650e8815"
+        ],
+        "heap_integrity_all": true,
+        "end_state": "live_pfx"
+      },
+      "candidate": {
+        "summary": "evidence/retro-pfx-special-blend-001/physical-ab-001/candidate-repeat-1x1/summary.json",
+        "summary_sha256": "cb6058f5d23ee510d3d7fcd9f058f586c24e227fc71d8f7be27542a8e4f30d33",
+        "repetitions": 20,
+        "frames_per_repetition": 120,
+        "target_fps": 24,
+        "p95_passes": 20,
+        "interval_p95_min_us": 36248,
+        "interval_p95_max_us": 36249,
+        "frame_hashes": [
+          "650e8815"
+        ],
+        "heap_integrity_all": true,
+        "end_state": "live_pfx"
+      }
+    },
+    "flash_records": {
+      "candidate": {
+        "file": "flash-candidate-001.log",
+        "bytes": 3741,
+        "sha256": "dab783defe3f8083bf6d84e32749bff464dcce9f4e3e2fecee25ac22a40255a4"
+      },
+      "baseline_restore": {
+        "file": "flash-restore-baseline-001.log",
+        "bytes": 3742,
+        "sha256": "ded81ad01372a02cafbcb7a1ada626a62befa9f9c92cf3d21601984979928bb2"
+      }
+    },
+    "board_restored_to_baseline": true
+  },
+  "flash_offset": "0x10000 application image only",
+  "packaging_tool_sha256": "66183429f185e154a0ee19b132618ffdd2a999aa264bac1773f4bb7ffebfa9fa",
+  "comparison_analyzer_sha256": "4002f2f7d5dac20861b8a5e747b881976233cfcee60f6970657ebbbe74bcaaaa"
+}

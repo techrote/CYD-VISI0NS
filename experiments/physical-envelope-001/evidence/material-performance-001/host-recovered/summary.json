@@ -1,0 +1,1006 @@
+{
+  "schema": "cyd-material-host-kernel-benchmark-v1",
+  "scope": "Linux native host only; process CPU and host wall time, no ESP32 or DMA measurement",
+  "percentile_method": "nearest rank; median uses the arithmetic mean of the middle pair",
+  "hash_reference": "B1.csv",
+  "physical_24hz_gate": "NOT_RUN",
+  "display_phase": "NOT_MEASURED",
+  "cohorts": {
+    "B1.csv": {
+      "labels": [
+        "baseline_B1"
+      ],
+      "samples": 1152,
+      "hash_mismatches": 0,
+      "scenes": {
+        "ice": {
+          "samples": 288,
+          "repeats": 4,
+          "durations_ms": {
+            "prepare_cpu": {
+              "median": 0.5138125,
+              "p95": 0.727559,
+              "p99": 0.964732,
+              "worst": 3.074702,
+              "minimum": 0.497398
+            },
+            "raster_cpu": {
+              "median": 1.48288,
+              "p95": 2.192344,
+              "p99": 3.80746,
+              "worst": 4.312409,
+              "minimum": 1.416632
+            },
+            "total_cpu": {
+              "median": 2.0175035,
+              "p95": 2.917879,
+              "p99": 4.416624,
+              "worst": 7.387111,
+              "minimum": 1.915201
+            },
+            "total_wall": {
+              "median": 2.0186345,
+              "p95": 2.919693,
+              "p99": 4.417921,
+              "worst": 7.444641,
+              "minimum": 1.915472
+            }
+          },
+          "repeat_medians_ms": {
+            "0": {
+              "prepare_cpu": 0.5937315000000001,
+              "raster_cpu": 1.6637285,
+              "total_cpu": 2.2862225,
+              "total_wall": 2.2871205
+            },
+            "1": {
+              "prepare_cpu": 0.544908,
+              "raster_cpu": 1.579213,
+              "total_cpu": 2.1323895,
+              "total_wall": 2.1376350000000004
+            },
+            "2": {
+              "prepare_cpu": 0.510813,
+              "raster_cpu": 1.4424905,
+              "total_cpu": 1.951305,
+              "total_wall": 1.9517615
+            },
+            "3": {
+              "prepare_cpu": 0.5103225,
+              "raster_cpu": 1.436917,
+              "total_cpu": 1.94748,
+              "total_wall": 1.9479655
+            }
+          }
+        },
+        "lava": {
+          "samples": 288,
+          "repeats": 4,
+          "durations_ms": {
+            "prepare_cpu": {
+              "median": 1.1209585,
+              "p95": 1.37512,
+              "p99": 1.784688,
+              "worst": 2.391428,
+              "minimum": 1.088094
+            },
+            "raster_cpu": {
+              "median": 2.4312525000000003,
+              "p95": 3.299186,
+              "p99": 4.634677,
+              "worst": 5.137513,
+              "minimum": 2.254245
+            },
+            "total_cpu": {
+              "median": 3.5775984999999997,
+              "p95": 4.610021,
+              "p99": 6.243705,
+              "worst": 7.27841,
+              "minimum": 3.350792
+            },
+            "total_wall": {
+              "median": 3.5814075,
+              "p95": 4.643944,
+              "p99": 6.244753,
+              "worst": 7.280009,
+              "minimum": 3.351199
+            }
+          },
+          "repeat_medians_ms": {
+            "0": {
+              "prepare_cpu": 1.1143485,
+              "raster_cpu": 2.3982384999999997,
+              "total_cpu": 3.550879,
+              "total_wall": 3.551379
+            },
+            "1": {
+              "prepare_cpu": 1.1547334999999999,
+              "raster_cpu": 2.4469765,
+              "total_cpu": 3.627187,
+              "total_wall": 3.6376
+            },
+            "2": {
+              "prepare_cpu": 1.1066825,
+              "raster_cpu": 2.3651845,
+              "total_cpu": 3.484706,
+              "total_wall": 3.485196
+            },
+            "3": {
+              "prepare_cpu": 1.1698215,
+              "raster_cpu": 2.5646205,
+              "total_cpu": 3.745298,
+              "total_wall": 3.766595
+            }
+          }
+        },
+        "led": {
+          "samples": 288,
+          "repeats": 4,
+          "durations_ms": {
+            "prepare_cpu": {
+              "median": 0.338522,
+              "p95": 0.417259,
+              "p99": 0.547733,
+              "worst": 0.779056,
+              "minimum": 0.333514
+            },
+            "raster_cpu": {
+              "median": 1.0399885,
+              "p95": 1.290956,
+              "p99": 1.62409,
+              "worst": 3.487776,
+              "minimum": 1.015437
+            },
+            "total_cpu": {
+              "median": 1.383859,
+              "p95": 1.656318,
+              "p99": 2.335776,
+              "worst": 3.821561,
+              "minimum": 1.349082
+            },
+            "total_wall": {
+              "median": 1.3853965000000001,
+              "p95": 1.657363,
+              "p99": 2.336824,
+              "worst": 3.822123,
+              "minimum": 1.349639
+            }
+          },
+          "repeat_medians_ms": {
+            "0": {
+              "prepare_cpu": 0.346414,
+              "raster_cpu": 1.081625,
+              "total_cpu": 1.4210435000000001,
+              "total_wall": 1.42165
+            },
+            "1": {
+              "prepare_cpu": 0.3427535,
+              "raster_cpu": 1.039237,
+              "total_cpu": 1.3955205,
+              "total_wall": 1.3959275
+            },
+            "2": {
+              "prepare_cpu": 0.3352075,
+              "raster_cpu": 1.0280405,
+              "total_cpu": 1.3729425000000002,
+              "total_wall": 1.3733689999999998
+            },
+            "3": {
+              "prepare_cpu": 0.3350675,
+              "raster_cpu": 1.041901,
+              "total_cpu": 1.3817905000000001,
+              "total_wall": 1.383008
+            }
+          }
+        },
+        "mercury": {
+          "samples": 288,
+          "repeats": 4,
+          "durations_ms": {
+            "prepare_cpu": {
+              "median": 0.5777775,
+              "p95": 0.735532,
+              "p99": 0.830262,
+              "worst": 0.883571,
+              "minimum": 0.547923
+            },
+            "raster_cpu": {
+              "median": 1.91376,
+              "p95": 2.441633,
+              "p99": 2.591145,
+              "worst": 4.726553,
+              "minimum": 1.867852
+            },
+            "total_cpu": {
+              "median": 2.4992685,
+              "p95": 3.10704,
+              "p99": 3.292516,
+              "worst": 5.325031,
+              "minimum": 2.429335
+            },
+            "total_wall": {
+              "median": 2.499819,
+              "p95": 3.1079,
+              "p99": 3.293564,
+              "worst": 5.325869,
+              "minimum": 2.429861
+            }
+          },
+          "repeat_medians_ms": {
+            "0": {
+              "prepare_cpu": 0.672823,
+              "raster_cpu": 2.2574895,
+              "total_cpu": 2.8983809999999997,
+              "total_wall": 2.9051315000000004
+            },
+            "1": {
+              "prepare_cpu": 0.576831,
+              "raster_cpu": 1.9667789999999998,
+              "total_cpu": 2.540405,
+              "total_wall": 2.5409800000000002
+            },
+            "2": {
+              "prepare_cpu": 0.5745975,
+              "raster_cpu": 1.8980715,
+              "total_cpu": 2.471066,
+              "total_wall": 2.4716625
+            },
+            "3": {
+              "prepare_cpu": 0.5780475,
+              "raster_cpu": 1.897255,
+              "total_cpu": 2.4789835,
+              "total_wall": 2.4795235
+            }
+          }
+        }
+      }
+    },
+    "C1.csv": {
+      "labels": [
+        "candidate_C1"
+      ],
+      "samples": 1152,
+      "hash_mismatches": 0,
+      "scenes": {
+        "ice": {
+          "samples": 288,
+          "repeats": 4,
+          "durations_ms": {
+            "prepare_cpu": {
+              "median": 0.514323,
+              "p95": 0.651947,
+              "p99": 0.734109,
+              "worst": 0.962098,
+              "minimum": 0.497578
+            },
+            "raster_cpu": {
+              "median": 0.5864705,
+              "p95": 0.803061,
+              "p99": 0.891412,
+              "worst": 1.539234,
+              "minimum": 0.558328
+            },
+            "total_cpu": {
+              "median": 1.107423,
+              "p95": 1.414519,
+              "p99": 1.566484,
+              "worst": 2.036993,
+              "minimum": 1.068615
+            },
+            "total_wall": {
+              "median": 1.109505,
+              "p95": 1.415186,
+              "p99": 1.56736,
+              "worst": 2.037533,
+              "minimum": 1.068955
+            }
+          },
+          "repeat_medians_ms": {
+            "0": {
+              "prepare_cpu": 0.532931,
+              "raster_cpu": 0.6324434999999999,
+              "total_cpu": 1.1963555000000001,
+              "total_wall": 1.200254
+            },
+            "1": {
+              "prepare_cpu": 0.511019,
+              "raster_cpu": 0.5764805,
+              "total_cpu": 1.0831625,
+              "total_wall": 1.0836215
+            },
+            "2": {
+              "prepare_cpu": 0.5113734999999999,
+              "raster_cpu": 0.578358,
+              "total_cpu": 1.0926915,
+              "total_wall": 1.0930305
+            },
+            "3": {
+              "prepare_cpu": 0.5216540000000001,
+              "raster_cpu": 0.6073010000000001,
+              "total_cpu": 1.1374325,
+              "total_wall": 1.1429844999999998
+            }
+          }
+        },
+        "lava": {
+          "samples": 288,
+          "repeats": 4,
+          "durations_ms": {
+            "prepare_cpu": {
+              "median": 1.1687189999999998,
+              "p95": 1.552734,
+              "p99": 3.400606,
+              "worst": 4.934442,
+              "minimum": 1.089757
+            },
+            "raster_cpu": {
+              "median": 1.3076555,
+              "p95": 1.94724,
+              "p99": 2.914273,
+              "worst": 4.038372,
+              "minimum": 1.207452
+            },
+            "total_cpu": {
+              "median": 2.478988,
+              "p95": 3.529948,
+              "p99": 5.218934,
+              "worst": 6.383212,
+              "minimum": 2.303869
+            },
+            "total_wall": {
+              "median": 2.499243,
+              "p95": 3.530724,
+              "p99": 5.220663,
+              "worst": 6.384358,
+              "minimum": 2.304175
+            }
+          },
+          "repeat_medians_ms": {
+            "0": {
+              "prepare_cpu": 1.1802964999999999,
+              "raster_cpu": 1.401585,
+              "total_cpu": 2.6255230000000003,
+              "total_wall": 2.6272845
+            },
+            "1": {
+              "prepare_cpu": 1.2853725,
+              "raster_cpu": 1.4406225,
+              "total_cpu": 2.8149515,
+              "total_wall": 2.816015
+            },
+            "2": {
+              "prepare_cpu": 1.1525699999999999,
+              "raster_cpu": 1.291431,
+              "total_cpu": 2.455954,
+              "total_wall": 2.4567655000000004
+            },
+            "3": {
+              "prepare_cpu": 1.1138374999999998,
+              "raster_cpu": 1.2410065000000001,
+              "total_cpu": 2.3496465,
+              "total_wall": 2.3546005
+            }
+          }
+        },
+        "led": {
+          "samples": 288,
+          "repeats": 4,
+          "durations_ms": {
+            "prepare_cpu": {
+              "median": 0.3455675,
+              "p95": 0.429388,
+              "p99": 0.638107,
+              "worst": 1.170157,
+              "minimum": 0.333525
+            },
+            "raster_cpu": {
+              "median": 1.0379755,
+              "p95": 1.276294,
+              "p99": 1.790617,
+              "worst": 3.17411,
+              "minimum": 1.014045
+            },
+            "total_cpu": {
+              "median": 1.3849200000000002,
+              "p95": 1.677289,
+              "p99": 2.224841,
+              "worst": 3.592561,
+              "minimum": 1.34777
+            },
+            "total_wall": {
+              "median": 1.3853719999999998,
+              "p95": 1.678304,
+              "p99": 2.227633,
+              "worst": 3.675176,
+              "minimum": 1.348046
+            }
+          },
+          "repeat_medians_ms": {
+            "0": {
+              "prepare_cpu": 0.346619,
+              "raster_cpu": 1.0367989999999998,
+              "total_cpu": 1.3855165,
+              "total_wall": 1.3857970000000002
+            },
+            "1": {
+              "prepare_cpu": 0.34568750000000004,
+              "raster_cpu": 1.0334035,
+              "total_cpu": 1.380809,
+              "total_wall": 1.381181
+            },
+            "2": {
+              "prepare_cpu": 0.346359,
+              "raster_cpu": 1.0553355,
+              "total_cpu": 1.435429,
+              "total_wall": 1.4432715
+            },
+            "3": {
+              "prepare_cpu": 0.3341905,
+              "raster_cpu": 1.0252115,
+              "total_cpu": 1.3704185,
+              "total_wall": 1.3707194999999999
+            }
+          }
+        },
+        "mercury": {
+          "samples": 288,
+          "repeats": 4,
+          "durations_ms": {
+            "prepare_cpu": {
+              "median": 0.616765,
+              "p95": 0.765696,
+              "p99": 1.265217,
+              "worst": 1.449331,
+              "minimum": 0.547021
+            },
+            "raster_cpu": {
+              "median": 1.4905865,
+              "p95": 1.815444,
+              "p99": 2.497716,
+              "worst": 4.101862,
+              "minimum": 1.344245
+            },
+            "total_cpu": {
+              "median": 2.1330799999999996,
+              "p95": 2.555622,
+              "p99": 3.09996,
+              "worst": 4.70716,
+              "minimum": 1.902383
+            },
+            "total_wall": {
+              "median": 2.1342905,
+              "p95": 2.570779,
+              "p99": 3.102351,
+              "worst": 4.708234,
+              "minimum": 1.902704
+            }
+          },
+          "repeat_medians_ms": {
+            "0": {
+              "prepare_cpu": 0.6442005,
+              "raster_cpu": 1.5297450000000001,
+              "total_cpu": 2.2086325,
+              "total_wall": 2.2096415
+            },
+            "1": {
+              "prepare_cpu": 0.576265,
+              "raster_cpu": 1.4246835,
+              "total_cpu": 2.0059215000000004,
+              "total_wall": 2.0125755
+            },
+            "2": {
+              "prepare_cpu": 0.6432145,
+              "raster_cpu": 1.4549335,
+              "total_cpu": 2.09612,
+              "total_wall": 2.0965749999999996
+            },
+            "3": {
+              "prepare_cpu": 0.6782215,
+              "raster_cpu": 1.717053,
+              "total_cpu": 2.411218,
+              "total_wall": 2.4152845000000003
+            }
+          }
+        }
+      }
+    },
+    "C2.csv": {
+      "labels": [
+        "candidate_C2"
+      ],
+      "samples": 1152,
+      "hash_mismatches": 0,
+      "scenes": {
+        "ice": {
+          "samples": 288,
+          "repeats": 4,
+          "durations_ms": {
+            "prepare_cpu": {
+              "median": 0.551704,
+              "p95": 0.739878,
+              "p99": 1.016178,
+              "worst": 1.352978,
+              "minimum": 0.497478
+            },
+            "raster_cpu": {
+              "median": 0.621853,
+              "p95": 0.890171,
+              "p99": 1.243956,
+              "worst": 1.794532,
+              "minimum": 0.558949
+            },
+            "total_cpu": {
+              "median": 1.1872015,
+              "p95": 1.620765,
+              "p99": 1.831668,
+              "worst": 2.333923,
+              "minimum": 1.068205
+            },
+            "total_wall": {
+              "median": 1.1898935,
+              "p95": 1.622451,
+              "p99": 2.335091,
+              "worst": 2.672388,
+              "minimum": 1.068524
+            }
+          },
+          "repeat_medians_ms": {
+            "0": {
+              "prepare_cpu": 0.615023,
+              "raster_cpu": 0.6770845,
+              "total_cpu": 1.3102945,
+              "total_wall": 1.3110525
+            },
+            "1": {
+              "prepare_cpu": 0.7247905,
+              "raster_cpu": 0.8730804999999999,
+              "total_cpu": 1.597275,
+              "total_wall": 1.5978949999999998
+            },
+            "2": {
+              "prepare_cpu": 0.51219,
+              "raster_cpu": 0.57952,
+              "total_cpu": 1.0994165,
+              "total_wall": 1.0997155
+            },
+            "3": {
+              "prepare_cpu": 0.5222505,
+              "raster_cpu": 0.5983430000000001,
+              "total_cpu": 1.139621,
+              "total_wall": 1.140075
+            }
+          }
+        },
+        "lava": {
+          "samples": 288,
+          "repeats": 4,
+          "durations_ms": {
+            "prepare_cpu": {
+              "median": 1.1903510000000002,
+              "p95": 1.458504,
+              "p99": 1.923654,
+              "worst": 2.22362,
+              "minimum": 1.090338
+            },
+            "raster_cpu": {
+              "median": 1.3120664999999998,
+              "p95": 1.888122,
+              "p99": 3.185106,
+              "worst": 15.538646,
+              "minimum": 1.2068
+            },
+            "total_cpu": {
+              "median": 2.516384,
+              "p95": 3.29562,
+              "p99": 4.480979,
+              "worst": 16.635875,
+              "minimum": 2.303277
+            },
+            "total_wall": {
+              "median": 2.5202795,
+              "p95": 3.30448,
+              "p99": 4.482346,
+              "worst": 16.661824,
+              "minimum": 2.303716
+            }
+          },
+          "repeat_medians_ms": {
+            "0": {
+              "prepare_cpu": 1.108004,
+              "raster_cpu": 1.2356734999999999,
+              "total_cpu": 2.393481,
+              "total_wall": 2.3939380000000003
+            },
+            "1": {
+              "prepare_cpu": 1.2080425,
+              "raster_cpu": 1.3594575,
+              "total_cpu": 2.5685415,
+              "total_wall": 2.590738
+            },
+            "2": {
+              "prepare_cpu": 1.2708910000000002,
+              "raster_cpu": 1.3847545,
+              "total_cpu": 2.715354,
+              "total_wall": 2.716488
+            },
+            "3": {
+              "prepare_cpu": 1.1645435000000002,
+              "raster_cpu": 1.295362,
+              "total_cpu": 2.4878315,
+              "total_wall": 2.4888175
+            }
+          }
+        },
+        "led": {
+          "samples": 288,
+          "repeats": 4,
+          "durations_ms": {
+            "prepare_cpu": {
+              "median": 0.3550615,
+              "p95": 0.483177,
+              "p99": 0.561233,
+              "worst": 0.659068,
+              "minimum": 0.333635
+            },
+            "raster_cpu": {
+              "median": 1.06461,
+              "p95": 1.630479,
+              "p99": 2.454041,
+              "worst": 2.753215,
+              "minimum": 1.011872
+            },
+            "total_cpu": {
+              "median": 1.4244235,
+              "p95": 2.099716,
+              "p99": 2.926993,
+              "worst": 3.087031,
+              "minimum": 1.345677
+            },
+            "total_wall": {
+              "median": 1.427158,
+              "p95": 2.105243,
+              "p99": 3.088261,
+              "worst": 3.563071,
+              "minimum": 1.346194
+            }
+          },
+          "repeat_medians_ms": {
+            "0": {
+              "prepare_cpu": 0.457208,
+              "raster_cpu": 1.5862335,
+              "total_cpu": 2.0651539999999997,
+              "total_wall": 2.065649
+            },
+            "1": {
+              "prepare_cpu": 0.345858,
+              "raster_cpu": 1.031641,
+              "total_cpu": 1.380524,
+              "total_wall": 1.3813655
+            },
+            "2": {
+              "prepare_cpu": 0.4179505,
+              "raster_cpu": 1.42531,
+              "total_cpu": 1.8440664999999998,
+              "total_wall": 1.8453995
+            },
+            "3": {
+              "prepare_cpu": 0.34585350000000004,
+              "raster_cpu": 1.035006,
+              "total_cpu": 1.375992,
+              "total_wall": 1.377465
+            }
+          }
+        },
+        "mercury": {
+          "samples": 288,
+          "repeats": 4,
+          "durations_ms": {
+            "prepare_cpu": {
+              "median": 0.5934159999999999,
+              "p95": 0.787339,
+              "p99": 0.927446,
+              "worst": 1.484082,
+              "minimum": 0.545019
+            },
+            "raster_cpu": {
+              "median": 1.482275,
+              "p95": 1.866139,
+              "p99": 3.185137,
+              "worst": 4.203653,
+              "minimum": 1.348702
+            },
+            "total_cpu": {
+              "median": 2.093622,
+              "p95": 2.598966,
+              "p99": 3.922511,
+              "worst": 4.798956,
+              "minimum": 1.90049
+            },
+            "total_wall": {
+              "median": 2.094496,
+              "p95": 2.600051,
+              "p99": 3.923532,
+              "worst": 4.799658,
+              "minimum": 1.900961
+            }
+          },
+          "repeat_medians_ms": {
+            "0": {
+              "prepare_cpu": 0.5952885,
+              "raster_cpu": 1.5056340000000001,
+              "total_cpu": 2.123496,
+              "total_wall": 2.1240705
+            },
+            "1": {
+              "prepare_cpu": 0.597987,
+              "raster_cpu": 1.4751235,
+              "total_cpu": 2.076276,
+              "total_wall": 2.0767854999999997
+            },
+            "2": {
+              "prepare_cpu": 0.5889335,
+              "raster_cpu": 1.4505075,
+              "total_cpu": 2.051885,
+              "total_wall": 2.052785
+            },
+            "3": {
+              "prepare_cpu": 0.5924594999999999,
+              "raster_cpu": 1.4971615,
+              "total_cpu": 2.12609,
+              "total_wall": 2.1267645
+            }
+          }
+        }
+      }
+    },
+    "B2.csv": {
+      "labels": [
+        "baseline_B2"
+      ],
+      "samples": 1152,
+      "hash_mismatches": 0,
+      "scenes": {
+        "ice": {
+          "samples": 288,
+          "repeats": 4,
+          "durations_ms": {
+            "prepare_cpu": {
+              "median": 0.5122599999999999,
+              "p95": 0.647311,
+              "p99": 0.774159,
+              "worst": 0.830202,
+              "minimum": 0.497458
+            },
+            "raster_cpu": {
+              "median": 1.4620245,
+              "p95": 1.741784,
+              "p99": 2.153766,
+              "worst": 2.682991,
+              "minimum": 1.419115
+            },
+            "total_cpu": {
+              "median": 1.989687,
+              "p95": 2.328465,
+              "p99": 2.654078,
+              "worst": 3.45715,
+              "minimum": 1.92036
+            },
+            "total_wall": {
+              "median": 1.995496,
+              "p95": 2.329663,
+              "p99": 2.78237,
+              "worst": 3.458466,
+              "minimum": 1.92071
+            }
+          },
+          "repeat_medians_ms": {
+            "0": {
+              "prepare_cpu": 0.5195155,
+              "raster_cpu": 1.4983935,
+              "total_cpu": 2.0425955,
+              "total_wall": 2.0433060000000003
+            },
+            "1": {
+              "prepare_cpu": 0.51198,
+              "raster_cpu": 1.4630755,
+              "total_cpu": 1.9802585000000001,
+              "total_wall": 1.9970884999999998
+            },
+            "2": {
+              "prepare_cpu": 0.5147285,
+              "raster_cpu": 1.5169655,
+              "total_cpu": 2.0542730000000002,
+              "total_wall": 2.0598355
+            },
+            "3": {
+              "prepare_cpu": 0.5103925,
+              "raster_cpu": 1.4354545,
+              "total_cpu": 1.9452414999999998,
+              "total_wall": 1.945627
+            }
+          }
+        },
+        "lava": {
+          "samples": 288,
+          "repeats": 4,
+          "durations_ms": {
+            "prepare_cpu": {
+              "median": 1.1670820000000002,
+              "p95": 1.5031,
+              "p99": 2.797982,
+              "worst": 4.63642,
+              "minimum": 1.090969
+            },
+            "raster_cpu": {
+              "median": 2.481091,
+              "p95": 3.425934,
+              "p99": 7.126795,
+              "worst": 11.237264,
+              "minimum": 2.265081
+            },
+            "total_cpu": {
+              "median": 3.6533610000000003,
+              "p95": 4.911417,
+              "p99": 11.450961,
+              "worst": 15.873684,
+              "minimum": 3.356801
+            },
+            "total_wall": {
+              "median": 3.674575,
+              "p95": 4.962233,
+              "p99": 11.452958,
+              "worst": 16.687001,
+              "minimum": 3.357127
+            }
+          },
+          "repeat_medians_ms": {
+            "0": {
+              "prepare_cpu": 1.304761,
+              "raster_cpu": 3.0602655,
+              "total_cpu": 4.3567445,
+              "total_wall": 4.3731895000000005
+            },
+            "1": {
+              "prepare_cpu": 1.184623,
+              "raster_cpu": 2.5048719999999998,
+              "total_cpu": 3.7022234999999997,
+              "total_wall": 3.7041385
+            },
+            "2": {
+              "prepare_cpu": 1.168795,
+              "raster_cpu": 2.4995089999999998,
+              "total_cpu": 3.7124984999999997,
+              "total_wall": 3.7130764999999997
+            },
+            "3": {
+              "prepare_cpu": 1.1102975000000002,
+              "raster_cpu": 2.394984,
+              "total_cpu": 3.522302,
+              "total_wall": 3.523683
+            }
+          }
+        },
+        "led": {
+          "samples": 288,
+          "repeats": 4,
+          "durations_ms": {
+            "prepare_cpu": {
+              "median": 0.346584,
+              "p95": 0.479191,
+              "p99": 0.524067,
+              "worst": 0.568163,
+              "minimum": 0.333595
+            },
+            "raster_cpu": {
+              "median": 1.0485955,
+              "p95": 1.632843,
+              "p99": 2.031204,
+              "worst": 3.331604,
+              "minimum": 1.016879
+            },
+            "total_cpu": {
+              "median": 1.3997525,
+              "p95": 2.096171,
+              "p99": 2.438038,
+              "worst": 3.704928,
+              "minimum": 1.351896
+            },
+            "total_wall": {
+              "median": 1.407414,
+              "p95": 2.112483,
+              "p99": 2.527215,
+              "worst": 4.323061,
+              "minimum": 1.352253
+            }
+          },
+          "repeat_medians_ms": {
+            "0": {
+              "prepare_cpu": 0.338217,
+              "raster_cpu": 1.039442,
+              "total_cpu": 1.3831925,
+              "total_wall": 1.3873995
+            },
+            "1": {
+              "prepare_cpu": 0.45624200000000004,
+              "raster_cpu": 1.5870045,
+              "total_cpu": 2.063772,
+              "total_wall": 2.0648074999999997
+            },
+            "2": {
+              "prepare_cpu": 0.3462745,
+              "raster_cpu": 1.0824715,
+              "total_cpu": 1.4453645,
+              "total_wall": 1.4631665
+            },
+            "3": {
+              "prepare_cpu": 0.33395549999999996,
+              "raster_cpu": 1.0250415,
+              "total_cpu": 1.369988,
+              "total_wall": 1.3703495
+            }
+          }
+        },
+        "mercury": {
+          "samples": 288,
+          "repeats": 4,
+          "durations_ms": {
+            "prepare_cpu": {
+              "median": 0.578453,
+              "p95": 0.732817,
+              "p99": 1.269785,
+              "worst": 3.840238,
+              "minimum": 0.54629
+            },
+            "raster_cpu": {
+              "median": 1.9478905000000002,
+              "p95": 2.464206,
+              "p99": 3.689204,
+              "worst": 7.172292,
+              "minimum": 1.872268
+            },
+            "total_cpu": {
+              "median": 2.54357,
+              "p95": 3.29523,
+              "p99": 4.594017,
+              "worst": 7.826393,
+              "minimum": 2.430236
+            },
+            "total_wall": {
+              "median": 2.54803,
+              "p95": 3.295998,
+              "p99": 4.596294,
+              "worst": 7.826904,
+              "minimum": 2.430742
+            }
+          },
+          "repeat_medians_ms": {
+            "0": {
+              "prepare_cpu": 0.5725045,
+              "raster_cpu": 1.975106,
+              "total_cpu": 2.5628175,
+              "total_wall": 2.5717345
+            },
+            "1": {
+              "prepare_cpu": 0.5747180000000001,
+              "raster_cpu": 1.9588714999999999,
+              "total_cpu": 2.540575,
+              "total_wall": 2.542572
+            },
+            "2": {
+              "prepare_cpu": 0.598839,
+              "raster_cpu": 1.9888105,
+              "total_cpu": 2.6259664999999996,
+              "total_wall": 2.6360089999999996
+            },
+            "3": {
+              "prepare_cpu": 0.5789839999999999,
+              "raster_cpu": 1.9044765,
+              "total_cpu": 2.484927,
+              "total_wall": 2.4853575
+            }
+          }
+        }
+      }
+    }
+  }
+}

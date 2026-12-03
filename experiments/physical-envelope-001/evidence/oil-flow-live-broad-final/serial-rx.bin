@@ -1,0 +1,24 @@
+OK,STOP,idle
+IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty
+PROVENANCE,source_digest=d85669b61e50b9dd3f54a804fa9ff5f4e2d05078291530418f44326d48b5d5e2,sketch_md5=3b5cbf22bd808d5dadca14e33efc8ef0,build=Nov 30 2026 23:07:28
+MODE,id=2,fast=1,wire=1,dual_gen=0,background_sim=0,rows=8,worker_stack_bytes=0
+MODE,id=2,fast=1,wire=1,dual_gen=0,background_sim=0,rows=16,worker_stack_bytes=0
+END,MODE
+MODE,id=2,fast=1,wire=1,dual_gen=0,background_sim=0,rows=8,worker_stack_bytes=0
+END,ROWS
+IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty
+PROVENANCE,source_digest=d85669b61e50b9dd3f54a804fa9ff5f4e2d05078291530418f44326d48b5d5e2,sketch_md5=3b5cbf22bd808d5dadca14e33efc8ef0,build=Nov 30 2026 23:07:28
+MODE,id=2,fast=1,wire=1,dual_gen=0,background_sim=0,rows=8,worker_stack_bytes=0
+BEGIN,MEMORY
+MEM_CONTEXT,cpufreq_mhz=240,display_tile_rows=16,display_tiles=2,display_tile_bytes=20480,radio=disabled,audio=disabled,network=disabled
+HEAP,default,caps=0x00001000,free=230788,largest=110580,min_free=147548,probe_bytes=65536,probe_ok=1,probe_dma=1,probe_external=0
+HEAP,internal-8bit,caps=0x00000804,free=230788,largest=110580,min_free=147548,probe_bytes=65536,probe_ok=1,probe_dma=1,probe_external=0
+HEAP,internal-dma,caps=0x00000808,free=230788,largest=110580,min_free=147548,probe_bytes=65536,probe_ok=1,probe_dma=1,probe_external=0
+HEAP,8bit,caps=0x00000004,free=230788,largest=110580,min_free=147548,probe_bytes=65536,probe_ok=1,probe_dma=1,probe_external=0
+HEAP,dma,caps=0x00000008,free=230788,largest=110580,min_free=147548,probe_bytes=65536,probe_ok=1,probe_dma=1,probe_external=0
+HEAP,32bit,caps=0x00000002,free=298444,largest=110580,min_free=215168,probe_bytes=65536,probe_ok=1,probe_dma=1,probe_external=0
+HEAP,spiram-8bit,caps=0x00000404,free=0,largest=0,min_free=0,probe_bytes=0,probe_ok=0,probe_dma=0,probe_external=0
+FRAGMENT,cap=internal-8bit,block_bytes=512,requested_blocks=64,allocated_blocks=64,freed_blocks=32,before_free=230788,before_largest=110580,fragmented_free=213892,fragmented_largest=110580,probe_bytes=8192,probe_ok=1,restored_free=230788,restored_largest=110580
+HEAP_INTEGRITY,all=1
+END,MEMORY
+OK,DEMO,oil3,preset=broad-slick

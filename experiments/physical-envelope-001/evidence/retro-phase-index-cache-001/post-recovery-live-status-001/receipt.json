@@ -1,0 +1,19 @@
+{
+  "port": "COM28",
+  "commands": [
+    "ID",
+    "PFX STATUS"
+  ],
+  "firmware_sha256": "41712a10ce51d73f3c014cc52cbf0fabb24af102abfe68b750d396b0001613bb",
+  "start_unix": 1796244986.0704691,
+  "completed": [
+    "ID",
+    "PFX STATUS"
+  ],
+  "status": "complete",
+  "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+  "provenance": "PROVENANCE,source_digest=b82aaa4007cc0d745adc0cbf7e03555136ad852cc9e7dbbb35739e78787e054a,sketch_md5=e6e0a6448d335461735a252963c699c1,build=Dec  2 2026 06:55:38",
+  "end_state": "idle",
+  "end_unix": 1796244986.6044974,
+  "serial_rx_sha256": "2b72be6423ba20e24c45716578c00a6545c6c9818abbb4931d46a9a0491cca86"
+}
