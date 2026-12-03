@@ -137,3 +137,12 @@ returns mission MAC `b8:bb:11:82:b2:24`; the approved write is the application
 image at `0x10000`. The exact O3 candidate and build/source provenance are
 [`retro-pfx-lowwork-002`](README.md). No candidate flash has occurred at the
 time of this report.
+
+After the captures above, a read-only direct serial status query caused the
+COM28 CH340 auto-reset circuit to restart the app, clearing live PFX state and
+restoring the app's default inactive tuple (3×2, product, speed 2, scale 256,
+hue 0). A subsequent esptool v5.6 `default-reset` read-only chip probe returned
+`Wrong boot mode detected (0x13)`. No image write was attempted. Thus, opening
+COM28 can restart the app but does not enter the ROM downloader; the next
+candidate install still requires holding BOOT across RESET, followed by the
+mission-MAC guard.
