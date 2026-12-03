@@ -21,6 +21,12 @@ uint32_t retroParamLabTupleHash(const RetroParamLabParams& params);
 void renderRetroParamLab(uint16_t* dst, int x, int y, int w, int h,
                          uint32_t tick, const RetroParamLabParams& params);
 
+// Exact runtime comparison candidate: fully unrolled two-term kernels for
+// 2 layers x 1 harmonic and 1 layer x 2 harmonics. Other tuples retain the
+// existing specialized (or reference) implementation. No persistent scratch.
+void renderRetroParamLabRicherOptimized(uint16_t* dst, int x, int y, int w, int h,
+                                       uint32_t tick, const RetroParamLabParams& params);
+
 #if defined(VLAB_RETRO_PFX_SPECIALIZED_BLEND)
 // Experimental path that selects the blend operator once per tile and emits
 // a compile-time-specialized wave loop without a per-term runtime switch.

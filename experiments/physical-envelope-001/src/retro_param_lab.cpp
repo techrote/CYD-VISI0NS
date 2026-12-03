@@ -271,6 +271,79 @@ void renderRetroParamLabSpecializedBlend(uint16_t* dst, int x0, int y0, int w, i
 }
 #endif
 
+// Fixed two-term workloads avoid runtime nesting and reciprocal arithmetic.
+// Shape 0 is 2x1: (u+v,2v-u) plus (3u+v+127,4v-u+191).
+// Shape 1 is 1x2: (u+v,2v-u) plus (u+2v+71,2v-2u+113).
+template <int Blend>
+static inline int blendRicherTerm(int a, int b) {
+    if constexpr (Blend == 0) return (a + b) >> 1;
+    if constexpr (Blend == 1) return (a * b) >> 12;
+    if constexpr (Blend == 2) return (absValue(a - b) >> 1) - 2048;
+    return a >= 0 ? b : -b;
+}
+
+template <int Blend, int Shape>
+static void renderRicherTwoTerms(uint16_t* dst, int x0, int y0, int w, int h,
+                                uint32_t tick, const RetroParamLabParams& input) {
+    const unsigned speed = static_cast<unsigned>(clamp(input.speed, 0, 8));
+    const int scale = clamp(input.scale_q8, 64, 1024);
+    const uint32_t phase = static_cast<uint32_t>(input.phase >> 6) + tick * speed;
+    const uint32_t phase3 = phase * 3U;
+    const int hue = 128 + input.hue;
+    const uint32_t* palette = kPalette[kPrism];
+    for (int row = 0; row < h; ++row) {
+        const int y = y0 + row;
+        const int v = ((y - 120) * scale) >> 5;
+        const uint32_t a0 = static_cast<uint32_t>(v) + phase;
+        const uint32_t b0 = static_cast<uint32_t>(2 * v) + phase3;
+        const uint32_t a1 = static_cast<uint32_t>(Shape == 0 ? v + 127 : 2 * v + 71) + phase;
+        const uint32_t b1 = static_cast<uint32_t>(Shape == 0 ? 4 * v + 191 : 2 * v + 113) + phase3;
+        const uint32_t* dither = kDither[y & 3];
+        uint16_t* out = dst + row * w;
+        int u_q5 = (x0 - 160) * scale;
+        for (int col = 0; col < w; ++col, u_q5 += scale) {
+            const int x = x0 + col;
+            const int u = u_q5 >> 5;
+            const int term0 = blendRicherTerm<Blend>(sinQ12(a0 + static_cast<uint32_t>(u)),
+                                                   sinQ12(b0 - static_cast<uint32_t>(u)));
+            const int term1 = blendRicherTerm<Blend>(
+                sinQ12(a1 + static_cast<uint32_t>(Shape == 0 ? 3 * u : u)),
+                sinQ12(b1 - static_cast<uint32_t>(Shape == 0 ? u : 2 * u)));
+            // Two terms use reciprocal 2048. Arithmetic shift is identical
+            // to the reference's ((sum*2048)>>12), including negative values.
+            const unsigned index = static_cast<unsigned>(hue + ((term0 + term1) >> 6)) & 255U;
+            out[col] = pal(palette, index, dither, x);
+        }
+    }
+}
+
+template <int Shape>
+static void selectRicherBlend(uint16_t* dst, int x, int y, int w, int h,
+                              uint32_t tick, const RetroParamLabParams& input) {
+    switch (clamp(input.blend, 0, 3)) {
+        case 0: renderRicherTwoTerms<0, Shape>(dst, x, y, w, h, tick, input); break;
+        case 1: renderRicherTwoTerms<1, Shape>(dst, x, y, w, h, tick, input); break;
+        case 2: renderRicherTwoTerms<2, Shape>(dst, x, y, w, h, tick, input); break;
+        default: renderRicherTwoTerms<3, Shape>(dst, x, y, w, h, tick, input); break;
+    }
+}
+
+void renderRetroParamLabRicherOptimized(uint16_t* dst, int x, int y, int w, int h,
+                                       uint32_t tick, const RetroParamLabParams& input) {
+    if (!dst || w <= 0 || h <= 0) return;
+    const int layers = clamp(input.layers, 1, 8);
+    const int detail = clamp(input.detail, 1, 4);
+    if (layers == 2 && detail == 1) selectRicherBlend<0>(dst, x, y, w, h, tick, input);
+    else if (layers == 1 && detail == 2) selectRicherBlend<1>(dst, x, y, w, h, tick, input);
+    else {
+#if defined(VLAB_RETRO_PFX_SPECIALIZED_BLEND)
+        renderRetroParamLabSpecializedBlend(dst, x, y, w, h, tick, input);
+#else
+        renderRetroParamLab(dst, x, y, w, h, tick, input);
+#endif
+    }
+}
+
 #if defined(VLAB_RETRO_PFX_PHASE_CACHE)
 void renderRetroParamLabCachedPhases(uint16_t* dst, int x0, int y0, int w, int h,
                                      uint32_t tick, const RetroParamLabParams& input) {

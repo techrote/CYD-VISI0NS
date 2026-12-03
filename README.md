@@ -28,6 +28,12 @@ surfaces while retaining the finished oil specimens.
 
 Develop competing rendering architectures and independent specimens before imposing a common graphics engine. Prefer compelling working visual results to infrastructure for its own sake.
 
+The independent [richer-effects comparison laboratory](experiments/physical-envelope-001/RICHER-EFFECTS-001.md)
+adds 36 native demonstrations alongside 72 preserved Claude HQ scenes, runtime
+PFX kernel comparisons, exact FLASH/SRAM polar lookup alternatives and raw
+frame-service smoothness captures. Its evidence distinguishes design targets,
+host references and physically measured results.
+
 Research directions include plasma and interference, tunnel and polar mappings, cellular fields, reaction-diffusion, particles and attractors, temporal feedback, fluid-like advection, voxel landscapes, software 3D, spectral synthesis and layered visual instruments.
 
 ## Empirical starting point

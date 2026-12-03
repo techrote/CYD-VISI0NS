@@ -14,6 +14,9 @@
 // only state is per-frame caches keyed by tick, so any tile split is exact.
 
 #include <cstdint>
+#if defined(VLAB_RICHER_EFFECTS)
+#include "richer_lut.h"
+#endif
 
 namespace vl {
 namespace hq {
@@ -90,7 +93,11 @@ inline PolarSample polarAt(int x, int y) {
     const int dy2 = 2 * y - 239;
     const int qx = (dx2 < 0 ? -dx2 : dx2) >> 1;
     const int qy = (dy2 < 0 ? -dy2 : dy2) >> 1;
+#if defined(VLAB_RICHER_EFFECTS)
+    const Polar& p = richerPolarTable()[qy][qx];
+#else
     const Polar& p = kPolar[qy][qx];
+#endif
     int a = p.angle;
     if (dx2 < 0) a = (dy2 > 0) ? 511 - a : 512 + a;
     else if (dy2 < 0) a = 1023 - a;
@@ -103,7 +110,11 @@ inline PolarSample polarAt(int x, int y) {
 template <typename F>
 inline void polarRow(int x0, int w, int y, F f) {
     const int dy2 = 2 * y - 239;
+#if defined(VLAB_RICHER_EFFECTS)
+    const Polar* row = richerPolarTable()[(dy2 < 0 ? -dy2 : dy2) >> 1];
+#else
     const Polar* row = kPolar[(dy2 < 0 ? -dy2 : dy2) >> 1];
+#endif
     const bool down = dy2 > 0;
     const int end = x0 + w;
     const int leftEnd = end < 160 ? end : 160;
