@@ -83,6 +83,19 @@ serial update sequence and response timings are retained in
 This checks live control continuity; frame-p95 results remain those in the
 separate benchmark captures above.
 
+## Palette and hue sensitivity
+
+At phase=0, speed=8, scale_q8=544, layers=1, sign-gated blend, detail=1,
+five hue values (0, 63, 126, 189, 252) each ran three 120-frame repeats and
+one tick-17 LCD GRAM capture. All 15/15 repeats pass 29 fps with heap integrity;
+the interval p95 range remains 33,975–33,976 µs. The five frame hashes and
+GRAM byte hashes are all distinct, confirming that each hue setting changes
+the native image. Within this workload, palette offset changes no measured
+frame cost at 1 µs resolution.
+
+All captures and the per-repeat results are retained in
+[`physical-hue-sweep-post-reset-001`](physical-hue-sweep-post-reset-001/README.md).
+
 ## Raw evidence and captures
 
 The post-reset baseline capture is in
@@ -102,7 +115,8 @@ python tools/validate_pfx_lowwork_followup.py
 ```
 
 It prints the verified ranges and SHA-256 values and exits nonzero on mismatch.
-The validator covers the baseline, scale sweep, and live-update capture.
+The validator covers the baseline, scale and hue sweeps, and live-update
+capture.
 
 The candidate must be flashed only after a no-reset bootloader probe on COM28
 returns mission MAC `b8:bb:11:82:b2:24`; the approved write is the application

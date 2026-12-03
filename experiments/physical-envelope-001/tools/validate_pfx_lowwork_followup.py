@@ -14,6 +14,7 @@ EVIDENCE = ROOT / "evidence" / "retro-pfx-lowwork-002"
 BASELINE_RUN = EVIDENCE / "physical-baseline-post-reset-001"
 SCALE_RUN = EVIDENCE / "physical-scale-sweep-post-reset-001"
 LIVE_RUN = EVIDENCE / "live-modulation-post-reset-001"
+HUE_RUN = EVIDENCE / "physical-hue-sweep-post-reset-001"
 FIRMWARE_SHA256 = "52994501c944adfd5f9ac0341f64657d43f844b0a660efa29f3df06caf15644e"
 BASE_PARAMETERS = {
     "phase": 0,
@@ -188,11 +189,49 @@ def validate_live_updates() -> dict:
     }
 
 
+def validate_hue_sweep() -> dict:
+    _, summary, rows = validate_capture(HUE_RUN)
+    hues = (0, 63, 126, 189, 252)
+    require(len(rows) == len(hues) * 3, "hue sweep must contain 15 measured repeats")
+    require(summary.get("target_fps") == 29, "unexpected hue sweep target")
+    groups: dict[int, list[dict]] = {}
+    for row in rows:
+        hue = int(row["hue"])
+        require(hue in hues, f"unexpected hue value: {hue}")
+        for key, expected in BASE_PARAMETERS.items():
+            expected = 544 if key == "scale_q8" else expected
+            expected = hue if key == "hue" else expected
+            require(int(row[key]) == expected, f"unexpected {key} at hue {hue}")
+        groups.setdefault(hue, []).append(row)
+    require(tuple(sorted(groups)) == hues, "hue sweep values missing or reordered")
+    require(all(len(group) == 3 for group in groups.values()), "each hue needs three repeats")
+    require(len({group[0]["frame_hash"] for group in groups.values()}) == len(hues),
+            "hue settings did not produce distinct frame hashes")
+    snapshots = [validate_snapshot(HUE_RUN, path)
+                 for path in sorted((HUE_RUN / "snapshots").glob("*.json"))]
+    require(len(snapshots) == len(hues), "hue sweep needs one GRAM snapshot per setting")
+    require([item["params"]["hue"] for item in snapshots] == list(hues),
+            "snapshot hue values do not match the sweep")
+    for item in snapshots:
+        expected = {**BASE_PARAMETERS, "scale_q8": 544, "hue": item["params"]["hue"]}
+        require(item["params"] == expected, "hue snapshot parameters differ")
+    return {
+        "hues": list(hues),
+        "runs": len(rows),
+        "interval_p95_us_min": min(int(row["interval_p95_us"]) for row in rows),
+        "interval_p95_us_max": max(int(row["interval_p95_us"]) for row in rows),
+        "frame_hashes": {str(hue): groups[hue][0]["frame_hash"] for hue in hues},
+        "gram_sha256": {str(item["params"]["hue"]): item["rgb565le_sha256"] for item in snapshots},
+        "raw_serial_sha256": summary["serial_rx_sha256"],
+    }
+
+
 def main() -> None:
     result = {
         "baseline": validate_baseline(),
         "scale_sweep": validate_scale_sweep(),
         "live_updates": validate_live_updates(),
+        "hue_sweep": validate_hue_sweep(),
         "result": "PASS",
     }
     print(json.dumps(result, indent=2))
