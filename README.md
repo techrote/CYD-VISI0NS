@@ -15,6 +15,12 @@ screenshot for every catalogued test effect, grouped by firmware family, with
 source paths and capture provenance. LCD GRAM readbacks and host renders are
 labelled separately. Scene IDs belong to their named firmware lineup.
 
+The atlas covers **1,950 effect, preset and parameter-variant entries across
+20 families**: 69 retained LCD GRAM captures and 1,881 host frames. This includes
+1,536 related artist-pack variants; the count does not mean 1,950 independent
+engines or physically qualified effects. Native frames retain their original
+pixels, while compact scaled contact sheets provide navigation.
+
 ![Six derivative scenes captured from LCD GRAM](experiments/physical-envelope-001/evidence/richer-effects-004/physical-derivatives-600-001/physical-atlas/atlas-6-lcd-gram.png)
 
 These six images are controller-memory readbacks at native 320×240. All match
