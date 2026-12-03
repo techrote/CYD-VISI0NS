@@ -23,18 +23,47 @@ qualified baseline is O3 SHA-256 `41712a10ce51d73f3c014cc52cbf0fabb24af102abfe68
   594,405 bytes.
 - Physical A/B and full raw captures:
   [`physical-ab-001/README.md`](physical-ab-001/README.md).
+- Expanded physical comparison across every blend mode at 4×2 and 8×4:
+  [`physical-ab-002/README.md`](physical-ab-002/README.md). Across those eight
+  matched cases, p95 interval reduction ranged from 6.92% to 27.85%; every
+  RGB565 hash and paired before/after GRAM snapshot matched, and every
+  heap-integrity check passed. The baseline O3 image was restored after the
+  comparison and reproduced its 4×2 product result across five recovery
+  repeats.
 - At 1×1, specialized blend speedups were 13.49% average-sum, 5.86% product,
   15.29% absolute-difference and 11.76% sign-gated. Product blend improved
-  9.11% at 4×2 and 6.92% at 8×4. Both before/after GRAM reads and all frame
-  hashes matched exactly.
+  9.11% in the earlier 4×2 product-only comparison and 6.92% in the earlier
+  8×4 product-only comparison. The all-mode matched results are in the new
+  report above.
 - Both candidate and restored-baseline 20×120-frame stability cohorts passed
   the 24 fps p95 threshold 20/20 times. Candidate interval p95 ranged
   36248–36249 µs;
   baseline ranged
   38503–38505 µs.
 - The candidate was flashed only after the COM28 MAC matched the mission board.
-  The retained baseline image was restored afterward. Final baseline renderer
-  state: `live_pfx`.
+  The retained baseline image was restored after that earlier comparison. The
+  later stream16/PIPE1 blend-mode and eight-way transport campaign is recorded
+  in [`PHYSICAL-AB-003-004-REPORT.md`](PHYSICAL-AB-003-004-REPORT.md).
+
+## Follow-up: specialized 3×1 blends and transfer schedule
+
+The follow-up uses the exact-output O3 specialized image, SHA-256
+`52994501c944adfd5f9ac0341f64657d43f844b0a660efa29f3df06caf15644e`.
+At stream16/PIPE1, all four 3×1 blend operators pass the 16 fps interval
+target. Relative to the retained O3 baseline, the interval reductions are
+14.64% average-sum, 1.12% product, 13.05% absolute-difference and 8.16%
+sign-gated. The frame hashes and native LCD GRAM bytes remain exact.
+
+Eight physical transfer/PIPE configurations then held the sign-gated 3×1
+tuple constant. Stream16/PIPE1 had the lowest candidate p95 at 54.618 ms;
+direct16/PIPE1, stream8/PIPE1 and stream4/PIPE1 were within 0.34 ms. PIPE0
+streaming was slightly slower, and legacy4/PIPE0 reached only 15.04 fps. The
+measurements support stream16/PIPE1 as the default for this workload, without
+showing a useful speed gain from smaller streamed tiles. Full matched results,
+raw evidence and the validator are linked above.
+
+The specialized O3 image is currently installed on the mission CYD at COM28
+and was left in `live_pfx` after qualification. COM16 and COM27 were not used.
 
 See `build-manifest.json` for checksums and `assembly/` for the exact target
 listings. The full binary/source provenance and flash logs are recorded in the

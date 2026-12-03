@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "classification": "Matched physical PFX O3 kernel A/B; completed-frame service intervals, not optical scanout",
+  "status": "A_B_COMPLETE_EQUIVALENT_SPEEDUP",
+  "identity": "IDENTITY,model=ESP32-D0WD-V3,revision=3,cores=2,cpu_mhz=240,flash_bytes=4194304,flash_hz=40000000,psram_api_bytes=0,psram_init=not_requested,display=ILI9341,rotation=landscape-5,spi_host=SPI2,sclk=14,mosi=13,miso=12,dc=2,cs=15,write_hz=40000000,read_hz=4000000,profile=graphics-only,opt=O3,idf=v4.4.7-dirty",
+  "baseline": {
+    "firmware_sha256": "41712a10ce51d73f3c014cc52cbf0fabb24af102abfe68b750d396b0001613bb",
+    "source_digest": "b82aaa4007cc0d745adc0cbf7e03555136ad852cc9e7dbbb35739e78787e054a",
+    "directories": [
+      "experiments\\physical-envelope-001\\evidence\\retro-pfx-special-blend-001\\physical-ab-002\\baseline-4x2-blends"
+    ]
+  },
+  "candidate": {
+    "firmware_sha256": "52994501c944adfd5f9ac0341f64657d43f844b0a660efa29f3df06caf15644e",
+    "source_digest": "ff769721be5a7bd2e5c350f3f1cccd66e38586874116269ab1afd4cae7dcf2d8",
+    "directories": [
+      "experiments\\physical-envelope-001\\evidence\\retro-pfx-special-blend-001\\physical-ab-002\\candidate-4x2-blends"
+    ]
+  },
+  "parameter_tuples": 4,
+  "all_frame_hashes_match": true,
+  "all_gram_snapshots_match": true,
+  "all_heap_checks_pass": true,
+  "all_workloads_faster": true,
+  "results": [
+    {
+      "phase": 0,
+      "speed": 8,
+      "hue": 128,
+      "scale_q8": 512,
+      "layers": 4,
+      "blend": 0,
+      "detail": 2,
+      "transport": {
+        "pipe": 1,
+        "rows": 16,
+        "transfer": "stream"
+      },
+      "baseline": {
+        "repeats": 5,
+        "interval_p95_min_us": 127808,
+        "interval_p95_max_us": 127808,
+        "render_p95_min_us": 127801,
+        "render_p95_max_us": 127802,
+        "frame_hashes": [
+          "61665cb1"
+        ],
+        "heap_integrity_all": true,
+        "heap_free_min": 236236,
+        "heap_largest_min": 110580,
+        "heap_min_free_min": 226328
+      },
+      "candidate": {
+        "repeats": 5,
+        "interval_p95_min_us": 98139,
+        "interval_p95_max_us": 98139,
+        "render_p95_min_us": 98132,
+        "render_p95_max_us": 98133,
+        "frame_hashes": [
+          "61665cb1"
+        ],
+        "heap_integrity_all": true,
+        "heap_free_min": 236236,
+        "heap_largest_min": 110580,
+        "heap_min_free_min": 226380
+      },
+      "interval_p95_delta_us": -29669,
+      "interval_p95_change_percent": -23.214,
+      "speedup_percent": 23.214,
+      "frame_hash_match": true,
+      "baseline_frame_hash": "61665cb1",
+      "candidate_frame_hash": "61665cb1",
+      "snapshots": {
+        "17": {
+          "match": true,
+          "baseline_captures": 2,
+          "candidate_captures": 2
+        }
+      }
+    },
+    {
+      "phase": 0,
+      "speed": 8,
+      "hue": 128,
+      "scale_q8": 512,
+      "layers": 4,
+      "blend": 1,
+      "detail": 2,
+      "transport": {
+        "pipe": 1,
+        "rows": 16,
+        "transfer": "stream"
+      },
+      "baseline": {
+        "repeats": 5,
+        "interval_p95_min_us": 109755,
+        "interval_p95_max_us": 109755,
+        "render_p95_min_us": 109748,
+        "render_p95_max_us": 109749,
+        "frame_hashes": [
+          "d047bd56"
+        ],
+        "heap_integrity_all": true,
+        "heap_free_min": 236236,
+        "heap_largest_min": 110580,
+        "heap_min_free_min": 226328
+      },
+      "candidate": {
+        "repeats": 5,
+        "interval_p95_min_us": 99752,
+        "interval_p95_max_us": 99755,
+        "render_p95_min_us": 99745,
+        "render_p95_max_us": 99746,
+        "frame_hashes": [
+          "d047bd56"
+        ],
+        "heap_integrity_all": true,
+        "heap_free_min": 236236,
+        "heap_largest_min": 110580,
+        "heap_min_free_min": 226380
+      },
+      "interval_p95_delta_us": -10000,
+      "interval_p95_change_percent": -9.111,
+      "speedup_percent": 9.111,
+      "frame_hash_match": true,
+      "baseline_frame_hash": "d047bd56",
+      "candidate_frame_hash": "d047bd56",
+      "snapshots": {
+        "17": {
+          "match": true,
+          "baseline_captures": 2,
+          "candidate_captures": 2
+        }
+      }
+    },
+    {
+      "phase": 0,
+      "speed": 8,
+      "hue": 128,
+      "scale_q8": 512,
+      "layers": 4,
+      "blend": 2,
+      "detail": 2,
+      "transport": {
+        "pipe": 1,
+        "rows": 16,
+        "transfer": "stream"
+      },
+      "baseline": {
+        "repeats": 5,
+        "interval_p95_min_us": 123937,
+        "interval_p95_max_us": 123938,
+        "render_p95_min_us": 123931,
+        "render_p95_max_us": 123931,
+        "frame_hashes": [
+          "24b1d556"
+        ],
+        "heap_integrity_all": true,
+        "heap_free_min": 236236,
+        "heap_largest_min": 110580,
+        "heap_min_free_min": 226328
+      },
+      "candidate": {
+        "repeats": 5,
+        "interval_p95_min_us": 104266,
+        "interval_p95_max_us": 104267,
+        "render_p95_min_us": 104260,
+        "render_p95_max_us": 104261,
+        "frame_hashes": [
+          "24b1d556"
+        ],
+        "heap_integrity_all": true,
+        "heap_free_min": 236236,
+        "heap_largest_min": 110580,
+        "heap_min_free_min": 226380
+      },
+      "interval_p95_delta_us": -19671,
+      "interval_p95_change_percent": -15.872,
+      "speedup_percent": 15.872,
+      "frame_hash_match": true,
+      "baseline_frame_hash": "24b1d556",
+      "candidate_frame_hash": "24b1d556",
+      "snapshots": {
+        "17": {
+          "match": true,
+          "baseline_captures": 2,
+          "candidate_captures": 2
+        }
+      }
+    },
+    {
+      "phase": 0,
+      "speed": 8,
+      "hue": 128,
+      "scale_q8": 512,
+      "layers": 4,
+      "blend": 3,
+      "detail": 2,
+      "transport": {
+        "pipe": 1,
+        "rows": 16,
+        "transfer": "stream"
+      },
+      "baseline": {
+        "repeats": 5,
+        "interval_p95_min_us": 109755,
+        "interval_p95_max_us": 109755,
+        "render_p95_min_us": 109748,
+        "render_p95_max_us": 109749,
+        "frame_hashes": [
+          "54616bef"
+        ],
+        "heap_integrity_all": true,
+        "heap_free_min": 236236,
+        "heap_largest_min": 110580,
+        "heap_min_free_min": 226328
+      },
+      "candidate": {
+        "repeats": 5,
+        "interval_p95_min_us": 97171,
+        "interval_p95_max_us": 97171,
+        "render_p95_min_us": 97164,
+        "render_p95_max_us": 97165,
+        "frame_hashes": [
+          "54616bef"
+        ],
+        "heap_integrity_all": true,
+        "heap_free_min": 236236,
+        "heap_largest_min": 110580,
+        "heap_min_free_min": 226380
+      },
+      "interval_p95_delta_us": -12584,
+      "interval_p95_change_percent": -11.466,
+      "speedup_percent": 11.466,
+      "frame_hash_match": true,
+      "baseline_frame_hash": "54616bef",
+      "candidate_frame_hash": "54616bef",
+      "snapshots": {
+        "17": {
+          "match": true,
+          "baseline_captures": 2,
+          "candidate_captures": 2
+        }
+      }
+    }
+  ]
+}
