@@ -1,0 +1,6165 @@
+{
+  "schema": 1,
+  "classification": "Host-only BLOCK2 quality and speed proxy; physical target NOT RUN",
+  "specification": "Each output pixel (x,y) repeats the full-quality pixel at (2*floor(x/2),2*floor(y/2)); fields and ticks unchanged",
+  "quality_default": "full",
+  "supported_effects": [
+    "ice",
+    "mercury",
+    "lava"
+  ],
+  "wire_bytes_per_frame": 153600,
+  "display_timing": "No display/API/DMA/optical measurement in this host benchmark",
+  "timing_scope": {
+    "wall_us": "steady-clock elapsed time on host, including scheduling noise",
+    "process_cpu_us": "std::clock process CPU time for the single-thread benchmark"
+  },
+  "gif_scope": "24 deterministic ticks 17+12*n; 120ms preview duration is illustrative, not a measured cadence",
+  "frames": [
+    {
+      "effect": "ice",
+      "tick": 17,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "e0a583293a950ac3649aa10f020b955edaa3799c9253fff7c25ef053187e4b1b",
+      "block2_sha256": "9a78e50c71b4333db5745d136772a27a1ae04c83678cd652ebc992cd2a902ea3",
+      "different_pixels": 37038,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2006380208333334,
+        4.553463541666667,
+        1.9648828125
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        27,
+        42,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 29,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "8af84103ef7cca1a342d738b04fb108048a3d8e9dd67520386cc9e2f6fc83445",
+      "block2_sha256": "21c29a2be9052c09d0f30eb403bcf1a975833bada171457848e09874444690a5",
+      "different_pixels": 37152,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2083072916666666,
+        4.562526041666667,
+        1.9658984375
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        27,
+        42,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 41,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "e8cb7d4302781b0844f8017a66cf520cb0d008a1b4e216320b50d051088cad17",
+      "block2_sha256": "b266ec7259b651e1bb69291fb37939e103cf291cf56c252883e61bec63992776",
+      "different_pixels": 37109,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2122265625,
+        4.566770833333333,
+        1.9669010416666666
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        27,
+        42,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 53,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "749c9b4bebc820b39591458064f302f44c20e18d8082f5afe2954b1fc6d3718c",
+      "block2_sha256": "a6e5e004fe5441286add7284e3bbeb9c77e236c8d5c0a562d9037f36c23a8072",
+      "different_pixels": 36824,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2072135416666667,
+        4.560221354166667,
+        1.9651822916666666
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        27,
+        42,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 65,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "72628255b4bb62bc65dfddd6dfad2a7feffc78bf0e298c795c695be7faaae8dd",
+      "block2_sha256": "2db609bd079f35b087c4d2a48aaef25017b34f56b05efc712ebba48a55e9ae36",
+      "different_pixels": 37341,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2013411458333334,
+        4.553763020833333,
+        1.9641536458333333
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        26,
+        42,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 77,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "c7f0b8341a4225ba5c2b357d2cb935eedb15ee2beec257768411be54b71ad8c5",
+      "block2_sha256": "07e7e2182b88ad937ee50cc342d7116601b36bd379bbffdd15964162f8a891a2",
+      "different_pixels": 37173,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2081510416666668,
+        4.555794270833333,
+        1.9623697916666667
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        26,
+        43,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 89,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "fa95e2fc9518aafc3281d045c1fa28d9fb03daf1a686b6d71f6c845f96c0d5c4",
+      "block2_sha256": "29bd54d133f0e2465b53ca1fc58b021271404aebcd7abff50690659c61b05779",
+      "different_pixels": 36937,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2092317708333333,
+        4.5655729166666665,
+        1.9614583333333333
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        27,
+        41,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 101,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "da076c99ada93eb34ff75a9cca6f13f441a9663efb86b7562739ed046276d9aa",
+      "block2_sha256": "4a963292e231c5243e1a928093032a592db1dc515328f23257ebeadae1265425",
+      "different_pixels": 37182,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.1989453125,
+        4.5541015625,
+        1.9618489583333334
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        27,
+        41,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 113,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "43d58cdb73bc8c81d4df0a2097a9457a35683a38fc5293db34e2ae861f73931d",
+      "block2_sha256": "02a385f7939314838761c17189e1b28cb0b562a977550802035aea3731b6f12e",
+      "different_pixels": 37178,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2128515625,
+        4.556966145833333,
+        1.9640755208333334
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        27,
+        42,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 125,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "55f3537488dd5fb5120a0fd603b324e17c3b85a048400ba2f40099ff8ae572e9",
+      "block2_sha256": "2063fd9049409e36f7ea1bc3823b343aadfad60687d37a7be2affaaf93e2df05",
+      "different_pixels": 37198,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2113802083333334,
+        4.556510416666667,
+        1.9593098958333333
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        26,
+        42,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 137,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "59604eb902236b99fca2e8911616b59f4365e0b0947bfbd43c2c1b8edf01ea5e",
+      "block2_sha256": "c502ad89288047bae9b0350e124575bf6568644ec89c4b501f901b574e7fdff9",
+      "different_pixels": 36966,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2021744791666666,
+        4.5573958333333335,
+        1.965390625
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        28,
+        43,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 149,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "3fb79107891ca7d250107b5e80adaf210c4eabf37ee82619f58a314e775e9410",
+      "block2_sha256": "1594ad2deb84715aa2972dfef67240e1d84c1e3d8f061848d7504a4825199ef0",
+      "different_pixels": 37172,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2045442708333334,
+        4.556276041666667,
+        1.9608333333333334
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        25,
+        42,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 161,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "461a7b1f0692fe9739e10f8ebe4a63579b01eb9d32a890f57d624b0d00c0b073",
+      "block2_sha256": "155663e28158ccf18ef61ddd7fc4d5909988524817924620316c7d29d3fdf6d1",
+      "different_pixels": 37048,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2094270833333334,
+        4.565325520833333,
+        1.9626822916666666
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        27,
+        42,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 173,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "5a040791a01edca89ae4634594274b07ba07596c077bf90517a0a87ac0a29c3c",
+      "block2_sha256": "cda47b884d7edfca1672d535ce7fb0e3e3f26125fecb76e04baebb61842117e0",
+      "different_pixels": 37158,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.204453125,
+        4.55890625,
+        1.9644791666666668
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        27,
+        43,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 185,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "4d18485979e6b672b9bbabb78a9f4f40bc731ce4d7e31efd93a834014624d6a8",
+      "block2_sha256": "7ec5fdd1e60c318ef78f1704c6bfa7bd89fa89e83f9c5c7baa937d8671018f3f",
+      "different_pixels": 37066,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2092057291666667,
+        4.56640625,
+        1.9642317708333332
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        27,
+        42,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 197,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "3bbcdb0b9e6892b0671e517639580424e2bd7c144199332dacc8158f950bde36",
+      "block2_sha256": "f0d469e78e3fdc36427dd935187bfe45950fc70150f42c1debe1f34b1c094fdd",
+      "different_pixels": 37027,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2053776041666666,
+        4.5509635416666665,
+        1.9601041666666668
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        26,
+        42,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 209,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "16bf15298d34baea20605cfbd91b79bce30f3100e1a1b1262590a661912615d3",
+      "block2_sha256": "a83090d456e3db7f6316222cb8d8a938a8fd17551bb159cda54bb76540ce7434",
+      "different_pixels": 36929,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2206901041666667,
+        4.570416666666667,
+        1.9691276041666668
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        27,
+        41,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 221,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "ce3e260342bc45a9e1dd9b2ab7d3d82252d60826958d1c80aca9f0525d8dd7ef",
+      "block2_sha256": "b3286d699ad8c738a4ee9187c44ab1d752b13fc23decc6c46accf5c9a82c1a4b",
+      "different_pixels": 37227,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.20421875,
+        4.5526171875,
+        1.9639322916666666
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        28,
+        42,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 233,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "02b05da7d619a38da418ce883ed7d6058be2bd792df4f4d5cf3d4f23124b35bf",
+      "block2_sha256": "a3639a13c792ee6d8208a7f9d896f89e0dde6734ed261827f60bd52f759eb4d2",
+      "different_pixels": 36949,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2212630208333333,
+        4.573046875,
+        1.9686458333333334
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        27,
+        42,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 245,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "dc73f999025fba3ccff85c656fbe8f18268c98fca876853f9e1cfe7445a68aba",
+      "block2_sha256": "2c6153e368eda7f069a5f9e6c9873180e612735b77476890b5094e1b829cb74d",
+      "different_pixels": 37038,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2062890625,
+        4.549192708333333,
+        1.9598567708333334
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        28,
+        42,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 257,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "2f078f19511d54cbcd95b7d5789292d3555ac55745b7cec52e1a5696d09750ec",
+      "block2_sha256": "e94350079191ea2736a8f16cefd3da0057219c335f8f017600121efeaa7f0755",
+      "different_pixels": 36971,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2190625,
+        4.573111979166667,
+        1.9663671875
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        27,
+        42,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 269,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "721815c0d88fec141d37c41172e3ec745e1f9e1d332796ed5d2f0c38a7042af5",
+      "block2_sha256": "3168b24dd32c81a1b88718dc2bae8267ac85404e1b3c40048d8992476b1b430b",
+      "different_pixels": 36892,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.1912630208333332,
+        4.539791666666667,
+        1.9616927083333333
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        24,
+        42,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 281,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "4c13aebfed5475edb17ba5f669baca3c7c9d62ea0826f55240d86f3591649729",
+      "block2_sha256": "6c0dfcda13b406b6dc6c4e25b480dbb71cc395a5f45a921ab2958e0206c56263",
+      "different_pixels": 37161,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.2050520833333334,
+        4.556432291666667,
+        1.9608723958333334
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        25,
+        42,
+        15
+      ]
+    },
+    {
+      "effect": "ice",
+      "tick": 293,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "3cb5d981239e8c2601db8fd32a8a4c256f4ada7727d1adb05ac77b5b69f64c48",
+      "block2_sha256": "305e42ec35b07cc7eaf0c993c5e0ebdbd5358a1c8439c3859829d286add436f5",
+      "different_pixels": 37119,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.1978776041666668,
+        4.544869791666667,
+        1.9553515625
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        27,
+        42,
+        15
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 17,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "64c04a9f06b709aac98261f6912fff0bc2ae00f94136a6769262c117297e716e",
+      "block2_sha256": "ca1f8b96abfc37d87f68c10c491569b9878ab39e66dd37dd0f3231b035d8ecf6",
+      "different_pixels": 50726,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.6370833333333334,
+        7.476302083333334,
+        3.6860416666666667
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        60,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 29,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "e832efb1dab0bba1fff68350d42baac6cac93a854290ff38e1015645ad789749",
+      "block2_sha256": "471c87cb67e975cd97ee5746564b3d0e30bb264bd411468da0d7c6dceda06d00",
+      "different_pixels": 50658,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.666484375,
+        7.5396484375,
+        3.7164322916666666
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        61,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 41,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "5bf27b2635a3956ad7135f40ede92db6e2ca8c531d50a86fb49d05cb76708a21",
+      "block2_sha256": "7a342dc35988407fabc9a2d1ff058912f0d6f8f29a197b29fd84557a5dcd4050",
+      "different_pixels": 50679,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.6586979166666667,
+        7.520143229166667,
+        3.7036458333333333
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        29,
+        60,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 53,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "c3a06ba91b1ef3ac9664bfb9c334c2ce3c18c36cc33ae22a9e059d65c0cf4c06",
+      "block2_sha256": "562823d022825d28ee1b83062662accee8b04b5d9368aeddb9168647e1c4d658",
+      "different_pixels": 50864,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.693997395833333,
+        7.5939713541666665,
+        3.7384244791666665
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        60,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 65,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "96dfd9d32218bc7d1a49d85dce52b0716b78aa348c207de5be04b25864f6ae4c",
+      "block2_sha256": "055ed3953cca90c2727633bf01d42648863fadd54fbd88010b1a6ea52c426256",
+      "different_pixels": 50573,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.6605729166666667,
+        7.521549479166667,
+        3.703333333333333
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        61,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 77,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "813bd4c0f41844f4271aa53b8e21efe3f801d417a0471b8b10f9b45081332a03",
+      "block2_sha256": "1cc9ad2391182a316612a93bc6a4dd7bdb86164a73ad56c7ea823f119695bbe3",
+      "different_pixels": 50613,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.6597916666666666,
+        7.5214453125,
+        3.7070052083333334
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        60,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 89,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "bf8ee17358d8ccfc5541d64509a8b2e580cc0c19d9bcd56e600383c049dbc618",
+      "block2_sha256": "c2cf0f206fa65aa26a3ca35ecd6ed8c5d9990d0e05ac05cfba5eb59b211df380",
+      "different_pixels": 50540,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.650182291666667,
+        7.502942708333333,
+        3.693125
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        60,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 101,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "9fe202e2684431667f701e4f4ded7df4aa26f5233a866eb4b9492dd3530f4de9",
+      "block2_sha256": "72ed92efd7b15a64b1db56b308cf712ddca1f3a581488d9df768c7e3b7ae8216",
+      "different_pixels": 50608,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.6293359375,
+        7.458385416666666,
+        3.672578125
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        60,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 113,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "6bbc39612d034325a6260d2c235718df570bc37e0172cd1497978b5d6c7efdf1",
+      "block2_sha256": "044c66ed0091f397497e50625f4bb643e934e797d0c3374167d3a77b3c41fb09",
+      "different_pixels": 50345,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.6084505208333333,
+        7.420182291666666,
+        3.6548828125
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        61,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 125,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "bde4d52aaca5038590fc5eb86a18bfdc6cba339707a021a543fab7f3982a3449",
+      "block2_sha256": "df179980592a513b8e2cc46eec0c2c140c2188ad4fd1115fa4f2d41cde2fcf27",
+      "different_pixels": 50395,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.6146744791666667,
+        7.431927083333333,
+        3.6609895833333335
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        60,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 137,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "9b0004eea6784f6f9662990399841dcc9350100f4b878d7272f912ded01b8a03",
+      "block2_sha256": "58edf51f63cb6d9d4c13cd2d714be269c1633b0412b5b41b5ec4a1e63f18e38b",
+      "different_pixels": 50640,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.6070052083333333,
+        7.416588541666667,
+        3.6542578125
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        60,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 149,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "075470920eaf095f3f2d713a0cb8b5b8eedbd7b9c8a2607aa8dfcc7cc3505ac6",
+      "block2_sha256": "a74440e9e48a592417e51d7f3dfbeeaeb4842dbc16c79b55b297c43edd4ba1da",
+      "different_pixels": 50672,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.6336848958333334,
+        7.4718619791666665,
+        3.6783463541666666
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        61,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 161,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "71ffd034a925a8797cc1399bd6cead4fc00a33ce61c974f0a4f60d7c5604b6ae",
+      "block2_sha256": "597dfacc89a8d42323f49c8d1e31512fd44c4fb7f25134bc09e2d30625511fc8",
+      "different_pixels": 50427,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.5987239583333333,
+        7.3985546875,
+        3.640833333333333
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        60,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 173,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "511a01d0619a1258053ab67462e6f17085f6dabc3a5bc900beafb00ce2fa8729",
+      "block2_sha256": "695b6af4ca12783d15ecd038be533721765d874ade73fe1441c36c3ef404ee2b",
+      "different_pixels": 50524,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.5773307291666665,
+        7.3611328125,
+        3.6255989583333332
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        60,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 185,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "f7a8508794e28b108156c86a74fa2bd9831815cd7bd03f2c8eed35adfd1d69e8",
+      "block2_sha256": "a40d12428929a06495c867fad9975e97327d0ed92b062cfd49068a507a666abc",
+      "different_pixels": 50770,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.6279036458333334,
+        7.455052083333333,
+        3.6695703125
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        61,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 197,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "5b9ee2b0559f19d00ea59f0202d6545946fdbaca1011d3e389b3710e57c54bc3",
+      "block2_sha256": "d86c877795a7eb5f4f93933ed1413e79ee4e160f26b7dbc70be9f0f7cc25147c",
+      "different_pixels": 50818,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.668125,
+        7.538567708333333,
+        3.7073828125
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        60,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 209,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "2bc7001e097db5efdb10a870a720db57cf869d9646e5837e18af6ec27bb486f8",
+      "block2_sha256": "d6269f5f9ec1dc9d052c81ebede39d73c4241b528e2a02a49b7d5e79892ba908",
+      "different_pixels": 50997,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.6713411458333334,
+        7.547838541666667,
+        3.7122265625
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        59,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 221,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "1efd18e367120f88c2d6b25a7a7690a373f10245f04106eec5ae05cbe653f699",
+      "block2_sha256": "e147fa3260587818e727b81a3294b3fd66ec3922b8d69943d7fe2e237b3aaa07",
+      "different_pixels": 50804,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.6576692708333334,
+        7.5158984375,
+        3.6970442708333335
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        31,
+        61,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 233,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "1d02851c2a1cbb3eb198edbed568e6a03ea6b7e77b42dc16c903284196d8bd6a",
+      "block2_sha256": "62a630353ead3a85f445267176a20a97d1d05429cca9948930ca7575bd77c2f3",
+      "different_pixels": 50868,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.6565625,
+        7.5175390625,
+        3.6969791666666665
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        60,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 245,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "dcc4c3722b8b8dc5f5e409225ffe22b58f21f32fc36f7dffb1b254ad40e278cb",
+      "block2_sha256": "8f7b944af1391277afadd076253a8bd333a237a409430ce17c349cf4ea7fe841",
+      "different_pixels": 50904,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.6839583333333334,
+        7.5730598958333335,
+        3.7219921875
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        61,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 257,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "d8408324a6a2c6bbf976eeb4a38785cc8e34b62c7968da3c918a6c5205292e34",
+      "block2_sha256": "2c6e4ff8bd27f3a2ef527adcbc13be4a82fa38213025bc8ef362b2c429b8bcdd",
+      "different_pixels": 50920,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.6686197916666665,
+        7.541171875,
+        3.7047265625
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        31,
+        61,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 269,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "046ffa747cfc9471a1b55dc5d3384f7141ce06da42c727616f9f136d766523e2",
+      "block2_sha256": "bbee0318033db66ae4265b6b27b62b48fd1ce240a98e2bdf22ffea78b736b6bd",
+      "different_pixels": 51016,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.7154166666666666,
+        7.6376171875,
+        3.7565104166666665
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        60,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 281,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "af2e9b282a9cf519e9c3712af50ab43107cd4af079ec92b1a271f33154e6d3fd",
+      "block2_sha256": "435cb1d1ea2d726bb0e6a5aa4359a0efb505fc60fefc660b99314c34d3489cd2",
+      "different_pixels": 50906,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.6675651041666666,
+        7.540963541666667,
+        3.7066666666666666
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        31,
+        61,
+        28
+      ]
+    },
+    {
+      "effect": "mercury",
+      "tick": 293,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "1a3815d3414d57e647602ffea526c429b8f68a0e34d7829c7cca587cb2f2506a",
+      "block2_sha256": "efc751270e61f64786dac228dba2d4ce08e42cd1c46963d0bed51eee747df323",
+      "different_pixels": 50995,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        3.7372265625,
+        7.6775911458333335,
+        3.7747265625
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        60,
+        28
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 17,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "e284c4e26141b20c4aec3a085b9ba527390fb71c5782d0baf9ea6d779deeb195",
+      "block2_sha256": "d080c8140536e2dddb68925f43be794dadd994ead295649ff256e91c24511d6f",
+      "different_pixels": 36651,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.6296744791666666,
+        2.3294791666666668,
+        0.38229166666666664
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        47,
+        10
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 29,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "c8e17978c51967ed850046cb0993af32e7825b6e9574d776cf140993ac954602",
+      "block2_sha256": "d2d3ca860217762d47461a479211942520429323a1f48613a380f7b7bcd1e6d3",
+      "different_pixels": 36592,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.6107421875,
+        2.3262369791666666,
+        0.385078125
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        51,
+        11
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 41,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "e3edf6c3e4181583f09dad987a73a88c161d0424d50e22648d405632c95b0038",
+      "block2_sha256": "3ded6e585ce7ad062865fb2bfed63fd631447df1eda87d6a52af6e3037c7205c",
+      "different_pixels": 36062,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.5964583333333333,
+        2.286640625,
+        0.38299479166666667
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        51,
+        11
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 53,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "53548353ad4dbcbc0aef18e1012b16e85399f55ec306f4ae12b7e94cd5db4430",
+      "block2_sha256": "9a116238b2eee9dae7d3dc6e4a5cb68056fe11dffa0f6d30a73c1494da742774",
+      "different_pixels": 35771,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.580703125,
+        2.2491145833333333,
+        0.36895833333333333
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        57,
+        17
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 65,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "e2d52885f274ead7ba18f085d8ed9d5468b420c704f2f4503f258f2aa5929574",
+      "block2_sha256": "65e9492a67d6fdd043b2ff1dee710207777cf765eb370637ed018fc282a71698",
+      "different_pixels": 35686,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.5655208333333333,
+        2.200872395833333,
+        0.3578645833333333
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        58,
+        17
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 77,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "7d9f060bef1220559a91e7bdc5f485033cdd9dcc527a63ac8dde5080bf883c73",
+      "block2_sha256": "b2e56d715aad76a9d8d847d411653bb5a5b71849ac9606265e976467cb7bcbbc",
+      "different_pixels": 35636,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.5564192708333333,
+        2.1384505208333335,
+        0.34446614583333335
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        51,
+        10
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 89,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "912713c09e39d366e2bce7083057ca9fc3f3bc554d274d50abc6053f12bb9d06",
+      "block2_sha256": "b47166054fb37eb83f7c0b54b6d01824a7dcc257e472b4b3e015fe8740fcfa94",
+      "different_pixels": 35304,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.5313541666666666,
+        2.0996614583333333,
+        0.34305989583333335
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        29,
+        49,
+        11
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 101,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "0bbfca631006380f82a390eb36533cd89c700a4110243a24f8477e5c2fce3326",
+      "block2_sha256": "bada495fbb840e14708258bc878f72dff80f0069e4db0ae05a3661761a9e3ed0",
+      "different_pixels": 34726,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.5098567708333333,
+        2.0721223958333335,
+        0.3381119791666667
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        51,
+        11
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 113,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "37eea0e5348e94970e4600a1d93adbfa05587f6508a2cd2e6a24eb4072bb83cf",
+      "block2_sha256": "3504edeb4ac5040e09b5acf9cdfdbe83ee01b4279ae834e3cf9b600f986ef53c",
+      "different_pixels": 34187,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.5005598958333333,
+        2.0613802083333335,
+        0.33203125
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        50,
+        10
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 125,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "64467def2a017de029d87504f8e4958d3ac39556494977bf9e3f342cbb5ba4c4",
+      "block2_sha256": "14e712cce93210c10b4dd073187021cd98505ed87b313254c814ffc7617da99a",
+      "different_pixels": 33981,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.48734375,
+        2.0151041666666667,
+        0.332734375
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        50,
+        11
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 137,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "8cd5d2ac99fd57733898f6f9d4e6af9310b64fdc6a55c195c6056e13355abfc0",
+      "block2_sha256": "3409268106bfc1eeeffd0d01e0ac83a3c1980702c31f71ac02d54909cfefc0f5",
+      "different_pixels": 33872,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.48234375,
+        2.0265104166666665,
+        0.3287890625
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        46,
+        11
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 149,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "3d55421f9a5047a7d06954531094e5a044b25e9150d270db404be078c843c5b7",
+      "block2_sha256": "ce5197d57f5816f6832111552e1f381c5cbd061c06652b2dfc06d5aeda8052b1",
+      "different_pixels": 34113,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.4934765625,
+        2.052526041666667,
+        0.33544270833333334
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        48,
+        11
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 161,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "b963b66ab46ba3b36622621e00355b79efe0263958fd06323b41fb50e97266a9",
+      "block2_sha256": "e9f3c7fb826f6e34fe47b52478fc6f92001ef05ffdb7ae5798686437ebd059f8",
+      "different_pixels": 34021,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.4816276041666667,
+        2.0538541666666665,
+        0.33662760416666665
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        29,
+        48,
+        11
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 173,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "e418418e4c2d73a1dcda4dfc2988aa4ae2205cd8e16b77a5e1783fc8f2048e41",
+      "block2_sha256": "720498ced3bd6a9ada6dab43853430dc8a97f29ace5c1874bc8ee946e3a5247f",
+      "different_pixels": 34276,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.4895572916666666,
+        2.0627213541666665,
+        0.3375651041666667
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        49,
+        11
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 185,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "5516e55085dc85de090648ad89a0435886e92d0a96f3dccd82d506a592f9752e",
+      "block2_sha256": "ae222403f36f194ca440d332f09a61248c7498fb1105991dad4c48f3d3cc1a23",
+      "different_pixels": 34365,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.4860546875,
+        2.0766015625,
+        0.3472395833333333
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        51,
+        10
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 197,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "516ca8c1d10d7414f48e738a4c881817767f49364c0433da2101ae7ede6beb58",
+      "block2_sha256": "7923999d8d04f8aca44cf32f7dea137587eebef5ff31872e7af11855b774ebd7",
+      "different_pixels": 34222,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.476171875,
+        2.073515625,
+        0.3447135416666667
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        29,
+        47,
+        11
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 209,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "25c1e14d728e004fdbcc1ada3e0ea1f348b73f07b9e27bd56179ecf9cf2dd6dd",
+      "block2_sha256": "e660aeb7dbca52e2b1104e7086e123edd9daeb11e982a1674fdeb05a277c6268",
+      "different_pixels": 34027,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.4899869791666667,
+        2.1213151041666665,
+        0.3553515625
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        48,
+        11
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 221,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "8a39c5816a3204918d15d07f39708e7659497c2d425ddbe880ecea96c733c483",
+      "block2_sha256": "0107f0a74089b436323ff5afd75ff7d040e3b9e148f75ed2dcab6865c0b591bf",
+      "different_pixels": 34092,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.4809114583333334,
+        2.1129166666666666,
+        0.35619791666666667
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        49,
+        10
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 233,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "4ba5f05833cd6c9969be15ff56550600abf327243695f9b09fa362cf67ed5a05",
+      "block2_sha256": "53a3f911d2330862c7f436fd7d243a4f558f277328c0a7145672796fbb546ae1",
+      "different_pixels": 34268,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.4744010416666666,
+        2.1058463541666668,
+        0.35322916666666665
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        29,
+        49,
+        11
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 245,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "9cbcacbf88bc4209f7da8b85128ce40a8b82a87cae927f96dade0ef0a974ba66",
+      "block2_sha256": "afa4e8eb461eefd05fc8a7a6f716265ba6a88b8aaff5c9342e7c6faff59337ba",
+      "different_pixels": 34658,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.4932291666666666,
+        2.0997265625,
+        0.35315104166666667
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        53,
+        16
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 257,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "25629bcd6d336d872a8ed1a386ba6253dcf5affab9577d6a896171f4209e1627",
+      "block2_sha256": "8fc341adde122dcf3059d201f665c08ee705f1a05fa76c773100a546014b7127",
+      "different_pixels": 34526,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.4968619791666666,
+        2.0969270833333336,
+        0.34881510416666667
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        29,
+        57,
+        17
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 269,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "2dae414ab527cfb60a16be1cbab997e40404912dd1505d42f5e70a7b935b257c",
+      "block2_sha256": "b167c8b654d496aa95398b8a11db83a014898b42f5c13ddf6b5238f62603caec",
+      "different_pixels": 34213,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.4963802083333333,
+        2.0879557291666666,
+        0.35075520833333335
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        29,
+        52,
+        11
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 281,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "d4ba439e607142323f8c681a1b6a7e457aa5a33f391f055e606f44223ca209db",
+      "block2_sha256": "cc1cc40673a09a2ffbf05f75fe312a872bdc0d528004005058e95314ce715d29",
+      "different_pixels": 33735,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.498046875,
+        2.0884114583333333,
+        0.3484114583333333
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        48,
+        10
+      ]
+    },
+    {
+      "effect": "lava",
+      "tick": 293,
+      "width": 320,
+      "height": 240,
+      "rgb565le_bytes": 153600,
+      "full_sha256": "1fca4916f6e34231a8dd9c2a872cb709dd4d206741b7ec890b9b9458907f99ae",
+      "block2_sha256": "1a07eb96c200d99cce0300823e24cadbf26e65cd595eca723920a0174b8eeba4",
+      "different_pixels": 33576,
+      "mean_abs_channel_code_error_r5_g6_b5": [
+        1.4891666666666667,
+        2.121354166666667,
+        0.35627604166666665
+      ],
+      "max_abs_channel_code_error_r5_g6_b5": [
+        30,
+        53,
+        11
+      ]
+    }
+  ],
+  "timings": {
+    "candidate-88478ac-o3": {
+      "csv_sha256": "668c4706307bb7d50b8a70a7b8c4d84215eeb1335d3876c8a14e477b972155ef",
+      "cohorts": [
+        {
+          "effect": "ice",
+          "quality": "block2",
+          "rows": 4,
+          "metrics": {
+            "prepare_wall_us": {
+              "samples": 160,
+              "median": 513.146,
+              "p95": 611.911,
+              "p99": 742.683,
+              "worst": 1115.303,
+              "min": 497.743
+            },
+            "raster_wall_us": {
+              "samples": 160,
+              "median": 427.219,
+              "p95": 509.501,
+              "p99": 726.399,
+              "worst": 1130.235,
+              "min": 410.574
+            },
+            "total_wall_us": {
+              "samples": 160,
+              "median": 939.153,
+              "p95": 1105.058,
+              "p99": 1343.378,
+              "worst": 2245.538,
+              "min": 908.899
+            },
+            "prepare_process_cpu_us": {
+              "samples": 160,
+              "median": 513.0,
+              "p95": 612.0,
+              "p99": 742.0,
+              "worst": 1114.0,
+              "min": 497.0
+            },
+            "raster_process_cpu_us": {
+              "samples": 160,
+              "median": 427.0,
+              "p95": 509.0,
+              "p99": 726.0,
+              "worst": 1130.0,
+              "min": 411.0
+            },
+            "total_process_cpu_us": {
+              "samples": 160,
+              "median": 939.0,
+              "p95": 1104.0,
+              "p99": 1343.0,
+              "worst": 2244.0,
+              "min": 909.0
+            }
+          },
+          "repetitions": [
+            {
+              "rep": 0,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 525.524,
+                "p95": 645.02,
+                "p99": 742.683,
+                "worst": 742.683,
+                "min": 497.743
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 445.236,
+                "p95": 589.207,
+                "p99": 726.399,
+                "worst": 726.399,
+                "min": 413.439
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 988.766,
+                "p95": 1150.003,
+                "p99": 1343.378,
+                "worst": 1343.378,
+                "min": 923.009
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 525.0,
+                "p95": 645.0,
+                "p99": 742.0,
+                "worst": 742.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 446.0,
+                "p95": 589.0,
+                "p99": 726.0,
+                "worst": 726.0,
+                "min": 414.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 989.0,
+                "p95": 1149.0,
+                "p99": 1343.0,
+                "worst": 1343.0,
+                "min": 923.0
+              }
+            },
+            {
+              "rep": 1,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 511.373,
+                "p95": 615.026,
+                "p99": 665.95,
+                "worst": 665.95,
+                "min": 497.883
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 425.757,
+                "p95": 478.855,
+                "p99": 490.032,
+                "worst": 490.032,
+                "min": 410.574
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 928.037,
+                "p95": 1070.867,
+                "p99": 1105.058,
+                "worst": 1105.058,
+                "min": 920.385
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 511.0,
+                "p95": 614.0,
+                "p99": 665.0,
+                "worst": 665.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 425.0,
+                "p95": 478.0,
+                "p99": 490.0,
+                "worst": 490.0,
+                "min": 411.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 927.0,
+                "p95": 1071.0,
+                "p99": 1104.0,
+                "worst": 1104.0,
+                "min": 920.0
+              }
+            },
+            {
+              "rep": 2,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 511.003,
+                "p95": 527.497,
+                "p99": 555.788,
+                "worst": 555.788,
+                "min": 497.783
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 423.684,
+                "p95": 497.363,
+                "p99": 503.491,
+                "worst": 503.491,
+                "min": 410.765
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 928.197,
+                "p95": 1001.484,
+                "p99": 1020.343,
+                "worst": 1020.343,
+                "min": 908.899
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 511.0,
+                "p95": 527.0,
+                "p99": 554.0,
+                "worst": 554.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 423.0,
+                "p95": 498.0,
+                "p99": 503.0,
+                "worst": 503.0,
+                "min": 411.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 928.0,
+                "p95": 1001.0,
+                "p99": 1020.0,
+                "worst": 1020.0,
+                "min": 909.0
+              }
+            },
+            {
+              "rep": 3,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 512.926,
+                "p95": 592.483,
+                "p99": 1115.303,
+                "worst": 1115.303,
+                "min": 497.743
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 426.558,
+                "p95": 492.555,
+                "p99": 1130.235,
+                "worst": 1130.235,
+                "min": 411.456
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 934.616,
+                "p95": 1084.828,
+                "p99": 2245.538,
+                "worst": 2245.538,
+                "min": 911.022
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 512.0,
+                "p95": 592.0,
+                "p99": 1114.0,
+                "worst": 1114.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 426.0,
+                "p95": 493.0,
+                "p99": 1130.0,
+                "worst": 1130.0,
+                "min": 412.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 935.0,
+                "p95": 1084.0,
+                "p99": 2244.0,
+                "worst": 2244.0,
+                "min": 911.0
+              }
+            }
+          ]
+        },
+        {
+          "effect": "ice",
+          "quality": "block2",
+          "rows": 8,
+          "metrics": {
+            "prepare_wall_us": {
+              "samples": 160,
+              "median": 513.947,
+              "p95": 603.208,
+              "p99": 658.129,
+              "worst": 1309.549,
+              "min": 497.633
+            },
+            "raster_wall_us": {
+              "samples": 160,
+              "median": 427.329,
+              "p95": 487.628,
+              "p99": 613.093,
+              "worst": 647.544,
+              "min": 410.575
+            },
+            "total_wall_us": {
+              "samples": 160,
+              "median": 941.567,
+              "p95": 1074.041,
+              "p99": 1230.061,
+              "worst": 1773.983,
+              "min": 909.239
+            },
+            "prepare_process_cpu_us": {
+              "samples": 160,
+              "median": 513.0,
+              "p95": 603.0,
+              "p99": 657.0,
+              "worst": 1308.0,
+              "min": 497.0
+            },
+            "raster_process_cpu_us": {
+              "samples": 160,
+              "median": 427.0,
+              "p95": 488.0,
+              "p99": 614.0,
+              "worst": 648.0,
+              "min": 411.0
+            },
+            "total_process_cpu_us": {
+              "samples": 160,
+              "median": 941.0,
+              "p95": 1074.0,
+              "p99": 1230.0,
+              "worst": 1773.0,
+              "min": 910.0
+            }
+          },
+          "repetitions": [
+            {
+              "rep": 0,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 513.876,
+                "p95": 616.968,
+                "p99": 658.129,
+                "worst": 658.129,
+                "min": 497.873
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 428.641,
+                "p95": 559.604,
+                "p99": 613.093,
+                "worst": 613.093,
+                "min": 411.736
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 943.128,
+                "p95": 1103.445,
+                "p99": 1230.061,
+                "worst": 1230.061,
+                "min": 910.0
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 513.0,
+                "p95": 616.0,
+                "p99": 657.0,
+                "worst": 657.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 429.0,
+                "p95": 560.0,
+                "p99": 614.0,
+                "worst": 614.0,
+                "min": 412.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 942.0,
+                "p95": 1103.0,
+                "p99": 1230.0,
+                "worst": 1230.0,
+                "min": 910.0
+              }
+            },
+            {
+              "rep": 1,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 516.04,
+                "p95": 576.219,
+                "p99": 638.451,
+                "worst": 638.451,
+                "min": 497.973
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 425.347,
+                "p95": 465.546,
+                "p99": 647.544,
+                "worst": 647.544,
+                "min": 411.065
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 946.313,
+                "p95": 1034.804,
+                "p99": 1176.533,
+                "worst": 1176.533,
+                "min": 910.551
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 515.0,
+                "p95": 575.0,
+                "p99": 638.0,
+                "worst": 638.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 426.0,
+                "p95": 464.0,
+                "p99": 648.0,
+                "worst": 648.0,
+                "min": 411.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 946.0,
+                "p95": 1034.0,
+                "p99": 1176.0,
+                "worst": 1176.0,
+                "min": 910.0
+              }
+            },
+            {
+              "rep": 2,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 510.622,
+                "p95": 548.998,
+                "p99": 601.626,
+                "worst": 601.626,
+                "min": 497.633
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 425.266,
+                "p95": 443.453,
+                "p99": 449.932,
+                "worst": 449.932,
+                "min": 410.575
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 929.358,
+                "p95": 962.948,
+                "p99": 1036.146,
+                "worst": 1036.146,
+                "min": 909.239
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 510.0,
+                "p95": 548.0,
+                "p99": 601.0,
+                "worst": 601.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 426.0,
+                "p95": 443.0,
+                "p99": 449.0,
+                "worst": 449.0,
+                "min": 411.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 929.0,
+                "p95": 962.0,
+                "p99": 1036.0,
+                "worst": 1036.0,
+                "min": 910.0
+              }
+            },
+            {
+              "rep": 3,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 519.385,
+                "p95": 625.582,
+                "p99": 1309.549,
+                "worst": 1309.549,
+                "min": 497.803
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 429.983,
+                "p95": 486.006,
+                "p99": 531.983,
+                "worst": 531.983,
+                "min": 412.557
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 944.902,
+                "p95": 1085.79,
+                "p99": 1773.983,
+                "worst": 1773.983,
+                "min": 910.931
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 519.0,
+                "p95": 625.0,
+                "p99": 1308.0,
+                "worst": 1308.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 430.0,
+                "p95": 487.0,
+                "p99": 532.0,
+                "worst": 532.0,
+                "min": 412.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 944.0,
+                "p95": 1086.0,
+                "p99": 1773.0,
+                "worst": 1773.0,
+                "min": 910.0
+              }
+            }
+          ]
+        },
+        {
+          "effect": "ice",
+          "quality": "block2",
+          "rows": 16,
+          "metrics": {
+            "prepare_wall_us": {
+              "samples": 160,
+              "median": 512.095,
+              "p95": 570.8,
+              "p99": 942.949,
+              "worst": 1232.846,
+              "min": 497.773
+            },
+            "raster_wall_us": {
+              "samples": 160,
+              "median": 424.966,
+              "p95": 502.249,
+              "p99": 525.334,
+              "worst": 527.647,
+              "min": 411.005
+            },
+            "total_wall_us": {
+              "samples": 160,
+              "median": 933.594,
+              "p95": 1050.578,
+              "p99": 1411.349,
+              "worst": 1681.567,
+              "min": 909.029
+            },
+            "prepare_process_cpu_us": {
+              "samples": 160,
+              "median": 512.0,
+              "p95": 571.0,
+              "p99": 942.0,
+              "worst": 1232.0,
+              "min": 497.0
+            },
+            "raster_process_cpu_us": {
+              "samples": 160,
+              "median": 425.0,
+              "p95": 502.0,
+              "p99": 525.0,
+              "worst": 528.0,
+              "min": 411.0
+            },
+            "total_process_cpu_us": {
+              "samples": 160,
+              "median": 933.0,
+              "p95": 1050.0,
+              "p99": 1411.0,
+              "worst": 1681.0,
+              "min": 909.0
+            }
+          },
+          "repetitions": [
+            {
+              "rep": 0,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 513.697,
+                "p95": 593.985,
+                "p99": 883.702,
+                "worst": 883.702,
+                "min": 497.783
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 424.375,
+                "p95": 524.142,
+                "p99": 527.647,
+                "worst": 527.647,
+                "min": 411.005
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 939.193,
+                "p95": 1070.116,
+                "p99": 1411.349,
+                "worst": 1411.349,
+                "min": 909.509
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 513.0,
+                "p95": 593.0,
+                "p99": 883.0,
+                "worst": 883.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 424.0,
+                "p95": 525.0,
+                "p99": 528.0,
+                "worst": 528.0,
+                "min": 411.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 939.0,
+                "p95": 1070.0,
+                "p99": 1411.0,
+                "worst": 1411.0,
+                "min": 909.0
+              }
+            },
+            {
+              "rep": 1,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 510.702,
+                "p95": 530.711,
+                "p99": 542.709,
+                "worst": 542.709,
+                "min": 497.773
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 423.514,
+                "p95": 474.589,
+                "p99": 482.951,
+                "worst": 482.951,
+                "min": 411.066
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 931.401,
+                "p95": 985.341,
+                "p99": 993.653,
+                "worst": 993.653,
+                "min": 909.029
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 511.0,
+                "p95": 530.0,
+                "p99": 542.0,
+                "worst": 542.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 423.0,
+                "p95": 474.0,
+                "p99": 483.0,
+                "worst": 483.0,
+                "min": 411.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 931.0,
+                "p95": 985.0,
+                "p99": 993.0,
+                "worst": 993.0,
+                "min": 909.0
+              }
+            },
+            {
+              "rep": 2,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 510.352,
+                "p95": 516.3,
+                "p99": 519.745,
+                "worst": 519.745,
+                "min": 497.793
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 426.599,
+                "p95": 459.116,
+                "p99": 519.425,
+                "worst": 519.425,
+                "min": 411.215
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 931.231,
+                "p95": 978.861,
+                "p99": 1017.658,
+                "worst": 1017.658,
+                "min": 910.481
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 510.0,
+                "p95": 516.0,
+                "p99": 520.0,
+                "worst": 520.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 426.0,
+                "p95": 459.0,
+                "p99": 520.0,
+                "worst": 520.0,
+                "min": 411.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 931.0,
+                "p95": 979.0,
+                "p99": 1018.0,
+                "worst": 1018.0,
+                "min": 910.0
+              }
+            },
+            {
+              "rep": 3,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 512.886,
+                "p95": 623.899,
+                "p99": 1232.846,
+                "worst": 1232.846,
+                "min": 497.814
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 427.329,
+                "p95": 502.249,
+                "p99": 518.374,
+                "worst": 518.374,
+                "min": 411.606
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 934.276,
+                "p95": 1071.308,
+                "p99": 1681.567,
+                "worst": 1681.567,
+                "min": 910.942
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 512.0,
+                "p95": 623.0,
+                "p99": 1232.0,
+                "worst": 1232.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 427.0,
+                "p95": 502.0,
+                "p99": 518.0,
+                "worst": 518.0,
+                "min": 412.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 934.0,
+                "p95": 1071.0,
+                "p99": 1681.0,
+                "worst": 1681.0,
+                "min": 910.0
+              }
+            }
+          ]
+        },
+        {
+          "effect": "ice",
+          "quality": "full",
+          "rows": 4,
+          "metrics": {
+            "prepare_wall_us": {
+              "samples": 160,
+              "median": 513.456,
+              "p95": 596.468,
+              "p99": 751.537,
+              "worst": 1002.867,
+              "min": 497.753
+            },
+            "raster_wall_us": {
+              "samples": 160,
+              "median": 577.421,
+              "p95": 728.613,
+              "p99": 954.836,
+              "worst": 1419.31,
+              "min": 559.213
+            },
+            "total_wall_us": {
+              "samples": 160,
+              "median": 1091.668,
+              "p95": 1290.981,
+              "p99": 1576.832,
+              "worst": 1917.994,
+              "min": 1068.624
+            },
+            "prepare_process_cpu_us": {
+              "samples": 160,
+              "median": 513.0,
+              "p95": 596.0,
+              "p99": 750.0,
+              "worst": 1002.0,
+              "min": 497.0
+            },
+            "raster_process_cpu_us": {
+              "samples": 160,
+              "median": 577.0,
+              "p95": 728.0,
+              "p99": 955.0,
+              "worst": 1418.0,
+              "min": 559.0
+            },
+            "total_process_cpu_us": {
+              "samples": 160,
+              "median": 1091.0,
+              "p95": 1291.0,
+              "p99": 1576.0,
+              "worst": 1916.0,
+              "min": 1068.0
+            }
+          },
+          "repetitions": [
+            {
+              "rep": 0,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 513.266,
+                "p95": 638.591,
+                "p99": 1002.867,
+                "worst": 1002.867,
+                "min": 497.753
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 592.593,
+                "p95": 938.241,
+                "p99": 1419.31,
+                "worst": 1419.31,
+                "min": 560.686
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1146.058,
+                "p95": 1573.988,
+                "p99": 1917.994,
+                "worst": 1917.994,
+                "min": 1073.591
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 513.0,
+                "p95": 638.0,
+                "p99": 1002.0,
+                "worst": 1002.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 592.0,
+                "p95": 938.0,
+                "p99": 1418.0,
+                "worst": 1418.0,
+                "min": 561.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1145.0,
+                "p95": 1574.0,
+                "p99": 1916.0,
+                "worst": 1916.0,
+                "min": 1073.0
+              }
+            },
+            {
+              "rep": 1,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 513.366,
+                "p95": 571.502,
+                "p99": 574.466,
+                "worst": 574.466,
+                "min": 497.934
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 575.076,
+                "p95": 663.828,
+                "p99": 773.76,
+                "worst": 773.76,
+                "min": 559.554
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1100.13,
+                "p95": 1200.187,
+                "p99": 1290.981,
+                "worst": 1290.981,
+                "min": 1070.026
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 513.0,
+                "p95": 568.0,
+                "p99": 572.0,
+                "worst": 572.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 575.0,
+                "p95": 664.0,
+                "p99": 774.0,
+                "worst": 774.0,
+                "min": 559.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1087.0,
+                "p95": 1199.0,
+                "p99": 1291.0,
+                "worst": 1291.0,
+                "min": 1070.0
+              }
+            },
+            {
+              "rep": 2,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 511.313,
+                "p95": 554.207,
+                "p99": 625.411,
+                "worst": 625.411,
+                "min": 497.884
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 573.705,
+                "p95": 590.79,
+                "p99": 607.194,
+                "worst": 607.194,
+                "min": 559.213
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1081.683,
+                "p95": 1145.277,
+                "p99": 1186.617,
+                "worst": 1186.617,
+                "min": 1069.034
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 511.0,
+                "p95": 553.0,
+                "p99": 624.0,
+                "worst": 624.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 573.0,
+                "p95": 591.0,
+                "p99": 607.0,
+                "worst": 607.0,
+                "min": 559.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1081.0,
+                "p95": 1144.0,
+                "p99": 1186.0,
+                "worst": 1186.0,
+                "min": 1068.0
+              }
+            },
+            {
+              "rep": 3,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 514.638,
+                "p95": 608.176,
+                "p99": 751.537,
+                "worst": 751.537,
+                "min": 497.824
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 577.581,
+                "p95": 697.237,
+                "p99": 756.595,
+                "worst": 756.595,
+                "min": 559.394
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1090.907,
+                "p95": 1271.223,
+                "p99": 1358.661,
+                "worst": 1358.661,
+                "min": 1068.624
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 514.0,
+                "p95": 607.0,
+                "p99": 750.0,
+                "worst": 750.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 578.0,
+                "p95": 697.0,
+                "p99": 757.0,
+                "worst": 757.0,
+                "min": 559.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1090.0,
+                "p95": 1271.0,
+                "p99": 1357.0,
+                "worst": 1357.0,
+                "min": 1068.0
+              }
+            }
+          ]
+        },
+        {
+          "effect": "ice",
+          "quality": "full",
+          "rows": 8,
+          "metrics": {
+            "prepare_wall_us": {
+              "samples": 160,
+              "median": 513.165,
+              "p95": 665.23,
+              "p99": 702.855,
+              "worst": 755.182,
+              "min": 497.673
+            },
+            "raster_wall_us": {
+              "samples": 160,
+              "median": 576.079,
+              "p95": 771.136,
+              "p99": 851.424,
+              "worst": 943.078,
+              "min": 558.683
+            },
+            "total_wall_us": {
+              "samples": 160,
+              "median": 1091.827,
+              "p95": 1429.816,
+              "p99": 1453.791,
+              "worst": 1456.775,
+              "min": 1068.073
+            },
+            "prepare_process_cpu_us": {
+              "samples": 160,
+              "median": 513.0,
+              "p95": 665.0,
+              "p99": 702.0,
+              "worst": 755.0,
+              "min": 497.0
+            },
+            "raster_process_cpu_us": {
+              "samples": 160,
+              "median": 576.0,
+              "p95": 771.0,
+              "p99": 851.0,
+              "worst": 942.0,
+              "min": 559.0
+            },
+            "total_process_cpu_us": {
+              "samples": 160,
+              "median": 1091.0,
+              "p95": 1429.0,
+              "p99": 1452.0,
+              "worst": 1456.0,
+              "min": 1067.0
+            }
+          },
+          "repetitions": [
+            {
+              "rep": 0,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 512.184,
+                "p95": 605.672,
+                "p99": 674.914,
+                "worst": 674.914,
+                "min": 497.753
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 575.968,
+                "p95": 628.255,
+                "p99": 943.078,
+                "worst": 943.078,
+                "min": 559.414
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1089.985,
+                "p95": 1230.141,
+                "p99": 1453.791,
+                "worst": 1453.791,
+                "min": 1069.715
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 512.0,
+                "p95": 605.0,
+                "p99": 674.0,
+                "worst": 674.0,
+                "min": 498.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 576.0,
+                "p95": 628.0,
+                "p99": 942.0,
+                "worst": 942.0,
+                "min": 559.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1090.0,
+                "p95": 1230.0,
+                "p99": 1452.0,
+                "worst": 1452.0,
+                "min": 1069.0
+              }
+            },
+            {
+              "rep": 1,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 638.821,
+                "p95": 695.374,
+                "p99": 755.182,
+                "worst": 755.182,
+                "min": 497.843
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 705.209,
+                "p95": 779.247,
+                "p99": 793.608,
+                "worst": 793.608,
+                "min": 560.626
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1346.793,
+                "p95": 1445.258,
+                "p99": 1456.775,
+                "worst": 1456.775,
+                "min": 1072.729
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 639.0,
+                "p95": 695.0,
+                "p99": 755.0,
+                "worst": 755.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 705.0,
+                "p95": 779.0,
+                "p99": 794.0,
+                "worst": 794.0,
+                "min": 560.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1347.0,
+                "p95": 1444.0,
+                "p99": 1456.0,
+                "worst": 1456.0,
+                "min": 1072.0
+              }
+            },
+            {
+              "rep": 2,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 511.092,
+                "p95": 532.113,
+                "p99": 568.186,
+                "worst": 568.186,
+                "min": 497.673
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 573.134,
+                "p95": 594.055,
+                "p99": 674.604,
+                "worst": 674.604,
+                "min": 558.683
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1083.275,
+                "p95": 1130.445,
+                "p99": 1172.587,
+                "worst": 1172.587,
+                "min": 1068.073
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 510.0,
+                "p95": 532.0,
+                "p99": 567.0,
+                "worst": 567.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 573.0,
+                "p95": 594.0,
+                "p99": 675.0,
+                "worst": 675.0,
+                "min": 559.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1083.0,
+                "p95": 1130.0,
+                "p99": 1172.0,
+                "worst": 1172.0,
+                "min": 1067.0
+              }
+            },
+            {
+              "rep": 3,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 511.904,
+                "p95": 553.756,
+                "p99": 592.352,
+                "worst": 592.352,
+                "min": 497.763
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 574.066,
+                "p95": 662.676,
+                "p99": 851.424,
+                "worst": 851.424,
+                "min": 559.124
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1088.013,
+                "p95": 1172.106,
+                "p99": 1368.345,
+                "worst": 1368.345,
+                "min": 1069.696
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 512.0,
+                "p95": 553.0,
+                "p99": 592.0,
+                "worst": 592.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 574.0,
+                "p95": 662.0,
+                "p99": 851.0,
+                "worst": 851.0,
+                "min": 559.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1087.0,
+                "p95": 1172.0,
+                "p99": 1367.0,
+                "worst": 1367.0,
+                "min": 1070.0
+              }
+            }
+          ]
+        },
+        {
+          "effect": "ice",
+          "quality": "full",
+          "rows": 16,
+          "metrics": {
+            "prepare_wall_us": {
+              "samples": 160,
+              "median": 515.239,
+              "p95": 660.242,
+              "p99": 853.637,
+              "worst": 1325.001,
+              "min": 497.623
+            },
+            "raster_wall_us": {
+              "samples": 160,
+              "median": 578.111,
+              "p95": 828.27,
+              "p99": 1893.799,
+              "worst": 2512.621,
+              "min": 557.781
+            },
+            "total_wall_us": {
+              "samples": 160,
+              "median": 1104.186,
+              "p95": 1490.785,
+              "p99": 2395.247,
+              "worst": 3028.03,
+              "min": 1068.233
+            },
+            "prepare_process_cpu_us": {
+              "samples": 160,
+              "median": 515.0,
+              "p95": 659.0,
+              "p99": 853.0,
+              "worst": 1324.0,
+              "min": 497.0
+            },
+            "raster_process_cpu_us": {
+              "samples": 160,
+              "median": 578.0,
+              "p95": 814.0,
+              "p99": 1894.0,
+              "worst": 2511.0,
+              "min": 558.0
+            },
+            "total_process_cpu_us": {
+              "samples": 160,
+              "median": 1104.0,
+              "p95": 1477.0,
+              "p99": 2395.0,
+              "worst": 3026.0,
+              "min": 1068.0
+            }
+          },
+          "repetitions": [
+            {
+              "rep": 0,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 526.626,
+                "p95": 746.359,
+                "p99": 1325.001,
+                "worst": 1325.001,
+                "min": 497.924
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 585.362,
+                "p95": 855.8,
+                "p99": 1893.799,
+                "worst": 1893.799,
+                "min": 558.743
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1156.434,
+                "p95": 1610.902,
+                "p99": 2395.247,
+                "worst": 2395.247,
+                "min": 1068.233
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 526.0,
+                "p95": 745.0,
+                "p99": 1324.0,
+                "worst": 1324.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 585.0,
+                "p95": 856.0,
+                "p99": 1894.0,
+                "worst": 1894.0,
+                "min": 559.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1156.0,
+                "p95": 1609.0,
+                "p99": 2395.0,
+                "worst": 2395.0,
+                "min": 1068.0
+              }
+            },
+            {
+              "rep": 1,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 542.319,
+                "p95": 646.051,
+                "p99": 660.242,
+                "worst": 660.242,
+                "min": 497.833
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 616.748,
+                "p95": 873.807,
+                "p99": 1128.792,
+                "worst": 1128.792,
+                "min": 558.472
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1170.444,
+                "p95": 1530.524,
+                "p99": 1638.903,
+                "worst": 1638.903,
+                "min": 1070.197
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 541.0,
+                "p95": 645.0,
+                "p99": 659.0,
+                "worst": 659.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 617.0,
+                "p95": 856.0,
+                "p99": 1046.0,
+                "worst": 1046.0,
+                "min": 558.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1170.0,
+                "p95": 1489.0,
+                "p99": 1556.0,
+                "worst": 1556.0,
+                "min": 1070.0
+              }
+            },
+            {
+              "rep": 2,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 510.442,
+                "p95": 520.397,
+                "p99": 627.174,
+                "worst": 627.174,
+                "min": 497.632
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 571.902,
+                "p95": 653.022,
+                "p99": 686.25,
+                "worst": 686.25,
+                "min": 557.781
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1072.509,
+                "p95": 1184.214,
+                "p99": 1281.107,
+                "worst": 1281.107,
+                "min": 1068.243
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 509.0,
+                "p95": 520.0,
+                "p99": 627.0,
+                "worst": 627.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 572.0,
+                "p95": 654.0,
+                "p99": 686.0,
+                "worst": 686.0,
+                "min": 558.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1072.0,
+                "p95": 1183.0,
+                "p99": 1281.0,
+                "worst": 1281.0,
+                "min": 1068.0
+              }
+            },
+            {
+              "rep": 3,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 517.132,
+                "p95": 595.026,
+                "p99": 853.637,
+                "worst": 853.637,
+                "min": 497.623
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 580.305,
+                "p95": 780.219,
+                "p99": 2512.621,
+                "worst": 2512.621,
+                "min": 560.466
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1117.266,
+                "p95": 1378.17,
+                "p99": 3028.03,
+                "worst": 3028.03,
+                "min": 1071.718
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 517.0,
+                "p95": 594.0,
+                "p99": 853.0,
+                "worst": 853.0,
+                "min": 497.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 580.0,
+                "p95": 780.0,
+                "p99": 2511.0,
+                "worst": 2511.0,
+                "min": 561.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1117.0,
+                "p95": 1377.0,
+                "p99": 3026.0,
+                "worst": 3026.0,
+                "min": 1072.0
+              }
+            }
+          ]
+        },
+        {
+          "effect": "lava",
+          "quality": "block2",
+          "rows": 4,
+          "metrics": {
+            "prepare_wall_us": {
+              "samples": 160,
+              "median": 1110.636,
+              "p95": 1245.355,
+              "p99": 2085.672,
+              "worst": 2175.645,
+              "min": 1094.902
+            },
+            "raster_wall_us": {
+              "samples": 160,
+              "median": 460.448,
+              "p95": 500.897,
+              "p99": 607.325,
+              "worst": 663.688,
+              "min": 445.016
+            },
+            "total_wall_us": {
+              "samples": 160,
+              "median": 1567.498,
+              "p95": 1750.388,
+              "p99": 2611.596,
+              "worst": 2653.89,
+              "min": 1543.704
+            },
+            "prepare_process_cpu_us": {
+              "samples": 160,
+              "median": 1110.0,
+              "p95": 1239.0,
+              "p99": 2084.0,
+              "worst": 2174.0,
+              "min": 1095.0
+            },
+            "raster_process_cpu_us": {
+              "samples": 160,
+              "median": 460.0,
+              "p95": 501.0,
+              "p99": 606.0,
+              "worst": 664.0,
+              "min": 445.0
+            },
+            "total_process_cpu_us": {
+              "samples": 160,
+              "median": 1567.0,
+              "p95": 1729.0,
+              "p99": 2610.0,
+              "worst": 2653.0,
+              "min": 1543.0
+            }
+          },
+          "repetitions": [
+            {
+              "rep": 0,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1112.669,
+                "p95": 1252.545,
+                "p99": 1349.668,
+                "worst": 1349.668,
+                "min": 1097.286
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 461.129,
+                "p95": 497.783,
+                "p99": 607.325,
+                "worst": 607.325,
+                "min": 445.215
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1575.63,
+                "p95": 1712.032,
+                "p99": 1817.597,
+                "worst": 1817.597,
+                "min": 1546.527
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1112.0,
+                "p95": 1251.0,
+                "p99": 1349.0,
+                "worst": 1349.0,
+                "min": 1097.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 461.0,
+                "p95": 498.0,
+                "p99": 606.0,
+                "worst": 606.0,
+                "min": 445.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1575.0,
+                "p95": 1711.0,
+                "p99": 1817.0,
+                "worst": 1817.0,
+                "min": 1546.0
+              }
+            },
+            {
+              "rep": 1,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1106.98,
+                "p95": 1204.554,
+                "p99": 1245.355,
+                "worst": 1245.355,
+                "min": 1097.527
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 460.739,
+                "p95": 503.452,
+                "p99": 531.552,
+                "worst": 531.552,
+                "min": 446.468
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1564.625,
+                "p95": 1678.452,
+                "p99": 1776.907,
+                "worst": 1776.907,
+                "min": 1545.336
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1106.0,
+                "p95": 1204.0,
+                "p99": 1245.0,
+                "worst": 1245.0,
+                "min": 1097.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 461.0,
+                "p95": 504.0,
+                "p99": 532.0,
+                "worst": 532.0,
+                "min": 446.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1565.0,
+                "p95": 1678.0,
+                "p99": 1777.0,
+                "worst": 1777.0,
+                "min": 1545.0
+              }
+            },
+            {
+              "rep": 2,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1105.869,
+                "p95": 1228.74,
+                "p99": 2175.645,
+                "worst": 2175.645,
+                "min": 1095.974
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 460.609,
+                "p95": 478.245,
+                "p99": 500.897,
+                "worst": 500.897,
+                "min": 445.016
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1565.606,
+                "p95": 1729.637,
+                "p99": 2653.89,
+                "worst": 2653.89,
+                "min": 1543.704
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1106.0,
+                "p95": 1193.0,
+                "p99": 2174.0,
+                "worst": 2174.0,
+                "min": 1096.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 460.0,
+                "p95": 479.0,
+                "p99": 501.0,
+                "worst": 501.0,
+                "min": 445.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1565.0,
+                "p95": 1671.0,
+                "p99": 2653.0,
+                "worst": 2653.0,
+                "min": 1543.0
+              }
+            },
+            {
+              "rep": 3,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1116.504,
+                "p95": 1335.537,
+                "p99": 2085.672,
+                "worst": 2085.672,
+                "min": 1094.902
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 459.116,
+                "p95": 525.924,
+                "p99": 663.688,
+                "worst": 663.688,
+                "min": 445.866
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1580.097,
+                "p95": 1794.013,
+                "p99": 2611.596,
+                "worst": 2611.596,
+                "min": 1545.266
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1116.0,
+                "p95": 1335.0,
+                "p99": 2084.0,
+                "worst": 2084.0,
+                "min": 1095.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 459.0,
+                "p95": 526.0,
+                "p99": 664.0,
+                "worst": 664.0,
+                "min": 446.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1580.0,
+                "p95": 1794.0,
+                "p99": 2610.0,
+                "worst": 2610.0,
+                "min": 1545.0
+              }
+            }
+          ]
+        },
+        {
+          "effect": "lava",
+          "quality": "block2",
+          "rows": 8,
+          "metrics": {
+            "prepare_wall_us": {
+              "samples": 160,
+              "median": 1110.375,
+              "p95": 1330.58,
+              "p99": 3577.459,
+              "worst": 4835.788,
+              "min": 1089.204
+            },
+            "raster_wall_us": {
+              "samples": 160,
+              "median": 460.027,
+              "p95": 583.86,
+              "p99": 780.048,
+              "worst": 1443.747,
+              "min": 444.445
+            },
+            "total_wall_us": {
+              "samples": 160,
+              "median": 1566.527,
+              "p95": 2010.1,
+              "p99": 5021.206,
+              "worst": 5374.382,
+              "min": 1536.283
+            },
+            "prepare_process_cpu_us": {
+              "samples": 160,
+              "median": 1110.0,
+              "p95": 1282.0,
+              "p99": 1370.0,
+              "worst": 1908.0,
+              "min": 1089.0
+            },
+            "raster_process_cpu_us": {
+              "samples": 160,
+              "median": 460.0,
+              "p95": 574.0,
+              "p99": 739.0,
+              "worst": 890.0,
+              "min": 444.0
+            },
+            "total_process_cpu_us": {
+              "samples": 160,
+              "median": 1566.0,
+              "p95": 1891.0,
+              "p99": 2166.0,
+              "worst": 2369.0,
+              "min": 1536.0
+            }
+          },
+          "repetitions": [
+            {
+              "rep": 0,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1116.334,
+                "p95": 1238.514,
+                "p99": 1330.58,
+                "worst": 1330.58,
+                "min": 1097.756
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 459.927,
+                "p95": 532.264,
+                "p99": 679.52,
+                "worst": 679.52,
+                "min": 445.256
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1570.262,
+                "p95": 1719.302,
+                "p99": 2010.1,
+                "worst": 2010.1,
+                "min": 1543.473
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1116.0,
+                "p95": 1238.0,
+                "p99": 1330.0,
+                "worst": 1330.0,
+                "min": 1097.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 460.0,
+                "p95": 532.0,
+                "p99": 679.0,
+                "worst": 679.0,
+                "min": 445.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1570.0,
+                "p95": 1719.0,
+                "p99": 2009.0,
+                "worst": 2009.0,
+                "min": 1543.0
+              }
+            },
+            {
+              "rep": 1,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1107.331,
+                "p95": 1156.093,
+                "p99": 1295.638,
+                "worst": 1295.638,
+                "min": 1096.225
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 458.675,
+                "p95": 469.772,
+                "p99": 518.304,
+                "worst": 518.304,
+                "min": 444.684
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1567.158,
+                "p95": 1603.972,
+                "p99": 1743.878,
+                "worst": 1743.878,
+                "min": 1543.693
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1107.0,
+                "p95": 1156.0,
+                "p99": 1295.0,
+                "worst": 1295.0,
+                "min": 1095.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 459.0,
+                "p95": 470.0,
+                "p99": 519.0,
+                "worst": 519.0,
+                "min": 445.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1567.0,
+                "p95": 1604.0,
+                "p99": 1743.0,
+                "worst": 1743.0,
+                "min": 1544.0
+              }
+            },
+            {
+              "rep": 2,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1109.424,
+                "p95": 1798.83,
+                "p99": 4835.788,
+                "worst": 4835.788,
+                "min": 1089.204
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 461.129,
+                "p95": 726.86,
+                "p99": 1443.747,
+                "worst": 1443.747,
+                "min": 445.396
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1564.765,
+                "p95": 2428.247,
+                "p99": 5374.382,
+                "worst": 5374.382,
+                "min": 1536.283
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1109.0,
+                "p95": 1294.0,
+                "p99": 1370.0,
+                "worst": 1370.0,
+                "min": 1089.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 461.0,
+                "p95": 708.0,
+                "p99": 890.0,
+                "worst": 890.0,
+                "min": 446.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1564.0,
+                "p95": 1956.0,
+                "p99": 2166.0,
+                "worst": 2166.0,
+                "min": 1536.0
+              }
+            },
+            {
+              "rep": 3,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1105.519,
+                "p95": 1282.79,
+                "p99": 1909.753,
+                "worst": 1909.753,
+                "min": 1096.605
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 459.777,
+                "p95": 479.296,
+                "p99": 506.035,
+                "worst": 506.035,
+                "min": 444.445
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1564.674,
+                "p95": 1730.87,
+                "p99": 2369.76,
+                "worst": 2369.76,
+                "min": 1544.355
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1106.0,
+                "p95": 1282.0,
+                "p99": 1908.0,
+                "worst": 1908.0,
+                "min": 1096.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 460.0,
+                "p95": 480.0,
+                "p99": 506.0,
+                "worst": 506.0,
+                "min": 444.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1565.0,
+                "p95": 1731.0,
+                "p99": 2369.0,
+                "worst": 2369.0,
+                "min": 1544.0
+              }
+            }
+          ]
+        },
+        {
+          "effect": "lava",
+          "quality": "block2",
+          "rows": 16,
+          "metrics": {
+            "prepare_wall_us": {
+              "samples": 160,
+              "median": 1111.027,
+              "p95": 1234.919,
+              "p99": 1331.881,
+              "worst": 1436.636,
+              "min": 1093.17
+            },
+            "raster_wall_us": {
+              "samples": 160,
+              "median": 460.498,
+              "p95": 526.025,
+              "p99": 614.215,
+              "worst": 788.451,
+              "min": 444.405
+            },
+            "total_wall_us": {
+              "samples": 160,
+              "median": 1571.034,
+              "p95": 1741.805,
+              "p99": 1892.627,
+              "worst": 1948.721,
+              "min": 1539.557
+            },
+            "prepare_process_cpu_us": {
+              "samples": 160,
+              "median": 1110.0,
+              "p95": 1234.0,
+              "p99": 1331.0,
+              "worst": 1436.0,
+              "min": 1093.0
+            },
+            "raster_process_cpu_us": {
+              "samples": 160,
+              "median": 461.0,
+              "p95": 526.0,
+              "p99": 614.0,
+              "worst": 788.0,
+              "min": 444.0
+            },
+            "total_process_cpu_us": {
+              "samples": 160,
+              "median": 1571.0,
+              "p95": 1741.0,
+              "p99": 1892.0,
+              "worst": 1948.0,
+              "min": 1540.0
+            }
+          },
+          "repetitions": [
+            {
+              "rep": 0,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1113.389,
+                "p95": 1232.395,
+                "p99": 1234.919,
+                "worst": 1234.919,
+                "min": 1093.17
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 461.6,
+                "p95": 524.883,
+                "p99": 565.002,
+                "worst": 565.002,
+                "min": 444.835
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1574.349,
+                "p95": 1712.682,
+                "p99": 1743.989,
+                "worst": 1743.989,
+                "min": 1539.557
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1113.0,
+                "p95": 1232.0,
+                "p99": 1234.0,
+                "worst": 1234.0,
+                "min": 1093.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 461.0,
+                "p95": 525.0,
+                "p99": 565.0,
+                "worst": 565.0,
+                "min": 445.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1574.0,
+                "p95": 1712.0,
+                "p99": 1744.0,
+                "worst": 1744.0,
+                "min": 1540.0
+              }
+            },
+            {
+              "rep": 1,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1104.146,
+                "p95": 1135.872,
+                "p99": 1163.022,
+                "worst": 1163.022,
+                "min": 1093.45
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 458.175,
+                "p95": 486.627,
+                "p99": 504.593,
+                "worst": 504.593,
+                "min": 444.405
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1565.705,
+                "p95": 1604.623,
+                "p99": 1637.601,
+                "worst": 1637.601,
+                "min": 1542.953
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1104.0,
+                "p95": 1135.0,
+                "p99": 1161.0,
+                "worst": 1161.0,
+                "min": 1093.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 458.0,
+                "p95": 487.0,
+                "p99": 504.0,
+                "worst": 504.0,
+                "min": 444.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1565.0,
+                "p95": 1604.0,
+                "p99": 1637.0,
+                "worst": 1637.0,
+                "min": 1542.0
+              }
+            },
+            {
+              "rep": 2,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1117.045,
+                "p95": 1252.785,
+                "p99": 1331.881,
+                "worst": 1331.881,
+                "min": 1094.912
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 461.489,
+                "p95": 549.118,
+                "p99": 788.451,
+                "worst": 788.451,
+                "min": 444.936
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1584.274,
+                "p95": 1807.873,
+                "p99": 1892.627,
+                "worst": 1892.627,
+                "min": 1547.749
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1117.0,
+                "p95": 1251.0,
+                "p99": 1331.0,
+                "worst": 1331.0,
+                "min": 1094.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 461.0,
+                "p95": 549.0,
+                "p99": 788.0,
+                "worst": 788.0,
+                "min": 446.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1584.0,
+                "p95": 1808.0,
+                "p99": 1892.0,
+                "worst": 1892.0,
+                "min": 1547.0
+              }
+            },
+            {
+              "rep": 3,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1114.542,
+                "p95": 1279.665,
+                "p99": 1436.636,
+                "worst": 1436.636,
+                "min": 1093.641
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 460.138,
+                "p95": 526.025,
+                "p99": 557.321,
+                "worst": 557.321,
+                "min": 444.464
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1568.931,
+                "p95": 1741.805,
+                "p99": 1948.721,
+                "worst": 1948.721,
+                "min": 1545.666
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1115.0,
+                "p95": 1278.0,
+                "p99": 1436.0,
+                "worst": 1436.0,
+                "min": 1094.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 460.0,
+                "p95": 526.0,
+                "p99": 557.0,
+                "worst": 557.0,
+                "min": 444.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1569.0,
+                "p95": 1741.0,
+                "p99": 1948.0,
+                "worst": 1948.0,
+                "min": 1545.0
+              }
+            }
+          ]
+        },
+        {
+          "effect": "lava",
+          "quality": "full",
+          "rows": 4,
+          "metrics": {
+            "prepare_wall_us": {
+              "samples": 160,
+              "median": 1114.862,
+              "p95": 1261.398,
+              "p99": 1795.104,
+              "worst": 2046.124,
+              "min": 1093.03
+            },
+            "raster_wall_us": {
+              "samples": 160,
+              "median": 1253.416,
+              "p95": 1379.873,
+              "p99": 1467.993,
+              "worst": 1527.4,
+              "min": 1235.92
+            },
+            "total_wall_us": {
+              "samples": 160,
+              "median": 2368.809,
+              "p95": 2591.778,
+              "p99": 3032.527,
+              "worst": 3325.038,
+              "min": 2333.397
+            },
+            "prepare_process_cpu_us": {
+              "samples": 160,
+              "median": 1114.0,
+              "p95": 1259.0,
+              "p99": 1793.0,
+              "worst": 2045.0,
+              "min": 1092.0
+            },
+            "raster_process_cpu_us": {
+              "samples": 160,
+              "median": 1254.0,
+              "p95": 1380.0,
+              "p99": 1468.0,
+              "worst": 1527.0,
+              "min": 1236.0
+            },
+            "total_process_cpu_us": {
+              "samples": 160,
+              "median": 2368.0,
+              "p95": 2591.0,
+              "p99": 3032.0,
+              "worst": 3324.0,
+              "min": 2333.0
+            }
+          },
+          "repetitions": [
+            {
+              "rep": 0,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1113.37,
+                "p95": 1162.922,
+                "p99": 1259.975,
+                "worst": 1259.975,
+                "min": 1093.03
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1252.715,
+                "p95": 1383.798,
+                "p99": 1440.261,
+                "worst": 1440.261,
+                "min": 1236.24
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 2368.719,
+                "p95": 2542.504,
+                "p99": 2662.13,
+                "worst": 2662.13,
+                "min": 2336.492
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1113.0,
+                "p95": 1162.0,
+                "p99": 1259.0,
+                "worst": 1259.0,
+                "min": 1092.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1252.0,
+                "p95": 1384.0,
+                "p99": 1439.0,
+                "worst": 1439.0,
+                "min": 1236.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 2367.0,
+                "p95": 2542.0,
+                "p99": 2661.0,
+                "worst": 2661.0,
+                "min": 2337.0
+              }
+            },
+            {
+              "rep": 1,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1109.864,
+                "p95": 1212.135,
+                "p99": 1270.321,
+                "worst": 1270.321,
+                "min": 1093.23
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1250.862,
+                "p95": 1291.382,
+                "p99": 1326.985,
+                "worst": 1326.985,
+                "min": 1237.803
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 2361.958,
+                "p95": 2468.616,
+                "p99": 2541.393,
+                "worst": 2541.393,
+                "min": 2339.285
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1110.0,
+                "p95": 1211.0,
+                "p99": 1269.0,
+                "worst": 1269.0,
+                "min": 1093.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1251.0,
+                "p95": 1291.0,
+                "p99": 1326.0,
+                "worst": 1326.0,
+                "min": 1238.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 2362.0,
+                "p95": 2468.0,
+                "p99": 2541.0,
+                "worst": 2541.0,
+                "min": 2339.0
+              }
+            },
+            {
+              "rep": 2,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1114.732,
+                "p95": 1336.398,
+                "p99": 2046.124,
+                "worst": 2046.124,
+                "min": 1096.746
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1255.158,
+                "p95": 1366.483,
+                "p99": 1414.754,
+                "worst": 1414.754,
+                "min": 1237.182
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 2364.462,
+                "p95": 2676.152,
+                "p99": 3325.038,
+                "worst": 3325.038,
+                "min": 2342.691
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1114.0,
+                "p95": 1336.0,
+                "p99": 2045.0,
+                "worst": 2045.0,
+                "min": 1096.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1255.0,
+                "p95": 1367.0,
+                "p99": 1414.0,
+                "worst": 1414.0,
+                "min": 1237.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 2364.0,
+                "p95": 2675.0,
+                "p99": 3324.0,
+                "worst": 3324.0,
+                "min": 2342.0
+              }
+            },
+            {
+              "rep": 3,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1118.037,
+                "p95": 1297.171,
+                "p99": 1384.309,
+                "worst": 1384.309,
+                "min": 1095.544
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1255.299,
+                "p95": 1418.038,
+                "p99": 1527.4,
+                "worst": 1527.4,
+                "min": 1235.92
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 2386.635,
+                "p95": 2592.348,
+                "p99": 2823.449,
+                "worst": 2823.449,
+                "min": 2333.397
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1115.0,
+                "p95": 1259.0,
+                "p99": 1384.0,
+                "worst": 1384.0,
+                "min": 1094.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1255.0,
+                "p95": 1418.0,
+                "p99": 1527.0,
+                "worst": 1527.0,
+                "min": 1236.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 2378.0,
+                "p95": 2592.0,
+                "p99": 2818.0,
+                "worst": 2818.0,
+                "min": 2333.0
+              }
+            }
+          ]
+        },
+        {
+          "effect": "lava",
+          "quality": "full",
+          "rows": 8,
+          "metrics": {
+            "prepare_wall_us": {
+              "samples": 160,
+              "median": 1118.317,
+              "p95": 1325.702,
+              "p99": 2405.653,
+              "worst": 4070.766,
+              "min": 1092.799
+            },
+            "raster_wall_us": {
+              "samples": 160,
+              "median": 1258.643,
+              "p95": 1450.527,
+              "p99": 2390.26,
+              "worst": 2621.922,
+              "min": 1233.787
+            },
+            "total_wall_us": {
+              "samples": 160,
+              "median": 2393.394,
+              "p95": 2800.756,
+              "p99": 3858.964,
+              "worst": 5312.445,
+              "min": 2331.374
+            },
+            "prepare_process_cpu_us": {
+              "samples": 160,
+              "median": 1118.0,
+              "p95": 1259.0,
+              "p99": 1962.0,
+              "worst": 2036.0,
+              "min": 1092.0
+            },
+            "raster_process_cpu_us": {
+              "samples": 160,
+              "median": 1258.0,
+              "p95": 1450.0,
+              "p99": 2390.0,
+              "worst": 2622.0,
+              "min": 1234.0
+            },
+            "total_process_cpu_us": {
+              "samples": 160,
+              "median": 2392.0,
+              "p95": 2708.0,
+              "p99": 3489.0,
+              "worst": 3836.0,
+              "min": 2331.0
+            }
+          },
+          "repetitions": [
+            {
+              "rep": 0,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1117.746,
+                "p95": 1243.902,
+                "p99": 1260.927,
+                "worst": 1260.927,
+                "min": 1096.344
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1255.899,
+                "p95": 1433.581,
+                "p99": 2390.26,
+                "worst": 2390.26,
+                "min": 1235.72
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 2396.039,
+                "p95": 2593.349,
+                "p99": 3489.95,
+                "worst": 3489.95,
+                "min": 2337.983
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1117.0,
+                "p95": 1243.0,
+                "p99": 1259.0,
+                "worst": 1259.0,
+                "min": 1095.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1256.0,
+                "p95": 1434.0,
+                "p99": 2390.0,
+                "worst": 2390.0,
+                "min": 1236.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 2396.0,
+                "p95": 2593.0,
+                "p99": 3489.0,
+                "worst": 3489.0,
+                "min": 2338.0
+              }
+            },
+            {
+              "rep": 1,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1111.347,
+                "p95": 1170.974,
+                "p99": 1212.235,
+                "worst": 1212.235,
+                "min": 1094.372
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1242.35,
+                "p95": 1351.821,
+                "p99": 1379.242,
+                "worst": 1379.242,
+                "min": 1234.718
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 2363.672,
+                "p95": 2471.309,
+                "p99": 2491.209,
+                "worst": 2491.209,
+                "min": 2331.374
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1111.0,
+                "p95": 1171.0,
+                "p99": 1211.0,
+                "worst": 1211.0,
+                "min": 1094.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1243.0,
+                "p95": 1322.0,
+                "p99": 1379.0,
+                "worst": 1379.0,
+                "min": 1235.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 2362.0,
+                "p95": 2454.0,
+                "p99": 2491.0,
+                "worst": 2491.0,
+                "min": 2331.0
+              }
+            },
+            {
+              "rep": 2,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1153.169,
+                "p95": 2036.88,
+                "p99": 4070.766,
+                "worst": 4070.766,
+                "min": 1093.191
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1288.127,
+                "p95": 1632.695,
+                "p99": 2621.922,
+                "worst": 2621.922,
+                "min": 1235.32
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 2451.02,
+                "p95": 3755.331,
+                "p99": 5312.445,
+                "worst": 5312.445,
+                "min": 2344.693
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1146.0,
+                "p95": 1329.0,
+                "p99": 2036.0,
+                "worst": 2036.0,
+                "min": 1092.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1288.0,
+                "p95": 1633.0,
+                "p99": 2622.0,
+                "worst": 2622.0,
+                "min": 1235.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 2446.0,
+                "p95": 3359.0,
+                "p99": 3836.0,
+                "worst": 3836.0,
+                "min": 2342.0
+              }
+            },
+            {
+              "rep": 3,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1117.176,
+                "p95": 1334.366,
+                "p99": 1962.912,
+                "worst": 1962.912,
+                "min": 1092.799
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1256.451,
+                "p95": 1467.942,
+                "p99": 1496.745,
+                "worst": 1496.745,
+                "min": 1233.787
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 2367.918,
+                "p95": 2708.209,
+                "p99": 3348.803,
+                "worst": 3348.803,
+                "min": 2335.2
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1116.0,
+                "p95": 1333.0,
+                "p99": 1962.0,
+                "worst": 1962.0,
+                "min": 1092.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1257.0,
+                "p95": 1467.0,
+                "p99": 1497.0,
+                "worst": 1497.0,
+                "min": 1234.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 2368.0,
+                "p95": 2708.0,
+                "p99": 3348.0,
+                "worst": 3348.0,
+                "min": 2334.0
+              }
+            }
+          ]
+        },
+        {
+          "effect": "lava",
+          "quality": "full",
+          "rows": 16,
+          "metrics": {
+            "prepare_wall_us": {
+              "samples": 160,
+              "median": 1114.491,
+              "p95": 1273.015,
+              "p99": 2105.001,
+              "worst": 2196.876,
+              "min": 1091.077
+            },
+            "raster_wall_us": {
+              "samples": 160,
+              "median": 1254.208,
+              "p95": 1383.478,
+              "p99": 1560.148,
+              "worst": 1957.163,
+              "min": 1234.648
+            },
+            "total_wall_us": {
+              "samples": 160,
+              "median": 2370.792,
+              "p95": 2625.667,
+              "p99": 3388.862,
+              "worst": 3453.557,
+              "min": 2330.011
+            },
+            "prepare_process_cpu_us": {
+              "samples": 160,
+              "median": 1113.0,
+              "p95": 1272.0,
+              "p99": 2103.0,
+              "worst": 2195.0,
+              "min": 1091.0
+            },
+            "raster_process_cpu_us": {
+              "samples": 160,
+              "median": 1254.0,
+              "p95": 1384.0,
+              "p99": 1561.0,
+              "worst": 1957.0,
+              "min": 1235.0
+            },
+            "total_process_cpu_us": {
+              "samples": 160,
+              "median": 2368.0,
+              "p95": 2625.0,
+              "p99": 3388.0,
+              "worst": 3453.0,
+              "min": 2330.0
+            }
+          },
+          "repetitions": [
+            {
+              "rep": 0,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1115.523,
+                "p95": 1267.477,
+                "p99": 1387.303,
+                "worst": 1387.303,
+                "min": 1093.06
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1254.668,
+                "p95": 1376.928,
+                "p99": 1542.131,
+                "worst": 1542.131,
+                "min": 1235.61
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 2392.443,
+                "p95": 2551.498,
+                "p99": 2678.635,
+                "worst": 2678.635,
+                "min": 2335.329
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1115.0,
+                "p95": 1266.0,
+                "p99": 1387.0,
+                "worst": 1387.0,
+                "min": 1092.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1255.0,
+                "p95": 1376.0,
+                "p99": 1542.0,
+                "worst": 1542.0,
+                "min": 1235.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 2391.0,
+                "p95": 2551.0,
+                "p99": 2678.0,
+                "worst": 2678.0,
+                "min": 2335.0
+              }
+            },
+            {
+              "rep": 1,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1103.986,
+                "p95": 1140.529,
+                "p99": 1150.955,
+                "worst": 1150.955,
+                "min": 1091.217
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1246.245,
+                "p95": 1289.039,
+                "p99": 1355.326,
+                "worst": 1355.326,
+                "min": 1234.648
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 2354.107,
+                "p95": 2411.371,
+                "p99": 2456.828,
+                "worst": 2456.828,
+                "min": 2330.011
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1103.0,
+                "p95": 1140.0,
+                "p99": 1150.0,
+                "worst": 1150.0,
+                "min": 1091.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1245.0,
+                "p95": 1289.0,
+                "p99": 1355.0,
+                "worst": 1355.0,
+                "min": 1235.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 2354.0,
+                "p95": 2411.0,
+                "p99": 2456.0,
+                "worst": 2456.0,
+                "min": 2330.0
+              }
+            },
+            {
+              "rep": 2,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1123.755,
+                "p95": 1331.972,
+                "p99": 2105.001,
+                "worst": 2105.001,
+                "min": 1097.407
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1255.939,
+                "p95": 1376.157,
+                "p99": 1518.236,
+                "worst": 1518.236,
+                "min": 1236.522
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 2395.719,
+                "p95": 2626.118,
+                "p99": 3360.94,
+                "worst": 3360.94,
+                "min": 2337.984
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1123.0,
+                "p95": 1331.0,
+                "p99": 2103.0,
+                "worst": 2103.0,
+                "min": 1097.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1257.0,
+                "p95": 1376.0,
+                "p99": 1517.0,
+                "worst": 1517.0,
+                "min": 1236.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 2395.0,
+                "p95": 2625.0,
+                "p99": 3360.0,
+                "worst": 3360.0,
+                "min": 2338.0
+              }
+            },
+            {
+              "rep": 3,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 1113.771,
+                "p95": 1230.823,
+                "p99": 2196.876,
+                "worst": 2196.876,
+                "min": 1091.077
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1259.065,
+                "p95": 1429.456,
+                "p99": 1957.163,
+                "worst": 1957.163,
+                "min": 1236.551
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 2370.892,
+                "p95": 3071.724,
+                "p99": 3453.557,
+                "worst": 3453.557,
+                "min": 2335.52
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 1113.0,
+                "p95": 1231.0,
+                "p99": 2195.0,
+                "worst": 2195.0,
+                "min": 1091.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1259.0,
+                "p95": 1429.0,
+                "p99": 1957.0,
+                "worst": 1957.0,
+                "min": 1237.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 2370.0,
+                "p95": 3070.0,
+                "p99": 3453.0,
+                "worst": 3453.0,
+                "min": 2335.0
+              }
+            }
+          ]
+        },
+        {
+          "effect": "mercury",
+          "quality": "block2",
+          "rows": 4,
+          "metrics": {
+            "prepare_wall_us": {
+              "samples": 160,
+              "median": 563.58,
+              "p95": 645.28,
+              "p99": 808.211,
+              "worst": 962.928,
+              "min": 547.607
+            },
+            "raster_wall_us": {
+              "samples": 160,
+              "median": 542.329,
+              "p95": 613.343,
+              "p99": 681.684,
+              "worst": 8464.345,
+              "min": 522.119
+            },
+            "total_wall_us": {
+              "samples": 160,
+              "median": 1106.2,
+              "p95": 1225.335,
+              "p99": 1370.469,
+              "worst": 9427.273,
+              "min": 1081.733
+            },
+            "prepare_process_cpu_us": {
+              "samples": 160,
+              "median": 563.0,
+              "p95": 645.0,
+              "p99": 808.0,
+              "worst": 962.0,
+              "min": 547.0
+            },
+            "raster_process_cpu_us": {
+              "samples": 160,
+              "median": 542.0,
+              "p95": 613.0,
+              "p99": 681.0,
+              "worst": 8464.0,
+              "min": 522.0
+            },
+            "total_process_cpu_us": {
+              "samples": 160,
+              "median": 1106.0,
+              "p95": 1225.0,
+              "p99": 1369.0,
+              "worst": 9426.0,
+              "min": 1081.0
+            }
+          },
+          "repetitions": [
+            {
+              "rep": 0,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 585.071,
+                "p95": 677.889,
+                "p99": 962.928,
+                "worst": 962.928,
+                "min": 547.797
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 556.459,
+                "p95": 659.041,
+                "p99": 8464.345,
+                "worst": 8464.345,
+                "min": 525.104
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1142.112,
+                "p95": 1304.321,
+                "p99": 9427.273,
+                "worst": 9427.273,
+                "min": 1097.236
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 579.0,
+                "p95": 677.0,
+                "p99": 962.0,
+                "worst": 962.0,
+                "min": 547.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 556.0,
+                "p95": 659.0,
+                "p99": 8464.0,
+                "worst": 8464.0,
+                "min": 525.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1142.0,
+                "p95": 1304.0,
+                "p99": 9426.0,
+                "worst": 9426.0,
+                "min": 1097.0
+              }
+            },
+            {
+              "rep": 1,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 561.878,
+                "p95": 575.337,
+                "p99": 583.62,
+                "worst": 583.62,
+                "min": 547.756
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 540.216,
+                "p95": 546.175,
+                "p99": 547.626,
+                "worst": 547.626,
+                "min": 522.119
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1092.699,
+                "p95": 1110.475,
+                "p99": 1125.778,
+                "worst": 1125.778,
+                "min": 1081.733
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 562.0,
+                "p95": 575.0,
+                "p99": 583.0,
+                "worst": 583.0,
+                "min": 547.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 540.0,
+                "p95": 546.0,
+                "p99": 548.0,
+                "worst": 548.0,
+                "min": 522.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1092.0,
+                "p95": 1110.0,
+                "p99": 1126.0,
+                "worst": 1126.0,
+                "min": 1081.0
+              }
+            },
+            {
+              "rep": 2,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 562.118,
+                "p95": 580.234,
+                "p99": 623.158,
+                "worst": 623.158,
+                "min": 547.977
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 540.837,
+                "p95": 620.934,
+                "p99": 641.585,
+                "worst": 641.585,
+                "min": 524.202
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1097.446,
+                "p95": 1186.798,
+                "p99": 1207.488,
+                "worst": 1207.488,
+                "min": 1082.915
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 562.0,
+                "p95": 580.0,
+                "p99": 623.0,
+                "worst": 623.0,
+                "min": 548.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 541.0,
+                "p95": 621.0,
+                "p99": 642.0,
+                "worst": 642.0,
+                "min": 524.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1097.0,
+                "p95": 1186.0,
+                "p99": 1207.0,
+                "worst": 1207.0,
+                "min": 1083.0
+              }
+            },
+            {
+              "rep": 3,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 567.346,
+                "p95": 649.837,
+                "p99": 808.211,
+                "worst": 808.211,
+                "min": 547.607
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 542.81,
+                "p95": 599.593,
+                "p99": 681.684,
+                "worst": 681.684,
+                "min": 522.26
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1113.49,
+                "p95": 1233.237,
+                "p99": 1366.733,
+                "worst": 1366.733,
+                "min": 1084.727
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 567.0,
+                "p95": 649.0,
+                "p99": 808.0,
+                "worst": 808.0,
+                "min": 547.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 543.0,
+                "p95": 599.0,
+                "p99": 681.0,
+                "worst": 681.0,
+                "min": 523.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1113.0,
+                "p95": 1232.0,
+                "p99": 1366.0,
+                "worst": 1366.0,
+                "min": 1085.0
+              }
+            }
+          ]
+        },
+        {
+          "effect": "mercury",
+          "quality": "block2",
+          "rows": 8,
+          "metrics": {
+            "prepare_wall_us": {
+              "samples": 160,
+              "median": 563.119,
+              "p95": 630.349,
+              "p99": 766.438,
+              "worst": 769.013,
+              "min": 547.456
+            },
+            "raster_wall_us": {
+              "samples": 160,
+              "median": 540.727,
+              "p95": 605.992,
+              "p99": 710.416,
+              "worst": 1271.112,
+              "min": 517.923
+            },
+            "total_wall_us": {
+              "samples": 160,
+              "median": 1100.491,
+              "p95": 1204.895,
+              "p99": 1377.699,
+              "worst": 2040.125,
+              "min": 1080.491
+            },
+            "prepare_process_cpu_us": {
+              "samples": 160,
+              "median": 563.0,
+              "p95": 630.0,
+              "p99": 766.0,
+              "worst": 768.0,
+              "min": 547.0
+            },
+            "raster_process_cpu_us": {
+              "samples": 160,
+              "median": 541.0,
+              "p95": 606.0,
+              "p99": 709.0,
+              "worst": 1271.0,
+              "min": 518.0
+            },
+            "total_process_cpu_us": {
+              "samples": 160,
+              "median": 1100.0,
+              "p95": 1205.0,
+              "p99": 1377.0,
+              "worst": 2039.0,
+              "min": 1080.0
+            }
+          },
+          "repetitions": [
+            {
+              "rep": 0,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 563.249,
+                "p95": 630.349,
+                "p99": 766.438,
+                "worst": 766.438,
+                "min": 548.108
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 539.664,
+                "p95": 611.261,
+                "p99": 710.416,
+                "worst": 710.416,
+                "min": 521.118
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1101.733,
+                "p95": 1222.922,
+                "p99": 1377.699,
+                "worst": 1377.699,
+                "min": 1084.367
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 563.0,
+                "p95": 630.0,
+                "p99": 766.0,
+                "worst": 766.0,
+                "min": 548.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 539.0,
+                "p95": 611.0,
+                "p99": 709.0,
+                "worst": 709.0,
+                "min": 521.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1101.0,
+                "p95": 1222.0,
+                "p99": 1377.0,
+                "worst": 1377.0,
+                "min": 1084.0
+              }
+            },
+            {
+              "rep": 1,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 563.57,
+                "p95": 593.604,
+                "p99": 601.686,
+                "worst": 601.686,
+                "min": 547.887
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 537.902,
+                "p95": 564.742,
+                "p99": 592.693,
+                "worst": 592.693,
+                "min": 520.457
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1098.899,
+                "p95": 1145.497,
+                "p99": 1170.013,
+                "worst": 1170.013,
+                "min": 1081.483
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 563.0,
+                "p95": 593.0,
+                "p99": 601.0,
+                "worst": 601.0,
+                "min": 548.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 538.0,
+                "p95": 565.0,
+                "p99": 592.0,
+                "worst": 592.0,
+                "min": 520.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1099.0,
+                "p95": 1145.0,
+                "p99": 1169.0,
+                "worst": 1169.0,
+                "min": 1081.0
+              }
+            },
+            {
+              "rep": 2,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 563.08,
+                "p95": 645.731,
+                "p99": 674.424,
+                "worst": 674.424,
+                "min": 547.456
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 540.947,
+                "p95": 568.598,
+                "p99": 625.562,
+                "worst": 625.562,
+                "min": 517.923
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1100.09,
+                "p95": 1204.174,
+                "p99": 1240.618,
+                "worst": 1240.618,
+                "min": 1080.491
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 562.0,
+                "p95": 645.0,
+                "p99": 672.0,
+                "worst": 672.0,
+                "min": 547.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 541.0,
+                "p95": 568.0,
+                "p99": 626.0,
+                "worst": 626.0,
+                "min": 518.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1099.0,
+                "p95": 1204.0,
+                "p99": 1240.0,
+                "worst": 1240.0,
+                "min": 1080.0
+              }
+            },
+            {
+              "rep": 3,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 562.84,
+                "p95": 674.754,
+                "p99": 769.013,
+                "worst": 769.013,
+                "min": 547.907
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 540.837,
+                "p95": 636.117,
+                "p99": 1271.112,
+                "worst": 1271.112,
+                "min": 523.881
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1100.131,
+                "p95": 1237.623,
+                "p99": 2040.125,
+                "worst": 2040.125,
+                "min": 1085.178
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 562.0,
+                "p95": 674.0,
+                "p99": 768.0,
+                "worst": 768.0,
+                "min": 547.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 541.0,
+                "p95": 635.0,
+                "p99": 1271.0,
+                "worst": 1271.0,
+                "min": 524.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1100.0,
+                "p95": 1238.0,
+                "p99": 2039.0,
+                "worst": 2039.0,
+                "min": 1085.0
+              }
+            }
+          ]
+        },
+        {
+          "effect": "mercury",
+          "quality": "block2",
+          "rows": 16,
+          "metrics": {
+            "prepare_wall_us": {
+              "samples": 160,
+              "median": 563.02,
+              "p95": 656.958,
+              "p99": 691.659,
+              "worst": 1065.67,
+              "min": 547.987
+            },
+            "raster_wall_us": {
+              "samples": 160,
+              "median": 542.239,
+              "p95": 698.619,
+              "p99": 793.689,
+              "worst": 1685.502,
+              "min": 517.943
+            },
+            "total_wall_us": {
+              "samples": 160,
+              "median": 1103.115,
+              "p95": 1341.916,
+              "p99": 1417.108,
+              "worst": 2751.172,
+              "min": 1080.17
+            },
+            "prepare_process_cpu_us": {
+              "samples": 160,
+              "median": 563.0,
+              "p95": 656.0,
+              "p99": 690.0,
+              "worst": 1065.0,
+              "min": 548.0
+            },
+            "raster_process_cpu_us": {
+              "samples": 160,
+              "median": 542.0,
+              "p95": 692.0,
+              "p99": 793.0,
+              "worst": 1685.0,
+              "min": 518.0
+            },
+            "total_process_cpu_us": {
+              "samples": 160,
+              "median": 1103.0,
+              "p95": 1339.0,
+              "p99": 1416.0,
+              "worst": 2750.0,
+              "min": 1080.0
+            }
+          },
+          "repetitions": [
+            {
+              "rep": 0,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 563.269,
+                "p95": 633.634,
+                "p99": 678.339,
+                "worst": 678.339,
+                "min": 548.247
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 544.152,
+                "p95": 637.629,
+                "p99": 727.071,
+                "worst": 727.071,
+                "min": 518.714
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1100.241,
+                "p95": 1256.21,
+                "p99": 1289.86,
+                "worst": 1289.86,
+                "min": 1080.17
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 563.0,
+                "p95": 633.0,
+                "p99": 677.0,
+                "worst": 677.0,
+                "min": 548.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 544.0,
+                "p95": 637.0,
+                "p99": 727.0,
+                "worst": 727.0,
+                "min": 518.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1100.0,
+                "p95": 1255.0,
+                "p99": 1289.0,
+                "worst": 1289.0,
+                "min": 1080.0
+              }
+            },
+            {
+              "rep": 1,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 562.609,
+                "p95": 569.88,
+                "p99": 635.056,
+                "worst": 635.056,
+                "min": 547.987
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 538.263,
+                "p95": 563.84,
+                "p99": 791.295,
+                "worst": 791.295,
+                "min": 520.046
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1095.263,
+                "p95": 1142.442,
+                "p99": 1354.765,
+                "worst": 1354.765,
+                "min": 1081.353
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 562.0,
+                "p95": 570.0,
+                "p99": 634.0,
+                "worst": 634.0,
+                "min": 548.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 538.0,
+                "p95": 562.0,
+                "p99": 592.0,
+                "worst": 592.0,
+                "min": 520.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1095.0,
+                "p95": 1124.0,
+                "p99": 1199.0,
+                "worst": 1199.0,
+                "min": 1081.0
+              }
+            },
+            {
+              "rep": 2,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 564.271,
+                "p95": 679.031,
+                "p99": 1065.67,
+                "worst": 1065.67,
+                "min": 548.177
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 555.358,
+                "p95": 725.449,
+                "p99": 1685.502,
+                "worst": 1685.502,
+                "min": 517.943
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1140.56,
+                "p95": 1396.377,
+                "p99": 2751.172,
+                "worst": 2751.172,
+                "min": 1080.882
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 564.0,
+                "p95": 677.0,
+                "p99": 1065.0,
+                "worst": 1065.0,
+                "min": 548.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 556.0,
+                "p95": 726.0,
+                "p99": 1685.0,
+                "worst": 1685.0,
+                "min": 518.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1140.0,
+                "p95": 1396.0,
+                "p99": 2750.0,
+                "worst": 2750.0,
+                "min": 1081.0
+              }
+            },
+            {
+              "rep": 3,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 562.449,
+                "p95": 611.4,
+                "p99": 644.068,
+                "worst": 644.068,
+                "min": 548.017
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 541.257,
+                "p95": 617.67,
+                "p99": 793.689,
+                "worst": 793.689,
+                "min": 521.538
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1106.77,
+                "p95": 1179.648,
+                "p99": 1341.916,
+                "worst": 1341.916,
+                "min": 1085.008
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 562.0,
+                "p95": 610.0,
+                "p99": 643.0,
+                "worst": 643.0,
+                "min": 548.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 541.0,
+                "p95": 617.0,
+                "p99": 793.0,
+                "worst": 793.0,
+                "min": 522.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1106.0,
+                "p95": 1179.0,
+                "p99": 1341.0,
+                "worst": 1341.0,
+                "min": 1085.0
+              }
+            }
+          ]
+        },
+        {
+          "effect": "mercury",
+          "quality": "full",
+          "rows": 4,
+          "metrics": {
+            "prepare_wall_us": {
+              "samples": 160,
+              "median": 563.82,
+              "p95": 616.638,
+              "p99": 782.702,
+              "worst": 824.445,
+              "min": 547.626
+            },
+            "raster_wall_us": {
+              "samples": 160,
+              "median": 1401.865,
+              "p95": 1541.451,
+              "p99": 1674.626,
+              "worst": 2358.844,
+              "min": 1366.302
+            },
+            "total_wall_us": {
+              "samples": 160,
+              "median": 1963.661,
+              "p95": 2148.785,
+              "p99": 2300.488,
+              "worst": 2933.601,
+              "min": 1930.122
+            },
+            "prepare_process_cpu_us": {
+              "samples": 160,
+              "median": 563.0,
+              "p95": 616.0,
+              "p99": 781.0,
+              "worst": 822.0,
+              "min": 547.0
+            },
+            "raster_process_cpu_us": {
+              "samples": 160,
+              "median": 1402.0,
+              "p95": 1540.0,
+              "p99": 1675.0,
+              "worst": 2358.0,
+              "min": 1367.0
+            },
+            "total_process_cpu_us": {
+              "samples": 160,
+              "median": 1963.0,
+              "p95": 2148.0,
+              "p99": 2300.0,
+              "worst": 2932.0,
+              "min": 1930.0
+            }
+          },
+          "repetitions": [
+            {
+              "rep": 0,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 563.82,
+                "p95": 625.862,
+                "p99": 824.445,
+                "worst": 824.445,
+                "min": 548.598
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1403.998,
+                "p95": 1567.718,
+                "p99": 1674.626,
+                "worst": 1674.626,
+                "min": 1366.302
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1968.178,
+                "p95": 2221.782,
+                "p99": 2300.488,
+                "worst": 2300.488,
+                "min": 1930.122
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 563.0,
+                "p95": 625.0,
+                "p99": 822.0,
+                "worst": 822.0,
+                "min": 548.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1404.0,
+                "p95": 1567.0,
+                "p99": 1675.0,
+                "worst": 1675.0,
+                "min": 1367.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1968.0,
+                "p95": 2221.0,
+                "p99": 2300.0,
+                "worst": 2300.0,
+                "min": 1930.0
+              }
+            },
+            {
+              "rep": 1,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 562.488,
+                "p95": 575.848,
+                "p99": 615.787,
+                "worst": 615.787,
+                "min": 547.977
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1395.585,
+                "p95": 1417.447,
+                "p99": 1521.541,
+                "worst": 1521.541,
+                "min": 1368.205
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1954.318,
+                "p95": 2005.194,
+                "p99": 2082.817,
+                "worst": 2082.817,
+                "min": 1930.523
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 562.0,
+                "p95": 575.0,
+                "p99": 616.0,
+                "worst": 616.0,
+                "min": 547.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1395.0,
+                "p95": 1418.0,
+                "p99": 1521.0,
+                "worst": 1521.0,
+                "min": 1368.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1954.0,
+                "p95": 2004.0,
+                "p99": 2082.0,
+                "worst": 2082.0,
+                "min": 1930.0
+              }
+            },
+            {
+              "rep": 2,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 562.839,
+                "p95": 577.591,
+                "p99": 605.422,
+                "worst": 605.422,
+                "min": 547.626
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1395.876,
+                "p95": 1474.712,
+                "p99": 1555.451,
+                "worst": 1555.451,
+                "min": 1373.312
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1959.045,
+                "p95": 2037.23,
+                "p99": 2122.376,
+                "worst": 2122.376,
+                "min": 1935.2
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 563.0,
+                "p95": 577.0,
+                "p99": 604.0,
+                "worst": 604.0,
+                "min": 547.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1395.0,
+                "p95": 1474.0,
+                "p99": 1555.0,
+                "worst": 1555.0,
+                "min": 1373.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1959.0,
+                "p95": 2036.0,
+                "p99": 2122.0,
+                "worst": 2122.0,
+                "min": 1935.0
+              }
+            },
+            {
+              "rep": 3,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 566.845,
+                "p95": 632.001,
+                "p99": 782.702,
+                "worst": 782.702,
+                "min": 548.178
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1413.322,
+                "p95": 1562.542,
+                "p99": 2358.844,
+                "worst": 2358.844,
+                "min": 1381.765
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1986.116,
+                "p95": 2184.708,
+                "p99": 2933.601,
+                "worst": 2933.601,
+                "min": 1944.915
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 567.0,
+                "p95": 632.0,
+                "p99": 781.0,
+                "worst": 781.0,
+                "min": 548.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1413.0,
+                "p95": 1562.0,
+                "p99": 2358.0,
+                "worst": 2358.0,
+                "min": 1382.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1986.0,
+                "p95": 2183.0,
+                "p99": 2932.0,
+                "worst": 2932.0,
+                "min": 1945.0
+              }
+            }
+          ]
+        },
+        {
+          "effect": "mercury",
+          "quality": "full",
+          "rows": 8,
+          "metrics": {
+            "prepare_wall_us": {
+              "samples": 160,
+              "median": 564.261,
+              "p95": 668.084,
+              "p99": 1095.093,
+              "worst": 1311.832,
+              "min": 547.636
+            },
+            "raster_wall_us": {
+              "samples": 160,
+              "median": 1410.438,
+              "p95": 1653.024,
+              "p99": 1703.078,
+              "worst": 2005.504,
+              "min": 1372.572
+            },
+            "total_wall_us": {
+              "samples": 160,
+              "median": 1975.8,
+              "p95": 2278.085,
+              "p99": 2637.905,
+              "worst": 2807.976,
+              "min": 1928.891
+            },
+            "prepare_process_cpu_us": {
+              "samples": 160,
+              "median": 564.0,
+              "p95": 667.0,
+              "p99": 1094.0,
+              "worst": 1311.0,
+              "min": 547.0
+            },
+            "raster_process_cpu_us": {
+              "samples": 160,
+              "median": 1410.0,
+              "p95": 1624.0,
+              "p99": 1702.0,
+              "worst": 1702.0,
+              "min": 1372.0
+            },
+            "total_process_cpu_us": {
+              "samples": 160,
+              "median": 1975.0,
+              "p95": 2260.0,
+              "p99": 2637.0,
+              "worst": 2807.0,
+              "min": 1929.0
+            }
+          },
+          "repetitions": [
+            {
+              "rep": 0,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 569.098,
+                "p95": 647.734,
+                "p99": 674.043,
+                "worst": 674.043,
+                "min": 548.167
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1468.032,
+                "p95": 1695.767,
+                "p99": 1703.078,
+                "worst": 1703.078,
+                "min": 1379.361
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 2048.757,
+                "p95": 2254.21,
+                "p99": 2278.085,
+                "worst": 2278.085,
+                "min": 1932.996
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 568.0,
+                "p95": 647.0,
+                "p99": 673.0,
+                "worst": 673.0,
+                "min": 547.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1468.0,
+                "p95": 1695.0,
+                "p99": 1702.0,
+                "worst": 1702.0,
+                "min": 1379.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 2047.0,
+                "p95": 2253.0,
+                "p99": 2277.0,
+                "worst": 2277.0,
+                "min": 1932.0
+              }
+            },
+            {
+              "rep": 1,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 563.319,
+                "p95": 577.831,
+                "p99": 578.362,
+                "worst": 578.362,
+                "min": 548.688
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1391.559,
+                "p95": 1463.405,
+                "p99": 1616.38,
+                "worst": 1616.38,
+                "min": 1372.572
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1954.93,
+                "p95": 2029.618,
+                "p99": 2177.426,
+                "worst": 2177.426,
+                "min": 1928.891
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 563.0,
+                "p95": 578.0,
+                "p99": 578.0,
+                "worst": 578.0,
+                "min": 548.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1392.0,
+                "p95": 1463.0,
+                "p99": 1616.0,
+                "worst": 1616.0,
+                "min": 1372.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1954.0,
+                "p95": 2029.0,
+                "p99": 2177.0,
+                "worst": 2177.0,
+                "min": 1929.0
+              }
+            },
+            {
+              "rep": 2,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 565.102,
+                "p95": 689.846,
+                "p99": 797.965,
+                "worst": 797.965,
+                "min": 548.117
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1411.699,
+                "p95": 1684.451,
+                "p99": 1699.133,
+                "worst": 1699.133,
+                "min": 1373.183
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1975.65,
+                "p95": 2352.535,
+                "p99": 2388.979,
+                "worst": 2388.979,
+                "min": 1931.145
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 564.0,
+                "p95": 689.0,
+                "p99": 797.0,
+                "worst": 797.0,
+                "min": 547.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1412.0,
+                "p95": 1684.0,
+                "p99": 1699.0,
+                "worst": 1699.0,
+                "min": 1373.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1975.0,
+                "p95": 2351.0,
+                "p99": 2388.0,
+                "worst": 2388.0,
+                "min": 1931.0
+              }
+            },
+            {
+              "rep": 3,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 563.991,
+                "p95": 616.639,
+                "p99": 1311.832,
+                "worst": 1311.832,
+                "min": 547.636
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1424.117,
+                "p95": 1590.593,
+                "p99": 2005.504,
+                "worst": 2005.504,
+                "min": 1379.983
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1991.494,
+                "p95": 2604.326,
+                "p99": 2807.976,
+                "worst": 2807.976,
+                "min": 1942.061
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 563.0,
+                "p95": 615.0,
+                "p99": 1311.0,
+                "worst": 1311.0,
+                "min": 547.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1424.0,
+                "p95": 1590.0,
+                "p99": 1624.0,
+                "worst": 1624.0,
+                "min": 1380.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1991.0,
+                "p95": 2187.0,
+                "p99": 2807.0,
+                "worst": 2807.0,
+                "min": 1941.0
+              }
+            }
+          ]
+        },
+        {
+          "effect": "mercury",
+          "quality": "full",
+          "rows": 16,
+          "metrics": {
+            "prepare_wall_us": {
+              "samples": 160,
+              "median": 564.582,
+              "p95": 707.382,
+              "p99": 913.636,
+              "worst": 1338.321,
+              "min": 547.696
+            },
+            "raster_wall_us": {
+              "samples": 160,
+              "median": 1419.15,
+              "p95": 1713.534,
+              "p99": 3556.779,
+              "worst": 4483.103,
+              "min": 1368.926
+            },
+            "total_wall_us": {
+              "samples": 160,
+              "median": 2001.007,
+              "p95": 2384.252,
+              "p99": 4125.026,
+              "worst": 5033.754,
+              "min": 1929.141
+            },
+            "prepare_process_cpu_us": {
+              "samples": 160,
+              "median": 564.0,
+              "p95": 706.0,
+              "p99": 912.0,
+              "worst": 1336.0,
+              "min": 547.0
+            },
+            "raster_process_cpu_us": {
+              "samples": 160,
+              "median": 1416.0,
+              "p95": 1713.0,
+              "p99": 3556.0,
+              "worst": 4482.0,
+              "min": 1368.0
+            },
+            "total_process_cpu_us": {
+              "samples": 160,
+              "median": 1998.0,
+              "p95": 2384.0,
+              "p99": 4124.0,
+              "worst": 5033.0,
+              "min": 1929.0
+            }
+          },
+          "repetitions": [
+            {
+              "rep": 0,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 565.352,
+                "p95": 734.793,
+                "p99": 897.131,
+                "worst": 897.131,
+                "min": 548.177
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1427.232,
+                "p95": 1743.087,
+                "p99": 2084.12,
+                "worst": 2084.12,
+                "min": 1372.902
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 2017.161,
+                "p95": 2323.822,
+                "p99": 2981.251,
+                "worst": 2981.251,
+                "min": 1936.202
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 565.0,
+                "p95": 733.0,
+                "p99": 896.0,
+                "worst": 896.0,
+                "min": 548.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1427.0,
+                "p95": 1744.0,
+                "p99": 2085.0,
+                "worst": 2085.0,
+                "min": 1373.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 2017.0,
+                "p95": 2323.0,
+                "p99": 2981.0,
+                "worst": 2981.0,
+                "min": 1935.0
+              }
+            },
+            {
+              "rep": 1,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 564.201,
+                "p95": 623.889,
+                "p99": 913.636,
+                "worst": 913.636,
+                "min": 548.077
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1408.324,
+                "p95": 1538.566,
+                "p99": 1808.794,
+                "worst": 1808.794,
+                "min": 1368.926
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 1972.014,
+                "p95": 2109.026,
+                "p99": 2384.252,
+                "worst": 2384.252,
+                "min": 1930.513
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 564.0,
+                "p95": 623.0,
+                "p99": 912.0,
+                "worst": 912.0,
+                "min": 548.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1408.0,
+                "p95": 1537.0,
+                "p99": 1808.0,
+                "worst": 1808.0,
+                "min": 1368.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1972.0,
+                "p95": 2109.0,
+                "p99": 2384.0,
+                "worst": 2384.0,
+                "min": 1930.0
+              }
+            },
+            {
+              "rep": 2,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 563.35,
+                "p95": 665.37,
+                "p99": 848.57,
+                "worst": 848.57,
+                "min": 547.696
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1409.386,
+                "p95": 1728.837,
+                "p99": 4483.103,
+                "worst": 4483.103,
+                "min": 1370.419
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 2003.441,
+                "p95": 2403.81,
+                "p99": 5033.754,
+                "worst": 5033.754,
+                "min": 1929.141
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 563.0,
+                "p95": 665.0,
+                "p99": 848.0,
+                "worst": 848.0,
+                "min": 547.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1407.0,
+                "p95": 1729.0,
+                "p99": 4482.0,
+                "worst": 4482.0,
+                "min": 1371.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 1986.0,
+                "p95": 2403.0,
+                "p99": 5033.0,
+                "worst": 5033.0,
+                "min": 1929.0
+              }
+            },
+            {
+              "rep": 3,
+              "prepare_wall_us": {
+                "samples": 40,
+                "median": 569.669,
+                "p95": 649.256,
+                "p99": 1338.321,
+                "worst": 1338.321,
+                "min": 548.057
+              },
+              "raster_wall_us": {
+                "samples": 40,
+                "median": 1423.887,
+                "p95": 1547.099,
+                "p99": 1822.285,
+                "worst": 1822.285,
+                "min": 1379.992
+              },
+              "total_wall_us": {
+                "samples": 40,
+                "median": 2010.121,
+                "p95": 2232.498,
+                "p99": 2850.168,
+                "worst": 2850.168,
+                "min": 1932.706
+              },
+              "prepare_process_cpu_us": {
+                "samples": 40,
+                "median": 569.0,
+                "p95": 648.0,
+                "p99": 1336.0,
+                "worst": 1336.0,
+                "min": 548.0
+              },
+              "raster_process_cpu_us": {
+                "samples": 40,
+                "median": 1423.0,
+                "p95": 1547.0,
+                "p99": 1822.0,
+                "worst": 1822.0,
+                "min": 1380.0
+              },
+              "total_process_cpu_us": {
+                "samples": 40,
+                "median": 2009.0,
+                "p95": 2231.0,
+                "p99": 2848.0,
+                "worst": 2848.0,
+                "min": 1933.0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "classification": "Retained deterministic hash values from completed host validation; no physical board measurement",
+  "reference_source_commit": "32c947c5e2af850839770aad5ac444c78c8ebe0a",
+  "quality": "block2",
+  "specification": "Output pixel (x,y) equals full-quality pixel at (x & ~1,y & ~1); unchanged fields/tick and full 153600-byte RGB565 transfer.",
+  "tick": 17,
+  "width": 320,
+  "height": 240,
+  "format": "rgb565le",
+  "runtime_loss_note": "The original local raw images became inaccessible when the executor failed. These exact values were printed before failure. CI must regenerate and compare image bytes to these hashes before delivery.",
+  "frames": [
+    {
+      "effect": "ice",
+      "bytes": 153600,
+      "fnv32": "47bab02d",
+      "sha256": "9a78e50c71b4333db5745d136772a27a1ae04c83678cd652ebc992cd2a902ea3"
+    },
+    {
+      "effect": "mercury",
+      "bytes": 153600,
+      "fnv32": "5f9614fd",
+      "sha256": "ca1f8b96abfc37d87f68c10c491569b9878ab39e66dd37dd0f3231b035d8ecf6"
+    },
+    {
+      "effect": "lava",
+      "bytes": 153600,
+      "fnv32": "31ea4edd",
+      "sha256": "d080c8140536e2dddb68925f43be794dadd994ead295649ff256e91c24511d6f"
+    }
+  ]
+}

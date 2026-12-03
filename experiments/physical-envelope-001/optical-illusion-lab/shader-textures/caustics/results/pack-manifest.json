@@ -1,0 +1,109 @@
+{
+  "status": "HOST_CHECKED_XTENSA_COMPILE_ONLY_NOT_PHYSICALLY_QUALIFIED",
+  "target_intent": "classic ESP32 LX6 with ILI9341 CYD, native 320x240 RGB565",
+  "hardware_accessed": false,
+  "content_digest": "7fee92488c62a78a5366fec5755d23a384faa8a72cd74d700c184fdf1cf32b4f",
+  "file_count": 20,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 31,
+      "sha256": "64a07db4b2c77ad3b5d462aceae439ee490bcc5268b551fa6fa680b7244a5179"
+    },
+    {
+      "path": "host_oracle.py",
+      "bytes": 10012,
+      "sha256": "a497afd7d68fdbb3bc67496a4e6cecc826f81f07c1b4df4a64ff66778760446a"
+    },
+    {
+      "path": "previews/pool_caustics-frame47.png",
+      "bytes": 62031,
+      "sha256": "58f4c114b618f3a00a97d945345c1c35ce0303157397aa48b7a6137405422be5"
+    },
+    {
+      "path": "previews/pool_caustics-frame47.rgb565le",
+      "bytes": 153600,
+      "sha256": "d05415ed3b9816e0dbf221658ba403501ee63c24a9fab795e5dbac9fb6aad9e9"
+    },
+    {
+      "path": "previews/turbulent_marble-frame47.png",
+      "bytes": 103376,
+      "sha256": "c0e101437b05ea577f81200ae3c6da45d3d3b31754466090a2d40f830b76a84d"
+    },
+    {
+      "path": "previews/turbulent_marble-frame47.rgb565le",
+      "bytes": 153600,
+      "sha256": "e1c089843c92aeeb153e3851b1e1adf3826b3721b4ea0cd81a31e99932997660"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4461,
+      "sha256": "0f985b891f321d4c99a145cbff6f8717d8f170ca4195c065d95bb26440e1e727"
+    },
+    {
+      "path": "results/host-check.json",
+      "bytes": 814,
+      "sha256": "9083a18d47a8837fbe6cb6c6ca734dd5656a285ab53668115849597ce2b51e39"
+    },
+    {
+      "path": "results/host-cpp-check.json",
+      "bytes": 11189,
+      "sha256": "2ba037093f80570f35bb7ffbc15c6c623dfee5eadada16d49f550cbcf718f528"
+    },
+    {
+      "path": "results/xtensa-build.json",
+      "bytes": 1436,
+      "sha256": "85cae02e1ddbfca7e275afee51a0720e8ee1b0097de462d278df192a76088888"
+    },
+    {
+      "path": "results/xtensa-o2.log",
+      "bytes": 419,
+      "sha256": "6844f077865ff501dbb6ae7099da01f74d782e59ec628a49cbc305ff5de5baf4"
+    },
+    {
+      "path": "results/xtensa-o3.log",
+      "bytes": 419,
+      "sha256": "570b39534ce262b24ad08503480d37a48f74765f0ef85af75c354a5df19eca46"
+    },
+    {
+      "path": "src/shader_tables.h",
+      "bytes": 5069,
+      "sha256": "b837d6cfee8b21384ecde408e26b354f4ba6b317cdf2db457cdffe6764a4dcef"
+    },
+    {
+      "path": "src/shader_textures.cpp",
+      "bytes": 3538,
+      "sha256": "eff05ce55537d701c048f70be2b0705a42b331a0ffc801f1bb41a55acf2c81db"
+    },
+    {
+      "path": "src/shader_textures.h",
+      "bytes": 731,
+      "sha256": "a6f3eb6bcc39902b9a72c5011d7617421128449c0db64a6c35ff817055033f10"
+    },
+    {
+      "path": "tools/build_xtensa.py",
+      "bytes": 3404,
+      "sha256": "60b2608e5b30613b7e23db7da2a68c3861236674a21febcbcb2be3ec9c95a5d9"
+    },
+    {
+      "path": "tools/generate_manifest.py",
+      "bytes": 1687,
+      "sha256": "ce983f42ad5a4c7fd96b5216d1b0f9ce7152c7c594848da13c06dfdde99daf04"
+    },
+    {
+      "path": "tools/generate_tables.py",
+      "bytes": 2193,
+      "sha256": "64da8721fbffcfafadad41a767b0bc81ca9e0d5c0ef31f90abb35be7613e87e6"
+    },
+    {
+      "path": "tools/host_cpp_check.py",
+      "bytes": 5688,
+      "sha256": "5583bc5bc79aad097bc76bc0631516821e13abb817d25df421955611a0790ec0"
+    },
+    {
+      "path": "tools/host_cpp_compare.cpp",
+      "bytes": 3440,
+      "sha256": "739fc9c2e10ce885ebeac428b3534fda690403e8168c562a6981a632c85298d5"
+    }
+  ]
+}

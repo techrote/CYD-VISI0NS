@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "classification": "Regenerated host BLOCK2 previews and deterministic hashes; no physical evidence",
+  "git_head": "88478ac234ea2960c75e3eddf5e48aa1267daeb6",
+  "frames": 72,
+  "frozen_frame17_sha256_match": true,
+  "source_sha256": {
+    "src/material_block2.cpp": "fe652a6878d5c11c5257f541d94b0e1987ba3faf5d5f1bf1f3dc9c19537c5d83",
+    "src/material_block2.h": "b5ae1da854ebf5837ee9a45f8ed2f6467ae0ef65bb1a094fef5fc91a3145a302",
+    "src/material_dispatch.cpp": "f61cbf1826b951de1a40063c182f3b59be1a77d32d8d01a6e89db47be2a74f62",
+    "src/material_fluids.cpp": "28c09191a65f88862601c10b23f59abdb12677926ca683cafa62bf2d51fce3ae",
+    "src/material_nature.cpp": "396108e57f25051e551d1e296f9d0846af1009b63fdeb95ae21437af457ced11",
+    "src/material_signal.cpp": "02c813c6ffdc72d5a55d1526113bf13508dec402004b389393581dea2c44db10",
+    "src/material_thermal.cpp": "6a16ad0c8fdbcbd209f1c8ef6a3cefdc411655cfae6e7ef599f39cf8442e3fa2",
+    "src/material_vapour.cpp": "64b2d75d98949998f64b82bc53ae3835b73ef824ed094edd0dbcca64fc66101c",
+    "src/material_wires.cpp": "0fc36a98574239d02721172fab2e09ec012f7af3b853d6f18cb68565c2d9d675",
+    "src/material_exact_luts.h": "faac1ac4ea4fcc7f1a3aaf3c79ed2caed7145277293687c9fe6ff2d7f0199343",
+    "tools/material_block2_check.cpp": "be45699c3b1e1a0311007a6cb2bd030c9783761469addb5a854ada2eb1b5b8b2",
+    "tools/material_block2_evidence.py": "89941abd4cc8c3e66be3f5e820e26ecb3d0a1b873f3df8cb92814524e107ea14",
+    "tools/material_block2_bench.cpp": "a0dd3b0d267355d1e4a2d43dc030c68f3c694a68941e573d610b5669f80dea8f"
+  },
+  "manifest_sha256": "b5b1124dfb0cc7fbd0f39796f7057396c0a5129134c92ec0d1a4879fce85a0c7",
+  "correctness_log_sha256": "c5430159cef8508a90a40ddee6594a75c21e7d862fc0e5be5e9cb66e774f3809",
+  "timing_sets": [
+    "candidate-88478ac-o3"
+  ],
+  "benchmark": {
+    "csv_sha256": "668c4706307bb7d50b8a70a7b8c4d84215eeb1335d3876c8a14e477b972155ef",
+    "csv_bytes": 238371,
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "host_machine": "x86_64",
+    "compile_command": "g++ -std=c++11 -O3 -Wall -Wextra -Werror src/material_*.cpp tools/material_block2_bench.cpp -o block2-bench-o3",
+    "scope": "Host elapsed wall and process CPU time only; no display/DMA/target performance measurement"
+  }
+}

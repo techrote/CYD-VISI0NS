@@ -1,0 +1,64 @@
+{
+  "status": "HOST_PREVIEWS_ONLY_NOT_LCD_CAPTURE",
+  "output": "shader-textures-contact-sheet.png",
+  "output_size": [
+    992,
+    552
+  ],
+  "output_sha256": "ae1438481db1d80b13bd3f146ff72f8c46bb9d8ad8636771ec0f2dcf54e29307",
+  "cell_size": [
+    320,
+    240
+  ],
+  "label_pixels": 24,
+  "inputs": [
+    {
+      "path": "flow/previews/silk_flow_frame091_hue19.png",
+      "sha256": "2ab07b346e8f84571e5314adec93f62370adddfb1d360801098a334cc5ae16cf",
+      "size": [
+        320,
+        240
+      ]
+    },
+    {
+      "path": "flow/previews/braided_currents_frame091_hue19.png",
+      "sha256": "c28f86ef818270e185a3059729d438d36075d7218b29a6a861ef0e71b7cb2b0d",
+      "size": [
+        320,
+        240
+      ]
+    },
+    {
+      "path": "caustics/previews/pool_caustics-frame47.png",
+      "sha256": "58f4c114b618f3a00a97d945345c1c35ce0303157397aa48b7a6137405422be5",
+      "size": [
+        320,
+        240
+      ]
+    },
+    {
+      "path": "caustics/previews/turbulent_marble-frame47.png",
+      "sha256": "c0e101437b05ea577f81200ae3c6da45d3d3b31754466090a2d40f830b76a84d",
+      "size": [
+        320,
+        240
+      ]
+    },
+    {
+      "path": "optics/previews/liquid_crystal_096.png",
+      "sha256": "61982d86509531d288fd0cc781c553194bdda9a6d6852a4ff08f007ea77c595f",
+      "size": [
+        320,
+        240
+      ]
+    },
+    {
+      "path": "optics/previews/thin_film_moire_096.png",
+      "sha256": "6020747da1d141bebb68e086c349a5954242c47f33c785e368752fc09b72cef7",
+      "size": [
+        320,
+        240
+      ]
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "status": "HOST_TIMING_ONLY_NOT_PHYSICAL",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 33 Stepping 0, AuthenticAMD",
+  "compiler": "C:\\Program Files\\LLVM\\bin\\clang++.exe",
+  "compiler_version": "clang version 23.1.4 (https://github.com/llvm/llvm-project 7a941dfb2877a0b8cf30323fefa85ad019e0b0f5)",
+  "compile_flags": [
+    "-std=c++17",
+    "-O3",
+    "-DNDEBUG",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "resolution": [
+    320,
+    240
+  ],
+  "controls": {
+    "strength": 220,
+    "speed": 3,
+    "hue": 19,
+    "phase": 37
+  },
+  "repetitions_per_renderer_effect": 5,
+  "frames_per_repetition": 80,
+  "renderer_order": [
+    "baseline",
+    "palette_map",
+    "row_hoisted",
+    "row_mapped",
+    "approx"
+  ],
+  "results": {
+    "pool_caustics": {
+      "approx": {
+        "host_ns_per_frame_samples": [
+          312713.75,
+          311306.25,
+          339398.75,
+          296901.25,
+          295706.25
+        ],
+        "host_median_ms_per_frame": 0.31130625,
+        "repetitions": 5,
+        "frames_per_repetition": 80,
+        "checksums": [
+          4479825,
+          4028798,
+          4650349,
+          4501309,
+          4175339
+        ]
+      },
+      "baseline": {
+        "host_ns_per_frame_samples": [
+          550006.25,
+          552246.25,
+          551161.25,
+          546640.0,
+          551318.75
+        ],
+        "host_median_ms_per_frame": 0.55116125,
+        "repetitions": 5,
+        "frames_per_repetition": 80,
+        "checksums": [
+          4869341,
+          4528580,
+          4998070,
+          4784963,
+          4677310
+        ]
+      },
+      "palette_map": {
+        "host_ns_per_frame_samples": [
+          465765.0,
+          468880.0,
+          473441.25,
+          505410.0,
+          483880.0
+        ],
+        "host_median_ms_per_frame": 0.47344125,
+        "repetitions": 5,
+        "frames_per_repetition": 80,
+        "checksums": [
+          4869341,
+          4528580,
+          4998070,
+          4784963,
+          4677310
+        ]
+      },
+      "row_hoisted": {
+        "host_ns_per_frame_samples": [
+          563555.0,
+          543040.0,
+          543863.75,
+          564676.25,
+          548326.25
+        ],
+        "host_median_ms_per_frame": 0.54832625,
+        "repetitions": 5,
+        "frames_per_repetition": 80,
+        "checksums": [
+          4869341,
+          4528580,
+          4998070,
+          4784963,
+          4677310
+        ]
+      },
+      "row_mapped": {
+        "host_ns_per_frame_samples": [
+          418995.0,
+          427182.5,
+          423886.25,
+          421730.0,
+          453248.75
+        ],
+        "host_median_ms_per_frame": 0.42388625,
+        "repetitions": 5,
+        "frames_per_repetition": 80,
+        "checksums": [
+          4869341,
+          4528580,
+          4998070,
+          4784963,
+          4677310
+        ]
+      }
+    },
+    "turbulent_marble": {
+      "approx": {
+        "host_ns_per_frame_samples": [
+          274100.0,
+          273771.25,
+          272383.75,
+          271705.0,
+          271418.75
+        ],
+        "host_median_ms_per_frame": 0.27238375,
+        "repetitions": 5,
+        "frames_per_repetition": 80,
+        "checksums": [
+          7658280,
+          7363229,
+          7659466,
+          7169797,
+          7315875
+        ]
+      },
+      "baseline": {
+        "host_ns_per_frame_samples": [
+          377627.5,
+          369210.0,
+          370838.75,
+          385771.25,
+          388403.75
+        ],
+        "host_median_ms_per_frame": 0.3776275,
+        "repetitions": 5,
+        "frames_per_repetition": 80,
+        "checksums": [
+          7239348,
+          6875480,
+          7323487,
+          6900016,
+          6868513
+        ]
+      },
+      "palette_map": {
+        "host_ns_per_frame_samples": [
+          323290.0,
+          327170.0,
+          346400.0,
+          313805.0,
+          318582.5
+        ],
+        "host_median_ms_per_frame": 0.32329,
+        "repetitions": 5,
+        "frames_per_repetition": 80,
+        "checksums": [
+          7239348,
+          6875480,
+          7323487,
+          6900016,
+          6868513
+        ]
+      },
+      "row_hoisted": {
+        "host_ns_per_frame_samples": [
+          397938.75,
+          388500.0,
+          375793.75,
+          375108.75,
+          402600.0
+        ],
+        "host_median_ms_per_frame": 0.3885,
+        "repetitions": 5,
+        "frames_per_repetition": 80,
+        "checksums": [
+          7239348,
+          6875480,
+          7323487,
+          6900016,
+          6868513
+        ]
+      },
+      "row_mapped": {
+        "host_ns_per_frame_samples": [
+          319621.25,
+          313620.0,
+          313025.0,
+          312573.75,
+          311622.5
+        ],
+        "host_median_ms_per_frame": 0.313025,
+        "repetitions": 5,
+        "frames_per_repetition": 80,
+        "checksums": [
+          7239348,
+          6875480,
+          7323487,
+          6900016,
+          6868513
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Host timings measure this desktop CPU/compiler and do not predict ESP32 LX6 cycles or FPS.",
+    "No LCD transfers, DMA, Wi-Fi, interrupts, or firmware scheduler are involved."
+  ]
+}

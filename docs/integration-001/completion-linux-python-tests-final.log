@@ -1,0 +1,80 @@
+test_cli_writes_matched_report_and_rejects_transport_mismatch (test_compare_pfx_cache_ab.PfxCacheAbTests.test_cli_writes_matched_report_and_rejects_transport_mismatch) ... ok
+test_identity_includes_optimization_label_and_clock (test_compare_pfx_cache_ab.PfxCacheAbTests.test_identity_includes_optimization_label_and_clock) ... ok
+test_rejects_corrupt_raw_and_snapshot_payloads (test_compare_pfx_cache_ab.PfxCacheAbTests.test_rejects_corrupt_raw_and_snapshot_payloads) ... ok
+test_rejects_cross_assigned_transport_even_when_transport_sets_match (test_compare_pfx_cache_ab.PfxCacheAbTests.test_rejects_cross_assigned_transport_even_when_transport_sets_match) ... ok
+test_rejects_cross_profile_identity (test_compare_pfx_cache_ab.PfxCacheAbTests.test_rejects_cross_profile_identity) ... ok
+test_summary_aggregates_timing_heap_and_hash (test_compare_pfx_cache_ab.PfxCacheAbTests.test_summary_aggregates_timing_heap_and_hash) ... ok
+test_production_submission_preserves_reference_wire_bytes (test_composite_wire_order.CompositeWireOrderTests.test_production_submission_preserves_reference_wire_bytes) ... ok
+test_check_missing_duplicate_bad_rows_and_heap (test_flow_validation.FlowValidation.test_check_missing_duplicate_bad_rows_and_heap) ... ok
+test_report_native_match_and_percentiles (test_flow_validation.FlowValidation.test_report_native_match_and_percentiles) ... ok
+test_report_rejects_native_mismatch_and_incomplete (test_flow_validation.FlowValidation.test_report_rejects_native_mismatch_and_incomplete) ... ok
+test_rows_and_complete_grid (test_flow_validation.FlowValidation.test_rows_and_complete_grid) ... ok
+test_timing_grid_context_ownership (test_flow_validation.FlowValidation.test_timing_grid_context_ownership) ... ok
+test_complete_timing_grid (test_material_validation.MaterialEvidenceTests.test_complete_timing_grid) ... ok
+test_frozen_target_hash_block (test_material_validation.MaterialEvidenceTests.test_frozen_target_hash_block) ... ok
+test_stress_heap_result (test_material_validation.MaterialEvidenceTests.test_stress_heap_result) ... ok
+test_boundary_memory_hash (test_oil_validation.OilValidation.test_boundary_memory_hash) ... ok
+test_check_hash_heap_coverage (test_oil_validation.OilValidation.test_check_hash_heap_coverage) ... ok
+test_context_timing_heap (test_oil_validation.OilValidation.test_context_timing_heap) ... ok
+Completed: DEMO oil
+Completed: STOP
+test_demo_hold_and_restart_detection (test_oil_validation.OilValidation.test_demo_hold_and_restart_detection) ... ok
+Completed: DEMO oil
+test_leave_demo_success_failure_and_invalid_command (test_oil_validation.OilValidation.test_leave_demo_success_failure_and_invalid_command) ... ok
+test_live_validator_is_invoked (test_oil_validation.OilValidation.test_live_validator_is_invoked) ... ok
+test_missing_duplicate_truncated (test_oil_validation.OilValidation.test_missing_duplicate_truncated) ... ok
+test_report_events_receipt_image (test_oil_validation.OilValidation.test_report_events_receipt_image) ... ok
+test_report_pooling_and_raw_integrity (test_oil_validation.OilValidation.test_report_pooling_and_raw_integrity) ... ok
+test_stress (test_oil_validation.OilValidation.test_stress) ... ok
+test_valid (test_oil_validation.OilValidation.test_valid) ... ok
+test_before_and_after_snapshots_use_distinct_stages_and_paths (test_retro_param_sweep.ParameterSweepTests.test_before_and_after_snapshots_use_distinct_stages_and_paths) ... ok
+test_benchmark_summary_preserves_hash_and_heap (test_retro_param_sweep.ParameterSweepTests.test_benchmark_summary_preserves_hash_and_heap) ... ok
+test_cartesian_configurations_are_bounded (test_retro_param_sweep.ParameterSweepTests.test_cartesian_configurations_are_bounded) ... ok
+test_inclusive_positive_and_negative_sweeps (test_retro_param_sweep.ParameterSweepTests.test_inclusive_positive_and_negative_sweeps) ... ok
+test_live_update_campaign_applies_changes_without_stop (test_retro_param_sweep.ParameterSweepTests.test_live_update_campaign_applies_changes_without_stop) ... ok
+test_live_update_preflight_does_not_stop_existing_renderer (test_retro_param_sweep.ParameterSweepTests.test_live_update_preflight_does_not_stop_existing_renderer) ... ok
+test_live_update_report_preserves_final_gram_capture (test_retro_param_sweep.ParameterSweepTests.test_live_update_report_preserves_final_gram_capture) ... ok
+test_parameter_assignment_bounds (test_retro_param_sweep.ParameterSweepTests.test_parameter_assignment_bounds) ... ok
+test_preview_limit_allows_long_physical_soak (test_retro_param_sweep.ParameterSweepTests.test_preview_limit_allows_long_physical_soak) ... ok
+test_raw_benchmark_sample_records (test_retro_param_sweep.ParameterSweepTests.test_raw_benchmark_sample_records) ... ok
+test_report_writes_raw_samples_and_provenance (test_retro_param_sweep.ParameterSweepTests.test_report_writes_raw_samples_and_provenance) ... ok
+test_result_record_and_canonical_tuple (test_retro_param_sweep.ParameterSweepTests.test_result_record_and_canonical_tuple) ... ok
+test_target_identity_is_checked_before_stop (test_retro_param_sweep.ParameterSweepTests.test_target_identity_is_checked_before_stop) ... ok
+test_unverified_target_is_not_sent_shutdown_commands (test_retro_param_sweep.ParameterSweepTests.test_unverified_target_is_not_sent_shutdown_commands) ... ok
+test_wrong_target_receives_only_read_only_identity_query (test_retro_param_sweep.ParameterSweepTests.test_wrong_target_receives_only_read_only_identity_query) ... ok
+test_context_corruption (test_richer_campaign.EvidenceTests.test_context_corruption) ... ok
+test_duplicate_and_tick_discontinuity (test_richer_campaign.EvidenceTests.test_duplicate_and_tick_discontinuity) ... ok
+test_error_and_impossible_duration (test_richer_campaign.EvidenceTests.test_error_and_impossible_duration) ... ok
+test_false_reported_statistics (test_richer_campaign.EvidenceTests.test_false_reported_statistics) ... ok
+test_heap_duplicate_summary_duplicate_field (test_richer_campaign.EvidenceTests.test_heap_duplicate_summary_duplicate_field) ... ok
+test_identity_guard_precedes_controls (test_richer_campaign.EvidenceTests.test_identity_guard_precedes_controls) ... ok
+test_per_target_classification (test_richer_campaign.EvidenceTests.test_per_target_classification) ... ok
+test_scene_and_parameter_ranges (test_richer_campaign.EvidenceTests.test_scene_and_parameter_ranges) ... ok
+test_truncated_marker_and_missing_frame (test_richer_campaign.EvidenceTests.test_truncated_marker_and_missing_frame) ... ok
+test_valid_and_wrap (test_richer_campaign.EvidenceTests.test_valid_and_wrap) ... ok
+test_actual_pixel_mismatch_is_reported (test_richer_physical_atlas.AtlasChecks.test_actual_pixel_mismatch_is_reported) ... ok
+test_changed_frame_skips_reference_comparison (test_richer_physical_atlas.AtlasChecks.test_changed_frame_skips_reference_comparison) ... ok
+test_completed_capture_cannot_have_incomplete_tail (test_richer_physical_atlas.AtlasChecks.test_completed_capture_cannot_have_incomplete_tail) ... ok
+test_corrupt_png_fails_integrity (test_richer_physical_atlas.AtlasChecks.test_corrupt_png_fails_integrity) ... ok
+test_exact (test_richer_physical_atlas.AtlasChecks.test_exact) ... ok
+test_forged_receipt_image_cannot_replace_raw_snap (test_richer_physical_atlas.AtlasChecks.test_forged_receipt_image_cannot_replace_raw_snap) ... ok
+test_independent_image_without_snap_protocol_is_rejected (test_richer_physical_atlas.AtlasChecks.test_independent_image_without_snap_protocol_is_rejected) ... ok
+test_live_capture_is_partial (test_richer_physical_atlas.AtlasChecks.test_live_capture_is_partial) ... ok
+test_nondefault_skips_reference_comparison (test_richer_physical_atlas.AtlasChecks.test_nondefault_skips_reference_comparison) ... ok
+test_partial_artifact_without_receipt_membership_is_pending (test_richer_physical_atlas.AtlasChecks.test_partial_artifact_without_receipt_membership_is_pending) ... ok
+test_partial_tail_is_not_verified (test_richer_physical_atlas.AtlasChecks.test_partial_tail_is_not_verified) ... ok
+test_wrong_firmware_fails_before_atlas (test_richer_physical_atlas.AtlasChecks.test_wrong_firmware_fails_before_atlas) ... ok
+test_missing_hash_and_parent_traversal_rejected (test_richer_report.PortableImageTests.test_missing_hash_and_parent_traversal_rejected) ... ok
+test_sha_mismatch_cannot_be_accepted_by_filename (test_richer_report.PortableImageTests.test_sha_mismatch_cannot_be_accepted_by_filename) ... ok
+test_windows_path_rebased_to_package (test_richer_report.PortableImageTests.test_windows_path_rebased_to_package) ... ok
+test_different_configs_are_separate (test_richer_report.ReportTests.test_different_configs_are_separate) ... ok
+test_event_corruption (test_richer_report.ReportTests.test_event_corruption) ... ok
+test_raw_corruption (test_richer_report.ReportTests.test_raw_corruption) ... ok
+test_relocated_windows_capture (test_richer_report.ReportTests.test_relocated_windows_capture) ... ok
+test_sample_csv_corruption (test_richer_report.ReportTests.test_sample_csv_corruption) ... ok
+test_valid_smokecheck (test_richer_report.ReportTests.test_valid_smokecheck) ... ok
+
+----------------------------------------------------------------------
+Ran 72 tests in 5.175s
+
+OK

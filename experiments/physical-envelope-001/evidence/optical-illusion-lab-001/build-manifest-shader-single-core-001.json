@@ -1,0 +1,100 @@
+{
+  "schema": 2,
+  "status": "BOTH_PROFILES_BUILT_NOT_FLASHED",
+  "repository": {
+    "commit": "403f98dde28492f5271b814eae4fe4f34034505d",
+    "branch": "lab/cyd-retro-hq32-001",
+    "working_tree_dirty": true
+  },
+  "target": "Classic ESP32 CYD, ILI9341 320x240",
+  "platformio_platform": "espressif32 @ 7.1.3",
+  "framework": "Arduino ESP32 2.0.17 / ESP-IDF 4.4.7 family",
+  "xtensa_toolchain": "8.4.0+2021r2-patch5",
+  "display_write_hz": 40000000,
+  "runtime_cpu_mhz": 240,
+  "tile_buffers": {
+    "count": 2,
+    "rows_each": 16,
+    "bytes_each": 10240,
+    "total_internal_dma_bytes": 20480
+  },
+  "source_digest": "82df11d9753926accbb6796075e69ea8e7a1080e552bea4e008ec82488705b0e",
+  "source_digest_method": "SHA-256 over each ordered repository-relative path, NUL byte, and file bytes",
+  "source_inputs": [
+    "firmware/platformio.ini",
+    "firmware/src/contrast_inversion.cpp",
+    "firmware/src/main.cpp",
+    "firmware/src/motion_illusions.cpp",
+    "firmware/src/shader_caustics.cpp",
+    "firmware/src/shader_flow.cpp",
+    "firmware/src/shader_optics.cpp",
+    "firmware/tools/identity.py",
+    "geometric/illusion_geometry.h",
+    "contrast-inversion/contrast_inversion.h",
+    "contrast-inversion/contrast_inversion.cpp",
+    "motion/motion_illusions.h",
+    "motion/motion_illusions.cpp",
+    "shader-textures/flow/shader_flow.h",
+    "shader-textures/flow/shader_flow.cpp",
+    "shader-textures/caustics/src/shader_textures.h",
+    "shader-textures/caustics/src/shader_textures.cpp",
+    "shader-textures/caustics/src/shader_tables.h",
+    "shader-textures/optics/shader_textures.h",
+    "shader-textures/optics/shader_textures.cpp"
+  ],
+  "procedure_files": {
+    "firmware/tools/build_and_manifest.py": "18cb9455ac3c2b6495e2ad73403eb784f9014fd13b9bedbeac2334a4b2912498",
+    "firmware/tools/identity.py": "6389e3af932d29c2caa0bcb25625dcdb4adbb82fa62c4557f43fb5a22cddfa4f",
+    "firmware/tools/qualify_pack.py": "75df53a57c45e71badd383d342a8a858e994170db911a55f44a7138290bab9ea",
+    "firmware/tools/summarize_qualification.py": "7de52b31ed960da0f8ecdf3d8cc154720e02e42e0b2cc69001645aadc83b2350",
+    "firmware/tools/illusion_control.py": "05950687aae0b08dfce98a497aca87cdcae1a617af5ac7b0aef1e2f0327aecaa"
+  },
+  "evidence_bundle": "experiments/physical-envelope-001/evidence/optical-illusion-lab-001",
+  "profiles": [
+    {
+      "environment": "cyd-illusion-o2",
+      "profile": "O2",
+      "status": "PASS",
+      "compile_flags": [
+        "-std=gnu++17",
+        "-O2",
+        "-DLGFX_USE_V1",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "firmware_bin": ".pio/build/cyd-illusion-o2/firmware.bin",
+      "evidence_firmware_bin": "experiments/physical-envelope-001/evidence/optical-illusion-lab-001/firmware-o2.bin",
+      "firmware_sha256": "53bc0586d4b90abbdfac43777c9e220cbc743cbdbeb6c24e56782b988fa7671c",
+      "firmware_bytes": 380304,
+      "elf_bytes": 11825588,
+      "pio_ram_used_bytes": 24448,
+      "pio_flash_used_bytes": 379941,
+      "embedded_source_digest": "82df11d9753926accbb6796075e69ea8e7a1080e552bea4e008ec82488705b0e",
+      "build_log": "results/build-o2.log"
+    },
+    {
+      "environment": "cyd-illusion-o3",
+      "profile": "O3",
+      "status": "PASS",
+      "compile_flags": [
+        "-std=gnu++17",
+        "-O2",
+        "-DLGFX_USE_V1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "source -O3"
+      ],
+      "firmware_bin": ".pio/build/cyd-illusion-o3/firmware.bin",
+      "evidence_firmware_bin": "experiments/physical-envelope-001/evidence/optical-illusion-lab-001/firmware-o3.bin",
+      "firmware_sha256": "28ff17597718c9ac78e65131a267cb833b7e272e56ef35d18a023bad5c5b524a",
+      "firmware_bytes": 380976,
+      "elf_bytes": 11860840,
+      "pio_ram_used_bytes": 24448,
+      "pio_flash_used_bytes": 380617,
+      "embedded_source_digest": "82df11d9753926accbb6796075e69ea8e7a1080e552bea4e008ec82488705b0e",
+      "build_log": "results/build-o3.log"
+    }
+  ]
+}

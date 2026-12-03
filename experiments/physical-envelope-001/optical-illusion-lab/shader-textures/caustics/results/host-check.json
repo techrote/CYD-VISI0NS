@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "effects": [
+    "pool_caustics",
+    "turbulent_marble"
+  ],
+  "full_frame_cases": 8,
+  "pixels_checked": 614400,
+  "controls": {
+    "strength": 220,
+    "speed": 3,
+    "hue": 19,
+    "phase": 37
+  },
+  "reference_sha256": {
+    "pool_caustics": "3833c4240025dbc8b4be13f174d7012f0c14c2f73d19893906b8c3d00a845804",
+    "turbulent_marble": "ba626b691373189220216060d79a98f11120b29a71299a41fb878023d5c747fd"
+  },
+  "checks": [
+    "determinism",
+    "phase period",
+    "zero-speed freeze",
+    "zero-strength uniformity",
+    "strength boundary (0,255)",
+    "speed clamp (0,8,9)",
+    "hue endpoint rotation (0,255)",
+    "base phase and frame wrap",
+    "16-row/full-frame equivalence",
+    "visible phase change"
+  ],
+  "cross_language_case_count": 32
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "reviewer": "measurement_dma",
+  "baseline_source": "32c947c5e2af850839770aad5ac444c78c8ebe0a",
+  "reviewed_paths": [
+    "src/material_fluids.cpp",
+    "src/material_nature.cpp",
+    "src/material_thermal.cpp"
+  ],
+  "disposition": "No source-level correctness blocker identified in reviewed kernel diffs; physical performance remains unmeasured.",
+  "findings": [
+    "Mercury uses sparse eligible sparkle positions while keeping fields and RGB565 shading; crop traversal starts at first eligible x>=x0, and sy+1 is bounded by240.",
+    "Ice palette index is bounded by8*103; glint still replaces the prior plane/fracture colour before the centre highlight is added. Row and cell hoisting preserve positive-coordinate division/remainder semantics.",
+    "Lava interpolation preserves original rounding at negative half ties and does not shift a negative numerator; public rectangle admission bounds all field-neighbour accesses.",
+    "Original fluid/nature public guards still reject invalid effects and out-of-image rectangles.",
+    "Host timing remains host elapsed kernel timing. No conversion to ESP32 completion interval or optical scanout FPS is supported."
+  ],
+  "independent_review_oracle": {
+    "scope": "Independent pure-integer exhaustive reviewer oracle; not target timing",
+    "checked": 16777216,
+    "differences": 0,
+    "numerator_min": 128,
+    "numerator_max": 65408,
+    "candidate_expression": "(a*256+(b-a)*t+128-((b-a)*t<0?1:0))>>8"
+  },
+  "evidence_limitations": [
+    "Source diffs and baseline implementations were independently inspected. Final target-map placement and timing require source-bound CI/physical evidence.",
+    "The kernel agent reports O2/O3 sanitizer oracle checks and1152 baseline-identical host cohort hashes; those results were not independently rerun after the local environment became unavailable.",
+    "The requested raw physical materials baseline directories were absent from the inspected pushed base."
+  ],
+  "cross_review_applied_to_measurement": [
+    "Clarified preparation/raster as elapsed wall time around CPU work including interruptions, not process CPU time.",
+    "Added same_selection to comparisons and an explicit scene-order/thermal-history caveat."
+  ]
+}

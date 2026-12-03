@@ -1,0 +1,32 @@
+{
+  "status": "TARGET_TRANSLATION_UNIT_COMPILE_PASS",
+  "target": "classic ESP32 Xtensa",
+  "compiler": "xtensa-esp32-elf-g++.exe (crosstool-NG esp-2021r2-patch5) 8.4.0",
+  "flags": [
+    "-std=gnu++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O2",
+    "-O3"
+  ],
+  "commands": [
+    "xtensa-esp32-elf-g++ -std=gnu++11 -O2 -Wall -Wextra -Werror -c motion_illusions.cpp -o .build/motion_illusions_O2.o",
+    "xtensa-esp32-elf-g++ -std=gnu++11 -O3 -Wall -Wextra -Werror -c motion_illusions.cpp -o .build/motion_illusions_O3.o"
+  ],
+  "unlinked_object_sizes": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2888\t      0\t      0\t   2888\t    b48\t.build\\motion_illusions_O2.o\n   4168\t      0\t      0\t   4168\t   1048\t.build\\motion_illusions_O3.o",
+  "object_sha256": {
+    "O2": "16dad9853c63c22b06483b9fbcdb01a99db5810af95980522e679ec268932ccf",
+    "O3": "df4fdf430b31627fdbeb287d023371ebc371c0f768d00402c196e32c22c437e5"
+  },
+  "source_sha256": {
+    "motion_illusions.cpp": "734ca7a69b705b64ba073ff66dc88d37b34e4eef8e9867b105bb0dc6d4b3e2f0",
+    "host_cpp_check.py": "0bd4b66d5c3e95711318557af35bc96571f24055482e5e3ad1c8c993a6528550",
+    "host_oracle.py": "05c4e2a6333f9c6adc025df7623ddd7a3a8306d2f8c94ba40a8fa45b2e6b56a9",
+    "motion_illusions.h": "2e1e70cd4a1da213b4113e737e3b409f7d2deca4efd7599ac91eea83fb78d919",
+    "host_cpp_compare.cpp": "c539246de0a57e5bf0f4d3bceb4710907e4ad9e8393afbca9858ed94c8972492"
+  },
+  "repository_head": "403f98dde28492f5271b814eae4fe4f34034505d",
+  "full_firmware_build": "NOT_RUN",
+  "physical_test": "NOT_RUN"
+}

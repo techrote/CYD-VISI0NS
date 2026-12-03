@@ -1,0 +1,131 @@
+READBACK,address=0x10000,length=372336,expected_sha256=5b2751f068a3ab5d955818375fefe5767f7877aacad52e473e26d409176afce7
+esptool v5.6.0
+Serial port COM28:
+NOTE: Pre-connection option "no-reset" was selected. Connection may fail if the chip is not in bootloader or flasher stub mode.
+Connecting.....
+Connected to ESP32 on COM28:
+Chip type:          ESP32-D0WD-V3 (revision v3.1)
+Features:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+Crystal frequency:  40MHz
+MAC:                b8:bb:11:82:b2:24
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+
+MAC:                b8:bb:11:82:b2:24
+
+Staying in bootloader.
+
+WARNING: ESP32 has no chip ID. Reading MAC address instead.
+
+esptool v5.6.0
+Serial port COM28:
+NOTE: Pre-connection option "no-reset" was selected. Connection may fail if the chip is not in bootloader or flasher stub mode.
+Connecting...
+Connected to ESP32 on COM28:
+Chip type:          ESP32-D0WD-V3 (revision v3.1)
+Features:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+Crystal frequency:  48MHz
+MAC:                b8:bb:11:82:b2:24
+
+Stub flasher is already running. No upload is necessary.
+Changing baud rate to 460800...
+Changed.
+
+Configuring flash size...
+Reading from 0x00011000                                  1.1% 4.00kB/363.61kB [0s] 
+Reading from 0x00012000 >                                2.2% 8.00kB/363.61kB [0s] 
+Reading from 0x00013000 >                                3.3% 12.00kB/363.61kB [0s] 
+Reading from 0x00014000 =                                4.4% 16.00kB/363.61kB [0s] 
+Reading from 0x00015000 =>                               5.5% 20.00kB/363.61kB [0s] 
+Reading from 0x00016000 =>                               6.6% 24.00kB/363.61kB [0s] 
+Reading from 0x00017000 ==                               7.7% 28.00kB/363.61kB [0s] 
+Reading from 0x00018000 ==>                              8.8% 32.00kB/363.61kB [0s] 
+Reading from 0x00019000 ==>                              9.9% 36.00kB/363.61kB [0s] 
+Reading from 0x0001a000 ===                             11.0% 40.00kB/363.61kB [0s] 
+Reading from 0x0001b000 ===>                            12.1% 44.00kB/363.61kB [1s] 
+Reading from 0x0001c000 ===>                            13.2% 48.00kB/363.61kB [1s] 
+Reading from 0x0001d000 ====                            14.3% 52.00kB/363.61kB [1s] 
+Reading from 0x0001e000 ====>                           15.4% 56.00kB/363.61kB [1s] 
+Reading from 0x0001f000 ====>                           16.5% 60.00kB/363.61kB [1s] 
+Reading from 0x00020000 =====                           17.6% 64.00kB/363.61kB [1s] 
+Reading from 0x00021000 =====>                          18.7% 68.00kB/363.61kB [1s] 
+Reading from 0x00022000 =====>                          19.8% 72.00kB/363.61kB [1s] 
+Reading from 0x00023000 ======                          20.9% 76.00kB/363.61kB [1s] 
+Reading from 0x00024000 ======>                         22.0% 80.00kB/363.61kB [1s] 
+Reading from 0x00025000 ======>                         23.1% 84.00kB/363.61kB [2s] 
+Reading from 0x00026000 =======                         24.2% 88.00kB/363.61kB [2s] 
+Reading from 0x00027000 =======>                        25.3% 92.00kB/363.61kB [2s] 
+Reading from 0x00028000 =======>                        26.4% 96.00kB/363.61kB [2s] 
+Reading from 0x00029000 ========                        27.5% 100.00kB/363.61kB [2s] 
+Reading from 0x0002a000 ========>                       28.6% 104.00kB/363.61kB [2s] 
+Reading from 0x0002b000 ========>                       29.7% 108.00kB/363.61kB [2s] 
+Reading from 0x0002c000 =========                       30.8% 112.00kB/363.61kB [2s] 
+Reading from 0x0002d000 =========>                      31.9% 116.00kB/363.61kB [2s] 
+Reading from 0x0002e000 =========>                      33.0% 120.00kB/363.61kB [2s] 
+Reading from 0x0002f000 ==========                      34.1% 124.00kB/363.61kB [3s] 
+Reading from 0x00030000 ==========>                     35.2% 128.00kB/363.61kB [3s] 
+Reading from 0x00031000 ==========>                     36.3% 132.00kB/363.61kB [3s] 
+Reading from 0x00032000 ===========                     37.4% 136.00kB/363.61kB [3s] 
+Reading from 0x00033000 ===========>                    38.5% 140.00kB/363.61kB [3s] 
+Reading from 0x00034000 ===========>                    39.6% 144.00kB/363.61kB [3s] 
+Reading from 0x00035000 ============                    40.7% 148.00kB/363.61kB [3s] 
+Reading from 0x00036000 ============>                   41.8% 152.00kB/363.61kB [3s] 
+Reading from 0x00037000 ============>                   42.9% 156.00kB/363.61kB [3s] 
+Reading from 0x00038000 =============                   44.0% 160.00kB/363.61kB [3s] 
+Reading from 0x00039000 =============>                  45.1% 164.00kB/363.61kB [3s] 
+Reading from 0x0003a000 =============>                  46.2% 168.00kB/363.61kB [4s] 
+Reading from 0x0003b000 ==============                  47.3% 172.00kB/363.61kB [4s] 
+Reading from 0x0003c000 ==============>                 48.4% 176.00kB/363.61kB [4s] 
+Reading from 0x0003d000 ==============>                 49.5% 180.00kB/363.61kB [4s] 
+Reading from 0x0003e000 ===============                 50.6% 184.00kB/363.61kB [4s] 
+Reading from 0x0003f000 ===============>                51.7% 188.00kB/363.61kB [4s] 
+Reading from 0x00040000 ===============>                52.8% 192.00kB/363.61kB [4s] 
+Reading from 0x00041000 ================                53.9% 196.00kB/363.61kB [4s] 
+Reading from 0x00042000 ================>               55.0% 200.00kB/363.61kB [4s] 
+Reading from 0x00043000 ================>               56.1% 204.00kB/363.61kB [4s] 
+Reading from 0x00044000 =================               57.2% 208.00kB/363.61kB [5s] 
+Reading from 0x00045000 =================               58.3% 212.00kB/363.61kB [5s] 
+Reading from 0x00046000 =================>              59.4% 216.00kB/363.61kB [5s] 
+Reading from 0x00047000 ==================              60.5% 220.00kB/363.61kB [5s] 
+Reading from 0x00048000 ==================              61.6% 224.00kB/363.61kB [5s] 
+Reading from 0x00049000 ==================>             62.7% 228.00kB/363.61kB [5s] 
+Reading from 0x0004a000 ===================             63.8% 232.00kB/363.61kB [5s] 
+Reading from 0x0004b000 ===================             64.9% 236.00kB/363.61kB [5s] 
+Reading from 0x0004c000 ===================>            66.0% 240.00kB/363.61kB [5s] 
+Reading from 0x0004d000 ====================            67.1% 244.00kB/363.61kB [5s] 
+Reading from 0x0004e000 ====================            68.2% 248.00kB/363.61kB [6s] 
+Reading from 0x0004f000 ====================>           69.3% 252.00kB/363.61kB [6s] 
+Reading from 0x00050000 =====================           70.4% 256.00kB/363.61kB [6s] 
+Reading from 0x00051000 =====================           71.5% 260.00kB/363.61kB [6s] 
+Reading from 0x00052000 =====================>          72.6% 264.00kB/363.61kB [6s] 
+Reading from 0x00053000 ======================          73.7% 268.00kB/363.61kB [6s] 
+Reading from 0x00054000 ======================          74.8% 272.00kB/363.61kB [6s] 
+Reading from 0x00055000 ======================>         75.9% 276.00kB/363.61kB [6s] 
+Reading from 0x00056000 =======================         77.0% 280.00kB/363.61kB [6s] 
+Reading from 0x00057000 =======================         78.1% 284.00kB/363.61kB [6s] 
+Reading from 0x00058000 =======================>        79.2% 288.00kB/363.61kB [7s] 
+Reading from 0x00059000 ========================        80.3% 292.00kB/363.61kB [7s] 
+Reading from 0x0005a000 ========================        81.4% 296.00kB/363.61kB [7s] 
+Reading from 0x0005b000 ========================>       82.5% 300.00kB/363.61kB [7s] 
+Reading from 0x0005c000 =========================       83.6% 304.00kB/363.61kB [7s] 
+Reading from 0x0005d000 =========================       84.7% 308.00kB/363.61kB [7s] 
+Reading from 0x0005e000 =========================>      85.8% 312.00kB/363.61kB [7s] 
+Reading from 0x0005f000 ==========================      86.9% 316.00kB/363.61kB [7s] 
+Reading from 0x00060000 ==========================      88.0% 320.00kB/363.61kB [7s] 
+Reading from 0x00061000 ==========================>     89.1% 324.00kB/363.61kB [7s] 
+Reading from 0x00062000 ===========================     90.2% 328.00kB/363.61kB [8s] 
+Reading from 0x00063000 ===========================     91.3% 332.00kB/363.61kB [8s] 
+Reading from 0x00064000 ===========================>    92.4% 336.00kB/363.61kB [8s] 
+Reading from 0x00065000 ============================    93.5% 340.00kB/363.61kB [8s] 
+Reading from 0x00066000 ============================    94.6% 344.00kB/363.61kB [8s] 
+Reading from 0x00067000 ============================>   95.7% 348.00kB/363.61kB [8s] 
+Reading from 0x00068000 =============================   96.8% 352.00kB/363.61kB [8s] 
+Reading from 0x00069000 =============================   97.9% 356.00kB/363.61kB [8s] 
+Reading from 0x0006a000 =============================>  99.0% 360.00kB/363.61kB [8s] 
+Reading from 0x0006ae70 ============================== 100.0% 363.61kB/363.61kB [8s] 
+Read 372336 bytes from 0x00010000 in 8.9 seconds (334.6 kbit/s) to 'evidence\optical-illusion-lab-001\firmware-o3-pre-radial-001.bin.partial'.
+
+Staying in bootloader.
+WARNING: Detected crystal freq 79.95 MHz is quite different to normalized freq 48 MHz. Unsupported crystal in use?

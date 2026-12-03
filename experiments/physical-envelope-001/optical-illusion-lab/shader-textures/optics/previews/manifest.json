@@ -1,0 +1,126 @@
+{
+  "status": "HOST_ORACLE_AND_CPP_MATCH_PASS",
+  "classification": "native-sized host reference images; not LCD captures",
+  "preview_images_generated": false,
+  "oracle_control_checks": [
+    "liquid-crystal: deterministic frames",
+    "liquid-crystal: 13-row strips equal full-frame rendering",
+    "liquid-crystal: phase moves and color variety is sufficient",
+    "liquid-crystal: speed=0 freezes",
+    "liquid-crystal: speed clamps at 8",
+    "liquid-crystal: full phase cycle wraps",
+    "liquid-crystal: amount=0 retains dark base",
+    "liquid-crystal: hue endpoints 0 and 255 wrap smoothly",
+    "thin-film-moire: deterministic frames",
+    "thin-film-moire: 13-row strips equal full-frame rendering",
+    "thin-film-moire: phase moves and color variety is sufficient",
+    "thin-film-moire: speed=0 freezes",
+    "thin-film-moire: speed clamps at 8",
+    "thin-film-moire: full phase cycle wraps",
+    "thin-film-moire: amount=0 retains dark base",
+    "thin-film-moire: hue endpoints 0 and 255 wrap smoothly"
+  ],
+  "compiler": [
+    "C:\\Program Files\\LLVM\\bin\\clang++.exe"
+  ],
+  "flags": [
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "source_sha256": {
+    "shader_textures.h": "472f6170f487e25add472957e86cef5a89fcafff557b76f1a0d7427631899f49",
+    "shader_textures.cpp": "6f329dd94f62ecb080d3fb76acd7420cb0e90b26f8ac2ba51c3af10415bb4b59",
+    "host_check.cpp": "72250b0dc5b10da9f1b4ba4b592aacfcca53e17444f95834803bc143a37a8fb7",
+    "host_oracle.py": "1e7e3465a077c0d4447a416eb3229d0ba86a26beba6476a3ea26685afe48cd52",
+    "make_previews.py": "9dac0886291dc6c412281ce15f4b7e1c31ec593885dfc147b845a76eae39d6c8"
+  },
+  "frames": [
+    {
+      "name": "liquid_crystal_000",
+      "effect": "liquid-crystal",
+      "size": [
+        320,
+        240
+      ],
+      "frame": 0,
+      "amount": 220,
+      "hue": 72,
+      "speed": 4,
+      "rgb565le_sha256": "02d71970078e16fb53671c8645dcdbd9c7d30b7bd61061388ea10ccec6bd5a9d",
+      "png_sha256": null
+    },
+    {
+      "name": "liquid_crystal_096",
+      "effect": "liquid-crystal",
+      "size": [
+        320,
+        240
+      ],
+      "frame": 96,
+      "amount": 255,
+      "hue": 72,
+      "speed": 4,
+      "rgb565le_sha256": "43e12d239ef1179d6623f39c1544b307f8b0403e9075025f745cdfce5e0623c6",
+      "png_sha256": null
+    },
+    {
+      "name": "liquid_crystal_224",
+      "effect": "liquid-crystal",
+      "size": [
+        320,
+        240
+      ],
+      "frame": 224,
+      "amount": 190,
+      "hue": 184,
+      "speed": 4,
+      "rgb565le_sha256": "462e35dbb789568c66731dd362ac567a86a2876f0bac7505ece582a501f46459",
+      "png_sha256": null
+    },
+    {
+      "name": "thin_film_moire_000",
+      "effect": "thin-film-moire",
+      "size": [
+        320,
+        240
+      ],
+      "frame": 0,
+      "amount": 220,
+      "hue": 168,
+      "speed": 4,
+      "rgb565le_sha256": "012851847ba46cf9d4f12f35f0edecbc33169f957c71a2ebc8867b620f4dee3e",
+      "png_sha256": null
+    },
+    {
+      "name": "thin_film_moire_096",
+      "effect": "thin-film-moire",
+      "size": [
+        320,
+        240
+      ],
+      "frame": 96,
+      "amount": 255,
+      "hue": 168,
+      "speed": 4,
+      "rgb565le_sha256": "9e0ab2caa0675a73fa4a12f80d3ca5e849bd7b46d38f300e96421ef40b9501f5",
+      "png_sha256": null
+    },
+    {
+      "name": "thin_film_moire_224",
+      "effect": "thin-film-moire",
+      "size": [
+        320,
+        240
+      ],
+      "frame": 224,
+      "amount": 190,
+      "hue": 24,
+      "speed": 4,
+      "rgb565le_sha256": "2b81f269072c05a39fdb591a4c52bf452ebc2961ca720764ab4c39fddbad8da5",
+      "png_sha256": null
+    }
+  ]
+}

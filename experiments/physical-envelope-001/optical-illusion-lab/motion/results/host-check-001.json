@@ -1,0 +1,56 @@
+{
+  "cafe_wall_period_px": 40,
+  "checks": [
+    "deterministic fixed-frame output",
+    "four distinct RGB565 patterns",
+    "all-pixel neutral cancel endpoint",
+    "speed zero freezes animation",
+    "pixel oracle matches full-frame samples",
+    "strip/full-frame equivalence",
+    "default frame-to-frame animation",
+    "speed clamp",
+    "native dimensions",
+    "radial axes, exact slope buckets, and fourfold octant symmetry",
+    "Caf\u00e9-wall 40px pattern period and phase-wrap continuity"
+  ],
+  "effects": {
+    "cafe_wall": {
+      "cancel_rgb565": 33808,
+      "default_frame_changed": true,
+      "sha256_rgb565_le": "aea5d7d2598db1b77bb3dd7f5179d7620bedd02d490829a95dbc123ca57d02c7",
+      "unique_rgb565": 5
+    },
+    "counterphase_moire": {
+      "cancel_rgb565": 33808,
+      "default_frame_changed": true,
+      "sha256_rgb565_le": "b2859dbfd29be42017461df9d4c67e617b1d97fc65a37c1c32fe1d88d8a4eb98",
+      "unique_rgb565": 64
+    },
+    "luminance_drift": {
+      "cancel_rgb565": 33808,
+      "default_frame_changed": true,
+      "sha256_rgb565_le": "63f558ac6a7317eae8c0178885a75eb4a6714efdb186f55e39e84df3166de10b",
+      "unique_rgb565": 4
+    },
+    "radial_sequence": {
+      "cancel_rgb565": 33808,
+      "default_frame_changed": true,
+      "sha256_rgb565_le": "7fa7281eab612e8fbd4c7e2050f9aa1b7ea1042ca34a79e69b37a7b41a9acd74",
+      "unique_rgb565": 4
+    }
+  },
+  "native_size": [
+    320,
+    240
+  ],
+  "radial_axis_angles": {
+    "down": 64,
+    "down_left": 96,
+    "down_right": 32,
+    "left": 128,
+    "right": 0,
+    "up": 192,
+    "up_left": 160,
+    "up_right": 224
+  }
+}
