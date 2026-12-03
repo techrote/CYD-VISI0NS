@@ -80,7 +80,7 @@ floor. More visual work should fit inside the strip overlap budget; reducing
 CPU work cannot raise full-frame SPI throughput past that floor. Per-strip
 preparation and compute-only timing matter when judging added complexity.
 
-## Reviewed next image and remaining hardware step
+## Reviewed changes and remaining hardware qualification
 
 Candidate 003 is packaged, O2/O3 built and source/image verified, with two
 reviewed changes. Aperture Spiral retains eleven phase bits so its half-rate
@@ -89,16 +89,17 @@ old reset drops from 72.30 to 0.65. This fixes a global wrap discontinuity;
 sparse cyclic-palette crossings still occur. Pearl Shell uses 3,072 bytes of
 exact per-frame angular tables. Its independent frozen-renderer oracle passes.
 
-Candidate 003 has **not been installed or physically qualified yet**. The
-remaining physical dependency is the requested owner BOOT/reset step on COM28.
-The reviewed O3 SHA-256 is
+Candidate 003 was superseded by candidate 004, which includes both reviewed
+source changes and the six derivative scenes plus touch navigation. Its own
+reviewed O3 SHA-256 remains
 `48ea0189438d637d74298e94431373a84eea3a9257ee1f95f198d171c4178979`.
-After installation, qualify the changed scenes through the new wrap at tick
-1024, run the final screen/readbacks and isolated PFX kernels, and leave a
-continuous gallery running after the control/endurance check. No further flash
-approval is required; the downloader step is physical access to the board.
+Candidate 004 is installed; six derivatives completed three 600-frame cohorts
+and native LCD readbacks. This does not qualify the changed Pearl Shell and
+Aperture Spiral paths. Their wrap-window checks through tick 1024, the wider
+lineup, isolated PFX kernels, touch confirmation and endurance remain open.
 
 Use [the main guide](RICHER-EFFECTS-001.md) for commands and
 [candidate 003](evidence/richer-effects-003/README.md) for exact provenance.
-Keep [PR #23](https://github.com/techrote/CYD-VISI0NS/pull/23) Draft/HOLD until
-the final hardware qualification and owner visual review are complete.
+See [current state](../../docs/CURRENT-STATE.md) for the installed image and
+[the merge ledger](../../docs/MERGEDOWN-001.md) for integration disposition.
+Research integration preserves these hardware gaps and measured misses.

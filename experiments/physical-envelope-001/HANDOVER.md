@@ -1,5 +1,10 @@
 # PHYSICAL-ENVELOPE-001 — Luna handover
 
+> Historical handover log. Each dated section applies to its own source and
+> firmware. Start with [current repository state](../../docs/CURRENT-STATE.md)
+> for the last recorded installation and remaining qualification work. The
+> materials/oil installation and branch statements below are historical.
+
 ## CYD materials expansion — 2026-12-01
 
 This isolated worktree is on `lab/cyd-materials-001`, based on the completed
