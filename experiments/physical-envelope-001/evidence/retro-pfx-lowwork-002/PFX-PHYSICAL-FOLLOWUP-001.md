@@ -146,3 +146,13 @@ hue 0). A subsequent esptool v5.6 `default-reset` read-only chip probe returned
 COM28 can restart the app but does not enter the ROM downloader; the next
 candidate install still requires holding BOOT across RESET, followed by the
 mission-MAC guard.
+
+The next guarded phase-sweep attempt sent only the read-only `ID` command and
+received `ERROR,COMMAND,unknown`. The capture is retained at
+[`physical-phase-sweep-post-reset-001`](physical-phase-sweep-post-reset-001/).
+It is marked incomplete and contains no `PFX SET`, benchmark, or image write;
+it is not included in measurement counts. Windows still enumerates COM28 as a
+CH340 port, but the response is not the expected PFX application identity, so
+the board's current firmware and mission MAC remain unconfirmed. Do not use
+COM28 for further PFX controls or install until the bootloader MAC matches the
+mission CYD.

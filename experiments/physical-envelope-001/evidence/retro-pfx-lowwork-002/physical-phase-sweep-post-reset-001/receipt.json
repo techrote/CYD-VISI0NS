@@ -1,0 +1,46 @@
+{
+  "port": "COM28",
+  "firmware_path": "C:/cyd-diviner/CYD-VISI0NS-retro-perf-016/experiments/physical-envelope-001/evidence/retro-pfx-special-blend-001/firmware-o3.bin",
+  "firmware_bytes": 596640,
+  "firmware_sha256": "52994501c944adfd5f9ac0341f64657d43f844b0a660efa29f3df06caf15644e",
+  "firmware_md5": "6cf85b1ae2b8f9fe61adf98b03f7ccff",
+  "profile": "O3",
+  "parameter_ranges": {
+    "phase": [
+      0,
+      65535
+    ],
+    "speed": [
+      0,
+      8
+    ],
+    "hue": [
+      0,
+      255
+    ],
+    "scale_q8": [
+      64,
+      1024
+    ],
+    "layers": [
+      1,
+      8
+    ],
+    "blend": [
+      0,
+      3
+    ],
+    "detail": [
+      1,
+      4
+    ]
+  },
+  "started_unix": 1796267946.6411693,
+  "settings": [],
+  "status": "incomplete",
+  "updated_unix": 1796267946.9905176,
+  "error": "device error: ERROR,COMMAND,unknown",
+  "serial_rx_sha256": "f6c7142c1b3bb3ee1f894fc1446cffe6d630e3847cd51f3fc57d3ea0aa82aa1f",
+  "serial_rx_bytes": 23,
+  "ended_unix": 1796267946.9905148
+}
