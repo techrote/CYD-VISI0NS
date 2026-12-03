@@ -40,7 +40,7 @@ text = text.replace('void printIdentity() {', '''String missionMacString() {
 void printIdentity() {''')
 pos = text.index('\n}\n\nvoid loop()')
 text = text[:pos] + '\n    if (g_tile_count == 2) startRicherGallery();' + text[pos:]
-text = text.replace('scenes=36,kernel=', 'scenes=108,kernel=')
+text = text.replace('scenes=36,kernel=', 'scenes=114,kernel=')
 text = text.replace('#include <cstdlib>', '#include <cstdlib>\n#include <cerrno>')
 text = text.replace('size_t g_line_length = 0;', 'size_t g_line_length = 0;\nbool g_line_overflow = false;')
 text = text.replace('    const unsigned long parsed = strtoul(token, &end, 10);',

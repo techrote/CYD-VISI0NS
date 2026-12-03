@@ -19,6 +19,7 @@
 #include "retro_showcase_dispatch.h"
 #include "richer_effects.h"
 #include "richer_lut.h"
+#include "richer_touch.h"
 #if defined(VLAB_RETRO_PFX)
 #include "retro_param_lab.h"
 #endif
@@ -41,6 +42,7 @@ constexpr unsigned kPfxScene = UINT32_MAX;
 class CydDisplay final : public lgfx::LGFX_Device {
     lgfx::Bus_SPI bus_;
     lgfx::Panel_ILI9341_2 panel_;
+    lgfx::Touch_XPT2046 touch_;
 public:
     CydDisplay() {
         auto bus = bus_.config();
@@ -60,6 +62,25 @@ public:
         panel.invert = true;
         panel.bus_shared = false;
         panel_.config(panel);
+
+        // Poll the CYD's XPT2046 on its independent VSPI bus so touch input
+        // does not contend with the LCD's SPI2/DMA stream.
+        auto touch = touch_.config();
+        touch.x_min = 200;
+        touch.x_max = 3700;
+        touch.y_min = 240;
+        touch.y_max = 3800;
+        touch.bus_shared = false;
+        touch.pin_int = -1;
+        touch.offset_rotation = 0;
+        touch.spi_host = VSPI_HOST;
+        touch.freq = 1000000;
+        touch.pin_sclk = 25;
+        touch.pin_mosi = 32;
+        touch.pin_miso = 39;
+        touch.pin_cs = 33;
+        touch_.config(touch);
+        panel_.setTouch(&touch_);
         setPanel(&panel_);
     }
 };
@@ -96,6 +117,8 @@ bool g_pipe = true;
 bool g_pipe_open = false;      // a startWrite() transaction held across frames
 bool g_dma_in_flight = false;  // a frame's final DMA may still be running
 uint8_t g_next_buffer = 0;
+vl::RichTouchGesture g_touch_gesture;
+uint32_t g_touch_poll_ms = 0;
 
 const char *transferName(Transfer mode) {
     return mode == Transfer::Legacy ? "legacy" : (mode == Transfer::Direct ? "direct" : "stream");
@@ -260,7 +283,7 @@ void printIdentity() {
                   kWriteHz, kReadHz, kOptimization, esp_get_idf_version());
     Serial.printf("PROVENANCE,source_digest=%s,sketch_md5=%s,build=%s %s\n",
                   VLAB_SOURCE_DIGEST, ESP.getSketchMD5().c_str(), __DATE__, __TIME__);
-    Serial.printf("RICHER_ID,mission=RICHER-EFFECTS-001,mac=%s,scenes=108,kernel=%u,quality=%u\n",
+    Serial.printf("RICHER_ID,mission=RICHER-EFFECTS-001,mac=%s,scenes=114,kernel=%u,quality=%u\n",
                   missionMacString().c_str(), g_pfx_kernel, vl::richerParams().quality);
     Serial.flush();
 }
@@ -810,10 +833,12 @@ void loop() {
         unsigned scene = g_live_scene;
         if (g_gallery && g_gallery_count) {
             const uint32_t slot = static_cast<uint32_t>((esp_timer_get_time() - g_gallery_start) / (static_cast<int64_t>(g_gallery_seconds) * 1000000LL));
-            scene = g_gallery_first + slot % g_gallery_count;
+            scene = (g_gallery_first + slot % g_gallery_count) % vl::kRetroShowcaseCount;
         }
         g_live_scene = scene;
+        pollRicherTouch();
+        scene = g_live_scene;
         renderDisplayedFrame(scene, g_live_tick++);
         yield();
-    }
+    } else g_touch_gesture.reset();
 }

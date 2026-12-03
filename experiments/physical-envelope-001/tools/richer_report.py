@@ -174,7 +174,9 @@ def group_name(scene):
     if scene == 'pfx':
         return 'PFX'
     return ('New fields' if scene < 18 else 'New surfaces' if scene < 36 else
-            'Claude HQ30' if scene < 60 else 'Claude HQ16' if scene < 84 else 'Claude HQ32')
+            'Claude HQ30' if scene < 60 else 'Claude HQ16' if scene < 84 else
+            'Claude HQ32' if scene < 108 else 'Claude HQ30 derivative' if scene < 110 else
+            'Claude HQ16 derivative' if scene < 112 else 'Claude HQ32 derivative')
 
 
 def aggregate(verified):

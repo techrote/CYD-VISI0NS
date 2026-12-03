@@ -1,0 +1,87 @@
+RICHER-EFFECTS candidate 003 final source/tool review
+Reviewer: richer_kernels
+Scope: richer_fields.cpp, richer_surfaces.cpp, polar-LUT dependencies,
+campaign/report/atlas tools and native check sources.
+No serial ports opened, target builds, commits, or frozen-package edits.
+Initial review found no blocking renderer issue. Parent subsequently authorized
+the atlas provenance correction described below; only the atlas tool/tests and
+this log were edited during this review task.
+
+RENDERER: PASS within the stated native single-renderer contract
+
+Fields preserves eleven time bits so aperture's half-rate t>>1 sine completes
+its full turn before wrapping. Full-rate sine and triangle terms keep their
+existing periods. Default ticks 17/120 remain unchanged. The motion check uses
+an independent aperture oracle and frozen renderer, covering old/new phase
+wraps and uint32 tick rollover. Non-aperture boundary comparisons are retained.
+
+Scope: this fixes internal aperture animation wrap. It is not a claim that all
+pixels change by a bounded amount, that every scene is perceptually smooth, or
+that externally imposed parameter jumps are continuous. A Q16 phase control
+wrap from 65535 to 0 can still jump the half-rate component. Parent notified.
+At default speed 2, 600 frames from tick 0 cover the old wrap near tick 512;
+a window starting at tick 600 is needed to cover the new wrap near tick 1024.
+Parent has planned that physical window.
+
+Fields cache key includes tick and every parameter; its coordinate terms are
+scene-independent. Native tile bounds are checked before array access. Cache
+is intentionally single-owner/nonreentrant. Surface cache also includes scene,
+so switching scenes or same-tick parameter edits rebuilds Pearl's angular data.
+Pearl angle indices span 0..1023. Warp extrema fit int16 (at most +/-284) and
+lighting fits int8 (at most +/-32). Multiplications fit int32 at native bounds.
+The 3072-byte angular arrays are static; no render allocation is introduced.
+Pearl check uses a separately compiled frozen candidate-002 oracle in FLASH
+and SRAM modes, parameter/time boundaries, tile splits and live-key revisits.
+
+CAMPAIGN / REPORT: no blocking issue found
+
+Two read-only identity checks verify image and mission MAC before controls.
+Explicit defaults prevent prior gallery state carrying into a benchmark.
+LUT readback is checked when requested. Success ends with RICH GALLERY 12,
+which firmware resets to all 108 scenes; active/gallery flags are checked.
+Failure cleanup idles only after identity has been established. CPU-only
+benchmarks flush DMA before tile reuse. Raw serial output is outside timing.
+
+Report keys include firmware SHA, profile, full hardware operating identity,
+transport, tuple, runtime controls (including polar mode and reserved bytes),
+kind, kernel, window length, first tick and target. Images/modes/tuples are not
+pooled. Event transactions and all raw sample statistics are reconstructed;
+CSV, receipt, summary and raw SNAP payloads are cross-checked. Incomplete
+captures are excluded. Per-run percentile ranges are labelled correctly.
+
+ATLAS PROVENANCE FINDING: FIXED after explicit parent instruction
+
+Previous code checked serial SHA but independently accepted any discovered
+snapshot JSON/raw/PNG matching its own hashes and host reference. The old unit
+fixture used b'complete serial\n' and could still PASS an unrelated image.
+
+The atlas now requires a matching receipt.snapshots entry AND a complete
+checksum-verified raw SNAP context/payload SHA/FNV for every displayed image.
+Completed captures require serial SHA and reject incomplete SNAP tails or
+unmatched receipt/block/metadata counts. Running captures trim bytes after
+the final newline and only parse complete SNAP blocks; an inflight block is
+not verified. Unattached partial metadata is listed as pending provenance and
+not displayed as a verified frame. Metadata appearing just before receipt save
+therefore remains pending rather than inventing capture membership.
+
+Tests now generate real 240-row protocol data. Added independent-image forgery,
+receipt/image replacement without matching serial payload, incomplete final
+block, inflight partial tail and missing receipt-membership cases.
+
+NONBLOCKING REPRODUCTION LIMIT
+
+Tools retain absolute firmware paths. Moving a clone requires resolving that
+image path. A future hash-checked sibling-file fallback could improve portability;
+a filename-only fallback must never accept a different binary.
+
+OFFLINE CHECKS
+
+python -m unittest discover -s experiments/physical-envelope-001/tools
+  -p test_richer_*.py -v
+
+Before fix: 22 tests passed (campaign 10, atlas 7, report 5).
+Atlas after fix: 12 tests passed, including five added provenance/tail cases.
+Final combined run: 27 tests passed (campaign 10, atlas 12, report 5).
+Whitespace validation passed for the two modified atlas files.
+These are offline checks. This review does not establish target throughput,
+optical panel cadence, motion quality or owner visual acceptance.

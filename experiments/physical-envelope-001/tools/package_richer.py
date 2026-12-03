@@ -32,10 +32,10 @@ def main():
         for p in (ROOT/'.work').glob(pattern):shutil.copyfile(p,logs/p.name)
     previews=OUT/'surfaces-host';previews.mkdir(exist_ok=True)
     for p in (ROOT/'.work/richer-surfaces/preview').glob('*.png'):shutil.copyfile(p,previews/p.name)
-    manifest=dict(mission='RICHER-EFFECTS-001',status='HOST_CHECKED_TARGET_BUILT_PHYSICAL_PENDING',
+    manifest=dict(mission='RICHER-EFFECTS-001',status='TARGET_BUILT_PARTIAL_HOST_CHECK_PHYSICAL_PENDING',
         board=dict(port='COM28',mac='b8:bb:11:82:b2:24',chip='ESP32-D0WD-V3',cpu_mhz=240,write_hz=40000000,width=320,height=240),
         source_digest=digest.hexdigest(),source_inputs=records,source_archive=info(OUT/'source-inputs.zip'),images=images,
-        lineup=dict(new_fields=[0,17],new_surfaces=[18,35],claude_hq30=[36,59],claude_hq16=[60,83],claude_hq32=[84,107]),
+        lineup=dict(new_fields=[0,17],new_surfaces=[18,35],claude_hq30=[36,59],claude_hq16=[60,83],claude_hq32=[84,107],claude_hq30_derivatives=[108,109],claude_hq16_derivatives=[110,111],claude_hq32_derivatives=[112,113]),
         timing='contiguous task service intervals with DMA tail recorded separately; no optical cadence claim',
         checks=[info(p) for p in sorted(logs.glob('*.log'))])
     (OUT/'build-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')

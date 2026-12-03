@@ -85,7 +85,9 @@ def validate_smooth(lines, frames, first_tick, kind, expected_scene=None):
     target = int(summary['target_fps'])
     require(target in (16, 24, 30, 32), 'unexpected target FPS')
     if expected_scene is not None:
-        expected_target = 16 if 60 <= expected_scene < 84 else 32 if 84 <= expected_scene < 108 else 30
+        expected_target = (16 if 60 <= expected_scene < 84 or 110 <= expected_scene < 112
+                           else 32 if 84 <= expected_scene < 108 or 112 <= expected_scene < 114
+                           else 30)
         require(target == expected_target, 'scene target FPS disagrees with catalog cohort')
     summary['target_fps'] = target
     summary['target_p95_pass'] = int(summary['p95_us']) * target <= 1_000_000
@@ -108,7 +110,7 @@ class RichCapture(Capture):
                 'running image does not match --firmware')
         info = fields(mission, 'RICHER_ID')
         require(info.get('mac', '').lower() == MAC, 'mission MAC mismatch')
-        require(info.get('mission') == 'RICHER-EFFECTS-001' and info.get('scenes') == '108',
+        require(info.get('mission') == 'RICHER-EFFECTS-001' and info.get('scenes') == '114',
                 'unexpected richer-effects application')
         self.receipt.update(identity=identity, provenance=provenance, richer_id=mission)
 
@@ -169,16 +171,18 @@ def assignments(specs, ranges):
 
 def scene_ids(spec):
     if spec == 'all':
-        return list(range(108))
+        return list(range(114))
     if spec == 'new':
         return list(range(36))
     if spec == 'claude':
-        return list(range(36, 108))
+        return list(range(36, 114))
+    if spec == 'derivatives':
+        return list(range(108, 114))
     if spec == 'pfx':
         return ['pfx']
     values = [int(item) for item in spec.split(',')]
-    require(values and len(set(values)) == len(values) and all(0 <= item < 108 for item in values),
-            'scenes must be all, new, claude, pfx or unique scene IDs 0..107')
+    require(values and len(set(values)) == len(values) and all(0 <= item < 114 for item in values),
+            'scenes must be all, new, claude, derivatives, pfx or unique scene IDs 0..113')
     return values
 
 

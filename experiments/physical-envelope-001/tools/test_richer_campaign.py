@@ -97,12 +97,13 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(result['over_target'], 0)
 
     def test_scene_and_parameter_ranges(self):
-        self.assertEqual(scene_ids('all'), list(range(108)))
+        self.assertEqual(scene_ids('all'), list(range(114)))
         self.assertEqual(scene_ids('new'), list(range(36)))
-        self.assertEqual(scene_ids('claude'), list(range(36, 108)))
+        self.assertEqual(scene_ids('claude'), list(range(36, 114)))
+        self.assertEqual(scene_ids('derivatives'), list(range(108, 114)))
         self.assertEqual(scene_ids('pfx'), ['pfx'])
-        self.assertEqual(scene_ids('0,107'), [0, 107])
-        for bad in ('108', '-1', '0,0'):
+        self.assertEqual(scene_ids('0,113'), [0, 113])
+        for bad in ('114', '-1', '0,0'):
             with self.assertRaises(ValueError):
                 scene_ids(bad)
         with self.assertRaises(ValueError):
@@ -124,7 +125,7 @@ class EvidenceTests(unittest.TestCase):
                 records = {
                     'IDENTITY,': 'IDENTITY,model=ESP32-D0WD-V3,cpu_mhz=240,flash_bytes=4194304,write_hz=40000000,opt=O3',
                     'PROVENANCE,': f'PROVENANCE,sketch_md5={image_hash}',
-                    'RICHER_ID,': f'RICHER_ID,mission=RICHER-EFFECTS-001,mac={mac},scenes=108',
+                    'RICHER_ID,': f'RICHER_ID,mission=RICHER-EFFECTS-001,mac={mac},scenes=114',
                 }
                 capture.until_pending = lambda prefix, timeout: records[prefix]
                 if accepted:

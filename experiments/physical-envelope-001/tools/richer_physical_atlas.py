@@ -253,11 +253,11 @@ def main() -> None:
     parser.add_argument("capture", type=Path)
     parser.add_argument("--host", type=Path, default=EXPERIMENT / "evidence/richer-effects-001/lineup-host")
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--scenes", default="new", help="new (0..35), all (0..107), or comma-separated IDs")
+    parser.add_argument("--scenes", default="new", help="new (0..35), all (0..113), or comma-separated IDs")
     parser.add_argument("--require-complete", action="store_true")
     args = parser.parse_args()
-    requested = list(range(36)) if args.scenes == "new" else list(range(108)) if args.scenes == "all" else [int(v) for v in args.scenes.split(",")]
-    require(requested and len(set(requested)) == len(requested) and all(0 <= i < 108 for i in requested), "invalid requested IDs")
+    requested = list(range(36)) if args.scenes == "new" else list(range(114)) if args.scenes == "all" else [int(v) for v in args.scenes.split(",")]
+    require(requested and len(set(requested)) == len(requested) and all(0 <= i < 114 for i in requested), "invalid requested IDs")
     result = build(args.capture.resolve(), args.host.resolve(), (args.output or args.capture / "physical-atlas").resolve(), requested, args.require_complete)
     print(json.dumps({key: result[key] for key in ("result", "capture_status", "captured_requested_scenes", "pending_requested_scenes", "counts", "errors")}, indent=2))
     if result["result"] == "FAIL":

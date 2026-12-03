@@ -17,9 +17,44 @@ void startRicherGallery(unsigned first=0,unsigned count=vl::kRetroShowcaseCount)
     Serial.printf("OK,RICH_GALLERY,first=%u,scenes=%u,seconds=%u\n",first,count,g_gallery_seconds);
 }
 
+void chooseTouchScene(bool forward) {
+    const unsigned current = g_live_scene < vl::kRetroShowcaseCount ? g_live_scene : 0U;
+    g_live_scene = forward ? (current + 1U) % vl::kRetroShowcaseCount
+                           : (current + vl::kRetroShowcaseCount - 1U) % vl::kRetroShowcaseCount;
+    g_live_tick = 0;
+    g_gallery = false;
+    g_gallery_first = g_gallery_count = 0;
+    g_live = true;
+}
+
+void toggleTouchAutochange() {
+    if (!g_live) return;
+    if (g_gallery) {
+        g_gallery = false;
+        return;
+    }
+    g_gallery = true;
+    g_gallery_first = g_live_scene < vl::kRetroShowcaseCount ? g_live_scene : 0U;
+    g_gallery_count = vl::kRetroShowcaseCount;
+    g_gallery_start = esp_timer_get_time();
+}
+
+void pollRicherTouch() {
+    const uint32_t now_ms = static_cast<uint32_t>(esp_timer_get_time() / 1000);
+    if (static_cast<uint32_t>(now_ms - g_touch_poll_ms) < 20U) return;
+    g_touch_poll_ms = now_ms;
+
+    lgfx::touch_point_t point{};
+    const bool pressed = lcd.getTouch(&point, 1) != 0;
+    const auto action = g_touch_gesture.update(pressed, point.x, point.y, now_ms);
+    if (action == vl::RichTouchAction::Previous) chooseTouchScene(false);
+    else if (action == vl::RichTouchAction::Next) chooseTouchScene(true);
+    else if (action == vl::RichTouchAction::ToggleAutochange) toggleTouchAutochange();
+}
+
 void richStatus() {
     const auto& p = vl::richerParams();
-    Serial.printf("RICH_STATUS,active=%u,gallery=%u,scene=%u,tick=%lu,kernel=%u,phase=%u,speed=%u,hue=%u,scale_q8=%u,amount=%u,quality=%u,transfer=%s,rows=%d,pipe=%u,polar_sram=%u,polar_bytes=%u\n",
+    Serial.printf("RICH_STATUS,active=%u,gallery=%u,scene=%u,tick=%lu,kernel=%u,phase=%u,speed=%u,hue=%u,scale_q8=%u,amount=%u,quality=%u,transfer=%s,rows=%d,pipe=%u,touch=three-zone,polar_sram=%u,polar_bytes=%u\n",
         g_live,g_gallery,g_live_scene,static_cast<unsigned long>(g_live_tick),g_pfx_kernel,
         p.phase,p.speed,p.hue,p.scale_q8,p.amount,p.quality,transferName(g_transfer),g_rows,g_pipe,
         vl::richerPolarLutEnabled()?1U:0U,static_cast<unsigned>(vl::richerPolarLutMemoryBytes()));
@@ -131,9 +166,10 @@ bool handleRicherCommand(char* line) {
         if(name) g_gallery_seconds=value; startRicherGallery();
     } else if(!strcasecmp(op,"GROUP")&&name&&!val) {
         if(!strcasecmp(name,"new")) startRicherGallery(0,36);
-        else if(!strcasecmp(name,"claude")) startRicherGallery(36,72);
+        else if(!strcasecmp(name,"claude")) startRicherGallery(36,78);
+        else if(!strcasecmp(name,"derivatives")) startRicherGallery(108,6);
         else if(!strcasecmp(name,"all")) startRicherGallery();
-        else Serial.println("ERROR,RICH_GROUP,expected=new|claude|all");
-    } else Serial.println("ERROR,RICH,expected=STATUS|SET_name_value|KERNEL_0..2|GALLERY_seconds");
+        else Serial.println("ERROR,RICH_GROUP,expected=new|claude|derivatives|all");
+    } else Serial.println("ERROR,RICH,expected=STATUS|SET_name_value|KERNEL_0..2|LUT_0..1|GALLERY_seconds|GROUP_new|claude|derivatives|all");
     Serial.println("END,RICH"); return true;
 }

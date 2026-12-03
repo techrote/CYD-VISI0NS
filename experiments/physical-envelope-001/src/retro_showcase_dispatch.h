@@ -5,7 +5,7 @@
 namespace vl {
 
 #if defined(VLAB_RICHER_EFFECTS)
-constexpr unsigned kRetroShowcaseCount = 108;
+constexpr unsigned kRetroShowcaseCount = 114;
 #elif defined(VLAB_RETRO_HQ)
 // 140-scene catalog + 24 HQ30 (ids 140..163) + 24 HQ16 (ids 164..187)
 // + 24 HQ32 (ids 188..211).

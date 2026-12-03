@@ -1,4 +1,4 @@
-"""Guarded continuous 108-scene tour, status/control and memory evidence."""
+"""Guarded continuous 114-scene tour, status/control and memory evidence."""
 import argparse,hashlib,json,time
 from pathlib import Path
 from richer_campaign import RichCapture,unique_record,require

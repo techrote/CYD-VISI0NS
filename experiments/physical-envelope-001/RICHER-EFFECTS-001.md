@@ -1,7 +1,7 @@
 # Richer effects comparison laboratory 001
 
-108 native 320×240 scenes: 36 new demonstrations plus Claude's three preserved
-24-scene HQ packs. Graphics only, classic ESP32 at 240 MHz, ILI9341 at 40 MHz SPI,
+114 native 320×240 scenes: 36 new demonstrations, 72 preserved Claude scenes,
+and six dramatic derivatives based on Claude's examples. Graphics only, classic ESP32 at 240 MHz, ILI9341 at 40 MHz SPI,
 RGB565 output, no scaled framebuffer or display text overlays. Quality 0 is
 the intended image; quality 1 currently aliases it exactly. No quality reduction
 is silently selected.
@@ -16,18 +16,26 @@ hardware step are summarized in [RICHER-OUTCOMES-001](RICHER-OUTCOMES-001.md).
 | 36–59 | Claude HQ30, unchanged renderers | 30 fps |
 | 60–83 | Claude HQ16, unchanged renderers | 16 fps |
 | 84–107 | Claude HQ32, unchanged renderers | 32 fps |
+| 108–109 | Claude HQ30 derivatives | 30 fps target |
+| 110–111 | Claude HQ16 derivatives | 16 fps target |
+| 112–113 | Claude HQ32 derivatives | 32 fps target |
 
 Targets are design goals until measured in this exact app. Historical pack
 measurements belong to their original image and configuration. New smoke and
 steam are abstract full-field textures, with no plume mask or gravity source.
+Derivative designs are documented in the three `RICHER-CLAUDE*-DERIVATIVES-001`
+notes. Their targets inherit the parent pack's intended FPS; they remain
+unmeasured until installed and physically timed.
 
-Both O3 candidate images have been installed on the mission CYD. Candidate 001's
-108-scene baseline screen and both PFX comparison cohorts are complete; see its
-[physical results](evidence/richer-effects-001/PHYSICAL-RESULTS-001.md) and raw
-capture receipts. Candidate 002's SRAM screen is still running. Its initial
-36-scene results have 35 scenes passing both the 30 fps p95 and p99 thresholds;
-`pearl-shell` misses at approximately 34.65 ms. Longer qualification remains
-pending. These initial windows do not establish sustained smoothness.
+Candidate 002 remains the last installed and physically qualified image.
+Its full 36-scene 600-frame cohort has 35 scenes passing both the 30 fps p95 and
+p99 thresholds; `pearl-shell` misses at approximately 34.65 ms. Candidate 004
+includes the candidate 003 source fixes, six derivative scenes and three-zone
+touch controls. Both O2 and O3 builds and the native 114-scene lineup check pass;
+the host reference run recorded 228 dispatch, 684 tile-split and 42 motion
+checks. Physical FPS, touch behavior and visual review remain open. See the
+candidate [build and evidence](evidence/richer-effects-004/README.md)
+and prior measured results in [RICHER-OUTCOMES-001](RICHER-OUTCOMES-001.md).
 
 ## Commands and comparison paths
 
@@ -38,8 +46,10 @@ IDs with `DEMO` and `SNAP`.
 | Command | Behavior |
 | --- | --- |
 | `RICH STATUS` | Active state, actual scene/tick, parameters, transport |
-| `RICH GALLERY 12` | Cycle all 108 with 12 seconds per scene |
-| `RICH GROUP new` / `claude` / `all` | Select gallery group |
+| `RICH GALLERY 12` | Cycle all 114 with 12 seconds per scene |
+| `RICH GROUP new` / `claude` / `derivatives` / `all` | Select gallery group |
+| Left / right screen-third tap | Previous / next effect |
+| Middle screen-third hold (650 ms) | Toggle automatic gallery playback |
 | `DEMO mercury-tide` | Continuous native surface animation |
 | `RICH SET hue 128` | Palette offset; new 36 only |
 | `RICH SET phase 8192` | Phase 0..65535; new 36 only |
@@ -57,6 +67,11 @@ IDs with `DEMO` and `SNAP`.
 | `SNAP 0 17` | Native LCD GRAM readback at tick 17 |
 | `XFER stream`, `ROWS 16`, `PIPE 1` | Qualified default display transport |
 | `MEM`, `SELFTEST`, `ID`, `STOP` | Diagnostics and control |
+
+The CYD's XPT2046 touch controller is polled on its independent SPI bus. The
+invisible three-zone gestures add no labels or performance-test overlays. See
+[RICHER-TOUCH-001](research/RICHER-TOUCH-001.md) for gesture and timing details;
+physical touch reliability and polling overhead remain to be measured.
 
 The PFX candidate explicitly unrolls 2 layers × detail 1 and 1 layer × detail 2, hoists
 row terms, advances coordinates by exact recurrence, and replaces runtime
