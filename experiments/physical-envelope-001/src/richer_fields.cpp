@@ -35,7 +35,9 @@ bool same(const RicherParams& a, const RicherParams& b) {
 void prepare(uint32_t tick, const RicherParams& p) {
     if (g_ready && g_tick == tick && same(g_key,p)) return;
     const int scale = clampInt(p.scale_q8,64,1024);
-    const int t = static_cast<int>((static_cast<uint32_t>(p.phase >> 6) + tick * p.speed) & 1023U);
+    // Keep two turns: the aperture's half-rate wave needs all eleven bits.
+    // Individual full-rate sine lookups still wrap internally at 1024.
+    const int t = static_cast<int>((static_cast<uint32_t>(p.phase >> 6) + tick * p.speed) & 2047U);
     for (int x=0;x<320;++x) {
         const int u=((x-160)*scale)>>7;
         g_x[x]={static_cast<int16_t>(u),static_cast<int16_t>(wave(u+t)),
@@ -51,7 +53,7 @@ void prepare(uint32_t tick, const RicherParams& p) {
 
 template<unsigned Scene>
 void draw(uint16_t* dst,int x0,int y0,int w,int h,uint32_t tick,const RicherParams& p) {
-    const int t=static_cast<int>((static_cast<uint32_t>(p.phase >> 6)+tick*p.speed)&1023U);
+    const int t=static_cast<int>((static_cast<uint32_t>(p.phase >> 6)+tick*p.speed)&2047U);
     const int amount=8+(p.amount>>3);
     const int spatial=clampInt(p.scale_q8,64,1024);
     const uint32_t* palette=kPalette[kColors[Scene]];

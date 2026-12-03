@@ -1,0 +1,4 @@
+scene_id,kernel,repeat,scene,kind,frames,start_tick,end_tick,p50_us,p95_us,p99_us,max_us,render_p95_us,total_us,over30,over24,max_consecutive_over30,drain_us,frame_hash,heap_before,heap_after,heap_largest,heap_integrity,target_fps,target_p95_pass,target_p99_pass,over_target
+93,2,0,hq32-mandala,service,120,8,127,90800,92968,93276,93359,92941,10878726,120,120,120,2068,ced37a50,150932,150932,110580,1,32,False,False,120
+93,2,1,hq32-mandala,service,120,8,127,90812,93016,93234,93371,92990,10878944,120,120,120,2063,ced37a50,150932,150932,110580,1,32,False,False,120
+93,2,2,hq32-mandala,service,120,8,127,90790,92957,93272,93391,92930,10878502,120,120,120,2063,ced37a50,150932,150932,110580,1,32,False,False,120

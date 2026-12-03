@@ -26,8 +26,10 @@ def main():
     for opt in ('O2','O3'):
         dest=OUT/f'firmware-{opt.lower()}.bin';shutil.copyfile(ROOT/f'.pio/build/cyd-richer-{opt.lower()}/firmware.bin',dest);images[opt]=info(dest)
     logs=OUT/'checks';logs.mkdir(exist_ok=True)
-    for sub in ('richer','richer-pfx','richer-surfaces','richer-lut'):
+    for sub in ('richer','richer-pfx','richer-surfaces','richer-lut','richer-motion'):
         for p in (ROOT/'.work'/sub).glob('*.log'):shutil.copyfile(p,logs/f'{sub}-{p.name}')
+    for pattern in ('richer-lut-host-*.log','richer-pearl-host-*.log'):
+        for p in (ROOT/'.work').glob(pattern):shutil.copyfile(p,logs/p.name)
     previews=OUT/'surfaces-host';previews.mkdir(exist_ok=True)
     for p in (ROOT/'.work/richer-surfaces/preview').glob('*.png'):shutil.copyfile(p,previews/p.name)
     manifest=dict(mission='RICHER-EFFECTS-001',status='HOST_CHECKED_TARGET_BUILT_PHYSICAL_PENDING',

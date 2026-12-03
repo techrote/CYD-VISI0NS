@@ -27,6 +27,11 @@ struct SurfaceCache {
     int16_t u[320], a[320], b[320];
 };
 SurfaceCache g_cache;
+// Pearl's angular terms depend only on angle and frame parameters, not radius.
+// Exact int16/int8 tables replace two repeated sine lookups per pixel. Their
+// lifetime is the complete shared-cache key below; no allocation is needed.
+int16_t g_pearlAngleWarp[1024];
+int8_t g_pearlAngleLight[1024];
 inline int absI(int x) { return x < 0 ? -x : x; }
 inline bool equalParams(const RicherParams& a, const RicherParams& b) {
     return a.phase == b.phase && a.scale_q8 == b.scale_q8 && a.speed == b.speed &&
@@ -41,6 +46,14 @@ const SurfaceCache& prepare(uint32_t tick, unsigned scene, const RicherParams& p
             g_cache.u[x] = static_cast<int16_t>(u);
             g_cache.a[x] = static_cast<int16_t>(wave(u * 2 + static_cast<int>(phase)));
             g_cache.b[x] = static_cast<int16_t>(wave(u * 3 - static_cast<int>(phase * 2U)));
+        }
+        if (scene == 14) {
+            const int bend = 8 + (p.amount >> 2);
+            const int t = static_cast<int>(phase);
+            for (int angle = 0; angle < 1024; ++angle) {
+                g_pearlAngleWarp[angle] = static_cast<int16_t>((wave(angle * 3 + t) * bend) >> 10);
+                g_pearlAngleLight[angle] = static_cast<int8_t>(wave(angle + t) >> 7);
+            }
         }
         g_cache.tick = tick; g_cache.scene = scene; g_cache.params = p; g_cache.ready = true;
     }
@@ -112,8 +125,8 @@ void render(uint16_t* dst, int x0, int y0, int w, int h, uint32_t tick, const Ri
                 index = 128 + (wave((normal >> 4) + (b >> 7)) >> 5);
             } else if constexpr (Scene == 14) { // Curled concentric pearlescent shell growth.
                 const PolarSample q = polarAt(x, y);
-                const int rings = ((q.r_q4 * scale) >> 10) + ((wave(q.angle * 3 + t) * bend) >> 10);
-                index = 128 + (wave(rings - t * 2) >> 6) + (wave(q.angle + t) >> 7);
+                const int rings = ((q.r_q4 * scale) >> 10) + g_pearlAngleWarp[q.angle];
+                index = 128 + (wave(rings - t * 2) >> 6) + g_pearlAngleLight[q.angle];
             } else if constexpr (Scene == 15) { // Rounded irregular acid pools with internal light.
                 const int field = wave(u * 2 + warp + t) + wave(v * 2 + (a >> 6) - t);
                 index = 128 + (field >> 6) + (wave((field >> 5) - t) >> 6);
