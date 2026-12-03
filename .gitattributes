@@ -6,7 +6,8 @@
 *.elf binary
 *.zip binary
 *.rgb565le binary
-docs/integration-001/** -text
+docs/integration-001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+docs/fx-atlas/** -text whitespace=cr-at-eol,-blank-at-eof
 experiments/artist-packs-001/** -text whitespace=cr-at-eol,-blank-at-eof
 
 # Preserve exact archived firmware inputs and raw evidence across checkouts.
