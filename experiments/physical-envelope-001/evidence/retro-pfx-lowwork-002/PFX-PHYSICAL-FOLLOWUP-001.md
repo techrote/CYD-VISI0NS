@@ -96,6 +96,20 @@ frame cost at 1 µs resolution.
 All captures and the per-repeat results are retained in
 [`physical-hue-sweep-post-reset-001`](physical-hue-sweep-post-reset-001/README.md).
 
+## Animation speed and phase progression
+
+At fixed phase=0, hue=192, scale_q8=544, layers=1, sign-gated blend,
+detail=1, animation speed 0, 4, and 8 each ran five 120-frame repeats and one
+tick-17 GRAM capture. All 15/15 repeats pass 29 fps; p95 remains
+33,975–33,976 µs. Each speed setting produces a distinct frame and GRAM hash,
+with heap integrity preserved. Speed changes the animation phase and visible
+pattern without a measurable frame-time change at 1 µs resolution. The
+speed-0 setting is a deliberate static edge case; the final live display was
+left at speed 8.
+
+Full measurements and LCD images are in
+[`physical-speed-sweep-post-reset-001`](physical-speed-sweep-post-reset-001/README.md).
+
 ## Raw evidence and captures
 
 The post-reset baseline capture is in
@@ -115,7 +129,7 @@ python tools/validate_pfx_lowwork_followup.py
 ```
 
 It prints the verified ranges and SHA-256 values and exits nonzero on mismatch.
-The validator covers the baseline, scale and hue sweeps, and live-update
+The validator covers the baseline, scale, hue and speed sweeps, and live-update
 capture.
 
 The candidate must be flashed only after a no-reset bootloader probe on COM28

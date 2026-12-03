@@ -15,6 +15,7 @@ BASELINE_RUN = EVIDENCE / "physical-baseline-post-reset-001"
 SCALE_RUN = EVIDENCE / "physical-scale-sweep-post-reset-001"
 LIVE_RUN = EVIDENCE / "live-modulation-post-reset-001"
 HUE_RUN = EVIDENCE / "physical-hue-sweep-post-reset-001"
+SPEED_RUN = EVIDENCE / "physical-speed-sweep-post-reset-001"
 FIRMWARE_SHA256 = "52994501c944adfd5f9ac0341f64657d43f844b0a660efa29f3df06caf15644e"
 BASE_PARAMETERS = {
     "phase": 0,
@@ -226,12 +227,55 @@ def validate_hue_sweep() -> dict:
     }
 
 
+def validate_speed_sweep() -> dict:
+    _, summary, rows = validate_capture(SPEED_RUN)
+    speeds = (0, 4, 8)
+    require(len(rows) == len(speeds) * 5, "speed sweep must contain 15 measured repeats")
+    require(summary.get("target_fps") == 29, "unexpected speed sweep target")
+    groups: dict[int, list[dict]] = {}
+    for row in rows:
+        speed = int(row["speed"])
+        require(speed in speeds, f"unexpected speed value: {speed}")
+        expected = {
+            "phase": 0, "speed": speed, "hue": 192, "scale_q8": 544,
+            "layers": 1, "blend": 3, "detail": 1,
+        }
+        require(all(int(row[key]) == value for key, value in expected.items()),
+                f"unexpected parameters at speed {speed}")
+        groups.setdefault(speed, []).append(row)
+    require(tuple(sorted(groups)) == speeds, "speed sweep values missing or reordered")
+    require(all(len(group) == 5 for group in groups.values()), "each speed needs five repeats")
+    require(len({group[0]["frame_hash"] for group in groups.values()}) == len(speeds),
+            "speed settings did not produce distinct frame hashes")
+    snapshots = [validate_snapshot(SPEED_RUN, path)
+                 for path in sorted((SPEED_RUN / "snapshots").glob("*.json"))]
+    require(len(snapshots) == len(speeds), "speed sweep needs one GRAM snapshot per setting")
+    require([item["params"]["speed"] for item in snapshots] == list(speeds),
+            "snapshot speeds do not match the sweep")
+    for item in snapshots:
+        expected = {
+            "phase": 0, "speed": item["params"]["speed"], "hue": 192,
+            "scale_q8": 544, "layers": 1, "blend": 3, "detail": 1,
+        }
+        require(item["params"] == expected, "speed snapshot parameters differ")
+    return {
+        "speeds": list(speeds),
+        "runs": len(rows),
+        "interval_p95_us_min": min(int(row["interval_p95_us"]) for row in rows),
+        "interval_p95_us_max": max(int(row["interval_p95_us"]) for row in rows),
+        "frame_hashes": {str(speed): groups[speed][0]["frame_hash"] for speed in speeds},
+        "gram_sha256": {str(item["params"]["speed"]): item["rgb565le_sha256"] for item in snapshots},
+        "raw_serial_sha256": summary["serial_rx_sha256"],
+    }
+
+
 def main() -> None:
     result = {
         "baseline": validate_baseline(),
         "scale_sweep": validate_scale_sweep(),
         "live_updates": validate_live_updates(),
         "hue_sweep": validate_hue_sweep(),
+        "speed_sweep": validate_speed_sweep(),
         "result": "PASS",
     }
     print(json.dumps(result, indent=2))
