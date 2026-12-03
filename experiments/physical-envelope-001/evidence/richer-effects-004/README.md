@@ -56,7 +56,43 @@ behavior; it is not an independent mathematical oracle for the new formulas.
 The standalone HQ16 checker remains available as an additional source-level
 check.
 
-The O3 image has not been installed: the mission CYD still runs candidate 002.
-The six derivatives' physical frame times and LCD appearance, plus touch-zone
-accuracy, tap handling and polling cost, remain to be measured. Their FPS values
-are inherited design targets, not measured results.
+The O3 image was installed on the mission CYD at COM28 after verifying MAC
+`b8:bb:11:82:b2:24`. The retained flash log records an application-only write
+at `0x10000`; image SHA-256 is
+`5925309058dff7abb1dda5fc644e9803363117658bcb81f647667b0acb3e5294`.
+
+### Physical derivative qualification
+
+Each derivative ran three 600-frame cohorts (1,800 samples per scene) at its
+inherited design target. The results are frame-service intervals with the
+qualified 16-row pipelined stream transport; they do not claim optical panel
+cadence. Only `ringed-world` met its inherited target in all three repeats.
+
+| ID | Scene | Target | p95 range | p99 range | Approx. service rate | Target passes |
+|---:|---|---:|---:|---:|---:|---:|
+| 108 | `aurora-throne` | 30 fps | 46.216 ms | 46.222–46.223 ms | 21.6 fps | 0/3 |
+| 109 | `ecliptic-crown` | 30 fps | 75.324–75.325 ms | 75.326 ms | 13.3 fps | 0/3 |
+| 110 | `ringed-world` | 16 fps | 62.272–62.278 ms | 62.297–62.304 ms | 16.1 fps | 3/3 |
+| 111 | `supercell-strike` | 16 fps | 85.044–85.046 ms | 85.154–85.159 ms | 11.8 fps | 0/3 |
+| 112 | `lensing-crown` | 32 fps | 76.470–86.284 ms | 76.895–86.889 ms | 11.6–13.1 fps | 0/3 |
+| 113 | `silkstorm-vortex` | 32 fps | 42.751 ms | 42.752–42.754 ms | 23.4 fps | 0/3 |
+
+Heap remained stable across all measurements: 145,776 bytes free,
+110,580-byte largest block, integrity check passed. Each scene produced the
+same frame hash in every repeat. `lensing-crown` varied materially between
+repeats despite matching frame hash and heap, so its runtime needs profiling.
+Touch polling was enabled in this image, but the campaign did not compare
+against touch disabled; its isolated CPU cost is unknown.
+
+The native-resolution LCD GRAM captures for all six scenes match their tick-17
+host RGB565 references byte for byte. They are controller readbacks, not
+photographs. The contact sheet and per-frame hashes are in
+[`physical-derivatives-600-001`](physical-derivatives-600-001/physical-atlas/README.md);
+raw serial, per-frame samples, events and campaign receipt are retained beside
+it. Full recomputed statistics and evidence hashes are in
+[`PHYSICAL-RESULTS-001.md`](PHYSICAL-RESULTS-001.md).
+
+The image is running in the gallery. Touch-zone accuracy and gesture behavior
+still need an owner-operated check; no touchscreen events were logged by this
+firmware. The inherited FPS values remain design targets, not claims for the
+five scenes which missed their target.

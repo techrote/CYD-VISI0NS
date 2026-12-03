@@ -24,18 +24,19 @@ Targets are design goals until measured in this exact app. Historical pack
 measurements belong to their original image and configuration. New smoke and
 steam are abstract full-field textures, with no plume mask or gravity source.
 Derivative designs are documented in the three `RICHER-CLAUDE*-DERIVATIVES-001`
-notes. Their targets inherit the parent pack's intended FPS; they remain
-unmeasured until installed and physically timed.
+notes. Candidate 004's six derivative scenes have now been installed and each
+ran three 600-frame physical cohorts. `ringed-world` met its inherited 16 fps
+target in all three runs; the other five missed their inherited targets. The
+complete service-time table, raw samples and verified LCD GRAM readbacks are in
+the candidate [build and evidence](evidence/richer-effects-004/README.md) and
+[physical report](evidence/richer-effects-004/PHYSICAL-RESULTS-001.md).
 
-Candidate 002 remains the last installed and physically qualified image.
-Its full 36-scene 600-frame cohort has 35 scenes passing both the 30 fps p95 and
-p99 thresholds; `pearl-shell` misses at approximately 34.65 ms. Candidate 004
-includes the candidate 003 source fixes, six derivative scenes and three-zone
-touch controls. Both O2 and O3 builds and the native 114-scene lineup check pass;
-the host reference run recorded 228 dispatch, 684 tile-split and 42 motion
-checks. Physical FPS, touch behavior and visual review remain open. See the
-candidate [build and evidence](evidence/richer-effects-004/README.md)
-and prior measured results in [RICHER-OUTCOMES-001](RICHER-OUTCOMES-001.md).
+Candidate 004 includes the candidate 003 source fixes, six derivatives and
+three-zone touch controls. Both O2 and O3 builds and the native 114-scene lineup
+check pass; the host reference run recorded 228 dispatch, 684 tile-split and 42
+motion checks. The hardware touch gestures remain unverified pending an
+owner-operated check. Candidate 002's earlier 36-scene cohort remains useful
+historical evidence; it is not the currently installed image.
 
 ## Commands and comparison paths
 
@@ -71,7 +72,8 @@ IDs with `DEMO` and `SNAP`.
 The CYD's XPT2046 touch controller is polled on its independent SPI bus. The
 invisible three-zone gestures add no labels or performance-test overlays. See
 [RICHER-TOUCH-001](research/RICHER-TOUCH-001.md) for gesture and timing details;
-physical touch reliability and polling overhead remain to be measured.
+gesture behavior awaits a physical touch check, and polling overhead has not
+been isolated from renderer cost.
 
 The PFX candidate explicitly unrolls 2 layers × detail 1 and 1 layer × detail 2, hoists
 row terms, advances coordinates by exact recurrence, and replaces runtime

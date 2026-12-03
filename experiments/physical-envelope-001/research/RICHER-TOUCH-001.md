@@ -22,7 +22,9 @@ on-screen feedback, preserving the shader image and its measured pixel path.
 
 Serial `DEMO`, `RICH GROUP`, and `RICH GALLERY` commands remain available for
 reproducible selection and capture. `RICH GROUP derivatives` selects the six
-new derivative scenes. Physical touch coordinates, tap reliability, and
-touch-read timing overhead remain to be qualified on the mission CYD after the
-combined firmware is installed. Slow scenes may add up to one frame of response
-delay.
+new derivative scenes. Candidate 004 is installed on the mission CYD and its
+frame campaign ran with touch polling enabled. That does not establish gesture
+reliability or isolate polling overhead: the firmware does not log touch
+events, and no touch-disabled A/B was captured. Owner-operated checks of the
+left/right tap and middle-hold actions remain pending. Slow scenes may add up
+to one frame of response delay.

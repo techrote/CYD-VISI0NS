@@ -1,6 +1,6 @@
 {
   "mission": "RICHER-EFFECTS-001",
-  "status": "HOST_CHECKED_TARGET_BUILT_PHYSICAL_PENDING",
+  "status": "PARTIAL_PHYSICAL_6_OF_114_TOUCH_PENDING",
   "board": {
     "port": "COM28",
     "mac": "b8:bb:11:82:b2:24",
@@ -819,5 +819,17 @@
     },
     "frames_manifest_sha256": "decd08619ce8d3614f3915536c34cb32d877ac33f239d63306b1f82d45da3ab5",
     "atlas_sha256": "cd50378adaac29873d3a9d499eee7cb14654f2037170c08cbc683cabd9f4f31f"
+  },
+  "physical_qualification": {
+    "status": "PARTIAL",
+    "capture": "physical-derivatives-600-001",
+    "campaign_receipt": "physical-derivatives-600-001/receipt.json",
+    "report": "PHYSICAL-RESULTS-001.md",
+    "scenes": [108, 109, 110, 111, 112, 113],
+    "measurements": 18,
+    "raw_samples": 10800,
+    "lcd_readbacks_matching_host": 6,
+    "touch_gestures": "PENDING_OWNER_CHECK",
+    "remaining_scenes": 108
   }
 }
