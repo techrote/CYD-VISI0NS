@@ -6,6 +6,7 @@
 *.elf binary
 *.zip binary
 *.rgb565le binary
+docs/integration-001/** -text
 
 # Preserve exact archived firmware inputs and raw evidence across checkouts.
 experiments/physical-envelope-001/** -text whitespace=cr-at-eol,-blank-at-eof

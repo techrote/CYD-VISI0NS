@@ -55,6 +55,14 @@ animation continues in manual browsing. Physical touch validation is pending.
 Serial parameters and deterministic timing/screenshot commands are documented
 in the [richer guide](experiments/physical-envelope-001/RICHER-EFFECTS-001.md).
 
+The recovered [artist kernels](experiments/artist-packs-001/README.md) retain
+three 512-variant parameterized packs and a standalone spacecraft geometry
+study. They are a separate native prototype collection; their 29/30/31 FPS
+labels are design metadata and they have not been admitted to CYD firmware.
+The [optical/shader audition](experiments/physical-envelope-001/optical-illusion-lab/README.md)
+adds eighteen independent illusion and texture scenes with its own firmware,
+controls, host oracles and historical physical evidence.
+
 ## What the hardware has demonstrated
 
 A full RGB565 frame is 153,600 bytes, giving an ideal 30.720 ms payload time at

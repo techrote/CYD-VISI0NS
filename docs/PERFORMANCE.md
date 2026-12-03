@@ -29,7 +29,7 @@ Theoretical payload time excludes commands, software overhead and scheduling.
 
 Sources: [candidate 004 package](../experiments/physical-envelope-001/evidence/richer-effects-004/README.md),
 [richer outcomes](../experiments/physical-envelope-001/RICHER-OUTCOMES-001.md)
-and [original physical findings](../experiments/physical-envelope-001/GRAPHICS-FINDINGS.md).
+and [original physical findings](https://github.com/techrote/CYD-VISI0NS/blob/6f365d3208ccd9554582d96dd05c1834fe2a1b2d/experiments/physical-envelope-001/GRAPHICS-FINDINGS.md).
 
 ## Why approximately 30.77 ms was achieved
 
@@ -69,7 +69,7 @@ work separately from the complete displayed-frame path.
 
 | Checkpoint | Recorded result | Scope |
 |---|---|---|
-| Original physical lab | About 31.25 completed frames/s for original four scenes; four-layer composition 13.063 → 23.985 fps with split-core generation | [Original findings](../experiments/physical-envelope-001/GRAPHICS-FINDINGS.md); separate image and transport |
+| Original physical lab | About 31.25 completed frames/s for original four scenes; four-layer composition 13.063 → 23.985 fps with split-core generation | [Original findings](https://github.com/techrote/CYD-VISI0NS/blob/6f365d3208ccd9554582d96dd05c1834fe2a1b2d/experiments/physical-envelope-001/GRAPHICS-FINDINGS.md); separate image and transport |
 | Retro HQ candidate 002 | HQ32 13/24 meet 32 fps p95; HQ30 17/24 meet 30 fps; HQ16 22/24 meet 16 fps | [HQ physical report](../experiments/physical-envelope-001/evidence/retro-hq-candidate-002/PHYSICAL-QUALIFICATION-001.md) |
 | Richer candidate 002 | New 35/36 meet 30 fps p95/p99, with zero deadline misses in those 600-frame sequences | [Candidate-002 report](../experiments/physical-envelope-001/evidence/richer-effects-002/PHYSICAL-RESULTS-001.md) |
 | Richer candidate 004 | Six derivatives × three 600-frame repeats, 10,800 samples; only Ringed World meets inherited target | [Candidate-004 report](../experiments/physical-envelope-001/evidence/richer-effects-004/PHYSICAL-RESULTS-001.md) |

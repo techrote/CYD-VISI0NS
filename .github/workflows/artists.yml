@@ -1,0 +1,67 @@
+name: Recovered artist kernel qualification
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artists-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  pull_request:
+    paths:
+      - 'experiments/artist-packs-001/**'
+      - '.github/workflows/artists.yml'
+  workflow_dispatch:
+
+jobs:
+  artist:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        pack: [29, 30, 31]
+        opt: [2, 3]
+    env:
+      ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check native renderer variants
+        working-directory: experiments/artist-packs-001
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O${{ matrix.opt }} -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc src/retro${{ matrix.pack }}_art_pack.cpp tools/retro${{ matrix.pack }}_art_pack_check.cpp -o /tmp/artist-check
+          /tmp/artist-check /tmp/artist-previews > /tmp/artist-check.log 2>&1
+          tail -n 4 /tmp/artist-check.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artist-${{ matrix.pack }}-o${{ matrix.opt }}-native-log
+          path: /tmp/artist-check.log
+
+  holocraft:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [2, 3]
+    env:
+      ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent spacecraft geometry
+        working-directory: experiments/artist-packs-001
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O${{ matrix.opt }} -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc src/material_holocraft.cpp tools/material_holocraft_check.cpp -o /tmp/holocraft-check
+          /tmp/holocraft-check > /tmp/holocraft-check.log 2>&1
+          tail -n 4 /tmp/holocraft-check.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: holocraft-o${{ matrix.opt }}-native-log
+          path: /tmp/holocraft-check.log
