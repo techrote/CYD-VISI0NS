@@ -19,7 +19,7 @@ def main():
     for p in source:
         rel=p.relative_to(ROOT).as_posix();digest.update(rel.encode()+b'\0'+p.read_bytes());records.append(dict(path=rel,**info(p)))
     tools=[p for p in (ROOT/'tools').glob('richer*') if p.is_file()]
-    tools += [ROOT/'tools'/n for n in ['test_richer_campaign.py','package_richer.py','prepare_richer_main.py','flash.py','retro_param_sweep.py','compare_lcd_snapshots.py']]
+    tools += [ROOT/'tools'/n for n in ['test_richer_campaign.py','package_richer.py','prepare_richer_main.py','flash.py','retro_param_sweep.py','compare_lcd_snapshots.py','evidence_image.py']]
     with zipfile.ZipFile(OUT/'source-inputs.zip','w',zipfile.ZIP_DEFLATED) as z:
         for p in source+tools:z.write(p,p.relative_to(ROOT).as_posix())
     images={}

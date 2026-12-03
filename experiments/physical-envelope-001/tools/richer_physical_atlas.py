@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 from PIL import Image, ImageDraw
 from compare_lcd_snapshots import parse_blocks
+from evidence_image import resolve_firmware
 
 DEFAULTS = dict(phase=0, scale_q8=256, speed=2, hue=0, amount=128, quality=0)
 EXPERIMENT = Path(__file__).resolve().parents[1]
@@ -150,7 +151,7 @@ def build(capture: Path, host: Path, output: Path, requested: list[int], require
     references = {item["name"]: item for item in manifest["frames"]}
     require(len(references) == len(manifest["frames"]), "host reference names are not unique")
     require(receipt.get("port") == "COM28", "receipt is not for mission COM28")
-    image_path = Path(receipt["firmware_path"])
+    image_path = resolve_firmware(capture, receipt, EXPERIMENT)
     require(sha(image_path.read_bytes()) == receipt["firmware_sha256"], "source firmware image SHA-256 mismatch")
     complete = receipt.get("status") == "complete"
     raw_serial = (capture / "serial-rx.bin").read_bytes()

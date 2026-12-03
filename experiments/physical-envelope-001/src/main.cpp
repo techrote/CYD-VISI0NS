@@ -1176,7 +1176,9 @@ FrameTimes renderCompositeFrame(vl::CompositeScene scene, int variant, bool pipe
             out.submit_wait_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp);
         }
         stamp=esp_timer_get_time();
-        if(variant==2) lcd.pushImageDMA(0,y,kWidth,g_rows,tile);
+        // Variant 2 already emitted LCD wire-order bytes. Preserve that source
+        // type so setSwapBytes(true) does not swap the buffer a second time.
+        if(variant==2) lcd.pushImageDMA(0,y,kWidth,g_rows,reinterpret_cast<const lgfx::swap565_t *>(tile));
         else lcd.pushImageDMA(0,y,kWidth,g_rows,tile);
         out.submit_wait_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp);
         pending=true;

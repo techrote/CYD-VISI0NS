@@ -9,6 +9,7 @@ import re
 
 from richer_campaign import MAC, fields, unique_record, validate_smooth
 from compare_lcd_snapshots import parse_blocks
+from evidence_image import resolve_firmware
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -89,8 +90,7 @@ def verify_capture(directory):
             'firmware runtime MD5 mismatch')
     require(all(rx.count(receipt[key]) >= 2 for key in ('identity', 'provenance', 'richer_id')),
             'receipt identities are not present in both raw read-only identity queries')
-    image = Path(receipt['firmware_path'])
-    require(image.is_file() and sha(image) == receipt['firmware_sha256'], 'retained firmware image missing or changed')
+    image = resolve_firmware(directory, receipt, ROOT)
     require(hashlib.md5(image.read_bytes()).hexdigest() == receipt['firmware_md5'],
             'retained image MD5 disagrees with runtime guard')
     plan = receipt['plan']
