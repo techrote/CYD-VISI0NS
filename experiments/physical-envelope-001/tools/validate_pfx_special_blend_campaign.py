@@ -73,11 +73,20 @@ def verify_receipt(
     return receipt
 
 
-def verify_snapshots(folder: Path, expected_rgb: bytes | None, blend: int, config_id: int | None = None) -> str:
-    params = dict(PARAMS, blend=blend)
+def verify_snapshots(
+    folder: Path,
+    expected_rgb: bytes | None,
+    blend: int,
+    config_id: int | None = None,
+    *,
+    layers: int = 3,
+) -> str:
+    params = dict(PARAMS, blend=blend, layers=layers)
     if config_id is None:
         config_id = blend
-    stem = f"cfg-{config_id:04d}-phase-0-speed-4-hue-128-scale_q8-512-layers-3-blend-{blend}-detail-1"
+    stem = "cfg-" + str(config_id).zfill(4) + "-" + "-".join(
+        f"{name}-{params[name]}" for name in ("phase", "speed", "hue", "scale_q8", "layers", "blend", "detail")
+    )
     values = []
     for suffix, stage in (("-before", "before"), ("", "after")):
         base = folder / "snapshots" / (stem + suffix)

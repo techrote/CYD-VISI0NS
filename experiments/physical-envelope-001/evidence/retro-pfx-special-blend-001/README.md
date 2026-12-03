@@ -62,8 +62,17 @@ measurements support stream16/PIPE1 as the default for this workload, without
 showing a useful speed gain from smaller streamed tiles. Full matched results,
 raw evidence and the validator are linked above.
 
-The specialized O3 image is currently installed on the mission CYD at COM28
-and was left in `live_pfx` after qualification. COM16 and COM27 were not used.
+The specialized O3 image is installed on the mission CYD at COM28 and remained
+in `live_pfx` through the later ten-minute soak, recovery, blend and transport
+checks. COM16 and COM27 were not used. The additional runs and screenshots are
+in [`PHYSICAL-AB-005-009-REPORT.md`](PHYSICAL-AB-005-009-REPORT.md).
+
+At 1×1, absolute-difference and sign-gated reach 29.42 and 29.43 fps while
+product reaches 27.59 fps; all three outputs remain full quality and have
+distinct stable frame hashes. Direct16/PIPE1 is 42 µs slower than stream16/PIPE1
+for sign-gated 1×1 and does not cross 30 fps. Five final stream16/PIPE1 repeats
+then passed 29 fps with the same hash and pixels. The mission CYD now runs
+sign-gated 1×1 on stream16/PIPE1 (`live_pfx`).
 
 See `build-manifest.json` for checksums and `assembly/` for the exact target
 listings. The full binary/source provenance and flash logs are recorded in the
