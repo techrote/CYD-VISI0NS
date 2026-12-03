@@ -1,0 +1,23 @@
+{
+  "scope": "actual-fluid-helper-independent-integer-oracle",
+  "all_residue_states": 196608,
+  "complete_cycle_states": 196608,
+  "maximum_intermediate": 196800,
+  "seeds": 9,
+  "seed_and_counter_boundary_comparisons": 3456,
+  "physical": "NOT-RUN",
+  "pass": true,
+  "recorded_utc": "2026-11-30T20:14:11.362903+00:00",
+  "native_sanitizer_exact": true,
+  "sanitizers": "ASan, UBSan, float-cast-overflow; local LeakSanitizer disabled",
+  "source_sha256": {
+    "tests/kernels/test_fluid_phase.cpp": "dbd7a8f9df88cfe5311b2a47dca8a6d2e268e23832b2a027fcc0c540d860ba93",
+    "include/visions/population/fluid.h": "9091e367877a8040ca524bca442a6eb46c39f3de0f0ba09c4a772004912f5887",
+    "src/population/fluid.cpp": "d89f8fc04045921a4d2f56ee5e2c8a16cc02876abdb52f35990e8dbba7a5b05e"
+  },
+  "native_binary_sha256": "2c91c7aef13dc27cddac302c00349a33a73196d809bc6832b702791bfcfc9027",
+  "sanitized_binary_sha256": "ef181183fbaba98809682a6f87fd99bc5e4919043c62a747ae459bbce506dd27",
+  "runtime_scope": "Actual helper exhausted over every valid state; scene hookup inspected; whole-scene seed-wrap replay belongs to population qualification",
+  "arithmetic_proof": "floor((seed+193*n)/3) modulo65536 equals floor(((seed+193*n) modulo196608)/3); independently stored residue is unaffected by uint32 update-counter wrap",
+  "state_hash": "Includes third_clock; original canonical reference retained with explicitly scoped hash equality"
+}
