@@ -156,3 +156,10 @@ CH340 port, but the response is not the expected PFX application identity, so
 the board's current firmware and mission MAC remain unconfirmed. Do not use
 COM28 for further PFX controls or install until the bootloader MAC matches the
 mission CYD.
+
+The later guarded install attempt verified candidate O3 SHA-256
+`9cf57d3dd401e3621ee680fe119effbe59d5312d37f1d71f7fd7a71f0d35fefe`, then
+stopped at the no-reset chip-ID probe because COM28 returned no serial data.
+The flasher did not reach the MAC check or issue `write-flash`. Its complete
+output is retained in
+[`flash-lowwork-002-guarded-001.log`](flash-lowwork-002-guarded-001.log).
