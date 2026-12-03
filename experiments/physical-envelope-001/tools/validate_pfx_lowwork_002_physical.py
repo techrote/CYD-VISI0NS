@@ -241,6 +241,27 @@ def verify_live_modulation() -> dict:
             "raw_serial_sha256": receipt["serial_rx_sha256"]}
 
 
+def verify_candidate_parameter_controls() -> dict:
+    scale = verify_grouped_sweep("candidate-scale-sweep-001", "scale_q8",
+                                 (64, 304, 544, 784, 1024), 3)
+    hue = verify_grouped_sweep("candidate-hue-sweep-001", "hue",
+                               (0, 63, 126, 189, 252), 3)
+    speed = verify_grouped_sweep("candidate-speed-sweep-001", "speed", (0, 4, 8), 3)
+    require(scale["p95_passes"] == 15, "candidate scale sweep missed 30 fps")
+    require(hue["p95_passes"] == 15, "candidate hue sweep missed 30 fps")
+    require(speed["p95_passes"] == 9, "candidate speed sweep missed 30 fps")
+
+    incumbent_rows = csv_rows(EVIDENCE / "physical-scale-sweep-post-reset-001" / "results.csv")
+    incumbent_hashes = {
+        str(value): next(row["frame_hash"] for row in incumbent_rows if int(row["scale_q8"]) == value)
+        for value in (64, 304, 544, 784, 1024)
+    }
+    require(scale["frame_hashes"] == incumbent_hashes,
+            "candidate scale output differs from incumbent on a tested scale")
+    return {"scale": scale, "hue": hue, "speed": speed,
+            "candidate_scale_matches_incumbent": True}
+
+
 def main() -> None:
     firmware = EVIDENCE / "firmware-o3.bin"
     manifest = read_json(EVIDENCE / "build-manifest.json")
@@ -267,6 +288,7 @@ def main() -> None:
         "blend": verify_grouped_sweep("workload-screen-blend-001", "blend", (0, 1, 2, 3), 5),
         "live_soak": verify_live_soak(),
         "live_modulation": verify_live_modulation(),
+        "parameter_controls": verify_candidate_parameter_controls(),
         "result": "PASS",
     }
     print(json.dumps(result, indent=2))

@@ -1,6 +1,6 @@
 # PFX 1x1 low-work micro-kernel candidate 002
 
-Status: **flashed, physically qualified at 30 fps for the 1×1, detail-1 workload, passed a ten-minute live soak, and requalified after soak with 20/20 target passes**.
+Status: **flashed, physically qualified at 30 fps for the 1×1, detail-1 workload, passed a ten-minute live soak, passed candidate-specific scale/hue/speed sweeps, and requalified after soak with 20/20 target passes**.
 
 The candidate adds an exact one-plane/one-harmonic renderer path. It removes
 layer/harmonic loop and term-averaging setup while preserving the reference

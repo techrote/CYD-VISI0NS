@@ -517,5 +517,16 @@
     "updates": ["phase=8192", "hue=240", "scale_q8=768", "speed=4"],
     "distinct_gram_images": 4,
     "end_state": "live_pfx"
+  },
+  "physical_parameter_controls": {
+    "scale_capture": "candidate-scale-sweep-001",
+    "scale_values": [64, 304, 544, 784, 1024],
+    "hue_capture": "candidate-hue-sweep-001",
+    "hue_values": [0, 63, 126, 189, 252],
+    "speed_capture": "candidate-speed-sweep-001",
+    "speed_values": [0, 4, 8],
+    "target_fps_passes": 39,
+    "target_fps_misses": 0,
+    "heap_integrity": "pass"
   }
 }

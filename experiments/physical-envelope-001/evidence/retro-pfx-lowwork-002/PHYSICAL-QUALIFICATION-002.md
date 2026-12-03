@@ -137,6 +137,23 @@ The four operators produce different images without a measurable frame-time
 change at microsecond resolution. Capture and native images:
 [`workload-screen-blend-001`](workload-screen-blend-001/README.md).
 
+### Candidate-specific scale, hue and speed controls
+
+The optimized image was also tested directly at five scales, five hue values,
+and speeds 0, 4, and 8 (three 120-frame repeats at each value). All 39 repeats
+passed 30 fps with heap integrity 1. Scale stayed at 30,770–30,771 µs p95,
+hue at 30,770 µs, and speed at 30,770–30,771 µs. Each parameter value made a
+distinct image. The candidate's five scale frame hashes exactly match the
+incumbent's earlier scale sweep, which checks the fast path at the low and high
+ends as well as three intermediate scales.
+
+- [`candidate-scale-sweep-001`](candidate-scale-sweep-001/README.md): scale 64,
+  304, 544, 784, 1024; 15/15 passes.
+- [`candidate-hue-sweep-001`](candidate-hue-sweep-001/README.md): hue 0, 63,
+  126, 189, 252; 15/15 passes.
+- [`candidate-speed-sweep-001`](candidate-speed-sweep-001/README.md): speed 0,
+  4, 8; 9/9 passes. Speed 0 is intentionally static; speeds 4 and 8 animate.
+
 ## Sustained live operation and external modulation
 
 The candidate rendered continuously for 600 seconds at the one-layer,
