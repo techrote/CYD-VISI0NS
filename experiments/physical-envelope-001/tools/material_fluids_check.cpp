@@ -36,7 +36,10 @@ int main(int argc, char** argv) {
   const std::string dumpPrefix = argc > 1 ? argv[1] : "";
   const char* names[vl::kFluidFxCount] = {"acid", "water", "mercury"};
   const uint32_t ticks[vl::kFluidFxCount] = {17U, 83U, 211U};
-  const uint32_t expected[vl::kFluidFxCount] = {0x57068258U, 0x765316d8U, 0xac999ee1U};
+  // Acid was intentionally redesigned after the original 24-scene gallery to
+  // replace static glyphs with modulation. Freeze the adopted 3fc66f3 source's
+  // frame here; Water and Mercury retain their original golden images.
+  const uint32_t expected[vl::kFluidFxCount] = {0x1eeac2bdU, 0x765316d8U, 0xac999ee1U};
   std::printf("FLUIDCHECK begin width=%d height=%d state=%lu\n", vl::kFluidFxWidth,
               vl::kFluidFxHeight, static_cast<unsigned long>(vl::fluidFxStateBytes()));
   require(vl::fluidFxStateBytes() <= 24576U, "bounded 24 KiB scalar state");

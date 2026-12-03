@@ -1,0 +1,55 @@
+name: Optical shader laboratory qualification
+on:
+  pull_request:
+    paths:
+      - 'experiments/physical-envelope-001/optical-illusion-lab/**'
+      - '.github/workflows/optical.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: optical-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: experiments/physical-envelope-001/optical-illusion-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow numpy
+      - name: Independent geometry and motion oracles
+        run: |
+          python geometric/host_preview.py --check-only
+          python motion/host_cpp_check.py --compiler g++
+      - name: Contrast compositor invariants with sanitizers
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer contrast-inversion/contrast_inversion.cpp contrast-inversion/host_check.cpp -o /tmp/contrast-check
+          mkdir -p /tmp/contrast-images
+          /tmp/contrast-check /tmp/contrast-images
+      - name: Shader C++ and independent oracle comparisons
+        env:
+          CXX: g++
+        run: |
+          python shader-textures/flow/host_cpp_check.py --compiler g++
+          python shader-textures/caustics/tools/host_cpp_check.py --compiler g++
+          python shader-textures/optics/make_previews.py --check-only
+  firmware:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [cyd-illusion-o2, cyd-illusion-o3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install platformio==6.1.18
+      - run: python -m platformio run -e ${{ matrix.env }}
+        working-directory: experiments/physical-envelope-001/optical-illusion-lab/firmware

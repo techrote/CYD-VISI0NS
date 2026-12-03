@@ -148,16 +148,18 @@ class CaptureTests(unittest.TestCase):
                           "uart_driver_tx_bytes":0,"uart_barrier":"uart_wait_tx_done_after_unbuffered_writes","display_active":False,"simulation_active":False,"core":1},
                  "end":{"type":"kernels_end","request_id":3,"pass":True,"arena_used":57696,"telemetry_drops":0,
                         "uart_completion_pass":True,"numerical_pass":True,"rx_pending_bytes":0,"checks":len(KERNEL_CHECKS),"cases":len(KERNEL_CASES)},
-                 "checks":[{"name":name,"pass":True,"observed":0,"limit":KERNEL_LIMITS[name]} for name in KERNEL_CHECKS],
+                 "checks":[{"name":name,"pass":True,"observed":0,"limit":KERNEL_LIMITS[name]} for name in sorted(KERNEL_CHECKS)],
                  "results":[],"samples":[]}
-        for name in KERNEL_CASES:
+        for name in sorted(KERNEL_CASES):
             units,workload,equivalence=KERNEL_WORKLOADS[name]
             fixture["results"].append({"id":name,"repetitions":3,"work_units":units,"workload":workload,"equivalence":equivalence,
                                        "median_ns":2000,"p95_ns":3000,"max_ns":3000,"output_hash":"0123456789abcdef"})
             fixture["samples"].extend({"id":name,"i":i,"ns":ns} for i,ns in enumerate((3000,1000,2000)))
         validate_kernels(fixture,3)
         for mutate in (lambda w:w["samples"].pop(),lambda w:w["results"][0].update(median_ns=1000),
-                       lambda w:w["checks"][0].update(pass_=False,observed=2),lambda w:w["samples"][0].update(ns=1234),
+                       lambda w:w["checks"][0].update({"pass":False}),
+                       lambda w:w["checks"][0].update(observed=w["checks"][0]["limit"]+1),
+                       lambda w:w["samples"][0].update(ns=1234),
                        lambda w:w["end"].update(telemetry_drops=1),lambda w:w["end"].update(request_id=4),
                        lambda w:w["checks"].pop(),lambda w:w["results"][0].update(output_hash="oops"),
                        lambda w:w["checks"][0].update(limit=1000),
@@ -165,7 +167,10 @@ class CaptureTests(unittest.TestCase):
                        lambda w:w["results"][0].update(equivalence="including pack/unpack"),
                        lambda w:next(r for r in w["results"] if r["id"]=="oscillator_unrolled").update(output_hash="fedcba9876543210")):
             changed=copy.deepcopy(fixture);mutate(changed)
-            with self.assertRaises(ValueError):validate_kernels(changed,3)
+            # Exercise the actual protocol key. update(pass_=False) silently
+            # adds an unrelated field, and a fixed observed=2 can still pass
+            # the rotation gate's limit=3 depending on set iteration order.
+            with self.subTest(mutation=mutate), self.assertRaises(ValueError):validate_kernels(changed,3)
     def test_failed_kernel_cohort_still_observes_restore(self):
         class FakeLink:
             def __init__(self):self.observed=[];self.closed=False
