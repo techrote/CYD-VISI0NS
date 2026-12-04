@@ -200,6 +200,29 @@ def plan(name: str) -> list[dict]:
         return [dict(scene="voxelworld", preset=preset, palette=palettes[preset], rows=8,
                      parallel=0, compute=compute)
                 for preset in range(3) for compute in (0, 1)]
+    if name == "voxelrows":
+        # Sweep all DMA strip heights at native fullscreen cost. The device
+        # reserves two max-height buffers, so this isolates submission cadence
+        # without changing the established SRAM allocation shape.
+        palettes = (2, 1, 0)
+        return [dict(scene="voxelworld", preset=preset, palette=palettes[preset], rows=rows,
+                     parallel=0, compute=compute)
+                for preset in range(3) for rows in (4, 8, 16) for compute in (0, 1)]
+    if name == "voxelparallel":
+        # Compare RGB565 span rendering on the row worker with serial spans,
+        # after dual-core voxel projection. Use the best strip size from the
+        # measured row sweep; every pair keeps seed and palette fixed.
+        palettes = (2, 1, 0)
+        return [dict(scene="voxelworld", preset=preset, palette=palettes[preset], rows=16,
+                     parallel=parallel, compute=1)
+                for preset in range(3) for parallel in (0, 1)]
+    if name == "voxeltransport":
+        # Window and stream adapters send the same fullscreen pixels; compare
+        # their controller-command overhead on the best measured compute path.
+        palettes = (2, 1, 0)
+        return [dict(scene="voxelworld", preset=preset, palette=palettes[preset], rows=16,
+                     parallel=1, compute=1, transport=transport)
+                for preset in range(3) for transport in ("window", "stream")]
     if name == "portfolio": return [dict(scene=s, preset=p, rows=8, parallel=0) for s in SCENES for p in range(3)]
     if name == "endurance":
         # Revisit every allocation/lifecycle cohort after a complete portfolio
@@ -473,7 +496,7 @@ def main() -> None:
     cap = sub.add_parser("capture", help="Capture finite benchmarks from already installed VISI0NS firmware")
     cap.add_argument("--port", required=True); cap.add_argument("--expected-mac", required=True)
     cap.add_argument("--expected-source"); cap.add_argument("--out", type=Path, required=True)
-    cap.add_argument("--plan", choices=("quick", "portfolio", "endurance", "display", "transport", "damage", "compute", "models", "voxelworld"), default="quick")
+    cap.add_argument("--plan", choices=("quick", "portfolio", "endurance", "display", "transport", "damage", "compute", "models", "voxelworld", "voxelrows", "voxelparallel", "voxeltransport"), default="quick")
     cap.add_argument("--samples", type=int, choices=range(1,129), default=96, metavar="1..128")
     cap.add_argument("--timeout", type=float, default=180)
     kernels=sub.add_parser("kernels",help="Capture finite numerical gates and matched target kernel timings")
