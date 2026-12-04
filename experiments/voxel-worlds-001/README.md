@@ -106,18 +106,24 @@ is 69,120 table lookups per Cloudsea frame before island occlusion.
 The city camera now runs at street height: at the default altitude parameter
 `Y=0.5`, its eye is 75 world units above the map, compared with road surfaces
 at 58–61. The altitude control changes that eye height over a bounded 18-unit
-range. Lumenopolis follows a widened, eight-cell inner civic ring road around
+range. Lumenopolis follows a widened, ten-cell inner civic ring road around
 the central spire. Its view points along the orbit tangent, keeping movement
 and perspective aligned. Parameter X changes the orbit pace between 16 and 32
 phase units per frame; it never stops at the default midpoint. The camera still
 uses the height-aware collision check and two-cell clearance as a safety guard.
 Cloudsea and The Amber Rift retain their free-flight camera.
 
-The O2 native candidate rendered 4,000 city frames with serial and dual-core
-projection. Both produced frame hash `b5404fe09ab168b8` and state hash
-`4ae1ea95407dcd5f`. At 126 frames, Cloudsea and The Amber Rift also matched
+The initial 8-cell ring candidate matched serial and dual-core projection at
+frame hash `b5404fe09ab168b8` and state hash `4ae1ea95407dcd5f`, but a longer
+collision audit found that its orbit stopped after 1,636 frames. The ring was
+widened to ten cells;
+the corrected 4,000-frame serial and dual-core run now matches at frame hash
+`acac57e91169d95d` and state hash `14d6f1db02f5a0ca`. The corrected native-only
+4,000-sample run produced 4,000 unique frame hashes with no repeated adjacent
+frame. At 126 frames, Cloudsea and The Amber Rift also matched
 between serial and dual-core projection. This checks deterministic software
-output; it does not replace the pending CYD camera audition or timing run.
+output and camera continuity; it does not replace the pending CYD camera
+audition or timing run.
 
 The following frame is a 320×240 native host render from the 4,000-frame city
 run. It is software output, not a photograph or LCD GRAM readback.

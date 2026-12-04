@@ -158,7 +158,7 @@ class Worlds final : public Scene {
       const int radius2 = dx * dx + dy * dy;
       // The inner civic ring is a broad boulevard with room for the camera's
       // collision margin; the outer ring keeps its original narrow profile.
-      const bool ring_road = std::abs(radius2 - 29 * 29) < 29 * 8 ||
+      const bool ring_road = std::abs(radius2 - 29 * 29) < 29 * 10 ||
                              std::abs(radius2 - 51 * 51) < 80;
       const int bx = (x + 128 - 64) & 31, by = (y + 128 - 64) & 31;
       const bool arterial = bx < 6 || by < 6;
