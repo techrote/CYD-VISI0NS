@@ -43,32 +43,44 @@ Y=0 deliberately skims the river surface: the first frame is dominated by
 water, while the route opens into a clear canyon corridor as it advances. The
 default boot parameter remains Y=0.5.
 
-## Physical state
+## Physical install and capture
 
-**Candidate 004 has not been installed or physically qualified.** The
-mission CYD at COM28 remains on candidate 002. On installation, the guarded
-tool will confirm MAC `b8:bb:11:82:b2:24`, verify flash and partition identity,
-save a private full-flash backup outside the repository, then write and
-read-back only this application at `0x10000`. No eFuse, bootloader or
-partition-table write is admitted. COM16 and COM27 remain untouched.
+Candidate 004 was installed on the mission CYD at COM28 on 2026-12-04 after
+the guarded installer matched MAC `b8:bb:11:82:b2:24`, verified the 4 MiB
+flash and partition table, and made a full 4 MiB backup. The backup SHA-256 is
+`c51fff20e139e7bbcb169e8395421105a85b5ebf5b2d756694d70a6f67f0ba32`; the
+private backup remains under the ignored `out/voxel-worlds-004-install/`
+folder and is not part of the repository. The installer wrote only the app
+image at `0x10000`; both esptool write hash and read-back verification passed.
+No eFuse, bootloader or partition-table write was admitted. COM16 and COM27
+were untouched.
 
-After boot and read-only identity verification, capture:
+The 2026-12-04 physical captures each completed six 96-frame windows with
+`PASS` status and no incomplete windows. Reproduce them with:
 
 ```powershell
 python tools/evaluate.py capture --port COM28 --expected-mac b8:bb:11:82:b2:24 `
   --expected-source fc94a4bf5f509d559140cfeb0292db1b50d0bd2b `
   --out experiments/voxel-worlds-001/evidence/camera-route-004/physical-tidelock-001 `
   --plan tidelock --samples 96
+
+python tools/evaluate.py capture --port COM28 --expected-mac b8:bb:11:82:b2:24 `
+  --expected-source fc94a4bf5f509d559140cfeb0292db1b50d0bd2b `
+  --out experiments/voxel-worlds-001/evidence/camera-route-004/physical-voxelworld-001 `
+  --plan voxelworld --samples 96
 ```
 
-Then repeat the matched three-world route plan with `--plan voxelworld`. Both
-plans use 96-frame windows. Capture output includes exact frame/state hashes,
-heap and largest-block minima, stack high-water, submitted pixels,
-p50/p95 timing and telemetry-drop counts. The Tidelock plan compares serial
-and dual-core projection for all three presets with the measured 16-row,
-parallel-span display path.
+The two plans deliberately retain their configured display paths: Tidelock
+uses 16-row strips with parallel-span rendering; the three existing voxel
+worlds use 8-row strips with serial-span rendering. They are useful separate
+qualification cohorts, not a direct row-for-row comparison. Every window
+submitted the expected 7,372,800 full-screen pixels. Minimum free heap was
+129,756 bytes for Tidelock and 129,744 bytes for voxelworld, with an 86,004
+byte largest block in both cohorts. The detailed timing, stack, frame/state
+hash and CPU-tick data are in the raw capture files and
+[`physical-qualification-004.md`](../../research/physical-qualification-004.md).
 
-Record board startup memory and CPU/SPI clock, run a sustained scene tour,
-inspect the canyon route and transition behavior on the actual LCD, and obtain
-owner visual acceptance before claiming physical qualification. The current
-disposition remains **DRAFT/HOLD**.
+All benchmark windows passed, but the software completion and accepted-pixel
+measurements do not verify panel scanout or visual output. The lower Tidelock
+camera route and new presets still need owner review on the LCD. The PR remains
+**DRAFT/HOLD**.

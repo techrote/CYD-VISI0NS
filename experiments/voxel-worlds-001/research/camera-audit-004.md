@@ -67,8 +67,10 @@ frame 180. The independent performance reviewer found the default and high
 views coherent and the low endpoint suitable as a deliberate water-skimming
 setting; the low-altitude preview is not physical owner acceptance.
 
-Candidate 004 has **not** been installed or physically qualified. The guarded
-installer is limited to the application at `0x10000` after mission MAC and
-partition checks, and stores a private full-flash backup. Measure all three
-Tidelock presets and repeat the voxelworld campaign on the CYD before adopting
-these camera changes.
+Candidate 004 was installed through the guarded app-only procedure and the
+Tidelock plus existing voxelworld physical cohorts both passed. Their measured
+rates, memory minima, raw captures, and remaining visual-acceptance limits are
+recorded in
+[`physical-qualification-004.md`](physical-qualification-004.md). Those
+measurements qualify firmware execution and submitted pixels; owner review of
+the new Tidelock routes on the LCD remains pending.

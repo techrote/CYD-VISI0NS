@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "started": "2026-12-04T12:49:57.144846+00:00",
+  "plan": "tidelock",
+  "source_expected": "fc94a4bf5f509d559140cfeb0292db1b50d0bd2b",
+  "board_mac_expected": "b8:bb:11:82:b2:24",
+  "windows": [
+    {
+      "file": "000-tidelock-p0-mdefault-r16-c1-s0-window-d0.json",
+      "sha256": "a95536d7ab4f00a72721665ecfcd946372640f5c1f82a9235d904e5bcb4b17fb",
+      "samples": 96
+    },
+    {
+      "file": "001-tidelock-p0-mdefault-r16-c1-s1-window-d0.json",
+      "sha256": "c40a6136f51239422abb9aa7674416bf9e7e5239b0b2ce5af054679230487a4d",
+      "samples": 96
+    },
+    {
+      "file": "002-tidelock-p1-mdefault-r16-c1-s0-window-d0.json",
+      "sha256": "a97294c20045aa5d8bf88ac33a52b09ad4918c5acc2b91ebad95f9d995cec9c4",
+      "samples": 96
+    },
+    {
+      "file": "003-tidelock-p1-mdefault-r16-c1-s1-window-d0.json",
+      "sha256": "45717d255e7c1e20bb68623bbf4046fd0d47710bb2e4791700e53e8bb49b7550",
+      "samples": 96
+    },
+    {
+      "file": "004-tidelock-p2-mdefault-r16-c1-s0-window-d0.json",
+      "sha256": "bcb8efcffc286668007e652d220f0a0103159e55a8e64809f4bed689eb10793f",
+      "samples": 96
+    },
+    {
+      "file": "005-tidelock-p2-mdefault-r16-c1-s1-window-d0.json",
+      "sha256": "7e6b8ea2c87a644cb2fd88a30ad96510289b2c4992fe17e60b7086e5eb7eb8a9",
+      "samples": 96
+    }
+  ],
+  "identity": {
+    "type": "status",
+    "schema": 1,
+    "request_id": 1,
+    "source": "fc94a4bf5f50",
+    "source_dirty": false,
+    "build_identity": "VISIONS_BUILD:fc94a4bf5f50:clean",
+    "ready": true,
+    "failure": "",
+    "board": "ESP32-2432S028R-ILI9341",
+    "chip": "ESP32-D0WD-V3",
+    "mac": "b8:bb:11:82:b2:24",
+    "cores": 2,
+    "cpu_mhz": 240,
+    "flash_hz": 40000000,
+    "flash_bytes": 4194304,
+    "psram_bytes": 0,
+    "lcd_hz": 40000000,
+    "width": 320,
+    "height": 240,
+    "rotation": 5,
+    "scene": "gate",
+    "preset": 0,
+    "model": "default",
+    "palette": 0,
+    "seed": 1195463749,
+    "step": 552,
+    "x": 0.81191,
+    "y": 0.58577,
+    "paused": false,
+    "hud": true,
+    "arena_capacity": 101376,
+    "arena_used": 76800,
+    "strip_bytes": 20480,
+    "heap_free": 134348,
+    "heap_min": 128868,
+    "largest_block": 86004,
+    "loop_stack_hwm_bytes": 4396,
+    "worker_stack_hwm_bytes": 0,
+    "parallel": false,
+    "compute": false,
+    "strip_rows": 8,
+    "transport": "window",
+    "damage": false,
+    "cap_fps": 30,
+    "touch_ready": true,
+    "dropped_steps": 76,
+    "clamped_simulation_us": 0,
+    "input_drops": 0,
+    "telemetry_drops": 0,
+    "transition_us": 47536,
+    "cpu_sampler": true,
+    "cpu_ticks": [
+      10601,
+      0,
+      10601,
+      10325
+    ],
+    "touch": {
+      "type": "touch_status",
+      "request_id": 1,
+      "poll_gap_us_max": 50891,
+      "acquisition_us_max": 296,
+      "event_dispatch_ms_max": 68,
+      "queue_high_water": 6,
+      "input_drops": 0,
+      "scope": "software-interactive-lifetime; physical-contact-latency-NOT-RUN"
+    },
+    "resources": {
+      "type": "resource_status",
+      "request_id": 1,
+      "scene": "gate",
+      "scene_object_heap_bytes": 32,
+      "app_object_heap_bytes": 592,
+      "arena_heap_bytes": 101376,
+      "strip_heap_bytes": [
+        10240,
+        10240
+      ],
+      "benchmark_static_bytes": 11264,
+      "uart_driver_tx_bytes": 0,
+      "compute_supported": false,
+      "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+    }
+  },
+  "finished": "2026-12-04T12:51:44.158247+00:00"
+}
