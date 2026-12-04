@@ -1,7 +1,7 @@
 # Graphical specimen population
 
-The population workstream supplies thirteen independent engines and thirty-nine
-presets. The mathematical-kernel workstream supplies the other five engines;
+The population workstream now supplies fourteen independent engines and
+forty-two presets. The mathematical-kernel workstream supplies the other five engines;
 see [KERNELS.md](KERNELS.md). Every engine produces native 320×240 RGB565 spans
 through the same small lifecycle contract. Its persistent representation,
 simulation grid, working precision and raster strategy remain its own choice.
@@ -38,6 +38,7 @@ contains only small scalar state and pointers; large arrays live in the Arena.
 | ORGANISM | 160×120 one-bit occupancy; byte colour history; 450 four-byte walkers | 23,400 | `0x4f524741` | Coral colony; Root network; Electrode garden |
 | FEEDBACK | Two 160×120 RGB565 colour histories | 76,800 | `0x46454544` | Prism bloom; Orbit echoes; Pixel turbine |
 | VOXEL | 128×128 byte height map and 160×120 indexed projection | 35,584 | `0x564f5845` | Basalt sea; Dune planet; Neon citadel |
+| VOXEL WORLDS | Three 128×128 byte terrain/material/light maps plus native 320×240 indexed projection | 125,952 | `0x574f524c` | Cloudsea archipelago; The Amber Rift; Lumenopolis |
 | RETICULUM | Two 160×120 byte trail fields; one-bit occupancy; 2,048 six-byte particle slots | 53,088 | `0x52455449` | Living mesh; Foraging veins; Nomad colonies |
 | FLUID | Six 64×48 FP32 planes; two byte dye/appearance planes with phase-shared pressure and predictor scratch | 79,872 | `0x464c5549` | Thermal plumes; Counter-rotors; Shear tapestry |
 
@@ -393,7 +394,8 @@ plane that is already dead during projection; no such solver is selected yet.
 
 ## Numerical and visual qualification
 
-`tests/population/test_population.cpp` qualifies all 39 presets using their
+The existing `tests/population/test_population.cpp` receipt covers the original
+39 presets, before VOXEL WORLDS was added. It uses their
 declared Arena budget, zero/half/one-byte-short admission failures, fixed-seed replay,
 exact frame/state hashes, temporal change, all four parameter corners and
 arbitrary output span partitions with guard words. Rendering in reverse row
@@ -403,7 +405,9 @@ Q15 rounding/truncation oracles
 complement the full-engine checks.
 The retained FP32 MORPHOGEN Scene has the same admission, replay, parameter and
 span checks for its three presets. These three numerical variants do not raise
-the thirteen-engine/thirty-nine-preset population count. Independent reverse and
+the tested thirteen-engine/thirty-nine-preset cohort. VOXEL WORLDS is a new
+fourteenth population engine and has not been admitted to that historical
+qualification receipt. Independent reverse and
 irregular row partitions cover MORPHOGEN chemistry and RETICULUM diffusion;
 reverse single-row kernel dispatch also checks their raw contracts. FLUID's
 separate qualification covers both dye models against retained serial sources,

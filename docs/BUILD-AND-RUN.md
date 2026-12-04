@@ -26,7 +26,7 @@ use `experiments/physical-envelope-001/platformio.ini`.
 
 | Laboratory lane | PlatformIO environments | Entry point |
 |---|---|---|
-| Foundation instrument: 18 engines, 54 presets | `cyd` from repository root | [Foundation architecture](ARCHITECTURE.md), [specimens](SPECIMENS.md) |
+| Foundation instrument: 19 engines, 57 presets | `cyd` from repository root | [Foundation architecture](ARCHITECTURE.md), [specimens](SPECIMENS.md), [voxel worlds](../experiments/voxel-worlds-001/README.md) |
 | Optical illusions and shader textures: 18 scenes | `cyd-illusion-o2`, `cyd-illusion-o3` in the nested `optical-illusion-lab/firmware` project | [Optical source and qualification](../experiments/physical-envelope-001/optical-illusion-lab/README.md) |
 | Original compute/compositing/bitplane lab | `cyd-lab-o2`, `cyd-lab-o3` | [Lab test suite](../experiments/physical-envelope-001/TEST-SUITE.md) |
 | Preserved oil and three swirling auditions | `cyd-oil-o2`, `cyd-oil-o3` | [Oil qualification](../experiments/physical-envelope-001/OIL-FLOW-QUALIFICATION.md) |

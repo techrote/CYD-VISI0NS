@@ -15,8 +15,8 @@ screenshot for every catalogued test effect, grouped by firmware family, with
 source paths and capture provenance. LCD GRAM readbacks and host renders are
 labelled separately. Scene IDs belong to their named firmware lineup.
 
-The atlas covers **1,950 effect, preset and parameter-variant entries across
-20 families**: 69 retained LCD GRAM captures and 1,881 host frames. This includes
+The atlas covers **1,953 effect, preset and parameter-variant entries across
+20 families**: 69 retained LCD GRAM captures and 1,884 host frames. This includes
 1,536 related artist-pack variants; the count does not mean 1,950 independent
 engines or physically qualified effects. Native frames retain their original
 pixels, while compact scaled contact sheets provide navigation.
@@ -52,6 +52,11 @@ interaction and a native desktop evaluator. The physical laboratory retains
 independent kernels and transport experiments. The lab's oil/material, retro/HQ,
 optical-texture and richer builds are separate executables, allowing competing
 approaches to remain reproducible without forcing a common renderer.
+
+The isolated `lab/voxel-worlds-001` branch adds three **native-resolution 3D
+worlds** to Foundation: Cloudsea Archipelago, The Amber Rift and Lumenopolis.
+Their design, SRAM budget, host previews and physical qualification status are
+recorded in [VOXEL-WORLDS-001](experiments/voxel-worlds-001/README.md).
 
 The richer gallery has 114 scenes: 36 new demonstrations, 72 preserved Claude
 HQ scenes and six dramatic derivatives. It starts a twelve-second automatic

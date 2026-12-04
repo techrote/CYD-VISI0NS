@@ -1,6 +1,6 @@
-# Foundation scenes and presets (18 × 3)
+# Foundation scenes and presets (19 × 3)
 
-**Coverage:** 54 selected frames.
+**Coverage:** 57 selected frames.
 
 Every image below is the original 320×240 RGB565-derived frame. Contact sheets are scaled, lossy WebP quality 90 for browsing.
 
@@ -378,6 +378,27 @@ Every image below is the original 320×240 RGB565-derived frame. Contact sheets 
 ## 053 · FLUID — Shear tapestry
 
 ![FLUID — Shear tapestry — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/fluid-2.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 054 · VOXEL WORLDS — Cloudsea archipelago
+
+![VOXEL WORLDS — Cloudsea archipelago — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/voxelworld-0.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 055 · VOXEL WORLDS — The Amber Rift
+
+![VOXEL WORLDS — The Amber Rift — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/voxelworld-1.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 056 · VOXEL WORLDS — Lumenopolis
+
+![VOXEL WORLDS — Lumenopolis — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/voxelworld-2.png)
 
 - Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
 - Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
