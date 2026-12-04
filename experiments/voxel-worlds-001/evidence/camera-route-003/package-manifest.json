@@ -1,0 +1,720 @@
+{
+  "schema": 1,
+  "product": "CYD-VISI0NS",
+  "mission": "VISIONS-FOUNDATION-001",
+  "source_commit": "22734411d14cab52a85e0a2fe96e1881de8b1f8c",
+  "source_dirty": false,
+  "source_archive_matches_worktree": true,
+  "local_unqualified": false,
+  "disposition": "DRAFT/HOLD",
+  "physical_qualification": "NOT-RUN",
+  "owner_visual_acceptance": "PENDING",
+  "hardware": {
+    "board": "ESP32-2432S028R",
+    "chip": "classic dual-core ESP32",
+    "width": 320,
+    "height": 240,
+    "panel": "ILI9341",
+    "rotation": 5,
+    "lcd_spi_hz": 40000000,
+    "cpu_mhz": 240,
+    "flash_hz": 40000000,
+    "flash_bytes": 4194304,
+    "requires_psram": false,
+    "application_offset": 65536,
+    "application_capacity": 3145728
+  },
+  "dependencies": {
+    "platformio": "6.1.18",
+    "espressif32": "7.1.3",
+    "arduino_framework": "4.20017.260907+sha.dcc1105b",
+    "xtensa_gcc": "8.4.0+2021r2-patch5",
+    "esptool_package": "2.41100.260830",
+    "LovyanGFX": "1.2.32",
+    "XPT2046_Touchscreen": "d57f64c8b5f2bc5b8d10d121550806eeff7b06d9"
+  },
+  "resources": {
+    "allocated_sections": {
+      ".rtc_noinit": 16,
+      ".iram0.vectors": 1027,
+      ".iram0.text": 61299,
+      ".dram0.data": 17572,
+      ".dram0.bss": 23160,
+      ".flash.appdesc": 256,
+      ".flash.rodata": 122856,
+      ".flash.text": 340267,
+      ".iram0.text_end": 1
+    },
+    "static_dram_bytes": 40732,
+    "cpu_sampler_internal_memory": {
+      "pass": true,
+      "symbols": {
+        "_ZN7visions5board12_GLOBAL__N_18countersE": {
+          "section": ".dram0.bss",
+          "address": "0x3ffc6418",
+          "bytes": 24,
+          "internal_memory": true
+        },
+        "_ZN7visions5board12_GLOBAL__N_14idleE": {
+          "section": ".dram0.bss",
+          "address": "0x3ffc6410",
+          "bytes": 8,
+          "internal_memory": true
+        },
+        "_ZN7visions5board12_GLOBAL__N_14tickEj": {
+          "section": ".iram0.text",
+          "address": "0x40081290",
+          "bytes": 130,
+          "internal_memory": true
+        },
+        "_ZN7visions5board12_GLOBAL__N_15tick1Ev": {
+          "section": ".iram0.text",
+          "address": "0x40081314",
+          "bytes": 10,
+          "internal_memory": true
+        },
+        "_ZN7visions5board12_GLOBAL__N_15tick0Ev": {
+          "section": ".iram0.text",
+          "address": "0x40081320",
+          "bytes": 10,
+          "internal_memory": true
+        },
+        "xTaskGetCurrentTaskHandle": {
+          "section": ".iram0.text",
+          "address": "0x4008a338",
+          "bytes": 34,
+          "internal_memory": true
+        }
+      }
+    },
+    "dynamic_heap": "Runtime arena, DMA strips, driver and task allocations are additional; physical NOT-RUN."
+  },
+  "files": {
+    "docs/ARCHITECTURE.md": {
+      "sha256": "d04f833e3a191e644a13962b47869819b82d45ffb6ba8360cfd84f09a9bd01a5",
+      "bytes": 11416
+    },
+    "docs/BUILD-AND-RUN.md": {
+      "sha256": "18a03ad7bb7491f50168268b22777f5d43ee58952b734365007cff6974404a49",
+      "bytes": 11367
+    },
+    "docs/CURRENT-STATE.md": {
+      "sha256": "479ad0ba558741998611fefe92f294707d343f0558fef8c158f4b68d45addd3d",
+      "bytes": 5831
+    },
+    "docs/DISPLAY-REVIEW.md": {
+      "sha256": "a36959911fb34691c1220646ce7f04bb20214e340e1a31cb66b4934cc874d97f",
+      "bytes": 40625
+    },
+    "docs/DISPLAY.md": {
+      "sha256": "affafe9b807732392da8a0b634f3fdce4ee39b6d6dc1b687b64dc4a06a0857ae",
+      "bytes": 29232
+    },
+    "docs/fx-atlas/assets/artist-packs/manifest.json": {
+      "sha256": "79e00ae8c159a1ea07a0772159700dea8447c730a1ac1a2c093a1d34af671f83",
+      "bytes": 1217630
+    },
+    "docs/fx-atlas/assets/foundation-gallery/index.html": {
+      "sha256": "cd8193569011a964d59855813f3d40dda7732b16c6d237a4a558b77b3fc9cb09",
+      "bytes": 15194
+    },
+    "docs/fx-atlas/assets/foundation-gallery/manifest.json": {
+      "sha256": "44704126bbb5f4f7cd13dec62b5d2815c3420695b7d7418174725dfc61231d55",
+      "bytes": 43259
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-29-0-59.webp": {
+      "sha256": "ffca238418b4a0e5946767c0c4cd371c4148ebc5499f0a8f639291fca431f322",
+      "bytes": 669326
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-29-120-179.webp": {
+      "sha256": "6cb9123d70bcda8a3ee4be3e5418c256c7270a376f997bf177adabd64448870f",
+      "bytes": 382142
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-29-180-239.webp": {
+      "sha256": "2622cfd15a619902edea5b76c0871bc69b3a6e0e5da6a95347874f7adb24ece2",
+      "bytes": 704644
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-29-240-299.webp": {
+      "sha256": "3c0ec3a85f99ed56b43bca2d15b8e2492f20ab0ac5dca4cf44b1c9953747b9c9",
+      "bytes": 730184
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-29-300-359.webp": {
+      "sha256": "63929dceb3c658691cd37657d0efb87b2db74967d0fafedb14f1da4e262b99aa",
+      "bytes": 450504
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-29-360-419.webp": {
+      "sha256": "bfc31e9fdba0a1e1ea04ce03647a0beaf5adb9edee5b5a3959f4981c14b77de6",
+      "bytes": 622622
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-29-420-479.webp": {
+      "sha256": "40487d4d089a39a94390f0fbba0fb7d9d2ecd66b61b876e076e566220cdb6526",
+      "bytes": 536222
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-29-480-511.webp": {
+      "sha256": "9d7c023bf1df0b5c61c9f4b17a5be38ca7c2fdd6b964873ba2eb7087606c9b0e",
+      "bytes": 405246
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-29-60-119.webp": {
+      "sha256": "5475cff03262e5d86c01dbfa58bc1a33e4808242b549240a4c26dab32818eeb2",
+      "bytes": 651188
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-30-0-59.webp": {
+      "sha256": "1031bdff3df47c27b93e0393640248457aec4131d65614f1e8256f1cd1ceb4d0",
+      "bytes": 679562
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-30-120-179.webp": {
+      "sha256": "808fba4e17d90e1484dc7f02c2a47af5816d1d0c18b81dd64d49a5410ec5e36c",
+      "bytes": 672990
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-30-180-239.webp": {
+      "sha256": "c10fd2775b7147272750abf4143cd63ab5e9bdd8597296d5c6ed13d0ae9f4c2e",
+      "bytes": 700882
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-30-240-299.webp": {
+      "sha256": "7adb6c452dfe7cda5fc479a3acc4983f53758f2fa8ddd3b45a43040732359a1b",
+      "bytes": 791050
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-30-300-359.webp": {
+      "sha256": "f1d5e94ecddd14c38548fda3f2cbe25677014b0dac801843e8f46b22244366f5",
+      "bytes": 533848
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-30-360-419.webp": {
+      "sha256": "3a5ea107d0ee5aedccccb370de974bad2a1e4b2709436868ca0119c9c0421ada",
+      "bytes": 609038
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-30-420-479.webp": {
+      "sha256": "db85b88209ac2619d7d778e157fc756ecd29c1c3293a34a5b0662093b03ddfc4",
+      "bytes": 647790
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-30-480-511.webp": {
+      "sha256": "76123bf29c142b3616d856ca749e288d082d8df08c4769862070a1b95a0b41d9",
+      "bytes": 355094
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-30-60-119.webp": {
+      "sha256": "6fda1305be23575aa2e54b2e371dd2058a39dfc9eab0dd56697a9c38510ef0f3",
+      "bytes": 684412
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-31-0-59.webp": {
+      "sha256": "9ce55817c04657776050f85350752b38ef775b540832756f97febfcf751bae42",
+      "bytes": 761984
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-31-120-179.webp": {
+      "sha256": "edc39264fed687622a0d1f5812bee787df3e911e1b74e961024436ecde690ccd",
+      "bytes": 623172
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-31-180-239.webp": {
+      "sha256": "5a436a13335c837341f20581733d6bdbca1ba2da46f260dfca2d7066a6e05d65",
+      "bytes": 770468
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-31-240-299.webp": {
+      "sha256": "2d5a3a49016868cdaf203f832740bd695ad6801e7a9e59f2b0346d8feccd9089",
+      "bytes": 853242
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-31-300-359.webp": {
+      "sha256": "5a842bb027914e098749cd16ad27edbc73670396b30fdebdf096a714850efa09",
+      "bytes": 878516
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-31-360-419.webp": {
+      "sha256": "9708d4619eeb2c05a722f0e92c666e67fe6a26e4db9cb6314cdb1634617aa582",
+      "bytes": 747010
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-31-420-479.webp": {
+      "sha256": "c620a43c230364e7565a2983cd1be34b4cd57082428d5eec898deb0e7eb6bfb6",
+      "bytes": 528332
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-31-480-511.webp": {
+      "sha256": "105b6987deb8d9d72652fb2c1a71608ba55620ecdf2ae27ca1ea5be524262767",
+      "bytes": 348848
+    },
+    "docs/fx-atlas/contact-sheets/artist-pack-31-60-119.webp": {
+      "sha256": "a0c4e0d1e9b194282a2d7f0834f1b78a4eef7522572fa7e9e58cdb38a36784d0",
+      "bytes": 630354
+    },
+    "docs/fx-atlas/contact-sheets/block2-quality-variants.webp": {
+      "sha256": "e4cbd37951d80774766a0bba16691075a2f6f25d922f0bc8b83c94359f3d00b5",
+      "bytes": 36716
+    },
+    "docs/fx-atlas/contact-sheets/compositors-7.webp": {
+      "sha256": "b94952c4a0f1c773aa6575cfd543d04448ada2a33e9ffc097f97093a24f69450",
+      "bytes": 53260
+    },
+    "docs/fx-atlas/contact-sheets/derivatives-6.webp": {
+      "sha256": "0455606e325e37bb8824fe0ede3ce419df0bf5d776853e8402ba5d9d1a64dfc4",
+      "bytes": 40620
+    },
+    "docs/fx-atlas/contact-sheets/foundation-57.webp": {
+      "sha256": "e71143614975b0ca9331e333d73bd0a633ac1465047b0f75712b2ae29ed04012",
+      "bytes": 397596
+    },
+    "docs/fx-atlas/contact-sheets/game-world-scenes.webp": {
+      "sha256": "f92c768a9efc9bd8aaa8e9496d800e1dcb7c966252ba0cd78bc26934585ac2f4",
+      "bytes": 6012
+    },
+    "docs/fx-atlas/contact-sheets/holocraft-scenes.webp": {
+      "sha256": "1519a61cf76755e6479f0df3e8195066c0f5b16b53e1fd27610a8b85782b90d6",
+      "bytes": 13750
+    },
+    "docs/fx-atlas/contact-sheets/lab-core.webp": {
+      "sha256": "dba9b22764667ba5e27191c76d188a6726ca917e57a1f68bf544232e9a76aa3c",
+      "bytes": 35078
+    },
+    "docs/fx-atlas/contact-sheets/mask-planes-4.webp": {
+      "sha256": "7cd28e994a80af1bf0ca74c746a63edbd892246c00ca2d44d9b21172dde08b8f",
+      "bytes": 51906
+    },
+    "docs/fx-atlas/contact-sheets/materials-26.webp": {
+      "sha256": "e3b7c46b427d992a4117a6a6eb6a842fc9a1f4fe4086a6b859355b73ccda8490",
+      "bytes": 179860
+    },
+    "docs/fx-atlas/contact-sheets/oil-4.webp": {
+      "sha256": "ca488f6c337237f702133a7e8bb6bb118cf76d6edad404d36fe562e02af7a50d",
+      "bytes": 28046
+    },
+    "docs/fx-atlas/contact-sheets/optical-examples.webp": {
+      "sha256": "eb22583c94cf7cb025f92a6c4d69f97161fdf41491de36ec154a5fffd7dd5e1f",
+      "bytes": 148042
+    },
+    "docs/fx-atlas/contact-sheets/optical-variants.webp": {
+      "sha256": "d0643207c91cf1aa12c92b14e7318bdf1378e981394d8cc4ebd0963971f2d0bc",
+      "bytes": 93714
+    },
+    "docs/fx-atlas/contact-sheets/pfx-presets.webp": {
+      "sha256": "d908c0a06ea7c5022cf72fb0d1950e272907d5af766f8ebc6a1388b847c28376",
+      "bytes": 136946
+    },
+    "docs/fx-atlas/contact-sheets/renaissance-oil-presets-12.webp": {
+      "sha256": "ddc48c1bad83e961cbaad3be1c164c022571304ad2d6618b08336cfe6199fcb0",
+      "bytes": 127600
+    },
+    "docs/fx-atlas/contact-sheets/retro-212-0-59.webp": {
+      "sha256": "cbd3c183264416af01a1d5b78003cc01cf3df3e66c96ed2ee8c4765ca3cad5af",
+      "bytes": 673532
+    },
+    "docs/fx-atlas/contact-sheets/retro-212-120-179.webp": {
+      "sha256": "c2eb6366e9f0733dfb832ce5f6dcb0581b94c10d721ea0c74437851112dca612",
+      "bytes": 473122
+    },
+    "docs/fx-atlas/contact-sheets/retro-212-180-211.webp": {
+      "sha256": "e81880e583ab286588ed3f5d7673e8293f4a35a27677b7127d64a371a0ef102f",
+      "bytes": 184058
+    },
+    "docs/fx-atlas/contact-sheets/retro-212-60-119.webp": {
+      "sha256": "957b1d7fdc32b0a9d190951d4f17a33b828b0a6a7db3ae955dfbe311f5306b61",
+      "bytes": 682864
+    },
+    "docs/fx-atlas/contact-sheets/richer-36.webp": {
+      "sha256": "419e7dc31012cea94e486154cdfced3c8a4d53dace6d075f66544a4537c02ab2",
+      "bytes": 168314
+    },
+    "docs/fx-atlas/contact-sheets/smoke-steam-portrait-variants.webp": {
+      "sha256": "7bd9fb13d5f6bf58b375ae46a2beadb92c109f6fbff1bb685c1aa66e8598a2e3",
+      "bytes": 10182
+    },
+    "docs/fx-atlas/families/artist-pack-29/frames-000-063.md": {
+      "sha256": "ce519c7991ead76adbb727f382ced126d5efe0d707dfecf4ffb59cb8625560ff",
+      "bytes": 24049
+    },
+    "docs/fx-atlas/families/artist-pack-29/frames-064-127.md": {
+      "sha256": "883f41ed39b4f52d5cf970ab792e8f98c70f01b1dbdd70e00efb3658971dd76f",
+      "bytes": 26478
+    },
+    "docs/fx-atlas/families/artist-pack-29/frames-128-191.md": {
+      "sha256": "c4dd4b456e406a0339da4daf60d25d0ec56867ed633a0a100c0491a551db6c65",
+      "bytes": 28255
+    },
+    "docs/fx-atlas/families/artist-pack-29/frames-192-255.md": {
+      "sha256": "34551302d761b3f77f4fb4b4ea59975846fca5fd6fec42af3ed6ba6f32b9fb6d",
+      "bytes": 28735
+    },
+    "docs/fx-atlas/families/artist-pack-29/frames-256-319.md": {
+      "sha256": "201076f3f4ac7636e98bd52b462b0227174a9c706f8510449c65294818bf7e3f",
+      "bytes": 28543
+    },
+    "docs/fx-atlas/families/artist-pack-29/frames-320-383.md": {
+      "sha256": "cdd3f65c7b2e271224285d9eb0a79beb988974042fee5ddd43090e8e4d244194",
+      "bytes": 28707
+    },
+    "docs/fx-atlas/families/artist-pack-29/frames-384-447.md": {
+      "sha256": "a5d5211876a413251dc7e71e2ccdb95c6b3439497e73c61dfb899ac16781e1c4",
+      "bytes": 29311
+    },
+    "docs/fx-atlas/families/artist-pack-29/frames-448-511.md": {
+      "sha256": "9c169816176f00e0db847449dd6fc5af519287d09ae3a140b8b3caf6d980dd12",
+      "bytes": 28543
+    },
+    "docs/fx-atlas/families/artist-pack-29.md": {
+      "sha256": "8cbca2d8e699a79236ca9842a35d3dc4eac0785137471120b6c8b8e73c4aa9e5",
+      "bytes": 1844
+    },
+    "docs/fx-atlas/families/artist-pack-30/frames-000-063.md": {
+      "sha256": "b1110491522f727289d7729ed53eb5a7c36217ae91529d9995fa3c029cc6000c",
+      "bytes": 24289
+    },
+    "docs/fx-atlas/families/artist-pack-30/frames-064-127.md": {
+      "sha256": "4a2d8cfb1f67d4546495acad88a1e0d2fe5ba29e29f7f8db9e38aa9863bcd709",
+      "bytes": 23695
+    },
+    "docs/fx-atlas/families/artist-pack-30/frames-128-191.md": {
+      "sha256": "de29ae27bf77ba79823846b4e710f8b5c05751c5914808b6f462c2012a2a19dd",
+      "bytes": 23443
+    },
+    "docs/fx-atlas/families/artist-pack-30/frames-192-255.md": {
+      "sha256": "c818fb697b5de3afc1636d0aac97091ba4ae6a8c23545961f17b47b0df0109ac",
+      "bytes": 23101
+    },
+    "docs/fx-atlas/families/artist-pack-30/frames-256-319.md": {
+      "sha256": "2883cba17f572188276369909ba01a4ea71f7c087c3606f0cc95d694d6463712",
+      "bytes": 23329
+    },
+    "docs/fx-atlas/families/artist-pack-30/frames-320-383.md": {
+      "sha256": "ce4b362ccb064aed6d9b9890886796ac71f0fdfa8b0e4ff4c6d6e122f706a16e",
+      "bytes": 23149
+    },
+    "docs/fx-atlas/families/artist-pack-30/frames-384-447.md": {
+      "sha256": "81df2ea627f12bdd7265b5991449caffaeb2a78302a204606bf9002a7cca60f1",
+      "bytes": 23323
+    },
+    "docs/fx-atlas/families/artist-pack-30/frames-448-511.md": {
+      "sha256": "cf0c3af472d8ea6217ccc2b3269d2643daacc78bedc579882143b6f5019b3630",
+      "bytes": 23323
+    },
+    "docs/fx-atlas/families/artist-pack-30.md": {
+      "sha256": "c4f85418004370bdb3e3b10799d61352147a9972e7644902c92deb916493af7d",
+      "bytes": 1844
+    },
+    "docs/fx-atlas/families/artist-pack-31/frames-000-063.md": {
+      "sha256": "e52f82fbf1e7f14bd31d5ab030dcf72f4fcb2612875b4f462eab26b090984d55",
+      "bytes": 23455
+    },
+    "docs/fx-atlas/families/artist-pack-31/frames-064-127.md": {
+      "sha256": "505ba14a34738b3719eda152cf087a5f71e5f91eeeb885fbbdbd442fb826c9a1",
+      "bytes": 24550
+    },
+    "docs/fx-atlas/families/artist-pack-31/frames-128-191.md": {
+      "sha256": "de469d6664c66febbfd08c15313337dd91c3e0c9ad05908fa266ff74a639a4c6",
+      "bytes": 24319
+    },
+    "docs/fx-atlas/families/artist-pack-31/frames-192-255.md": {
+      "sha256": "5c8d9b79fb036d4dd1bdc9ffb9257a2e58a436e94c38236122351cd292c27c07",
+      "bytes": 24671
+    },
+    "docs/fx-atlas/families/artist-pack-31/frames-256-319.md": {
+      "sha256": "2a79c6e11bc75db10a73544b30d84f2660bba1010ab4388a8d1024e9a1176b2a",
+      "bytes": 24863
+    },
+    "docs/fx-atlas/families/artist-pack-31/frames-320-383.md": {
+      "sha256": "5d4f2cf8da8fd8d691b7b6f99a50f2aa69ffb4deb2c7388e9fbcd9b4e0a2c06f",
+      "bytes": 25535
+    },
+    "docs/fx-atlas/families/artist-pack-31/frames-384-447.md": {
+      "sha256": "7be89de0e02ec67a5376e9ef594fa904e81cdb0aba3648cbd3ff0b23078b5cd2",
+      "bytes": 24031
+    },
+    "docs/fx-atlas/families/artist-pack-31/frames-448-511.md": {
+      "sha256": "bbdb7b6e66b1b16fb4c32cb6d69af31b719c0b6e849b55810d98878bd704273e",
+      "bytes": 25983
+    },
+    "docs/fx-atlas/families/artist-pack-31.md": {
+      "sha256": "201a688572964295780623047b18a34203f0dc5365bcfde89e86cba90e895d7a",
+      "bytes": 1844
+    },
+    "docs/fx-atlas/families/block2-quality-variants.md": {
+      "sha256": "8aa810a1e53bd36360ed412479b1ba4d6f3d4da036b56d3d0ac30754f4935a53",
+      "bytes": 2077
+    },
+    "docs/fx-atlas/families/compositors-7.md": {
+      "sha256": "2d6af49f1264acda4391b1fa5c1ec1d0ab699216bd34c87bd529788a1aed08ca",
+      "bytes": 3085
+    },
+    "docs/fx-atlas/families/derivatives-6.md": {
+      "sha256": "97ee7cce345d3b4e6b454379546213f0471985846cbfdc2996a038eac299c499",
+      "bytes": 5065
+    },
+    "docs/fx-atlas/families/foundation-57.md": {
+      "sha256": "1c84bcc295b452e4d68b99b99ce1a8c8417ecd4ec6cb15f17cb7ac1a22ca2609",
+      "bytes": 25497
+    },
+    "docs/fx-atlas/families/game-world-scenes.md": {
+      "sha256": "200debfaed0cf5d2f4916a74b7e6f155eeb330e63e66a4cd15f11ac231cb6a70",
+      "bytes": 1071
+    },
+    "docs/fx-atlas/families/holocraft-scenes.md": {
+      "sha256": "b3b31b29de29b39d4c953c9365335f9f77a42f0625fa248c31cc03bc87c0ceb9",
+      "bytes": 1279
+    },
+    "docs/fx-atlas/families/lab-core.md": {
+      "sha256": "bdf72b9148777ea5720348851078ac66cced3ece67d9d08bd341eed53bc8471c",
+      "bytes": 1711
+    },
+    "docs/fx-atlas/families/mask-planes-4.md": {
+      "sha256": "218a40d8f6594337aadbd48c377032901fba7e62f7ad940c0d31fae3318a23be",
+      "bytes": 1792
+    },
+    "docs/fx-atlas/families/materials-26.md": {
+      "sha256": "8672bce3c140f35e45e13f3628c8a4ad2c4965faf1ae588b8127c5b975b638fe",
+      "bytes": 13069
+    },
+    "docs/fx-atlas/families/oil-4.md": {
+      "sha256": "e01c42d0cc6df2adfd18e7628ead8aa93ae61bea26447f103817533edd7eb90c",
+      "bytes": 2280
+    },
+    "docs/fx-atlas/families/optical-examples.md": {
+      "sha256": "c109569d560a509ca89b4fc1b6af6edcf9ddb7fcdb31de9b1fb82d9bae308ec8",
+      "bytes": 10219
+    },
+    "docs/fx-atlas/families/optical-variants.md": {
+      "sha256": "8cd054fb5c6c73fb5a80d36d06dff1e8363e88d3303e16d47a16df1dadcec21b",
+      "bytes": 6435
+    },
+    "docs/fx-atlas/families/pfx-presets.md": {
+      "sha256": "04e2f1debf2610ac6c00fd439e210b3fb38b7c496d2ca8c51ef064c208fe4b19",
+      "bytes": 10184
+    },
+    "docs/fx-atlas/families/renaissance-oil-presets-12.md": {
+      "sha256": "cfc8f4b688bc9254f5ac5c21d96785f9f209e46962646ba89fc5ec7e06775177",
+      "bytes": 8538
+    },
+    "docs/fx-atlas/families/retro-212.md": {
+      "sha256": "815097fea9e7a86017158de5bfee2c72f80882ed0516d8c16d04056f08ff5d08",
+      "bytes": 110586
+    },
+    "docs/fx-atlas/families/richer-36.md": {
+      "sha256": "427cfb449034975fe9417845608ee64a87fee6dbc7c95e613dd952ad9088fb32",
+      "bytes": 29275
+    },
+    "docs/fx-atlas/families/smoke-steam-portrait-variants.md": {
+      "sha256": "cc54b114aa36900c7c460198fdf7fe1edcfd97ebb93391555425f7d461474f68",
+      "bytes": 2634
+    },
+    "docs/fx-atlas/inventory.json": {
+      "sha256": "852185a6e1de2409639950bb37d19de244b623771e5e09c8e2f28b4cbf9ff26a",
+      "bytes": 3277574
+    },
+    "docs/fx-atlas/README.md": {
+      "sha256": "52c3f3aaf58025a2cdf7330cbcf265706cf1c7fe5b296540c63c60727ce4e12f",
+      "bytes": 7613
+    },
+    "docs/integration-001/atlas-verification.json": {
+      "sha256": "e7b504ab3fbe973b041f80682e79d9cb80980da004bb0de84d9e5e158ba18875",
+      "bytes": 788
+    },
+    "docs/integration-001/completion-artists-native.log": {
+      "sha256": "48950bcf8a87f8bdf50f4d91be2e7dd12b4a2f4c4594a1447fc8f6885826096b",
+      "bytes": 570452
+    },
+    "docs/integration-001/completion-foundation-linux-python-tests.log": {
+      "sha256": "0dc937ce1a4cb9a8051879240a75e6f0f1a92c62a9213138ea386c4ffb77cf63",
+      "bytes": 6829
+    },
+    "docs/integration-001/completion-foundation-native.log": {
+      "sha256": "9fc4c3c4f3243c26fbd7d711a4c877a56a4442c0c3b8f7fbc108026a7f3f3bc5",
+      "bytes": 12173
+    },
+    "docs/integration-001/completion-gcc-native.log": {
+      "sha256": "cf6291a469b3e849fd343dda06e1ecf8db934b1f2784338038dd35dccb0f206b",
+      "bytes": 17761
+    },
+    "docs/integration-001/completion-linux-python-tests-final.log": {
+      "sha256": "bd5f8f2e6a6b0c4b97cd252fbd59da4dbfb66306fff08986df838dedc3bb5311",
+      "bytes": 9261
+    },
+    "docs/integration-001/completion-materials-native.log": {
+      "sha256": "786dd9b4886e3787f00dcdd6946df4d4cd5206f262b00966915b8b585d932e68",
+      "bytes": 102583
+    },
+    "docs/integration-001/completion-package-checks.json": {
+      "sha256": "04190a68ab0af63ad8a6a34c43a146a2f7d7e48147c71edaa81fd56870f0e64f",
+      "bytes": 1513
+    },
+    "docs/integration-001/completion-python-tests-final.log": {
+      "sha256": "367bde62b96f2fc4777aa6b7703b7389ede336a1e70dca86f37385b1ad8fe38a",
+      "bytes": 9261
+    },
+    "docs/integration-001/documentation-verification.json": {
+      "sha256": "0f049b1a79807d707d6091023ce7664ae142a689f7e3da31d9efb538e69277f0",
+      "bytes": 119
+    },
+    "docs/integration-001/integration-foundation-target.log": {
+      "sha256": "a93e8880670ec4453641c5c5750b2dff9d6e8b033fca3516d32818a8cf415d2f",
+      "bytes": 9222
+    },
+    "docs/integration-001/integration-lab-material-build.log": {
+      "sha256": "0ad6d980482d3fcd8c39f372ea3ec62b33591d59b257c4231bbb8bf2a022195e",
+      "bytes": 15724
+    },
+    "docs/integration-001/integration-optical-target.log": {
+      "sha256": "b2dc3d8bb534e7f76621830d1b30dc7cd0fbea9741113190defd5530669b8f36",
+      "bytes": 15905
+    },
+    "docs/integration-001/integration-target-build.log": {
+      "sha256": "d48a95f46de465ecd7e789437629edd0188aeb905abf0ad6b0f718e1626fe304",
+      "bytes": 15907
+    },
+    "docs/INTEGRATION-VALIDATION-001.md": {
+      "sha256": "c380fd1c32622527408ddcc9e842856b15986eba39c8846e4a6f80ad69b76ec1",
+      "bytes": 2856
+    },
+    "docs/KERNELS-REVIEW.md": {
+      "sha256": "54f8a1e058f1d3bbf8b67243c39bef0f087883e156b271912818f2ee7087bf7a",
+      "bytes": 37069
+    },
+    "docs/KERNELS.md": {
+      "sha256": "25c4a073a583f8ae7df2010fa5eef61a6ef9e11d97040b127967429ec773c970",
+      "bytes": 38577
+    },
+    "docs/merge-inputs.json": {
+      "sha256": "52477d90fd097bf2f597470351ce5ac097392cd08f0e8b56a7ad8a343a16db75",
+      "bytes": 4968
+    },
+    "docs/MERGEDOWN-001.md": {
+      "sha256": "4da763dd6635ae197470cb6c24615f9b5cafe7475e7516fcda0a77800d2a9bb6",
+      "bytes": 4642
+    },
+    "docs/MISSION-FINDINGS.md": {
+      "sha256": "bcfa665897ad87e026da3a1c888fb797c836321d8f52e8cd6a8766e19ea6271d",
+      "bytes": 22264
+    },
+    "docs/optical-recovery-manifest.json": {
+      "sha256": "0952669257c5f63da70156800d271fdef689735fd94fd531e820978982609155",
+      "bytes": 241880
+    },
+    "docs/PERFORMANCE.md": {
+      "sha256": "8dfb81ca5861c16b0a9def57ebca48147b4821e98ce6303e53c269c2d3bc569d",
+      "bytes": 7814
+    },
+    "docs/PHYSICAL-EVALUATION.md": {
+      "sha256": "217a01723816374e154f7f8febbca61674a5a8af962287c76b0aeb11553cd716",
+      "bytes": 20365
+    },
+    "docs/PROVENANCE.md": {
+      "sha256": "e720087d2e28b1a885e28742df5629fef407e95951cb671e0453b5fedfb6457c",
+      "bytes": 4493
+    },
+    "docs/QUALIFICATION.md": {
+      "sha256": "1f943dfcc8dcc125143320dade86ff7c04be4d10b9d4d1ad9d39bd227895bc2c",
+      "bytes": 2291
+    },
+    "docs/ROADMAP.md": {
+      "sha256": "0b9353d585cf3cf5dc3bf4d3779f4ad249228736f051d902f881f5be1a53c14b",
+      "bytes": 4608
+    },
+    "docs/SPECIMENS.md": {
+      "sha256": "9192a0e581711c9031cc3942af1dc8cec7c234bdd6ba989f5c840e8d1ed00828",
+      "bytes": 42042
+    },
+    "docs/WORKSTREAMS.md": {
+      "sha256": "7ff02bc650e0ac035d2ee6f7994c1a1373a1779c986d7dc17114beee4901d1a1",
+      "bytes": 2516
+    },
+    "firmware/boot_app0.bin": {
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+      "bytes": 8192
+    },
+    "firmware/bootloader.bin": {
+      "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+      "bytes": 17536
+    },
+    "firmware/firmware.bin": {
+      "sha256": "195c41ad1a8392ce349feab6b105c72ef84f49d2ed5e2d1d7423d1b821e46f64",
+      "bytes": 543392
+    },
+    "firmware/firmware.elf": {
+      "sha256": "63ff105c6fd69932cbc577021f85802552e92f9d5d1716cae92b3cf823f5d2ed",
+      "bytes": 15307296
+    },
+    "firmware/partitions.bin": {
+      "sha256": "d90b0f480968f1cde746d7d8746261b38ec098b63c7f45b1aa23698cca4a2236",
+      "bytes": 3072
+    },
+    "LICENSE_STATUS.md": {
+      "sha256": "c9674ab02b0c476eadd5091f738077a80b73784ad0a69672ae69b706be2829c9",
+      "bytes": 1487
+    },
+    "partitions.csv": {
+      "sha256": "62a04453202fc9edb9c09672da413abf7e6c813e8725e69746e01a3ff7faabc4",
+      "bytes": 174
+    },
+    "platformio.ini": {
+      "sha256": "b4243851cf551e7658d86f8888e591d65527e2accc652d23365f92812176d283",
+      "bytes": 1076
+    },
+    "qualification/firmware-reproducibility.json": {
+      "sha256": "2ef62cf5d6dbd6a4f3972960eb6c8a427cf62338cf41e28f2db614352f109e06",
+      "bytes": 1564
+    },
+    "README.md": {
+      "sha256": "08c564036821ff740b1d608b4753d1eabd55e44c6e1d72e27794d036ee5f6df7",
+      "bytes": 6765
+    },
+    "resource-report.json": {
+      "sha256": "c1966ad57662dbed2f127eeaf9fad60f7f157a00749bc388e5d3bd455100f308",
+      "bytes": 1609
+    },
+    "source.zip": {
+      "sha256": "44b4c024c6ab751398b037457a9dd5d2b855089d3e0a022352098a8909ca9107",
+      "bytes": 285350634
+    },
+    "third_party/notices/Apache-2.0.txt": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    "third_party/notices/Diviner-MIT.txt": {
+      "sha256": "ebc50b5f0709592ca3e774d7780ce1e27ba6cee5f4ed4c4f1d064bcb43185273",
+      "bytes": 1371
+    },
+    "third_party/notices/LGPL-2.1.txt": {
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "bytes": 26419
+    },
+    "third_party/notices/LovyanGFX-1.2.32.txt": {
+      "sha256": "ec7c22d763503f016c1e743e6089042e780fbb1c118ebcc0b1eb72232e8903b3",
+      "bytes": 5952
+    },
+    "third_party/notices/XPT2046-v1.4.txt": {
+      "sha256": "b8ec4147c6cca38187fb77f216fefa2eb59247e2543022ac1d692346cbcb3159",
+      "bytes": 1219
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "sha256": "953ac1f3e1c90920329f65cfdc0a674334e8de1908430cc73a46eeb1b4343d1c",
+      "bytes": 2517
+    },
+    "tools/analyse_capture.py": {
+      "sha256": "0d03776f131f9bf23c4abaad3de561bda2038e2918a2d6fe211359d47935575e",
+      "bytes": 8063
+    },
+    "tools/evaluate.py": {
+      "sha256": "f32114663dab9893913d977616515d4b223772af7a01de426e26f8ec6960f14e",
+      "bytes": 38643
+    },
+    "tools/package.py": {
+      "sha256": "d6dff47717eafe6934e67ab32d347d33881c637d49079b1d4bc196fed175bf94",
+      "bytes": 15393
+    },
+    "tools/requirements-evaluator.txt": {
+      "sha256": "4c3078cd15567f8dc0824090ffe311abaee4b045dca7a99d760a33e9b5560451",
+      "bytes": 30
+    },
+    "tools/verify_delivery.py": {
+      "sha256": "25ba8651b302613d9cd00ab0fda026765f8a33ed22d3f26ddff6ea5adbfdf59a",
+      "bytes": 8101
+    }
+  },
+  "installation_images": [
+    {
+      "offset": 4096,
+      "file": "firmware/bootloader.bin"
+    },
+    {
+      "offset": 32768,
+      "file": "firmware/partitions.bin"
+    },
+    {
+      "offset": 57344,
+      "file": "firmware/boot_app0.bin"
+    },
+    {
+      "offset": 65536,
+      "file": "firmware/firmware.bin"
+    }
+  ]
+}
