@@ -69,7 +69,7 @@
     "physical_install_status": "INSTALLED-AND-STARTUP-VERIFIED; BASELINE-RUN-COMPLETE; FPS-TARGET-NOT-MET"
   },
   "physical_qualification": {
-    "status": "COMPACT-CANDIDATE-001-PASS-STARTUP-AND-BASELINE; CAMERA-CANDIDATE-002-PENDING-PHYSICAL-QUALIFICATION",
+    "status": "COMPACT-CANDIDATE-001-PASS-STARTUP-AND-BASELINE; CAMERA-CANDIDATE-002-INSTALLED-BOOTED-TWO-COHORTS-PASS-OWNER-VISUAL-PASS",
     "expected_mac": "b8:bb:11:82:b2:24",
     "com_port": "COM28",
     "write_scope": "application only at 0x10000; preserve bootloader and partitions",
@@ -97,6 +97,30 @@
       ],
       "evidence_directory": "physical-compact-001/"
     }
+  },
+  "camera_route_candidate_002": {
+    "source_commit": "8230fe14ee64f8f71447dedc64145faad7d25c5c",
+    "application_sha256": "184d3d0df8cea22dd19cb9135c4e08f82d56868e78b4d87d8b7dcd0118ffaf38",
+    "application_bytes": 533440,
+    "flash_offset": "0x10000",
+    "write_scope": "application only; existing bootloader and partition table retained",
+    "physical_status": "INSTALLED-BOOTED-TWO-REPEATED-COHORTS-PASS-OWNER-REVIEWED-COHERENT",
+    "physical_evidence": "camera-route-002/physical-installation.json",
+    "median_fps_serial_compute": {
+      "cloudsea": [17.20, 19.61],
+      "amber_rift": [14.93, 18.87],
+      "lumenopolis": [17.89, 21.00]
+    },
+    "physical_campaigns": [
+      "camera-route-002/physical-campaign-001/summary.json",
+      "camera-route-002/physical-campaign-002/summary.json"
+    ],
+    "minimum_free_heap_bytes": 129760,
+    "minimum_largest_block_bytes": 86004,
+    "serial_dual_core_output": "EXACT-FRAME-AND-STATE-MATCH-ALL-WORLDS",
+    "telemetry_drops": 0,
+    "owner_visual_review": "PASS-LUMENOPOLIS-LOOKS-SPATIALLY-COHERENT",
+    "lcd_gram_readback": "NOT-RUN"
   },
   "private_full_flash_backup": {
     "sha256": "598a978bbdbb1abfcd12513976613d7ec59560d9ac256f8f6677858c62d921ee",

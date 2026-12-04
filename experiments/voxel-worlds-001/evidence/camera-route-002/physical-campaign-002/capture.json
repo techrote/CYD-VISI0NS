@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "started": "2026-12-04T11:30:08.873132+00:00",
+  "plan": "voxelworld",
+  "source_expected": "8230fe14ee64f8f71447dedc64145faad7d25c5c",
+  "board_mac_expected": "b8:bb:11:82:b2:24",
+  "windows": [
+    {
+      "file": "000-voxelworld-p0-mdefault-r8-c0-s0-window-d0.json",
+      "sha256": "704b693b347c8fd9701bbee79d5c3e8342c39d93d8e45736d0682c80e1511c12",
+      "samples": 96
+    },
+    {
+      "file": "001-voxelworld-p0-mdefault-r8-c0-s1-window-d0.json",
+      "sha256": "a7217ac2025c23694d1f4202b6423b96054cf18c29e0b1255df566c35be4e797",
+      "samples": 96
+    },
+    {
+      "file": "002-voxelworld-p1-mdefault-r8-c0-s0-window-d0.json",
+      "sha256": "9d7dde643b369c8aedd0fe6a1fbe9f3d510624f908f7c458921d622c138c2562",
+      "samples": 96
+    },
+    {
+      "file": "003-voxelworld-p1-mdefault-r8-c0-s1-window-d0.json",
+      "sha256": "15f20c4f2ea813adcff6291e6bc5632b626248ac46744f96570980a73884e971",
+      "samples": 96
+    },
+    {
+      "file": "004-voxelworld-p2-mdefault-r8-c0-s0-window-d0.json",
+      "sha256": "a46f52da5800382c72d332944a8c3bcd2022d2d593e424279aa44cc8c6d0be26",
+      "samples": 96
+    },
+    {
+      "file": "005-voxelworld-p2-mdefault-r8-c0-s1-window-d0.json",
+      "sha256": "86aff94ab8a050bd58ef3e10d4b79897fc1e854f929192ead932fa814b10321e",
+      "samples": 96
+    }
+  ],
+  "identity": {
+    "type": "status",
+    "schema": 1,
+    "request_id": 1,
+    "source": "8230fe14ee64",
+    "source_dirty": false,
+    "build_identity": "VISIONS_BUILD:8230fe14ee64:clean",
+    "ready": true,
+    "failure": "",
+    "board": "ESP32-2432S028R-ILI9341",
+    "chip": "ESP32-D0WD-V3",
+    "mac": "b8:bb:11:82:b2:24",
+    "cores": 2,
+    "cpu_mhz": 240,
+    "flash_hz": 40000000,
+    "flash_bytes": 4194304,
+    "psram_bytes": 0,
+    "lcd_hz": 40000000,
+    "width": 320,
+    "height": 240,
+    "rotation": 5,
+    "scene": "voxelworld",
+    "preset": 2,
+    "model": "default",
+    "palette": 0,
+    "seed": 1464816204,
+    "step": 4059,
+    "x": 0.5,
+    "y": 0.5,
+    "paused": false,
+    "hud": false,
+    "arena_capacity": 101376,
+    "arena_used": 101376,
+    "strip_bytes": 20480,
+    "heap_free": 129760,
+    "heap_min": 124216,
+    "largest_block": 86004,
+    "loop_stack_hwm_bytes": 4092,
+    "worker_stack_hwm_bytes": 3500,
+    "parallel": false,
+    "compute": true,
+    "strip_rows": 8,
+    "transport": "window",
+    "damage": false,
+    "cap_fps": 0,
+    "touch_ready": true,
+    "dropped_steps": 1296,
+    "clamped_simulation_us": 3679990,
+    "input_drops": 0,
+    "telemetry_drops": 0,
+    "transition_us": 32565,
+    "cpu_sampler": true,
+    "cpu_ticks": [
+      218244,
+      49151,
+      218244,
+      190603
+    ],
+    "touch": {
+      "type": "touch_status",
+      "request_id": 1,
+      "poll_gap_us_max": 132961,
+      "acquisition_us_max": 280,
+      "event_dispatch_ms_max": 0,
+      "queue_high_water": 0,
+      "input_drops": 0,
+      "scope": "software-interactive-lifetime; physical-contact-latency-NOT-RUN"
+    },
+    "resources": {
+      "type": "resource_status",
+      "request_id": 1,
+      "scene": "voxelworld",
+      "scene_object_heap_bytes": 48,
+      "app_object_heap_bytes": 592,
+      "arena_heap_bytes": 101376,
+      "strip_heap_bytes": [
+        10240,
+        10240
+      ],
+      "benchmark_static_bytes": 11264,
+      "uart_driver_tx_bytes": 0,
+      "compute_supported": true,
+      "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+    }
+  },
+  "finished": "2026-12-04T11:31:52.724518+00:00"
+}

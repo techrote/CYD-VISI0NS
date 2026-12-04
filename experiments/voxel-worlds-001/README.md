@@ -15,7 +15,7 @@ parameter interface.
 |---:|---|---|
 | 0 | Cloudsea Archipelago | Seven separated floating mesas, stepped cliff shelves, occasional crystal peaks, a low drifting cloud bank and a low forward flight path through an island gap. |
 | 1 | The Amber Rift | A winding 3-cell animated river, 2-cell dark wet banks, an alluvial floor, terraced canyon walls and a hazy outer mesa. |
-| 2 | Lumenopolis | Coherent 8×8 building lots, broad orthogonal avenues, a civic plaza, ring roads, a central spire, stable lit windows and lane marks that converge toward the city centre. |
+| 2 | Lumenopolis | Coherent 8×8 building lots, broad orthogonal avenues, a civic plaza, ring roads, a central spire, stable lit windows and a low tangent-facing orbit along the inner boulevard. |
 
 All scenes use the same classic-ESP32-friendly heightfield projection. Each
 world has a 128×128 byte height map and a 4-bit material map; lighting is
@@ -121,9 +121,9 @@ the corrected 4,000-frame serial and dual-core run now matches at frame hash
 `acac57e91169d95d` and state hash `14d6f1db02f5a0ca`. The corrected native-only
 4,000-sample run produced 4,000 unique frame hashes with no repeated adjacent
 frame. At 126 frames, Cloudsea and The Amber Rift also matched
-between serial and dual-core projection. This checks deterministic software
-output and camera continuity; it does not replace the pending CYD camera
-audition or timing run.
+between serial and dual-core projection. These checks establish host output
+determinism and route continuity; the separate CYD camera and timing evidence
+appears below.
 
 The following frame is a 320×240 native host render from the 4,000-frame city
 run. It is software output, not a photograph or LCD GRAM readback.
@@ -166,10 +166,32 @@ telemetry drops):
 
 The table separates full displayed-frame cadence from software projection and
 raster time; LCD transfer/presentation is a substantial part of each interval.
-Candidate 001 did not meet 24 FPS. Candidate 002 adds dual-core projection and
-the revised city camera and still needs a matched physical timing and visual
-qualification run. Raw JSON samples and serial receipts are retained in
-[`evidence/physical-compact-001/`](evidence/physical-compact-001/).
+Candidate 001 did not meet 24 FPS. Candidate 002 is installed and booted on
+the mission CYD. Its 6-case, 96-frame physical campaign was repeated twice at
+240 MHz CPU and 40 MHz LCD SPI, with HUD off, no FPS cap, 8-row strips,
+full-screen window transport and matched gallery palettes:
+
+| World | Serial FPS | Dual-core compute FPS | Serial / compute median interval | Serial / compute P95 interval |
+|---|---:|---:|---:|---:|
+| Cloudsea Archipelago | 17.20 | 19.61 | 58.024 / 51.005 ms | 59.009 / 51.082 ms |
+| The Amber Rift | 14.93 | 18.87 | 67.000 / 53.000 ms | 67.089 / 53.062 ms |
+| Lumenopolis | 17.89 | 21.00 | 56.004 / 47.922 ms | 56.187 / 48.104 ms |
+
+Serial and dual-core frames matched exactly for every world. The repeat
+campaign reproduced the medians within 23 µs. Compute improved displayed
+throughput by 14–27%, but the full-screen worlds remain below the 24 FPS goal.
+Minimum free heap during these runs was 129,760 bytes, the largest block was
+86,004 bytes, and the scene Arena used 101,376 bytes. Telemetry drops were
+zero. See the per-window breakdown and limits in
+[`evidence/camera-route-002/`](evidence/camera-route-002/README.md), with raw
+captures in [`physical-campaign-001/`](evidence/camera-route-002/physical-campaign-001/)
+and [`physical-campaign-002/`](evidence/camera-route-002/physical-campaign-002/).
+
+The app image was written and separately readback-verified at `0x10000`; the
+existing bootloader and partition table were retained. The firmware booted
+with the expected source and allocator. The owner reviewed the CYD display and
+confirmed that the corrected Lumenopolis route looks spatially coherent. LCD
+GRAM readback has not been run.
 
 The existing 39-preset population qualification receipt predates this scene;
 the new voxel worlds have not been included in that historical test cohort.

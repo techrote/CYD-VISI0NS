@@ -382,15 +382,15 @@ def capture_kernels(args) -> None:
         receipt["finished"]=utc();(folder/"kernels.json").write_text(json.dumps(receipt,indent=2)+"\n")
         if link:link.close()
 
-def esptool(port: str, *args: str) -> str:
+def esptool(port: str, *args: str, before: str = "default_reset") -> str:
     command = [sys.executable, "-m", "esptool", "--chip", "esp32", "--port", port,
-               "--before", "default_reset", "--after", "no_reset", *args]
+               "--before", before, "--after", "no_reset", *args]
     result = subprocess.run(command, capture_output=True, text=True)
     if result.returncode: raise RuntimeError(result.stdout + result.stderr)
     return result.stdout
 
-def identify_mac(port: str) -> tuple[str, str]:
-    output = esptool(port, "read_mac")
+def identify_mac(port: str, before: str = "default_reset") -> tuple[str, str]:
+    output = esptool(port, "read_mac", before=before)
     matches = re.findall(r"MAC:\s*((?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2})", output)
     if not matches: raise ValueError("esptool did not identify a classic ESP32 MAC")
     return normalize_mac(matches[-1]), output
@@ -433,26 +433,29 @@ def flash_app(args, full: bool=False) -> None:
              "board_mac":selected_mac,"started":utc(),"status":"PREPARING","images":[{"offset":offset,"file":path.name} for offset,path in images]}
     try:
         (folder/"identity.txt").write_text(identification)
-        flash=esptool(args.port,"flash_id");(folder/"flash-id.txt").write_text(flash)
+        # Enter ROM download mode once. Keep it there across the subsequent
+        # esptool subprocesses; repeated auto-reset toggles on some USB-UART
+        # boards can release GPIO0 and silently boot the installed app.
+        flash=esptool(args.port,"flash_id",before="no_reset");(folder/"flash-id.txt").write_text(flash)
         if "Detected flash size: 4MB" not in flash:raise ValueError("Expected identified 4 MiB flash")
         table=folder/"partition-table.bin"
-        esptool(args.port,"read_flash","0x8000","0x1000",str(table))
+        esptool(args.port,"read_flash","0x8000","0x1000",str(table),before="no_reset")
         if not full:
             expected_table=(package/"firmware/partitions.bin").read_bytes()
             if table.read_bytes()[:len(expected_table)]!=expected_table:
                 raise ValueError("Existing partition table differs. No write performed. Read the separately selected flash-full procedure.")
         backup=folder/"full-flash-private.bin"
-        esptool(args.port,"read_flash","0","0x400000",str(backup))
+        esptool(args.port,"read_flash","0","0x400000",str(backup),before="no_reset")
         if backup.stat().st_size!=4194304:raise ValueError("Incomplete backup; no write performed")
         receipt["backup_sha256"]=hashlib.sha256(backup.read_bytes()).hexdigest()
         (folder/"backup-sha256.txt").write_text(receipt["backup_sha256"]+"\n")
-        observed,_=identify_mac(args.port)
+        observed,_=identify_mac(args.port,before="no_reset")
         if observed!=selected_mac:raise ValueError("Board identity changed; no write performed")
         receipt["status"]="WRITING"
         (folder/"installation.json").write_text(json.dumps(receipt,indent=2)+"\n")
         arguments=[value for offset,path in images for value in (hex(offset),str(path))]
-        print(esptool(args.port,"write_flash",*arguments))
-        print(esptool(args.port,"verify_flash",*arguments))
+        print(esptool(args.port,"write_flash",*arguments,before="no_reset"))
+        print(esptool(args.port,"verify_flash",*arguments,before="no_reset"))
         receipt["status"]="VERIFIED"
         print("Selected images verified. Press RESET to run. eFuses were not written.")
         print("Keep the full-flash backup private; it can contain data from previous firmware.")

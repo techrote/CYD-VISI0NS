@@ -32,7 +32,7 @@
     "arena_bytes": 101376,
     "arena_limit_bytes": 147456,
     "no_psram_required": true,
-    "physical_allocator_retest": "PENDING"
+    "physical_allocator_retest": "PASS-two-96-frame-cohorts"
   },
   "city_camera": {
     "route": "inner civic ring road, tangent-facing orbit",
@@ -58,11 +58,37 @@
     "lcd_readback": "NOT-RUN"
   },
   "physical_qualification": {
-    "status": "PENDING",
+    "status": "PASS-BOOT-TWO-PHYSICAL-COHORTS-OWNER-VISUAL-ACCEPTANCE",
     "expected_mac": "b8:bb:11:82:b2:24",
     "com_port": "COM28",
-    "owner_visual_acceptance": "PENDING",
-    "existing_candidate_001_remains_installed_until_verified_application-only-flash": true
+    "owner_visual_acceptance": "PASS-looks-coherent; no-geometry-scraping-reported",
+    "write_scope": "application only at 0x10000; bootloader, partition table and eFuses untouched",
+    "application_install": {
+      "evidence": "physical-installation.json",
+      "flash_bytes": 4194304,
+      "partition_table_match": true,
+      "write_hash_verified": true,
+      "readback_verified": true,
+      "private_full_flash_backup_kept_outside_repository": true,
+      "private_backup_sha256": "1ec000b60ddb973913c6aecca1edac895542b3fadd157ed3114b6696798f3c3f"
+    },
+    "boot_status": {
+      "evidence": "physical-boot-status.raw.log",
+      "ready": true,
+      "source": "8230fe14ee64",
+      "arena_capacity_bytes": 101376,
+      "arena_used_bytes": 76800,
+      "heap_free_bytes": 134348,
+      "heap_min_bytes": 128868,
+      "largest_free_block_bytes": 86004,
+      "touch_ready": true
+    },
+    "physical_campaigns": [
+      {"evidence": "physical-campaign-001/summary.json", "windows": 6, "samples_per_window": 96, "status": "PASS"},
+      {"evidence": "physical-campaign-002/summary.json", "windows": 6, "samples_per_window": 96, "status": "PASS"}
+    ],
+    "lcd_gram_readback": "NOT-RUN",
+    "com16_com27": "UNTOUCHED"
   },
   "disposition": "DRAFT/HOLD"
 }
