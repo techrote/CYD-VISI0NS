@@ -1,6 +1,7 @@
 #include "visions/population/common.h"
 #include <array>
 #include "visions/population/voxel_projection.h"
+#include "visions/population/voxel_route_audit.h"
 
 namespace visions { namespace population {
 namespace {
@@ -335,7 +336,8 @@ class Worlds final : public Scene {
     const int speed = 9 + int(unit(travel) * 12.0f + 0.5f);
     const int next_x = (camera_x_ + speed) & 32767;
     const int next_y = riftCenterQ8(route_phase_, next_x);
-    const int eye = expeditionEye(next_x, altitude);
+    const int target_eye = expeditionEye(next_x, altitude);
+    const int eye = std::max(camera_eye_ - 2, std::min(camera_eye_ + 2, target_eye));
     if (!blocksCamera(next_x, next_y, eye)) {
       camera_x_ = next_x; camera_y_ = next_y;
       camera_eye_ = eye;
@@ -368,7 +370,8 @@ class Worlds final : public Scene {
     const int focal = preset_ >= 3 ? 100 : 40;
     const int fog_target = preset_ >= 3 ? (preset_ == 4 || preset_ == 7 ? 28 : 54)
                          : preset_ == 0 ? 40 : preset_ == 1 ? 48 : 34;
-    const int sun_shift = preset_ >= 3 ? sine(frame_ * 17u) / 4096 : 0;
+    const int sun_dx = preset_ >= 3 ? sine(frame_ * 17u) / 8192 : 0;
+    const int sun_dy = preset_ >= 3 ? sine(frame_ * 17u + 16384u) / 8192 : 0;
     for (unsigned work = work_begin; work < work_end; ++work) {
       const int x = static_cast<int>(interleave
         ? (work < unsigned(kWidth / 2) ? work * 2u : (work - unsigned(kWidth / 2)) * 2u + 1u)
@@ -394,7 +397,8 @@ class Worlds final : public Scene {
         const int base = materialBase(material);
         const int light_dx = h - height_[wy * 128 + ((wx + 1) & 127)];
         const int light_dy = h - height_[((wy + 1) & 127) * 128 + wx];
-        const int light = std::max(0, std::min(38, 15 + light_dx * 2 - light_dy * 2 + sun_shift));
+        const int light = std::max(0, std::min(38, 15 + light_dx * 2 - light_dy * 2 +
+          (light_dx * sun_dx + light_dy * sun_dy) / 4));
         const int river_ripple = material == River
           ? sine(uint32_t(wx * 3100 + wy * 870) + (frame_ >> 2) * 29u) / 5000 : 0;
         const int window_col = material == Building ? (wx * 5 + wy * 11) & 7 : 0;
@@ -586,6 +590,11 @@ class Worlds final : public Scene {
 
  public:
   explicit Worlds(unsigned family = 0) : family_(family) {}
+#if !defined(ARDUINO)
+  void routeAudit(VoxelRouteAudit& out) const {
+    out = {camera_x_, camera_y_, camera_eye_, angle_, frame_};
+  }
+#endif
   const SceneInfo& info() const override {
     return kInfo[family_ == 1 ? RenaissanceIndex : family_ == 2 ? ExpeditionIndex : WorldsIndex];
   }
@@ -713,4 +722,11 @@ class Worlds final : public Scene {
 Scene* makeWorlds() { return new(std::nothrow) Worlds; }
 Scene* makeRenaissance() { return new(std::nothrow) Worlds(1); }
 Scene* makeExpedition() { return new(std::nothrow) Worlds(2); }
+#if !defined(ARDUINO)
+bool inspectExpeditionRoute(const Scene& scene, VoxelRouteAudit& out) {
+  if (&scene.info() != &kInfo[RenaissanceIndex] && &scene.info() != &kInfo[ExpeditionIndex]) return false;
+  static_cast<const Worlds&>(scene).routeAudit(out);
+  return true;
+}
+#endif
 }} // namespace visions::population

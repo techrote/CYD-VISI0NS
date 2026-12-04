@@ -1,6 +1,9 @@
 #include "visions/app.h"
 #include "visions/population/common.h"
 #include "visions/population/voxel_projection.h"
+#include "visions/population/voxel_route_audit.h"
+#include <cstring>
+#include <set>
 #include "visions/display/native_rows.h"
 #include <array>
 #include <algorithm>
@@ -79,7 +82,58 @@ static void compare(Scene* reference, Scene* serial, Scene* parallel,
   std::printf("%s preset %u seed %u: 97 exact frame/state comparisons; host update ns p50/p95/p99 reference=%lld/%lld/%lld serial=%lld/%lld/%lld parallel=%lld/%lld/%lld\n",
     b.scene->info().id,preset,unsigned(seed),at[48],at[91],at[95],bt[48],bt[91],bt[95],ct[48],ct[91],ct[95]);
 }
-int main() {
+static void routes() {
+  for (unsigned n=0; n<2; ++n) {
+    Instance i(n == 0 ? makeRenaissance() : makeExpedition());
+    const unsigned preset = n == 0 ? 1 : 0;
+    require(i.scene->init(i.arena,i.scene->info().default_seed,preset),"expedition init");
+    VoxelRouteAudit previous{};
+    require(inspectExpeditionRoute(*i.scene,previous),"route diagnostic");
+    unsigned seams=0, downward=0, upward=0;
+    int minimum_clearance=255;
+    std::set<uint64_t> images;
+    Palette palette{}; makePalette(n == 0 ? 6 : 4,palette);
+    std::array<uint16_t,kWidth> row{};
+    for (unsigned f=1;f<=4096;++f) {
+      FrameContext frame{}; frame.frame=f;
+      // Hold altitude through a full descent, then exercise extreme changes.
+      frame.params={0.5f,f<2700 ? 0.5f : (f<3400 ? 0.0f : 1.0f)};
+      i.scene->update(frame);
+      VoxelRouteAudit now{};
+      require(inspectExpeditionRoute(*i.scene,now),"route diagnostic");
+      require(now.frame==f,"frame continuity");
+      require(((now.x_q8-previous.x_q8)&32767)==15,"forward Q8 step");
+      const int dy=(now.y_q8-previous.y_q8)&32767;
+      require(dy<=64 || dy>=32704,"lateral continuity");
+      require(std::abs(now.eye-previous.eye)<=2,"vertical continuity");
+      const unsigned index=unsigned(((now.y_q8>>8)&127)*128+((now.x_q8>>8)&127));
+      const int clearance=now.eye-int(i.storage[index]); // actual arena height map
+      require(clearance>8,"actual terrain/water height clearance");
+      minimum_clearance=std::min(minimum_clearance,clearance);
+      if(now.x_q8<previous.x_q8)++seams;
+      if(f<2700) {
+        if(now.eye<previous.eye)++downward;
+        if(now.eye>previous.eye)++upward;
+      }
+      if(f%32==0) {
+        uint64_t hash=14695981039346656037ull;
+        const RenderContext context{palette,frame.params};
+        for(int y=0;y<kHeight;++y){
+          i.scene->renderSpan(0,y,kWidth,row.data(),context);
+          hash=hashBytes(row.data(),row.size()*sizeof(uint16_t),hash);
+        }
+        images.insert(hash);
+      }
+      previous=now;
+    }
+    require(seams>=1 && downward>=35 && upward>=35,"complete periodic descent and recovery");
+    require(images.size()>100,"long route image diversity");
+    std::printf("%s preset %u: 4096 actual steps, %u seams, minimum clearance %d, descending/ascending steps %u/%u, %zu distinct sampled native frames\n",
+      i.scene->info().id,preset,seams,minimum_clearance,downward,upward,images.size());
+  }
+}
+int main(int argc, char** argv) {
+  if(argc==2 && std::strcmp(argv[1],"--routes")==0){routes();return 0;}
   arithmetic();
   display::NativeRows worker;
   require(worker.begin(),"worker start");
