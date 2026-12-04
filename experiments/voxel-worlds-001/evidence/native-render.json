@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "mission": "VOXEL-WORLDS-001",
+  "evidence_kind": "native-host-render",
+  "source_commit": "a16b157534de84c02d8fb4b817f35497feb154f8",
+  "source_dirty": false,
+  "renderer": {
+    "path": "build-voxel-worlds/Release/visions.exe",
+    "sha256": "1c1774f77641fff0afa058851c2213c81c8529b0033ebcb6dbcb15532605dedf"
+  },
+  "render_size": [320, 240],
+  "seed": "0x574f524c",
+  "updates": 45,
+  "previews_are_lcd_captures": false,
+  "renders": [
+    {
+      "preset": 0,
+      "scene": "Cloudsea Archipelago",
+      "palette": 2,
+      "frame_hash": "b6d8c0bd5f34813e",
+      "state_hash": "aa591f48445fbbb4",
+      "png": "../previews/cloudsea-archipelago.png",
+      "png_sha256": "e8faa18865399ca6232d5221133ff317607ffb51e5240f61a5146f4fad8887a6"
+    },
+    {
+      "preset": 1,
+      "scene": "The Amber Rift",
+      "palette": 1,
+      "frame_hash": "b3b8f0e652cb5d1b",
+      "state_hash": "bdd9d97d38fc3114",
+      "png": "../previews/amber-rift.png",
+      "png_sha256": "49ede18d445d9bbdb79fe13405ad67ee3fb048fcc63273b2b10d4196fbffdc88"
+    },
+    {
+      "preset": 2,
+      "scene": "Lumenopolis",
+      "palette": 0,
+      "frame_hash": "c414961091d317b8",
+      "state_hash": "e6ef878a6256f08b",
+      "png": "../previews/lumenopolis.png",
+      "png_sha256": "c08789cb878c76818613751ae77a38401eddea407b38db95ec45068ff060d274"
+    }
+  ],
+  "physical_qualification": "NOT-RUN"
+}
