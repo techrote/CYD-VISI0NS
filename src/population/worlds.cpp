@@ -43,6 +43,40 @@ int wrappedDistance(int a, int b) {
   return std::min(d, 128 - d);
 }
 
+// The Rift river and camera route share this centerline. The sine phase closes
+// exactly at the 128-cell map seam (128 * 512 == 65536), while worldNoise is
+// already periodic at that boundary.
+int riftCenterCell(uint32_t seed, unsigned x) {
+  x &= 127u;
+  const int bend = sine(uint32_t(x * 512u) + uint32_t(worldNoise(seed, int(x), 0, 32) * 19u)) / 9000;
+  return 64 + bend;
+}
+
+int riftCenterQ8(uint32_t seed, int x_q8) {
+  const unsigned wrapped = unsigned(x_q8) & 32767u;
+  const unsigned x0 = wrapped >> 8;
+  const unsigned frac = wrapped & 255u;
+  const int y0 = riftCenterCell(seed, x0);
+  const int y1 = riftCenterCell(seed, x0 + 1u);
+  return y0 * int(256u - frac) + y1 * int(frac);
+}
+
+uint32_t riftTangent(uint32_t seed, int x_q8) {
+  // Approximate atan2(dy, 8) in the renderer's 16-bit turn units. The
+  // 8-cell baseline keeps this compact table smooth even where the centerline
+  // changes between adjacent map cells.
+  static constexpr int16_t angle_by_delta[17] = {
+    -8192, -7498, -6712, -5826, -4836, -3742, -2555, -1297, 0,
+     1297,  2555,  3742,  4836,  5826,  6712,  7498, 8192
+  };
+  const int before = riftCenterQ8(seed, x_q8 - 4 * 256);
+  const int after = riftCenterQ8(seed, x_q8 + 4 * 256);
+  const int delta = after - before;
+  const int rounded = delta >= 0 ? (delta + 128) / 256 : (delta - 128) / 256;
+  const int index = std::max(-8, std::min(8, rounded)) + 8;
+  return uint16_t(angle_by_delta[index]);
+}
+
 struct Island { int x, y, rx, ry, crown; };
 constexpr Island islands[] = {
   {18, 64, 12, 8, 26}, {43, 51, 12, 9, 36}, {69, 72, 13, 9, 42},
@@ -70,6 +104,7 @@ class Worlds final : public Scene {
   uint32_t angle_ = 0, route_phase_ = 0, frame_ = 0;
   int camera_x_ = 0, camera_y_ = 0;
   int camera_datum_ = 46, horizon_base_ = 56;
+  int camera_eye_ = 0;
   unsigned preset_ = 0;
 
   void storeMaterial(unsigned index, unsigned material) {
@@ -119,8 +154,7 @@ class Worlds final : public Scene {
   void buildRift(uint32_t seed) {
     for (int y = 0; y < 128; ++y) for (int x = 0; x < 128; ++x) {
       const int i = y * 128 + x;
-      const int bend = sine(uint32_t(x * 533u) + uint32_t(worldNoise(seed, x, 0, 32) * 19u)) / 9000;
-      const int center = 64 + bend;
+      const int center = riftCenterCell(seed, unsigned(x));
       const int dist = wrappedDistance(y, (center + 128) & 127);
       const int coarse = int(worldNoise(seed, x, y, 32));
       const int medium = int(worldNoise(seed ^ 0x68bc21ebu, x, y, 16));
@@ -201,6 +235,7 @@ class Worlds final : public Scene {
       // floors up, while retaining a useful (but bounded) altitude control.
       return 66 + int(altitude * 18.0f + 0.5f);
     }
+    if (preset_ == 0 && camera_eye_ > 0) return camera_eye_;
     return camera_datum_ + 10 + int(altitude * 56.0f + 0.5f);
   }
 
@@ -332,6 +367,81 @@ class Worlds final : public Scene {
     angle_ += uint32_t(turn);
   }
 
+  void updateRift(float altitude, float steering) {
+    // X is forward speed here. The river center is interpolated in Q8, so the
+    // camera follows bends and the map seam without stepping between lanes.
+    const unsigned speed = 16u + unsigned(steering * 16.0f + 0.5f);
+    const int next_x = (camera_x_ + int(speed)) & 32767;
+    const int next_y = riftCenterQ8(route_phase_, next_x);
+    const int eye = cameraEye(altitude);
+    if (!blocksCamera(next_x, next_y, eye)) {
+      camera_x_ = next_x;
+      camera_y_ = next_y;
+      turnToward(riftTangent(route_phase_, camera_x_));
+    }
+  }
+
+  void updateCloudsea(float altitude, float steering) {
+    const int requested_eye = camera_datum_ + 10 + int(altitude * 56.0f + 0.5f);
+    if (camera_eye_ < requested_eye) {
+      // Move altitude gradually. This avoids an abrupt viewpoint jump when an
+      // external control changes Y while the camera is beside an island.
+      camera_eye_ = std::min(requested_eye, camera_eye_ + 2);
+    } else if (camera_eye_ > requested_eye) {
+      const int lower_eye = std::max(requested_eye, camera_eye_ - 2);
+      // Do not lower the eye into terrain. The camera keeps its current safe
+      // height while it steers back into open air, then descends smoothly.
+      if (!blocksCamera(camera_x_, camera_y_, lower_eye)) camera_eye_ = lower_eye;
+    }
+
+    angle_ += uint32_t(int((steering - 0.5f) * 420.0f) + 11);
+    const int dx = sine(angle_ + 16384u) / 1000;
+    const int dy = sine(angle_) / 1000;
+    const int next_x = (camera_x_ + dx) & 32767;
+    const int next_y = (camera_y_ + dy) & 32767;
+    const int eye = cameraEye(altitude);
+    if (!blocksCamera(next_x, next_y, eye)) {
+      camera_x_ = next_x;
+      camera_y_ = next_y;
+      return;
+    }
+
+    // Preserve the original axis-slide preference when one axis is clear.
+    const bool x_clear = !blocksCamera(next_x, camera_y_, eye);
+    const bool y_clear = !blocksCamera(camera_x_, next_y, eye);
+    if (x_clear && (!y_clear || std::abs(dx) >= std::abs(dy))) {
+      camera_x_ = next_x;
+      turnToward(dx >= 0 ? 0u : 32768u);
+      return;
+    }
+    if (y_clear) {
+      camera_y_ = next_y;
+      turnToward(dy >= 0 ? 16384u : 49152u);
+      return;
+    }
+
+    // Both component probes are blocked. Try one normal-sized step in the
+    // eight compass directions, starting nearest the current heading. Every
+    // recovery displacement is at most 32 Q8 units, so this cannot teleport.
+    static constexpr int8_t dx8[8] = {32, 23, 0, -23, -32, -23, 0, 23};
+    static constexpr int8_t dy8[8] = {0, 23, 32, 23, 0, -23, -32, -23};
+    const unsigned first = ((angle_ + 4096u) >> 13) & 7u;
+    for (unsigned n = 0; n < 8; ++n) {
+      const unsigned direction = (first + n) & 7u;
+      const int candidate_x = (camera_x_ + dx8[direction]) & 32767;
+      const int candidate_y = (camera_y_ + dy8[direction]) & 32767;
+      if (blocksCamera(candidate_x, candidate_y, eye)) continue;
+      camera_x_ = candidate_x;
+      camera_y_ = candidate_y;
+      turnToward(direction * 8192u);
+      return;
+    }
+    // A safe current point always has a same-cell escape direction. If a map
+    // invariant is violated and all probes fail, stay in place and scan the
+    // next heading sector on the following update.
+    turnToward((first + 1u) * 8192u);
+  }
+
  public:
   const SceneInfo& info() const override { return kInfo[WorldsIndex]; }
   bool supportsParallelUpdate() const override { return true; }
@@ -344,10 +454,16 @@ class Worlds final : public Scene {
     preset_ = preset % 3; angle_ = 0; frame_ = 0;
     if (preset_ == 0) {
       camera_datum_ = 92; horizon_base_ = 52; angle_ = 3650;
+      camera_eye_ = camera_datum_ + 10 + int(0.5f * 56.0f + 0.5f);
       buildCloudsea(seed); camera_x_ = 28 * 256; camera_y_ = 32 * 256;
+      const unsigned start = unsigned(((camera_y_ >> 8) & 127) * 128 + ((camera_x_ >> 8) & 127));
+      if (blocksCamera(camera_x_, camera_y_, camera_eye_))
+        camera_eye_ = std::max(camera_eye_, int(height_[start]) + 9);
     } else if (preset_ == 1) {
       camera_datum_ = 46; horizon_base_ = 56;
-      buildRift(seed); camera_x_ = 9 * 256; camera_y_ = 64 * 256;
+      route_phase_ = seed;
+      buildRift(seed); camera_x_ = 9 * 256; camera_y_ = riftCenterQ8(seed, camera_x_);
+      angle_ = riftTangent(seed, camera_x_);
     } else {
       camera_datum_ = 58; horizon_base_ = 58;
       buildCity(seed);
@@ -379,29 +495,10 @@ class Worlds final : public Scene {
         camera_y_ = next_y;
         angle_ = route_phase_ + 16384u;
       }
+    } else if (preset_ == 1) {
+      updateRift(altitude, unit(f.params.x));
     } else {
-      angle_ += uint32_t(int((unit(f.params.x) - 0.5f) * 420.0f) + 11);
-      const int dx = sine(angle_ + 16384u) / 1000;
-      const int dy = sine(angle_) / 1000;
-      const int next_x = (camera_x_ + dx) & 32767;
-      const int next_y = (camera_y_ + dy) & 32767;
-      const int eye = cameraEye(altitude);
-      if (!blocksCamera(next_x, next_y, eye)) {
-        camera_x_ = next_x; camera_y_ = next_y;
-      } else {
-        // Slide around the obstacle and turn the view with the actual movement.
-        // Otherwise the camera can travel sideways while still staring into a
-        // facade, which makes the scene feel like it has no coherent path.
-        const bool x_clear = !blocksCamera(next_x, camera_y_, eye);
-        const bool y_clear = !blocksCamera(camera_x_, next_y, eye);
-        if (x_clear && (!y_clear || std::abs(dx) >= std::abs(dy))) {
-          camera_x_ = next_x;
-          turnToward(dx >= 0 ? 0u : 32768u);
-        } else if (y_clear) {
-          camera_y_ = next_y;
-          turnToward(dy >= 0 ? 16384u : 49152u);
-        }
-      }
+      updateCloudsea(altitude, unit(f.params.x));
     }
     ++frame_; project(altitude, f.compute);
   }
@@ -451,7 +548,9 @@ class Worlds final : public Scene {
     h = hashBytes(material_, 8192, h);
     h = hashBytes(image_, kWidth * kHeight, h);
     h = hashWord(h, angle_); h = hashWord(h, uint32_t(camera_x_));
-    h = hashWord(h, uint32_t(camera_y_)); return hashWord(h, frame_);
+    h = hashWord(h, uint32_t(camera_y_));
+    if (preset_ == 0) h = hashWord(h, uint32_t(camera_eye_));
+    return hashWord(h, frame_);
   }
 };
 }

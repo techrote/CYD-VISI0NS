@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 SCENES = ["plasma", "interference", "warp", "spectral", "fractal", "gate", "ashfire", "kaleido",
-          "glyphfall", "attractor", "flowfield", "morphogen", "excitable", "organism", "feedback", "voxel", "reticulum", "fluid", "voxelworld"]
+          "glyphfall", "attractor", "flowfield", "morphogen", "excitable", "organism", "feedback", "voxel", "reticulum", "fluid", "voxelworld", "tidelock"]
 # Exact classic-family model strings returned by the pinned Arduino core's
 # Esp.cpp. An ESP32 prefix alone would also admit S2/C6 and future families.
 CLASSIC_CHIPS = {"ESP32-D0WDQ6-V3", "ESP32-D0WDQ6", "ESP32-D0WD-V3", "ESP32-D0WD",
@@ -199,6 +199,13 @@ def plan(name: str) -> list[dict]:
         palettes = (2, 1, 0)
         return [dict(scene="voxelworld", preset=preset, palette=palettes[preset], rows=8,
                      parallel=0, compute=compute)
+                for preset in range(3) for compute in (0, 1)]
+    if name == "tidelock":
+        # Qualify all canyon profiles on the best previously measured display
+        # path; compare projection on the main core versus the compute worker.
+        palettes = (2, 1, 0)
+        return [dict(scene="tidelock", preset=preset, palette=palettes[preset], rows=16,
+                     parallel=1, compute=compute)
                 for preset in range(3) for compute in (0, 1)]
     if name == "voxelrows":
         # Sweep all DMA strip heights at native fullscreen cost. The device
@@ -496,7 +503,7 @@ def main() -> None:
     cap = sub.add_parser("capture", help="Capture finite benchmarks from already installed VISI0NS firmware")
     cap.add_argument("--port", required=True); cap.add_argument("--expected-mac", required=True)
     cap.add_argument("--expected-source"); cap.add_argument("--out", type=Path, required=True)
-    cap.add_argument("--plan", choices=("quick", "portfolio", "endurance", "display", "transport", "damage", "compute", "models", "voxelworld", "voxelrows", "voxelparallel", "voxeltransport"), default="quick")
+    cap.add_argument("--plan", choices=("quick", "portfolio", "endurance", "display", "transport", "damage", "compute", "models", "voxelworld", "tidelock", "voxelrows", "voxelparallel", "voxeltransport"), default="quick")
     cap.add_argument("--samples", type=int, choices=range(1,129), default=96, metavar="1..128")
     cap.add_argument("--timeout", type=float, default=180)
     kernels=sub.add_parser("kernels",help="Capture finite numerical gates and matched target kernel timings")
