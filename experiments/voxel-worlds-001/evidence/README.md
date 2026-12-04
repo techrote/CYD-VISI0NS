@@ -6,6 +6,9 @@
 - `firmware-o2-precompact-allocation-failure.bin` preserves the first image
   that was physically installed. That 125,952-byte arena failed to allocate;
   its recorded heap and largest-block observation explain the compaction.
+- [`firmware-reproducibility.json`](firmware-reproducibility.json) confirms
+  exact independent rebuilds of the app, ELF, partition table, bootloader and
+  boot-app image from the recorded clean source.
 - [`native-render.json`](native-render.json) records exact-size 320×240 host
   renders, their frame/state hashes and preview PNG hashes.
 - The native host renders are reproducible build artifacts, not LCD captures.

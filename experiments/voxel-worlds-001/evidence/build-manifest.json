@@ -2,7 +2,7 @@
   "schema": 1,
   "mission": "VOXEL-WORLDS-001",
   "evidence_kind": "target-build",
-  "source_commit": "ad961fd7cd4cad3fac39ee2caa34c09ed133249e",
+  "source_commit": "e1150cc5a69726940270dec814eeae37997abc28",
   "source_tree_clean": true,
   "platformio_environment": "cyd",
   "board": "classic ESP32 Dev Module / CYD, no PSRAM",
@@ -11,6 +11,11 @@
   "optimization": "O2",
   "toolchain": "Espressif Xtensa GCC 8.4.0, ESP32 Arduino core 2.0.17",
   "build_result": "SUCCESS",
+  "independent_rebuild": {
+    "evidence": "firmware-reproducibility.json",
+    "pass": true,
+    "exact_file_matches": 5
+  },
   "static_memory_report": {
     "ram_used_bytes": 40732,
     "ram_total_bytes": 327680,
@@ -21,7 +26,7 @@
   },
   "application_image": {
     "path": "firmware-o2.bin",
-    "sha256": "253c0da3c6f1c6de1acd0ab2fca025c26eb600dc7d8dd1573e82143a35d7a6b4",
+    "sha256": "0c537061ec17cec1b097e3dad4ec02117a540c6e926099658ed95096cd888f86",
     "size_bytes": 530400,
     "flash_offset": "0x10000",
     "flash_scope": "application image only; retain the existing bootloader and partition table"
