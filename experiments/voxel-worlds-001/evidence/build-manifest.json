@@ -43,7 +43,7 @@
       "failed_candidate": "firmware-o2-precompact-allocation-failure.bin"
     },
     "comparison_largest_block_headroom_bytes": 9204,
-    "physical_retest": "PENDING"
+    "physical_retest": "PASS-COMPACT-CANDIDATE-001-BOOT-AND-THREE-WORLD-96-FRAME-BASELINES"
   },
   "previous_physical_attempt": {
     "status": "FAILED-SRAM-ALLOCATION",
@@ -66,13 +66,37 @@
     "requested_bytes": 101376,
     "saving_bytes": 24576,
     "host_frames_match_previous": true,
-    "physical_install_status": "PENDING-INSTALL"
+    "physical_install_status": "INSTALLED-AND-STARTUP-VERIFIED; BASELINE-RUN-COMPLETE; FPS-TARGET-NOT-MET"
   },
   "physical_qualification": {
-    "status": "PENDING-COMPACT-IMAGE-INSTALL-AND-RUNTIME-CHECK",
+    "status": "COMPACT-CANDIDATE-001-PASS-STARTUP-AND-BASELINE; CAMERA-CANDIDATE-002-PENDING-PHYSICAL-QUALIFICATION",
     "expected_mac": "b8:bb:11:82:b2:24",
     "com_port": "COM28",
-    "write_scope": "application only at 0x10000; preserve bootloader and partitions"
+    "write_scope": "application only at 0x10000; preserve bootloader and partitions",
+    "candidate_001_runtime": {
+      "ready": true,
+      "arena_capacity_bytes": 101376,
+      "arena_used_bytes": 76800,
+      "heap_free_bytes": 134348,
+      "heap_min_bytes": 128868,
+      "largest_free_block_bytes": 86004,
+      "display_strip_bytes": [10240, 10240],
+      "touch_ready": true,
+      "telemetry_drops": 0
+    },
+    "candidate_001_benchmark": {
+      "samples_per_world": 96,
+      "warmup_frames": 30,
+      "fps_cap": 0,
+      "cpu_mhz": 240,
+      "lcd_spi_hz": 40000000,
+      "results": [
+        {"world": "Cloudsea Archipelago", "median_fps": 17.24, "p95_interval_us": 58050},
+        {"world": "The Amber Rift", "median_fps": 14.71, "p95_interval_us": 68099},
+        {"world": "Lumenopolis", "median_fps": 18.18, "p95_interval_us": 55342}
+      ],
+      "evidence_directory": "physical-compact-001/"
+    }
   },
   "private_full_flash_backup": {
     "sha256": "598a978bbdbb1abfcd12513976613d7ec59560d9ac256f8f6677858c62d921ee",

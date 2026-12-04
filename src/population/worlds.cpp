@@ -67,7 +67,7 @@ int materialBase(unsigned material) {
 
 class Worlds final : public Scene {
   uint8_t *height_ = nullptr, *material_ = nullptr, *image_ = nullptr;
-  uint32_t angle_ = 0, frame_ = 0;
+  uint32_t angle_ = 0, route_phase_ = 0, frame_ = 0;
   int camera_x_ = 0, camera_y_ = 0;
   int camera_datum_ = 46, horizon_base_ = 56;
   unsigned preset_ = 0;
@@ -156,7 +156,10 @@ class Worlds final : public Scene {
       const int i = y * 128 + x;
       const int dx = wrappedDistance(x, 64), dy = wrappedDistance(y, 64);
       const int radius2 = dx * dx + dy * dy;
-      const bool ring_road = std::abs(radius2 - 29 * 29) < 54 || std::abs(radius2 - 51 * 51) < 80;
+      // The inner civic ring is a broad boulevard with room for the camera's
+      // collision margin; the outer ring keeps its original narrow profile.
+      const bool ring_road = std::abs(radius2 - 29 * 29) < 29 * 8 ||
+                             std::abs(radius2 - 51 * 51) < 80;
       const int bx = (x + 128 - 64) & 31, by = (y + 128 - 64) & 31;
       const bool arterial = bx < 6 || by < 6;
       const bool grand_avenue = wrappedDistance(y, 64) < 6;
@@ -191,12 +194,24 @@ class Worlds final : public Scene {
     }
   }
 
-  void project(float altitude) {
+  int cameraEye(float altitude) const {
+    if (preset_ == 2) {
+      // The city roads top out around 61 world units. Keep the default view
+      // about one-and-a-half building floors above them instead of several
+      // floors up, while retaining a useful (but bounded) altitude control.
+      return 66 + int(altitude * 18.0f + 0.5f);
+    }
+    return camera_datum_ + 10 + int(altitude * 56.0f + 0.5f);
+  }
+
+  void projectColumns(float altitude, unsigned work_begin, unsigned work_end, bool interleave) {
     const int dir_x = sine(angle_ + 16384u), dir_y = sine(angle_);
-    const int eye = camera_datum_ + 10 + int(altitude * 56.0f + 0.5f);
+    const int eye = cameraEye(altitude);
     const int horizon = horizon_base_ + sine(angle_ * 2u) / 11000;
-    std::fill(image_, image_ + kWidth * kHeight, uint8_t(0));
-    for (int x = 0; x < kWidth; ++x) {
+    for (unsigned work = work_begin; work < work_end; ++work) {
+      const int x = static_cast<int>(interleave
+        ? (work < unsigned(kWidth / 2) ? work * 2u : (work - unsigned(kWidth / 2)) * 2u + 1u)
+        : work);
       const int ray_x = (dir_x - dir_y * (x - kWidth / 2) / 190) / 128;
       const int ray_y = (dir_y + dir_x * (x - kWidth / 2) / 190) / 128;
       int sample_x = camera_x_ + ray_x * 2;
@@ -267,8 +282,59 @@ class Worlds final : public Scene {
     }
   }
 
+  void project(float altitude, ComputeExecutor* compute = nullptr) {
+    std::fill(image_, image_ + kWidth * kHeight, uint8_t(0));
+    if (!compute) {
+      projectColumns(altitude, 0, kWidth, false);
+      return;
+    }
+    struct ProjectionJob { Worlds* world; float altitude; } job{this, altitude};
+    // Each worker owns disjoint x columns and writes only those image pixels.
+    // forRows is a synchronous barrier, so camera/maps remain immutable until
+    // the complete projection is ready for display.
+    compute->forRows(kWidth, [](void* context, unsigned begin, unsigned end) {
+      auto& work = *static_cast<ProjectionJob*>(context);
+      work.world->projectColumns(work.altitude, begin, end, true);
+    }, &job);
+  }
+
+  bool blocksCamera(int x, int y, int eye) const {
+    const int wx = (x >> 8) & 127, wy = (y >> 8) & 127;
+    const unsigned index = unsigned(wy * 128 + wx);
+    const unsigned material = loadMaterial(index);
+    const int height = height_[index];
+    if (preset_ == 2) {
+      const auto solid = [](unsigned value) {
+        return value == Building || value == Spire || value == Stone || value == Verdant;
+      };
+      if (solid(material) && height >= eye - 8) return true;
+      if (material == Avenue || material == Sand) {
+        // Keep two cells from high lot walls. One cell still rendered as a
+        // giant near-field slab, while the avenues have enough width for a
+        // protected center lane.
+        for (int dy = -2; dy <= 2; ++dy) for (int dx = -2; dx <= 2; ++dx) {
+          if (!dx && !dy) continue;
+          const int nx = (wx + dx) & 127, ny = (wy + dy) & 127;
+          const unsigned ni = unsigned(ny * 128 + nx);
+          if (solid(loadMaterial(ni)) && height_[ni] >= eye - 8) return true;
+        }
+      }
+      return false;
+    }
+    if (material == Air || (preset_ == 1 && (material == River || material == WetBank))) return false;
+    return height >= eye - 8;
+  }
+
+  void turnToward(uint32_t target_angle) {
+    int delta = int((target_angle - angle_) & 65535u);
+    if (delta > 32767) delta -= 65536;
+    const int turn = std::max(-512, std::min(512, delta));
+    angle_ += uint32_t(turn);
+  }
+
  public:
   const SceneInfo& info() const override { return kInfo[WorldsIndex]; }
+  bool supportsParallelUpdate() const override { return true; }
 
   bool init(Arena& arena, uint32_t seed, unsigned preset) override {
     height_ = arena.array<uint8_t>(16384);
@@ -284,16 +350,60 @@ class Worlds final : public Scene {
       buildRift(seed); camera_x_ = 9 * 256; camera_y_ = 64 * 256;
     } else {
       camera_datum_ = 58; horizon_base_ = 58;
-      buildCity(seed); camera_x_ = 10 * 256; camera_y_ = 64 * 256;
+      buildCity(seed);
+      // Circle the civic core on the new inner boulevard, looking along the
+      // tangent so that camera motion and perspective remain in agreement.
+      route_phase_ = 0;
+      angle_ = 16384u;
+      camera_x_ = (64 + 29) * 256;
+      camera_y_ = 64 * 256;
     }
     project(0.5f); return true;
   }
 
   void update(const FrameContext& f) override {
-    angle_ += uint32_t(int((unit(f.params.x) - 0.5f) * 420.0f) + 11);
-    camera_x_ = (camera_x_ + sine(angle_ + 16384u) / 1000) & 32767;
-    camera_y_ = (camera_y_ + sine(angle_) / 1000) & 32767;
-    ++frame_; project(unit(f.params.y));
+    const float altitude = unit(f.params.y);
+    if (preset_ == 2) {
+      // X controls orbit pace (16..32 phase units per frame, never zero).
+      // Phase, camera position and tangent yaw advance together. The widened
+      // ring and collision test keep the route away from tower lots and the
+      // central spire without waypoint state or extra scene memory.
+      const unsigned route_step = 16u + unsigned(unit(f.params.x) * 16.0f + 0.5f);
+      const uint32_t next_phase = route_phase_ + route_step;
+      constexpr int orbit_radius = 29 * 256;
+      const int next_x = (64 * 256 + sine(next_phase + 16384u) * orbit_radius / 32768) & 32767;
+      const int next_y = (64 * 256 + sine(next_phase) * orbit_radius / 32768) & 32767;
+      if (!blocksCamera(next_x, next_y, cameraEye(altitude))) {
+        route_phase_ = next_phase;
+        camera_x_ = next_x;
+        camera_y_ = next_y;
+        angle_ = route_phase_ + 16384u;
+      }
+    } else {
+      angle_ += uint32_t(int((unit(f.params.x) - 0.5f) * 420.0f) + 11);
+      const int dx = sine(angle_ + 16384u) / 1000;
+      const int dy = sine(angle_) / 1000;
+      const int next_x = (camera_x_ + dx) & 32767;
+      const int next_y = (camera_y_ + dy) & 32767;
+      const int eye = cameraEye(altitude);
+      if (!blocksCamera(next_x, next_y, eye)) {
+        camera_x_ = next_x; camera_y_ = next_y;
+      } else {
+        // Slide around the obstacle and turn the view with the actual movement.
+        // Otherwise the camera can travel sideways while still staring into a
+        // facade, which makes the scene feel like it has no coherent path.
+        const bool x_clear = !blocksCamera(next_x, camera_y_, eye);
+        const bool y_clear = !blocksCamera(camera_x_, next_y, eye);
+        if (x_clear && (!y_clear || std::abs(dx) >= std::abs(dy))) {
+          camera_x_ = next_x;
+          turnToward(dx >= 0 ? 0u : 32768u);
+        } else if (y_clear) {
+          camera_y_ = next_y;
+          turnToward(dy >= 0 ? 16384u : 49152u);
+        }
+      }
+    }
+    ++frame_; project(altitude, f.compute);
   }
 
   void renderSpan(int x, int y, int count, uint16_t* dst, const RenderContext& r) const override {

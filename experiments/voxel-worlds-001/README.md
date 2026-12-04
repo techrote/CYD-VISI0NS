@@ -37,10 +37,11 @@ palette 2
 params 0.5 0.5
 ```
 
-`preset 0..2` selects the world. Parameter X changes steering; parameter Y
-changes altitude. The gallery uses palette 2 for Cloudsea, 1 for the Rift and
-0 for Lumenopolis. `next` and `previous` navigate scenes; board touch navigation
-uses the Foundation touch UI.
+`preset 0..2` selects the world. Parameter X changes steering in Cloudsea and
+the Rift, and orbit pace in Lumenopolis; parameter Y changes camera altitude in
+all three. The gallery uses palette 2 for Cloudsea, 1 for the Rift and 0 for
+Lumenopolis. `next` and `previous` navigate scenes; board touch navigation uses
+the Foundation touch UI.
 
 The native renderer can make exact-size previews from the repository root:
 
@@ -100,6 +101,29 @@ Cloudsea's moving cloud veil is generated only over unoccluded sky in a bounded
 adds no memory. Its actual frame cost still needs target timing; the upper bound
 is 69,120 table lookups per Cloudsea frame before island occlusion.
 
+### Lumenopolis camera and collision
+
+The city camera now runs at street height: at the default altitude parameter
+`Y=0.5`, its eye is 75 world units above the map, compared with road surfaces
+at 58–61. The altitude control changes that eye height over a bounded 18-unit
+range. Lumenopolis follows a widened, eight-cell inner civic ring road around
+the central spire. Its view points along the orbit tangent, keeping movement
+and perspective aligned. Parameter X changes the orbit pace between 16 and 32
+phase units per frame; it never stops at the default midpoint. The camera still
+uses the height-aware collision check and two-cell clearance as a safety guard.
+Cloudsea and The Amber Rift retain their free-flight camera.
+
+The O2 native candidate rendered 4,000 city frames with serial and dual-core
+projection. Both produced frame hash `b5404fe09ab168b8` and state hash
+`4ae1ea95407dcd5f`. At 126 frames, Cloudsea and The Amber Rift also matched
+between serial and dual-core projection. This checks deterministic software
+output; it does not replace the pending CYD camera audition or timing run.
+
+The following frame is a 320×240 native host render from the 4,000-frame city
+run. It is software output, not a photograph or LCD GRAM readback.
+
+![Lumenopolis after the street-height camera has followed the city route for 4,000 frames](previews/lumenopolis-street-camera-4000.png)
+
 The compact host frame hashes for seed `0x574f524c`, 45 scene updates, and the
 gallery palettes (2, 1, 0) are `b6d8c0bd5f34813e`, `b3b8f0e652cb5d1b`, and
 `c414961091d317b8`, matching the earlier 125,952-byte renderer exactly. New
@@ -117,11 +141,29 @@ cmake -S . -B build-voxel-worlds -G "Visual Studio 17 2022" -A x64 -DVISIONS_BUI
 cmake --build build-voxel-worlds --config Release --target visions
 ```
 
-The current target build is O2, classic ESP32 at the Foundation defaults of
-240 MHz CPU and 40 MHz LCD SPI. Native rendering and the target compile confirm
-the code is buildable. They do not qualify the physical frame rate, SRAM block
-availability, animation quality on the ILI9341, or endurance. No FPS claim is
-made for these worlds yet.
+The target build is O2, classic ESP32 at the Foundation defaults of 240 MHz CPU
+and 40 MHz LCD SPI. The compact scene was installed and booted on the mission
+CYD (MAC `b8:bb:11:82:b2:24`) with the full 101,376-byte Arena and no allocation
+failure. Physical startup reported 134,348 bytes free heap, 128,868-byte heap
+minimum, and an 86,004-byte largest free block; each display strip used 10,240
+bytes. These values apply to compact candidate 001, before the current camera
+change.
+
+The 96-frame, uncapped physical baseline for candidate 001 was stable (zero
+telemetry drops):
+
+| World | Median FPS | Median frame interval | P95 frame interval | Median simulation | Median raster | Median present |
+|---|---:|---:|---:|---:|---:|---:|
+| Cloudsea Archipelago | 17.24 | 57.988 ms | 58.050 ms | 17.413 ms | 25.111 ms | 38.745 ms |
+| The Amber Rift | 14.71 | 68.001 ms | 68.099 ms | 32.128 ms | 8.936 ms | 34.237 ms |
+| Lumenopolis | 18.18 | 54.995 ms | 55.342 ms | 19.135 ms | 8.773 ms | 34.191 ms |
+
+The table separates full displayed-frame cadence from software projection and
+raster time; LCD transfer/presentation is a substantial part of each interval.
+Candidate 001 did not meet 24 FPS. Candidate 002 adds dual-core projection and
+the revised city camera and still needs a matched physical timing and visual
+qualification run. Raw JSON samples and serial receipts are retained in
+[`evidence/physical-compact-001/`](evidence/physical-compact-001/).
 
 The existing 39-preset population qualification receipt predates this scene;
 the new voxel worlds have not been included in that historical test cohort.
