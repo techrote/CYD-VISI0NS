@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "mission": "VOXEL-WORLDS-001",
+  "candidate": "CITY-CAMERA-RING-002",
+  "source_commit": "8230fe14ee64f8f71447dedc64145faad7d25c5c",
+  "source_tree_clean": true,
+  "target_build": {
+    "result": "SUCCESS",
+    "platformio_environment": "cyd",
+    "optimization": "O2",
+    "cpu_mhz": 240,
+    "lcd_spi_hz": 40000000,
+    "toolchain": "Espressif Xtensa GCC 8.4.0, ESP32 Arduino core 2.0.17",
+    "static_ram_bytes": 40732,
+    "static_ram_total_bytes": 327680,
+    "program_flash_bytes": 533077,
+    "program_flash_limit_bytes": 3145728
+  },
+  "application_image": {
+    "path": "firmware-o2.bin",
+    "sha256": "184d3d0df8cea22dd19cb9135c4e08f82d56868e78b4d87d8b7dcd0118ffaf38",
+    "size_bytes": 533440,
+    "flash_offset": "0x10000",
+    "write_scope": "application only; bootloader and partition table retained"
+  },
+  "independent_rebuild": {
+    "evidence": "firmware-reproducibility.json",
+    "pass": true,
+    "exact_file_matches": 5
+  },
+  "scene_memory": {
+    "arena_bytes": 101376,
+    "arena_limit_bytes": 147456,
+    "no_psram_required": true,
+    "physical_allocator_retest": "PENDING"
+  },
+  "city_camera": {
+    "route": "inner civic ring road, tangent-facing orbit",
+    "center_map_cells": [64, 64],
+    "radius_map_cells": 29,
+    "ring_road_radial_half_width_approx_cells": 5,
+    "default_phase_step_units_per_frame": 24,
+    "phase_step_range_units_per_frame": [16, 32],
+    "default_eye_height_world_units": 75,
+    "eye_height_range_world_units": [66, 84],
+    "camera_collision": "height-aware with two-cell city clearance guard"
+  },
+  "native_host_evidence": {
+    "evidence": "software-only; LCD transfer not run",
+    "route_samples": 4000,
+    "unique_frame_hashes": 4000,
+    "longest_consecutive_identical_frame_run": 1,
+    "serial_dual_core_exact_match": true,
+    "frame_hash_4000": "acac57e91169d95d",
+    "state_hash_4000": "14d6f1db02f5a0ca",
+    "parameter_x_0_frame_hash_4000": "9803b6eab156146b",
+    "parameter_x_1_frame_hash_4000": "6d26d3a80a46e18f",
+    "lcd_readback": "NOT-RUN"
+  },
+  "physical_qualification": {
+    "status": "PENDING",
+    "expected_mac": "b8:bb:11:82:b2:24",
+    "com_port": "COM28",
+    "owner_visual_acceptance": "PENDING",
+    "existing_candidate_001_remains_installed_until_verified_application-only-flash": true
+  },
+  "disposition": "DRAFT/HOLD"
+}
