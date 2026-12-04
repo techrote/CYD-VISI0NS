@@ -18,7 +18,9 @@ const SceneInfo kInfo[SceneCount] = {
   {"reticulum", "RETICULUM", "Particle chemotaxis", "Sensing and depositing agents form evolving transport meshes in their own trail field", "Sensor reach", "Trail memory", {"Living mesh", "Foraging veins", "Nomad colonies"}, 53088, 0x52455449u},
   {"fluid", "FLUID", "Pressure-projected flow", "Staggered fluid velocities advect dye through a periodic pressure-projected domain", "Drive", "Dye life", {"Thermal plumes", "Counter-rotors", "Shear tapestry"}, 79872, 0x464c5549u},
   {"voxelworld", "VOXEL WORLDS", "Voxel landscapes", "Three traversable worlds projected to native 320 by 240 indexed pixels", "Flight", "Altitude", {"Cloudsea archipelago", "The Amber Rift", "Lumenopolis"}, 101376, 0x574f524cu},
-  {"tidelock", "TIDELOCK", "Voxel landscapes", "Low-camera canyon worlds with a tangent-following river route", "Travel speed", "Eye height", {"Tidelock Chasm", "Obsidian Fault", "Amber Reach"}, 101376, 0x54494445u}
+  {"tidelock", "TIDELOCK", "Voxel landscapes", "Low-camera canyon worlds with a tangent-following river route", "Travel speed", "Eye height", {"Tidelock Chasm", "Obsidian Fault", "Amber Reach"}, 101376, 0x54494445u},
+  {"renaissance", "RENAISSANCE", "Voxel landscapes", "Native procedural crystal, basalt and organic landscapes", "Travel speed", "Eye height", {"Crystal Floodlands", "Basalt Cathedral", "Mycelial Expanse"}, 101376, 0x52454e41u},
+  {"expedition", "EXPEDITION", "Voxel landscapes", "Continuous native canyon, city and dune routes", "Travel speed", "Eye height", {"Cloudfall Gorge", "Obsidian Metropolis", "Spectral Dunes"}, 101376, 0x45585045u}
 };
 } // namespace population
 const SceneInfo* populationSceneInfo(size_t& count) { count = population::SceneCount; return population::kInfo; }
@@ -32,7 +34,8 @@ Scene* createPopulationScene(size_t index) {
     case OrganismIndex: return makeOrganism(); case FeedbackIndex: return makeFeedback();
     case VoxelIndex: return makeVoxel(); case ReticulumIndex: return makeReticulum();
     case FluidIndex: return makeFluid(); case WorldsIndex: return makeWorlds();
-    case TidelockIndex: return makeTidelock(); default: return nullptr;
+    case TidelockIndex: return makeTidelock();
+    case RenaissanceIndex: return makeRenaissance(); case ExpeditionIndex: return makeExpedition(); default: return nullptr;
   }
 }
 } // namespace visions

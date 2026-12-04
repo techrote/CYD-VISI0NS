@@ -1,5 +1,6 @@
 #include "visions/population/common.h"
 #include <array>
+#include "visions/population/voxel_projection.h"
 
 namespace visions { namespace population {
 namespace {
@@ -186,11 +187,12 @@ class Tidelock final : public Scene {
         sample_x += ray_x;
         sample_y += ray_y;
         const unsigned map_index = unsigned(wy * int(kMapSide) + wx);
+        const int height = height_[map_index];
+        const int numerator = (eye - height) * kFocal;
+        if (!voxelVisible(numerator, int(z), ceiling - horizon)) continue;
         const unsigned material = loadMaterial(map_index);
         if (material == Air) continue;
-        const int height = height_[map_index];
-        const int top = std::max(0, horizon + divideByDepth((eye - height) * kFocal, z));
-        if (top >= ceiling) continue;
+        const int top = std::max(0, horizon + divideByDepth(numerator, z));
 
         const int fog_mix = std::min(224, std::max(0, int(z) - 32) * 2);
         const int fog_target = preset_ == 1 ? 45 : preset_ == 2 ? 69 : 49;
@@ -202,21 +204,30 @@ class Tidelock final : public Scene {
           : 0;
         const int base = materialBase(material, preset_);
 
-        for (int y = ceiling - 1; y >= top; --y) {
-          const int elevation = eye - (y - horizon) * int(z) / kFocal;
-          int body = base + light + ripple;
-          if (material == Strata || material == Basalt) {
+        int body = base + light + ripple;
+        if (material == Crystal && ((wx * 7 + wy * 3 + int(frame_ >> 3)) & 7) < 2)
+          body += 24;
+        const int plain = voxelFog(body, fog_target, fog_mix);
+        const auto put = [&](int y, int color) {
+          image_[y * kWidth + x] = uint8_t(std::max(1, std::min(255, color + (y == top ? 13 : 0))));
+        };
+        if (material == Strata || material == Basalt) {
+          const int dark = voxelFog(body - (material == Basalt ? 12 : 19), fog_target, fog_mix);
+          const int bright = voxelFog(body + 9, fog_target, fog_mix);
+          for (int y = ceiling - 1; y >= top; --y) {
+            const int elevation = eye - (y - horizon) * int(z) / kFocal;
             const int band = (elevation + wx * 3 + wy * 2) & 31;
-            if (band < 3) body -= material == Basalt ? 12 : 19;
-            else if (band >= 14 && band < 17) body += 9;
-          } else if (material == Crystal && ((wx * 7 + wy * 3 + int(frame_ >> 3)) & 7) < 2) {
-            body += 24;
-          } else if (material == Sand && ((elevation + wx + wy) & 15) < 2) {
-            body -= 7;
+            put(y, band < 3 ? dark : (band >= 14 && band < 17 ? bright : plain));
           }
-          if (fog_mix) body += (fog_target - body) * fog_mix / 256;
-          if (y == top) body += 13;
-          image_[y * kWidth + x] = uint8_t(std::max(1, std::min(255, body)));
+        } else if (material == Sand) {
+          const int dark = voxelFog(body - 7, fog_target, fog_mix);
+          for (int y = ceiling - 1; y >= top; --y) {
+            const int elevation = eye - (y - horizon) * int(z) / kFocal;
+            put(y, ((elevation + wx + wy) & 15) < 2 ? dark : plain);
+          }
+        } else {
+          for (int y = ceiling - 1; y > top; --y) put(y, plain);
+          put(top, plain);
         }
         ceiling = top;
       }

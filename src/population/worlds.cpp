@@ -1,5 +1,6 @@
 #include "visions/population/common.h"
 #include <array>
+#include "visions/population/voxel_projection.h"
 
 namespace visions { namespace population {
 namespace {
@@ -13,7 +14,8 @@ constexpr std::array<uint16_t, 169> makeDepthReciprocals() {
 constexpr auto kDepthReciprocal = makeDepthReciprocals();
 
 // Projection calls this only for depth 2..168 and a bounded height difference
-// (|numerator| < 8,000); the reciprocal product therefore fits in uint32_t.
+// (|numerator| <= 25,500, including expedition projection); the reciprocal
+// product therefore fits in uint32_t.
 int divideByDepth(int numerator, unsigned depth) {
   const bool negative = numerator < 0;
   const unsigned magnitude = unsigned(negative ? -numerator : numerator);
@@ -106,6 +108,8 @@ class Worlds final : public Scene {
   int camera_datum_ = 46, horizon_base_ = 56;
   int camera_eye_ = 0;
   unsigned preset_ = 0;
+  const unsigned family_;
+
 
   void storeMaterial(unsigned index, unsigned material) {
     uint8_t& packed = material_[index >> 1];
@@ -228,7 +232,119 @@ class Worlds final : public Scene {
     }
   }
 
+  // The new worlds share a periodic, continuously traversable corridor.
+  // Two canyon profiles descend over 96 cells and recover over the final 32.
+  // Coordinates wrap exactly; terrain and eye datum interpolate over the seam.
+  int expeditionFloorCell(unsigned x) const {
+    x &= 127u;
+    if (preset_ == 4 || preset_ == 6)
+      return x <= 96 ? 78 - int(x * 44u / 96u) : 34 + int((x - 96u) * 44u / 32u);
+    return preset_ == 8 ? 36 : 48;
+  }
+
+  int expeditionEye(int x_q8, float altitude) const {
+    const unsigned x = unsigned(x_q8) & 32767u;
+    const unsigned f = x & 255u;
+    return (expeditionFloorCell(x >> 8) * int(256u - f) +
+            expeditionFloorCell((x >> 8) + 1u) * int(f)) / 256
+            + 18 + int(unit(altitude) * 24.0f + 0.5f);
+  }
+
+  void buildRenaissance(uint32_t seed) {
+    for (int y = 0; y < 128; ++y) for (int x = 0; x < 128; ++x) {
+      const unsigned i = unsigned(y * 128 + x);
+      const int center = riftCenterCell(seed, unsigned(x));
+      const int d = wrappedDistance(y, center);
+      const int floor = expeditionFloorCell(unsigned(x));
+      const int a = int(worldNoise(seed, x, y, 32));
+      const int b = int(worldNoise(seed ^ 0x51ed270bu, x, y, 8));
+      const int c = int(worldNoise(seed ^ 0x9e3779b9u, x, y, 4));
+      const int taper = std::min(20, std::max(0, d - 5));
+      const uint32_t key = mix(seed ^ unsigned(x / 8) * 0x9e3779b9u ^ unsigned(y / 8) * 0x85ebca6bu);
+      int h = floor, m = Sand;
+      switch (preset_) {
+        case 3: { // Crystal Floodlands: drowned shelf, faceted crystalline islands.
+          const int ridge = 255 - std::abs(a * 2 - 255);
+          h = floor + taper * (1 + ridge / 100) + (b / 20);
+          m = d < 9 ? River : ((h - floor) > 36 ? Stone : WetBank);
+          if (d > 9 && ridge > 160 && (x & 7) >= 2 && (x & 7) <= 4 &&
+              (y & 7) >= 2 && (y & 7) <= 4) { h += 42 + c / 3; m = Crystal; }
+          if (d < 9) h = floor + b / 96;
+          break;
+        }
+        case 4: { // Basalt Cathedral: stepped nave walls and organ-pipe pillars.
+          const int column = std::min(x & 7, 8 - (x & 7));
+          h = floor + taper * 4 + b / 12;
+          h = (h / 8) * 8;
+          m = Stone;
+          if (d > 9 && d < 36 && column >= 2 && (y & 7) >= 2 && (y & 7) <= 5) {
+            h += 35 + int(key & 31u); m = Spire;
+          }
+          if (d < 9) { h = floor + b / 128; m = Avenue; }
+          break;
+        }
+        case 5: { // Mycelial Expanse: rounded lobes and luminous root networks.
+          const int ridge = 255 - std::abs(b * 2 - 255);
+          h = floor + taper * 2 + (a * ridge) / 700;
+          m = ridge > 220 ? Crystal : (b > 125 ? Verdant : Stone);
+          if (d > 10 && (x & 7) >= 2 && (x & 7) <= 5 &&
+              (y & 7) >= 2 && (y & 7) <= 5 && (key & 7u) < 3u) {
+            h += 32 + c / 5; m = Verdant;
+          }
+          break;
+        }
+        case 6: { // Cloudfall Gorge: long downhill river and stratified walls.
+          const int wall = std::min(8, std::max(0, d - 7) / 3);
+          h = floor + wall * 14 + a / 16 + b / 24;
+          m = (wall & 1) ? Sand : Stone;
+          if (d < 6) { h = floor + b / 128; m = River; }
+          else if (d < 9) { h = floor + 4 + b / 64; m = WetBank; }
+          else if (wall > 4 && c > 215) m = Crystal;
+          break;
+        }
+        case 7: { // Obsidian Metropolis: gridded lots around a protected boulevard.
+          const int lx = x & 15, ly = y & 15;
+          h = floor + 3; m = Avenue;
+          if (d > 7 && lx >= 3 && lx <= 12 && ly >= 3 && ly <= 12) {
+            h += 28 + int((key >> 8) & 95u);
+            if (lx >= 5 && lx <= 10 && ly >= 5 && ly <= 10) h += 22;
+            m = (key & 7u) == 0 ? Spire : Building;
+          }
+          break;
+        }
+        default: { // Spectral Dunes: coherent dune crests and mineral ridges.
+          const int phase = int(sine(unsigned(y * 1024 + x * 512 + a * 48)));
+          h = floor + taper * 2 + (phase + 32768) / 1600 + b / 32;
+          m = phase > 21000 ? Crystal : (phase > -5000 ? Sand : Stone);
+          break;
+        }
+      }
+      // Reserve a four-cell clear corridor on either side of the centerline.
+      // This overrides any procedural protrusion before the map is published.
+      if (d <= 4) {
+        h = floor + b / 128;
+        m = (preset_ == 3 || preset_ == 6) ? River :
+            (preset_ == 4 || preset_ == 7) ? Avenue : Sand;
+      }
+      height_[i] = uint8_t(clamp8(h));
+      storeMaterial(i, unsigned(m));
+    }
+  }
+
+  void updateRenaissance(float altitude, float travel) {
+    const int speed = 9 + int(unit(travel) * 12.0f + 0.5f);
+    const int next_x = (camera_x_ + speed) & 32767;
+    const int next_y = riftCenterQ8(route_phase_, next_x);
+    const int eye = expeditionEye(next_x, altitude);
+    if (!blocksCamera(next_x, next_y, eye)) {
+      camera_x_ = next_x; camera_y_ = next_y;
+      camera_eye_ = eye;
+      turnToward(riftTangent(route_phase_, camera_x_));
+    }
+  }
+
   int cameraEye(float altitude) const {
+    if (preset_ >= 3) return camera_eye_;
     if (preset_ == 2) {
       // The city roads top out around 61 world units. Keep the default view
       // about one-and-a-half building floors above them instead of several
@@ -249,6 +365,10 @@ class Worlds final : public Scene {
     const int dir_x = sine(angle_ + 16384u), dir_y = sine(angle_);
     const int eye = cameraEye(altitude);
     const int horizon = horizon_base_ + sine(angle_ * 2u) / 11000;
+    const int focal = preset_ >= 3 ? 100 : 40;
+    const int fog_target = preset_ >= 3 ? (preset_ == 4 || preset_ == 7 ? 28 : 54)
+                         : preset_ == 0 ? 40 : preset_ == 1 ? 48 : 34;
+    const int sun_shift = preset_ >= 3 ? sine(frame_ * 17u) / 4096 : 0;
     for (unsigned work = work_begin; work < work_end; ++work) {
       const int x = static_cast<int>(interleave
         ? (work < unsigned(kWidth / 2) ? work * 2u : (work - unsigned(kWidth / 2)) * 2u + 1u)
@@ -264,17 +384,17 @@ class Worlds final : public Scene {
         sample_x += ray_x;
         sample_y += ray_y;
         const int map_i = wy * 128 + wx;
+        const int h = height_[map_i];
+        const int numerator = (eye - h) * focal;
+        if (!voxelVisible(numerator, z, ceiling - horizon)) continue;
         const unsigned material = loadMaterial(unsigned(map_i));
         if (material == Air) continue;
-        const int h = height_[map_i];
-        const int top = std::max(0, horizon + divideByDepth((eye - h) * 40, unsigned(z)));
-        if (top >= ceiling) continue;
+        const int top = std::max(0, horizon + divideByDepth(numerator, unsigned(z)));
         const int fog_mix = std::min(224, std::max(0, z - 52) * 3);
-        const int fog_target = preset_ == 0 ? 40 : preset_ == 1 ? 48 : 34;
         const int base = materialBase(material);
         const int light_dx = h - height_[wy * 128 + ((wx + 1) & 127)];
         const int light_dy = h - height_[((wy + 1) & 127) * 128 + wx];
-        const int light = std::max(0, std::min(38, 15 + light_dx * 2 - light_dy * 2));
+        const int light = std::max(0, std::min(38, 15 + light_dx * 2 - light_dy * 2 + sun_shift));
         const int river_ripple = material == River
           ? sine(uint32_t(wx * 3100 + wy * 870) + (frame_ >> 2) * 29u) / 5000 : 0;
         const int window_col = material == Building ? (wx * 5 + wy * 11) & 7 : 0;
@@ -282,8 +402,9 @@ class Worlds final : public Scene {
           ((mix(uint32_t(wx * 79 + wy * 131)) >> 5) & 3u) != 0u;
         const int main_avenue_offset = preset_ == 2 && material == Avenue
           ? wrappedDistance(wy, 64) : 99;
-        const bool needs_elevation = material == Building || material == Spire ||
-          (preset_ == 1 && (material == Sand || material == Stone || material == WetBank));
+        const bool strata = (preset_ == 1 || preset_ >= 3) &&
+                            (material == Sand || material == Stone || material == WetBank);
+        const bool needs_elevation = material == Building || material == Spire || strata;
         if (!needs_elevation) {
           int body = base + light;
           if (material == River) body += river_ripple;
@@ -296,27 +417,42 @@ class Worlds final : public Scene {
           }
           body = std::max(1, std::min(255, body));
           edge = std::max(1, std::min(255, edge + 14));
-          for (int y = ceiling - 1; y >= top; --y)
-            image_[y * kWidth + x] = uint8_t(y == top ? edge : body);
+          for (int y = ceiling - 1; y > top; --y)
+            image_[y * kWidth + x] = uint8_t(body);
+          image_[top * kWidth + x] = uint8_t(edge);
           ceiling = top;
           continue;
         }
-        for (int y = ceiling - 1; y >= top; --y) {
-          const int elevation = eye - (y - horizon) * z / 40;
-          int color = base + light;
-          if ((material == Sand || material == Stone || material == WetBank) && preset_ == 1) {
-            if (((elevation + wx * 3 + wy) & 15) < 2) color -= 20;
-            if ((elevation & 31) < 2) color += 10;
-            if (material == WetBank) color -= 7;
-          } else if (material == Building) {
-            const int window_row = (elevation + int((wx * 7 + wy * 3) & 3)) & 7;
-            if (window_row < 2 && window_col < 5 && elevation < h - 9 &&
-                windows_lit)
-              color = 219 + int((wx + wy) & 7);
-          } else if (material == Spire && ((elevation + wx + wy) & 7) < 2) color += 22;
-          if (fog_mix) color += (fog_target - color) * fog_mix / 256;
-          if (y == top) color += 14;
-          image_[y * kWidth + x] = uint8_t(std::max(1, std::min(255, color)));
+        // Fog is a function of the small discrete material-shade set, not y.
+        // Retain the original signed rounding, and add the silhouette edge
+        // after fog, exactly as in the reference path.
+        const int flat = base + light - (strata && material == WetBank ? 7 : 0);
+        const int plain = voxelFog(flat, fog_target, fog_mix);
+        if (strata) {
+          const int dark = voxelFog(flat - 20, fog_target, fog_mix);
+          const int bright = voxelFog(flat + 10, fog_target, fog_mix);
+          const int both = voxelFog(flat - 10, fog_target, fog_mix);
+          for (int y = ceiling - 1; y >= top; --y) {
+            const int delta = (y - horizon) * z;
+            const int elevation = eye - (preset_ >= 3 ? delta / 100 : delta / 40);
+            const bool a = ((elevation + wx * 3 + wy) & 15) < 2;
+            const bool b = (elevation & 31) < 2;
+            const int color = a ? (b ? both : dark) : (b ? bright : plain);
+            image_[y * kWidth + x] = uint8_t(std::max(1, std::min(255, color + (y == top ? 14 : 0))));
+          }
+        } else {
+          const int accent = voxelFog(material == Building ? 219 + int((wx + wy) & 7) : flat + 22,
+                                      fog_target, fog_mix);
+          const bool has_windows = material == Building && window_col < 5 && windows_lit;
+          for (int y = ceiling - 1; y >= top; --y) {
+            const int delta = (y - horizon) * z;
+            const int elevation = eye - (preset_ >= 3 ? delta / 100 : delta / 40);
+            const bool mark = material == Building
+              ? has_windows && ((elevation + int((wx * 7 + wy * 3) & 3)) & 7) < 2 && elevation < h - 9
+              : ((elevation + wx + wy) & 7) < 2;
+            const int color = mark ? accent : plain;
+            image_[y * kWidth + x] = uint8_t(std::max(1, std::min(255, color + (y == top ? 14 : 0))));
+          }
         }
         ceiling = top;
       }
@@ -449,7 +585,10 @@ class Worlds final : public Scene {
   }
 
  public:
-  const SceneInfo& info() const override { return kInfo[WorldsIndex]; }
+  explicit Worlds(unsigned family = 0) : family_(family) {}
+  const SceneInfo& info() const override {
+    return kInfo[family_ == 1 ? RenaissanceIndex : family_ == 2 ? ExpeditionIndex : WorldsIndex];
+  }
   bool supportsParallelUpdate() const override { return true; }
 
   bool init(Arena& arena, uint32_t seed, unsigned preset) override {
@@ -457,8 +596,16 @@ class Worlds final : public Scene {
     material_ = arena.array<uint8_t>(8192);
     image_ = arena.array<uint8_t>(kWidth * kHeight);
     if (!height_ || !material_ || !image_) return false;
-    preset_ = preset % 3; angle_ = 0; frame_ = 0;
-    if (preset_ == 0) {
+    preset_ = preset % 3 + family_ * 3; angle_ = 0; frame_ = 0;
+    if (preset_ >= 3) {
+      route_phase_ = seed ? seed : info().default_seed;
+      horizon_base_ = 67;
+      buildRenaissance(route_phase_);
+      camera_x_ = 9 * 256;
+      camera_y_ = riftCenterQ8(route_phase_, camera_x_);
+      angle_ = riftTangent(route_phase_, camera_x_);
+      camera_eye_ = expeditionEye(camera_x_, 0.5f);
+    } else if (preset_ == 0) {
       camera_datum_ = 92; horizon_base_ = 52; angle_ = 3650;
       camera_eye_ = camera_datum_ + 10 + int(0.5f * 56.0f + 0.5f);
       buildCloudsea(seed); camera_x_ = 28 * 256; camera_y_ = 32 * 256;
@@ -485,7 +632,9 @@ class Worlds final : public Scene {
 
   void update(const FrameContext& f) override {
     const float altitude = unit(f.params.y);
-    if (preset_ == 2) {
+    if (preset_ >= 3) {
+      updateRenaissance(altitude, unit(f.params.x));
+    } else if (preset_ == 2) {
       // X controls orbit pace (16..32 phase units per frame, never zero).
       // Phase, camera position and tangent yaw advance together. The widened
       // ring and collision test keep the route away from tower lots and the
@@ -555,11 +704,13 @@ class Worlds final : public Scene {
     h = hashBytes(image_, kWidth * kHeight, h);
     h = hashWord(h, angle_); h = hashWord(h, uint32_t(camera_x_));
     h = hashWord(h, uint32_t(camera_y_));
-    if (preset_ == 0) h = hashWord(h, uint32_t(camera_eye_));
+    if (preset_ == 0 || preset_ >= 3) h = hashWord(h, uint32_t(camera_eye_));
     return hashWord(h, frame_);
   }
 };
 }
 
 Scene* makeWorlds() { return new(std::nothrow) Worlds; }
+Scene* makeRenaissance() { return new(std::nothrow) Worlds(1); }
+Scene* makeExpedition() { return new(std::nothrow) Worlds(2); }
 }} // namespace visions::population
