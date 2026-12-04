@@ -236,6 +236,12 @@ class Worlds final : public Scene {
       return 66 + int(altitude * 18.0f + 0.5f);
     }
     if (preset_ == 0 && camera_eye_ > 0) return camera_eye_;
+    if (preset_ == 1) {
+      // Keep the eye above the River height range (46..58) at Y=0 while
+      // retaining an overall low canyon camera. The old 56..112 range could
+      // place the eye below the animated water surface and fill the view.
+      return 64 + int(altitude * 48.0f + 0.5f);
+    }
     return camera_datum_ + 10 + int(altitude * 56.0f + 0.5f);
   }
 
