@@ -66,11 +66,21 @@ int materialBase(unsigned material) {
 }
 
 class Worlds final : public Scene {
-  uint8_t *height_ = nullptr, *material_ = nullptr, *light_ = nullptr, *image_ = nullptr;
+  uint8_t *height_ = nullptr, *material_ = nullptr, *image_ = nullptr;
   uint32_t angle_ = 0, frame_ = 0;
   int camera_x_ = 0, camera_y_ = 0;
   int camera_datum_ = 46, horizon_base_ = 56;
   unsigned preset_ = 0;
+
+  void storeMaterial(unsigned index, unsigned material) {
+    uint8_t& packed = material_[index >> 1];
+    if (index & 1u) packed = uint8_t((packed & 0x0fu) | ((material & 0x0fu) << 4));
+    else packed = uint8_t((packed & 0xf0u) | (material & 0x0fu));
+  }
+
+  unsigned loadMaterial(unsigned index) const {
+    return (material_[index >> 1] >> ((index & 1u) * 4u)) & 0x0fu;
+  }
 
   void buildCloudsea(uint32_t seed) {
     for (int y = 0; y < 128; ++y) for (int x = 0; x < 128; ++x) {
@@ -86,7 +96,7 @@ class Worlds final : public Scene {
         if (distorted < best) { best = distorted; crown = island.crown; island_id = n; }
       }
       const int i = y * 128 + x;
-      if (best > 280) { height_[i] = 0; material_[i] = Air; continue; }
+      if (best > 280) { height_[i] = 0; storeMaterial(unsigned(i), Air); continue; }
       const int coarse = int(worldNoise(seed, x, y, 32));
       const int medium = int(worldNoise(seed ^ 0x51ed270bu, x, y, 16));
       const int fine = int(worldNoise(seed ^ 0x9e3779b9u, x, y, 4));
@@ -99,10 +109,10 @@ class Worlds final : public Scene {
       const int height = clamp8(island_height + (coarse - 128) / 18 +
         (medium - 128) / 20 + (fine - 128) / 30 + (pinnacle ? 18 : 0));
       height_[i] = uint8_t(height);
-      if (best > 230) material_[i] = Sand;
-      else if (pinnacle) material_[i] = Crystal;
-      else if (tier >= 5 && height < 118) material_[i] = Verdant;
-      else material_[i] = Stone;
+      if (best > 230) storeMaterial(unsigned(i), Sand);
+      else if (pinnacle) storeMaterial(unsigned(i), Crystal);
+      else if (tier >= 5 && height < 118) storeMaterial(unsigned(i), Verdant);
+      else storeMaterial(unsigned(i), Stone);
     }
   }
 
@@ -119,23 +129,23 @@ class Worlds final : public Scene {
       int height;
       if (dist <= 1) {
         height = 46 + medium / 20;
-        material_[i] = River;
+        storeMaterial(unsigned(i), River);
       } else if (dist == 2) {
         height = 49 + medium / 25;
-        material_[i] = WetBank;
+        storeMaterial(unsigned(i), WetBank);
       } else if (dist <= 8) {
         height = 62 + medium / 30 + fine / 34;
-        material_[i] = Sand;
+        storeMaterial(unsigned(i), Sand);
       } else if (dist < width) {
         const int wall = dist - 8;
         const int terrace = std::min(5, wall / 2);
         height = 74 + terrace * 22 + medium / 24 + fine / 36;
         height = (height / 5) * 5;
-        material_[i] = (terrace & 1) ? Stone : Sand;
+        storeMaterial(unsigned(i), (terrace & 1) ? Stone : Sand);
       } else {
         height = 152 + coarse / 7 + medium / 16 + fine / 30;
         height = (height / 12) * 12;
-        material_[i] = (coarse > 196 && fine > 153) ? Crystal : Stone;
+        storeMaterial(unsigned(i), (coarse > 196 && fine > 153) ? Crystal : Stone);
       }
       height_[i] = uint8_t(clamp8(height));
     }
@@ -177,18 +187,7 @@ class Worlds final : public Scene {
       if (plaza) { h = 61 + int((key >> 6) & 1u); material = Sand; }
       if (radius2 < 4 * 4) { h = 236; material = Spire; }
       height_[i] = uint8_t(clamp8(h));
-      material_[i] = uint8_t(material);
-    }
-  }
-
-  void buildLighting() {
-    for (int y = 0; y < 128; ++y) for (int x = 0; x < 128; ++x) {
-      const int i = y * 128 + x;
-      const int h = height_[i];
-      if (!h) { light_[i] = 0; continue; }
-      const int dx = h - height_[y * 128 + ((x + 1) & 127)];
-      const int dy = h - height_[((y + 1) & 127) * 128 + x];
-      light_[i] = uint8_t(std::max(0, std::min(38, 15 + dx * 2 - dy * 2)));
+      storeMaterial(unsigned(i), material);
     }
   }
 
@@ -209,7 +208,7 @@ class Worlds final : public Scene {
         sample_x += ray_x;
         sample_y += ray_y;
         const int map_i = wy * 128 + wx;
-        const unsigned material = material_[map_i];
+        const unsigned material = loadMaterial(unsigned(map_i));
         if (material == Air) continue;
         const int h = height_[map_i];
         const int top = std::max(0, horizon + divideByDepth((eye - h) * 40, unsigned(z)));
@@ -217,7 +216,9 @@ class Worlds final : public Scene {
         const int fog_mix = std::min(224, std::max(0, z - 52) * 3);
         const int fog_target = preset_ == 0 ? 40 : preset_ == 1 ? 48 : 34;
         const int base = materialBase(material);
-        const int light = light_[map_i];
+        const int light_dx = h - height_[wy * 128 + ((wx + 1) & 127)];
+        const int light_dy = h - height_[((wy + 1) & 127) * 128 + wx];
+        const int light = std::max(0, std::min(38, 15 + light_dx * 2 - light_dy * 2));
         const int river_ripple = material == River
           ? sine(uint32_t(wx * 3100 + wy * 870) + (frame_ >> 2) * 29u) / 5000 : 0;
         const int window_col = material == Building ? (wx * 5 + wy * 11) & 7 : 0;
@@ -271,10 +272,9 @@ class Worlds final : public Scene {
 
   bool init(Arena& arena, uint32_t seed, unsigned preset) override {
     height_ = arena.array<uint8_t>(16384);
-    material_ = arena.array<uint8_t>(16384);
-    light_ = arena.array<uint8_t>(16384);
+    material_ = arena.array<uint8_t>(8192);
     image_ = arena.array<uint8_t>(kWidth * kHeight);
-    if (!height_ || !material_ || !light_ || !image_) return false;
+    if (!height_ || !material_ || !image_) return false;
     preset_ = preset % 3; angle_ = 0; frame_ = 0;
     if (preset_ == 0) {
       camera_datum_ = 92; horizon_base_ = 52; angle_ = 3650;
@@ -286,7 +286,7 @@ class Worlds final : public Scene {
       camera_datum_ = 58; horizon_base_ = 58;
       buildCity(seed); camera_x_ = 10 * 256; camera_y_ = 64 * 256;
     }
-    buildLighting(); project(0.5f); return true;
+    project(0.5f); return true;
   }
 
   void update(const FrameContext& f) override {
@@ -338,8 +338,7 @@ class Worlds final : public Scene {
 
   uint64_t stateHash() const override {
     uint64_t h = hashBytes(height_, 16384);
-    h = hashBytes(material_, 16384, h);
-    h = hashBytes(light_, 16384, h);
+    h = hashBytes(material_, 8192, h);
     h = hashBytes(image_, kWidth * kHeight, h);
     h = hashWord(h, angle_); h = hashWord(h, uint32_t(camera_x_));
     h = hashWord(h, uint32_t(camera_y_)); return hashWord(h, frame_);

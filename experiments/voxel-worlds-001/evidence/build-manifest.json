@@ -31,11 +31,34 @@
     "scene_limit_bytes": 147456,
     "logical_headroom_bytes": 21504,
     "allocation_shape": "one contiguous internal SRAM block",
-    "physical_largest_free_block": null,
-    "physical_free_heap": null
+    "physical_largest_free_block": 110580,
+    "physical_free_heap": 236700
   },
   "physical_qualification": {
-    "status": "NOT-FLASHED",
-    "observation": "COM28 was absent during the final serial enumeration; COM16 and COM27 were left untouched. No board identity probe or flash write was attempted."
+    "status": "FAILED-SRAM-ALLOCATION",
+    "board": "ESP32-2432S028R mission CYD",
+    "mac": "b8:bb:11:82:b2:24",
+    "source": "d2b68f27104161ac413e8c62236d16e61e31e669",
+    "runtime": {
+      "ready": false,
+      "failure": "Internal SRAM allocation failed",
+      "heap_free_bytes": 236700,
+      "heap_min_bytes": 231220,
+      "largest_free_block_bytes": 110580,
+      "requested_arena_bytes": 125952,
+      "strip_heap_bytes": [10240, 10240],
+      "touch_ready": true
+    },
+    "observation": "The app-only image was installed after MAC and partition-table checks. Display DMA strips were allocated, but the one-block world Arena exceeded the reported largest free block. COM16 and COM27 remained untouched."
+  },
+  "compact_candidate": {
+    "requested_bytes": 101376,
+    "saving_bytes": 24576,
+    "host_frames_match_previous": true,
+    "physical_install_status": "PENDING-REBUILD-AND-RETEST"
+  },
+  "private_full_flash_backup": {
+    "sha256": "598a978bbdbb1abfcd12513976613d7ec59560d9ac256f8f6677858c62d921ee",
+    "location": "kept outside repository; not included in this evidence package"
   }
 }

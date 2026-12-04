@@ -38,7 +38,7 @@ contains only small scalar state and pointers; large arrays live in the Arena.
 | ORGANISM | 160×120 one-bit occupancy; byte colour history; 450 four-byte walkers | 23,400 | `0x4f524741` | Coral colony; Root network; Electrode garden |
 | FEEDBACK | Two 160×120 RGB565 colour histories | 76,800 | `0x46454544` | Prism bloom; Orbit echoes; Pixel turbine |
 | VOXEL | 128×128 byte height map and 160×120 indexed projection | 35,584 | `0x564f5845` | Basalt sea; Dune planet; Neon citadel |
-| VOXEL WORLDS | Three 128×128 byte terrain/material/light maps plus native 320×240 indexed projection | 125,952 | `0x574f524c` | Cloudsea archipelago; The Amber Rift; Lumenopolis |
+| VOXEL WORLDS | 128×128 byte height map, 4-bit material map plus native 320×240 indexed projection; lighting derived from height neighbours | 101,376 | `0x574f524c` | Cloudsea archipelago; The Amber Rift; Lumenopolis |
 | RETICULUM | Two 160×120 byte trail fields; one-bit occupancy; 2,048 six-byte particle slots | 53,088 | `0x52455449` | Living mesh; Foraging veins; Nomad colonies |
 | FLUID | Six 64×48 FP32 planes; two byte dye/appearance planes with phase-shared pressure and predictor scratch | 79,872 | `0x464c5549` | Thermal plumes; Counter-rotors; Shear tapestry |
 

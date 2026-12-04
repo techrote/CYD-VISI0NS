@@ -16,7 +16,7 @@ const SceneInfo kInfo[SceneCount] = {
   {"voxel", "VOXEL", "Heightfield projection", "Front-to-back voxel-space terrain with a compact height map", "Steering", "Altitude", {"Basalt sea", "Dune planet", "Neon citadel"}, 35584, 0x564f5845u},
   {"reticulum", "RETICULUM", "Particle chemotaxis", "Sensing and depositing agents form evolving transport meshes in their own trail field", "Sensor reach", "Trail memory", {"Living mesh", "Foraging veins", "Nomad colonies"}, 53088, 0x52455449u},
   {"fluid", "FLUID", "Pressure-projected flow", "Staggered fluid velocities advect dye through a periodic pressure-projected domain", "Drive", "Dye life", {"Thermal plumes", "Counter-rotors", "Shear tapestry"}, 79872, 0x464c5549u},
-  {"voxelworld", "VOXEL WORLDS", "Voxel landscapes", "Three traversable worlds projected to native 320 by 240 indexed pixels", "Flight", "Altitude", {"Cloudsea archipelago", "The Amber Rift", "Lumenopolis"}, 125952, 0x574f524cu}
+  {"voxelworld", "VOXEL WORLDS", "Voxel landscapes", "Three traversable worlds projected to native 320 by 240 indexed pixels", "Flight", "Altitude", {"Cloudsea archipelago", "The Amber Rift", "Lumenopolis"}, 101376, 0x574f524cu}
 };
 } // namespace population
 const SceneInfo* populationSceneInfo(size_t& count) { count = population::SceneCount; return population::kInfo; }

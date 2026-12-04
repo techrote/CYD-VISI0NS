@@ -18,11 +18,12 @@ parameter interface.
 | 2 | Lumenopolis | Coherent 8×8 building lots, broad orthogonal avenues, a civic plaza, ring roads, a central spire, stable lit windows and lane marks that converge toward the city centre. |
 
 All scenes use the same classic-ESP32-friendly heightfield projection. Each
-world has a 128×128 height map, material map and lighting map; the camera
-advances front-to-back through 168 depth samples per screen ray. The map wraps
-in both directions and represents a repeating terrain tile. There are no
-overhangs or caves: steep height changes against Air cells provide the floating
-island edges.
+world has a 128×128 byte height map and a 4-bit material map; lighting is
+derived from the neighboring heights while projecting. The camera advances
+front-to-back through 168 depth samples per screen ray. The map wraps in both
+directions and represents a repeating terrain tile. There are no overhangs or
+caves: steep height changes against Air cells provide the floating island
+edges.
 
 ## Controls
 
@@ -64,18 +65,23 @@ renderer output converted losslessly to PNG. They are not LCD captures.
 
 | Allocation | Bytes |
 |---|---:|
-| Height, material and light maps (3 × 128 × 128 bytes) | 49,152 |
+| Height map (128 × 128 bytes) | 16,384 |
+| Packed material map (4 bits × 128 × 128 cells) | 8,192 |
 | Native indexed projection (320 × 240 bytes) | 76,800 |
-| **Scene Arena use** | **125,952** |
+| **Scene Arena use** | **101,376** |
 | Foundation scene Arena ceiling (144 KiB) | 147,456 |
-| Remaining budget below that ceiling | 21,504 |
+| Remaining budget below that ceiling | 46,080 |
 
-The 125,952-byte request is a single contiguous internal-SRAM Arena allocation.
-The PlatformIO static RAM report does not establish that the board can satisfy
-this block after framework, display, touch, DMA and task allocations. Largest
-free block and free internal heap must be captured on the mission CYD before
-the larger scene is accepted. Scene update/render timing, touch responsiveness
-and sustained cycling also remain physical qualification gates.
+The 101,376-byte request is a single contiguous internal-SRAM Arena allocation.
+On the first physical startup attempt, the previous 125,952-byte variant failed:
+free internal heap was 236,700 bytes, but the largest block was only 110,580 B
+after the display and DMA buffers. Packing the 10-value material enum to four
+bits per cell and deriving lighting from the same height neighbours removed
+24,576 Arena bytes without quantizing the native indexed frame. The redesigned
+request leaves 9,204 B against that observed largest block; confirm the actual
+largest block and live allocations again on hardware before accepting it.
+Scene update/render timing, touch responsiveness and sustained cycling remain
+physical qualification gates.
 
 ## Rendering refinements
 
@@ -86,18 +92,20 @@ zero for positive and negative numerators. Materials that do not need vertical
 elevation compute shade and distance fog once per visible voxel sample, then
 fill its vertical span; the detailed path remains for canyon strata, lit city
 windows and spire flecks. Avenue lane accents still apply only at the projected
-surface edge. These changes add no persistent scene state and do not alter the
-three 45-frame native RGB565 frame hashes.
+surface edge. The 4-bit material packing and derived lighting preserve the
+previous 8-bit output codes. These changes add no full-frame quantization.
 
 Cloudsea's moving cloud veil is generated only over unoccluded sky in a bounded
 108-row band. It uses two sine-table evaluations per eligible sky pixel and
 adds no memory. Its actual frame cost still needs target timing; the upper bound
 is 69,120 table lookups per Cloudsea frame before island occlusion.
 
-The final host frame hashes for seed `0x574f524c`, 45 scene updates, and the
+The compact host frame hashes for seed `0x574f524c`, 45 scene updates, and the
 gallery palettes (2, 1, 0) are `b6d8c0bd5f34813e`, `b3b8f0e652cb5d1b`, and
-`c414961091d317b8`, in preset order. The exact render commands appear above;
-physical smoothness and FPS are not inferred from these hashes.
+`c414961091d317b8`, matching the earlier 125,952-byte renderer exactly. New
+state hashes are `097c03010e0b69bb`, `c1ae521386eae24f`, and
+`f819baf20e0b1edb`. The exact render commands appear above; physical smoothness
+and FPS are not inferred from these hashes.
 
 ## Build and qualification status
 
