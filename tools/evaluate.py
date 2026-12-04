@@ -92,9 +92,9 @@ def validate_begin(begin: dict, case: dict, before: dict) -> None:
     expected = {"scene": case["scene"], "preset": case["preset"], "strip_rows": case["rows"],
                 "model": case.get("model", default_model(case["scene"])),
                 "parallel": bool(case["parallel"]), "compute": bool(case.get("compute", 0)), "transport": case.get("transport", "window"),
-                "damage": bool(case.get("damage", 0)), "palette": 0, "x": 0.5, "y": 0.5,
+                "damage": bool(case.get("damage", 0)), "x": 0.5, "y": 0.5,
                 "cap_fps": 0, "hud": False, "warmup": 30, "simulation": "one-fixed-step-per-present",
-                "seed": before["seed"], "source": before["source"]}
+                "seed": before["seed"], "source": before["source"], "palette": case.get("palette", 0)}
     for key, value in expected.items():
         if type(begin.get(key)) is not type(value) or begin.get(key) != value:
             raise ValueError(f"Benchmark did not begin with requested {key}: {begin.get(key)!r} != {value!r}")
@@ -193,6 +193,13 @@ class Link:
 def plan(name: str) -> list[dict]:
     quick = ["plasma", "gate", "ashfire", "flowfield", "morphogen", "feedback"]
     if name == "quick": return [dict(scene=s, preset=0, rows=8, parallel=0) for s in quick]
+    if name == "voxelworld":
+        # Compare serial and dual-core projection for all three worlds with
+        # each scene's gallery palette held constant across the matched pair.
+        palettes = (2, 1, 0)
+        return [dict(scene="voxelworld", preset=preset, palette=palettes[preset], rows=8,
+                     parallel=0, compute=compute)
+                for preset in range(3) for compute in (0, 1)]
     if name == "portfolio": return [dict(scene=s, preset=p, rows=8, parallel=0) for s in SCENES for p in range(3)]
     if name == "endurance":
         # Revisit every allocation/lifecycle cohort after a complete portfolio
@@ -240,7 +247,7 @@ def capture(args) -> None:
             settings=["damage 0", f'transport {case.get("transport", "window")}', f'scene {case["scene"]}', f'preset {case["preset"]}']
             if case["scene"] in ("morphogen","fluid"):
                 settings.append(f'model {case.get("model",default_model(case["scene"]))}')
-            settings.extend([f'pipeline {case["rows"]}', f'parallel {case["parallel"]}',
+            settings.extend([f'palette {case.get("palette", 0)}', f'pipeline {case["rows"]}', f'parallel {case["parallel"]}',
                              f'compute {case.get("compute", 0)}', f'damage {case.get("damage", 0)}'])
             for setting in settings:
                 status = link.configure(setting); require_status(status, args.expected_mac, source)
@@ -463,7 +470,7 @@ def main() -> None:
     cap = sub.add_parser("capture", help="Capture finite benchmarks from already installed VISI0NS firmware")
     cap.add_argument("--port", required=True); cap.add_argument("--expected-mac", required=True)
     cap.add_argument("--expected-source"); cap.add_argument("--out", type=Path, required=True)
-    cap.add_argument("--plan", choices=("quick", "portfolio", "endurance", "display", "transport", "damage", "compute", "models"), default="quick")
+    cap.add_argument("--plan", choices=("quick", "portfolio", "endurance", "display", "transport", "damage", "compute", "models", "voxelworld"), default="quick")
     cap.add_argument("--samples", type=int, choices=range(1,129), default=96, metavar="1..128")
     cap.add_argument("--timeout", type=float, default=180)
     kernels=sub.add_parser("kernels",help="Capture finite numerical gates and matched target kernel timings")
