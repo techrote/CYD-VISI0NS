@@ -71,6 +71,20 @@ def palette_for(scene: str, preset: int = 0) -> int:
         return (1, 5, 2)[preset % 3]
     if scene == "radiance-expeditions":
         return (7, 5, 1)[preset % 3]
+    if scene == "prism-gates":
+        return (2, 3, 5)[preset % 3]
+    if scene == "prism-life":
+        return (7, 4, 3)[preset % 3]
+    if scene == "prism-expeditions":
+        return (2, 5, 1)[preset % 3]
+    if scene == "prism-topology":
+        return (2, 3, 5)[preset % 3]
+    if scene == "prism-architecture":
+        return (1, 7, 3)[preset % 3]
+    if scene == "prism-harmonics":
+        return (2, 5, 7)[preset % 3]
+    if scene == "prism-voyages":
+        return (5, 3, 1)[preset % 3]
     return PALETTES.get(scene, 0)
 
 def invoke(exe: Path, *args: object) -> dict:
@@ -200,7 +214,7 @@ def main() -> None:
                   f'data-still="{ident}-0.png" alt="{ident} motion preview"><figcaption>'
                   f'{html.escape(s["presets"][0])} · {motion_label}</figcaption></figure>') if animation else ""
         palette_label = ("/".join(str(palette_for(s["id"], preset)) for preset in range(3))
-                         if s["id"] in ("voxelworld", "renaissance", "expedition", "atlas-celestial", "atlas-biomes", "atlas-voyager", "strata-depths", "strata-skyworks", "strata-frontier", "volume-relics", "volume-life", "volume-horizons", "kinetic-cosmos", "kinetic-life", "kinetic-machina", "aether-storm", "aether-ecology", "aether-cosmos", "hydro-mirror", "hydro-shoals", "hydro-rivers", "nimbus-skies", "nimbus-climes", "nimbus-expeditions", "radiance-polar", "radiance-nebula", "radiance-expeditions") else str(palette_for(s["id"])))
+                         if s["id"] in ("voxelworld", "renaissance", "expedition", "atlas-celestial", "atlas-biomes", "atlas-voyager", "strata-depths", "strata-skyworks", "strata-frontier", "volume-relics", "volume-life", "volume-horizons", "kinetic-cosmos", "kinetic-life", "kinetic-machina", "aether-storm", "aether-ecology", "aether-cosmos", "hydro-mirror", "hydro-shoals", "hydro-rivers", "nimbus-skies", "nimbus-climes", "nimbus-expeditions", "radiance-polar", "radiance-nebula", "radiance-expeditions", "prism-gates", "prism-life", "prism-expeditions", "prism-topology", "prism-architecture", "prism-harmonics", "prism-voyages") else str(palette_for(s["id"])))
         cards.append(f'<section id="{ident}"><h2>{html.escape(s["name"])}</h2><p>{html.escape(s["family"])} · {s["arena_budget"]:,} byte arena budget · seed {s["seed"]} · palette(s) {palette_label}</p><p>{html.escape(s.get("description", ""))}</p><div class="variants">{variants}{moving}</div><p>Controls: {html.escape(s["param_x"])} / {html.escape(s["param_y"])}</p></section>')
     navigation = ''.join(f'<a href="#{html.escape(s["id"])}">{html.escape(s["name"])}</a>' for s in scenes)
     identity = f'Source {html.escape(catalog["source"])} · ' + ('working tree' if catalog['source_dirty'] else 'committed build')

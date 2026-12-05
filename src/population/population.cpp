@@ -64,7 +64,14 @@ const SceneInfo kInfo[SceneCount] = {
   {"nimbus-expeditions", "CLOUD EXPEDITIONS", "Layered cloud landscapes", "Continuous descents through moving cloud decks and canyon terrain", "Travel speed", "Eye height", {"Veilfall Gorge", "Tempest Run", "Sunlit Cloudpass"}, 100864, 0x4e494d45u},
   {"radiance-polar", "POLAR RADIANCE", "Emissive voxel landscapes", "Folded auroral curtains above islands, dunes and alpine terrain", "Travel speed", "Eye height", {"Verdigris Aurora", "Magenta Veil", "Polar Crown"}, 99328, 0x52414450u},
   {"radiance-nebula", "NEBULAR REALMS", "Emissive voxel landscapes", "Luminous plumes, nebular bands and glowing estuary mist", "Travel speed", "Eye height", {"Helium Gardens", "Violet Nebula", "Stellar Estuary"}, 99328, 0x5241444eu},
-  {"radiance-expeditions", "RADIANT EXPEDITIONS", "Emissive voxel landscapes", "Continuous descents through auroral, electrical and amber light fields", "Travel speed", "Eye height", {"Aurora Chasm", "Ionfall Run", "Amberlight Descent"}, 99328, 0x52414445u}
+  {"radiance-expeditions", "RADIANT EXPEDITIONS", "Emissive voxel landscapes", "Continuous descents through auroral, electrical and amber light fields", "Travel speed", "Eye height", {"Aurora Chasm", "Ionfall Run", "Amberlight Descent"}, 99328, 0x52414445u},
+  {"prism-gates", "PRISM GATES", "Optical geometry", "Native glowing polygonal gateways and sweeping vaulted passages", "Travel speed", "Optical twist", {"Chromatic Gate", "Prism Basilica", "Kaleidoscope Drive"}, 98400, 0x50524947u},
+  {"prism-life", "PHOTON ECOLOGIES", "Optical geometry", "Animated light helices, connected filaments and luminous bell structures", "Travel speed", "Optical twist", {"Helical Reef", "Luminous Web", "Photon Jellyfield"}, 98400, 0x5052494cu},
+  {"prism-expeditions", "SPECTRAL VOYAGES", "Optical geometry", "Continuous flights through prisms, gyroscopic rings and a descending light sculpture", "Travel speed", "Optical twist", {"Quantum Causeway", "Eclipse Engine", "Spectral Abyss"}, 98400, 0x50524945u},
+  {"prism-topology", "PRISM TOPOLOGIES", "Optical geometry", "Closed mathematical surfaces and rotating polyhedra", "Travel speed", "Optical twist", {"Torus Nexus", "Moebius Ribbon", "Icosahedral Constellation"}, 98400, 0x5052544fu},
+  {"prism-architecture", "NEON ARCHITECTURE", "Optical geometry", "Luminous towers, petal vaults and projected four-dimensional cages", "Travel speed", "Optical twist", {"Neon Metropolis", "Lotus Vault", "Hypercube Procession"}, 98400, 0x50524152u},
+  {"prism-harmonics", "HARMONIC SCULPTURES", "Optical geometry", "Oscillating wire surfaces, Fourier ribbons and harmonic curves", "Travel speed", "Optical twist", {"Wavefront Ocean", "Harmonic Organ", "Lissajous Bloom"}, 98400, 0x50524841u},
+  {"prism-voyages", "OPTICAL VOYAGES", "Optical geometry", "Curved wire tunnels, helical stairways and a continuous falling route", "Travel speed", "Optical twist", {"Wormhole Weave", "Spiral Stairway", "Singularity Descent"}, 98400, 0x5052564fu}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -97,6 +104,8 @@ Scene* createPopulationScene(size_t index) {
     case HydroMirrorIndex: return makeHydroMirror(); case HydroShoalsIndex: return makeHydroShoals(); case HydroRiversIndex: return makeHydroRivers();
     case NimbusSkiesIndex: return makeNimbusSkies(); case NimbusClimesIndex: return makeNimbusClimes(); case NimbusExpeditionsIndex: return makeNimbusExpeditions();
     case RadiancePolarIndex: return makeRadiancePolar(); case RadianceNebulaIndex: return makeRadianceNebula(); case RadianceExpeditionsIndex: return makeRadianceExpeditions();
+    case PrismGatesIndex: return makePrismGates(); case PrismLifeIndex: return makePrismLife(); case PrismExpeditionsIndex: return makePrismExpeditions();
+    case PrismTopologyIndex: return makePrismTopology(); case PrismArchitectureIndex: return makePrismArchitecture(); case PrismHarmonicsIndex: return makePrismHarmonics(); case PrismVoyagesIndex: return makePrismVoyages();
     default: return nullptr;
   }
 }
