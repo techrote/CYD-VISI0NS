@@ -87,7 +87,11 @@ bool parseCommand(std::string_view text,Command& output,const char*& error) {
     if(item.kind==CommandKind::Pipeline&&command.value!=1&&command.value!=4&&command.value!=8&&command.value!=16)return false;
     command.kind=item.kind;output=command;error="";return true;
   }
-  if(name=="scene"&&arguments==1) {
+  if(name=="horizon"&&arguments==1) {
+    if(tokens[first+1]=="auto") command.value=0;
+    else if(!unsignedDecimal(tokens[first+1],144,command.value)||command.value<32)return false;
+    command.kind=CommandKind::Horizon;
+  }else if(name=="scene"&&arguments==1) {
     const auto id=tokens[first+1];if(id.empty()||id.size()>=sizeof(command.scene))return false;
     for(const char c:id)if(!((c>='a'&&c<='z')||(c>='0'&&c<='9')||c=='_'||c=='-'))return false;
     std::memcpy(command.scene,id.data(),id.size());command.kind=CommandKind::Scene;

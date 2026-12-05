@@ -1,0 +1,118 @@
+{
+  "scope": "native-host-only; does not qualify Xtensa execution or LCD timing",
+  "scene": "stormglass-v2b / Low Squall Run",
+  "capture_size": "320x240 RGB565 source; native-size PPM, no scaling",
+  "seed": "0x53515632",
+  "parameters": {
+    "x": 0.42,
+    "y": 0.38,
+    "horizon_row": -1,
+    "compute_executor": "none"
+  },
+  "measured_frames_per_preset": 180,
+  "strict_12fps_complete_frame_deadline_us": 83333,
+  "target_fps_status": "unqualified: host timing is not ESP32/LCD timing",
+  "arena_bytes": 101376,
+  "scene_object_bytes_host": 1592,
+  "presets": [
+    {
+      "preset": 0,
+      "name": "Black Squall",
+      "palette_index": 2,
+      "palette": "Tidal",
+      "frames": 180,
+      "unique_pixel_hashes": 180,
+      "projection_samples": {
+        "min": 25600,
+        "p50": 25600,
+        "p95": 25600,
+        "max": 25600,
+        "hard_bound": 25600
+      },
+      "host_us": {
+        "update": {
+          "p50": 378,
+          "p95": 589,
+          "max": 1407
+        },
+        "render": {
+          "p50": 81,
+          "p95": 102,
+          "max": 520
+        },
+        "combined": {
+          "p50": 464,
+          "p95": 709,
+          "max": 1927
+        }
+      },
+      "evidence_csv": "timing-p0.csv"
+    },
+    {
+      "preset": 1,
+      "name": "Cross Swell",
+      "palette_index": 4,
+      "palette": "Mineral",
+      "frames": 180,
+      "unique_pixel_hashes": 180,
+      "projection_samples": {
+        "min": 25600,
+        "p50": 25600,
+        "p95": 25600,
+        "max": 25600,
+        "hard_bound": 25600
+      },
+      "host_us": {
+        "update": {
+          "p50": 248,
+          "p95": 399,
+          "max": 562
+        },
+        "render": {
+          "p50": 47,
+          "p95": 91,
+          "max": 114
+        },
+        "combined": {
+          "p50": 296,
+          "p95": 482,
+          "max": 606
+        }
+      },
+      "evidence_csv": "timing-p1.csv"
+    },
+    {
+      "preset": 2,
+      "name": "Blue Hour",
+      "palette_index": 0,
+      "palette": "Ion",
+      "frames": 180,
+      "unique_pixel_hashes": 180,
+      "projection_samples": {
+        "min": 25600,
+        "p50": 25600,
+        "p95": 25600,
+        "max": 25600,
+        "hard_bound": 25600
+      },
+      "host_us": {
+        "update": {
+          "p50": 262,
+          "p95": 396,
+          "max": 530
+        },
+        "render": {
+          "p50": 54,
+          "p95": 92,
+          "max": 181
+        },
+        "combined": {
+          "p50": 323,
+          "p95": 483,
+          "max": 618
+        }
+      },
+      "evidence_csv": "timing-p2.csv"
+    }
+  ]
+}

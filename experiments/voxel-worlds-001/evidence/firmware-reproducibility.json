@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "evidence": "independent-path-firmware-rebuild",
+  "source": "e1150cc5a69726940270dec814eeae37997abc28",
+  "source_date_epoch": 1796374735,
+  "physical_qualification": "NOT-RUN",
+  "files": {
+    "firmware.bin": {
+      "reference_sha256": "0c537061ec17cec1b097e3dad4ec02117a540c6e926099658ed95096cd888f86",
+      "rebuild_sha256": "0c537061ec17cec1b097e3dad4ec02117a540c6e926099658ed95096cd888f86",
+      "bytes": 530400,
+      "equal": true
+    },
+    "firmware.elf": {
+      "reference_sha256": "27315b19c6a332c092f81f8bc8c9a113862e32a6ecf0ab7e342df5411ab03be1",
+      "rebuild_sha256": "27315b19c6a332c092f81f8bc8c9a113862e32a6ecf0ab7e342df5411ab03be1",
+      "bytes": 15124868,
+      "equal": true
+    },
+    "partitions.bin": {
+      "reference_sha256": "d90b0f480968f1cde746d7d8746261b38ec098b63c7f45b1aa23698cca4a2236",
+      "rebuild_sha256": "d90b0f480968f1cde746d7d8746261b38ec098b63c7f45b1aa23698cca4a2236",
+      "bytes": 3072,
+      "equal": true
+    },
+    "bootloader.bin": {
+      "reference_sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+      "rebuild_sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+      "bytes": 17536,
+      "equal": true
+    },
+    "boot_app0.bin": {
+      "reference_sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+      "rebuild_sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+      "bytes": 8192,
+      "equal": true
+    }
+  },
+  "pass": true
+}

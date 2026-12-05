@@ -47,6 +47,7 @@ bool App::select(size_t index,unsigned preset,uint32_t seed,SceneModel model) {
   scene_=next; index_=index; preset_=preset; seed_=chosen_seed; frame_=0;model_=model;
   ++generation_;
   params_={0.5f,0.5f}; touch_down_=false; touch_drag_=false; error_="";
+  if(horizon_row_ >= 32) scene_->setHorizonRow(horizon_row_, params_);
   makePalette(palette_index_,palette_);
   return true;
 }
@@ -80,11 +81,18 @@ void App::setPalette(unsigned index) { palette_index_=index%kPaletteCount; makeP
 void App::setParameters(float x,float y) {
   if(std::isfinite(x) && std::isfinite(y)) params_={std::clamp(x,0.0f,1.0f),std::clamp(y,0.0f,1.0f)};
 }
+bool App::setHorizonRow(int row) {
+  if(row!=-1&&(row<32||row>144))return false;
+  if(horizon_row_==row)return true;
+  horizon_row_=static_cast<int16_t>(row);
+  if(scene_)scene_->setHorizonRow(horizon_row_,params_);
+  return true;
+}
 void App::step() {
   if(!scene_ || paused_) return;
   FrameContext f;
   f.frame=frame_; f.time_ms=static_cast<uint32_t>((static_cast<uint64_t>(frame_)*1000u)/60u);
-  f.dt=1.0f/60.0f; f.params=params_;
+  f.dt=1.0f/60.0f; f.params=params_; f.horizon_row=horizon_row_;
   f.compute=compute_;
   scene_->update(f); ++frame_;
 }

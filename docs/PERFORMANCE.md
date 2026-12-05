@@ -21,6 +21,11 @@ firmware and retains misses as useful evidence.
 | Candidate 004 largest observed free block | 110,580 bytes |
 | Candidate 004 linked program flash | 601,105 / 3,145,728 bytes |
 | Candidate 004 application file | 601,472 bytes |
+| Current Stormglass v2 O2 OTA image (mission app) | 669,504 bytes |
+| Current image static linked RAM | 42,244 / 327,680 bytes |
+| Current scenes' arena | 101,376 bytes |
+| Minimum observed current v2 free heap / largest block | 126,956 / 86,004 bytes |
+| Historical Saltglass max-depth-72 O2 image | 622,736 bytes |
 
 Byte count, linked flash usage, static RAM, live heap and largest free block
 are distinct quantities. Smaller packed fields can reduce computation or
@@ -73,11 +78,111 @@ work separately from the complete displayed-frame path.
 | Retro HQ candidate 002 | HQ32 13/24 meet 32 fps p95; HQ30 17/24 meet 30 fps; HQ16 22/24 meet 16 fps | [HQ physical report](../experiments/physical-envelope-001/evidence/retro-hq-candidate-002/PHYSICAL-QUALIFICATION-001.md) |
 | Richer candidate 002 | New 35/36 meet 30 fps p95/p99, with zero deadline misses in those 600-frame sequences | [Candidate-002 report](../experiments/physical-envelope-001/evidence/richer-effects-002/PHYSICAL-RESULTS-001.md) |
 | Richer candidate 004 | Six derivatives × three 600-frame repeats, 10,800 samples; only Ringed World meets inherited target | [Candidate-004 report](../experiments/physical-envelope-001/evidence/richer-effects-004/PHYSICAL-RESULTS-001.md) |
+| Saltglass O2 original image (`ffb3af56…`) | Historical 180-cohort campaign: 17,280/17,280 samples miss >28 FPS; 0/17,280 exceed the 20 FPS floor; median/p95/max 37.014/38.081/38.192 ms | [Original physical results](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-saltglass-analysis-001/PHYSICAL-RESULTS-001.md) |
+| Saltglass depth48/56/72 matched builds | 576 samples per image; median complete-frame intervals 37.010/37.001/37.000 ms; all below the 12 FPS interval limit | [Physical depth comparison](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-framing-ab-001/depth-comparison-001/PHYSICAL-RESULTS-001.md) |
+| Current O2 camera matrix | 99 cohorts / 9,504 frames across six voxel families; pooled median/p95/max 41.751/52.974/56.059 ms; all pass 12 FPS | [Physical framing report](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-framing-ab-001/scene-camera-matrix-001/analysis/PHYSICAL-RESULTS-001.md) |
+| Corrected three-scene O2 image | Stormglass, Verdant Sink and Citadel Pass: 9 cohorts / 864 samples per scene; worst maxima 52.091/73.323/51.398 ms; all 2,592 measured samples pass 12 FPS | [Exact-image physical report](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/scene-trio-stress-spatial-fix-001/analysis/PHYSICAL-RESULTS-001.md) |
+| Current Stormglass v2 O2 image | v2a/v2b: 9 cohorts / 864 samples per scene; max 49.034/50.220 ms; all 1,728 measured samples pass 12 FPS; pooled median/p95/max 47.976/50.000/50.220 ms | [Exact-image physical report and 12 FPS analyzer](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/stormglass-v2-install-001/physical-qualification-001/PHYSICAL-RESULTS-001.md) |
+| Stormglass v2 window/stream A/B | Same image, 3,456 frames; identical hashes; stream improves median/p95/max in all six scene/preset groups. Mean FPS: v2a 21.562→21.890, v2b 20.443→20.682. | [Transport A/B report](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/stormglass-v2-install-001/transport-stream-ab-001/PHYSICAL-TRANSPORT-AB-001.md) |
 
 Results belong to their exact firmware hashes, workload, transport, parameters
 and sample windows. The richer SRAM screen of preserved HQ scenes and the
 earlier HQ application are different configurations. They must not be merged
 into one claimed pass count.
+
+## Saltglass display-path investigation
+
+The earlier Saltglass O2 image (`ffb3af56…`, source tree `463d6183…`)
+completed 180 repeated cohorts at 240 MHz
+CPU / 40 MHz LCD: 17,280 samples, overall median/p95/max 37,014/38,081/38,192
+µs. Every sample missed the strict 35,714 µs >28 FPS limit; none exceeded the
+50,000 µs 20 FPS floor. Stream median was 37,000 µs and window median 38,022
+µs, but neither transport met the stretch gate. Each frame generated and
+transmitted all 76,800 pixels through 15 full-frame strip submissions.
+
+The leading quality-neutral hypothesis is to byte-swap the next free RGB565
+strip before waiting for the previous DMA, then submit it already prepared.
+The current display pipeline renders the next block while transfer is active,
+but drains DMA before doing conversion in `submit()`. The integrated review
+estimates that about 2.6–2.8 ms of conversion may move into roughly 2.25 ms of
+strip transfer overlap. This has not been implemented or physically tested;
+shared SRAM contention and scheduler effects may reduce or erase the gain.
+The detailed [optimization review](../experiments/voxel-worlds-003/prototype-skyreef-performance-001/cross-review/saltglass-integrated-optimization-review-001.md)
+and [Saltglass campaign evidence](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/README.md)
+keep measurements, estimates and open tests separate. The startup OTA
+self-test record was not captured during that historical Saltglass install,
+and the panel has no GRAM readback; neither gap is inferred from software frame hashes. The detailed
+[campaign report](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-saltglass-analysis-001/PHYSICAL-RESULTS-001.md)
+includes six repeats for each of 30 preset/parameter/transport configurations,
+all raw-data provenance, and the recovery audit.
+
+The currently installed O2 image is the Stormglass v2 registered build, app
+SHA-256 `0d65a6a28662344d7052d944742bc15d22e73be358cf75c6ae69a24bf91ea132`,
+source-tree fingerprint
+`0ce3c10c0b5e04fa670dfd4504b71fa00b45d4f6a7b8e73fd951768e31bd7a51`.
+The [v2 window-path physical run](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/stormglass-v2-install-001/physical-qualification-001/PHYSICAL-RESULTS-001.md)
+contains 18 cohorts / 1,728 timed frames, matched to MAC `b8:bb:11:82:b2:24`,
+at 240 MHz CPU and 40 MHz LCD. V2a/v2b worst intervals were 49.034/50.220 ms;
+all samples met the current 12 FPS limit. V2a/v2b medians were 46.082/48.988 ms.
+A second matched [window/stream comparison](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/stormglass-v2-install-001/transport-stream-ab-001/PHYSICAL-TRANSPORT-AB-001.md)
+found mean rates of 21.562→21.890 FPS for v2a and 20.443→20.682 FPS for v2b;
+peak stream samples were 22.729 and 20.922 FPS. Stream retained identical
+per-preset seeds and final frame/state hashes and improved median/p95/max intervals across
+all six combinations. The CYD is left on v2a in stream mode. Median presentation
+time fell from about 35.1 to 34.5 ms (v2a) and 34.5 to 33.9 ms (v2b), remaining
+the largest measured component. LCD readback and longer endurance are out of
+scope.
+
+The corrected original trio remains physically qualified on its separate exact
+image: 27 cohorts / 2,592 timed frames and a 73.323 ms worst interval in
+Verdant Sink. Requalify it on the current image before treating all five scenes
+as one fully validated lineup.
+
+The current source also contains the lightweight live horizon-row command and
+Saltglass's normalized eye-height parameter. On that earlier image, eye height
+39 (maximum) had a 37,066 µs pooled median versus 37,008 µs at height 27
+(minimum). Draw depth is not live-adjustable; max depth 72 is the full-quality
+default with fixed 2-unit steps. Reduced depth 56 and 48 remain optional A/B
+variants, not selected quality settings.
+
+## Voxel camera and draw-depth trials — 2026-12-04
+
+After the original Saltglass 180-cohort campaign, the O2 max-depth-72 image
+was restored as the mission image for the depth/camera trials. The exact evidence is
+in the [physical framing campaign](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-framing-ab-001/README.md).
+
+Depth candidates were built from the same source fingerprint and compared on
+Saltglass preset 0, `x=0.5`, maximum eye height `y=1`, automatic horizon,
+stream transport, 16-row strips and parallel rendering/computation enabled.
+Each image ran six cohorts of 96 full-resolution frames:
+
+| Max depth | Projection visit ceiling | Median interval | p95 | Maximum | Raster median | Present median |
+|---:|---:|---:|---:|---:|---:|---:|
+| 48 | 7,680 | 37.010 ms | 37.175 ms | 37.190 ms | 3.774 ms | 33.727 ms |
+| 56 | 8,960 | 37.001 ms | 37.177 ms | 37.229 ms | 3.809 ms | 33.735 ms |
+| 72 | 11,520 | 37.000 ms | 37.019 ms | 37.049 ms | 3.845 ms | 33.869 ms |
+
+Lower depth reduced the source-level projection ceiling by 22.2% at 56 and
+33.3% at 48, but the complete-frame median stayed ~37 ms. The change is not a
+useful whole-frame FPS gain; it is optional compute headroom paired with a
+visible loss of distant structure. Keep depth 72 as the default.
+
+The separate exploratory camera matrix covered Voxel Worlds, Tidelock, Rift
+Causeway, Canopy, Saltglass and Solar Flux presets. It contains 99 cohorts and
+9,504 frames. Pooled median/p95/max were 41.751/52.974/56.059 ms, so every
+sample stayed within the requested 83.333 ms (12 FPS) floor. Horizon rows
+`auto`, `42` and `32` produced three distinct software frame hashes in all 33
+tested scene/preset/parameter groups. This confirms that the live setting
+changes the rendered buffer, not that the physical panel pixels were read
+back.
+
+The steeper horizon did not yield a consistent timing benefit. Camera height
+is nearly free on some routes but raised the Amber Rift Voxel Worlds preset
+from roughly 49 ms to 55 ms median at the tested high eye. It remains above
+12 FPS, with less headroom. `param_y` meanings vary by scene: camera height on
+terrain worlds, density on Canopy and flare lift on Solar Flux. The full
+per-cohort distributions and software-hash checks are in the [machine-readable
+analysis](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-framing-ab-001/scene-camera-matrix-001/analysis/analysis.json).
 
 The separate Foundation instrument retains its own numerical, native desktop
 and target-build findings in [MISSION-FINDINGS](MISSION-FINDINGS.md). Its

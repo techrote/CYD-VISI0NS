@@ -1,0 +1,26 @@
+[
+  {
+    "command": [
+      "python",
+      "-B",
+      "experiments/voxel-worlds-003/serial-ota-prototype/test_uploader.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "python",
+      "-B",
+      "experiments/voxel-worlds-003/serial-ota-prototype/test_qualification.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "python",
+      "-B",
+      "tests/serial_ota/test_rollback_hook_binding.py"
+    ],
+    "exit_code": 0
+  }
+]

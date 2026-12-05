@@ -1,0 +1,4731 @@
+{
+  "schema": 1,
+  "scene": "solarflux",
+  "scope": "C++ path-equation mirror; operation bounds only, not target timing",
+  "seed": 1511518477,
+  "frames_per_preset": 192,
+  "params": {
+    "orbit_speed": 1.0,
+    "flare_values": [
+      0.0,
+      1.0,
+      0.5,
+      0.25,
+      0.75,
+      0.4
+    ]
+  },
+  "old_path_mask_bit_tests_per_full_frame_row_render": 307200,
+  "new_path_mask_bit_tests_per_full_frame_row_render": 960,
+  "mask_test_reduction_factor_for_one_full_width_span_per_row": 320.0,
+  "path_mask_bit_test_bound_per_render_span": 4,
+  "base_inside_silhouette_tests_per_full_frame_row_render": 19200,
+  "candidate_x_span_bound": "sum per active path row of that path's inclusive x0..x1 width; reported per preset below",
+  "presets": [
+    {
+      "preset": 0,
+      "frames": [
+        {
+          "frame": 0,
+          "active_path_rows": 368,
+          "old_overlay_path_calls_and_filament_y_reads": 117760,
+          "new_clipped_filament_y_candidates": 57829,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7221,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 1,
+          "active_path_rows": 405,
+          "old_overlay_path_calls_and_filament_y_reads": 129600,
+          "new_clipped_filament_y_candidates": 63789,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8109,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 2,
+          "active_path_rows": 385,
+          "old_overlay_path_calls_and_filament_y_reads": 123200,
+          "new_clipped_filament_y_candidates": 60576,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7669,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 3,
+          "active_path_rows": 376,
+          "old_overlay_path_calls_and_filament_y_reads": 120320,
+          "new_clipped_filament_y_candidates": 59101,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7482,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 4,
+          "active_path_rows": 394,
+          "old_overlay_path_calls_and_filament_y_reads": 126080,
+          "new_clipped_filament_y_candidates": 62038,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7852,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 5,
+          "active_path_rows": 384,
+          "old_overlay_path_calls_and_filament_y_reads": 122880,
+          "new_clipped_filament_y_candidates": 60376,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7669,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 6,
+          "active_path_rows": 370,
+          "old_overlay_path_calls_and_filament_y_reads": 118400,
+          "new_clipped_filament_y_candidates": 58128,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7373,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 7,
+          "active_path_rows": 409,
+          "old_overlay_path_calls_and_filament_y_reads": 130880,
+          "new_clipped_filament_y_candidates": 64334,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8226,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 8,
+          "active_path_rows": 388,
+          "old_overlay_path_calls_and_filament_y_reads": 124160,
+          "new_clipped_filament_y_candidates": 61021,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7821,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 9,
+          "active_path_rows": 378,
+          "old_overlay_path_calls_and_filament_y_reads": 120960,
+          "new_clipped_filament_y_candidates": 59470,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7564,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 10,
+          "active_path_rows": 397,
+          "old_overlay_path_calls_and_filament_y_reads": 127040,
+          "new_clipped_filament_y_candidates": 62499,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7934,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 11,
+          "active_path_rows": 385,
+          "old_overlay_path_calls_and_filament_y_reads": 123200,
+          "new_clipped_filament_y_candidates": 60589,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7673,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 12,
+          "active_path_rows": 368,
+          "old_overlay_path_calls_and_filament_y_reads": 117760,
+          "new_clipped_filament_y_candidates": 58017,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7229,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 13,
+          "active_path_rows": 406,
+          "old_overlay_path_calls_and_filament_y_reads": 129920,
+          "new_clipped_filament_y_candidates": 63874,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8086,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 14,
+          "active_path_rows": 385,
+          "old_overlay_path_calls_and_filament_y_reads": 123200,
+          "new_clipped_filament_y_candidates": 60618,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7607,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 15,
+          "active_path_rows": 374,
+          "old_overlay_path_calls_and_filament_y_reads": 119680,
+          "new_clipped_filament_y_candidates": 58913,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7385,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 16,
+          "active_path_rows": 395,
+          "old_overlay_path_calls_and_filament_y_reads": 126400,
+          "new_clipped_filament_y_candidates": 62231,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7829,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 17,
+          "active_path_rows": 381,
+          "old_overlay_path_calls_and_filament_y_reads": 121920,
+          "new_clipped_filament_y_candidates": 60024,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7529,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 18,
+          "active_path_rows": 364,
+          "old_overlay_path_calls_and_filament_y_reads": 116480,
+          "new_clipped_filament_y_candidates": 57395,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7159,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 19,
+          "active_path_rows": 406,
+          "old_overlay_path_calls_and_filament_y_reads": 129920,
+          "new_clipped_filament_y_candidates": 63861,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8082,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 20,
+          "active_path_rows": 382,
+          "old_overlay_path_calls_and_filament_y_reads": 122240,
+          "new_clipped_filament_y_candidates": 59966,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7564,
+          "sum_path_widths": 633
+        },
+        {
+          "frame": 21,
+          "active_path_rows": 369,
+          "old_overlay_path_calls_and_filament_y_reads": 118080,
+          "new_clipped_filament_y_candidates": 57970,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7303,
+          "sum_path_widths": 633
+        },
+        {
+          "frame": 22,
+          "active_path_rows": 391,
+          "old_overlay_path_calls_and_filament_y_reads": 125120,
+          "new_clipped_filament_y_candidates": 61294,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7817,
+          "sum_path_widths": 633
+        },
+        {
+          "frame": 23,
+          "active_path_rows": 376,
+          "old_overlay_path_calls_and_filament_y_reads": 120320,
+          "new_clipped_filament_y_candidates": 58922,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7482,
+          "sum_path_widths": 632
+        },
+        {
+          "frame": 24,
+          "active_path_rows": 357,
+          "old_overlay_path_calls_and_filament_y_reads": 114240,
+          "new_clipped_filament_y_candidates": 56005,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7034,
+          "sum_path_widths": 632
+        },
+        {
+          "frame": 25,
+          "active_path_rows": 401,
+          "old_overlay_path_calls_and_filament_y_reads": 128320,
+          "new_clipped_filament_y_candidates": 62777,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8031,
+          "sum_path_widths": 632
+        },
+        {
+          "frame": 26,
+          "active_path_rows": 375,
+          "old_overlay_path_calls_and_filament_y_reads": 120000,
+          "new_clipped_filament_y_candidates": 58453,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7544,
+          "sum_path_widths": 630
+        },
+        {
+          "frame": 27,
+          "active_path_rows": 363,
+          "old_overlay_path_calls_and_filament_y_reads": 116160,
+          "new_clipped_filament_y_candidates": 56557,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7283,
+          "sum_path_widths": 630
+        },
+        {
+          "frame": 28,
+          "active_path_rows": 385,
+          "old_overlay_path_calls_and_filament_y_reads": 123200,
+          "new_clipped_filament_y_candidates": 60038,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7762,
+          "sum_path_widths": 630
+        },
+        {
+          "frame": 29,
+          "active_path_rows": 367,
+          "old_overlay_path_calls_and_filament_y_reads": 117440,
+          "new_clipped_filament_y_candidates": 57169,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7427,
+          "sum_path_widths": 630
+        },
+        {
+          "frame": 30,
+          "active_path_rows": 352,
+          "old_overlay_path_calls_and_filament_y_reads": 112640,
+          "new_clipped_filament_y_candidates": 54743,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7053,
+          "sum_path_widths": 629
+        },
+        {
+          "frame": 31,
+          "active_path_rows": 396,
+          "old_overlay_path_calls_and_filament_y_reads": 126720,
+          "new_clipped_filament_y_candidates": 61606,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8054,
+          "sum_path_widths": 629
+        },
+        {
+          "frame": 32,
+          "active_path_rows": 373,
+          "old_overlay_path_calls_and_filament_y_reads": 119360,
+          "new_clipped_filament_y_candidates": 57963,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7606,
+          "sum_path_widths": 629
+        },
+        {
+          "frame": 33,
+          "active_path_rows": 364,
+          "old_overlay_path_calls_and_filament_y_reads": 116480,
+          "new_clipped_filament_y_candidates": 56354,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7280,
+          "sum_path_widths": 628
+        },
+        {
+          "frame": 34,
+          "active_path_rows": 385,
+          "old_overlay_path_calls_and_filament_y_reads": 123200,
+          "new_clipped_filament_y_candidates": 59692,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7757,
+          "sum_path_widths": 628
+        },
+        {
+          "frame": 35,
+          "active_path_rows": 374,
+          "old_overlay_path_calls_and_filament_y_reads": 119680,
+          "new_clipped_filament_y_candidates": 57900,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7538,
+          "sum_path_widths": 628
+        },
+        {
+          "frame": 36,
+          "active_path_rows": 357,
+          "old_overlay_path_calls_and_filament_y_reads": 114240,
+          "new_clipped_filament_y_candidates": 55210,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7178,
+          "sum_path_widths": 628
+        },
+        {
+          "frame": 37,
+          "active_path_rows": 399,
+          "old_overlay_path_calls_and_filament_y_reads": 127680,
+          "new_clipped_filament_y_candidates": 61686,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8088,
+          "sum_path_widths": 626
+        },
+        {
+          "frame": 38,
+          "active_path_rows": 378,
+          "old_overlay_path_calls_and_filament_y_reads": 120960,
+          "new_clipped_filament_y_candidates": 58374,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7655,
+          "sum_path_widths": 626
+        },
+        {
+          "frame": 39,
+          "active_path_rows": 369,
+          "old_overlay_path_calls_and_filament_y_reads": 118080,
+          "new_clipped_filament_y_candidates": 56917,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7470,
+          "sum_path_widths": 626
+        },
+        {
+          "frame": 40,
+          "active_path_rows": 391,
+          "old_overlay_path_calls_and_filament_y_reads": 125120,
+          "new_clipped_filament_y_candidates": 60394,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7947,
+          "sum_path_widths": 626
+        },
+        {
+          "frame": 41,
+          "active_path_rows": 381,
+          "old_overlay_path_calls_and_filament_y_reads": 121920,
+          "new_clipped_filament_y_candidates": 58721,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7728,
+          "sum_path_widths": 625
+        },
+        {
+          "frame": 42,
+          "active_path_rows": 366,
+          "old_overlay_path_calls_and_filament_y_reads": 117120,
+          "new_clipped_filament_y_candidates": 56419,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7363,
+          "sum_path_widths": 625
+        },
+        {
+          "frame": 43,
+          "active_path_rows": 406,
+          "old_overlay_path_calls_and_filament_y_reads": 129920,
+          "new_clipped_filament_y_candidates": 62518,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8210,
+          "sum_path_widths": 623
+        },
+        {
+          "frame": 44,
+          "active_path_rows": 385,
+          "old_overlay_path_calls_and_filament_y_reads": 123200,
+          "new_clipped_filament_y_candidates": 59256,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7733,
+          "sum_path_widths": 623
+        },
+        {
+          "frame": 45,
+          "active_path_rows": 374,
+          "old_overlay_path_calls_and_filament_y_reads": 119680,
+          "new_clipped_filament_y_candidates": 57540,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7480,
+          "sum_path_widths": 623
+        },
+        {
+          "frame": 46,
+          "active_path_rows": 394,
+          "old_overlay_path_calls_and_filament_y_reads": 126080,
+          "new_clipped_filament_y_candidates": 60500,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7668,
+          "sum_path_widths": 621
+        },
+        {
+          "frame": 47,
+          "active_path_rows": 385,
+          "old_overlay_path_calls_and_filament_y_reads": 123200,
+          "new_clipped_filament_y_candidates": 59105,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7452,
+          "sum_path_widths": 621
+        },
+        {
+          "frame": 48,
+          "active_path_rows": 369,
+          "old_overlay_path_calls_and_filament_y_reads": 118080,
+          "new_clipped_filament_y_candidates": 56593,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7097,
+          "sum_path_widths": 620
+        },
+        {
+          "frame": 49,
+          "active_path_rows": 414,
+          "old_overlay_path_calls_and_filament_y_reads": 132480,
+          "new_clipped_filament_y_candidates": 63628,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7989,
+          "sum_path_widths": 620
+        },
+        {
+          "frame": 50,
+          "active_path_rows": 390,
+          "old_overlay_path_calls_and_filament_y_reads": 124800,
+          "new_clipped_filament_y_candidates": 59911,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7492,
+          "sum_path_widths": 620
+        },
+        {
+          "frame": 51,
+          "active_path_rows": 378,
+          "old_overlay_path_calls_and_filament_y_reads": 120960,
+          "new_clipped_filament_y_candidates": 58051,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7279,
+          "sum_path_widths": 620
+        },
+        {
+          "frame": 52,
+          "active_path_rows": 403,
+          "old_overlay_path_calls_and_filament_y_reads": 128960,
+          "new_clipped_filament_y_candidates": 61899,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7702,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 53,
+          "active_path_rows": 387,
+          "old_overlay_path_calls_and_filament_y_reads": 123840,
+          "new_clipped_filament_y_candidates": 59208,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7421,
+          "sum_path_widths": 617
+        },
+        {
+          "frame": 54,
+          "active_path_rows": 366,
+          "old_overlay_path_calls_and_filament_y_reads": 117120,
+          "new_clipped_filament_y_candidates": 55900,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6989,
+          "sum_path_widths": 617
+        },
+        {
+          "frame": 55,
+          "active_path_rows": 419,
+          "old_overlay_path_calls_and_filament_y_reads": 134080,
+          "new_clipped_filament_y_candidates": 64218,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7983,
+          "sum_path_widths": 617
+        },
+        {
+          "frame": 56,
+          "active_path_rows": 393,
+          "old_overlay_path_calls_and_filament_y_reads": 125760,
+          "new_clipped_filament_y_candidates": 60189,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7523,
+          "sum_path_widths": 617
+        },
+        {
+          "frame": 57,
+          "active_path_rows": 380,
+          "old_overlay_path_calls_and_filament_y_reads": 121600,
+          "new_clipped_filament_y_candidates": 58000,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7270,
+          "sum_path_widths": 615
+        },
+        {
+          "frame": 58,
+          "active_path_rows": 405,
+          "old_overlay_path_calls_and_filament_y_reads": 129600,
+          "new_clipped_filament_y_candidates": 61893,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7733,
+          "sum_path_widths": 615
+        },
+        {
+          "frame": 59,
+          "active_path_rows": 388,
+          "old_overlay_path_calls_and_filament_y_reads": 124160,
+          "new_clipped_filament_y_candidates": 59285,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7412,
+          "sum_path_widths": 615
+        },
+        {
+          "frame": 60,
+          "active_path_rows": 371,
+          "old_overlay_path_calls_and_filament_y_reads": 118720,
+          "new_clipped_filament_y_candidates": 56267,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7020,
+          "sum_path_widths": 612
+        },
+        {
+          "frame": 61,
+          "active_path_rows": 419,
+          "old_overlay_path_calls_and_filament_y_reads": 134080,
+          "new_clipped_filament_y_candidates": 63715,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8014,
+          "sum_path_widths": 612
+        },
+        {
+          "frame": 62,
+          "active_path_rows": 391,
+          "old_overlay_path_calls_and_filament_y_reads": 125120,
+          "new_clipped_filament_y_candidates": 59424,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7480,
+          "sum_path_widths": 612
+        },
+        {
+          "frame": 63,
+          "active_path_rows": 382,
+          "old_overlay_path_calls_and_filament_y_reads": 122240,
+          "new_clipped_filament_y_candidates": 57960,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7304,
+          "sum_path_widths": 612
+        },
+        {
+          "frame": 64,
+          "active_path_rows": 405,
+          "old_overlay_path_calls_and_filament_y_reads": 129600,
+          "new_clipped_filament_y_candidates": 61486,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7798,
+          "sum_path_widths": 611
+        },
+        {
+          "frame": 65,
+          "active_path_rows": 393,
+          "old_overlay_path_calls_and_filament_y_reads": 125760,
+          "new_clipped_filament_y_candidates": 59555,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7551,
+          "sum_path_widths": 611
+        },
+        {
+          "frame": 66,
+          "active_path_rows": 380,
+          "old_overlay_path_calls_and_filament_y_reads": 121600,
+          "new_clipped_filament_y_candidates": 57405,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7270,
+          "sum_path_widths": 610
+        },
+        {
+          "frame": 67,
+          "active_path_rows": 420,
+          "old_overlay_path_calls_and_filament_y_reads": 134400,
+          "new_clipped_filament_y_candidates": 63643,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8082,
+          "sum_path_widths": 610
+        },
+        {
+          "frame": 68,
+          "active_path_rows": 401,
+          "old_overlay_path_calls_and_filament_y_reads": 128320,
+          "new_clipped_filament_y_candidates": 60527,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7618,
+          "sum_path_widths": 609
+        },
+        {
+          "frame": 69,
+          "active_path_rows": 395,
+          "old_overlay_path_calls_and_filament_y_reads": 126400,
+          "new_clipped_filament_y_candidates": 59597,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7445,
+          "sum_path_widths": 609
+        },
+        {
+          "frame": 70,
+          "active_path_rows": 415,
+          "old_overlay_path_calls_and_filament_y_reads": 132800,
+          "new_clipped_filament_y_candidates": 62703,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7902,
+          "sum_path_widths": 609
+        },
+        {
+          "frame": 71,
+          "active_path_rows": 404,
+          "old_overlay_path_calls_and_filament_y_reads": 129280,
+          "new_clipped_filament_y_candidates": 60978,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7696,
+          "sum_path_widths": 609
+        },
+        {
+          "frame": 72,
+          "active_path_rows": 388,
+          "old_overlay_path_calls_and_filament_y_reads": 124160,
+          "new_clipped_filament_y_candidates": 58281,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7346,
+          "sum_path_widths": 607
+        },
+        {
+          "frame": 73,
+          "active_path_rows": 429,
+          "old_overlay_path_calls_and_filament_y_reads": 137280,
+          "new_clipped_filament_y_candidates": 64618,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8157,
+          "sum_path_widths": 607
+        },
+        {
+          "frame": 74,
+          "active_path_rows": 410,
+          "old_overlay_path_calls_and_filament_y_reads": 131200,
+          "new_clipped_filament_y_candidates": 61475,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7770,
+          "sum_path_widths": 605
+        },
+        {
+          "frame": 75,
+          "active_path_rows": 400,
+          "old_overlay_path_calls_and_filament_y_reads": 128000,
+          "new_clipped_filament_y_candidates": 59766,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7564,
+          "sum_path_widths": 603
+        },
+        {
+          "frame": 76,
+          "active_path_rows": 421,
+          "old_overlay_path_calls_and_filament_y_reads": 134720,
+          "new_clipped_filament_y_candidates": 62840,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7812,
+          "sum_path_widths": 601
+        },
+        {
+          "frame": 77,
+          "active_path_rows": 408,
+          "old_overlay_path_calls_and_filament_y_reads": 130560,
+          "new_clipped_filament_y_candidates": 60855,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7573,
+          "sum_path_widths": 601
+        },
+        {
+          "frame": 78,
+          "active_path_rows": 395,
+          "old_overlay_path_calls_and_filament_y_reads": 126400,
+          "new_clipped_filament_y_candidates": 58919,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7228,
+          "sum_path_widths": 601
+        },
+        {
+          "frame": 79,
+          "active_path_rows": 433,
+          "old_overlay_path_calls_and_filament_y_reads": 138560,
+          "new_clipped_filament_y_candidates": 64671,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7992,
+          "sum_path_widths": 601
+        },
+        {
+          "frame": 80,
+          "active_path_rows": 414,
+          "old_overlay_path_calls_and_filament_y_reads": 132480,
+          "new_clipped_filament_y_candidates": 61860,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7578,
+          "sum_path_widths": 601
+        },
+        {
+          "frame": 81,
+          "active_path_rows": 403,
+          "old_overlay_path_calls_and_filament_y_reads": 128960,
+          "new_clipped_filament_y_candidates": 60204,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7339,
+          "sum_path_widths": 601
+        },
+        {
+          "frame": 82,
+          "active_path_rows": 422,
+          "old_overlay_path_calls_and_filament_y_reads": 135040,
+          "new_clipped_filament_y_candidates": 63080,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7721,
+          "sum_path_widths": 601
+        },
+        {
+          "frame": 83,
+          "active_path_rows": 409,
+          "old_overlay_path_calls_and_filament_y_reads": 130880,
+          "new_clipped_filament_y_candidates": 60941,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7445,
+          "sum_path_widths": 599
+        },
+        {
+          "frame": 84,
+          "active_path_rows": 393,
+          "old_overlay_path_calls_and_filament_y_reads": 125760,
+          "new_clipped_filament_y_candidates": 58402,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7100,
+          "sum_path_widths": 597
+        },
+        {
+          "frame": 85,
+          "active_path_rows": 438,
+          "old_overlay_path_calls_and_filament_y_reads": 140160,
+          "new_clipped_filament_y_candidates": 65221,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7965,
+          "sum_path_widths": 597
+        },
+        {
+          "frame": 86,
+          "active_path_rows": 412,
+          "old_overlay_path_calls_and_filament_y_reads": 131840,
+          "new_clipped_filament_y_candidates": 61306,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7445,
+          "sum_path_widths": 597
+        },
+        {
+          "frame": 87,
+          "active_path_rows": 401,
+          "old_overlay_path_calls_and_filament_y_reads": 128320,
+          "new_clipped_filament_y_candidates": 59651,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7238,
+          "sum_path_widths": 597
+        },
+        {
+          "frame": 88,
+          "active_path_rows": 425,
+          "old_overlay_path_calls_and_filament_y_reads": 136000,
+          "new_clipped_filament_y_candidates": 63288,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7652,
+          "sum_path_widths": 597
+        },
+        {
+          "frame": 89,
+          "active_path_rows": 407,
+          "old_overlay_path_calls_and_filament_y_reads": 130240,
+          "new_clipped_filament_y_candidates": 60620,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7339,
+          "sum_path_widths": 597
+        },
+        {
+          "frame": 90,
+          "active_path_rows": 388,
+          "old_overlay_path_calls_and_filament_y_reads": 124160,
+          "new_clipped_filament_y_candidates": 57612,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6957,
+          "sum_path_widths": 596
+        },
+        {
+          "frame": 91,
+          "active_path_rows": 439,
+          "old_overlay_path_calls_and_filament_y_reads": 140480,
+          "new_clipped_filament_y_candidates": 65342,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7891,
+          "sum_path_widths": 596
+        },
+        {
+          "frame": 92,
+          "active_path_rows": 410,
+          "old_overlay_path_calls_and_filament_y_reads": 131200,
+          "new_clipped_filament_y_candidates": 60938,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7408,
+          "sum_path_widths": 595
+        },
+        {
+          "frame": 93,
+          "active_path_rows": 398,
+          "old_overlay_path_calls_and_filament_y_reads": 127360,
+          "new_clipped_filament_y_candidates": 59088,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7164,
+          "sum_path_widths": 595
+        },
+        {
+          "frame": 94,
+          "active_path_rows": 421,
+          "old_overlay_path_calls_and_filament_y_reads": 134720,
+          "new_clipped_filament_y_candidates": 62485,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7615,
+          "sum_path_widths": 594
+        },
+        {
+          "frame": 95,
+          "active_path_rows": 404,
+          "old_overlay_path_calls_and_filament_y_reads": 129280,
+          "new_clipped_filament_y_candidates": 59920,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7270,
+          "sum_path_widths": 594
+        },
+        {
+          "frame": 96,
+          "active_path_rows": 389,
+          "old_overlay_path_calls_and_filament_y_reads": 124480,
+          "new_clipped_filament_y_candidates": 57473,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6856,
+          "sum_path_widths": 593
+        },
+        {
+          "frame": 97,
+          "active_path_rows": 432,
+          "old_overlay_path_calls_and_filament_y_reads": 138240,
+          "new_clipped_filament_y_candidates": 63894,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7736,
+          "sum_path_widths": 593
+        },
+        {
+          "frame": 98,
+          "active_path_rows": 408,
+          "old_overlay_path_calls_and_filament_y_reads": 130560,
+          "new_clipped_filament_y_candidates": 60087,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7194,
+          "sum_path_widths": 591
+        },
+        {
+          "frame": 99,
+          "active_path_rows": 398,
+          "old_overlay_path_calls_and_filament_y_reads": 127360,
+          "new_clipped_filament_y_candidates": 58529,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6993,
+          "sum_path_widths": 591
+        },
+        {
+          "frame": 100,
+          "active_path_rows": 420,
+          "old_overlay_path_calls_and_filament_y_reads": 134400,
+          "new_clipped_filament_y_candidates": 61670,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7431,
+          "sum_path_widths": 589
+        },
+        {
+          "frame": 101,
+          "active_path_rows": 408,
+          "old_overlay_path_calls_and_filament_y_reads": 130560,
+          "new_clipped_filament_y_candidates": 59789,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7230,
+          "sum_path_widths": 589
+        },
+        {
+          "frame": 102,
+          "active_path_rows": 392,
+          "old_overlay_path_calls_and_filament_y_reads": 125440,
+          "new_clipped_filament_y_candidates": 57396,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6900,
+          "sum_path_widths": 589
+        },
+        {
+          "frame": 103,
+          "active_path_rows": 431,
+          "old_overlay_path_calls_and_filament_y_reads": 137920,
+          "new_clipped_filament_y_candidates": 63277,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7673,
+          "sum_path_widths": 589
+        },
+        {
+          "frame": 104,
+          "active_path_rows": 412,
+          "old_overlay_path_calls_and_filament_y_reads": 131840,
+          "new_clipped_filament_y_candidates": 60226,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7307,
+          "sum_path_widths": 587
+        },
+        {
+          "frame": 105,
+          "active_path_rows": 401,
+          "old_overlay_path_calls_and_filament_y_reads": 128320,
+          "new_clipped_filament_y_candidates": 58456,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7075,
+          "sum_path_widths": 586
+        },
+        {
+          "frame": 106,
+          "active_path_rows": 422,
+          "old_overlay_path_calls_and_filament_y_reads": 135040,
+          "new_clipped_filament_y_candidates": 61594,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7482,
+          "sum_path_widths": 586
+        },
+        {
+          "frame": 107,
+          "active_path_rows": 409,
+          "old_overlay_path_calls_and_filament_y_reads": 130880,
+          "new_clipped_filament_y_candidates": 59659,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7250,
+          "sum_path_widths": 586
+        },
+        {
+          "frame": 108,
+          "active_path_rows": 394,
+          "old_overlay_path_calls_and_filament_y_reads": 126080,
+          "new_clipped_filament_y_candidates": 57159,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6946,
+          "sum_path_widths": 584
+        },
+        {
+          "frame": 109,
+          "active_path_rows": 432,
+          "old_overlay_path_calls_and_filament_y_reads": 138240,
+          "new_clipped_filament_y_candidates": 62710,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7657,
+          "sum_path_widths": 583
+        },
+        {
+          "frame": 110,
+          "active_path_rows": 412,
+          "old_overlay_path_calls_and_filament_y_reads": 131840,
+          "new_clipped_filament_y_candidates": 59796,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7255,
+          "sum_path_widths": 583
+        },
+        {
+          "frame": 111,
+          "active_path_rows": 402,
+          "old_overlay_path_calls_and_filament_y_reads": 128640,
+          "new_clipped_filament_y_candidates": 58311,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7054,
+          "sum_path_widths": 583
+        },
+        {
+          "frame": 112,
+          "active_path_rows": 422,
+          "old_overlay_path_calls_and_filament_y_reads": 135040,
+          "new_clipped_filament_y_candidates": 61291,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7425,
+          "sum_path_widths": 583
+        },
+        {
+          "frame": 113,
+          "active_path_rows": 408,
+          "old_overlay_path_calls_and_filament_y_reads": 130560,
+          "new_clipped_filament_y_candidates": 59223,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7157,
+          "sum_path_widths": 583
+        },
+        {
+          "frame": 114,
+          "active_path_rows": 392,
+          "old_overlay_path_calls_and_filament_y_reads": 125440,
+          "new_clipped_filament_y_candidates": 56689,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6791,
+          "sum_path_widths": 580
+        },
+        {
+          "frame": 115,
+          "active_path_rows": 432,
+          "old_overlay_path_calls_and_filament_y_reads": 138240,
+          "new_clipped_filament_y_candidates": 62361,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7626,
+          "sum_path_widths": 580
+        },
+        {
+          "frame": 116,
+          "active_path_rows": 408,
+          "old_overlay_path_calls_and_filament_y_reads": 130560,
+          "new_clipped_filament_y_candidates": 58985,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7121,
+          "sum_path_widths": 580
+        },
+        {
+          "frame": 117,
+          "active_path_rows": 397,
+          "old_overlay_path_calls_and_filament_y_reads": 127040,
+          "new_clipped_filament_y_candidates": 57444,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6889,
+          "sum_path_widths": 580
+        },
+        {
+          "frame": 118,
+          "active_path_rows": 417,
+          "old_overlay_path_calls_and_filament_y_reads": 133440,
+          "new_clipped_filament_y_candidates": 60286,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7291,
+          "sum_path_widths": 580
+        },
+        {
+          "frame": 119,
+          "active_path_rows": 401,
+          "old_overlay_path_calls_and_filament_y_reads": 128320,
+          "new_clipped_filament_y_candidates": 57776,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6992,
+          "sum_path_widths": 578
+        },
+        {
+          "frame": 120,
+          "active_path_rows": 384,
+          "old_overlay_path_calls_and_filament_y_reads": 122880,
+          "new_clipped_filament_y_candidates": 55379,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6621,
+          "sum_path_widths": 578
+        },
+        {
+          "frame": 121,
+          "active_path_rows": 426,
+          "old_overlay_path_calls_and_filament_y_reads": 136320,
+          "new_clipped_filament_y_candidates": 61298,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7523,
+          "sum_path_widths": 578
+        },
+        {
+          "frame": 122,
+          "active_path_rows": 399,
+          "old_overlay_path_calls_and_filament_y_reads": 127680,
+          "new_clipped_filament_y_candidates": 57142,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7013,
+          "sum_path_widths": 576
+        },
+        {
+          "frame": 123,
+          "active_path_rows": 384,
+          "old_overlay_path_calls_and_filament_y_reads": 122880,
+          "new_clipped_filament_y_candidates": 55093,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6714,
+          "sum_path_widths": 576
+        },
+        {
+          "frame": 124,
+          "active_path_rows": 405,
+          "old_overlay_path_calls_and_filament_y_reads": 129600,
+          "new_clipped_filament_y_candidates": 58034,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7147,
+          "sum_path_widths": 576
+        },
+        {
+          "frame": 125,
+          "active_path_rows": 388,
+          "old_overlay_path_calls_and_filament_y_reads": 124160,
+          "new_clipped_filament_y_candidates": 55590,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6843,
+          "sum_path_widths": 576
+        },
+        {
+          "frame": 126,
+          "active_path_rows": 371,
+          "old_overlay_path_calls_and_filament_y_reads": 118720,
+          "new_clipped_filament_y_candidates": 53087,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6472,
+          "sum_path_widths": 574
+        },
+        {
+          "frame": 127,
+          "active_path_rows": 416,
+          "old_overlay_path_calls_and_filament_y_reads": 133120,
+          "new_clipped_filament_y_candidates": 59474,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7343,
+          "sum_path_widths": 574
+        },
+        {
+          "frame": 128,
+          "active_path_rows": 390,
+          "old_overlay_path_calls_and_filament_y_reads": 124800,
+          "new_clipped_filament_y_candidates": 55705,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6905,
+          "sum_path_widths": 574
+        },
+        {
+          "frame": 129,
+          "active_path_rows": 375,
+          "old_overlay_path_calls_and_filament_y_reads": 120000,
+          "new_clipped_filament_y_candidates": 53518,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6632,
+          "sum_path_widths": 574
+        },
+        {
+          "frame": 130,
+          "active_path_rows": 400,
+          "old_overlay_path_calls_and_filament_y_reads": 128000,
+          "new_clipped_filament_y_candidates": 57050,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7101,
+          "sum_path_widths": 573
+        },
+        {
+          "frame": 131,
+          "active_path_rows": 382,
+          "old_overlay_path_calls_and_filament_y_reads": 122240,
+          "new_clipped_filament_y_candidates": 54377,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6797,
+          "sum_path_widths": 573
+        },
+        {
+          "frame": 132,
+          "active_path_rows": 365,
+          "old_overlay_path_calls_and_filament_y_reads": 116800,
+          "new_clipped_filament_y_candidates": 51833,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6493,
+          "sum_path_widths": 573
+        },
+        {
+          "frame": 133,
+          "active_path_rows": 407,
+          "old_overlay_path_calls_and_filament_y_reads": 130240,
+          "new_clipped_filament_y_candidates": 57684,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7230,
+          "sum_path_widths": 571
+        },
+        {
+          "frame": 134,
+          "active_path_rows": 384,
+          "old_overlay_path_calls_and_filament_y_reads": 122880,
+          "new_clipped_filament_y_candidates": 54399,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6804,
+          "sum_path_widths": 571
+        },
+        {
+          "frame": 135,
+          "active_path_rows": 374,
+          "old_overlay_path_calls_and_filament_y_reads": 119680,
+          "new_clipped_filament_y_candidates": 52876,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6636,
+          "sum_path_widths": 571
+        },
+        {
+          "frame": 136,
+          "active_path_rows": 393,
+          "old_overlay_path_calls_and_filament_y_reads": 125760,
+          "new_clipped_filament_y_candidates": 55669,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7002,
+          "sum_path_widths": 571
+        },
+        {
+          "frame": 137,
+          "active_path_rows": 383,
+          "old_overlay_path_calls_and_filament_y_reads": 122560,
+          "new_clipped_filament_y_candidates": 54158,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6804,
+          "sum_path_widths": 571
+        },
+        {
+          "frame": 138,
+          "active_path_rows": 368,
+          "old_overlay_path_calls_and_filament_y_reads": 117760,
+          "new_clipped_filament_y_candidates": 51817,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6480,
+          "sum_path_widths": 569
+        },
+        {
+          "frame": 139,
+          "active_path_rows": 405,
+          "old_overlay_path_calls_and_filament_y_reads": 129600,
+          "new_clipped_filament_y_candidates": 57023,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7278,
+          "sum_path_widths": 569
+        },
+        {
+          "frame": 140,
+          "active_path_rows": 382,
+          "old_overlay_path_calls_and_filament_y_reads": 122240,
+          "new_clipped_filament_y_candidates": 53673,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6846,
+          "sum_path_widths": 569
+        },
+        {
+          "frame": 141,
+          "active_path_rows": 373,
+          "old_overlay_path_calls_and_filament_y_reads": 119360,
+          "new_clipped_filament_y_candidates": 52330,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6648,
+          "sum_path_widths": 568
+        },
+        {
+          "frame": 142,
+          "active_path_rows": 393,
+          "old_overlay_path_calls_and_filament_y_reads": 125760,
+          "new_clipped_filament_y_candidates": 55112,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7044,
+          "sum_path_widths": 568
+        },
+        {
+          "frame": 143,
+          "active_path_rows": 378,
+          "old_overlay_path_calls_and_filament_y_reads": 120960,
+          "new_clipped_filament_y_candidates": 53015,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6744,
+          "sum_path_widths": 568
+        },
+        {
+          "frame": 144,
+          "active_path_rows": 364,
+          "old_overlay_path_calls_and_filament_y_reads": 116480,
+          "new_clipped_filament_y_candidates": 50938,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6384,
+          "sum_path_widths": 566
+        },
+        {
+          "frame": 145,
+          "active_path_rows": 403,
+          "old_overlay_path_calls_and_filament_y_reads": 128960,
+          "new_clipped_filament_y_candidates": 56237,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7236,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 146,
+          "active_path_rows": 381,
+          "old_overlay_path_calls_and_filament_y_reads": 121920,
+          "new_clipped_filament_y_candidates": 53237,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6780,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 147,
+          "active_path_rows": 370,
+          "old_overlay_path_calls_and_filament_y_reads": 118400,
+          "new_clipped_filament_y_candidates": 51715,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6546,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 148,
+          "active_path_rows": 392,
+          "old_overlay_path_calls_and_filament_y_reads": 125440,
+          "new_clipped_filament_y_candidates": 54726,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7038,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 149,
+          "active_path_rows": 375,
+          "old_overlay_path_calls_and_filament_y_reads": 120000,
+          "new_clipped_filament_y_candidates": 52396,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6642,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 150,
+          "active_path_rows": 361,
+          "old_overlay_path_calls_and_filament_y_reads": 115520,
+          "new_clipped_filament_y_candidates": 50493,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6342,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 151,
+          "active_path_rows": 403,
+          "old_overlay_path_calls_and_filament_y_reads": 128960,
+          "new_clipped_filament_y_candidates": 56272,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7230,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 152,
+          "active_path_rows": 377,
+          "old_overlay_path_calls_and_filament_y_reads": 120640,
+          "new_clipped_filament_y_candidates": 52674,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6666,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 153,
+          "active_path_rows": 365,
+          "old_overlay_path_calls_and_filament_y_reads": 116800,
+          "new_clipped_filament_y_candidates": 51104,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6438,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 154,
+          "active_path_rows": 386,
+          "old_overlay_path_calls_and_filament_y_reads": 123520,
+          "new_clipped_filament_y_candidates": 53966,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6858,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 155,
+          "active_path_rows": 369,
+          "old_overlay_path_calls_and_filament_y_reads": 118080,
+          "new_clipped_filament_y_candidates": 51568,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6558,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 156,
+          "active_path_rows": 351,
+          "old_overlay_path_calls_and_filament_y_reads": 112320,
+          "new_clipped_filament_y_candidates": 49111,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6162,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 157,
+          "active_path_rows": 399,
+          "old_overlay_path_calls_and_filament_y_reads": 127680,
+          "new_clipped_filament_y_candidates": 55891,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7086,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 158,
+          "active_path_rows": 372,
+          "old_overlay_path_calls_and_filament_y_reads": 119040,
+          "new_clipped_filament_y_candidates": 52041,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6618,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 159,
+          "active_path_rows": 360,
+          "old_overlay_path_calls_and_filament_y_reads": 115200,
+          "new_clipped_filament_y_candidates": 50289,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6420,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 160,
+          "active_path_rows": 382,
+          "old_overlay_path_calls_and_filament_y_reads": 122240,
+          "new_clipped_filament_y_candidates": 53482,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6816,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 161,
+          "active_path_rows": 366,
+          "old_overlay_path_calls_and_filament_y_reads": 117120,
+          "new_clipped_filament_y_candidates": 51154,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6516,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 162,
+          "active_path_rows": 351,
+          "old_overlay_path_calls_and_filament_y_reads": 112320,
+          "new_clipped_filament_y_candidates": 48964,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6186,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 163,
+          "active_path_rows": 393,
+          "old_overlay_path_calls_and_filament_y_reads": 125760,
+          "new_clipped_filament_y_candidates": 54960,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7038,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 164,
+          "active_path_rows": 370,
+          "old_overlay_path_calls_and_filament_y_reads": 118400,
+          "new_clipped_filament_y_candidates": 51651,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6612,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 165,
+          "active_path_rows": 361,
+          "old_overlay_path_calls_and_filament_y_reads": 115520,
+          "new_clipped_filament_y_candidates": 50291,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6450,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 166,
+          "active_path_rows": 382,
+          "old_overlay_path_calls_and_filament_y_reads": 122240,
+          "new_clipped_filament_y_candidates": 53278,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6906,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 167,
+          "active_path_rows": 370,
+          "old_overlay_path_calls_and_filament_y_reads": 118400,
+          "new_clipped_filament_y_candidates": 51526,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6642,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 168,
+          "active_path_rows": 357,
+          "old_overlay_path_calls_and_filament_y_reads": 114240,
+          "new_clipped_filament_y_candidates": 49634,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6390,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 169,
+          "active_path_rows": 394,
+          "old_overlay_path_calls_and_filament_y_reads": 126080,
+          "new_clipped_filament_y_candidates": 54984,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7140,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 170,
+          "active_path_rows": 377,
+          "old_overlay_path_calls_and_filament_y_reads": 120640,
+          "new_clipped_filament_y_candidates": 52494,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6780,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 171,
+          "active_path_rows": 369,
+          "old_overlay_path_calls_and_filament_y_reads": 118080,
+          "new_clipped_filament_y_candidates": 51261,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6684,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 172,
+          "active_path_rows": 388,
+          "old_overlay_path_calls_and_filament_y_reads": 124160,
+          "new_clipped_filament_y_candidates": 54073,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7014,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 173,
+          "active_path_rows": 376,
+          "old_overlay_path_calls_and_filament_y_reads": 120320,
+          "new_clipped_filament_y_candidates": 52332,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6786,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 174,
+          "active_path_rows": 363,
+          "old_overlay_path_calls_and_filament_y_reads": 116160,
+          "new_clipped_filament_y_candidates": 50431,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6516,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 175,
+          "active_path_rows": 402,
+          "old_overlay_path_calls_and_filament_y_reads": 128640,
+          "new_clipped_filament_y_candidates": 56090,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7248,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 176,
+          "active_path_rows": 381,
+          "old_overlay_path_calls_and_filament_y_reads": 121920,
+          "new_clipped_filament_y_candidates": 53081,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6852,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 177,
+          "active_path_rows": 371,
+          "old_overlay_path_calls_and_filament_y_reads": 118720,
+          "new_clipped_filament_y_candidates": 51708,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6624,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 178,
+          "active_path_rows": 392,
+          "old_overlay_path_calls_and_filament_y_reads": 125440,
+          "new_clipped_filament_y_candidates": 54717,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7020,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 179,
+          "active_path_rows": 380,
+          "old_overlay_path_calls_and_filament_y_reads": 121600,
+          "new_clipped_filament_y_candidates": 52954,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6786,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 180,
+          "active_path_rows": 365,
+          "old_overlay_path_calls_and_filament_y_reads": 116800,
+          "new_clipped_filament_y_candidates": 50889,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6426,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 181,
+          "active_path_rows": 404,
+          "old_overlay_path_calls_and_filament_y_reads": 129280,
+          "new_clipped_filament_y_candidates": 56537,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7188,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 182,
+          "active_path_rows": 382,
+          "old_overlay_path_calls_and_filament_y_reads": 122240,
+          "new_clipped_filament_y_candidates": 53333,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6756,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 183,
+          "active_path_rows": 374,
+          "old_overlay_path_calls_and_filament_y_reads": 119680,
+          "new_clipped_filament_y_candidates": 52282,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6564,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 184,
+          "active_path_rows": 397,
+          "old_overlay_path_calls_and_filament_y_reads": 127040,
+          "new_clipped_filament_y_candidates": 55648,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6990,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 185,
+          "active_path_rows": 382,
+          "old_overlay_path_calls_and_filament_y_reads": 122240,
+          "new_clipped_filament_y_candidates": 53572,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6660,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 186,
+          "active_path_rows": 365,
+          "old_overlay_path_calls_and_filament_y_reads": 116800,
+          "new_clipped_filament_y_candidates": 51082,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6300,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 187,
+          "active_path_rows": 410,
+          "old_overlay_path_calls_and_filament_y_reads": 131200,
+          "new_clipped_filament_y_candidates": 57630,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7152,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 188,
+          "active_path_rows": 386,
+          "old_overlay_path_calls_and_filament_y_reads": 123520,
+          "new_clipped_filament_y_candidates": 54229,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6720,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 189,
+          "active_path_rows": 375,
+          "old_overlay_path_calls_and_filament_y_reads": 120000,
+          "new_clipped_filament_y_candidates": 52672,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6492,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 190,
+          "active_path_rows": 396,
+          "old_overlay_path_calls_and_filament_y_reads": 126720,
+          "new_clipped_filament_y_candidates": 55727,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6918,
+          "sum_path_widths": 565
+        },
+        {
+          "frame": 191,
+          "active_path_rows": 381,
+          "old_overlay_path_calls_and_filament_y_reads": 121920,
+          "new_clipped_filament_y_candidates": 53548,
+          "new_far_side_inside_mask_checks_cached_per_cell": 6624,
+          "sum_path_widths": 565
+        }
+      ],
+      "summary": {
+        "active_path_rows": {
+          "min": 351,
+          "mean": 390.54,
+          "max": 439
+        },
+        "old_overlay_path_calls_and_filament_y_reads": {
+          "min": 112320,
+          "mean": 124971.67,
+          "max": 140480
+        },
+        "new_clipped_filament_y_candidates": {
+          "min": 48964,
+          "mean": 57658.54,
+          "max": 65342
+        },
+        "new_far_side_inside_mask_checks_cached_per_cell": {
+          "min": 6162,
+          "mean": 7233.83,
+          "max": 8226
+        },
+        "sum_path_widths": {
+          "min": 565,
+          "mean": 595.34,
+          "max": 635
+        }
+      }
+    },
+    {
+      "preset": 1,
+      "frames": [
+        {
+          "frame": 0,
+          "active_path_rows": 350,
+          "old_overlay_path_calls_and_filament_y_reads": 112000,
+          "new_clipped_filament_y_candidates": 57452,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8191,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 1,
+          "active_path_rows": 397,
+          "old_overlay_path_calls_and_filament_y_reads": 127040,
+          "new_clipped_filament_y_candidates": 65421,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9446,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 2,
+          "active_path_rows": 369,
+          "old_overlay_path_calls_and_filament_y_reads": 118080,
+          "new_clipped_filament_y_candidates": 60723,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8740,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 3,
+          "active_path_rows": 360,
+          "old_overlay_path_calls_and_filament_y_reads": 115200,
+          "new_clipped_filament_y_candidates": 59247,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8544,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 4,
+          "active_path_rows": 382,
+          "old_overlay_path_calls_and_filament_y_reads": 122240,
+          "new_clipped_filament_y_candidates": 62948,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9132,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 5,
+          "active_path_rows": 369,
+          "old_overlay_path_calls_and_filament_y_reads": 118080,
+          "new_clipped_filament_y_candidates": 60855,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8838,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 6,
+          "active_path_rows": 356,
+          "old_overlay_path_calls_and_filament_y_reads": 113920,
+          "new_clipped_filament_y_candidates": 58395,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8328,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 7,
+          "active_path_rows": 395,
+          "old_overlay_path_calls_and_filament_y_reads": 126400,
+          "new_clipped_filament_y_candidates": 65190,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9446,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 8,
+          "active_path_rows": 375,
+          "old_overlay_path_calls_and_filament_y_reads": 120000,
+          "new_clipped_filament_y_candidates": 61769,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8897,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 9,
+          "active_path_rows": 368,
+          "old_overlay_path_calls_and_filament_y_reads": 117760,
+          "new_clipped_filament_y_candidates": 60464,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8642,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 10,
+          "active_path_rows": 386,
+          "old_overlay_path_calls_and_filament_y_reads": 123520,
+          "new_clipped_filament_y_candidates": 63625,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9113,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 11,
+          "active_path_rows": 373,
+          "old_overlay_path_calls_and_filament_y_reads": 119360,
+          "new_clipped_filament_y_candidates": 61354,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8721,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 12,
+          "active_path_rows": 357,
+          "old_overlay_path_calls_and_filament_y_reads": 114240,
+          "new_clipped_filament_y_candidates": 58361,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8152,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 13,
+          "active_path_rows": 397,
+          "old_overlay_path_calls_and_filament_y_reads": 127040,
+          "new_clipped_filament_y_candidates": 65303,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9231,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 14,
+          "active_path_rows": 376,
+          "old_overlay_path_calls_and_filament_y_reads": 120320,
+          "new_clipped_filament_y_candidates": 61649,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8623,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 15,
+          "active_path_rows": 364,
+          "old_overlay_path_calls_and_filament_y_reads": 116480,
+          "new_clipped_filament_y_candidates": 59531,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8270,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 16,
+          "active_path_rows": 384,
+          "old_overlay_path_calls_and_filament_y_reads": 122880,
+          "new_clipped_filament_y_candidates": 62949,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8780,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 17,
+          "active_path_rows": 371,
+          "old_overlay_path_calls_and_filament_y_reads": 118720,
+          "new_clipped_filament_y_candidates": 60704,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8427,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 18,
+          "active_path_rows": 353,
+          "old_overlay_path_calls_and_filament_y_reads": 112960,
+          "new_clipped_filament_y_candidates": 57589,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7956,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 19,
+          "active_path_rows": 397,
+          "old_overlay_path_calls_and_filament_y_reads": 127040,
+          "new_clipped_filament_y_candidates": 65076,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9038,
+          "sum_path_widths": 662
+        },
+        {
+          "frame": 20,
+          "active_path_rows": 372,
+          "old_overlay_path_calls_and_filament_y_reads": 119040,
+          "new_clipped_filament_y_candidates": 60873,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8435,
+          "sum_path_widths": 662
+        },
+        {
+          "frame": 21,
+          "active_path_rows": 358,
+          "old_overlay_path_calls_and_filament_y_reads": 114560,
+          "new_clipped_filament_y_candidates": 58423,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8064,
+          "sum_path_widths": 662
+        },
+        {
+          "frame": 22,
+          "active_path_rows": 383,
+          "old_overlay_path_calls_and_filament_y_reads": 122560,
+          "new_clipped_filament_y_candidates": 62734,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8764,
+          "sum_path_widths": 662
+        },
+        {
+          "frame": 23,
+          "active_path_rows": 366,
+          "old_overlay_path_calls_and_filament_y_reads": 117120,
+          "new_clipped_filament_y_candidates": 59938,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8414,
+          "sum_path_widths": 662
+        },
+        {
+          "frame": 24,
+          "active_path_rows": 343,
+          "old_overlay_path_calls_and_filament_y_reads": 109760,
+          "new_clipped_filament_y_candidates": 55887,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7848,
+          "sum_path_widths": 660
+        },
+        {
+          "frame": 25,
+          "active_path_rows": 395,
+          "old_overlay_path_calls_and_filament_y_reads": 126400,
+          "new_clipped_filament_y_candidates": 64698,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9212,
+          "sum_path_widths": 660
+        },
+        {
+          "frame": 26,
+          "active_path_rows": 367,
+          "old_overlay_path_calls_and_filament_y_reads": 117440,
+          "new_clipped_filament_y_candidates": 59976,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8520,
+          "sum_path_widths": 660
+        },
+        {
+          "frame": 27,
+          "active_path_rows": 352,
+          "old_overlay_path_calls_and_filament_y_reads": 112640,
+          "new_clipped_filament_y_candidates": 57571,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8270,
+          "sum_path_widths": 660
+        },
+        {
+          "frame": 28,
+          "active_path_rows": 377,
+          "old_overlay_path_calls_and_filament_y_reads": 120640,
+          "new_clipped_filament_y_candidates": 61715,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8980,
+          "sum_path_widths": 659
+        },
+        {
+          "frame": 29,
+          "active_path_rows": 361,
+          "old_overlay_path_calls_and_filament_y_reads": 115520,
+          "new_clipped_filament_y_candidates": 58984,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8652,
+          "sum_path_widths": 659
+        },
+        {
+          "frame": 30,
+          "active_path_rows": 337,
+          "old_overlay_path_calls_and_filament_y_reads": 107840,
+          "new_clipped_filament_y_candidates": 55159,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8172,
+          "sum_path_widths": 659
+        },
+        {
+          "frame": 31,
+          "active_path_rows": 392,
+          "old_overlay_path_calls_and_filament_y_reads": 125440,
+          "new_clipped_filament_y_candidates": 64146,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9478,
+          "sum_path_widths": 658
+        },
+        {
+          "frame": 32,
+          "active_path_rows": 363,
+          "old_overlay_path_calls_and_filament_y_reads": 116160,
+          "new_clipped_filament_y_candidates": 59313,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8824,
+          "sum_path_widths": 658
+        },
+        {
+          "frame": 33,
+          "active_path_rows": 349,
+          "old_overlay_path_calls_and_filament_y_reads": 111680,
+          "new_clipped_filament_y_candidates": 57063,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8536,
+          "sum_path_widths": 658
+        },
+        {
+          "frame": 34,
+          "active_path_rows": 375,
+          "old_overlay_path_calls_and_filament_y_reads": 120000,
+          "new_clipped_filament_y_candidates": 61306,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9208,
+          "sum_path_widths": 657
+        },
+        {
+          "frame": 35,
+          "active_path_rows": 359,
+          "old_overlay_path_calls_and_filament_y_reads": 114880,
+          "new_clipped_filament_y_candidates": 58783,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8882,
+          "sum_path_widths": 657
+        },
+        {
+          "frame": 36,
+          "active_path_rows": 342,
+          "old_overlay_path_calls_and_filament_y_reads": 109440,
+          "new_clipped_filament_y_candidates": 55842,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8382,
+          "sum_path_widths": 657
+        },
+        {
+          "frame": 37,
+          "active_path_rows": 389,
+          "old_overlay_path_calls_and_filament_y_reads": 124480,
+          "new_clipped_filament_y_candidates": 63871,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9746,
+          "sum_path_widths": 657
+        },
+        {
+          "frame": 38,
+          "active_path_rows": 367,
+          "old_overlay_path_calls_and_filament_y_reads": 117440,
+          "new_clipped_filament_y_candidates": 60162,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9170,
+          "sum_path_widths": 656
+        },
+        {
+          "frame": 39,
+          "active_path_rows": 357,
+          "old_overlay_path_calls_and_filament_y_reads": 114240,
+          "new_clipped_filament_y_candidates": 58340,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8786,
+          "sum_path_widths": 656
+        },
+        {
+          "frame": 40,
+          "active_path_rows": 381,
+          "old_overlay_path_calls_and_filament_y_reads": 121920,
+          "new_clipped_filament_y_candidates": 62509,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9516,
+          "sum_path_widths": 656
+        },
+        {
+          "frame": 41,
+          "active_path_rows": 368,
+          "old_overlay_path_calls_and_filament_y_reads": 117760,
+          "new_clipped_filament_y_candidates": 60075,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9036,
+          "sum_path_widths": 655
+        },
+        {
+          "frame": 42,
+          "active_path_rows": 355,
+          "old_overlay_path_calls_and_filament_y_reads": 113600,
+          "new_clipped_filament_y_candidates": 57729,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8594,
+          "sum_path_widths": 655
+        },
+        {
+          "frame": 43,
+          "active_path_rows": 396,
+          "old_overlay_path_calls_and_filament_y_reads": 126720,
+          "new_clipped_filament_y_candidates": 64843,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9748,
+          "sum_path_widths": 655
+        },
+        {
+          "frame": 44,
+          "active_path_rows": 377,
+          "old_overlay_path_calls_and_filament_y_reads": 120640,
+          "new_clipped_filament_y_candidates": 61297,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9190,
+          "sum_path_widths": 653
+        },
+        {
+          "frame": 45,
+          "active_path_rows": 368,
+          "old_overlay_path_calls_and_filament_y_reads": 117760,
+          "new_clipped_filament_y_candidates": 59737,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8902,
+          "sum_path_widths": 653
+        },
+        {
+          "frame": 46,
+          "active_path_rows": 392,
+          "old_overlay_path_calls_and_filament_y_reads": 125440,
+          "new_clipped_filament_y_candidates": 63916,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9538,
+          "sum_path_widths": 653
+        },
+        {
+          "frame": 47,
+          "active_path_rows": 378,
+          "old_overlay_path_calls_and_filament_y_reads": 120960,
+          "new_clipped_filament_y_candidates": 61500,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9172,
+          "sum_path_widths": 653
+        },
+        {
+          "frame": 48,
+          "active_path_rows": 361,
+          "old_overlay_path_calls_and_filament_y_reads": 115520,
+          "new_clipped_filament_y_candidates": 58557,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8710,
+          "sum_path_widths": 653
+        },
+        {
+          "frame": 49,
+          "active_path_rows": 408,
+          "old_overlay_path_calls_and_filament_y_reads": 130560,
+          "new_clipped_filament_y_candidates": 66582,
+          "new_far_side_inside_mask_checks_cached_per_cell": 10000,
+          "sum_path_widths": 652
+        },
+        {
+          "frame": 50,
+          "active_path_rows": 384,
+          "old_overlay_path_calls_and_filament_y_reads": 122880,
+          "new_clipped_filament_y_candidates": 62378,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9366,
+          "sum_path_widths": 650
+        },
+        {
+          "frame": 51,
+          "active_path_rows": 372,
+          "old_overlay_path_calls_and_filament_y_reads": 119040,
+          "new_clipped_filament_y_candidates": 60247,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9000,
+          "sum_path_widths": 650
+        },
+        {
+          "frame": 52,
+          "active_path_rows": 395,
+          "old_overlay_path_calls_and_filament_y_reads": 126400,
+          "new_clipped_filament_y_candidates": 64179,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9616,
+          "sum_path_widths": 650
+        },
+        {
+          "frame": 53,
+          "active_path_rows": 378,
+          "old_overlay_path_calls_and_filament_y_reads": 120960,
+          "new_clipped_filament_y_candidates": 61274,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9192,
+          "sum_path_widths": 650
+        },
+        {
+          "frame": 54,
+          "active_path_rows": 359,
+          "old_overlay_path_calls_and_filament_y_reads": 114880,
+          "new_clipped_filament_y_candidates": 57988,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8730,
+          "sum_path_widths": 649
+        },
+        {
+          "frame": 55,
+          "active_path_rows": 409,
+          "old_overlay_path_calls_and_filament_y_reads": 130880,
+          "new_clipped_filament_y_candidates": 66460,
+          "new_far_side_inside_mask_checks_cached_per_cell": 10114,
+          "sum_path_widths": 649
+        },
+        {
+          "frame": 56,
+          "active_path_rows": 381,
+          "old_overlay_path_calls_and_filament_y_reads": 121920,
+          "new_clipped_filament_y_candidates": 61722,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9422,
+          "sum_path_widths": 648
+        },
+        {
+          "frame": 57,
+          "active_path_rows": 369,
+          "old_overlay_path_calls_and_filament_y_reads": 118080,
+          "new_clipped_filament_y_candidates": 59574,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9010,
+          "sum_path_widths": 647
+        },
+        {
+          "frame": 58,
+          "active_path_rows": 396,
+          "old_overlay_path_calls_and_filament_y_reads": 126720,
+          "new_clipped_filament_y_candidates": 64106,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9807,
+          "sum_path_widths": 647
+        },
+        {
+          "frame": 59,
+          "active_path_rows": 378,
+          "old_overlay_path_calls_and_filament_y_reads": 120960,
+          "new_clipped_filament_y_candidates": 61144,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9369,
+          "sum_path_widths": 647
+        },
+        {
+          "frame": 60,
+          "active_path_rows": 359,
+          "old_overlay_path_calls_and_filament_y_reads": 114880,
+          "new_clipped_filament_y_candidates": 57908,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8750,
+          "sum_path_widths": 646
+        },
+        {
+          "frame": 61,
+          "active_path_rows": 410,
+          "old_overlay_path_calls_and_filament_y_reads": 131200,
+          "new_clipped_filament_y_candidates": 66426,
+          "new_far_side_inside_mask_checks_cached_per_cell": 10180,
+          "sum_path_widths": 646
+        },
+        {
+          "frame": 62,
+          "active_path_rows": 384,
+          "old_overlay_path_calls_and_filament_y_reads": 122880,
+          "new_clipped_filament_y_candidates": 62200,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9596,
+          "sum_path_widths": 646
+        },
+        {
+          "frame": 63,
+          "active_path_rows": 374,
+          "old_overlay_path_calls_and_filament_y_reads": 119680,
+          "new_clipped_filament_y_candidates": 60575,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9314,
+          "sum_path_widths": 646
+        },
+        {
+          "frame": 64,
+          "active_path_rows": 399,
+          "old_overlay_path_calls_and_filament_y_reads": 127680,
+          "new_clipped_filament_y_candidates": 64541,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9935,
+          "sum_path_widths": 645
+        },
+        {
+          "frame": 65,
+          "active_path_rows": 384,
+          "old_overlay_path_calls_and_filament_y_reads": 122880,
+          "new_clipped_filament_y_candidates": 62047,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9502,
+          "sum_path_widths": 645
+        },
+        {
+          "frame": 66,
+          "active_path_rows": 371,
+          "old_overlay_path_calls_and_filament_y_reads": 118720,
+          "new_clipped_filament_y_candidates": 59782,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9069,
+          "sum_path_widths": 645
+        },
+        {
+          "frame": 67,
+          "active_path_rows": 414,
+          "old_overlay_path_calls_and_filament_y_reads": 132480,
+          "new_clipped_filament_y_candidates": 67076,
+          "new_far_side_inside_mask_checks_cached_per_cell": 10331,
+          "sum_path_widths": 645
+        },
+        {
+          "frame": 68,
+          "active_path_rows": 393,
+          "old_overlay_path_calls_and_filament_y_reads": 125760,
+          "new_clipped_filament_y_candidates": 63303,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9653,
+          "sum_path_widths": 643
+        },
+        {
+          "frame": 69,
+          "active_path_rows": 388,
+          "old_overlay_path_calls_and_filament_y_reads": 124160,
+          "new_clipped_filament_y_candidates": 62123,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9408,
+          "sum_path_widths": 641
+        },
+        {
+          "frame": 70,
+          "active_path_rows": 407,
+          "old_overlay_path_calls_and_filament_y_reads": 130240,
+          "new_clipped_filament_y_candidates": 65394,
+          "new_far_side_inside_mask_checks_cached_per_cell": 10012,
+          "sum_path_widths": 640
+        },
+        {
+          "frame": 71,
+          "active_path_rows": 398,
+          "old_overlay_path_calls_and_filament_y_reads": 127360,
+          "new_clipped_filament_y_candidates": 63550,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9579,
+          "sum_path_widths": 639
+        },
+        {
+          "frame": 72,
+          "active_path_rows": 389,
+          "old_overlay_path_calls_and_filament_y_reads": 124480,
+          "new_clipped_filament_y_candidates": 61801,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9146,
+          "sum_path_widths": 639
+        },
+        {
+          "frame": 73,
+          "active_path_rows": 424,
+          "old_overlay_path_calls_and_filament_y_reads": 135680,
+          "new_clipped_filament_y_candidates": 67850,
+          "new_far_side_inside_mask_checks_cached_per_cell": 10183,
+          "sum_path_widths": 639
+        },
+        {
+          "frame": 74,
+          "active_path_rows": 406,
+          "old_overlay_path_calls_and_filament_y_reads": 129920,
+          "new_clipped_filament_y_candidates": 64679,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9562,
+          "sum_path_widths": 639
+        },
+        {
+          "frame": 75,
+          "active_path_rows": 399,
+          "old_overlay_path_calls_and_filament_y_reads": 127680,
+          "new_clipped_filament_y_candidates": 63363,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9260,
+          "sum_path_widths": 639
+        },
+        {
+          "frame": 76,
+          "active_path_rows": 419,
+          "old_overlay_path_calls_and_filament_y_reads": 134080,
+          "new_clipped_filament_y_candidates": 66795,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9790,
+          "sum_path_widths": 639
+        },
+        {
+          "frame": 77,
+          "active_path_rows": 406,
+          "old_overlay_path_calls_and_filament_y_reads": 129920,
+          "new_clipped_filament_y_candidates": 64530,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9357,
+          "sum_path_widths": 639
+        },
+        {
+          "frame": 78,
+          "active_path_rows": 393,
+          "old_overlay_path_calls_and_filament_y_reads": 125760,
+          "new_clipped_filament_y_candidates": 62063,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8867,
+          "sum_path_widths": 638
+        },
+        {
+          "frame": 79,
+          "active_path_rows": 432,
+          "old_overlay_path_calls_and_filament_y_reads": 138240,
+          "new_clipped_filament_y_candidates": 68638,
+          "new_far_side_inside_mask_checks_cached_per_cell": 10001,
+          "sum_path_widths": 636
+        },
+        {
+          "frame": 80,
+          "active_path_rows": 412,
+          "old_overlay_path_calls_and_filament_y_reads": 131840,
+          "new_clipped_filament_y_candidates": 65179,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9397,
+          "sum_path_widths": 636
+        },
+        {
+          "frame": 81,
+          "active_path_rows": 403,
+          "old_overlay_path_calls_and_filament_y_reads": 128960,
+          "new_clipped_filament_y_candidates": 63685,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9189,
+          "sum_path_widths": 636
+        },
+        {
+          "frame": 82,
+          "active_path_rows": 422,
+          "old_overlay_path_calls_and_filament_y_reads": 135040,
+          "new_clipped_filament_y_candidates": 66955,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9645,
+          "sum_path_widths": 636
+        },
+        {
+          "frame": 83,
+          "active_path_rows": 408,
+          "old_overlay_path_calls_and_filament_y_reads": 130560,
+          "new_clipped_filament_y_candidates": 64501,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9229,
+          "sum_path_widths": 636
+        },
+        {
+          "frame": 84,
+          "active_path_rows": 391,
+          "old_overlay_path_calls_and_filament_y_reads": 125120,
+          "new_clipped_filament_y_candidates": 61637,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8813,
+          "sum_path_widths": 636
+        },
+        {
+          "frame": 85,
+          "active_path_rows": 430,
+          "old_overlay_path_calls_and_filament_y_reads": 137600,
+          "new_clipped_filament_y_candidates": 68103,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9693,
+          "sum_path_widths": 635
+        },
+        {
+          "frame": 86,
+          "active_path_rows": 405,
+          "old_overlay_path_calls_and_filament_y_reads": 129600,
+          "new_clipped_filament_y_candidates": 63950,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9078,
+          "sum_path_widths": 634
+        },
+        {
+          "frame": 87,
+          "active_path_rows": 394,
+          "old_overlay_path_calls_and_filament_y_reads": 126080,
+          "new_clipped_filament_y_candidates": 62072,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8814,
+          "sum_path_widths": 634
+        },
+        {
+          "frame": 88,
+          "active_path_rows": 418,
+          "old_overlay_path_calls_and_filament_y_reads": 133760,
+          "new_clipped_filament_y_candidates": 65916,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9429,
+          "sum_path_widths": 633
+        },
+        {
+          "frame": 89,
+          "active_path_rows": 399,
+          "old_overlay_path_calls_and_filament_y_reads": 127680,
+          "new_clipped_filament_y_candidates": 62854,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8964,
+          "sum_path_widths": 633
+        },
+        {
+          "frame": 90,
+          "active_path_rows": 382,
+          "old_overlay_path_calls_and_filament_y_reads": 122240,
+          "new_clipped_filament_y_candidates": 59838,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8493,
+          "sum_path_widths": 632
+        },
+        {
+          "frame": 91,
+          "active_path_rows": 426,
+          "old_overlay_path_calls_and_filament_y_reads": 136320,
+          "new_clipped_filament_y_candidates": 67148,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9672,
+          "sum_path_widths": 632
+        },
+        {
+          "frame": 92,
+          "active_path_rows": 402,
+          "old_overlay_path_calls_and_filament_y_reads": 128640,
+          "new_clipped_filament_y_candidates": 63079,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9093,
+          "sum_path_widths": 630
+        },
+        {
+          "frame": 93,
+          "active_path_rows": 388,
+          "old_overlay_path_calls_and_filament_y_reads": 124160,
+          "new_clipped_filament_y_candidates": 60843,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8757,
+          "sum_path_widths": 630
+        },
+        {
+          "frame": 94,
+          "active_path_rows": 411,
+          "old_overlay_path_calls_and_filament_y_reads": 131520,
+          "new_clipped_filament_y_candidates": 64281,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9315,
+          "sum_path_widths": 628
+        },
+        {
+          "frame": 95,
+          "active_path_rows": 398,
+          "old_overlay_path_calls_and_filament_y_reads": 127360,
+          "new_clipped_filament_y_candidates": 62195,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8979,
+          "sum_path_widths": 628
+        },
+        {
+          "frame": 96,
+          "active_path_rows": 380,
+          "old_overlay_path_calls_and_filament_y_reads": 121600,
+          "new_clipped_filament_y_candidates": 59156,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8400,
+          "sum_path_widths": 628
+        },
+        {
+          "frame": 97,
+          "active_path_rows": 425,
+          "old_overlay_path_calls_and_filament_y_reads": 136000,
+          "new_clipped_filament_y_candidates": 66424,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9604,
+          "sum_path_widths": 626
+        },
+        {
+          "frame": 98,
+          "active_path_rows": 399,
+          "old_overlay_path_calls_and_filament_y_reads": 127680,
+          "new_clipped_filament_y_candidates": 62247,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8904,
+          "sum_path_widths": 626
+        },
+        {
+          "frame": 99,
+          "active_path_rows": 392,
+          "old_overlay_path_calls_and_filament_y_reads": 125440,
+          "new_clipped_filament_y_candidates": 60962,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8664,
+          "sum_path_widths": 625
+        },
+        {
+          "frame": 100,
+          "active_path_rows": 412,
+          "old_overlay_path_calls_and_filament_y_reads": 131840,
+          "new_clipped_filament_y_candidates": 64246,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9200,
+          "sum_path_widths": 625
+        },
+        {
+          "frame": 101,
+          "active_path_rows": 403,
+          "old_overlay_path_calls_and_filament_y_reads": 128960,
+          "new_clipped_filament_y_candidates": 62776,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8924,
+          "sum_path_widths": 625
+        },
+        {
+          "frame": 102,
+          "active_path_rows": 388,
+          "old_overlay_path_calls_and_filament_y_reads": 124160,
+          "new_clipped_filament_y_candidates": 59878,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8352,
+          "sum_path_widths": 623
+        },
+        {
+          "frame": 103,
+          "active_path_rows": 424,
+          "old_overlay_path_calls_and_filament_y_reads": 135680,
+          "new_clipped_filament_y_candidates": 65763,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9368,
+          "sum_path_widths": 622
+        },
+        {
+          "frame": 104,
+          "active_path_rows": 407,
+          "old_overlay_path_calls_and_filament_y_reads": 130240,
+          "new_clipped_filament_y_candidates": 62931,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8816,
+          "sum_path_widths": 622
+        },
+        {
+          "frame": 105,
+          "active_path_rows": 396,
+          "old_overlay_path_calls_and_filament_y_reads": 126720,
+          "new_clipped_filament_y_candidates": 61084,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8484,
+          "sum_path_widths": 622
+        },
+        {
+          "frame": 106,
+          "active_path_rows": 415,
+          "old_overlay_path_calls_and_filament_y_reads": 132800,
+          "new_clipped_filament_y_candidates": 64152,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8892,
+          "sum_path_widths": 622
+        },
+        {
+          "frame": 107,
+          "active_path_rows": 403,
+          "old_overlay_path_calls_and_filament_y_reads": 128960,
+          "new_clipped_filament_y_candidates": 61985,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8560,
+          "sum_path_widths": 620
+        },
+        {
+          "frame": 108,
+          "active_path_rows": 389,
+          "old_overlay_path_calls_and_filament_y_reads": 124480,
+          "new_clipped_filament_y_candidates": 59473,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8116,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 109,
+          "active_path_rows": 424,
+          "old_overlay_path_calls_and_filament_y_reads": 135680,
+          "new_clipped_filament_y_candidates": 65188,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8968,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 110,
+          "active_path_rows": 402,
+          "old_overlay_path_calls_and_filament_y_reads": 128640,
+          "new_clipped_filament_y_candidates": 61633,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8396,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 111,
+          "active_path_rows": 392,
+          "old_overlay_path_calls_and_filament_y_reads": 125440,
+          "new_clipped_filament_y_candidates": 59996,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8120,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 112,
+          "active_path_rows": 409,
+          "old_overlay_path_calls_and_filament_y_reads": 130880,
+          "new_clipped_filament_y_candidates": 62581,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8492,
+          "sum_path_widths": 617
+        },
+        {
+          "frame": 113,
+          "active_path_rows": 395,
+          "old_overlay_path_calls_and_filament_y_reads": 126400,
+          "new_clipped_filament_y_candidates": 60289,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8140,
+          "sum_path_widths": 617
+        },
+        {
+          "frame": 114,
+          "active_path_rows": 377,
+          "old_overlay_path_calls_and_filament_y_reads": 120640,
+          "new_clipped_filament_y_candidates": 57277,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7676,
+          "sum_path_widths": 617
+        },
+        {
+          "frame": 115,
+          "active_path_rows": 420,
+          "old_overlay_path_calls_and_filament_y_reads": 134400,
+          "new_clipped_filament_y_candidates": 64080,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8750,
+          "sum_path_widths": 615
+        },
+        {
+          "frame": 116,
+          "active_path_rows": 391,
+          "old_overlay_path_calls_and_filament_y_reads": 125120,
+          "new_clipped_filament_y_candidates": 59474,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8001,
+          "sum_path_widths": 615
+        },
+        {
+          "frame": 117,
+          "active_path_rows": 375,
+          "old_overlay_path_calls_and_filament_y_reads": 120000,
+          "new_clipped_filament_y_candidates": 56890,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7616,
+          "sum_path_widths": 615
+        },
+        {
+          "frame": 118,
+          "active_path_rows": 399,
+          "old_overlay_path_calls_and_filament_y_reads": 127680,
+          "new_clipped_filament_y_candidates": 60824,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8344,
+          "sum_path_widths": 615
+        },
+        {
+          "frame": 119,
+          "active_path_rows": 383,
+          "old_overlay_path_calls_and_filament_y_reads": 122560,
+          "new_clipped_filament_y_candidates": 58162,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7925,
+          "sum_path_widths": 613
+        },
+        {
+          "frame": 120,
+          "active_path_rows": 358,
+          "old_overlay_path_calls_and_filament_y_reads": 114560,
+          "new_clipped_filament_y_candidates": 54245,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7330,
+          "sum_path_widths": 613
+        },
+        {
+          "frame": 121,
+          "active_path_rows": 409,
+          "old_overlay_path_calls_and_filament_y_reads": 130880,
+          "new_clipped_filament_y_candidates": 62235,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8660,
+          "sum_path_widths": 613
+        },
+        {
+          "frame": 122,
+          "active_path_rows": 383,
+          "old_overlay_path_calls_and_filament_y_reads": 122560,
+          "new_clipped_filament_y_candidates": 58001,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8010,
+          "sum_path_widths": 612
+        },
+        {
+          "frame": 123,
+          "active_path_rows": 366,
+          "old_overlay_path_calls_and_filament_y_reads": 117120,
+          "new_clipped_filament_y_candidates": 55435,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7685,
+          "sum_path_widths": 612
+        },
+        {
+          "frame": 124,
+          "active_path_rows": 392,
+          "old_overlay_path_calls_and_filament_y_reads": 125440,
+          "new_clipped_filament_y_candidates": 59484,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8350,
+          "sum_path_widths": 612
+        },
+        {
+          "frame": 125,
+          "active_path_rows": 374,
+          "old_overlay_path_calls_and_filament_y_reads": 119680,
+          "new_clipped_filament_y_candidates": 56499,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7935,
+          "sum_path_widths": 610
+        },
+        {
+          "frame": 126,
+          "active_path_rows": 353,
+          "old_overlay_path_calls_and_filament_y_reads": 112960,
+          "new_clipped_filament_y_candidates": 53329,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7520,
+          "sum_path_widths": 610
+        },
+        {
+          "frame": 127,
+          "active_path_rows": 402,
+          "old_overlay_path_calls_and_filament_y_reads": 128640,
+          "new_clipped_filament_y_candidates": 60886,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8690,
+          "sum_path_widths": 610
+        },
+        {
+          "frame": 128,
+          "active_path_rows": 374,
+          "old_overlay_path_calls_and_filament_y_reads": 119680,
+          "new_clipped_filament_y_candidates": 56613,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8095,
+          "sum_path_widths": 610
+        },
+        {
+          "frame": 129,
+          "active_path_rows": 363,
+          "old_overlay_path_calls_and_filament_y_reads": 116160,
+          "new_clipped_filament_y_candidates": 54944,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7825,
+          "sum_path_widths": 610
+        },
+        {
+          "frame": 130,
+          "active_path_rows": 385,
+          "old_overlay_path_calls_and_filament_y_reads": 123200,
+          "new_clipped_filament_y_candidates": 58101,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8330,
+          "sum_path_widths": 608
+        },
+        {
+          "frame": 131,
+          "active_path_rows": 371,
+          "old_overlay_path_calls_and_filament_y_reads": 118720,
+          "new_clipped_filament_y_candidates": 55963,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7970,
+          "sum_path_widths": 608
+        },
+        {
+          "frame": 132,
+          "active_path_rows": 353,
+          "old_overlay_path_calls_and_filament_y_reads": 112960,
+          "new_clipped_filament_y_candidates": 52995,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7410,
+          "sum_path_widths": 608
+        },
+        {
+          "frame": 133,
+          "active_path_rows": 397,
+          "old_overlay_path_calls_and_filament_y_reads": 127040,
+          "new_clipped_filament_y_candidates": 59852,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8565,
+          "sum_path_widths": 607
+        },
+        {
+          "frame": 134,
+          "active_path_rows": 373,
+          "old_overlay_path_calls_and_filament_y_reads": 119360,
+          "new_clipped_filament_y_candidates": 56149,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8005,
+          "sum_path_widths": 607
+        },
+        {
+          "frame": 135,
+          "active_path_rows": 364,
+          "old_overlay_path_calls_and_filament_y_reads": 116480,
+          "new_clipped_filament_y_candidates": 54498,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7700,
+          "sum_path_widths": 605
+        },
+        {
+          "frame": 136,
+          "active_path_rows": 387,
+          "old_overlay_path_calls_and_filament_y_reads": 123840,
+          "new_clipped_filament_y_candidates": 58137,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8295,
+          "sum_path_widths": 605
+        },
+        {
+          "frame": 137,
+          "active_path_rows": 372,
+          "old_overlay_path_calls_and_filament_y_reads": 119040,
+          "new_clipped_filament_y_candidates": 55722,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7900,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 138,
+          "active_path_rows": 357,
+          "old_overlay_path_calls_and_filament_y_reads": 114240,
+          "new_clipped_filament_y_candidates": 53193,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7465,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 139,
+          "active_path_rows": 396,
+          "old_overlay_path_calls_and_filament_y_reads": 126720,
+          "new_clipped_filament_y_candidates": 59428,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8460,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 140,
+          "active_path_rows": 371,
+          "old_overlay_path_calls_and_filament_y_reads": 118720,
+          "new_clipped_filament_y_candidates": 55465,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7775,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 141,
+          "active_path_rows": 362,
+          "old_overlay_path_calls_and_filament_y_reads": 115840,
+          "new_clipped_filament_y_candidates": 54018,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7540,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 142,
+          "active_path_rows": 384,
+          "old_overlay_path_calls_and_filament_y_reads": 122880,
+          "new_clipped_filament_y_candidates": 57594,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8190,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 143,
+          "active_path_rows": 368,
+          "old_overlay_path_calls_and_filament_y_reads": 117760,
+          "new_clipped_filament_y_candidates": 55076,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7775,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 144,
+          "active_path_rows": 348,
+          "old_overlay_path_calls_and_filament_y_reads": 111360,
+          "new_clipped_filament_y_candidates": 51952,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7305,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 145,
+          "active_path_rows": 394,
+          "old_overlay_path_calls_and_filament_y_reads": 126080,
+          "new_clipped_filament_y_candidates": 59150,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8530,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 146,
+          "active_path_rows": 367,
+          "old_overlay_path_calls_and_filament_y_reads": 117440,
+          "new_clipped_filament_y_candidates": 55057,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7935,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 147,
+          "active_path_rows": 353,
+          "old_overlay_path_calls_and_filament_y_reads": 112960,
+          "new_clipped_filament_y_candidates": 52789,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7555,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 148,
+          "active_path_rows": 378,
+          "old_overlay_path_calls_and_filament_y_reads": 120960,
+          "new_clipped_filament_y_candidates": 56750,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8275,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 149,
+          "active_path_rows": 362,
+          "old_overlay_path_calls_and_filament_y_reads": 115840,
+          "new_clipped_filament_y_candidates": 54150,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7840,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 150,
+          "active_path_rows": 337,
+          "old_overlay_path_calls_and_filament_y_reads": 107840,
+          "new_clipped_filament_y_candidates": 50287,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7245,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 151,
+          "active_path_rows": 391,
+          "old_overlay_path_calls_and_filament_y_reads": 125120,
+          "new_clipped_filament_y_candidates": 58633,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8630,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 152,
+          "active_path_rows": 360,
+          "old_overlay_path_calls_and_filament_y_reads": 115200,
+          "new_clipped_filament_y_candidates": 53914,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7945,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 153,
+          "active_path_rows": 350,
+          "old_overlay_path_calls_and_filament_y_reads": 112000,
+          "new_clipped_filament_y_candidates": 52370,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7780,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 154,
+          "active_path_rows": 377,
+          "old_overlay_path_calls_and_filament_y_reads": 120640,
+          "new_clipped_filament_y_candidates": 56585,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8465,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 155,
+          "active_path_rows": 357,
+          "old_overlay_path_calls_and_filament_y_reads": 114240,
+          "new_clipped_filament_y_candidates": 53563,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8050,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 156,
+          "active_path_rows": 337,
+          "old_overlay_path_calls_and_filament_y_reads": 107840,
+          "new_clipped_filament_y_candidates": 50403,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7525,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 157,
+          "active_path_rows": 386,
+          "old_overlay_path_calls_and_filament_y_reads": 123520,
+          "new_clipped_filament_y_candidates": 58026,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8805,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 158,
+          "active_path_rows": 361,
+          "old_overlay_path_calls_and_filament_y_reads": 115520,
+          "new_clipped_filament_y_candidates": 54205,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8245,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 159,
+          "active_path_rows": 350,
+          "old_overlay_path_calls_and_filament_y_reads": 112000,
+          "new_clipped_filament_y_candidates": 52472,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7920,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 160,
+          "active_path_rows": 373,
+          "old_overlay_path_calls_and_filament_y_reads": 119360,
+          "new_clipped_filament_y_candidates": 56141,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8570,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 161,
+          "active_path_rows": 361,
+          "old_overlay_path_calls_and_filament_y_reads": 115520,
+          "new_clipped_filament_y_candidates": 54189,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8225,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 162,
+          "active_path_rows": 351,
+          "old_overlay_path_calls_and_filament_y_reads": 112320,
+          "new_clipped_filament_y_candidates": 52507,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7865,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 163,
+          "active_path_rows": 390,
+          "old_overlay_path_calls_and_filament_y_reads": 124800,
+          "new_clipped_filament_y_candidates": 58714,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8965,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 164,
+          "active_path_rows": 370,
+          "old_overlay_path_calls_and_filament_y_reads": 118400,
+          "new_clipped_filament_y_candidates": 55534,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8405,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 165,
+          "active_path_rows": 364,
+          "old_overlay_path_calls_and_filament_y_reads": 116480,
+          "new_clipped_filament_y_candidates": 54636,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8280,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 166,
+          "active_path_rows": 383,
+          "old_overlay_path_calls_and_filament_y_reads": 122560,
+          "new_clipped_filament_y_candidates": 57747,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8805,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 167,
+          "active_path_rows": 371,
+          "old_overlay_path_calls_and_filament_y_reads": 118720,
+          "new_clipped_filament_y_candidates": 55631,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8335,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 168,
+          "active_path_rows": 363,
+          "old_overlay_path_calls_and_filament_y_reads": 116160,
+          "new_clipped_filament_y_candidates": 54199,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8010,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 169,
+          "active_path_rows": 396,
+          "old_overlay_path_calls_and_filament_y_reads": 126720,
+          "new_clipped_filament_y_candidates": 59820,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9045,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 170,
+          "active_path_rows": 381,
+          "old_overlay_path_calls_and_filament_y_reads": 121920,
+          "new_clipped_filament_y_candidates": 57193,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8485,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 171,
+          "active_path_rows": 371,
+          "old_overlay_path_calls_and_filament_y_reads": 118720,
+          "new_clipped_filament_y_candidates": 55449,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8140,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 172,
+          "active_path_rows": 391,
+          "old_overlay_path_calls_and_filament_y_reads": 125120,
+          "new_clipped_filament_y_candidates": 58919,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8760,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 173,
+          "active_path_rows": 380,
+          "old_overlay_path_calls_and_filament_y_reads": 121600,
+          "new_clipped_filament_y_candidates": 57060,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8415,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 174,
+          "active_path_rows": 366,
+          "old_overlay_path_calls_and_filament_y_reads": 117120,
+          "new_clipped_filament_y_candidates": 54690,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7980,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 175,
+          "active_path_rows": 403,
+          "old_overlay_path_calls_and_filament_y_reads": 128960,
+          "new_clipped_filament_y_candidates": 60897,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9035,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 176,
+          "active_path_rows": 381,
+          "old_overlay_path_calls_and_filament_y_reads": 121920,
+          "new_clipped_filament_y_candidates": 57319,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8420,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 177,
+          "active_path_rows": 374,
+          "old_overlay_path_calls_and_filament_y_reads": 119680,
+          "new_clipped_filament_y_candidates": 56144,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8220,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 178,
+          "active_path_rows": 389,
+          "old_overlay_path_calls_and_filament_y_reads": 124480,
+          "new_clipped_filament_y_candidates": 58731,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8710,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 179,
+          "active_path_rows": 373,
+          "old_overlay_path_calls_and_filament_y_reads": 119360,
+          "new_clipped_filament_y_candidates": 56109,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8275,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 180,
+          "active_path_rows": 360,
+          "old_overlay_path_calls_and_filament_y_reads": 115200,
+          "new_clipped_filament_y_candidates": 53976,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7930,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 181,
+          "active_path_rows": 400,
+          "old_overlay_path_calls_and_filament_y_reads": 128000,
+          "new_clipped_filament_y_candidates": 60424,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9050,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 182,
+          "active_path_rows": 375,
+          "old_overlay_path_calls_and_filament_y_reads": 120000,
+          "new_clipped_filament_y_candidates": 56459,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8400,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 183,
+          "active_path_rows": 364,
+          "old_overlay_path_calls_and_filament_y_reads": 116480,
+          "new_clipped_filament_y_candidates": 54724,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8110,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 184,
+          "active_path_rows": 386,
+          "old_overlay_path_calls_and_filament_y_reads": 123520,
+          "new_clipped_filament_y_candidates": 58276,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8795,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 185,
+          "active_path_rows": 374,
+          "old_overlay_path_calls_and_filament_y_reads": 119680,
+          "new_clipped_filament_y_candidates": 56326,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8415,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 186,
+          "active_path_rows": 360,
+          "old_overlay_path_calls_and_filament_y_reads": 115200,
+          "new_clipped_filament_y_candidates": 54000,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7980,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 187,
+          "active_path_rows": 400,
+          "old_overlay_path_calls_and_filament_y_reads": 128000,
+          "new_clipped_filament_y_candidates": 60478,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9260,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 188,
+          "active_path_rows": 381,
+          "old_overlay_path_calls_and_filament_y_reads": 121920,
+          "new_clipped_filament_y_candidates": 57459,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8665,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 189,
+          "active_path_rows": 375,
+          "old_overlay_path_calls_and_filament_y_reads": 120000,
+          "new_clipped_filament_y_candidates": 56321,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8375,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 190,
+          "active_path_rows": 392,
+          "old_overlay_path_calls_and_filament_y_reads": 125440,
+          "new_clipped_filament_y_candidates": 59156,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8935,
+          "sum_path_widths": 604
+        },
+        {
+          "frame": 191,
+          "active_path_rows": 382,
+          "old_overlay_path_calls_and_filament_y_reads": 122240,
+          "new_clipped_filament_y_candidates": 57414,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8555,
+          "sum_path_widths": 604
+        }
+      ],
+      "summary": {
+        "active_path_rows": {
+          "min": 337,
+          "mean": 381.92,
+          "max": 432
+        },
+        "old_overlay_path_calls_and_filament_y_reads": {
+          "min": 107840,
+          "mean": 122213.33,
+          "max": 138240
+        },
+        "new_clipped_filament_y_candidates": {
+          "min": 50287,
+          "mean": 59783.16,
+          "max": 68638
+        },
+        "new_far_side_inside_mask_checks_cached_per_cell": {
+          "min": 7245,
+          "mean": 8690.64,
+          "max": 10331
+        },
+        "sum_path_widths": {
+          "min": 604,
+          "mean": 629.65,
+          "max": 663
+        }
+      }
+    },
+    {
+      "preset": 2,
+      "frames": [
+        {
+          "frame": 0,
+          "active_path_rows": 376,
+          "old_overlay_path_calls_and_filament_y_reads": 120320,
+          "new_clipped_filament_y_candidates": 63564,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8276,
+          "sum_path_widths": 681
+        },
+        {
+          "frame": 1,
+          "active_path_rows": 425,
+          "old_overlay_path_calls_and_filament_y_reads": 136000,
+          "new_clipped_filament_y_candidates": 71724,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9433,
+          "sum_path_widths": 681
+        },
+        {
+          "frame": 2,
+          "active_path_rows": 400,
+          "old_overlay_path_calls_and_filament_y_reads": 128000,
+          "new_clipped_filament_y_candidates": 67653,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8935,
+          "sum_path_widths": 681
+        },
+        {
+          "frame": 3,
+          "active_path_rows": 389,
+          "old_overlay_path_calls_and_filament_y_reads": 124480,
+          "new_clipped_filament_y_candidates": 65794,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8642,
+          "sum_path_widths": 681
+        },
+        {
+          "frame": 4,
+          "active_path_rows": 416,
+          "old_overlay_path_calls_and_filament_y_reads": 133120,
+          "new_clipped_filament_y_candidates": 70377,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9267,
+          "sum_path_widths": 681
+        },
+        {
+          "frame": 5,
+          "active_path_rows": 402,
+          "old_overlay_path_calls_and_filament_y_reads": 128640,
+          "new_clipped_filament_y_candidates": 68040,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8979,
+          "sum_path_widths": 681
+        },
+        {
+          "frame": 6,
+          "active_path_rows": 386,
+          "old_overlay_path_calls_and_filament_y_reads": 123520,
+          "new_clipped_filament_y_candidates": 65345,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8564,
+          "sum_path_widths": 681
+        },
+        {
+          "frame": 7,
+          "active_path_rows": 430,
+          "old_overlay_path_calls_and_filament_y_reads": 137600,
+          "new_clipped_filament_y_candidates": 72717,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9648,
+          "sum_path_widths": 681
+        },
+        {
+          "frame": 8,
+          "active_path_rows": 408,
+          "old_overlay_path_calls_and_filament_y_reads": 130560,
+          "new_clipped_filament_y_candidates": 69031,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9106,
+          "sum_path_widths": 681
+        },
+        {
+          "frame": 9,
+          "active_path_rows": 399,
+          "old_overlay_path_calls_and_filament_y_reads": 127680,
+          "new_clipped_filament_y_candidates": 67482,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8857,
+          "sum_path_widths": 681
+        },
+        {
+          "frame": 10,
+          "active_path_rows": 420,
+          "old_overlay_path_calls_and_filament_y_reads": 134400,
+          "new_clipped_filament_y_candidates": 70952,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9399,
+          "sum_path_widths": 681
+        },
+        {
+          "frame": 11,
+          "active_path_rows": 406,
+          "old_overlay_path_calls_and_filament_y_reads": 129920,
+          "new_clipped_filament_y_candidates": 68583,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9033,
+          "sum_path_widths": 681
+        },
+        {
+          "frame": 12,
+          "active_path_rows": 387,
+          "old_overlay_path_calls_and_filament_y_reads": 123840,
+          "new_clipped_filament_y_candidates": 65330,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8530,
+          "sum_path_widths": 681
+        },
+        {
+          "frame": 13,
+          "active_path_rows": 427,
+          "old_overlay_path_calls_and_filament_y_reads": 136640,
+          "new_clipped_filament_y_candidates": 71915,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9614,
+          "sum_path_widths": 681
+        },
+        {
+          "frame": 14,
+          "active_path_rows": 404,
+          "old_overlay_path_calls_and_filament_y_reads": 129280,
+          "new_clipped_filament_y_candidates": 68074,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9033,
+          "sum_path_widths": 681
+        },
+        {
+          "frame": 15,
+          "active_path_rows": 395,
+          "old_overlay_path_calls_and_filament_y_reads": 126400,
+          "new_clipped_filament_y_candidates": 66509,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8779,
+          "sum_path_widths": 681
+        },
+        {
+          "frame": 16,
+          "active_path_rows": 413,
+          "old_overlay_path_calls_and_filament_y_reads": 132160,
+          "new_clipped_filament_y_candidates": 69453,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9243,
+          "sum_path_widths": 681
+        },
+        {
+          "frame": 17,
+          "active_path_rows": 396,
+          "old_overlay_path_calls_and_filament_y_reads": 126720,
+          "new_clipped_filament_y_candidates": 66635,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8867,
+          "sum_path_widths": 681
+        },
+        {
+          "frame": 18,
+          "active_path_rows": 378,
+          "old_overlay_path_calls_and_filament_y_reads": 120960,
+          "new_clipped_filament_y_candidates": 63560,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8364,
+          "sum_path_widths": 679
+        },
+        {
+          "frame": 19,
+          "active_path_rows": 419,
+          "old_overlay_path_calls_and_filament_y_reads": 134080,
+          "new_clipped_filament_y_candidates": 70169,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9409,
+          "sum_path_widths": 679
+        },
+        {
+          "frame": 20,
+          "active_path_rows": 393,
+          "old_overlay_path_calls_and_filament_y_reads": 125760,
+          "new_clipped_filament_y_candidates": 65907,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8823,
+          "sum_path_widths": 679
+        },
+        {
+          "frame": 21,
+          "active_path_rows": 379,
+          "old_overlay_path_calls_and_filament_y_reads": 121280,
+          "new_clipped_filament_y_candidates": 63573,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8442,
+          "sum_path_widths": 679
+        },
+        {
+          "frame": 22,
+          "active_path_rows": 401,
+          "old_overlay_path_calls_and_filament_y_reads": 128320,
+          "new_clipped_filament_y_candidates": 67152,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8979,
+          "sum_path_widths": 679
+        },
+        {
+          "frame": 23,
+          "active_path_rows": 382,
+          "old_overlay_path_calls_and_filament_y_reads": 122240,
+          "new_clipped_filament_y_candidates": 63952,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8559,
+          "sum_path_widths": 678
+        },
+        {
+          "frame": 24,
+          "active_path_rows": 359,
+          "old_overlay_path_calls_and_filament_y_reads": 114880,
+          "new_clipped_filament_y_candidates": 60307,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7929,
+          "sum_path_widths": 678
+        },
+        {
+          "frame": 25,
+          "active_path_rows": 411,
+          "old_overlay_path_calls_and_filament_y_reads": 131520,
+          "new_clipped_filament_y_candidates": 68861,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9252,
+          "sum_path_widths": 678
+        },
+        {
+          "frame": 26,
+          "active_path_rows": 381,
+          "old_overlay_path_calls_and_filament_y_reads": 121920,
+          "new_clipped_filament_y_candidates": 63761,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8495,
+          "sum_path_widths": 677
+        },
+        {
+          "frame": 27,
+          "active_path_rows": 370,
+          "old_overlay_path_calls_and_filament_y_reads": 118400,
+          "new_clipped_filament_y_candidates": 61942,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8280,
+          "sum_path_widths": 677
+        },
+        {
+          "frame": 28,
+          "active_path_rows": 397,
+          "old_overlay_path_calls_and_filament_y_reads": 127040,
+          "new_clipped_filament_y_candidates": 66573,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8905,
+          "sum_path_widths": 677
+        },
+        {
+          "frame": 29,
+          "active_path_rows": 379,
+          "old_overlay_path_calls_and_filament_y_reads": 121280,
+          "new_clipped_filament_y_candidates": 63462,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8568,
+          "sum_path_widths": 676
+        },
+        {
+          "frame": 30,
+          "active_path_rows": 360,
+          "old_overlay_path_calls_and_filament_y_reads": 115200,
+          "new_clipped_filament_y_candidates": 60422,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8202,
+          "sum_path_widths": 676
+        },
+        {
+          "frame": 31,
+          "active_path_rows": 412,
+          "old_overlay_path_calls_and_filament_y_reads": 131840,
+          "new_clipped_filament_y_candidates": 69040,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9276,
+          "sum_path_widths": 676
+        },
+        {
+          "frame": 32,
+          "active_path_rows": 387,
+          "old_overlay_path_calls_and_filament_y_reads": 123840,
+          "new_clipped_filament_y_candidates": 64923,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8817,
+          "sum_path_widths": 675
+        },
+        {
+          "frame": 33,
+          "active_path_rows": 376,
+          "old_overlay_path_calls_and_filament_y_reads": 120320,
+          "new_clipped_filament_y_candidates": 63145,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8612,
+          "sum_path_widths": 675
+        },
+        {
+          "frame": 34,
+          "active_path_rows": 402,
+          "old_overlay_path_calls_and_filament_y_reads": 128640,
+          "new_clipped_filament_y_candidates": 67440,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9193,
+          "sum_path_widths": 675
+        },
+        {
+          "frame": 35,
+          "active_path_rows": 386,
+          "old_overlay_path_calls_and_filament_y_reads": 123520,
+          "new_clipped_filament_y_candidates": 64849,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8905,
+          "sum_path_widths": 675
+        },
+        {
+          "frame": 36,
+          "active_path_rows": 372,
+          "old_overlay_path_calls_and_filament_y_reads": 119040,
+          "new_clipped_filament_y_candidates": 62434,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8451,
+          "sum_path_widths": 674
+        },
+        {
+          "frame": 37,
+          "active_path_rows": 419,
+          "old_overlay_path_calls_and_filament_y_reads": 134080,
+          "new_clipped_filament_y_candidates": 70342,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9618,
+          "sum_path_widths": 674
+        },
+        {
+          "frame": 38,
+          "active_path_rows": 398,
+          "old_overlay_path_calls_and_filament_y_reads": 127360,
+          "new_clipped_filament_y_candidates": 66480,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9040,
+          "sum_path_widths": 672
+        },
+        {
+          "frame": 39,
+          "active_path_rows": 388,
+          "old_overlay_path_calls_and_filament_y_reads": 124160,
+          "new_clipped_filament_y_candidates": 64816,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8794,
+          "sum_path_widths": 672
+        },
+        {
+          "frame": 40,
+          "active_path_rows": 413,
+          "old_overlay_path_calls_and_filament_y_reads": 132160,
+          "new_clipped_filament_y_candidates": 68974,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9374,
+          "sum_path_widths": 672
+        },
+        {
+          "frame": 41,
+          "active_path_rows": 400,
+          "old_overlay_path_calls_and_filament_y_reads": 128000,
+          "new_clipped_filament_y_candidates": 66514,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8872,
+          "sum_path_widths": 670
+        },
+        {
+          "frame": 42,
+          "active_path_rows": 382,
+          "old_overlay_path_calls_and_filament_y_reads": 122240,
+          "new_clipped_filament_y_candidates": 63550,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8392,
+          "sum_path_widths": 670
+        },
+        {
+          "frame": 43,
+          "active_path_rows": 431,
+          "old_overlay_path_calls_and_filament_y_reads": 137920,
+          "new_clipped_filament_y_candidates": 71788,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9436,
+          "sum_path_widths": 670
+        },
+        {
+          "frame": 44,
+          "active_path_rows": 407,
+          "old_overlay_path_calls_and_filament_y_reads": 130240,
+          "new_clipped_filament_y_candidates": 67662,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8914,
+          "sum_path_widths": 670
+        },
+        {
+          "frame": 45,
+          "active_path_rows": 394,
+          "old_overlay_path_calls_and_filament_y_reads": 126080,
+          "new_clipped_filament_y_candidates": 65438,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8674,
+          "sum_path_widths": 670
+        },
+        {
+          "frame": 46,
+          "active_path_rows": 418,
+          "old_overlay_path_calls_and_filament_y_reads": 133760,
+          "new_clipped_filament_y_candidates": 69426,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9120,
+          "sum_path_widths": 669
+        },
+        {
+          "frame": 47,
+          "active_path_rows": 401,
+          "old_overlay_path_calls_and_filament_y_reads": 128320,
+          "new_clipped_filament_y_candidates": 66349,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8762,
+          "sum_path_widths": 667
+        },
+        {
+          "frame": 48,
+          "active_path_rows": 378,
+          "old_overlay_path_calls_and_filament_y_reads": 120960,
+          "new_clipped_filament_y_candidates": 62510,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8236,
+          "sum_path_widths": 667
+        },
+        {
+          "frame": 49,
+          "active_path_rows": 430,
+          "old_overlay_path_calls_and_filament_y_reads": 137600,
+          "new_clipped_filament_y_candidates": 71230,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9322,
+          "sum_path_widths": 667
+        },
+        {
+          "frame": 50,
+          "active_path_rows": 401,
+          "old_overlay_path_calls_and_filament_y_reads": 128320,
+          "new_clipped_filament_y_candidates": 66437,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8678,
+          "sum_path_widths": 667
+        },
+        {
+          "frame": 51,
+          "active_path_rows": 387,
+          "old_overlay_path_calls_and_filament_y_reads": 123840,
+          "new_clipped_filament_y_candidates": 64021,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8392,
+          "sum_path_widths": 666
+        },
+        {
+          "frame": 52,
+          "active_path_rows": 415,
+          "old_overlay_path_calls_and_filament_y_reads": 132800,
+          "new_clipped_filament_y_candidates": 68683,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8952,
+          "sum_path_widths": 666
+        },
+        {
+          "frame": 53,
+          "active_path_rows": 396,
+          "old_overlay_path_calls_and_filament_y_reads": 126720,
+          "new_clipped_filament_y_candidates": 65222,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8548,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 54,
+          "active_path_rows": 374,
+          "old_overlay_path_calls_and_filament_y_reads": 119680,
+          "new_clipped_filament_y_candidates": 61593,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8068,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 55,
+          "active_path_rows": 426,
+          "old_overlay_path_calls_and_filament_y_reads": 136320,
+          "new_clipped_filament_y_candidates": 70202,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9142,
+          "sum_path_widths": 663
+        },
+        {
+          "frame": 56,
+          "active_path_rows": 400,
+          "old_overlay_path_calls_and_filament_y_reads": 128000,
+          "new_clipped_filament_y_candidates": 65952,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8666,
+          "sum_path_widths": 662
+        },
+        {
+          "frame": 57,
+          "active_path_rows": 393,
+          "old_overlay_path_calls_and_filament_y_reads": 125760,
+          "new_clipped_filament_y_candidates": 64795,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8548,
+          "sum_path_widths": 662
+        },
+        {
+          "frame": 58,
+          "active_path_rows": 419,
+          "old_overlay_path_calls_and_filament_y_reads": 134080,
+          "new_clipped_filament_y_candidates": 69125,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9066,
+          "sum_path_widths": 662
+        },
+        {
+          "frame": 59,
+          "active_path_rows": 404,
+          "old_overlay_path_calls_and_filament_y_reads": 129280,
+          "new_clipped_filament_y_candidates": 66728,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8826,
+          "sum_path_widths": 662
+        },
+        {
+          "frame": 60,
+          "active_path_rows": 387,
+          "old_overlay_path_calls_and_filament_y_reads": 123840,
+          "new_clipped_filament_y_candidates": 63815,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8430,
+          "sum_path_widths": 661
+        },
+        {
+          "frame": 61,
+          "active_path_rows": 437,
+          "old_overlay_path_calls_and_filament_y_reads": 139840,
+          "new_clipped_filament_y_candidates": 72069,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9508,
+          "sum_path_widths": 661
+        },
+        {
+          "frame": 62,
+          "active_path_rows": 415,
+          "old_overlay_path_calls_and_filament_y_reads": 132800,
+          "new_clipped_filament_y_candidates": 68481,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9070,
+          "sum_path_widths": 661
+        },
+        {
+          "frame": 63,
+          "active_path_rows": 406,
+          "old_overlay_path_calls_and_filament_y_reads": 129920,
+          "new_clipped_filament_y_candidates": 66939,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8872,
+          "sum_path_widths": 661
+        },
+        {
+          "frame": 64,
+          "active_path_rows": 431,
+          "old_overlay_path_calls_and_filament_y_reads": 137920,
+          "new_clipped_filament_y_candidates": 70914,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9394,
+          "sum_path_widths": 659
+        },
+        {
+          "frame": 65,
+          "active_path_rows": 421,
+          "old_overlay_path_calls_and_filament_y_reads": 134720,
+          "new_clipped_filament_y_candidates": 69060,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9200,
+          "sum_path_widths": 657
+        },
+        {
+          "frame": 66,
+          "active_path_rows": 406,
+          "old_overlay_path_calls_and_filament_y_reads": 129920,
+          "new_clipped_filament_y_candidates": 66368,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8800,
+          "sum_path_widths": 656
+        },
+        {
+          "frame": 67,
+          "active_path_rows": 449,
+          "old_overlay_path_calls_and_filament_y_reads": 143680,
+          "new_clipped_filament_y_candidates": 73155,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9600,
+          "sum_path_widths": 654
+        },
+        {
+          "frame": 68,
+          "active_path_rows": 430,
+          "old_overlay_path_calls_and_filament_y_reads": 137600,
+          "new_clipped_filament_y_candidates": 69976,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9096,
+          "sum_path_widths": 654
+        },
+        {
+          "frame": 69,
+          "active_path_rows": 423,
+          "old_overlay_path_calls_and_filament_y_reads": 135360,
+          "new_clipped_filament_y_candidates": 68825,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8946,
+          "sum_path_widths": 654
+        },
+        {
+          "frame": 70,
+          "active_path_rows": 445,
+          "old_overlay_path_calls_and_filament_y_reads": 142400,
+          "new_clipped_filament_y_candidates": 72360,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9456,
+          "sum_path_widths": 654
+        },
+        {
+          "frame": 71,
+          "active_path_rows": 434,
+          "old_overlay_path_calls_and_filament_y_reads": 138880,
+          "new_clipped_filament_y_candidates": 70497,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9144,
+          "sum_path_widths": 654
+        },
+        {
+          "frame": 72,
+          "active_path_rows": 415,
+          "old_overlay_path_calls_and_filament_y_reads": 132800,
+          "new_clipped_filament_y_candidates": 67355,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8718,
+          "sum_path_widths": 654
+        },
+        {
+          "frame": 73,
+          "active_path_rows": 461,
+          "old_overlay_path_calls_and_filament_y_reads": 147520,
+          "new_clipped_filament_y_candidates": 74833,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9660,
+          "sum_path_widths": 653
+        },
+        {
+          "frame": 74,
+          "active_path_rows": 438,
+          "old_overlay_path_calls_and_filament_y_reads": 140160,
+          "new_clipped_filament_y_candidates": 70881,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9192,
+          "sum_path_widths": 652
+        },
+        {
+          "frame": 75,
+          "active_path_rows": 425,
+          "old_overlay_path_calls_and_filament_y_reads": 136000,
+          "new_clipped_filament_y_candidates": 68584,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8886,
+          "sum_path_widths": 651
+        },
+        {
+          "frame": 76,
+          "active_path_rows": 448,
+          "old_overlay_path_calls_and_filament_y_reads": 143360,
+          "new_clipped_filament_y_candidates": 72419,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9318,
+          "sum_path_widths": 651
+        },
+        {
+          "frame": 77,
+          "active_path_rows": 430,
+          "old_overlay_path_calls_and_filament_y_reads": 137600,
+          "new_clipped_filament_y_candidates": 69436,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8928,
+          "sum_path_widths": 651
+        },
+        {
+          "frame": 78,
+          "active_path_rows": 408,
+          "old_overlay_path_calls_and_filament_y_reads": 130560,
+          "new_clipped_filament_y_candidates": 65760,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8448,
+          "sum_path_widths": 651
+        },
+        {
+          "frame": 79,
+          "active_path_rows": 458,
+          "old_overlay_path_calls_and_filament_y_reads": 146560,
+          "new_clipped_filament_y_candidates": 74014,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9480,
+          "sum_path_widths": 651
+        },
+        {
+          "frame": 80,
+          "active_path_rows": 432,
+          "old_overlay_path_calls_and_filament_y_reads": 138240,
+          "new_clipped_filament_y_candidates": 69644,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8886,
+          "sum_path_widths": 650
+        },
+        {
+          "frame": 81,
+          "active_path_rows": 416,
+          "old_overlay_path_calls_and_filament_y_reads": 133120,
+          "new_clipped_filament_y_candidates": 67005,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8538,
+          "sum_path_widths": 649
+        },
+        {
+          "frame": 82,
+          "active_path_rows": 440,
+          "old_overlay_path_calls_and_filament_y_reads": 140800,
+          "new_clipped_filament_y_candidates": 70833,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9042,
+          "sum_path_widths": 649
+        },
+        {
+          "frame": 83,
+          "active_path_rows": 421,
+          "old_overlay_path_calls_and_filament_y_reads": 134720,
+          "new_clipped_filament_y_candidates": 67680,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8646,
+          "sum_path_widths": 648
+        },
+        {
+          "frame": 84,
+          "active_path_rows": 398,
+          "old_overlay_path_calls_and_filament_y_reads": 127360,
+          "new_clipped_filament_y_candidates": 63992,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8142,
+          "sum_path_widths": 648
+        },
+        {
+          "frame": 85,
+          "active_path_rows": 451,
+          "old_overlay_path_calls_and_filament_y_reads": 144320,
+          "new_clipped_filament_y_candidates": 72392,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9111,
+          "sum_path_widths": 647
+        },
+        {
+          "frame": 86,
+          "active_path_rows": 424,
+          "old_overlay_path_calls_and_filament_y_reads": 135680,
+          "new_clipped_filament_y_candidates": 68033,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8649,
+          "sum_path_widths": 647
+        },
+        {
+          "frame": 87,
+          "active_path_rows": 413,
+          "old_overlay_path_calls_and_filament_y_reads": 132160,
+          "new_clipped_filament_y_candidates": 66091,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8418,
+          "sum_path_widths": 645
+        },
+        {
+          "frame": 88,
+          "active_path_rows": 437,
+          "old_overlay_path_calls_and_filament_y_reads": 139840,
+          "new_clipped_filament_y_candidates": 69917,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8921,
+          "sum_path_widths": 645
+        },
+        {
+          "frame": 89,
+          "active_path_rows": 423,
+          "old_overlay_path_calls_and_filament_y_reads": 135360,
+          "new_clipped_filament_y_candidates": 67571,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8654,
+          "sum_path_widths": 643
+        },
+        {
+          "frame": 90,
+          "active_path_rows": 407,
+          "old_overlay_path_calls_and_filament_y_reads": 130240,
+          "new_clipped_filament_y_candidates": 65073,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8346,
+          "sum_path_widths": 643
+        },
+        {
+          "frame": 91,
+          "active_path_rows": 453,
+          "old_overlay_path_calls_and_filament_y_reads": 144960,
+          "new_clipped_filament_y_candidates": 72405,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9311,
+          "sum_path_widths": 643
+        },
+        {
+          "frame": 92,
+          "active_path_rows": 429,
+          "old_overlay_path_calls_and_filament_y_reads": 137280,
+          "new_clipped_filament_y_candidates": 68355,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8849,
+          "sum_path_widths": 641
+        },
+        {
+          "frame": 93,
+          "active_path_rows": 421,
+          "old_overlay_path_calls_and_filament_y_reads": 134720,
+          "new_clipped_filament_y_candidates": 67073,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8695,
+          "sum_path_widths": 641
+        },
+        {
+          "frame": 94,
+          "active_path_rows": 445,
+          "old_overlay_path_calls_and_filament_y_reads": 142400,
+          "new_clipped_filament_y_candidates": 70861,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9092,
+          "sum_path_widths": 640
+        },
+        {
+          "frame": 95,
+          "active_path_rows": 432,
+          "old_overlay_path_calls_and_filament_y_reads": 138240,
+          "new_clipped_filament_y_candidates": 68772,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8788,
+          "sum_path_widths": 640
+        },
+        {
+          "frame": 96,
+          "active_path_rows": 416,
+          "old_overlay_path_calls_and_filament_y_reads": 133120,
+          "new_clipped_filament_y_candidates": 65962,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8414,
+          "sum_path_widths": 638
+        },
+        {
+          "frame": 97,
+          "active_path_rows": 458,
+          "old_overlay_path_calls_and_filament_y_reads": 146560,
+          "new_clipped_filament_y_candidates": 72404,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9408,
+          "sum_path_widths": 637
+        },
+        {
+          "frame": 98,
+          "active_path_rows": 438,
+          "old_overlay_path_calls_and_filament_y_reads": 140160,
+          "new_clipped_filament_y_candidates": 69154,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8911,
+          "sum_path_widths": 637
+        },
+        {
+          "frame": 99,
+          "active_path_rows": 428,
+          "old_overlay_path_calls_and_filament_y_reads": 136960,
+          "new_clipped_filament_y_candidates": 67580,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8683,
+          "sum_path_widths": 637
+        },
+        {
+          "frame": 100,
+          "active_path_rows": 449,
+          "old_overlay_path_calls_and_filament_y_reads": 143680,
+          "new_clipped_filament_y_candidates": 70875,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9110,
+          "sum_path_widths": 637
+        },
+        {
+          "frame": 101,
+          "active_path_rows": 434,
+          "old_overlay_path_calls_and_filament_y_reads": 138880,
+          "new_clipped_filament_y_candidates": 68201,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8765,
+          "sum_path_widths": 634
+        },
+        {
+          "frame": 102,
+          "active_path_rows": 419,
+          "old_overlay_path_calls_and_filament_y_reads": 134080,
+          "new_clipped_filament_y_candidates": 65835,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8385,
+          "sum_path_widths": 634
+        },
+        {
+          "frame": 103,
+          "active_path_rows": 456,
+          "old_overlay_path_calls_and_filament_y_reads": 145920,
+          "new_clipped_filament_y_candidates": 71477,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9227,
+          "sum_path_widths": 634
+        },
+        {
+          "frame": 104,
+          "active_path_rows": 432,
+          "old_overlay_path_calls_and_filament_y_reads": 138240,
+          "new_clipped_filament_y_candidates": 67711,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8695,
+          "sum_path_widths": 634
+        },
+        {
+          "frame": 105,
+          "active_path_rows": 418,
+          "old_overlay_path_calls_and_filament_y_reads": 133760,
+          "new_clipped_filament_y_candidates": 65554,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8350,
+          "sum_path_widths": 634
+        },
+        {
+          "frame": 106,
+          "active_path_rows": 438,
+          "old_overlay_path_calls_and_filament_y_reads": 140160,
+          "new_clipped_filament_y_candidates": 68289,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8853,
+          "sum_path_widths": 632
+        },
+        {
+          "frame": 107,
+          "active_path_rows": 418,
+          "old_overlay_path_calls_and_filament_y_reads": 133760,
+          "new_clipped_filament_y_candidates": 65098,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8432,
+          "sum_path_widths": 632
+        },
+        {
+          "frame": 108,
+          "active_path_rows": 400,
+          "old_overlay_path_calls_and_filament_y_reads": 128000,
+          "new_clipped_filament_y_candidates": 62310,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7935,
+          "sum_path_widths": 631
+        },
+        {
+          "frame": 109,
+          "active_path_rows": 442,
+          "old_overlay_path_calls_and_filament_y_reads": 141440,
+          "new_clipped_filament_y_candidates": 68732,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8888,
+          "sum_path_widths": 630
+        },
+        {
+          "frame": 110,
+          "active_path_rows": 410,
+          "old_overlay_path_calls_and_filament_y_reads": 131200,
+          "new_clipped_filament_y_candidates": 63638,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8233,
+          "sum_path_widths": 630
+        },
+        {
+          "frame": 111,
+          "active_path_rows": 397,
+          "old_overlay_path_calls_and_filament_y_reads": 127040,
+          "new_clipped_filament_y_candidates": 61662,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7964,
+          "sum_path_widths": 630
+        },
+        {
+          "frame": 112,
+          "active_path_rows": 422,
+          "old_overlay_path_calls_and_filament_y_reads": 135040,
+          "new_clipped_filament_y_candidates": 65336,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8490,
+          "sum_path_widths": 628
+        },
+        {
+          "frame": 113,
+          "active_path_rows": 402,
+          "old_overlay_path_calls_and_filament_y_reads": 128640,
+          "new_clipped_filament_y_candidates": 62214,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8063,
+          "sum_path_widths": 628
+        },
+        {
+          "frame": 114,
+          "active_path_rows": 376,
+          "old_overlay_path_calls_and_filament_y_reads": 120320,
+          "new_clipped_filament_y_candidates": 58228,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7566,
+          "sum_path_widths": 628
+        },
+        {
+          "frame": 115,
+          "active_path_rows": 429,
+          "old_overlay_path_calls_and_filament_y_reads": 137280,
+          "new_clipped_filament_y_candidates": 66307,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8665,
+          "sum_path_widths": 627
+        },
+        {
+          "frame": 116,
+          "active_path_rows": 401,
+          "old_overlay_path_calls_and_filament_y_reads": 128320,
+          "new_clipped_filament_y_candidates": 62033,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8092,
+          "sum_path_widths": 627
+        },
+        {
+          "frame": 117,
+          "active_path_rows": 387,
+          "old_overlay_path_calls_and_filament_y_reads": 123840,
+          "new_clipped_filament_y_candidates": 59894,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7864,
+          "sum_path_widths": 627
+        },
+        {
+          "frame": 118,
+          "active_path_rows": 411,
+          "old_overlay_path_calls_and_filament_y_reads": 131520,
+          "new_clipped_filament_y_candidates": 63424,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8314,
+          "sum_path_widths": 625
+        },
+        {
+          "frame": 119,
+          "active_path_rows": 398,
+          "old_overlay_path_calls_and_filament_y_reads": 127360,
+          "new_clipped_filament_y_candidates": 61488,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8051,
+          "sum_path_widths": 625
+        },
+        {
+          "frame": 120,
+          "active_path_rows": 376,
+          "old_overlay_path_calls_and_filament_y_reads": 120320,
+          "new_clipped_filament_y_candidates": 58209,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7712,
+          "sum_path_widths": 625
+        },
+        {
+          "frame": 121,
+          "active_path_rows": 427,
+          "old_overlay_path_calls_and_filament_y_reads": 136640,
+          "new_clipped_filament_y_candidates": 65965,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8729,
+          "sum_path_widths": 625
+        },
+        {
+          "frame": 122,
+          "active_path_rows": 400,
+          "old_overlay_path_calls_and_filament_y_reads": 128000,
+          "new_clipped_filament_y_candidates": 61891,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8203,
+          "sum_path_widths": 625
+        },
+        {
+          "frame": 123,
+          "active_path_rows": 391,
+          "old_overlay_path_calls_and_filament_y_reads": 125120,
+          "new_clipped_filament_y_candidates": 60319,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8092,
+          "sum_path_widths": 623
+        },
+        {
+          "frame": 124,
+          "active_path_rows": 414,
+          "old_overlay_path_calls_and_filament_y_reads": 132480,
+          "new_clipped_filament_y_candidates": 63811,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8589,
+          "sum_path_widths": 623
+        },
+        {
+          "frame": 125,
+          "active_path_rows": 398,
+          "old_overlay_path_calls_and_filament_y_reads": 127360,
+          "new_clipped_filament_y_candidates": 61392,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8285,
+          "sum_path_widths": 623
+        },
+        {
+          "frame": 126,
+          "active_path_rows": 382,
+          "old_overlay_path_calls_and_filament_y_reads": 122240,
+          "new_clipped_filament_y_candidates": 58895,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7829,
+          "sum_path_widths": 622
+        },
+        {
+          "frame": 127,
+          "active_path_rows": 424,
+          "old_overlay_path_calls_and_filament_y_reads": 135680,
+          "new_clipped_filament_y_candidates": 65216,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8858,
+          "sum_path_widths": 622
+        },
+        {
+          "frame": 128,
+          "active_path_rows": 402,
+          "old_overlay_path_calls_and_filament_y_reads": 128640,
+          "new_clipped_filament_y_candidates": 61661,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8361,
+          "sum_path_widths": 620
+        },
+        {
+          "frame": 129,
+          "active_path_rows": 391,
+          "old_overlay_path_calls_and_filament_y_reads": 125120,
+          "new_clipped_filament_y_candidates": 59865,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7958,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 130,
+          "active_path_rows": 412,
+          "old_overlay_path_calls_and_filament_y_reads": 131840,
+          "new_clipped_filament_y_candidates": 63007,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8449,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 131,
+          "active_path_rows": 399,
+          "old_overlay_path_calls_and_filament_y_reads": 127680,
+          "new_clipped_filament_y_candidates": 61060,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8149,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 132,
+          "active_path_rows": 380,
+          "old_overlay_path_calls_and_filament_y_reads": 121600,
+          "new_clipped_filament_y_candidates": 58221,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7651,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 133,
+          "active_path_rows": 421,
+          "old_overlay_path_calls_and_filament_y_reads": 134720,
+          "new_clipped_filament_y_candidates": 64372,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8599,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 134,
+          "active_path_rows": 393,
+          "old_overlay_path_calls_and_filament_y_reads": 125760,
+          "new_clipped_filament_y_candidates": 59934,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8033,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 135,
+          "active_path_rows": 383,
+          "old_overlay_path_calls_and_filament_y_reads": 122560,
+          "new_clipped_filament_y_candidates": 58522,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7767,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 136,
+          "active_path_rows": 401,
+          "old_overlay_path_calls_and_filament_y_reads": 128320,
+          "new_clipped_filament_y_candidates": 61246,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8183,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 137,
+          "active_path_rows": 384,
+          "old_overlay_path_calls_and_filament_y_reads": 122880,
+          "new_clipped_filament_y_candidates": 58587,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7835,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 138,
+          "active_path_rows": 362,
+          "old_overlay_path_calls_and_filament_y_reads": 115840,
+          "new_clipped_filament_y_candidates": 55361,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7303,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 139,
+          "active_path_rows": 408,
+          "old_overlay_path_calls_and_filament_y_reads": 130560,
+          "new_clipped_filament_y_candidates": 62282,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8312,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 140,
+          "active_path_rows": 380,
+          "old_overlay_path_calls_and_filament_y_reads": 121600,
+          "new_clipped_filament_y_candidates": 57992,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7746,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 141,
+          "active_path_rows": 366,
+          "old_overlay_path_calls_and_filament_y_reads": 117120,
+          "new_clipped_filament_y_candidates": 55745,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7439,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 142,
+          "active_path_rows": 392,
+          "old_overlay_path_calls_and_filament_y_reads": 125440,
+          "new_clipped_filament_y_candidates": 59898,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7964,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 143,
+          "active_path_rows": 373,
+          "old_overlay_path_calls_and_filament_y_reads": 119360,
+          "new_clipped_filament_y_candidates": 56979,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7582,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 144,
+          "active_path_rows": 352,
+          "old_overlay_path_calls_and_filament_y_reads": 112640,
+          "new_clipped_filament_y_candidates": 53757,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7207,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 145,
+          "active_path_rows": 405,
+          "old_overlay_path_calls_and_filament_y_reads": 129600,
+          "new_clipped_filament_y_candidates": 61943,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8250,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 146,
+          "active_path_rows": 377,
+          "old_overlay_path_calls_and_filament_y_reads": 120640,
+          "new_clipped_filament_y_candidates": 57610,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7725,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 147,
+          "active_path_rows": 365,
+          "old_overlay_path_calls_and_filament_y_reads": 116800,
+          "new_clipped_filament_y_candidates": 55926,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7507,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 148,
+          "active_path_rows": 390,
+          "old_overlay_path_calls_and_filament_y_reads": 124800,
+          "new_clipped_filament_y_candidates": 59680,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8018,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 149,
+          "active_path_rows": 376,
+          "old_overlay_path_calls_and_filament_y_reads": 120320,
+          "new_clipped_filament_y_candidates": 57662,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7766,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 150,
+          "active_path_rows": 360,
+          "old_overlay_path_calls_and_filament_y_reads": 115200,
+          "new_clipped_filament_y_candidates": 55186,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7466,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 151,
+          "active_path_rows": 409,
+          "old_overlay_path_calls_and_filament_y_reads": 130880,
+          "new_clipped_filament_y_candidates": 62784,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8475,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 152,
+          "active_path_rows": 384,
+          "old_overlay_path_calls_and_filament_y_reads": 122880,
+          "new_clipped_filament_y_candidates": 59085,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7991,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 153,
+          "active_path_rows": 380,
+          "old_overlay_path_calls_and_filament_y_reads": 121600,
+          "new_clipped_filament_y_candidates": 58386,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7882,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 154,
+          "active_path_rows": 402,
+          "old_overlay_path_calls_and_filament_y_reads": 128640,
+          "new_clipped_filament_y_candidates": 61809,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8407,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 155,
+          "active_path_rows": 390,
+          "old_overlay_path_calls_and_filament_y_reads": 124800,
+          "new_clipped_filament_y_candidates": 59958,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8066,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 156,
+          "active_path_rows": 378,
+          "old_overlay_path_calls_and_filament_y_reads": 120960,
+          "new_clipped_filament_y_candidates": 58138,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7766,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 157,
+          "active_path_rows": 421,
+          "old_overlay_path_calls_and_filament_y_reads": 134720,
+          "new_clipped_filament_y_candidates": 64839,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8714,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 158,
+          "active_path_rows": 399,
+          "old_overlay_path_calls_and_filament_y_reads": 127680,
+          "new_clipped_filament_y_candidates": 61274,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8223,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 159,
+          "active_path_rows": 389,
+          "old_overlay_path_calls_and_filament_y_reads": 124480,
+          "new_clipped_filament_y_candidates": 59714,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7957,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 160,
+          "active_path_rows": 411,
+          "old_overlay_path_calls_and_filament_y_reads": 131520,
+          "new_clipped_filament_y_candidates": 63193,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8380,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 161,
+          "active_path_rows": 400,
+          "old_overlay_path_calls_and_filament_y_reads": 128000,
+          "new_clipped_filament_y_candidates": 61432,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8114,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 162,
+          "active_path_rows": 384,
+          "old_overlay_path_calls_and_filament_y_reads": 122880,
+          "new_clipped_filament_y_candidates": 58925,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7773,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 163,
+          "active_path_rows": 427,
+          "old_overlay_path_calls_and_filament_y_reads": 136640,
+          "new_clipped_filament_y_candidates": 65688,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8653,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 164,
+          "active_path_rows": 402,
+          "old_overlay_path_calls_and_filament_y_reads": 128640,
+          "new_clipped_filament_y_candidates": 61711,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8121,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 165,
+          "active_path_rows": 390,
+          "old_overlay_path_calls_and_filament_y_reads": 124800,
+          "new_clipped_filament_y_candidates": 59848,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7862,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 166,
+          "active_path_rows": 412,
+          "old_overlay_path_calls_and_filament_y_reads": 131840,
+          "new_clipped_filament_y_candidates": 63351,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8271,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 167,
+          "active_path_rows": 399,
+          "old_overlay_path_calls_and_filament_y_reads": 127680,
+          "new_clipped_filament_y_candidates": 61256,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7971,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 168,
+          "active_path_rows": 373,
+          "old_overlay_path_calls_and_filament_y_reads": 119360,
+          "new_clipped_filament_y_candidates": 57251,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7446,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 169,
+          "active_path_rows": 419,
+          "old_overlay_path_calls_and_filament_y_reads": 134080,
+          "new_clipped_filament_y_candidates": 64357,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8380,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 170,
+          "active_path_rows": 392,
+          "old_overlay_path_calls_and_filament_y_reads": 125440,
+          "new_clipped_filament_y_candidates": 60194,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7814,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 171,
+          "active_path_rows": 381,
+          "old_overlay_path_calls_and_filament_y_reads": 121920,
+          "new_clipped_filament_y_candidates": 58464,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7589,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 172,
+          "active_path_rows": 406,
+          "old_overlay_path_calls_and_filament_y_reads": 129920,
+          "new_clipped_filament_y_candidates": 62348,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8148,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 173,
+          "active_path_rows": 390,
+          "old_overlay_path_calls_and_filament_y_reads": 124800,
+          "new_clipped_filament_y_candidates": 59971,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7855,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 174,
+          "active_path_rows": 375,
+          "old_overlay_path_calls_and_filament_y_reads": 120000,
+          "new_clipped_filament_y_candidates": 57604,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7603,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 175,
+          "active_path_rows": 421,
+          "old_overlay_path_calls_and_filament_y_reads": 134720,
+          "new_clipped_filament_y_candidates": 64777,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8482,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 176,
+          "active_path_rows": 398,
+          "old_overlay_path_calls_and_filament_y_reads": 127360,
+          "new_clipped_filament_y_candidates": 61277,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8121,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 177,
+          "active_path_rows": 389,
+          "old_overlay_path_calls_and_filament_y_reads": 124480,
+          "new_clipped_filament_y_candidates": 59906,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7937,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 178,
+          "active_path_rows": 413,
+          "old_overlay_path_calls_and_filament_y_reads": 132160,
+          "new_clipped_filament_y_candidates": 63601,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8414,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 179,
+          "active_path_rows": 402,
+          "old_overlay_path_calls_and_filament_y_reads": 128640,
+          "new_clipped_filament_y_candidates": 61921,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8203,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 180,
+          "active_path_rows": 389,
+          "old_overlay_path_calls_and_filament_y_reads": 124480,
+          "new_clipped_filament_y_candidates": 59795,
+          "new_far_side_inside_mask_checks_cached_per_cell": 7862,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 181,
+          "active_path_rows": 428,
+          "old_overlay_path_calls_and_filament_y_reads": 136960,
+          "new_clipped_filament_y_candidates": 66031,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8769,
+          "sum_path_widths": 619
+        },
+        {
+          "frame": 182,
+          "active_path_rows": 413,
+          "old_overlay_path_calls_and_filament_y_reads": 132160,
+          "new_clipped_filament_y_candidates": 63745,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8466,
+          "sum_path_widths": 620
+        },
+        {
+          "frame": 183,
+          "active_path_rows": 410,
+          "old_overlay_path_calls_and_filament_y_reads": 131200,
+          "new_clipped_filament_y_candidates": 63171,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8355,
+          "sum_path_widths": 620
+        },
+        {
+          "frame": 184,
+          "active_path_rows": 431,
+          "old_overlay_path_calls_and_filament_y_reads": 137920,
+          "new_clipped_filament_y_candidates": 66743,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8852,
+          "sum_path_widths": 622
+        },
+        {
+          "frame": 185,
+          "active_path_rows": 421,
+          "old_overlay_path_calls_and_filament_y_reads": 134720,
+          "new_clipped_filament_y_candidates": 65101,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8548,
+          "sum_path_widths": 622
+        },
+        {
+          "frame": 186,
+          "active_path_rows": 409,
+          "old_overlay_path_calls_and_filament_y_reads": 130880,
+          "new_clipped_filament_y_candidates": 63124,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8209,
+          "sum_path_widths": 622
+        },
+        {
+          "frame": 187,
+          "active_path_rows": 445,
+          "old_overlay_path_calls_and_filament_y_reads": 142400,
+          "new_clipped_filament_y_candidates": 68875,
+          "new_far_side_inside_mask_checks_cached_per_cell": 9127,
+          "sum_path_widths": 623
+        },
+        {
+          "frame": 188,
+          "active_path_rows": 429,
+          "old_overlay_path_calls_and_filament_y_reads": 137280,
+          "new_clipped_filament_y_candidates": 66315,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8671,
+          "sum_path_widths": 623
+        },
+        {
+          "frame": 189,
+          "active_path_rows": 420,
+          "old_overlay_path_calls_and_filament_y_reads": 134400,
+          "new_clipped_filament_y_candidates": 64906,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8443,
+          "sum_path_widths": 623
+        },
+        {
+          "frame": 190,
+          "active_path_rows": 439,
+          "old_overlay_path_calls_and_filament_y_reads": 140480,
+          "new_clipped_filament_y_candidates": 68096,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8864,
+          "sum_path_widths": 625
+        },
+        {
+          "frame": 191,
+          "active_path_rows": 428,
+          "old_overlay_path_calls_and_filament_y_reads": 136960,
+          "new_clipped_filament_y_candidates": 66345,
+          "new_far_side_inside_mask_checks_cached_per_cell": 8601,
+          "sum_path_widths": 625
+        }
+      ],
+      "summary": {
+        "active_path_rows": {
+          "min": 352,
+          "mean": 406.6,
+          "max": 461
+        },
+        "old_overlay_path_calls_and_filament_y_reads": {
+          "min": 112640,
+          "mean": 130111.67,
+          "max": 147520
+        },
+        "new_clipped_filament_y_candidates": {
+          "min": 53757,
+          "mean": 64952.26,
+          "max": 74833
+        },
+        "new_far_side_inside_mask_checks_cached_per_cell": {
+          "min": 7207,
+          "mean": 8550.26,
+          "max": 9660
+        },
+        "sum_path_widths": {
+          "min": 619,
+          "mean": 644.17,
+          "max": 681
+        }
+      }
+    }
+  ],
+  "target_fps": "not measured; no inference from operation counts"
+}

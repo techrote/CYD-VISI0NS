@@ -1,0 +1,24 @@
+{
+  "compute": 0,
+  "cpu_mhz": 240,
+  "macros": {
+    "VISIONS_OCEAN_Q12_RAY": 0,
+    "VISIONS_OCEAN_SPLIT_Q15_RAY": 0
+  },
+  "lcd_hz": 40000000,
+  "variant": "reference64",
+  "cap_fps": 0,
+  "source_commit": "1671aa12eabf3c48362a38bd02579a01575ad5e7",
+  "strip_rows": 8,
+  "compiler": "xtensa-esp32 8.4.0+2021r2-patch5 O2",
+  "transport": "window",
+  "params": [
+    0.5,
+    0.5
+  ],
+  "parallel": 0,
+  "app_sha256": "99915050677a9fc79039938a5b921baee84dc1472ff0a99931b219bc7d736938",
+  "samples": 96,
+  "source_tree_sha256": "9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+  "warmup": 30
+}

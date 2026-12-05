@@ -1,0 +1,2226 @@
+{
+  "schema": 1,
+  "outcome": "PASS_INTEGRITY_ANALYZED",
+  "target": "every captured frame interval <= 83,333 us (12 FPS floor)",
+  "mission_mac": "b8:bb:11:82:b2:24",
+  "source_tree_sha256": "ecb014ae275ebe0176319b0b60b49b5ff912b29eabf603a41d056f028416d23f",
+  "firmware_sha256": "bd241542e986a061536fc5541a446bdfeb090b0f6ff38f8967ca34423039987c",
+  "source_run_evidence": {
+    "scene-camera-matrix-001": {
+      "raw_uart_sha256": "93842decaf52ff663969529f40634e651a7b32502750a1beb500e887a3e43cfa",
+      "results_sha256": "bc726c54b35a4fdc7770ff5853e61463384706a8f95cd5a8dfb6a0a7aa70fc71",
+      "cohorts": 90
+    },
+    "solarflux-horizon-001": {
+      "raw_uart_sha256": "93e62cf64b636c7b1c47ef3587b72e6afa2d501f101d77568be401b96c651ba6",
+      "results_sha256": "61f531bcfc2d519a40d0fcd46a03989493ead856060a084bbc1a5bf8e326c495",
+      "cohorts": 9
+    }
+  },
+  "cohorts": 99,
+  "samples": 9504,
+  "integrity": {
+    "telemetry_drop_cohorts": 0,
+    "non_full_native_frames": 0,
+    "non_one_step_samples": 0,
+    "external_commands": 0
+  },
+  "pooled": {
+    "median_us": 41751,
+    "p95_us": 52974,
+    "max_us": 56059,
+    "passes_12fps_all_samples": true
+  },
+  "groups": [
+    {
+      "scene": "canopy",
+      "preset": 0,
+      "param_y": 0.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 41944,
+      "p95_us": 42385,
+      "max_us": 42800,
+      "median_fps": 23.841,
+      "p95_raster_us": 8600,
+      "p95_present_us": 34554,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "cd1df313cd37a841"
+      ],
+      "state_hashes": [
+        "8c9bd0415302b36e"
+      ]
+    },
+    {
+      "scene": "canopy",
+      "preset": 0,
+      "param_y": 0.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 41952,
+      "p95_us": 42350,
+      "max_us": 42801,
+      "median_fps": 23.836,
+      "p95_raster_us": 8545,
+      "p95_present_us": 34552,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "92a896b12600fd79"
+      ],
+      "state_hashes": [
+        "0185ae7e19b61c37"
+      ]
+    },
+    {
+      "scene": "canopy",
+      "preset": 0,
+      "param_y": 0.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 41946,
+      "p95_us": 42380,
+      "max_us": 42778,
+      "median_fps": 23.84,
+      "p95_raster_us": 8565,
+      "p95_present_us": 34561,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "dd149bb6075e1650"
+      ],
+      "state_hashes": [
+        "495354f5a4ec0084"
+      ]
+    },
+    {
+      "scene": "canopy",
+      "preset": 0,
+      "param_y": 1.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 41965,
+      "p95_us": 42279,
+      "max_us": 42760,
+      "median_fps": 23.829,
+      "p95_raster_us": 8602,
+      "p95_present_us": 34561,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "4d342513aa676a5c"
+      ],
+      "state_hashes": [
+        "f3415c762e6d50a8"
+      ]
+    },
+    {
+      "scene": "canopy",
+      "preset": 0,
+      "param_y": 1.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 41998,
+      "p95_us": 42324,
+      "max_us": 42794,
+      "median_fps": 23.81,
+      "p95_raster_us": 8548,
+      "p95_present_us": 34552,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "6155bb89022bf2c1"
+      ],
+      "state_hashes": [
+        "5bc130b0eee7b667"
+      ]
+    },
+    {
+      "scene": "canopy",
+      "preset": 0,
+      "param_y": 1.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 41992,
+      "p95_us": 42376,
+      "max_us": 43139,
+      "median_fps": 23.814,
+      "p95_raster_us": 8571,
+      "p95_present_us": 34557,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "852669c732f1ead4"
+      ],
+      "state_hashes": [
+        "dbcd98624e7c19bf"
+      ]
+    },
+    {
+      "scene": "canopy",
+      "preset": 1,
+      "param_y": 0.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 41374,
+      "p95_us": 42170,
+      "max_us": 42419,
+      "median_fps": 24.169,
+      "p95_raster_us": 8606,
+      "p95_present_us": 34499,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "8406306787f9de52"
+      ],
+      "state_hashes": [
+        "8bf8d56d7c7bee70"
+      ]
+    },
+    {
+      "scene": "canopy",
+      "preset": 1,
+      "param_y": 0.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 41317,
+      "p95_us": 42185,
+      "max_us": 42354,
+      "median_fps": 24.203,
+      "p95_raster_us": 8569,
+      "p95_present_us": 34490,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "e26bf1c66079b075"
+      ],
+      "state_hashes": [
+        "9feebf5c32eaa0ad"
+      ]
+    },
+    {
+      "scene": "canopy",
+      "preset": 1,
+      "param_y": 0.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 41515,
+      "p95_us": 42196,
+      "max_us": 42407,
+      "median_fps": 24.087,
+      "p95_raster_us": 8575,
+      "p95_present_us": 34506,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "de348114de77e5fa"
+      ],
+      "state_hashes": [
+        "ca8500bffedf35af"
+      ]
+    },
+    {
+      "scene": "canopy",
+      "preset": 1,
+      "param_y": 1.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 41773,
+      "p95_us": 42227,
+      "max_us": 42443,
+      "median_fps": 23.939,
+      "p95_raster_us": 8598,
+      "p95_present_us": 34505,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "8406306787f9de52"
+      ],
+      "state_hashes": [
+        "8bf8d56d7c7bee70"
+      ]
+    },
+    {
+      "scene": "canopy",
+      "preset": 1,
+      "param_y": 1.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 41622,
+      "p95_us": 42213,
+      "max_us": 42441,
+      "median_fps": 24.026,
+      "p95_raster_us": 8562,
+      "p95_present_us": 34490,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "e26bf1c66079b075"
+      ],
+      "state_hashes": [
+        "9feebf5c32eaa0ad"
+      ]
+    },
+    {
+      "scene": "canopy",
+      "preset": 1,
+      "param_y": 1.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 41788,
+      "p95_us": 42218,
+      "max_us": 42436,
+      "median_fps": 23.93,
+      "p95_raster_us": 8579,
+      "p95_present_us": 34508,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "de348114de77e5fa"
+      ],
+      "state_hashes": [
+        "ca8500bffedf35af"
+      ]
+    },
+    {
+      "scene": "canopy",
+      "preset": 2,
+      "param_y": 0.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 42000,
+      "p95_us": 42965,
+      "max_us": 43049,
+      "median_fps": 23.809,
+      "p95_raster_us": 8606,
+      "p95_present_us": 34538,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "2f8110261bbb1e9e"
+      ],
+      "state_hashes": [
+        "5b6b59c13e66e9e3"
+      ]
+    },
+    {
+      "scene": "canopy",
+      "preset": 2,
+      "param_y": 0.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 42045,
+      "p95_us": 43017,
+      "max_us": 43209,
+      "median_fps": 23.784,
+      "p95_raster_us": 8561,
+      "p95_present_us": 34532,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "166afd20f21a23b5"
+      ],
+      "state_hashes": [
+        "ab5118112e2b74b1"
+      ]
+    },
+    {
+      "scene": "canopy",
+      "preset": 2,
+      "param_y": 0.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 42029,
+      "p95_us": 43000,
+      "max_us": 43168,
+      "median_fps": 23.793,
+      "p95_raster_us": 8587,
+      "p95_present_us": 34548,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "1af8e9d030bc1e81"
+      ],
+      "state_hashes": [
+        "c7c463531d7d3739"
+      ]
+    },
+    {
+      "scene": "canopy",
+      "preset": 2,
+      "param_y": 1.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 42041,
+      "p95_us": 42993,
+      "max_us": 43075,
+      "median_fps": 23.786,
+      "p95_raster_us": 8594,
+      "p95_present_us": 34541,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "e3d694ba35584bcc"
+      ],
+      "state_hashes": [
+        "65b7507f1b070a43"
+      ]
+    },
+    {
+      "scene": "canopy",
+      "preset": 2,
+      "param_y": 1.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 42082,
+      "p95_us": 43052,
+      "max_us": 43242,
+      "median_fps": 23.763,
+      "p95_raster_us": 8555,
+      "p95_present_us": 34540,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "49993f64880ea782"
+      ],
+      "state_hashes": [
+        "bb1b1f4694e5987c"
+      ]
+    },
+    {
+      "scene": "canopy",
+      "preset": 2,
+      "param_y": 1.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 42071,
+      "p95_us": 43043,
+      "max_us": 43271,
+      "median_fps": 23.769,
+      "p95_raster_us": 8577,
+      "p95_present_us": 34546,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "dd0e17fe3dd28828"
+      ],
+      "state_hashes": [
+        "904a9c03dc37fa28"
+      ]
+    },
+    {
+      "scene": "riftvoxel",
+      "preset": 0,
+      "param_y": 0.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 38041,
+      "p95_us": 38131,
+      "max_us": 38214,
+      "median_fps": 26.287,
+      "p95_raster_us": 2489,
+      "p95_present_us": 33939,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "083c977b68e0d0eb"
+      ],
+      "state_hashes": [
+        "8c746c53521ba9a2"
+      ]
+    },
+    {
+      "scene": "riftvoxel",
+      "preset": 0,
+      "param_y": 0.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37000,
+      "p95_us": 37984,
+      "max_us": 38125,
+      "median_fps": 27.027,
+      "p95_raster_us": 2479,
+      "p95_present_us": 33934,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "0b457db7be4f1d60"
+      ],
+      "state_hashes": [
+        "b2938de0c235a8c2"
+      ]
+    },
+    {
+      "scene": "riftvoxel",
+      "preset": 0,
+      "param_y": 0.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37031,
+      "p95_us": 38112,
+      "max_us": 38145,
+      "median_fps": 27.004,
+      "p95_raster_us": 2491,
+      "p95_present_us": 33941,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "1feb690264b2b236"
+      ],
+      "state_hashes": [
+        "7e3aad3ea69de68e"
+      ]
+    },
+    {
+      "scene": "riftvoxel",
+      "preset": 0,
+      "param_y": 1.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 38008,
+      "p95_us": 38460,
+      "max_us": 39093,
+      "median_fps": 26.31,
+      "p95_raster_us": 2480,
+      "p95_present_us": 33934,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "3242e7b1d604eca9"
+      ],
+      "state_hashes": [
+        "bc809ebcb0a3e0a4"
+      ]
+    },
+    {
+      "scene": "riftvoxel",
+      "preset": 0,
+      "param_y": 1.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 38025,
+      "p95_us": 38110,
+      "max_us": 38126,
+      "median_fps": 26.298,
+      "p95_raster_us": 2495,
+      "p95_present_us": 33942,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "15984bd6b2ca408a"
+      ],
+      "state_hashes": [
+        "e28d1711d4b62966"
+      ]
+    },
+    {
+      "scene": "riftvoxel",
+      "preset": 0,
+      "param_y": 1.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 38004,
+      "p95_us": 38091,
+      "max_us": 38119,
+      "median_fps": 26.313,
+      "p95_raster_us": 2495,
+      "p95_present_us": 33943,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "906fef2520edf0c1"
+      ],
+      "state_hashes": [
+        "e07c5406d052f0cb"
+      ]
+    },
+    {
+      "scene": "riftvoxel",
+      "preset": 1,
+      "param_y": 0.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 38047,
+      "p95_us": 38121,
+      "max_us": 38135,
+      "median_fps": 26.283,
+      "p95_raster_us": 2312,
+      "p95_present_us": 33897,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "810f3bb5b448735e"
+      ],
+      "state_hashes": [
+        "4f5852b51fdc4147"
+      ]
+    },
+    {
+      "scene": "riftvoxel",
+      "preset": 1,
+      "param_y": 0.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37020,
+      "p95_us": 38100,
+      "max_us": 38128,
+      "median_fps": 27.012,
+      "p95_raster_us": 2301,
+      "p95_present_us": 33883,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "bf9572c15d777a65"
+      ],
+      "state_hashes": [
+        "4bf5b48c9b7472eb"
+      ]
+    },
+    {
+      "scene": "riftvoxel",
+      "preset": 1,
+      "param_y": 0.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37993,
+      "p95_us": 38106,
+      "max_us": 38170,
+      "median_fps": 26.32,
+      "p95_raster_us": 2298,
+      "p95_present_us": 33885,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "1b108bd59b5e4285"
+      ],
+      "state_hashes": [
+        "2abbadcdbea093c0"
+      ]
+    },
+    {
+      "scene": "riftvoxel",
+      "preset": 1,
+      "param_y": 1.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 38005,
+      "p95_us": 38919,
+      "max_us": 39051,
+      "median_fps": 26.312,
+      "p95_raster_us": 2308,
+      "p95_present_us": 33881,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "1e18b363fe6fb450"
+      ],
+      "state_hashes": [
+        "2f8cd5d3ca4030cc"
+      ]
+    },
+    {
+      "scene": "riftvoxel",
+      "preset": 1,
+      "param_y": 1.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 38006,
+      "p95_us": 38104,
+      "max_us": 38121,
+      "median_fps": 26.311,
+      "p95_raster_us": 2320,
+      "p95_present_us": 33889,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "bfd98c9479e7e262"
+      ],
+      "state_hashes": [
+        "49fab6a78d6c55b7"
+      ]
+    },
+    {
+      "scene": "riftvoxel",
+      "preset": 1,
+      "param_y": 1.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 38001,
+      "p95_us": 38062,
+      "max_us": 38111,
+      "median_fps": 26.315,
+      "p95_raster_us": 2309,
+      "p95_present_us": 33884,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "9c58b5ca7844a197"
+      ],
+      "state_hashes": [
+        "7b879d4f3ff50e8d"
+      ]
+    },
+    {
+      "scene": "riftvoxel",
+      "preset": 2,
+      "param_y": 0.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 38042,
+      "p95_us": 38129,
+      "max_us": 38189,
+      "median_fps": 26.287,
+      "p95_raster_us": 2314,
+      "p95_present_us": 33889,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "594d42f11d257317"
+      ],
+      "state_hashes": [
+        "f2d6aa2c54f80b18"
+      ]
+    },
+    {
+      "scene": "riftvoxel",
+      "preset": 2,
+      "param_y": 0.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37000,
+      "p95_us": 38036,
+      "max_us": 38187,
+      "median_fps": 27.027,
+      "p95_raster_us": 2299,
+      "p95_present_us": 33832,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "091e6da1298990ba"
+      ],
+      "state_hashes": [
+        "5f874949e0f72848"
+      ]
+    },
+    {
+      "scene": "riftvoxel",
+      "preset": 2,
+      "param_y": 0.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37018,
+      "p95_us": 38088,
+      "max_us": 38169,
+      "median_fps": 27.014,
+      "p95_raster_us": 2307,
+      "p95_present_us": 33886,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "a10e16c22a51ed0e"
+      ],
+      "state_hashes": [
+        "91442f7238af1194"
+      ]
+    },
+    {
+      "scene": "riftvoxel",
+      "preset": 2,
+      "param_y": 1.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 38009,
+      "p95_us": 38092,
+      "max_us": 39034,
+      "median_fps": 26.31,
+      "p95_raster_us": 2310,
+      "p95_present_us": 33879,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "ae640e5bb269b818"
+      ],
+      "state_hashes": [
+        "a32a44577f7c55de"
+      ]
+    },
+    {
+      "scene": "riftvoxel",
+      "preset": 2,
+      "param_y": 1.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 38020,
+      "p95_us": 38109,
+      "max_us": 38164,
+      "median_fps": 26.302,
+      "p95_raster_us": 2305,
+      "p95_present_us": 33892,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "3a196403a6c469b5"
+      ],
+      "state_hashes": [
+        "3a9e19800d4baffc"
+      ]
+    },
+    {
+      "scene": "riftvoxel",
+      "preset": 2,
+      "param_y": 1.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 38007,
+      "p95_us": 38104,
+      "max_us": 38132,
+      "median_fps": 26.311,
+      "p95_raster_us": 2318,
+      "p95_present_us": 33894,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "fd1cd5158d56f442"
+      ],
+      "state_hashes": [
+        "0f56a5a99b29c5d9"
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 0,
+      "param_y": 0.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37000,
+      "p95_us": 37027,
+      "max_us": 37043,
+      "median_fps": 27.027,
+      "p95_raster_us": 4023,
+      "p95_present_us": 33901,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "59cf729ba989b814"
+      ],
+      "state_hashes": [
+        "9ca67681dc42f20a"
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 0,
+      "param_y": 0.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37000,
+      "p95_us": 37025,
+      "max_us": 38071,
+      "median_fps": 27.027,
+      "p95_raster_us": 4181,
+      "p95_present_us": 33978,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "ad526ca800cf01cd"
+      ],
+      "state_hashes": [
+        "2ebd52fdb6400ee6"
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 0,
+      "param_y": 0.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37000,
+      "p95_us": 37025,
+      "max_us": 37040,
+      "median_fps": 27.027,
+      "p95_raster_us": 4135,
+      "p95_present_us": 33923,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "cea4658ccec9acd6"
+      ],
+      "state_hashes": [
+        "9a5c028b7bcb55d9"
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 0,
+      "param_y": 1.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37000,
+      "p95_us": 37020,
+      "max_us": 37050,
+      "median_fps": 27.027,
+      "p95_raster_us": 3872,
+      "p95_present_us": 33895,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "2049e9a325d3c581"
+      ],
+      "state_hashes": [
+        "6def7e1b924ef2e0"
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 0,
+      "param_y": 1.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 36999,
+      "p95_us": 37021,
+      "max_us": 38097,
+      "median_fps": 27.027,
+      "p95_raster_us": 4016,
+      "p95_present_us": 33879,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "2d032c087ea32480"
+      ],
+      "state_hashes": [
+        "2fd78230d7acee0f"
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 0,
+      "param_y": 1.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37001,
+      "p95_us": 37014,
+      "max_us": 38094,
+      "median_fps": 27.026,
+      "p95_raster_us": 3997,
+      "p95_present_us": 33881,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "12b72f39dc2e268b"
+      ],
+      "state_hashes": [
+        "75a584636638eea2"
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 1,
+      "param_y": 0.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37000,
+      "p95_us": 37021,
+      "max_us": 37036,
+      "median_fps": 27.027,
+      "p95_raster_us": 4022,
+      "p95_present_us": 33980,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "8eaa7a4376bc3438"
+      ],
+      "state_hashes": [
+        "dd8731576f0d2127"
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 1,
+      "param_y": 0.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37000,
+      "p95_us": 37013,
+      "max_us": 37071,
+      "median_fps": 27.027,
+      "p95_raster_us": 4165,
+      "p95_present_us": 33929,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "69c8f38eaa4e5794"
+      ],
+      "state_hashes": [
+        "17b87f66ad11e7f6"
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 1,
+      "param_y": 0.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37000,
+      "p95_us": 37018,
+      "max_us": 37030,
+      "median_fps": 27.027,
+      "p95_raster_us": 4132,
+      "p95_present_us": 33916,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "07c854c6de7ffa8d"
+      ],
+      "state_hashes": [
+        "b2cb71e704da3b68"
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 1,
+      "param_y": 1.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37000,
+      "p95_us": 37020,
+      "max_us": 37051,
+      "median_fps": 27.027,
+      "p95_raster_us": 3865,
+      "p95_present_us": 33895,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "0e285a7373498dc0"
+      ],
+      "state_hashes": [
+        "d0b34afb0cd1898c"
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 1,
+      "param_y": 1.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37000,
+      "p95_us": 38077,
+      "max_us": 38108,
+      "median_fps": 27.027,
+      "p95_raster_us": 4023,
+      "p95_present_us": 33946,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "163614f4d5287308"
+      ],
+      "state_hashes": [
+        "8112d37be90d7ea1"
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 1,
+      "param_y": 1.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37000,
+      "p95_us": 37023,
+      "max_us": 38100,
+      "median_fps": 27.027,
+      "p95_raster_us": 3967,
+      "p95_present_us": 33878,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "5535c1e1aa0fb6f5"
+      ],
+      "state_hashes": [
+        "d40aa946e4293166"
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 2,
+      "param_y": 0.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37000,
+      "p95_us": 37023,
+      "max_us": 37107,
+      "median_fps": 27.027,
+      "p95_raster_us": 4012,
+      "p95_present_us": 33899,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "dc2ff091f1ab8e93"
+      ],
+      "state_hashes": [
+        "ba59d5815c6edcae"
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 2,
+      "param_y": 0.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 36998,
+      "p95_us": 37042,
+      "max_us": 37109,
+      "median_fps": 27.028,
+      "p95_raster_us": 4165,
+      "p95_present_us": 33911,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "9abb27f90f835fb3"
+      ],
+      "state_hashes": [
+        "8f5ee441a270b542"
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 2,
+      "param_y": 0.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 36998,
+      "p95_us": 37054,
+      "max_us": 37093,
+      "median_fps": 27.028,
+      "p95_raster_us": 4148,
+      "p95_present_us": 33905,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "5d70cc354b8e7266"
+      ],
+      "state_hashes": [
+        "431347bc0f92cddd"
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 2,
+      "param_y": 1.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 36999,
+      "p95_us": 37024,
+      "max_us": 37058,
+      "median_fps": 27.027,
+      "p95_raster_us": 3868,
+      "p95_present_us": 33882,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "3dd2784d539c4050"
+      ],
+      "state_hashes": [
+        "6c4ea22bcfb73b95"
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 2,
+      "param_y": 1.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37004,
+      "p95_us": 38083,
+      "max_us": 38084,
+      "median_fps": 27.024,
+      "p95_raster_us": 4033,
+      "p95_present_us": 33952,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "5a7d30815da5383b"
+      ],
+      "state_hashes": [
+        "b6977f310a84f0bb"
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 2,
+      "param_y": 1.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37000,
+      "p95_us": 37045,
+      "max_us": 38084,
+      "median_fps": 27.027,
+      "p95_raster_us": 3971,
+      "p95_present_us": 33879,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "57e15dc6ea8e45d9"
+      ],
+      "state_hashes": [
+        "a43550562bcaa753"
+      ]
+    },
+    {
+      "scene": "solarflux",
+      "preset": 0,
+      "param_y": 0.5,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 36998,
+      "p95_us": 37005,
+      "max_us": 37095,
+      "median_fps": 27.028,
+      "p95_raster_us": 8769,
+      "p95_present_us": 33943,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "7613b1e3519e2a02"
+      ],
+      "state_hashes": [
+        "73ffd2896d4fa87d"
+      ]
+    },
+    {
+      "scene": "solarflux",
+      "preset": 0,
+      "param_y": 0.5,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 38006,
+      "p95_us": 38144,
+      "max_us": 38147,
+      "median_fps": 26.311,
+      "p95_raster_us": 7068,
+      "p95_present_us": 34748,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "78394214cfc6911b"
+      ],
+      "state_hashes": [
+        "d122a30a2ccdec1c"
+      ]
+    },
+    {
+      "scene": "solarflux",
+      "preset": 0,
+      "param_y": 0.5,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 38009,
+      "p95_us": 38133,
+      "max_us": 38143,
+      "median_fps": 26.31,
+      "p95_raster_us": 7570,
+      "p95_present_us": 34750,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "12bb6900b4f459a2"
+      ],
+      "state_hashes": [
+        "11429ad8278b80b6"
+      ]
+    },
+    {
+      "scene": "solarflux",
+      "preset": 1,
+      "param_y": 0.5,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 37000,
+      "p95_us": 37004,
+      "max_us": 37113,
+      "median_fps": 27.027,
+      "p95_raster_us": 8952,
+      "p95_present_us": 33942,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "a875e6d3ccd3cd19"
+      ],
+      "state_hashes": [
+        "a38ba75e702c9d35"
+      ]
+    },
+    {
+      "scene": "solarflux",
+      "preset": 1,
+      "param_y": 0.5,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 38007,
+      "p95_us": 38134,
+      "max_us": 38143,
+      "median_fps": 26.311,
+      "p95_raster_us": 7299,
+      "p95_present_us": 34772,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "08fd62fa353741f0"
+      ],
+      "state_hashes": [
+        "ddb5b57f89c3a854"
+      ]
+    },
+    {
+      "scene": "solarflux",
+      "preset": 1,
+      "param_y": 0.5,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 38008,
+      "p95_us": 38153,
+      "max_us": 38157,
+      "median_fps": 26.31,
+      "p95_raster_us": 7884,
+      "p95_present_us": 34781,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "f1aad2bd6e13354d"
+      ],
+      "state_hashes": [
+        "1d806dd2e7dd05fe"
+      ]
+    },
+    {
+      "scene": "solarflux",
+      "preset": 2,
+      "param_y": 0.5,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 36999,
+      "p95_us": 37004,
+      "max_us": 37137,
+      "median_fps": 27.027,
+      "p95_raster_us": 9342,
+      "p95_present_us": 34013,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "1cdf56f8805ebf8e"
+      ],
+      "state_hashes": [
+        "48257da292940577"
+      ]
+    },
+    {
+      "scene": "solarflux",
+      "preset": 2,
+      "param_y": 0.5,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 38006,
+      "p95_us": 38136,
+      "max_us": 38251,
+      "median_fps": 26.311,
+      "p95_raster_us": 7279,
+      "p95_present_us": 34795,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "6a9b73801f609592"
+      ],
+      "state_hashes": [
+        "ad9791d9b8902db6"
+      ]
+    },
+    {
+      "scene": "solarflux",
+      "preset": 2,
+      "param_y": 0.5,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 38006,
+      "p95_us": 38126,
+      "max_us": 38249,
+      "median_fps": 26.311,
+      "p95_raster_us": 7860,
+      "p95_present_us": 34793,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "f8474e9a35f4fca5"
+      ],
+      "state_hashes": [
+        "6d779a0bbdd2991c"
+      ]
+    },
+    {
+      "scene": "tidelock",
+      "preset": 0,
+      "param_y": 0.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 50046,
+      "p95_us": 51984,
+      "max_us": 52106,
+      "median_fps": 19.981,
+      "p95_raster_us": 4957,
+      "p95_present_us": 34386,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "1cae1f00d794d76d"
+      ],
+      "state_hashes": [
+        "56a1c39c0095ee2d"
+      ]
+    },
+    {
+      "scene": "tidelock",
+      "preset": 0,
+      "param_y": 0.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 49005,
+      "p95_us": 50012,
+      "max_us": 50086,
+      "median_fps": 20.406,
+      "p95_raster_us": 4661,
+      "p95_present_us": 34343,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "4c231a907e2a255f"
+      ],
+      "state_hashes": [
+        "24a4f5a6b087ada8"
+      ]
+    },
+    {
+      "scene": "tidelock",
+      "preset": 0,
+      "param_y": 0.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 49927,
+      "p95_us": 50116,
+      "max_us": 50252,
+      "median_fps": 20.029,
+      "p95_raster_us": 4764,
+      "p95_present_us": 34370,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "920f3397823d446a"
+      ],
+      "state_hashes": [
+        "1095d098a20653cc"
+      ]
+    },
+    {
+      "scene": "tidelock",
+      "preset": 0,
+      "param_y": 1.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 51999,
+      "p95_us": 52077,
+      "max_us": 53081,
+      "median_fps": 19.231,
+      "p95_raster_us": 5106,
+      "p95_present_us": 34400,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "73a999069c91694d"
+      ],
+      "state_hashes": [
+        "b44472a2874e541a"
+      ]
+    },
+    {
+      "scene": "tidelock",
+      "preset": 0,
+      "param_y": 1.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 51993,
+      "p95_us": 52078,
+      "max_us": 52974,
+      "median_fps": 19.233,
+      "p95_raster_us": 4879,
+      "p95_present_us": 34374,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "3201334e6ad43b82"
+      ],
+      "state_hashes": [
+        "17bcabc2d7271a4e"
+      ]
+    },
+    {
+      "scene": "tidelock",
+      "preset": 0,
+      "param_y": 1.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 51995,
+      "p95_us": 52070,
+      "max_us": 52994,
+      "median_fps": 19.232,
+      "p95_raster_us": 4979,
+      "p95_present_us": 34388,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "a2ee5e2f8fdc4ff3"
+      ],
+      "state_hashes": [
+        "774ed73d830fa925"
+      ]
+    },
+    {
+      "scene": "tidelock",
+      "preset": 1,
+      "param_y": 0.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 49023,
+      "p95_us": 50073,
+      "max_us": 50138,
+      "median_fps": 20.398,
+      "p95_raster_us": 4958,
+      "p95_present_us": 34365,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "3c3e7f0449a13b12"
+      ],
+      "state_hashes": [
+        "16fa4e0bbf701830"
+      ]
+    },
+    {
+      "scene": "tidelock",
+      "preset": 1,
+      "param_y": 0.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 48000,
+      "p95_us": 48087,
+      "max_us": 48102,
+      "median_fps": 20.833,
+      "p95_raster_us": 4646,
+      "p95_present_us": 34303,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "b307db47df354836"
+      ],
+      "state_hashes": [
+        "133809694c85d0d6"
+      ]
+    },
+    {
+      "scene": "tidelock",
+      "preset": 1,
+      "param_y": 0.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 48034,
+      "p95_us": 49056,
+      "max_us": 49080,
+      "median_fps": 20.819,
+      "p95_raster_us": 4792,
+      "p95_present_us": 34329,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "6b4cfd9fead1b238"
+      ],
+      "state_hashes": [
+        "ce466ab4f2e08847"
+      ]
+    },
+    {
+      "scene": "tidelock",
+      "preset": 1,
+      "param_y": 1.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 50974,
+      "p95_us": 51042,
+      "max_us": 51073,
+      "median_fps": 19.618,
+      "p95_raster_us": 5070,
+      "p95_present_us": 34369,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "743b9a45a5fedcaf"
+      ],
+      "state_hashes": [
+        "2ce175202c0af734"
+      ]
+    },
+    {
+      "scene": "tidelock",
+      "preset": 1,
+      "param_y": 1.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 50016,
+      "p95_us": 51012,
+      "max_us": 51036,
+      "median_fps": 19.993,
+      "p95_raster_us": 4814,
+      "p95_present_us": 34333,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "22098cc3ef149e2b"
+      ],
+      "state_hashes": [
+        "b6b55bebba7b1313"
+      ]
+    },
+    {
+      "scene": "tidelock",
+      "preset": 1,
+      "param_y": 1.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 50016,
+      "p95_us": 51045,
+      "max_us": 51097,
+      "median_fps": 19.993,
+      "p95_raster_us": 4915,
+      "p95_present_us": 34341,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "e1cd301a9092b1d6"
+      ],
+      "state_hashes": [
+        "4124c8df2366eda2"
+      ]
+    },
+    {
+      "scene": "tidelock",
+      "preset": 2,
+      "param_y": 0.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 50951,
+      "p95_us": 52052,
+      "max_us": 52189,
+      "median_fps": 19.627,
+      "p95_raster_us": 5017,
+      "p95_present_us": 34451,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "3def43ee703121da"
+      ],
+      "state_hashes": [
+        "05cc9b1df804569e"
+      ]
+    },
+    {
+      "scene": "tidelock",
+      "preset": 2,
+      "param_y": 0.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 49015,
+      "p95_us": 50021,
+      "max_us": 50097,
+      "median_fps": 20.402,
+      "p95_raster_us": 4689,
+      "p95_present_us": 34350,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "ca63ccb53137d4da"
+      ],
+      "state_hashes": [
+        "ca5bf43fa070a28e"
+      ]
+    },
+    {
+      "scene": "tidelock",
+      "preset": 2,
+      "param_y": 0.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 49973,
+      "p95_us": 50099,
+      "max_us": 50181,
+      "median_fps": 20.011,
+      "p95_raster_us": 4755,
+      "p95_present_us": 34409,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "675c6c14e8fb55a2"
+      ],
+      "state_hashes": [
+        "a7bd928be4dee658"
+      ]
+    },
+    {
+      "scene": "tidelock",
+      "preset": 2,
+      "param_y": 1.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 52999,
+      "p95_us": 53064,
+      "max_us": 53124,
+      "median_fps": 18.868,
+      "p95_raster_us": 5271,
+      "p95_present_us": 34476,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "a2b1fa47975c138e"
+      ],
+      "state_hashes": [
+        "c36c966872a4856f"
+      ]
+    },
+    {
+      "scene": "tidelock",
+      "preset": 2,
+      "param_y": 1.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 52993,
+      "p95_us": 53065,
+      "max_us": 53112,
+      "median_fps": 18.87,
+      "p95_raster_us": 4972,
+      "p95_present_us": 34442,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "209e39ed457e2a49"
+      ],
+      "state_hashes": [
+        "17337b7e300dbd46"
+      ]
+    },
+    {
+      "scene": "tidelock",
+      "preset": 2,
+      "param_y": 1.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 53002,
+      "p95_us": 53079,
+      "max_us": 53135,
+      "median_fps": 18.867,
+      "p95_raster_us": 5097,
+      "p95_present_us": 34452,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "738eef74bf62326c"
+      ],
+      "state_hashes": [
+        "5d9523fb13d47d19"
+      ]
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 0,
+      "param_y": 0.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 46001,
+      "p95_us": 46075,
+      "max_us": 46118,
+      "median_fps": 21.739,
+      "p95_raster_us": 12350,
+      "p95_present_us": 34751,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "05f532821294b439"
+      ],
+      "state_hashes": [
+        "b49940cdae762dcd"
+      ]
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 0,
+      "param_y": 0.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 46000,
+      "p95_us": 46092,
+      "max_us": 46115,
+      "median_fps": 21.739,
+      "p95_raster_us": 10732,
+      "p95_present_us": 34747,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "7b5e3886f6e9741a"
+      ],
+      "state_hashes": [
+        "fde8734a7e1ad6f7"
+      ]
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 0,
+      "param_y": 0.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 46000,
+      "p95_us": 46083,
+      "max_us": 46129,
+      "median_fps": 21.739,
+      "p95_raster_us": 11108,
+      "p95_present_us": 34742,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "ee691fa9ada91a80"
+      ],
+      "state_hashes": [
+        "ee5bcff1b442b621"
+      ]
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 0,
+      "param_y": 1.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 47002,
+      "p95_us": 47035,
+      "max_us": 47101,
+      "median_fps": 21.276,
+      "p95_raster_us": 15171,
+      "p95_present_us": 35634,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "647c465ebd7394d5"
+      ],
+      "state_hashes": [
+        "aca6b5898b45bc9c"
+      ]
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 0,
+      "param_y": 1.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 46002,
+      "p95_us": 46026,
+      "max_us": 46050,
+      "median_fps": 21.738,
+      "p95_raster_us": 13015,
+      "p95_present_us": 34747,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "1a4535a8fea00fd5"
+      ],
+      "state_hashes": [
+        "a545e22c6fce6bbc"
+      ]
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 0,
+      "param_y": 1.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 46985,
+      "p95_us": 47026,
+      "max_us": 47046,
+      "median_fps": 21.283,
+      "p95_raster_us": 14094,
+      "p95_present_us": 35302,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "aa08d41aa174ea1d"
+      ],
+      "state_hashes": [
+        "ebfa0de0e5c1ff6a"
+      ]
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 1,
+      "param_y": 0.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 49011,
+      "p95_us": 50008,
+      "max_us": 50253,
+      "median_fps": 20.403,
+      "p95_raster_us": 4865,
+      "p95_present_us": 34296,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "93c16332ddc76380"
+      ],
+      "state_hashes": [
+        "a00736540d4168ee"
+      ]
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 1,
+      "param_y": 0.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 47009,
+      "p95_us": 48007,
+      "max_us": 48304,
+      "median_fps": 21.273,
+      "p95_raster_us": 4802,
+      "p95_present_us": 34270,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "1d10f14d2242d0c9"
+      ],
+      "state_hashes": [
+        "22cbf599f7593a4b"
+      ]
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 1,
+      "param_y": 0.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 48000,
+      "p95_us": 49062,
+      "max_us": 49241,
+      "median_fps": 20.833,
+      "p95_raster_us": 4818,
+      "p95_present_us": 34281,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "d9ebf1b678b7130d"
+      ],
+      "state_hashes": [
+        "d6eb4408b43439e2"
+      ]
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 1,
+      "param_y": 1.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 55000,
+      "p95_us": 55994,
+      "max_us": 56059,
+      "median_fps": 18.182,
+      "p95_raster_us": 4932,
+      "p95_present_us": 34320,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "ac3434fae834df69"
+      ],
+      "state_hashes": [
+        "25dbe6d778e69e7d"
+      ]
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 1,
+      "param_y": 1.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 54000,
+      "p95_us": 54035,
+      "max_us": 54073,
+      "median_fps": 18.519,
+      "p95_raster_us": 4819,
+      "p95_present_us": 34284,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "5d515abb452c89af"
+      ],
+      "state_hashes": [
+        "398a834bd35d19d8"
+      ]
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 1,
+      "param_y": 1.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 55000,
+      "p95_us": 55040,
+      "max_us": 55054,
+      "median_fps": 18.182,
+      "p95_raster_us": 4863,
+      "p95_present_us": 34288,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "64e22bdbd5e4639a"
+      ],
+      "state_hashes": [
+        "42e1853da54533d0"
+      ]
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 2,
+      "param_y": 0.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 45004,
+      "p95_us": 45094,
+      "max_us": 45154,
+      "median_fps": 22.22,
+      "p95_raster_us": 4926,
+      "p95_present_us": 34339,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "c7764c0959f4f1ad"
+      ],
+      "state_hashes": [
+        "0f08c1bcc0464553"
+      ]
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 2,
+      "param_y": 0.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 44001,
+      "p95_us": 44109,
+      "max_us": 44145,
+      "median_fps": 22.726,
+      "p95_raster_us": 4832,
+      "p95_present_us": 34302,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "5044ab341a93ce7d"
+      ],
+      "state_hashes": [
+        "7140946b7b8ebebf"
+      ]
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 2,
+      "param_y": 0.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 43996,
+      "p95_us": 44071,
+      "max_us": 44113,
+      "median_fps": 22.729,
+      "p95_raster_us": 4905,
+      "p95_present_us": 34315,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "7491d115fdd6fb67"
+      ],
+      "state_hashes": [
+        "dccc8438bccd5c06"
+      ]
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 2,
+      "param_y": 1.0,
+      "horizon_row": "auto",
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 47099,
+      "p95_us": 48076,
+      "max_us": 48108,
+      "median_fps": 21.232,
+      "p95_raster_us": 4989,
+      "p95_present_us": 34369,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "3a686fdaedb02a0d"
+      ],
+      "state_hashes": [
+        "e397fab8082a96d3"
+      ]
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 2,
+      "param_y": 1.0,
+      "horizon_row": 32,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 45998,
+      "p95_us": 46133,
+      "max_us": 46185,
+      "median_fps": 21.74,
+      "p95_raster_us": 4859,
+      "p95_present_us": 34303,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "66a2546dd56c3a97"
+      ],
+      "state_hashes": [
+        "fb0cdb59477e1075"
+      ]
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 2,
+      "param_y": 1.0,
+      "horizon_row": 42,
+      "cohorts": 1,
+      "samples": 96,
+      "median_us": 46012,
+      "p95_us": 47000,
+      "max_us": 47060,
+      "median_fps": 21.733,
+      "p95_raster_us": 4919,
+      "p95_present_us": 34319,
+      "passes_12fps_all_samples": true,
+      "max_interval_budget_us": 83333,
+      "frame_hashes": [
+        "208167961e38ecd8"
+      ],
+      "state_hashes": [
+        "4af3c980a12c97b9"
+      ]
+    }
+  ],
+  "visible_control_checks": {
+    "horizon_groups": 33,
+    "horizon_groups_with_three_distinct_hashes_auto_42_32": 33,
+    "param_y_groups": 54,
+    "param_y_groups_with_distinct_low_high_hashes": 42,
+    "scope": "software frame-hash changes only; no LCD GRAM readback or visual acceptance"
+  },
+  "limitations": [
+    "UART timing and software raster hashes only; LCD GRAM readback is unavailable.",
+    "One 96-frame cohort per configuration is exploratory, not repeated qualification.",
+    "param_y is scene-specific: camera height on voxel terrain, canopy density on Canopy, and flare lift on Solar Flux."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "operation": "full-install",
+  "source": "1671aa12eabf3c48362a38bd02579a01575ad5e7",
+  "board_mac": "b8:bb:11:82:b2:24",
+  "started": "2026-12-04T16:15:47.708216+00:00",
+  "status": "VERIFIED",
+  "images": [
+    {
+      "offset": 4096,
+      "file": "bootloader.bin",
+      "path": "C:\\Users\\_\\AppData\\Local\\CYD-private\\serial-loader-20261204-001\\install-images\\bootloader.bin",
+      "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8"
+    },
+    {
+      "offset": 32768,
+      "file": "partitions.bin",
+      "path": "C:\\Users\\_\\AppData\\Local\\CYD-private\\serial-loader-20261204-001\\install-images\\partitions.bin",
+      "sha256": "ab7a19ebb0ea19e684687802f2d8f199225a270c6b7dd72d73e8a8876f382e73"
+    },
+    {
+      "offset": 57344,
+      "file": "boot_app0.bin",
+      "path": "C:\\Users\\_\\AppData\\Local\\CYD-private\\serial-loader-20261204-001\\install-images\\boot_app0.bin",
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+      "offset": 65536,
+      "file": "firmware.bin",
+      "path": "C:\\Users\\_\\AppData\\Local\\CYD-private\\serial-loader-20261204-001\\install-images\\firmware.bin",
+      "sha256": "66072569fe0e5e5ac3819c1bd82d57ba240996a5724842128a31ee84530abf99"
+    }
+  ],
+  "backup_sha256": "f034ba0615f24072ea892f6d7eb76b15ff7c264c7dabb6d1602da5607ed1c1b4",
+  "backup_path": "C:\\Users\\_\\AppData\\Local\\CYD-private\\serial-loader-20261204-001\\full-flash-private.bin",
+  "required_confirmation": "MIGRATE b8:bb:11:82:b2:24 66072569fe0e5e5ac3819c1bd82d57ba240996a5724842128a31ee84530abf99 f034ba0615f24072ea892f6d7eb76b15ff7c264c7dabb6d1602da5607ed1c1b4 \"C:\\\\Users\\\\_\\\\AppData\\\\Local\\\\CYD-private\\\\serial-loader-20261204-001\\\\full-flash-private.bin\"",
+  "finished": "2026-12-04T16:24:02.507772+00:00"
+}

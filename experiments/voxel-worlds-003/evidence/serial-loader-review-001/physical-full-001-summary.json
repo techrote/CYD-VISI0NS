@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "campaign": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\serial-loader-review-001\\physical-full-001",
+  "outcome": "STOPPED_FOR_HOST_OPTIMIZATION",
+  "receipt_sha256": "bf6fbae8bc31d8987ce0f83db859caf8fd0aadf5153c71566c3542710894501b",
+  "cases": [
+    {
+      "case": "preflight",
+      "status": "PASS",
+      "elapsed_s": 0.836,
+      "data_frames": 0,
+      "data_bytes": 0,
+      "median_interchunk_ms": null,
+      "uart_log_sha256": "c9487bdb561912ede4ab20ad1b641908736700510a2b605ea32020259800516b",
+      "ota_status": {
+        "image_state": -1,
+        "inactive_offset": 1638400,
+        "qualification_reject": false,
+        "request_id": 0,
+        "running_offset": 65536,
+        "selected_offset": 65536,
+        "slot_bytes": 1572864,
+        "source_commit": "1671aa12eabf3c48362a38bd02579a01575ad5e7",
+        "source_tree_sha256": "b85d3096467c1e274a5a1a778c8709c3f6ba7e556ad009f713018737f9e9d32d",
+        "state_result": 0,
+        "type": "ota_status"
+      },
+      "heap_free": 132788,
+      "largest_block": 86004
+    },
+    {
+      "case": "bad-crc",
+      "status": "PASS",
+      "elapsed_s": 1.923,
+      "data_frames": 0,
+      "data_bytes": 0,
+      "median_interchunk_ms": null,
+      "uart_log_sha256": "c75fc099ff21be7b068d21cfa7307561ced8a78324658d188c1c1f99e798b95a",
+      "ota_status": {
+        "image_state": -1,
+        "inactive_offset": 1638400,
+        "qualification_reject": false,
+        "request_id": 0,
+        "running_offset": 65536,
+        "selected_offset": 65536,
+        "slot_bytes": 1572864,
+        "source_commit": "1671aa12eabf3c48362a38bd02579a01575ad5e7",
+        "source_tree_sha256": "b85d3096467c1e274a5a1a778c8709c3f6ba7e556ad009f713018737f9e9d32d",
+        "state_result": 0,
+        "type": "ota_status"
+      },
+      "heap_free": 132788,
+      "largest_block": 86004
+    },
+    {
+      "case": "interrupted-timeout",
+      "status": "PASS",
+      "elapsed_s": 11.927,
+      "data_frames": 0,
+      "data_bytes": 0,
+      "median_interchunk_ms": null,
+      "uart_log_sha256": "0eea8837e80818cec91b62d2a558bfe24b3ebe018d07a7caf3e3717e64e4adee",
+      "ota_status": {
+        "image_state": -1,
+        "inactive_offset": 1638400,
+        "qualification_reject": false,
+        "request_id": 0,
+        "running_offset": 65536,
+        "selected_offset": 65536,
+        "slot_bytes": 1572864,
+        "source_commit": "1671aa12eabf3c48362a38bd02579a01575ad5e7",
+        "source_tree_sha256": "b85d3096467c1e274a5a1a778c8709c3f6ba7e556ad009f713018737f9e9d32d",
+        "state_result": 0,
+        "type": "ota_status"
+      },
+      "heap_free": 132788,
+      "largest_block": 86004
+    },
+    {
+      "case": "04-stage-abort.uart",
+      "status": "INCOMPLETE",
+      "elapsed_s": null,
+      "data_frames": 255,
+      "data_bytes": 261120,
+      "median_interchunk_ms": 311.09205,
+      "uart_log_sha256": "62993f2d1900a61c42c59e34d2909a4a254fcbd3f271f18e4ba9cd7d967c9972"
+    }
+  ]
+}

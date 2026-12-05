@@ -1,0 +1,25 @@
+Resident OTA install: horizon-lightweight-001
+Port COM28; DTR=false; RTS=false; modem reset not used.
+Expected mission MAC: b8:bb:11:82:b2:24
+
+Receiver: ESP32-2432S028R, MAC b8:bb:11:82:b2:24, running 1671aa12eabf
+tree 9ad0b629c113, inactive slot 0x010000 (1572864 bytes)
+Package source: 1671aa12eabf
+Image size: 615872 bytes
+App SHA-256: a3423e63d0ade5f23984313d0243b6e8be78a4042b2c08162d8b7d73eabe1b6b
+Source-tree SHA-256: d0612da90bd64d2d2f144da8958c3413113e0fc8c99bc5b4b7aa1cd34248f396
+Package dirty: true; --allow-dirty --commit supplied.
+
+Transfer acknowledgments received through 615872/615872 bytes.
+Image SHA and ESP image validation passed. Before commit the previous app remained
+active. Commit prompt repeated the expected MAC, complete app SHA and complete tree
+fingerprint. COMMIT was entered only after comparing those values with the package.
+Receiver selected the verified image and restarted in software. No BOOT/RESET or
+full-flash operation was used.
+
+Result: uploader exit 0; application selected at 0x010000. Post-install status in
+postinstall-preflight-007/ reports matching full source tree, ready=true, running
+and selected offset 65536, image_state=2 (VALID), state_result=0, and the expected
+mission MAC. The explicit ota_self_test UART event was not captured because the
+uploader closes on the COMMIT ACK; the valid running state and ready status are
+retained, but do not substitute for that missing raw boot event.

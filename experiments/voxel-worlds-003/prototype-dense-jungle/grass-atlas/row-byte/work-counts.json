@@ -1,0 +1,548 @@
+{
+  "schema": 2,
+  "evidence": "deterministic host-operation-counts",
+  "stamp_mode": "row-byte",
+  "camera": "shared baseline path; camera_z=13.0+0.68*frame",
+  "native_size": [
+    320,
+    240
+  ],
+  "frame_count": 36,
+  "frame_delay_ms": 90,
+  "atlas_format": "2bpp packed coverage; values 0 transparent, 1 shadow, 2 leaf, 3 highlight",
+  "atlas_bytes_total": 236,
+  "atlas": [
+    {
+      "name": "near-normal",
+      "width": 13,
+      "height": 17,
+      "packed_bytes": 56,
+      "mirror_prebaked": false
+    },
+    {
+      "name": "near-mirror",
+      "width": 13,
+      "height": 17,
+      "packed_bytes": 56,
+      "mirror_prebaked": true
+    },
+    {
+      "name": "mid-normal",
+      "width": 9,
+      "height": 12,
+      "packed_bytes": 27,
+      "mirror_prebaked": false
+    },
+    {
+      "name": "mid-mirror",
+      "width": 9,
+      "height": 12,
+      "packed_bytes": 27,
+      "mirror_prebaked": true
+    },
+    {
+      "name": "far-normal",
+      "width": 5,
+      "height": 7,
+      "packed_bytes": 9,
+      "mirror_prebaked": false
+    },
+    {
+      "name": "far-mirror",
+      "width": 5,
+      "height": 7,
+      "packed_bytes": 9,
+      "mirror_prebaked": true
+    }
+  ],
+  "per_frame": [
+    {
+      "frame": 0,
+      "camera_z": 13.0,
+      "grass_stamps": 553,
+      "stamps_touching_screen": 482,
+      "atlas_texel_visits": 20949,
+      "atlas_byte_checks": 8934,
+      "nonzero_groups": 6304,
+      "mask_nonzero_visits": 15039,
+      "framebuffer_pixel_writes": 15039,
+      "tree_objects": 151
+    },
+    {
+      "frame": 1,
+      "camera_z": 13.68,
+      "grass_stamps": 555,
+      "stamps_touching_screen": 490,
+      "atlas_texel_visits": 21565,
+      "atlas_byte_checks": 9170,
+      "nonzero_groups": 6465,
+      "mask_nonzero_visits": 15493,
+      "framebuffer_pixel_writes": 15493,
+      "tree_objects": 151
+    },
+    {
+      "frame": 2,
+      "camera_z": 14.36,
+      "grass_stamps": 550,
+      "stamps_touching_screen": 480,
+      "atlas_texel_visits": 21080,
+      "atlas_byte_checks": 8980,
+      "nonzero_groups": 6316,
+      "mask_nonzero_visits": 15121,
+      "framebuffer_pixel_writes": 15121,
+      "tree_objects": 149
+    },
+    {
+      "frame": 3,
+      "camera_z": 15.04,
+      "grass_stamps": 557,
+      "stamps_touching_screen": 491,
+      "atlas_texel_visits": 21306,
+      "atlas_byte_checks": 9106,
+      "nonzero_groups": 6412,
+      "mask_nonzero_visits": 15337,
+      "framebuffer_pixel_writes": 15337,
+      "tree_objects": 146
+    },
+    {
+      "frame": 4,
+      "camera_z": 15.72,
+      "grass_stamps": 572,
+      "stamps_touching_screen": 498,
+      "atlas_texel_visits": 21883,
+      "atlas_byte_checks": 9337,
+      "nonzero_groups": 6559,
+      "mask_nonzero_visits": 15731,
+      "framebuffer_pixel_writes": 15731,
+      "tree_objects": 141
+    },
+    {
+      "frame": 5,
+      "camera_z": 16.4,
+      "grass_stamps": 557,
+      "stamps_touching_screen": 489,
+      "atlas_texel_visits": 21409,
+      "atlas_byte_checks": 9135,
+      "nonzero_groups": 6420,
+      "mask_nonzero_visits": 15376,
+      "framebuffer_pixel_writes": 15376,
+      "tree_objects": 150
+    },
+    {
+      "frame": 6,
+      "camera_z": 17.08,
+      "grass_stamps": 562,
+      "stamps_touching_screen": 498,
+      "atlas_texel_visits": 21868,
+      "atlas_byte_checks": 9351,
+      "nonzero_groups": 6562,
+      "mask_nonzero_visits": 15742,
+      "framebuffer_pixel_writes": 15742,
+      "tree_objects": 150
+    },
+    {
+      "frame": 7,
+      "camera_z": 17.76,
+      "grass_stamps": 559,
+      "stamps_touching_screen": 487,
+      "atlas_texel_visits": 21066,
+      "atlas_byte_checks": 9034,
+      "nonzero_groups": 6335,
+      "mask_nonzero_visits": 15175,
+      "framebuffer_pixel_writes": 15175,
+      "tree_objects": 148
+    },
+    {
+      "frame": 8,
+      "camera_z": 18.44,
+      "grass_stamps": 559,
+      "stamps_touching_screen": 495,
+      "atlas_texel_visits": 21892,
+      "atlas_byte_checks": 9343,
+      "nonzero_groups": 6562,
+      "mask_nonzero_visits": 15729,
+      "framebuffer_pixel_writes": 15729,
+      "tree_objects": 148
+    },
+    {
+      "frame": 9,
+      "camera_z": 19.12,
+      "grass_stamps": 579,
+      "stamps_touching_screen": 504,
+      "atlas_texel_visits": 22934,
+      "atlas_byte_checks": 9739,
+      "nonzero_groups": 6852,
+      "mask_nonzero_visits": 16403,
+      "framebuffer_pixel_writes": 16403,
+      "tree_objects": 140
+    },
+    {
+      "frame": 10,
+      "camera_z": 19.8,
+      "grass_stamps": 559,
+      "stamps_touching_screen": 489,
+      "atlas_texel_visits": 21372,
+      "atlas_byte_checks": 9112,
+      "nonzero_groups": 6420,
+      "mask_nonzero_visits": 15350,
+      "framebuffer_pixel_writes": 15350,
+      "tree_objects": 140
+    },
+    {
+      "frame": 11,
+      "camera_z": 20.48,
+      "grass_stamps": 579,
+      "stamps_touching_screen": 499,
+      "atlas_texel_visits": 21911,
+      "atlas_byte_checks": 9351,
+      "nonzero_groups": 6581,
+      "mask_nonzero_visits": 15707,
+      "framebuffer_pixel_writes": 15707,
+      "tree_objects": 140
+    },
+    {
+      "frame": 12,
+      "camera_z": 21.16,
+      "grass_stamps": 558,
+      "stamps_touching_screen": 488,
+      "atlas_texel_visits": 21060,
+      "atlas_byte_checks": 9013,
+      "nonzero_groups": 6358,
+      "mask_nonzero_visits": 15128,
+      "framebuffer_pixel_writes": 15128,
+      "tree_objects": 151
+    },
+    {
+      "frame": 13,
+      "camera_z": 21.84,
+      "grass_stamps": 568,
+      "stamps_touching_screen": 497,
+      "atlas_texel_visits": 22220,
+      "atlas_byte_checks": 9430,
+      "nonzero_groups": 6650,
+      "mask_nonzero_visits": 15889,
+      "framebuffer_pixel_writes": 15889,
+      "tree_objects": 151
+    },
+    {
+      "frame": 14,
+      "camera_z": 22.52,
+      "grass_stamps": 559,
+      "stamps_touching_screen": 485,
+      "atlas_texel_visits": 21766,
+      "atlas_byte_checks": 9228,
+      "nonzero_groups": 6524,
+      "mask_nonzero_visits": 15522,
+      "framebuffer_pixel_writes": 15522,
+      "tree_objects": 151
+    },
+    {
+      "frame": 15,
+      "camera_z": 23.2,
+      "grass_stamps": 558,
+      "stamps_touching_screen": 493,
+      "atlas_texel_visits": 21724,
+      "atlas_byte_checks": 9198,
+      "nonzero_groups": 6526,
+      "mask_nonzero_visits": 15530,
+      "framebuffer_pixel_writes": 15530,
+      "tree_objects": 151
+    },
+    {
+      "frame": 16,
+      "camera_z": 23.88,
+      "grass_stamps": 579,
+      "stamps_touching_screen": 500,
+      "atlas_texel_visits": 21985,
+      "atlas_byte_checks": 9333,
+      "nonzero_groups": 6583,
+      "mask_nonzero_visits": 15734,
+      "framebuffer_pixel_writes": 15734,
+      "tree_objects": 150
+    },
+    {
+      "frame": 17,
+      "camera_z": 24.56,
+      "grass_stamps": 560,
+      "stamps_touching_screen": 491,
+      "atlas_texel_visits": 21684,
+      "atlas_byte_checks": 9261,
+      "nonzero_groups": 6512,
+      "mask_nonzero_visits": 15535,
+      "framebuffer_pixel_writes": 15535,
+      "tree_objects": 150
+    },
+    {
+      "frame": 18,
+      "camera_z": 25.24,
+      "grass_stamps": 569,
+      "stamps_touching_screen": 497,
+      "atlas_texel_visits": 22181,
+      "atlas_byte_checks": 9391,
+      "nonzero_groups": 6623,
+      "mask_nonzero_visits": 15860,
+      "framebuffer_pixel_writes": 15860,
+      "tree_objects": 147
+    },
+    {
+      "frame": 19,
+      "camera_z": 25.92,
+      "grass_stamps": 559,
+      "stamps_touching_screen": 489,
+      "atlas_texel_visits": 21939,
+      "atlas_byte_checks": 9324,
+      "nonzero_groups": 6583,
+      "mask_nonzero_visits": 15683,
+      "framebuffer_pixel_writes": 15683,
+      "tree_objects": 145
+    },
+    {
+      "frame": 20,
+      "camera_z": 26.6,
+      "grass_stamps": 569,
+      "stamps_touching_screen": 495,
+      "atlas_texel_visits": 21760,
+      "atlas_byte_checks": 9255,
+      "nonzero_groups": 6538,
+      "mask_nonzero_visits": 15588,
+      "framebuffer_pixel_writes": 15588,
+      "tree_objects": 150
+    },
+    {
+      "frame": 21,
+      "camera_z": 27.28,
+      "grass_stamps": 556,
+      "stamps_touching_screen": 483,
+      "atlas_texel_visits": 21325,
+      "atlas_byte_checks": 9070,
+      "nonzero_groups": 6394,
+      "mask_nonzero_visits": 15277,
+      "framebuffer_pixel_writes": 15277,
+      "tree_objects": 150
+    },
+    {
+      "frame": 22,
+      "camera_z": 27.96,
+      "grass_stamps": 563,
+      "stamps_touching_screen": 489,
+      "atlas_texel_visits": 21188,
+      "atlas_byte_checks": 9036,
+      "nonzero_groups": 6364,
+      "mask_nonzero_visits": 15235,
+      "framebuffer_pixel_writes": 15235,
+      "tree_objects": 150
+    },
+    {
+      "frame": 23,
+      "camera_z": 28.64,
+      "grass_stamps": 569,
+      "stamps_touching_screen": 502,
+      "atlas_texel_visits": 22133,
+      "atlas_byte_checks": 9429,
+      "nonzero_groups": 6646,
+      "mask_nonzero_visits": 15891,
+      "framebuffer_pixel_writes": 15891,
+      "tree_objects": 149
+    },
+    {
+      "frame": 24,
+      "camera_z": 29.32,
+      "grass_stamps": 564,
+      "stamps_touching_screen": 490,
+      "atlas_texel_visits": 21874,
+      "atlas_byte_checks": 9305,
+      "nonzero_groups": 6548,
+      "mask_nonzero_visits": 15688,
+      "framebuffer_pixel_writes": 15688,
+      "tree_objects": 147
+    },
+    {
+      "frame": 25,
+      "camera_z": 30.0,
+      "grass_stamps": 569,
+      "stamps_touching_screen": 499,
+      "atlas_texel_visits": 21830,
+      "atlas_byte_checks": 9329,
+      "nonzero_groups": 6563,
+      "mask_nonzero_visits": 15675,
+      "framebuffer_pixel_writes": 15675,
+      "tree_objects": 145
+    },
+    {
+      "frame": 26,
+      "camera_z": 30.68,
+      "grass_stamps": 561,
+      "stamps_touching_screen": 488,
+      "atlas_texel_visits": 21808,
+      "atlas_byte_checks": 9282,
+      "nonzero_groups": 6532,
+      "mask_nonzero_visits": 15635,
+      "framebuffer_pixel_writes": 15635,
+      "tree_objects": 145
+    },
+    {
+      "frame": 27,
+      "camera_z": 31.36,
+      "grass_stamps": 570,
+      "stamps_touching_screen": 496,
+      "atlas_texel_visits": 21828,
+      "atlas_byte_checks": 9303,
+      "nonzero_groups": 6536,
+      "mask_nonzero_visits": 15678,
+      "framebuffer_pixel_writes": 15678,
+      "tree_objects": 143
+    },
+    {
+      "frame": 28,
+      "camera_z": 32.04,
+      "grass_stamps": 556,
+      "stamps_touching_screen": 487,
+      "atlas_texel_visits": 21949,
+      "atlas_byte_checks": 9327,
+      "nonzero_groups": 6575,
+      "mask_nonzero_visits": 15705,
+      "framebuffer_pixel_writes": 15705,
+      "tree_objects": 152
+    },
+    {
+      "frame": 29,
+      "camera_z": 32.72,
+      "grass_stamps": 565,
+      "stamps_touching_screen": 491,
+      "atlas_texel_visits": 21494,
+      "atlas_byte_checks": 9160,
+      "nonzero_groups": 6446,
+      "mask_nonzero_visits": 15442,
+      "framebuffer_pixel_writes": 15442,
+      "tree_objects": 151
+    },
+    {
+      "frame": 30,
+      "camera_z": 33.4,
+      "grass_stamps": 573,
+      "stamps_touching_screen": 503,
+      "atlas_texel_visits": 22194,
+      "atlas_byte_checks": 9441,
+      "nonzero_groups": 6651,
+      "mask_nonzero_visits": 15918,
+      "framebuffer_pixel_writes": 15918,
+      "tree_objects": 150
+    },
+    {
+      "frame": 31,
+      "camera_z": 34.08,
+      "grass_stamps": 566,
+      "stamps_touching_screen": 493,
+      "atlas_texel_visits": 21952,
+      "atlas_byte_checks": 9377,
+      "nonzero_groups": 6604,
+      "mask_nonzero_visits": 15757,
+      "framebuffer_pixel_writes": 15757,
+      "tree_objects": 149
+    },
+    {
+      "frame": 32,
+      "camera_z": 34.76,
+      "grass_stamps": 574,
+      "stamps_touching_screen": 504,
+      "atlas_texel_visits": 22217,
+      "atlas_byte_checks": 9483,
+      "nonzero_groups": 6664,
+      "mask_nonzero_visits": 15926,
+      "framebuffer_pixel_writes": 15926,
+      "tree_objects": 147
+    },
+    {
+      "frame": 33,
+      "camera_z": 35.44,
+      "grass_stamps": 564,
+      "stamps_touching_screen": 490,
+      "atlas_texel_visits": 21969,
+      "atlas_byte_checks": 9352,
+      "nonzero_groups": 6568,
+      "mask_nonzero_visits": 15715,
+      "framebuffer_pixel_writes": 15715,
+      "tree_objects": 145
+    },
+    {
+      "frame": 34,
+      "camera_z": 36.12,
+      "grass_stamps": 574,
+      "stamps_touching_screen": 499,
+      "atlas_texel_visits": 21943,
+      "atlas_byte_checks": 9319,
+      "nonzero_groups": 6587,
+      "mask_nonzero_visits": 15726,
+      "framebuffer_pixel_writes": 15726,
+      "tree_objects": 145
+    },
+    {
+      "frame": 35,
+      "camera_z": 36.8,
+      "grass_stamps": 584,
+      "stamps_touching_screen": 509,
+      "atlas_texel_visits": 22789,
+      "atlas_byte_checks": 9654,
+      "nonzero_groups": 6811,
+      "mask_nonzero_visits": 16297,
+      "framebuffer_pixel_writes": 16297,
+      "tree_objects": 154
+    }
+  ],
+  "summary": {
+    "grass_stamps": {
+      "min": 550,
+      "max": 584,
+      "mean": 564.67,
+      "total": 20328
+    },
+    "stamps_touching_screen": {
+      "min": 480,
+      "max": 509,
+      "mean": 493.33,
+      "total": 17760
+    },
+    "atlas_texel_visits": {
+      "min": 20949,
+      "max": 22934,
+      "mean": 21779.08,
+      "total": 784047
+    },
+    "atlas_byte_checks": {
+      "min": 8934,
+      "max": 9739,
+      "mean": 9274.78,
+      "total": 333892
+    },
+    "nonzero_groups": {
+      "min": 6304,
+      "max": 6852,
+      "mean": 6532.61,
+      "total": 235174
+    },
+    "mask_nonzero_visits": {
+      "min": 15039,
+      "max": 16403,
+      "mean": 15617.69,
+      "total": 562237
+    },
+    "framebuffer_pixel_writes": {
+      "min": 15039,
+      "max": 16403,
+      "mean": 15617.69,
+      "total": 562237
+    },
+    "tree_objects": {
+      "min": 140,
+      "max": 154,
+      "mean": 147.83,
+      "total": 5322
+    }
+  },
+  "limits": [
+    "Counts cover the grass stamp loop only; tree polygon rasterization and ground ray sampling are excluded.",
+    "Packed mode visits every in-bounds texel; row-byte mode checks aligned four-texel bytes and skips all-zero groups.",
+    "These are deterministic algorithmic counts, not host timing, ESP32 cycle counts, or FPS measurements.",
+    "The host scene uses Pillow and Python floating point; row-byte output still requires a C++ port and physical measurement."
+  ]
+}

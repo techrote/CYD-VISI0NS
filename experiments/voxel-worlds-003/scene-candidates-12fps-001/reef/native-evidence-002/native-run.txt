@@ -1,0 +1,4 @@
+preset=0 palette=2 arena=101376 object_bytes=1288 update_host_us(p50/p95/max)=276/442/572 raster_host_us(p50/p95/max)=70/152/192 combined_host_us(p50/p95/max)=349/588/643 projection_samples_max=25600
+preset=1 palette=4 arena=101376 object_bytes=1288 update_host_us(p50/p95/max)=273/395/445 raster_host_us(p50/p95/max)=70/150/263 combined_host_us(p50/p95/max)=344/549/623 projection_samples_max=25600
+preset=2 palette=7 arena=101376 object_bytes=1288 update_host_us(p50/p95/max)=272/419/459 raster_host_us(p50/p95/max)=70/148/163 combined_host_us(p50/p95/max)=343/573/607 projection_samples_max=25600
+PASS: 3-preset deterministic replay, live horizon restore, camera-height change, native 320x240 captures; timings are host-only and not CYD FPS.

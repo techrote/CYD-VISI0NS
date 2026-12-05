@@ -5,6 +5,23 @@
 #include "visions/command.h"
 #include "visions/presentation.h"
 #include "visions/kernels/benchmark.h"
+#if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+#include "serial_ota.h"
+#include <esp_ota_ops.h>
+// Arduino's weak C hook otherwise confirms a pending image in initArduino(),
+// before setup(), allocations, touch or our first displayed frame can run.
+// Keep rollback pending until confirmPendingOtaAfterFrame() accepts it.
+extern "C" bool verifyRollbackLater(void) { return true; }
+#if !defined(CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE) || !CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE
+#error "Serial OTA experiment requires an ESP-IDF bootloader built with app rollback enabled"
+#endif
+#if !defined(VISIONS_SOURCE_TREE_SHA256)
+#error "Serial OTA experiment requires an embedded source-tree fingerprint"
+#endif
+#if !defined(VISIONS_SOURCE_COMMIT)
+#error "Serial OTA experiment requires a full 40-character Git source commit"
+#endif
+#endif
 #include <esp_heap_caps.h>
 #include <esp_system.h>
 #include <driver/uart.h>
@@ -44,6 +61,10 @@ bool touch_needs_release=false;
 InputSample input_queue[24];unsigned input_head=0,input_tail=0;
 InputSample last_input;
 char command[160];unsigned command_size=0;bool command_overflow=false,command_invalid=false;
+bool drainTelemetry();
+#if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+const char* const kFirmwareBuildMarker = kBuildIdentity;
+#endif
 
 struct Overlay final:display::SpanCompositor {
   void compose(int x,int y,int n,uint16_t* p)const override{app->overlaySpan(x,y,n,p);}
@@ -66,6 +87,58 @@ bool bench_previous_pause=false;
 bool bench_hash_ready=false;
 uint64_t bench_frame_hash=0;
 board::CpuTicks bench_cpu_begin{},bench_cpu_end{};
+#if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+board::SerialOtaReceiver serial_ota;
+bool serial_ota_mode=false,serial_ota_previous_pause=false,first_frame_presented=false;
+
+bool pendingOtaVerification() {
+  const esp_partition_t* running=esp_ota_get_running_partition();
+  esp_ota_img_states_t state=ESP_OTA_IMG_UNDEFINED;
+  return running&&esp_ota_get_state_partition(running,&state)==ESP_OK&&
+    state==ESP_OTA_IMG_PENDING_VERIFY;
+}
+void rejectPendingOta(const char* reason) {
+  if(!pendingOtaVerification())return;
+  telemetry.line("{\"type\":\"ota_self_test\",\"pass\":false,\"reason\":\"%s\"}",reason);
+  drainTelemetry();Serial.flush();
+  if(esp_ota_mark_app_invalid_rollback_and_reboot()!=ESP_OK){delay(100);ESP.restart();}
+}
+void confirmPendingOtaAfterFrame() {
+  if(!pendingOtaVerification())return;
+#if defined(VISIONS_OTA_QUALIFICATION_REJECT)
+  // Only the explicitly selected fault-test environment contains this path.
+  rejectPendingOta("qualification fault: deliberate first-boot rejection");return;
+#endif
+  if(!ready||!touch_ready||!app||!app->scene()||!arena_memory||!strips[0]||!strips[1]){
+    rejectPendingOta("display, touch, scene or internal-memory check failed");return;
+  }
+  if(!drainTelemetry()){
+    rejectPendingOta("serial status output did not drain");return;
+  }
+  if(esp_ota_mark_app_valid_cancel_rollback()!=ESP_OK){
+    rejectPendingOta("bootloader refused OTA confirmation");return;
+  }
+  telemetry.line("{\"type\":\"ota_self_test\",\"pass\":true,\"checks\":\"scene-allocation,lcd-frame,touch-ready,serial-drain\"}");
+}
+void startSerialOta() {
+  if(!ready||!app||!app->scene()){
+    telemetry.line("{\"type\":\"error\",\"message\":\"application unavailable; serial OTA not started\"}");return;
+  }
+  if(bench!=BenchState::Idle){
+    telemetry.line("{\"type\":\"busy\",\"message\":\"benchmark active; stop it before serial OTA\"}");return;
+  }
+  if(!drainTelemetry()){
+    telemetry.line("{\"type\":\"error\",\"message\":\"UART drain failed; serial OTA not started\"}");return;
+  }
+  serial_ota_previous_pause=app->paused();
+  app->setPaused(true);
+  if(!serial_ota.begin(Serial,"ESP32-2432S028R",VISIONS_SOURCE_COMMIT,VISIONS_SOURCE_TREE_SHA256)){
+    app->setPaused(serial_ota_previous_pause);
+    telemetry.line("{\"type\":\"error\",\"message\":\"serial OTA receiver initialization failed\"}");return;
+  }
+  serial_ota_mode=true;
+}
+#endif
 
 uint32_t heapFree(){return heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);}
 uint32_t heapLargest(){return heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);}
@@ -73,6 +146,9 @@ void fail(const char* reason) {
   ready=false;failure_reason=reason;lcd.fillScreen(TFT_BLACK);lcd.setTextColor(TFT_ORANGE);lcd.setCursor(8,20);lcd.setTextSize(1);
   lcd.println("CYD-VISI0NS");lcd.println(reason);lcd.println("Inspect serial status at 115200.");
   telemetry.line("{\"type\":\"error\",\"message\":\"%s\"}",reason);
+#if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+  rejectPendingOta("application initialization failed");
+#endif
 }
 void status() {
   char mac[20];uint8_t address[6];esp_read_mac(address,ESP_MAC_WIFI_STA);
@@ -83,7 +159,7 @@ void status() {
     "\"board\":\"ESP32-2432S028R-ILI9341\",\"chip\":\"%s\",\"mac\":\"%s\","
     "\"cores\":%u,\"cpu_mhz\":%u,\"flash_hz\":%u,\"flash_bytes\":%u,\"psram_bytes\":%u,\"lcd_hz\":%u,"
     "\"width\":320,\"height\":240,\"rotation\":5,\"scene\":\"%s\",\"preset\":%u,\"model\":\"%s\",\"palette\":%u,"
-    "\"seed\":%u,\"step\":%u,\"x\":%.5f,\"y\":%.5f,\"paused\":%s,\"hud\":%s,"
+    "\"seed\":%u,\"step\":%u,\"x\":%.5f,\"y\":%.5f,\"horizon_override_row\":%d,\"paused\":%s,\"hud\":%s,"
     "\"arena_capacity\":%u,\"arena_used\":%u,\"strip_bytes\":%u,\"heap_free\":%u,\"heap_min\":%u,"
     "\"largest_block\":%u,\"loop_stack_hwm_bytes\":%u,\"worker_stack_hwm_bytes\":%u,"
     "\"parallel\":%s,\"compute\":%s,\"strip_rows\":%u,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u,\"touch_ready\":%s,"
@@ -91,7 +167,7 @@ void status() {
     "\"transition_us\":%u,\"cpu_sampler\":%s,\"cpu_ticks\":[%u,%u,%u,%u]}",
     request_id,VISIONS_SOURCE_SHA,VISIONS_SOURCE_DIRTY?"true":"false",kBuildIdentity,ready&&app&&app->scene()?"true":"false",failure_reason,ESP.getChipModel(),mac,static_cast<unsigned>(ESP.getChipCores()),ESP.getCpuFreqMHz(),ESP.getFlashChipSpeed(),ESP.getFlashChipSize(),ESP.getPsramSize(),VISIONS_LCD_HZ,
     app&&app->scene()?app->scene()->info().id:"none",app?app->preset():0,app?app->modelName():"default",app?app->paletteIndex():0,app?app->seed():0,app?app->frame():0,
-    params.x,params.y,app&&app->paused()?"true":"false",app&&app->hud()?"true":"false",
+    params.x,params.y,app?app->horizonRow():-1,app&&app->paused()?"true":"false",app&&app->hud()?"true":"false",
     static_cast<unsigned>(arena_capacity),app?static_cast<unsigned>(app->arenaUsed()):0,static_cast<unsigned>(2*kWidth*kMaxRows*sizeof(uint16_t)),heapFree(),
     heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT),heapLargest(),static_cast<unsigned>(uxTaskGetStackHighWaterMark(nullptr)),
     parallel_rows.stackHighWaterBytes(),parallel?"true":"false",compute_enabled?"true":"false",pipeline.config().strip_rows,stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps,touch_ready?"true":"false",
@@ -106,6 +182,23 @@ void status() {
     arena_memory?static_cast<unsigned>(heap_caps_get_allocated_size(arena_memory)):0,
     strips[0]?static_cast<unsigned>(heap_caps_get_allocated_size(strips[0])):0,
     strips[1]?static_cast<unsigned>(heap_caps_get_allocated_size(strips[1])):0,static_cast<unsigned>(sizeof(samples)),app&&app->scene()&&app->scene()->supportsParallelUpdate()?"true":"false");
+#if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+  const auto* running=esp_ota_get_running_partition();
+  const auto* selected=esp_ota_get_boot_partition();
+  const auto* inactive=esp_ota_get_next_update_partition(nullptr);
+  esp_ota_img_states_t image_state=ESP_OTA_IMG_UNDEFINED;
+  const auto state_result=running?esp_ota_get_state_partition(running,&image_state):ESP_FAIL;
+  telemetry.line("{\"type\":\"ota_status\",\"request_id\":%u,\"source_commit\":\"%s\",\"source_tree_sha256\":\"%s\",\"running_offset\":%u,\"selected_offset\":%u,\"inactive_offset\":%u,\"slot_bytes\":%u,\"image_state\":%d,\"state_result\":%d,\"qualification_reject\":%s}",
+    request_id,VISIONS_SOURCE_COMMIT,VISIONS_SOURCE_TREE_SHA256,
+    running?running->address:0,selected?selected->address:0,inactive?inactive->address:0,
+    inactive?inactive->size:0,static_cast<int>(image_state),static_cast<int>(state_result),
+#if defined(VISIONS_OTA_QUALIFICATION_REJECT)
+    "true"
+#else
+    "false"
+#endif
+  );
+#endif
 }
 void pollTouch() {
   const uint64_t now=esp_timer_get_time();if(now-last_touch_us<8000)return;
@@ -152,8 +245,8 @@ void startBench(unsigned count) {
   bench_external_commands=0;
   bench=BenchState::Warmup;
   cancelGestures();
-  telemetry.line("{\"type\":\"bench_begin\",\"request_id\":%u,\"source\":\"%s\",\"scene\":\"%s\",\"preset\":%u,\"model\":\"%s\",\"palette\":%u,\"seed\":%u,\"x\":%.6f,\"y\":%.6f,\"hud\":%s,\"samples\":%u,\"warmup\":30,\"simulation\":\"one-fixed-step-per-present\",\"dt\":0.016666667,\"strip_rows\":%u,\"parallel\":%s,\"compute\":%s,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u}",
-    bench_request_id,VISIONS_SOURCE_SHA,app->scene()->info().id,app->preset(),app->modelName(),app->paletteIndex(),app->seed(),params.x,params.y,app->hud()?"true":"false",count,pipeline.config().strip_rows,parallel?"true":"false",compute_enabled?"true":"false",stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps);
+  telemetry.line("{\"type\":\"bench_begin\",\"request_id\":%u,\"source\":\"%s\",\"scene\":\"%s\",\"preset\":%u,\"model\":\"%s\",\"palette\":%u,\"seed\":%u,\"x\":%.6f,\"y\":%.6f,\"horizon_override_row\":%d,\"hud\":%s,\"samples\":%u,\"warmup\":30,\"simulation\":\"one-fixed-step-per-present\",\"dt\":0.016666667,\"strip_rows\":%u,\"parallel\":%s,\"compute\":%s,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u}",
+    bench_request_id,VISIONS_SOURCE_SHA,app->scene()->info().id,app->preset(),app->modelName(),app->paletteIndex(),app->seed(),params.x,params.y,app->horizonRow(),app->hud()?"true":"false",count,pipeline.config().strip_rows,parallel?"true":"false",compute_enabled?"true":"false",stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps);
 }
 bool drainTelemetry() {
   // Serial has no software TX buffer. Fitting service writes enter the FIFO;
@@ -204,12 +297,24 @@ void runKernels(unsigned repetitions) {
   cancelGestures();status();
 }
 void commandLine(std::string_view text) {
+#if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+  if(text=="upload 1"){startSerialOta();return;}
+  if(text=="reboot 1"){
+    if(bench!=BenchState::Idle){telemetry.line("{\"type\":\"busy\",\"message\":\"benchmark active\"}");return;}
+    if(!drainTelemetry())return;
+    Serial.flush();delay(20);ESP.restart();return;
+  }
+#endif
   Command parsed;const char* error=nullptr;request_id=0;
   if(!parseCommand(text,parsed,error)){telemetry.line("{\"type\":\"error\",\"message\":\"%s\"}",error);return;}
   request_id=parsed.request_id;const auto value=parsed.value;
   if(parsed.kind==CommandKind::Status){status();return;}
   if(parsed.kind==CommandKind::Help){
-    telemetry.line("{\"type\":\"help\",\"request_id\":%u,\"commands\":\"status | scene ID | preset 0..2 | palette 0..7 | params X Y | pause 0/1 | hud 0/1 | reset | next | previous | cap 0..60 | pipeline 1/4/8/16 | parallel 0/1 | compute 0/1 | model default/q15/float/maccormack/first-order | transport window/stream | damage 0/1 | bench 1..128 | kernels 3..101 | stop\"}",request_id);return;
+#if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+    telemetry.line("{\"type\":\"help\",\"request_id\":%u,\"commands\":\"status | scene ID | preset 0..2 | palette 0..7 | params X Y | horizon auto|32..144 | pause 0/1 | hud 0/1 | reset | next | previous | cap 0..60 | pipeline 1/4/8/16 | parallel 0/1 | compute 0/1 | model default/q15/float/maccormack/first-order | transport window/stream | damage 0/1 | bench 1..128 | kernels 3..101 | stop | upload 1 | reboot 1\"}",request_id);return;
+#else
+    telemetry.line("{\"type\":\"help\",\"request_id\":%u,\"commands\":\"status | scene ID | preset 0..2 | palette 0..7 | params X Y | horizon auto|32..144 | pause 0/1 | hud 0/1 | reset | next | previous | cap 0..60 | pipeline 1/4/8/16 | parallel 0/1 | compute 0/1 | model default/q15/float/maccormack/first-order | transport window/stream | damage 0/1 | bench 1..128 | kernels 3..101 | stop\"}",request_id);return;
+#endif
   }
   if(parsed.kind==CommandKind::Stop){
     if(bench!=BenchState::Idle){bench=BenchState::Idle;if(app)app->setPaused(bench_previous_pause);cancelGestures();accumulator_us=0;previous_loop_us=esp_timer_get_time();}
@@ -228,6 +333,12 @@ void commandLine(std::string_view text) {
     case CommandKind::Preset:if(!select(app->index(),value,app->seed(),app->model()))return;break;
     case CommandKind::Palette:app->setPalette(value);break;
     case CommandKind::Parameters:app->setParameters(parsed.x,parsed.y);break;
+    case CommandKind::Horizon:
+      if(!app->setHorizonRow(value?static_cast<int>(value):-1)){
+        telemetry.line("{\"type\":\"error\",\"request_id\":%u,\"message\":\"horizon must be auto or a row from 32 through 144\"}",request_id);return;
+      }
+      invalidateDisplay();
+      break;
     case CommandKind::Cap:cap_fps=value;break;
     case CommandKind::Pipeline:
       if(damage_enabled&&value==1){telemetry.line("{\"type\":\"error\",\"message\":\"disable damage before selecting blocking scanline\"}");return;}
@@ -267,6 +378,9 @@ void commandLine(std::string_view text) {
   status();
 }
 void serialInput() {
+#if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+  if(serial_ota_mode)return;
+#endif
   unsigned budget=128;
   while(budget--&&Serial.available()) {
     const char c=static_cast<char>(Serial.read());
@@ -277,6 +391,9 @@ void serialInput() {
       else if(command_invalid)telemetry.line("{\"type\":\"error\",\"message\":\"command must be printable ASCII\"}");
       else if(command_size)commandLine(std::string_view(command,command_size));
       command_size=0;command_overflow=false;command_invalid=false;
+#if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+      if(serial_ota_mode)break;
+#endif
     }else if((static_cast<unsigned char>(c)<32&&c!='\t')||static_cast<unsigned char>(c)>126)command_invalid=true;
     else if(command_size<sizeof(command)-1)command[command_size++]=c;
     else command_overflow=true;
@@ -315,7 +432,14 @@ void dumpBench() {
 void setup() {
   Serial.setTxBufferSize(0);Serial.begin(115200);pinMode(0,INPUT_PULLUP);
   pinMode(21,OUTPUT);digitalWrite(21,LOW);
-  if(!lcd.init()){failure_reason="LCD initialization failed";telemetry.line("{\"type\":\"error\",\"message\":\"LCD initialization failed\"}");return;}
+  if(!lcd.init()){
+    failure_reason="LCD initialization failed";
+    telemetry.line("{\"type\":\"error\",\"message\":\"LCD initialization failed\"}");
+#if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+    rejectPendingOta("LCD initialization failed");
+#endif
+    return;
+  }
   lcd.setRotation(5);lcd.setColorDepth(16);lcd.setSwapBytes(false);lcd.fillScreen(TFT_BLACK);digitalWrite(21,HIGH);
   if(lcd.width()!=kWidth||lcd.height()!=kHeight){fail("Unexpected display dimensions");return;}
   // LovyanGFX 1.2.32 exposes initDMA as void; driver failures cannot be
@@ -333,10 +457,36 @@ void setup() {
   if(!pipeline.configure(cfg,strips[0],strips[1],kWidth*kMaxRows)){fail("Pipeline initialization failed");return;}
   const int initial=findScene("gate");
   if(!select(initial>=0?static_cast<size_t>(initial):0,0)){fail("Initial scene failed");return;}
-  app->setHud(true);ready=true;previous_loop_us=esp_timer_get_time();status();
+  app->setHud(true);ready=true;previous_loop_us=esp_timer_get_time();
+#if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+  telemetry.line("{\"type\":\"build_marker\",\"value\":\"%s\"}",kFirmwareBuildMarker);
+#endif
+  status();
 }
 void loop() {
-  telemetry.service();serialInput();
+  telemetry.service();
+#if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+  if(serial_ota_mode){
+    const auto result=serial_ota.poll();
+    if(result==board::SerialOtaReceiver::Result::RestartReady){
+      Serial.flush();delay(100);ESP.restart();return;
+    }
+    if(result==board::SerialOtaReceiver::Result::Aborted||
+       result==board::SerialOtaReceiver::Result::Error){
+      const bool aborted=result==board::SerialOtaReceiver::Result::Aborted;
+      serial_ota.stop();serial_ota_mode=false;
+      if(app)app->setPaused(serial_ota_previous_pause);
+      cancelGestures();accumulator_us=0;previous_loop_us=esp_timer_get_time();
+      telemetry.line("{\"type\":\"ota_session\",\"state\":\"%s\",\"boot_selection_changed\":false}",aborted?"aborted":"error");
+      status();
+    }
+    delay(1);return;
+  }
+#endif
+  serialInput();
+#if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+  if(serial_ota_mode){delay(1);return;}
+#endif
   if(!ready||!app||!app->scene()){delay(5);return;}
   if(bench==BenchState::Dump||bench==BenchState::Finish){dumpBench();delay(1);return;}
   pollTouch();
@@ -373,6 +523,9 @@ void loop() {
   if(!pipeline.present(*app->scene(),app->renderContext(),selected_sink,rows,last_stats,{display::esp32Micros,nullptr},&overlay,{service,nullptr},damage.rectangles,damage.count)) {
     fail("Display submission failed");return;
   }
+#if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+  if(!first_frame_presented){first_frame_presented=true;confirmPendingOtaAfterFrame();}
+#endif
   if(damage_enabled)presentation_damage.commit();
   const uint64_t completed=esp_timer_get_time();
   if(bench==BenchState::Warmup) {

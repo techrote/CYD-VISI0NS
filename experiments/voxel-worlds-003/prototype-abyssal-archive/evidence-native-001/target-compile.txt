@@ -1,0 +1,6 @@
+Classic ESP32 Xtensa GCC 8.4.0
+Flags: -std=gnu++17 -fno-exceptions -fno-rtti -Wall -Wextra -Wconversion -Werror=conversion
+
+-Os compile PASS; object bytes=13796; division instructions=0
+-O2 compile PASS; object bytes=21992; division instructions=0
+-O3 compile PASS; object bytes=23132; division instructions=0

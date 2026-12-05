@@ -37,6 +37,7 @@ class App {
   void input(const InputSample& sample);
   void cancelInput() { touch_down_=false; touch_drag_=false; }
   void setParameters(float x, float y);
+  bool setHorizonRow(int row);
   void setPaused(bool paused) { paused_ = paused; }
   void setHud(bool visible) { hud_ = visible; }
   void setPalette(unsigned index);
@@ -44,8 +45,9 @@ class App {
   Scene* scene() { return scene_; }
   const Scene* scene() const { return scene_; }
   const Palette& palette() const { return palette_; }
-  RenderContext renderContext() const { return {palette_, params_}; }
+  RenderContext renderContext() const { return {palette_, params_, horizon_row_}; }
   Parameters parameters() const { return params_; }
+  int horizonRow() const { return horizon_row_; }
   size_t index() const { return index_; }
   unsigned preset() const { return preset_; }
   SceneModel model() const {return model_;}
@@ -66,6 +68,7 @@ class App {
   Arena arena_;
   Palette palette_{};
   Parameters params_{};
+  int16_t horizon_row_ = -1;
   size_t index_ = 0;
   unsigned preset_ = 0;
   SceneModel model_=SceneModel::Default;

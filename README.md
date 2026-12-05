@@ -8,6 +8,20 @@ effects on an inexpensive 320×240 RGB565 display. The primary target is the
 dual-core ESP32-2432S028R at 240 MHz with a 40 MHz ILI9341 SPI bus. Standalone
 graphics are the focus; no PSRAM, radio, audio or auxiliary processor is required.
 
+## Current mission CYD
+
+The recorded mission-board image is the O2 Stormglass v2 gallery on the
+classic ESP32 CYD (COM28, MAC `b8:bb:11:82:b2:24`). The exact app binary,
+manifest and source fingerprint are retained in the
+[physical image record](experiments/voxel-worlds-003/evidence/stormglass-v2-registered-001/README.md).
+Its matched stream-transport campaign measured **21.89 average / 22.73 peak
+FPS** for Stormglass v2a and **20.68 average / 20.92 peak FPS** for v2b; all
+3,456 measured frames across window and stream paths met the 12 FPS floor.
+Stream is the recorded selected transport. These are exact-image results for
+the six Stormglass scene/preset cohorts, not a blanket rate for every effect.
+See [physical performance findings](docs/PERFORMANCE.md) and the
+[current board and qualification record](docs/CURRENT-STATE.md).
+
 ## See every effect
 
 The **[complete FX atlas](docs/fx-atlas/README.md)** contains an individual
@@ -15,8 +29,8 @@ screenshot for every catalogued test effect, grouped by firmware family, with
 source paths and capture provenance. LCD GRAM readbacks and host renders are
 labelled separately. Scene IDs belong to their named firmware lineup.
 
-The atlas covers **1,950 effect, preset and parameter-variant entries across
-20 families**: 69 retained LCD GRAM captures and 1,881 host frames. This includes
+The atlas covers **1,953 effect, preset and parameter-variant entries across
+20 families**: 69 retained LCD GRAM captures and 1,884 host frames. This includes
 1,536 related artist-pack variants; the count does not mean 1,950 independent
 engines or physically qualified effects. Native frames retain their original
 pixels, while compact scaled contact sheets provide navigation.
@@ -52,6 +66,31 @@ interaction and a native desktop evaluator. The physical laboratory retains
 independent kernels and transport experiments. The lab's oil/material, retro/HQ,
 optical-texture and richer builds are separate executables, allowing competing
 approaches to remain reproducible without forcing a common renderer.
+
+The isolated `lab/voxel-worlds-001` branch adds three **native-resolution 3D
+worlds** to Foundation: Cloudsea Archipelago, The Amber Rift and Lumenopolis.
+Their design, SRAM budget, host previews and physical qualification status are
+recorded in [VOXEL-WORLDS-001](experiments/voxel-worlds-001/README.md).
+The current branch continues with Canopy, Rift Causeway and Solar Flux view
+controls, a Saltglass depth study, and several voxel scene packs. The mission
+CYD now runs the O2 image with the original trio plus Stormglass v2a/v2b. The
+v2 repeated stress campaign recorded 1,728 full-frame samples; all met the
+12 FPS floor, with a worst observed interval of 50.220 ms (19.91 FPS). The [voxel-worlds iteration
+003 index](experiments/voxel-worlds-003/README.md) and [day progress
+ledger](experiments/voxel-worlds-003/evidence/voxel-day-20261204-001.md)
+separate implementation, physical evidence, agent reviews and remaining
+qualification work.
+
+The current mission image is the Stormglass v2 O2 candidate, app SHA-256
+`0d65a6a28662344d7052d944742bc15d22e73be358cf75c6ae69a24bf91ea132`, source
+tree `0ce3c10c0b5e04fa670dfd4504b71fa00b45d4f6a7b8e73fd951768e31bd7a51`.
+It is displaying v2a with stream transport selected. Matched window/stream
+trials preserve identical preset seeds and final frame/state hashes; average rates are 21.89 FPS for
+v2a and 20.68 FPS for v2b on stream. See the [transport comparison](experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/stormglass-v2-install-001/transport-stream-ab-001/PHYSICAL-TRANSPORT-AB-001.md).
+The prior Saltglass and corrected-trio campaigns remain valid for their exact
+historical images. See the [v2 physical report](experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/stormglass-v2-install-001/physical-qualification-001/PHYSICAL-RESULTS-001.md),
+[original trio report](experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/scene-trio-stress-spatial-fix-001/analysis/PHYSICAL-RESULTS-001.md)
+and [candidate pack](experiments/voxel-worlds-003/scene-candidates-12fps-001/README.md).
 
 The richer gallery has 114 scenes: 36 new demonstrations, 72 preserved Claude
 HQ scenes and six dramatic derivatives. It starts a twelve-second automatic

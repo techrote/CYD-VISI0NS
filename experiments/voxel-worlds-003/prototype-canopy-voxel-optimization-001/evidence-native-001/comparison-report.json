@@ -1,0 +1,1270 @@
+{
+  "schema": 1,
+  "comparison": "pre-optimization C++ source snapshot versus optimized C++ source",
+  "resolution": [
+    320,
+    240
+  ],
+  "frames_per_preset": 37,
+  "presets": [
+    "Mosslight Creek",
+    "Amberbreak Shallows",
+    "Deep Canopy Basin"
+  ],
+  "camera_constants_unchanged": {
+    "horizon_y": 54,
+    "max_depth": 32,
+    "maximum_tree_forward_cells": 31
+  },
+  "host_build": {
+    "compiler": "MSVC 19.38.33145.0, Windows x64 Release, C++17",
+    "target": "isolated native Scene harness",
+    "base_git_head": "1671aa12eabf3c48362a38bd02579a01575ad5e7",
+    "source_state": "uncommitted working tree",
+    "original_uninstrumented_reference_sha256": "0F24DD1DD282D81F58AFBD757B410B1F1F772A6C4C78A9C68E785073180739EB",
+    "reference_file_note": "The retained reference copy has only compile-time projection-sample counter instrumentation added; the original uninstrumented SHA-256 above is recorded from the pre-instrumentation capture.",
+    "source_sha256": {
+      "reference_cpp_with_compile_time_counter": "45d95719c1cfc5b55048921e4863f5648fc4e5687b9b9088ff7252e7608b983b",
+      "optimized_cpp": "d7bc77e145a5fca4a6f660154d24a36f75062be44a4426efed92a8f670f0deaf",
+      "scene_header": "efb780a217e7935a171c13ab4c427477e9632a53708083c3ae7b0c63cd83e601",
+      "sprite_asset_header": "9ad470b3709fb66e3d5ff522c7d3f98a23b1ebc103f6564e5fd4add657764f11",
+      "native_capture_harness": "5cfad87d15b5b6b7ba0233d428c9223317e73548b4f044c684b9e4e7812676c8",
+      "native_cmake_file": "a56af1c509de7a684ee14f7fac6546956e83343a0164698479c05ca58ecf4f34",
+      "paused_horizon_test": "f247d9bb2658d512db75869529e8ecb759e0bc18b85be42bf549bd38871f2408",
+      "comparison_script": "22e86d901f553e2dd2da9204334d87119ec0573edb73d2827b7661dafd0e8859",
+      "lab_readme": "45057e5dc5d00aaa88e3f6a5382e75039beda9ad93d82bbe408a693291dcd4a6"
+    },
+    "xtensa_syntax_only": {
+      "toolchain": "PlatformIO toolchain-xtensa-esp32; xtensa-esp32-elf-g++ (crosstool-NG esp-2021r2-patch5) 8.4.0",
+      "command": "-std=gnu++17 -fsyntax-only -Wall -Wextra -Wpedantic -Iinclude -Isrc/population src/population/canopy_voxel.cpp",
+      "also_passed_with": "-DVISIONS_CANOPY_COUNT_WORK=1",
+      "firmware_image_built": false
+    }
+  },
+  "work_change": {
+    "old_variable_projection_divides_per_depth_sample": 1,
+    "new_variable_projection_divides_per_depth_sample": 0,
+    "new_method": "Q18 reciprocal table indexed by depth, followed by at most one exact integer correction",
+    "maximum_map_samples_per_frame": 9920,
+    "maximum_variable_projection_divides_removed_per_frame": 9920,
+    "full_frame_timing_measured": false
+  },
+  "live_horizon_control": {
+    "field_source": "shared FrameContext/RenderContext horizon_row; -1 selects scene default",
+    "scene_default_row": 54,
+    "accepted_override_row_range_inclusive": [
+      32,
+      144
+    ],
+    "active_row_in_status_state_hash": true,
+    "per_preset_checks": {
+      "0": {
+        "explicit_h54_matches_auto_default": true,
+        "rows_31_and_145_clamp_to_32_and_144": true,
+        "h32_and_h144_change_pixels_vs_default": true,
+        "changed_pixels_across_h32_h144_frames_1_to_36": 4153336,
+        "status_hash_includes_active_horizon": true
+      },
+      "1": {
+        "explicit_h54_matches_auto_default": true,
+        "rows_31_and_145_clamp_to_32_and_144": true,
+        "h32_and_h144_change_pixels_vs_default": true,
+        "changed_pixels_across_h32_h144_frames_1_to_36": 4214396,
+        "status_hash_includes_active_horizon": true
+      },
+      "2": {
+        "explicit_h54_matches_auto_default": true,
+        "rows_31_and_145_clamp_to_32_and_144": true,
+        "h32_and_h144_change_pixels_vs_default": true,
+        "changed_pixels_across_h32_h144_frames_1_to_36": 4123968,
+        "status_hash_includes_active_horizon": true
+      }
+    },
+    "all_horizon_changes_are_pixel_exact_for_the_selected_row": "each output is deterministic; only default/explicit-H54 equivalence is expected to be bit-identical"
+  },
+  "paused_horizon_callback": {
+    "callback": "setHorizonRow(int16_t,const Parameters&)",
+    "projection_executor": "serial; does not advance route or frame",
+    "checks": [
+      {
+        "preset": 0,
+        "default_state": "0x5347547cab84b3cd",
+        "paused_h32_state": "0xff6a598ea2de08bf",
+        "h32_changed_pixels": 51964,
+        "horizon_changes_state_hash": true,
+        "31_to_32_and_145_to_144_clamp_exact": true,
+        "h54_and_auto_restore_default_frame_and_state": true,
+        "passed": true
+      },
+      {
+        "preset": 1,
+        "default_state": "0x8e921d823ffbde21",
+        "paused_h32_state": "0x6785d2ae142ddfeb",
+        "h32_changed_pixels": 55543,
+        "horizon_changes_state_hash": true,
+        "31_to_32_and_145_to_144_clamp_exact": true,
+        "h54_and_auto_restore_default_frame_and_state": true,
+        "passed": true
+      },
+      {
+        "preset": 2,
+        "default_state": "0xf5986c07f2493dbc",
+        "paused_h32_state": "0x8fe05192851bef9b",
+        "h32_changed_pixels": 53194,
+        "horizon_changes_state_hash": true,
+        "31_to_32_and_145_to_144_clamp_exact": true,
+        "h54_and_auto_restore_default_frame_and_state": true,
+        "passed": true
+      }
+    ],
+    "evidence_boundary": "native C++ scene lifecycle simulation; no App pause-state integration or physical runtime measured"
+  },
+  "strict_physical_gate": {
+    "max_inter_present_us": 50000,
+    "all_samples_all_presets": true,
+    "result": "not measured; root owns physical qualification"
+  },
+  "per_preset": {
+    "0": {
+      "frames": 37,
+      "unique_rgb565_frames": 37,
+      "max_projection_samples_per_frame": 9920,
+      "total_projection_samples": 367040,
+      "max_variable_projection_divides_before": 9920,
+      "variable_projection_divides_after": 0,
+      "bit_exact_rgb565_output_parity": true
+    },
+    "1": {
+      "frames": 37,
+      "unique_rgb565_frames": 37,
+      "max_projection_samples_per_frame": 9920,
+      "total_projection_samples": 367040,
+      "max_variable_projection_divides_before": 9920,
+      "variable_projection_divides_after": 0,
+      "bit_exact_rgb565_output_parity": true
+    },
+    "2": {
+      "frames": 37,
+      "unique_rgb565_frames": 37,
+      "max_projection_samples_per_frame": 9920,
+      "total_projection_samples": 367040,
+      "max_variable_projection_divides_before": 9920,
+      "variable_projection_divides_after": 0,
+      "bit_exact_rgb565_output_parity": true
+    }
+  },
+  "frames": [
+    {
+      "preset": 0,
+      "frame": 0,
+      "rgb565_sha256": "0c8829d5925464d04c9e239412af22b9637ef4045be77b28a5a2fc6cbcab3ae7",
+      "reference_state_hash": "377982fff6da8cdf",
+      "optimized_state_hash": "5347547cab84b3cd",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 1,
+      "rgb565_sha256": "129611d28302673ba5ad6b8551a76e36c4844ca33453b5be65e7757ff7ac6f38",
+      "reference_state_hash": "918819c6e03370e9",
+      "optimized_state_hash": "3027083431e09b43",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 2,
+      "rgb565_sha256": "d2a0b4630b12503172530751551a24bf1dfbf3d42da3b262e8e7474cf360725c",
+      "reference_state_hash": "eda661c18befb74b",
+      "optimized_state_hash": "cf474473ac11d699",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 3,
+      "rgb565_sha256": "de391e3b07a2b4d4b348e6c5cd44b7b93059f57ca03561647080c978ab3af8a5",
+      "reference_state_hash": "ef1a02d4fccc97b6",
+      "optimized_state_hash": "f9e403753011f2dc",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 4,
+      "rgb565_sha256": "6843900cf25d95c5f3f8d18264aabecfba6280ff6a833b08998441072d7128b6",
+      "reference_state_hash": "6b9ba1f87e3f1182",
+      "optimized_state_hash": "eeafb3de3b730890",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 5,
+      "rgb565_sha256": "7eff1138c381df3885be625e6cb6b5d06b5076c97eefec70e864751e258489e5",
+      "reference_state_hash": "65be19bd8749b7c4",
+      "optimized_state_hash": "1f178c4734752296",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 6,
+      "rgb565_sha256": "d43fb2920753af50d73663cbf1bcb4e873775fafd02e2f38eb3e8a50e21301e1",
+      "reference_state_hash": "3fd9df5d92463b5f",
+      "optimized_state_hash": "172f13da294e46d5",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 7,
+      "rgb565_sha256": "43b21df73a9da701834bd7f28e5bc4ded4ace2102509ea1684c1aff48ca6880d",
+      "reference_state_hash": "ae3b310dcfa1ccec",
+      "optimized_state_hash": "73e0c8f22d57547e",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 8,
+      "rgb565_sha256": "b93cc9480f502c7838ab9d90fe7837fe2973468194bfdf642f2e8b74e8c6db51",
+      "reference_state_hash": "87f4c0cd9f9ce2e9",
+      "optimized_state_hash": "8ef134b8a6522d43",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 9,
+      "rgb565_sha256": "13c6b2dd9a430a8c3f6428da954a9a8d5566958bcb31a7f6c02d5952517f3541",
+      "reference_state_hash": "f26b6e6be21b335a",
+      "optimized_state_hash": "1edd4c6a97e01008",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 10,
+      "rgb565_sha256": "e426a5a660142664a3c4c5105138cbd427488279f3a855939cb3e4bb0ae375e9",
+      "reference_state_hash": "f857dad1d2479825",
+      "optimized_state_hash": "56bcbb3ab3bb4df7",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 11,
+      "rgb565_sha256": "1dab13fc00f9e5d7dfd1114d3617e22625108bf78fe38fe815d3be10bd47b65e",
+      "reference_state_hash": "a3f58972bb1524c5",
+      "optimized_state_hash": "dfa758f9cb545e57",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 12,
+      "rgb565_sha256": "8fb4480efd11a78bc4946d9334f3e4d873cba26b3b478862a34e0212d08823b7",
+      "reference_state_hash": "7b40e986460c3d8c",
+      "optimized_state_hash": "413d6bdae63d88de",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 13,
+      "rgb565_sha256": "2c76aa7f735e76995d1171b8b3a7fd56ddeea60e272aea6a3cf766b8621ef2b1",
+      "reference_state_hash": "3253aab29d9f1789",
+      "optimized_state_hash": "187517743399da9b",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 14,
+      "rgb565_sha256": "58c4769e7c1089a58eb2404ebe6ed003a79d8a3bb0afa8ace7276340521cdf21",
+      "reference_state_hash": "3586e5ea3548965f",
+      "optimized_state_hash": "e1ca90fbce52154d",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 15,
+      "rgb565_sha256": "34cbc64708867039d5fc96c349979c58e9931d385c39343e35f32dea05875738",
+      "reference_state_hash": "efd94174c3255c3",
+      "optimized_state_hash": "8d216514acdba2d1",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 16,
+      "rgb565_sha256": "93147e312bc295c177682a0a2a1dabe446d5b35137ce309e7a47ee150874199f",
+      "reference_state_hash": "32cff6182f219923",
+      "optimized_state_hash": "46f9aae187c73d71",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 17,
+      "rgb565_sha256": "25e2956a5fc6dd6ee81e45b2f9132cf61b31a24f319f0d5612916d197005b980",
+      "reference_state_hash": "251ecdb3613b71f4",
+      "optimized_state_hash": "9dd48dd9a8d45a26",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 18,
+      "rgb565_sha256": "531d8da7e13bfd646a446add54c2cebc8114ec5a83c7632d9ed0476a009b1a6d",
+      "reference_state_hash": "c35d8ada85786cd9",
+      "optimized_state_hash": "ff1dc0360cd5f453",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 19,
+      "rgb565_sha256": "8594bd177455bdce5a771e22fc58db2dcf2b386adfc10d883369388b49887458",
+      "reference_state_hash": "c2f7e1be036f26eb",
+      "optimized_state_hash": "71fdb4b13f3a8e51",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 20,
+      "rgb565_sha256": "3ce5463b3b6fcec4eb8f9698ec89ea4be169bcf6a20484d64e7fee2c05e3d4ce",
+      "reference_state_hash": "49d9f3415e79b068",
+      "optimized_state_hash": "e5d67c1ba7fa5612",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 21,
+      "rgb565_sha256": "6d0714223b766fa28aa5504544a33af5b82479ed104eedde112c6b3839efb49f",
+      "reference_state_hash": "7565d79a24bfb7c4",
+      "optimized_state_hash": "950b5f149bfedc4e",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 22,
+      "rgb565_sha256": "baa217eb2b891c2ed0bf9bd0f709ca895a722b0a01e3b46544b6a47f66979abc",
+      "reference_state_hash": "2a3d001270e05b31",
+      "optimized_state_hash": "ed846e42307c356b",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 23,
+      "rgb565_sha256": "40bb79c19db99a986158de60d7d8ec02827245bcda6254a78e3d3b1b1cb3e121",
+      "reference_state_hash": "4c7bf52212a7409",
+      "optimized_state_hash": "edcaf74cbcd6b9a3",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 24,
+      "rgb565_sha256": "e4c9a118896e6f62cccb083a17d677db86fb9230a278ba08438aac13134fd849",
+      "reference_state_hash": "d1c680eed5cef1e3",
+      "optimized_state_hash": "7d0e2f6aa6f96a31",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 25,
+      "rgb565_sha256": "739f7e93561e492b3ce75c7f50f7e7443d9165895f3065e688d63893fb061963",
+      "reference_state_hash": "f654478f811f57f3",
+      "optimized_state_hash": "f6d5b0315305ff01",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 26,
+      "rgb565_sha256": "5a857d2371a63e52a643349d9b909da61119b356605a0d2724b29fa0c30f7063",
+      "reference_state_hash": "bc59bd932b988e85",
+      "optimized_state_hash": "dc381ba0efa26dbf",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 27,
+      "rgb565_sha256": "9baaff89d58653659babe4cd63406bcfabd390b77edbac8f0c6724b7a997feaf",
+      "reference_state_hash": "55ceed31bbee462e",
+      "optimized_state_hash": "37239340dac465d4",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 28,
+      "rgb565_sha256": "2651d26bc1c0efa187ce26b5e3bef1ce998637ea0edc77baf52a566b8a1bd7b1",
+      "reference_state_hash": "a60fa64ecc0ef5a8",
+      "optimized_state_hash": "13b7a208598b869a",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 29,
+      "rgb565_sha256": "cdb1887d30a6cf15e30ecfac918b90352b900767a98e74be2625ed55f8c36f74",
+      "reference_state_hash": "7d2971f63025b6ff",
+      "optimized_state_hash": "4d85b4e07693b635",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 30,
+      "rgb565_sha256": "b4be2a26e9febae2f05aa5b3355d7be2f721e48304d456f7b0bc0938d68b4e54",
+      "reference_state_hash": "a120cc558901908d",
+      "optimized_state_hash": "12dc2fb62d4e3857",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 31,
+      "rgb565_sha256": "986132601247d1b014cc7e7fee7b187e29d80b3d7d48dc12b8bb206fe71cdea7",
+      "reference_state_hash": "cc40b42fc0d4dc43",
+      "optimized_state_hash": "ea51e6b0975dbc89",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 32,
+      "rgb565_sha256": "7b7a29f0a5d97ebe6f43f17de47bb55f216d1f067ea66654819272d857acadd5",
+      "reference_state_hash": "db0c9fb087c49bf5",
+      "optimized_state_hash": "526c3576833a9f8f",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 33,
+      "rgb565_sha256": "6d41f6e629bb88fd62c23fbcd75c79cc20784b5594f93b4f208463cbf1c06742",
+      "reference_state_hash": "26005a5a694608e8",
+      "optimized_state_hash": "1bf5eb4229367692",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 34,
+      "rgb565_sha256": "a9717297eeea4439cc48af8f100dbe6376bb7ea02b4ab4cada3f11f7c6ceb0b1",
+      "reference_state_hash": "9f3f0bee93bf55f5",
+      "optimized_state_hash": "35306e33e2683bdf",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 35,
+      "rgb565_sha256": "e10b8f16663223b19d1d84f7f8577bb52e5a74b48f48da42a08983b905fe2386",
+      "reference_state_hash": "90c8535f76836132",
+      "optimized_state_hash": "73166bb9cb023fa0",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 0,
+      "frame": 36,
+      "rgb565_sha256": "f35e5787ddccd007bfa541215a113cfa2845f9da705fc95c4ad0050c3c3dacaf",
+      "reference_state_hash": "7cfa760223907e58",
+      "optimized_state_hash": "811df022ad715c32",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 0,
+      "rgb565_sha256": "fa663fc2edf791eb1aee81008b27ed4461d04cf532120b742a4f54a3bff8d072",
+      "reference_state_hash": "22957fe032bb0803",
+      "optimized_state_hash": "8e921d823ffbde21",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 1,
+      "rgb565_sha256": "1ad504ce3f21694ef8fee1eefa3938903ed61364a4a112628e3be8509f4dd7d1",
+      "reference_state_hash": "bd9767ed2f8ee681",
+      "optimized_state_hash": "e9c69ddbebfce1c3",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 2,
+      "rgb565_sha256": "e4f6f601c7d50d855a64b9cab342e05071c5cb5d4bad4774fd05980d08c6973b",
+      "reference_state_hash": "bff8011b3c9bce82",
+      "optimized_state_hash": "c05c7804e6b122a0",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 3,
+      "rgb565_sha256": "da9276c9973034c239ea48ec675460f406c92ef2b1aa317d1cc2f77452eb575f",
+      "reference_state_hash": "bd20c1e1590895db",
+      "optimized_state_hash": "20bb922e2b6a4751",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 4,
+      "rgb565_sha256": "309960feadf1e36bc11c285195a59037921df85f4ba6f17a66e37a4c1f979c0d",
+      "reference_state_hash": "137f42bc62c94428",
+      "optimized_state_hash": "1bc9e17c0fd18c62",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 5,
+      "rgb565_sha256": "6f4d2f150498fdab78f0d7a4f664978396f7e36baf45d59a21df77fdda47f039",
+      "reference_state_hash": "d1538e936dadf0ca",
+      "optimized_state_hash": "fead8b921edb88a8",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 6,
+      "rgb565_sha256": "1603601d5076ea61ded916b1c1a88fa9cdc9a8256de3a7086a741bac7f50450b",
+      "reference_state_hash": "81fbcc2eb10c2410",
+      "optimized_state_hash": "ef64d1dcead11332",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 7,
+      "rgb565_sha256": "44a911c3700224324e9db4260696bad4cd9782f07b787e8e8a14c5743e52d0d8",
+      "reference_state_hash": "9ff14d6cd22159fa",
+      "optimized_state_hash": "8d3beca486c9a6f0",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 8,
+      "rgb565_sha256": "f8dacdbab429000f753416994c8d700ca23625a66877aa21f76acaeecf2f2f78",
+      "reference_state_hash": "5ea9297cb315bb6",
+      "optimized_state_hash": "7e0b1a132ffeaeec",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 9,
+      "rgb565_sha256": "614eddf47103d29d7bca63fdbba0fe89583df4a0dbae09c0ecbdc2e0e5dbdf67",
+      "reference_state_hash": "463d21f6145a516d",
+      "optimized_state_hash": "f66aad74a310897",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 10,
+      "rgb565_sha256": "d21ff5936c6bb98b648260c5349a5153bab3bf52d3391d2eb8e084e1329be807",
+      "reference_state_hash": "f035b58b4ac62556",
+      "optimized_state_hash": "18f77d441eb77774",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 11,
+      "rgb565_sha256": "875cbb9edc5d4fb5dd8254d530c61c46941d002ddd19628ba7f3d2b01bf8d8b0",
+      "reference_state_hash": "b9765c7b7bc493ee",
+      "optimized_state_hash": "808e6c2ce034d3cc",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 12,
+      "rgb565_sha256": "929052a65d67bdb23a159b80c8a723f07988f7fbdb7e078f555818852947e5a9",
+      "reference_state_hash": "bed799938ccc59cd",
+      "optimized_state_hash": "1ebc575d640905a7",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 13,
+      "rgb565_sha256": "965e5d7132e32a1bec55596defce6cf2de36e81f7270508408c0eb3d4aba8be9",
+      "reference_state_hash": "b8b20c068cdf5fc1",
+      "optimized_state_hash": "c8796c461c754c8b",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 14,
+      "rgb565_sha256": "997ee971643c160a3a4cf1bebda230aa6f0b48ea7d9ca8371f8e6964c99e5824",
+      "reference_state_hash": "8d3fecc538582c11",
+      "optimized_state_hash": "21df57aadc58a8fb",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 15,
+      "rgb565_sha256": "82394f5b8a188714153a9f1146ab2d93df3e665205cd596bcaaf8878e3c7bb5a",
+      "reference_state_hash": "bd19f892967ce988",
+      "optimized_state_hash": "3cb8166cc1995262",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 16,
+      "rgb565_sha256": "75accf5c023ff2cd0bf8057be648b91fb891d0f1ab1fbff198a1990728b2f49d",
+      "reference_state_hash": "81f34127fb6c2181",
+      "optimized_state_hash": "ef8a347f129f4cc3",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 17,
+      "rgb565_sha256": "615707a289510a290a9048fa12a405ba392f162d6173da0550c10edd3edfee11",
+      "reference_state_hash": "a6f68168cccc985d",
+      "optimized_state_hash": "4c50f17b44820f7f",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 18,
+      "rgb565_sha256": "975a5f2c4d4286ecaacaec5f03c03c78a0c5d33d952b632f5d15684c5f33ba46",
+      "reference_state_hash": "3ceffdab41d38ff0",
+      "optimized_state_hash": "4a5750586caa5272",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 19,
+      "rgb565_sha256": "bad5f6347fff00f9f1aba0a584493e286b2a56b4de9b7b9afc618911afaf92db",
+      "reference_state_hash": "4a9738f029cf3ab1",
+      "optimized_state_hash": "e45c82014c61838b",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 20,
+      "rgb565_sha256": "14798dda0e7c4b318626eb5d57fee0811de81000b00e46aee6b7d40853cadf06",
+      "reference_state_hash": "694996c52a5b6ae6",
+      "optimized_state_hash": "d394eb2ac595b54c",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 21,
+      "rgb565_sha256": "e356d00fe9c27b84a536cbeda1de5ce23f9adeca6d67c7e610596625c0b764b8",
+      "reference_state_hash": "3b06d35af7a51c6d",
+      "optimized_state_hash": "b1591a29a1f2a02f",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 22,
+      "rgb565_sha256": "c2a5159b4e936c44a7942741042f5f805734586ae334cdf170790900042116e1",
+      "reference_state_hash": "5fa9141ea5030dad",
+      "optimized_state_hash": "4a9634a7cda92d6f",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 23,
+      "rgb565_sha256": "726a0f4cd8364d0e416a141ad3531cb0b3c951aad6cc83407379e7b473fc76f2",
+      "reference_state_hash": "d0a8c041a8a832af",
+      "optimized_state_hash": "1a200d7acc5b45cd",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 24,
+      "rgb565_sha256": "747be5e1556db00bc040ba1fad1ce4aa413ced310dc901744a4f7ff05293ccd7",
+      "reference_state_hash": "5ec00cce7d8a4270",
+      "optimized_state_hash": "a34c13f15ebb6cf2",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 25,
+      "rgb565_sha256": "9a3220a7d096838df18e78a85f67d0b082cb7bfc14504a818caf2077773d1713",
+      "reference_state_hash": "814fc39c3607c535",
+      "optimized_state_hash": "26709f9a7e3e222f",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 26,
+      "rgb565_sha256": "362cb8d8b6985c82814c9b49967e68f49c919c1f41d25d20b1f3529fca77a741",
+      "reference_state_hash": "baad169359b4afbf",
+      "optimized_state_hash": "8055d62dcf4363bd",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 27,
+      "rgb565_sha256": "bfef2ccee3ffb0a1390b8d8b811663c91f9c3a9fee5d73cdf48ab0506cf7de89",
+      "reference_state_hash": "e03b6a5513ca5967",
+      "optimized_state_hash": "f0e9ce58c0aaa4e5",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 28,
+      "rgb565_sha256": "ef6906d9ac49047bc4b8c22c9db9e06d974255d9759f28a6f86c89bededd8164",
+      "reference_state_hash": "ccbf0ee27699534c",
+      "optimized_state_hash": "810645c465a32746",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 29,
+      "rgb565_sha256": "4762df2d663e2447f057b0ab4088ae54255559a951c4bb1e9f64ac9883911e4b",
+      "reference_state_hash": "12c0a327eb035745",
+      "optimized_state_hash": "10a80159592325e7",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 30,
+      "rgb565_sha256": "63697f8ccd3c7e5f052b76205972bf92516fdd590b3cb9454f828d7f426e3e20",
+      "reference_state_hash": "12c9ad8607da2b21",
+      "optimized_state_hash": "e068c720c8b329b",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 31,
+      "rgb565_sha256": "e05240c2676052d35cf1274fb18c34cb3fdabb7713d280c2d54de4a4d998833d",
+      "reference_state_hash": "da24f9917edca2e2",
+      "optimized_state_hash": "a9a2e0c479ce30a0",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 32,
+      "rgb565_sha256": "974ac4e5e56e279ba3499a7287930e60c4ec219fd09e644904faf79c38c2dfed",
+      "reference_state_hash": "c7d70c56c71d2620",
+      "optimized_state_hash": "43b3b8b28b7ce7c2",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 33,
+      "rgb565_sha256": "31bb9c5674bc80112086c4b97090de46445230af446e13d8977f73de87b45532",
+      "reference_state_hash": "aa1cce390e96f02c",
+      "optimized_state_hash": "aa03e9cb0b169866",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 34,
+      "rgb565_sha256": "4e4642284716eb89f514175f9486f293a3380fdd9e0b3881185bc24b8bf12f33",
+      "reference_state_hash": "33ed3a812d136672",
+      "optimized_state_hash": "b2bd3f70bfff1110",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 35,
+      "rgb565_sha256": "888002585b6319b7861a854a01b3c9b4f914dcf9649360b1dca86db6b90a4f98",
+      "reference_state_hash": "abfc8c48fa0128ca",
+      "optimized_state_hash": "6deb8a4d96a5ac8",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 1,
+      "frame": 36,
+      "rgb565_sha256": "3baaa8a1d65fb694ceb358f5ca39fc9c27d01ba49d8812f2857d7a4a6e6ba997",
+      "reference_state_hash": "67b1fe69f2876b32",
+      "optimized_state_hash": "f465e2c0d008a9d0",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 0,
+      "rgb565_sha256": "564854fc4c6e017a80f0c8cec1f298ae581ab50d43434336cb31e7bfd8b07cc5",
+      "reference_state_hash": "59181e1f1be21986",
+      "optimized_state_hash": "f5986c07f2493dbc",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 1,
+      "rgb565_sha256": "a270824da583d58388e7fe7859c0373e3ba794d49176bf4c6c2de355581c99bb",
+      "reference_state_hash": "39d5a7ab0bcc0f78",
+      "optimized_state_hash": "bc9020654e80f50a",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 2,
+      "rgb565_sha256": "54f4217f5cc70f7281082d9145bd891380531cdcf0e02fb29bf0ccb3ed170a24",
+      "reference_state_hash": "3715af31dadeced",
+      "optimized_state_hash": "f911e3c0305cb1df",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 3,
+      "rgb565_sha256": "3fce96a598b89488fba730e5c9fdccca01dcdfc4d89a04cb65f5fd2333f75596",
+      "reference_state_hash": "20369a415b6ad241",
+      "optimized_state_hash": "fc20ed9f8efb03d3",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 4,
+      "rgb565_sha256": "f97c390b52df1cb03e505265b74ced4a83d27cc3f092f1dd12e3b8cd2b7210ed",
+      "reference_state_hash": "cb939d435e955a17",
+      "optimized_state_hash": "2bccc9ebe4fe7e8d",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 5,
+      "rgb565_sha256": "551f6ca227ce8dc9c0735277f703604d6926584305555086cde7d2b261d6ec44",
+      "reference_state_hash": "6c20dac859258219",
+      "optimized_state_hash": "16801ff13c5c73eb",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 6,
+      "rgb565_sha256": "55d58ebb64b34421fe52dc15bb1ec19c60f19846f6104e016861babf426beb94",
+      "reference_state_hash": "abea9825b00ea15e",
+      "optimized_state_hash": "53f090677354534c",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 7,
+      "rgb565_sha256": "c9f2aa2dcf6acb376ada5eac69922f05742e8d6cd6e85c89cb9d75fe71404769",
+      "reference_state_hash": "b24a0e3a56b7a3e6",
+      "optimized_state_hash": "846906fec8841bf4",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 8,
+      "rgb565_sha256": "1a04084d208ea810ffb828322f668ac0e270ae6ce052545a9f475c4d4c9abb6b",
+      "reference_state_hash": "2b95b7597ae0cffd",
+      "optimized_state_hash": "a267a316e79685c7",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 9,
+      "rgb565_sha256": "55bd6f950fb422577e69f1d4c3ae902662f062db12e2d425218614a8ba5c8066",
+      "reference_state_hash": "9b0220415d00e90",
+      "optimized_state_hash": "97261226b99bc8c2",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 10,
+      "rgb565_sha256": "32f61c9dbc277066e922063c8e17cf7c4365a70dbb4ff7850306796ee9fd6bee",
+      "reference_state_hash": "1159b0a937c255f7",
+      "optimized_state_hash": "c6e0e3fd5d7b337d",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 11,
+      "rgb565_sha256": "0f82b54bfd7310c02106a503bd3e1625dd09c0e514c30fe51180f75a1327a82c",
+      "reference_state_hash": "12dad34a499107cc",
+      "optimized_state_hash": "d1ffbe0e82b1143e",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 12,
+      "rgb565_sha256": "f2c950b1b05f7dbdfe616d860f8d0f207b5acbcdca64f838d92c13c155705638",
+      "reference_state_hash": "eedbf6b7d8cd2a4b",
+      "optimized_state_hash": "6fedf6ed23b9b41",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 13,
+      "rgb565_sha256": "cb4a439aec35e4eb92f2a316da722a8c1ddcea00d263598220c81e6a32425347",
+      "reference_state_hash": "2b3e0ad6c591f144",
+      "optimized_state_hash": "1789ab5a5958a7ee",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 14,
+      "rgb565_sha256": "48cc8b3f66614063e98001775842874defdaee93f3c705e1020b801312fea5e8",
+      "reference_state_hash": "12995e944657b68a",
+      "optimized_state_hash": "d0e65ca7555e1ad8",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 15,
+      "rgb565_sha256": "2290e72c7b8809481fc1130a4fc5030d7e60bd133f1d426d636f44e64c2d1ec5",
+      "reference_state_hash": "887449ce70a21c43",
+      "optimized_state_hash": "57878c539ce877b9",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 16,
+      "rgb565_sha256": "982bee2da63484fc4033a345764957bf4b44ec881b5b83b90652fba2d16bdb48",
+      "reference_state_hash": "a2360a06ebf63c6c",
+      "optimized_state_hash": "4f925fc6ad19b61e",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 17,
+      "rgb565_sha256": "c9f0e2ab0830016dcbbe3b0bd2e5168031633271e0a52d831e03da5645304a20",
+      "reference_state_hash": "2137e5b954f2acb4",
+      "optimized_state_hash": "74be68fb9879a23e",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 18,
+      "rgb565_sha256": "a64897b0badafe761eac21dfa58ed73111bbedf09e6e2816b6b093999274f9d2",
+      "reference_state_hash": "3622f93f178606f3",
+      "optimized_state_hash": "b43fb31a6aaa4e49",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 19,
+      "rgb565_sha256": "6046d82ae29d5aa5ca5313a0c2e4d3ff26feb032b01fffad1e3a597a94b72f85",
+      "reference_state_hash": "1389ac8908d3e16b",
+      "optimized_state_hash": "3f884af108ebbe21",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 20,
+      "rgb565_sha256": "9cd2e77fcfc8490417540cfa5ab6194e784b681b0fae7978f77331902f5b129b",
+      "reference_state_hash": "b5581b4cd2c2cd6b",
+      "optimized_state_hash": "9afc8bb92f7282b9",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 21,
+      "rgb565_sha256": "865cbe7fd565ff4ed160aa7f34872524713e4a4a4f964fd078c0cc64f3d629b1",
+      "reference_state_hash": "60e6cb3ea4b0f3d1",
+      "optimized_state_hash": "53a9b694d855fa83",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 22,
+      "rgb565_sha256": "7a5ca9f1b83e9cadce36142b0802e06fc6d42e5fc96c4fb63e4e86237dc20303",
+      "reference_state_hash": "cf22db930afd57be",
+      "optimized_state_hash": "400f3a706855a364",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 23,
+      "rgb565_sha256": "9a2cab162d64c9f4cac3bec2c599e290d90ee6fae69c4fbd4bf9ca3b00688660",
+      "reference_state_hash": "716458f60b0af6ae",
+      "optimized_state_hash": "483e59c3a2af9874",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 24,
+      "rgb565_sha256": "05afc03563bddda09165f108b8323c9e6081fb96a54d8a9db8a7288bfa735736",
+      "reference_state_hash": "b5e17d4c0b02ca64",
+      "optimized_state_hash": "526c5c6fbc76f05e",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 25,
+      "rgb565_sha256": "c5892d73e264c32dd847aedd1178c9c67694ca8db617033781bb4886b218982a",
+      "reference_state_hash": "55b504c3b0127ae1",
+      "optimized_state_hash": "538733f1519ffadb",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 26,
+      "rgb565_sha256": "032dcad7678e89316141c93d8a158d218b5038d9dffa47f19202ec740b8d8f5d",
+      "reference_state_hash": "27222ed20ef7f0d2",
+      "optimized_state_hash": "d5657f498a502ca0",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 27,
+      "rgb565_sha256": "e0f34f6e12dd991f21703e772968fa01f744fa36c7bd6d33f6a2f0ff67749215",
+      "reference_state_hash": "af1e770fb8c4b5b6",
+      "optimized_state_hash": "38bfb5f1582181c4",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 28,
+      "rgb565_sha256": "193dbb0b32c8186659c7378a4a2106de0546221f2ef69b0fdbeeaaaebb49c396",
+      "reference_state_hash": "6850b825791368",
+      "optimized_state_hash": "fc2747d8dde7c042",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 29,
+      "rgb565_sha256": "53d47870048421f65bdab0e6f6975af525bbce7b286055b5f7b306c9922bf4b2",
+      "reference_state_hash": "6d3644f1a29ad9d5",
+      "optimized_state_hash": "691265a5410078f",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 30,
+      "rgb565_sha256": "73baaf70b33f585d2f06332e1709d49ab84ed1e5ebebb772ac466b0091d7af38",
+      "reference_state_hash": "3202e8481981b81f",
+      "optimized_state_hash": "e13f3e48736742b5",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 31,
+      "rgb565_sha256": "357a9156b8d50d64c164830f17ff53a7bee24f2311ce3967f517af0f5164fce3",
+      "reference_state_hash": "dae1e866e567ab9d",
+      "optimized_state_hash": "ae63c3a7013d3107",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 32,
+      "rgb565_sha256": "8346537b3641a32b40c33c409c738179c34afd1721181164d49e99dbb5179674",
+      "reference_state_hash": "b80f8edd807729c1",
+      "optimized_state_hash": "234a5b09d62ce673",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 33,
+      "rgb565_sha256": "3e835e11ffd70e2cf599ddd2167f9c617530f0f70c824366db0af10e32c4e7ed",
+      "reference_state_hash": "12c0799b9c32d8ee",
+      "optimized_state_hash": "9c5318817bebe844",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 34,
+      "rgb565_sha256": "ecc1bae53b290ba867c95ff6f0911450179ad85e29ab7b63e19769bc5da3e7d3",
+      "reference_state_hash": "795ad741bd421f9d",
+      "optimized_state_hash": "59a5db8fae0ed0af",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 35,
+      "rgb565_sha256": "41086cb22b97638214a9d0c5cbae844beff7c87a8b1aa98de427f0b731bdf0fb",
+      "reference_state_hash": "eda48f4f677054c3",
+      "optimized_state_hash": "b33049e17907b9d1",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    },
+    {
+      "preset": 2,
+      "frame": 36,
+      "rgb565_sha256": "2932d2f772b500250b745894ded221259cc067014bc1f625e9b590ddb2922153",
+      "reference_state_hash": "3641a20941b5d7b3",
+      "optimized_state_hash": "cb35313a29c2fd29",
+      "projection_samples": 9920,
+      "baseline_variable_projection_divides": 9920,
+      "optimized_variable_projection_divides": 0
+    }
+  ],
+  "raw_comparison": "all 111 default reference-versus-optimized RGB565 frames matched byte-for-byte; optimized explicit-H54 matched auto. Paused callback captures were checked against horizon-change, range-clamp, and exact default-restoration assertions. Reference/optimized state hashes intentionally differ because only optimized state includes active horizon.",
+  "evidence_boundary": "Native x64 scene-level output comparison only; not an Xtensa runtime benchmark, LCD capture or CYD FPS result."
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "package_type": "resident-serial-ota-app-only",
+  "status": "HOLD_BUILD_EVIDENCE_ONLY",
+  "source_commit": "1671aa12eabf3c48362a38bd02579a01575ad5e7",
+  "source_dirty": true,
+  "source_tree_sha256": "cf6a65e90c2f83f801480f21b32decb20659d35a357f6f96554ddee1516f99ac",
+  "target_mac": "b8:bb:11:82:b2:24",
+  "qualification_fault": true,
+  "hardware": {
+    "board": "ESP32-2432S028R",
+    "chip": "ESP32",
+    "flash_bytes": 4194304,
+    "requires_psram": false
+  },
+  "ota_slot_bytes": 1572864,
+  "installation_images": [
+    {
+      "offset": 65536,
+      "file": "firmware/firmware.bin"
+    }
+  ],
+  "files": {
+    "firmware/firmware.bin": {
+      "bytes": 563264,
+      "sha256": "54e4b4e2f6e039d1d2bb0e9b52eab2939d60f865d8c82aab1ba264d54f7962a0"
+    }
+  }
+}

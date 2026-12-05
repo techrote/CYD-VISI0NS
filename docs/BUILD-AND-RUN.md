@@ -26,7 +26,8 @@ use `experiments/physical-envelope-001/platformio.ini`.
 
 | Laboratory lane | PlatformIO environments | Entry point |
 |---|---|---|
-| Foundation instrument: 18 engines, 54 presets | `cyd` from repository root | [Foundation architecture](ARCHITECTURE.md), [specimens](SPECIMENS.md) |
+| Foundation instrument: 20 scenes, 60 presets | `cyd` from repository root | [Foundation architecture](ARCHITECTURE.md), [specimens](SPECIMENS.md), [voxel worlds](../experiments/voxel-worlds-001/README.md) |
+| Voxel-world OTA laboratory | `cyd-serial-ota-experimental` from repository root | [Resident-updater workflow and current physical handover](../experiments/voxel-worlds-003/serial-ota-prototype/LUNA-HANDOVER.md), [current voxel campaign](../experiments/voxel-worlds-003/README.md) |
 | Optical illusions and shader textures: 18 scenes | `cyd-illusion-o2`, `cyd-illusion-o3` in the nested `optical-illusion-lab/firmware` project | [Optical source and qualification](../experiments/physical-envelope-001/optical-illusion-lab/README.md) |
 | Original compute/compositing/bitplane lab | `cyd-lab-o2`, `cyd-lab-o3` | [Lab test suite](../experiments/physical-envelope-001/TEST-SUITE.md) |
 | Preserved oil and three swirling auditions | `cyd-oil-o2`, `cyd-oil-o3` | [Oil qualification](../experiments/physical-envelope-001/OIL-FLOW-QUALIFICATION.md) |
@@ -40,6 +41,14 @@ use `experiments/physical-envelope-001/platformio.ini`.
 existence is not a recommendation. Explicit block/detail approximations and
 source alternatives keep their own evidence. Start with the richer image for
 the current gallery rather than assuming all lanes have identical controls.
+
+The mission CYD's current recorded image is the voxel-world experimental O2
+application. For ordinary physical iterations, build and package from a fresh
+output directory, then use the resident serial updater documented in the
+handover; do not use the default single-slot `cyd` environment or ROM upload
+for that board. The handover identifies the guarded COM28/MAC check, app-only
+package, confirmation step, firmware/source hashes, slot-validity check and
+known startup self-test evidence gap.
 
 Build the richer targets from the laboratory directory:
 

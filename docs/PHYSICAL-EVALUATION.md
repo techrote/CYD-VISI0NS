@@ -24,7 +24,7 @@ Before creating a virtual environment, screenshots or captures in that folder, y
 | F1 | Show all controls and model-switching help |
 | Escape | Close |
 
-The gallery artifact contains `index.html`, all 54 preset PNGs, 18 lossless animated WebP previews, a contact sheet and exact seeds/frame hashes. Open `index.html` locally. Animation preserves the renderer’s RGB colours exactly. Each clip records its warmup and stride: ordinary clips sample four 60 Hz model steps with a 66/67/67 ms cadence; EXCITABLE samples five steps to avoid aliasing its four-state cycle. ORGANISM shows early growth before its finite population cap. These are model-time samples, not measured CYD FPS.
+The current 19-scene gallery contains `index.html`, 57 preset PNGs, 19 lossless animated WebP previews, a contact sheet and exact seeds/frame hashes. Open `index.html` locally. Animation preserves the renderer’s RGB colours exactly. Each clip records its warmup and stride: ordinary clips sample four 60 Hz model steps with a 66/67/67 ms cadence; EXCITABLE samples five steps to avoid aliasing its four-state cycle. ORGANISM shows early growth before its finite population cap. These are model-time samples, not measured CYD FPS.
 
 The gallery respects reduced-motion preferences and offers a motion/stills switch. CI opens the extracted HTML directly in Chromium, checks that local images load, exercises that switch and records desktop/mobile screenshots. `experiments/temporal/` contains chronological thumbnails and successive-frame RGB differences from actual recorded clips. Those statistics exclude the loop reset and help direct visual review; they do not grade aesthetic quality or establish physical flicker freedom.
 
@@ -125,7 +125,7 @@ Close other serial monitors. These commands operate on already installed firmwar
 | Plan | Matched workload windows |
 |---|---|
 | `quick` | Six representative scenes, preset 0, eight-row serial strips |
-| `portfolio` | All 18 scenes × three presets |
+| `portfolio` | All 19 scenes × three presets |
 | `endurance` | Three complete portfolio cycles with identical eight-row serial workloads; compare replay and memory on every revisit |
 | `display` | Four representative scenes × seven scanline/strip/core configurations |
 | `transport` | Three scenes × three strip sizes × both core modes × window/continuous streaming |

@@ -1,0 +1,20 @@
+Rift Causeway camera revision 002 — native C++ validation
+
+Camera/render parameters:
+- horizon row: 72 (was 96; downward pitch exposes more of the floor)
+- maximum ray depth: 96 world cells (was 128)
+- depth step: 2 world cells
+- hard ray-sample bound: 320 * (96 / 2) = 15,360 per frame
+- arena: 101,376 bytes per scene
+
+Build:
+cmake -S experiments/voxel-worlds-003/prototype-rift-causeway-23fps/native-harness -B out/rift-voxel-camera-002 -G "Visual Studio 17 2022" -A x64
+cmake --build out/rift-voxel-camera-002 --config Release
+
+MSVC 19.38.33145.0 / Windows x64 Release output:
+preset=0 name="Amber Rift" arena=101376 frames=37 initial_rgb565=0x6300693d0bbb1d24 final_rgb565=0xc259b8bf8aeae1fc final_state=0x5bebad699a8089be
+preset=1 name="Blue Glass Rift" arena=101376 frames=37 initial_rgb565=0x48475594668ccd14 final_rgb565=0xb0098a1ea61ea64c final_state=0x8633879ce969a3b9
+preset=2 name="Cinder Crown" arena=101376 frames=37 initial_rgb565=0x681c620f4ecf2e0d final_rgb565=0x7065bdfe6401c52d final_state=0x59f51a9d76953bd0
+PASS: 3 presets, exact arena bound, serial/worker parity, 36 dynamic frames each.
+
+Scope: validates native scene initialization, arena usage, serial/split-range state and output parity, and dynamic route frames. The split executor runs ranges sequentially. This is not an Xtensa build, dual-core throughput test, LCD test, or physical FPS measurement. The strict target goal remains every inter-present sample <= 50,000 us for all presets.

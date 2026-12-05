@@ -1,0 +1,9 @@
+candidate=VERDANT SINK native=320x240 arena=101376 max_depth=56 depth_step=2 tree_sprites=80
+work_bounds insertion_shifts_le=1920 sprite_pixel_writes_le=287376
+mosslight samples=200 host_median_us=479 host_p95_us=616 host_max_us=831 animated=1 frame_hash=16f42a455f31b84f ppm=experiments/voxel-worlds-003/scene-candidates-12fps-001/jungle/previews\mosslight.ppm
+amberbreak samples=200 host_median_us=505 host_p95_us=838 host_max_us=2363 animated=1 frame_hash=f47e2a64c40e98b3 ppm=experiments/voxel-worlds-003/scene-candidates-12fps-001/jungle/previews\amberbreak.ppm
+deep-cyan samples=200 host_median_us=494 host_p95_us=748 host_max_us=1347 animated=1 frame_hash=70e02f8925d82fc4 ppm=experiments/voxel-worlds-003/scene-candidates-12fps-001/jungle/previews\deep-cyan.ppm
+eye_compare row=72 low_hash=286e715d42cd0d05 mid_hash=aac143646c9ee839 high_hash=cb2a5dbfdb4034d3 changed=1
+horizon_compare eye=0.58 row32=1f3b6ac96e84ca19 row60=16f42a455f31b84f row112=e1132d8d25a761dd changed=1 (higher horizon row is a steeper downward framing)
+determinism mosslight=true repeat_hash=16f42a455f31b84f
+animation frames=12 native=320x240 duration_ms=83 first_hash=5e62f61abcb1b8a2 last_hash=eeaabfe9c19e50f6 ppm_dir=experiments/voxel-worlds-003/scene-candidates-12fps-001/jungle/previews\motion

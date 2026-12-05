@@ -16,6 +16,11 @@ PALETTES = {"ashfire": 1, "flowfield": 2, "attractor": 3, "organism": 7,
             "morphogen": 4, "excitable": 5, "voxel": 2, "glyphfall": 7,
             "spectral": 5, "fractal": 0, "kaleido": 3, "reticulum": 2, "fluid": 5}
 
+def palette_for(scene: str, preset: int = 0) -> int:
+    if scene == "voxelworld":
+        return (2, 1, 0)[preset % 3]
+    return PALETTES.get(scene, 0)
+
 def invoke(exe: Path, *args: object) -> dict:
     p = subprocess.run([str(exe), *map(str, args)], check=True, capture_output=True, text=True)
     return json.loads(p.stdout)
@@ -38,13 +43,20 @@ def main() -> None:
         ppm = out / f"{name}.ppm"
         steps = max(args.steps, 600) if scene["id"] in ("morphogen", "organism") else args.steps
         receipt = invoke(exe, "render", "--scene", scene["id"], "--preset", preset,
-                         "--palette", PALETTES.get(scene["id"], 0), "--frames", steps,
+                         "--palette", palette_for(scene["id"], preset), "--frames", steps,
                          "--seed", scene["seed"], "--out", ppm)
         if receipt["source"]!=catalog["source"] or receipt["source_dirty"] is not catalog["source_dirty"]:
             raise ValueError("Renderer identity changed during gallery generation")
         image = Image.open(ppm).convert("RGB")
         png = out / f"{name}.png"
-        image.save(png)
+        # Keep byte-stable existing PNGs when only the Pillow encoder version
+        # changed. Pixel content remains the authority for reuse.
+        preserve = False
+        if png.exists():
+            with Image.open(png) as existing:
+                preserve = existing.size == image.size and existing.convert("RGB").tobytes() == image.tobytes()
+        if not preserve:
+            image.save(png)
         ppm.unlink()
         receipt.update(file=png.name, png_sha256=hashlib.sha256(png.read_bytes()).hexdigest())
         return receipt
@@ -59,7 +71,7 @@ def main() -> None:
             if scene["id"] == "organism": steps = 0  # Show growth before the finite population cap.
             # Its four-state automaton can alias almost completely at stride4.
             stride = 5 if scene["id"] == "excitable" else 4
-            invoke(exe, "sequence", "--scene", scene["id"], "--palette", PALETTES.get(scene["id"], 0),
+            invoke(exe, "sequence", "--scene", scene["id"], "--palette", palette_for(scene["id"]),
                    "--seed", scene["seed"], "--frames", 36, "--stride", stride, "--warmup", steps, "--out", folder)
             frames = [Image.open(f).convert("RGB") for f in sorted(folder.glob("*.ppm"))]
             if len(frames)!=36: raise ValueError("Incomplete or unexpected animation sample count")
@@ -135,8 +147,9 @@ def main() -> None:
         moving = (f'<figure><img loading="lazy" class="motion" src="{ident}-0.png" data-motion="{ident}.webp" '
                   f'data-still="{ident}-0.png" alt="{ident} motion preview"><figcaption>'
                   f'{html.escape(s["presets"][0])} · {motion_label}</figcaption></figure>') if animation else ""
-        palette = PALETTES.get(s["id"], 0)
-        cards.append(f'<section id="{ident}"><h2>{html.escape(s["name"])}</h2><p>{html.escape(s["family"])} · {s["arena_budget"]:,} byte arena budget · seed {s["seed"]} · palette {palette}</p><p>{html.escape(s.get("description", ""))}</p><div class="variants">{variants}{moving}</div><p>Controls: {html.escape(s["param_x"])} / {html.escape(s["param_y"])}</p></section>')
+        palette_label = ("/".join(str(palette_for(s["id"], preset)) for preset in range(3))
+                         if s["id"] == "voxelworld" else str(palette_for(s["id"])))
+        cards.append(f'<section id="{ident}"><h2>{html.escape(s["name"])}</h2><p>{html.escape(s["family"])} · {s["arena_budget"]:,} byte arena budget · seed {s["seed"]} · palette(s) {palette_label}</p><p>{html.escape(s.get("description", ""))}</p><div class="variants">{variants}{moving}</div><p>Controls: {html.escape(s["param_x"])} / {html.escape(s["param_y"])}</p></section>')
     navigation = ''.join(f'<a href="#{html.escape(s["id"])}">{html.escape(s["name"])}</a>' for s in scenes)
     identity = f'Source {html.escape(catalog["source"])} · ' + ('working tree' if catalog['source_dirty'] else 'committed build')
     motion_control = '<button id="motion" type="button" aria-pressed="false">Show motion previews</button>' if animations else ''

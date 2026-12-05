@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-04T22:31:09.458289+00:00",
+  "run_directory": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\voxel-scene-29fps-001\\scene-trio-stress-qualification-001",
+  "package_directory": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\out\\voxel-scene-trio-physical-001\\ota-app-only",
+  "port": "COM28",
+  "target_mac": "b8:bb:11:82:b2:24",
+  "firmware_sha256": "3565b8399daba5e556c2ebe7e08b2086373638b916c89b2ff9e6bb593f8d7500",
+  "source_tree_sha256": "d05863a6c4cf0d1ad2851fdb442c5c7baed326c9c8a51dcd6d0a228b83c6cad7",
+  "build": {},
+  "stress_case": {
+    "presets": [
+      0,
+      1,
+      2
+    ],
+    "parameters": [
+      1.0,
+      1.0
+    ],
+    "horizon_row": 32,
+    "transport": "window",
+    "pipeline_rows": 16,
+    "parallel_raster": true,
+    "compute_worker": true,
+    "display": "320x240 RGB565",
+    "cpu_mhz": 240,
+    "lcd_hz": 40000000
+  },
+  "cohorts": 27,
+  "samples": 2592,
+  "interval_limit_us": 83333,
+  "pooled_median_interval_us": 51039,
+  "pooled_p95_interval_us": 71478,
+  "pooled_max_interval_us": 72309,
+  "slowest_observed_fps": 13.83,
+  "passes_12fps_every_sample": true,
+  "scene_summaries": [
+    {
+      "scene": "stormglass",
+      "cohorts": 9,
+      "samples": 864,
+      "median_interval_us": 50997,
+      "p95_interval_us": 51105,
+      "max_interval_us": 51208,
+      "min_free_heap_bytes": 126944,
+      "min_largest_block_bytes": 86004,
+      "passes_12fps_every_sample": true
+    },
+    {
+      "scene": "verdantsink",
+      "cohorts": 9,
+      "samples": 864,
+      "median_interval_us": 69308,
+      "p95_interval_us": 71930,
+      "max_interval_us": 72309,
+      "min_free_heap_bytes": 127020,
+      "min_largest_block_bytes": 86004,
+      "passes_12fps_every_sample": true
+    },
+    {
+      "scene": "citadelpass",
+      "cohorts": 9,
+      "samples": 864,
+      "median_interval_us": 50984,
+      "p95_interval_us": 51182,
+      "max_interval_us": 51407,
+      "min_free_heap_bytes": 127672,
+      "min_largest_block_bytes": 86004,
+      "passes_12fps_every_sample": true
+    }
+  ],
+  "scope": "On-device UART timing and software frame hashes; no LCD GRAM readback."
+}

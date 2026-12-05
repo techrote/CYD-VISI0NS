@@ -1,0 +1,12 @@
+Command: "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" --build build --config Release
+Command: .\build\Release\solar_flux_path_clip_parity.exe
+MSBuild version 17.14.60+43b635718 for .NET Framework
+
+  parity_harness.cpp
+  solar_flux_voxel.cpp
+  Generating Code...
+  solar_flux_path_clip_parity.vcxproj -> C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-solar-flux-voxel-23fps\native-parity-001\build\Release\solar_flux_path_clip_parity.exe
+preset=0 default_frames=192 default_state_pixel_parity=PASS explicit_rows=113 immediate_hook=PASS frame_context=PASS render_context=PASS reference_arena=5232 candidate_arena=5248
+preset=1 default_frames=192 default_state_pixel_parity=PASS explicit_rows=113 immediate_hook=PASS frame_context=PASS render_context=PASS reference_arena=5232 candidate_arena=5248
+preset=2 default_frames=192 default_state_pixel_parity=PASS explicit_rows=113 immediate_hook=PASS frame_context=PASS render_context=PASS reference_arena=5232 candidate_arena=5248
+PASS: default full-row/irregular-span state and pixel parity; all rows 32..144 match direct whole-pixel translations; immediate setter preserves animation state.

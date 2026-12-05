@@ -109,6 +109,42 @@ void input() {
   app.setPalette(100);require(app.paletteIndex()<kPaletteCount,"palette bounds");
   app.setHud(true);std::array<uint16_t,320> row{};app.overlaySpan(0,0,320,row.data());require(row.front()!=0,"HUD rendering");
 }
+void horizonControls() {
+  require(findScene("voxel")>=0&&findScene("voxelworld")>=0&&findScene("tidelock")>=0&&
+          findScene("squallglass")>=0&&findScene("canopy")>=0&&findScene("riftvoxel")>=0&&
+          findScene("solarflux")>=0&&findScene("saltglass")>=0&&findScene("stormglass")>=0&&
+          findScene("verdantsink")>=0&&findScene("citadelpass")>=0&&
+          findScene("stormglass-v2a")>=0&&findScene("stormglass-v2b")>=0,
+          "all camera scenes registered");
+  const char* const camera_scenes[]={"voxel","voxelworld","tidelock","squallglass","canopy","riftvoxel",
+      "solarflux","saltglass","stormglass","verdantsink","citadelpass","stormglass-v2a","stormglass-v2b"};
+  for(const char* id:camera_scenes) {
+    std::vector<uint8_t> memory_a(kSceneArenaCapacity),memory_b(kSceneArenaCapacity);
+    App low(memory_a.data(),memory_a.size()),high(memory_b.data(),memory_b.size());
+    require(low.setHorizonRow(48)&&high.setHorizonRow(128),"valid horizon rows accepted before scene selection");
+    require(!low.setHorizonRow(31)&&!high.setHorizonRow(145),"out-of-range horizon row rejected");
+    require(low.horizonRow()==48&&high.horizonRow()==128,"invalid horizon setting leaves prior row unchanged");
+    const size_t index=static_cast<size_t>(findScene(id));
+    require(low.select(index,1,23063)&&high.select(index,1,23063),"camera scene admits with horizon preset");
+    for(unsigned n=0;n<4;++n){low.step();high.step();}
+    low.setPaused(true);high.setPaused(true);
+    const uint32_t low_frame=low.frame(),high_frame=high.frame();
+    const uint64_t before_low=render(low),before_high=render(high);
+    require(before_low!=before_high,"live horizon changes camera scene framing");
+    require(low.setHorizonRow(32)&&high.setHorizonRow(144),"paused horizon changes accepted");
+    require(low.frame()==low_frame&&high.frame()==high_frame,"paused horizon update does not advance simulation");
+    const uint64_t after_low=render(low),after_high=render(high);
+    require(after_low!=before_low&&after_high!=before_high&&after_low!=after_high,
+            "paused horizon update immediately reprojects view");
+  }
+  std::vector<uint8_t> memory_a(kSceneArenaCapacity),memory_b(kSceneArenaCapacity);
+  App automatic(memory_a.data(),memory_a.size()),ignored(memory_b.data(),memory_b.size());
+  require(automatic.select(static_cast<size_t>(findScene("gate")),0,23063)&&
+          ignored.select(static_cast<size_t>(findScene("gate")),0,23063),"2D scene admission");
+  for(unsigned n=0;n<4;++n){automatic.step();ignored.step();}
+  require(ignored.setHorizonRow(32),"horizon command accepted on scene without a horizon");
+  require(render(automatic)==render(ignored),"2D scene ignores horizon control");
+}
 void models() {
   std::vector<uint8_t> memory(kSceneArenaCapacity);App app(memory.data(),memory.size());
   const auto morph=static_cast<size_t>(findScene("morphogen"));
@@ -153,6 +189,6 @@ void models() {
 }
 }
 int main() {
-  try{arenas();lifecycle();input();models();std::cout<<"PASS app qualification checks="<<checks<<'\n';return 0;}
+  try{arenas();lifecycle();input();horizonControls();models();std::cout<<"PASS app qualification checks="<<checks<<'\n';return 0;}
   catch(const std::exception& e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}
 }

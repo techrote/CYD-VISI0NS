@@ -1,0 +1,425 @@
+{
+  "schema": 1,
+  "scene": "Canopy voxel corridor",
+  "seed": 1369948382,
+  "frames": 36,
+  "size": [
+    320,
+    240
+  ],
+  "camera": "low forward route, centerline-following, 0.56 world cells/frame",
+  "terrain_depth_samples": 47,
+  "sprites_prebaked_no_runtime_scale": true,
+  "counts": {
+    "terrain_samples": {
+      "mean": 15040,
+      "max": 15040,
+      "min": 15040
+    },
+    "terrain_spans": {
+      "mean": 10349.42,
+      "max": 10425,
+      "min": 10180
+    },
+    "terrain_pixel_writes": {
+      "mean": 47880.81,
+      "max": 47916,
+      "min": 47837
+    },
+    "visible_trees": {
+      "mean": 18.64,
+      "max": 20,
+      "min": 17
+    },
+    "sprite_tests": {
+      "mean": 10538.78,
+      "max": 12640,
+      "min": 8758
+    },
+    "sprite_pixels": {
+      "mean": 4504.58,
+      "max": 5434,
+      "min": 3659
+    }
+  },
+  "per_frame": [
+    {
+      "frame": 0,
+      "terrain_samples": 15040,
+      "terrain_spans": 10180,
+      "terrain_pixel_writes": 47877,
+      "tree_candidates": 76,
+      "visible_trees": 17,
+      "sprite_tests": 9574,
+      "sprite_pixels": 4137
+    },
+    {
+      "frame": 1,
+      "terrain_samples": 15040,
+      "terrain_spans": 10243,
+      "terrain_pixel_writes": 47852,
+      "tree_candidates": 76,
+      "visible_trees": 18,
+      "sprite_tests": 9546,
+      "sprite_pixels": 4034
+    },
+    {
+      "frame": 2,
+      "terrain_samples": 15040,
+      "terrain_spans": 10341,
+      "terrain_pixel_writes": 47837,
+      "tree_candidates": 76,
+      "visible_trees": 18,
+      "sprite_tests": 9222,
+      "sprite_pixels": 3874
+    },
+    {
+      "frame": 3,
+      "terrain_samples": 15040,
+      "terrain_spans": 10344,
+      "terrain_pixel_writes": 47840,
+      "tree_candidates": 76,
+      "visible_trees": 17,
+      "sprite_tests": 8898,
+      "sprite_pixels": 3791
+    },
+    {
+      "frame": 4,
+      "terrain_samples": 15040,
+      "terrain_spans": 10359,
+      "terrain_pixel_writes": 47857,
+      "tree_candidates": 76,
+      "visible_trees": 17,
+      "sprite_tests": 8898,
+      "sprite_pixels": 3791
+    },
+    {
+      "frame": 5,
+      "terrain_samples": 15040,
+      "terrain_spans": 10376,
+      "terrain_pixel_writes": 47871,
+      "tree_candidates": 76,
+      "visible_trees": 18,
+      "sprite_tests": 9140,
+      "sprite_pixels": 3890
+    },
+    {
+      "frame": 6,
+      "terrain_samples": 15040,
+      "terrain_spans": 10373,
+      "terrain_pixel_writes": 47876,
+      "tree_candidates": 76,
+      "visible_trees": 18,
+      "sprite_tests": 9140,
+      "sprite_pixels": 3890
+    },
+    {
+      "frame": 7,
+      "terrain_samples": 15040,
+      "terrain_spans": 10371,
+      "terrain_pixel_writes": 47878,
+      "tree_candidates": 76,
+      "visible_trees": 20,
+      "sprite_tests": 9580,
+      "sprite_pixels": 4083
+    },
+    {
+      "frame": 8,
+      "terrain_samples": 15040,
+      "terrain_spans": 10345,
+      "terrain_pixel_writes": 47880,
+      "tree_candidates": 76,
+      "visible_trees": 20,
+      "sprite_tests": 9960,
+      "sprite_pixels": 4237
+    },
+    {
+      "frame": 9,
+      "terrain_samples": 15040,
+      "terrain_spans": 10351,
+      "terrain_pixel_writes": 47885,
+      "tree_candidates": 76,
+      "visible_trees": 20,
+      "sprite_tests": 10840,
+      "sprite_pixels": 4629
+    },
+    {
+      "frame": 10,
+      "terrain_samples": 15040,
+      "terrain_spans": 10386,
+      "terrain_pixel_writes": 47886,
+      "tree_candidates": 76,
+      "visible_trees": 20,
+      "sprite_tests": 11176,
+      "sprite_pixels": 4777
+    },
+    {
+      "frame": 11,
+      "terrain_samples": 15040,
+      "terrain_spans": 10375,
+      "terrain_pixel_writes": 47884,
+      "tree_candidates": 76,
+      "visible_trees": 20,
+      "sprite_tests": 10648,
+      "sprite_pixels": 4638
+    },
+    {
+      "frame": 12,
+      "terrain_samples": 15040,
+      "terrain_spans": 10303,
+      "terrain_pixel_writes": 47878,
+      "tree_candidates": 76,
+      "visible_trees": 20,
+      "sprite_tests": 9906,
+      "sprite_pixels": 4082
+    },
+    {
+      "frame": 13,
+      "terrain_samples": 15040,
+      "terrain_spans": 10300,
+      "terrain_pixel_writes": 47876,
+      "tree_candidates": 76,
+      "visible_trees": 19,
+      "sprite_tests": 8758,
+      "sprite_pixels": 3659
+    },
+    {
+      "frame": 14,
+      "terrain_samples": 15040,
+      "terrain_spans": 10325,
+      "terrain_pixel_writes": 47893,
+      "tree_candidates": 76,
+      "visible_trees": 20,
+      "sprite_tests": 9960,
+      "sprite_pixels": 4241
+    },
+    {
+      "frame": 15,
+      "terrain_samples": 15040,
+      "terrain_spans": 10319,
+      "terrain_pixel_writes": 47887,
+      "tree_candidates": 76,
+      "visible_trees": 20,
+      "sprite_tests": 11176,
+      "sprite_pixels": 4779
+    },
+    {
+      "frame": 16,
+      "terrain_samples": 15040,
+      "terrain_spans": 10314,
+      "terrain_pixel_writes": 47884,
+      "tree_candidates": 76,
+      "visible_trees": 20,
+      "sprite_tests": 12640,
+      "sprite_pixels": 5434
+    },
+    {
+      "frame": 17,
+      "terrain_samples": 15040,
+      "terrain_spans": 10321,
+      "terrain_pixel_writes": 47899,
+      "tree_candidates": 76,
+      "visible_trees": 20,
+      "sprite_tests": 12154,
+      "sprite_pixels": 5120
+    },
+    {
+      "frame": 18,
+      "terrain_samples": 15040,
+      "terrain_spans": 10327,
+      "terrain_pixel_writes": 47904,
+      "tree_candidates": 76,
+      "visible_trees": 19,
+      "sprite_tests": 12288,
+      "sprite_pixels": 5317
+    },
+    {
+      "frame": 19,
+      "terrain_samples": 15040,
+      "terrain_spans": 10355,
+      "terrain_pixel_writes": 47907,
+      "tree_candidates": 76,
+      "visible_trees": 19,
+      "sprite_tests": 11148,
+      "sprite_pixels": 4830
+    },
+    {
+      "frame": 20,
+      "terrain_samples": 15040,
+      "terrain_spans": 10366,
+      "terrain_pixel_writes": 47908,
+      "tree_candidates": 76,
+      "visible_trees": 19,
+      "sprite_tests": 10736,
+      "sprite_pixels": 4477
+    },
+    {
+      "frame": 21,
+      "terrain_samples": 15040,
+      "terrain_spans": 10405,
+      "terrain_pixel_writes": 47916,
+      "tree_candidates": 76,
+      "visible_trees": 18,
+      "sprite_tests": 10986,
+      "sprite_pixels": 4769
+    },
+    {
+      "frame": 22,
+      "terrain_samples": 15040,
+      "terrain_spans": 10391,
+      "terrain_pixel_writes": 47902,
+      "tree_candidates": 76,
+      "visible_trees": 18,
+      "sprite_tests": 10510,
+      "sprite_pixels": 4436
+    },
+    {
+      "frame": 23,
+      "terrain_samples": 15040,
+      "terrain_spans": 10425,
+      "terrain_pixel_writes": 47897,
+      "tree_candidates": 76,
+      "visible_trees": 17,
+      "sprite_tests": 9980,
+      "sprite_pixels": 4237
+    },
+    {
+      "frame": 24,
+      "terrain_samples": 15040,
+      "terrain_spans": 10424,
+      "terrain_pixel_writes": 47896,
+      "tree_candidates": 76,
+      "visible_trees": 17,
+      "sprite_tests": 10114,
+      "sprite_pixels": 4334
+    },
+    {
+      "frame": 25,
+      "terrain_samples": 15040,
+      "terrain_spans": 10386,
+      "terrain_pixel_writes": 47890,
+      "tree_candidates": 76,
+      "visible_trees": 17,
+      "sprite_tests": 10114,
+      "sprite_pixels": 4334
+    },
+    {
+      "frame": 26,
+      "terrain_samples": 15040,
+      "terrain_spans": 10399,
+      "terrain_pixel_writes": 47889,
+      "tree_candidates": 76,
+      "visible_trees": 17,
+      "sprite_tests": 10114,
+      "sprite_pixels": 4334
+    },
+    {
+      "frame": 27,
+      "terrain_samples": 15040,
+      "terrain_spans": 10342,
+      "terrain_pixel_writes": 47873,
+      "tree_candidates": 76,
+      "visible_trees": 18,
+      "sprite_tests": 10356,
+      "sprite_pixels": 4432
+    },
+    {
+      "frame": 28,
+      "terrain_samples": 15040,
+      "terrain_spans": 10342,
+      "terrain_pixel_writes": 47873,
+      "tree_candidates": 76,
+      "visible_trees": 19,
+      "sprite_tests": 11270,
+      "sprite_pixels": 4832
+    },
+    {
+      "frame": 29,
+      "terrain_samples": 15040,
+      "terrain_spans": 10351,
+      "terrain_pixel_writes": 47874,
+      "tree_candidates": 76,
+      "visible_trees": 19,
+      "sprite_tests": 10784,
+      "sprite_pixels": 4671
+    },
+    {
+      "frame": 30,
+      "terrain_samples": 15040,
+      "terrain_spans": 10362,
+      "terrain_pixel_writes": 47880,
+      "tree_candidates": 76,
+      "visible_trees": 19,
+      "sprite_tests": 11950,
+      "sprite_pixels": 5086
+    },
+    {
+      "frame": 31,
+      "terrain_samples": 15040,
+      "terrain_spans": 10353,
+      "terrain_pixel_writes": 47857,
+      "tree_candidates": 76,
+      "visible_trees": 18,
+      "sprite_tests": 11572,
+      "sprite_pixels": 4971
+    },
+    {
+      "frame": 32,
+      "terrain_samples": 15040,
+      "terrain_spans": 10335,
+      "terrain_pixel_writes": 47855,
+      "tree_candidates": 76,
+      "visible_trees": 18,
+      "sprite_tests": 11572,
+      "sprite_pixels": 4971
+    },
+    {
+      "frame": 33,
+      "terrain_samples": 15040,
+      "terrain_spans": 10338,
+      "terrain_pixel_writes": 47859,
+      "tree_candidates": 76,
+      "visible_trees": 18,
+      "sprite_tests": 11518,
+      "sprite_pixels": 4971
+    },
+    {
+      "frame": 34,
+      "terrain_samples": 15040,
+      "terrain_spans": 10359,
+      "terrain_pixel_writes": 47883,
+      "tree_candidates": 76,
+      "visible_trees": 19,
+      "sprite_tests": 11544,
+      "sprite_pixels": 5025
+    },
+    {
+      "frame": 35,
+      "terrain_samples": 15040,
+      "terrain_spans": 10393,
+      "terrain_pixel_writes": 47906,
+      "tree_candidates": 76,
+      "visible_trees": 20,
+      "sprite_tests": 11624,
+      "sprite_pixels": 5052
+    }
+  ],
+  "target_budget": {
+    "output": "native 320x240 RGB565 via palette indices; no image scaling",
+    "arena_bytes": {
+      "height_map": 16384,
+      "material_nibbles": 8192,
+      "native_indexed_frame": 76800,
+      "total": 101376
+    },
+    "flash_sprite_estimate_bytes_2bpp": 5236,
+    "operation_ceiling_per_frame": {
+      "terrain_map_samples": 15040,
+      "visible_tree_candidates": 76,
+      "visible_billboard_cap": 30,
+      "maximum_sprite_tests_if_30_visible": 88920,
+      "native_output_pixels": 76800
+    },
+    "evidence_boundary": "Host fixed-point projection model and source/work-count evidence only; not a CYD build or physical FPS measurement."
+  }
+}

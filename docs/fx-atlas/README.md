@@ -4,7 +4,7 @@ A source-linked catalogue of native-resolution 320×240 CYD effects. Original ev
 
 ## Coverage
 
-This build contains **1950 effect and variant entries** across **20 families**, with **1949 distinct PNG hashes**.
+This build contains **1953 effect and variant entries** across **20 families**, with **1952 distinct PNG hashes**.
 
 The 1,536 artist-pack frames are three 512-variant catalogs; their 29/30/31 fps values are design targets only, not measured performance claims. Entry count includes parameter and preset variants, not a count of independent rendering engines.
 
@@ -25,7 +25,7 @@ The 1,536 artist-pack frames are three 512-variant catalogs; their 29/30/31 fps 
 | Block2 Quality Variants | 3 | [block2-quality-variants.webp](contact-sheets/block2-quality-variants.webp) | [open family page](families/block2-quality-variants.md) |
 | Pfx Presets | 10 | [pfx-presets.webp](contact-sheets/pfx-presets.webp) | [open family page](families/pfx-presets.md) |
 | Game World Scenes | 2 | [game-world-scenes.webp](contact-sheets/game-world-scenes.webp) | [open family page](families/game-world-scenes.md) |
-| Foundation 54 | 54 | [foundation-54.webp](contact-sheets/foundation-54.webp) | [open family page](families/foundation-54.md) |
+| Foundation 57 | 57 | [foundation-57.webp](contact-sheets/foundation-57.webp) | [open family page](families/foundation-57.md) |
 | Artist Pack 29 | 512 | [artist-pack-29-0-59.webp](contact-sheets/artist-pack-29-0-59.webp) (all sheets on family page) | [open family page](families/artist-pack-29.md) |
 | Artist Pack 30 | 512 | [artist-pack-30-0-59.webp](contact-sheets/artist-pack-30-0-59.webp) (all sheets on family page) | [open family page](families/artist-pack-30.md) |
 | Artist Pack 31 | 512 | [artist-pack-31-0-59.webp](contact-sheets/artist-pack-31-0-59.webp) (all sheets on family page) | [open family page](families/artist-pack-31.md) |
@@ -99,9 +99,9 @@ The 1,536 artist-pack frames are three 512-variant catalogs; their 29/30/31 fps 
 
 ![game-world-scenes contact sheet](contact-sheets/game-world-scenes.webp)
 
-### Foundation 54
+### Foundation 57
 
-![foundation-54 contact sheet](contact-sheets/foundation-54.webp)
+![foundation-57 contact sheet](contact-sheets/foundation-57.webp)
 
 ### Artist Pack 29
 

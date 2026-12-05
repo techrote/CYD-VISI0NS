@@ -1,0 +1,263 @@
+{
+  "presets": {
+    "0": {
+      "benchmark_frames_compared": 120,
+      "benchmark_frames_equal": 0,
+      "candidate": {
+        "one_hash_per_sample": true,
+        "raster": {
+          "1-serial": {
+            "median_us": 163.5,
+            "p95_us": 290
+          },
+          "16-serial": {
+            "median_us": 147.0,
+            "p95_us": 270
+          },
+          "16-two-host-threads": {
+            "median_us": 135.5,
+            "p95_us": 206
+          },
+          "4-serial": {
+            "median_us": 151.5,
+            "p95_us": 277
+          },
+          "4-two-host-threads": {
+            "median_us": 185.0,
+            "p95_us": 283
+          },
+          "8-serial": {
+            "median_us": 149.0,
+            "p95_us": 270
+          },
+          "8-two-host-threads": {
+            "median_us": 142.0,
+            "p95_us": 252
+          }
+        },
+        "samples": 120,
+        "simulation_median_us": 876.5,
+        "simulation_p95_us": 1149
+      },
+      "gallery_pixel_difference": {
+        "changed_fraction": 0.002109375,
+        "changed_pixels": 162,
+        "maximum_channel_delta": 116,
+        "mean_absolute_channel_delta": 0.011857638888888888,
+        "size": [
+          320,
+          240
+        ]
+      },
+      "reference": {
+        "one_hash_per_sample": true,
+        "raster": {
+          "1-serial": {
+            "median_us": 162.0,
+            "p95_us": 310
+          },
+          "16-serial": {
+            "median_us": 151.5,
+            "p95_us": 307
+          },
+          "16-two-host-threads": {
+            "median_us": 142.5,
+            "p95_us": 253
+          },
+          "4-serial": {
+            "median_us": 151.5,
+            "p95_us": 302
+          },
+          "4-two-host-threads": {
+            "median_us": 194.5,
+            "p95_us": 354
+          },
+          "8-serial": {
+            "median_us": 156.5,
+            "p95_us": 298
+          },
+          "8-two-host-threads": {
+            "median_us": 151.0,
+            "p95_us": 284
+          }
+        },
+        "samples": 120,
+        "simulation_median_us": 888.0,
+        "simulation_p95_us": 1121
+      }
+    },
+    "1": {
+      "benchmark_frames_compared": 120,
+      "benchmark_frames_equal": 0,
+      "candidate": {
+        "one_hash_per_sample": true,
+        "raster": {
+          "1-serial": {
+            "median_us": 150.0,
+            "p95_us": 267
+          },
+          "16-serial": {
+            "median_us": 136.5,
+            "p95_us": 249
+          },
+          "16-two-host-threads": {
+            "median_us": 134.5,
+            "p95_us": 291
+          },
+          "4-serial": {
+            "median_us": 139.5,
+            "p95_us": 249
+          },
+          "4-two-host-threads": {
+            "median_us": 186.0,
+            "p95_us": 484
+          },
+          "8-serial": {
+            "median_us": 137.0,
+            "p95_us": 257
+          },
+          "8-two-host-threads": {
+            "median_us": 150.0,
+            "p95_us": 280
+          }
+        },
+        "samples": 120,
+        "simulation_median_us": 863.0,
+        "simulation_p95_us": 1187
+      },
+      "gallery_pixel_difference": {
+        "changed_fraction": 0.0019401041666666666,
+        "changed_pixels": 149,
+        "maximum_channel_delta": 239,
+        "mean_absolute_channel_delta": 0.013619791666666667,
+        "size": [
+          320,
+          240
+        ]
+      },
+      "reference": {
+        "one_hash_per_sample": true,
+        "raster": {
+          "1-serial": {
+            "median_us": 157.5,
+            "p95_us": 294
+          },
+          "16-serial": {
+            "median_us": 142.5,
+            "p95_us": 266
+          },
+          "16-two-host-threads": {
+            "median_us": 151.0,
+            "p95_us": 254
+          },
+          "4-serial": {
+            "median_us": 152.0,
+            "p95_us": 275
+          },
+          "4-two-host-threads": {
+            "median_us": 191.5,
+            "p95_us": 381
+          },
+          "8-serial": {
+            "median_us": 146.5,
+            "p95_us": 272
+          },
+          "8-two-host-threads": {
+            "median_us": 173.5,
+            "p95_us": 384
+          }
+        },
+        "samples": 120,
+        "simulation_median_us": 905.5,
+        "simulation_p95_us": 1187
+      }
+    },
+    "2": {
+      "benchmark_frames_compared": 120,
+      "benchmark_frames_equal": 0,
+      "candidate": {
+        "one_hash_per_sample": true,
+        "raster": {
+          "1-serial": {
+            "median_us": 162.5,
+            "p95_us": 281
+          },
+          "16-serial": {
+            "median_us": 145.0,
+            "p95_us": 250
+          },
+          "16-two-host-threads": {
+            "median_us": 140.0,
+            "p95_us": 253
+          },
+          "4-serial": {
+            "median_us": 151.0,
+            "p95_us": 262
+          },
+          "4-two-host-threads": {
+            "median_us": 188.0,
+            "p95_us": 353
+          },
+          "8-serial": {
+            "median_us": 146.0,
+            "p95_us": 259
+          },
+          "8-two-host-threads": {
+            "median_us": 142.5,
+            "p95_us": 248
+          }
+        },
+        "samples": 120,
+        "simulation_median_us": 864.0,
+        "simulation_p95_us": 1139
+      },
+      "gallery_pixel_difference": {
+        "changed_fraction": 0.0024609375,
+        "changed_pixels": 189,
+        "maximum_channel_delta": 156,
+        "mean_absolute_channel_delta": 0.01375,
+        "size": [
+          320,
+          240
+        ]
+      },
+      "reference": {
+        "one_hash_per_sample": true,
+        "raster": {
+          "1-serial": {
+            "median_us": 155.5,
+            "p95_us": 297
+          },
+          "16-serial": {
+            "median_us": 147.5,
+            "p95_us": 294
+          },
+          "16-two-host-threads": {
+            "median_us": 134.5,
+            "p95_us": 203
+          },
+          "4-serial": {
+            "median_us": 153.5,
+            "p95_us": 291
+          },
+          "4-two-host-threads": {
+            "median_us": 188.0,
+            "p95_us": 393
+          },
+          "8-serial": {
+            "median_us": 149.5,
+            "p95_us": 283
+          },
+          "8-two-host-threads": {
+            "median_us": 150.0,
+            "p95_us": 274
+          }
+        },
+        "samples": 120,
+        "simulation_median_us": 876.0,
+        "simulation_p95_us": 1143
+      }
+    }
+  },
+  "scene": "squallglass"
+}

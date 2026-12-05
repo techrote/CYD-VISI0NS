@@ -1,0 +1,50 @@
+Rift Causeway kernel cache and live horizon — native/source validation
+
+Scope
+-----
+Validates the update-time horizon control and the visual-neutral centerline / ray-step optimization in the standalone Rift scene. This is host and syntax-only evidence. It does not establish target throughput or physical FPS.
+
+Selected design
+---------------
+- Default horizon: row 72.
+- Runtime rows: 32..144 inclusive; FrameContext.horizon_row == -1 selects row 72.
+- Maximum ray depth: 96 cells; depth step: 2 cells; at most 48 samples per column.
+- Maximum map samples: 320 * 48 = 15,360 per frame.
+- Scene arena: exactly 101,376 bytes for all three presets.
+- Two uint16_t[128] centerline arrays live in the scene object, 512 bytes total; target sizeof and free-heap impact still require the unified Xtensa firmware build.
+
+Kernel operation bounds
+-----------------------
+The camera-fraction centerline interpolation is now built once for each map row at the beginning of a frame. Its bound is 128 interpolations per frame rather than one interpolation for every depth sample (maximum 15,360), a 120x reduction / 99.17% fewer calls in the maximum-depth case. Lateral ray distance is also converted to a two-cell step once per screen column (320 products), then advanced by wrapped additions; the previous expression could perform up to one ray-times-depth product per sample (15,360). These are source-level operation counts, not measured cycles.
+
+Native build
+------------
+Command:
+
+    $cmakeExe = "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
+    & $cmakeExe -S experiments/voxel-worlds-003/prototype-rift-causeway-23fps/native-harness -B out/rift-voxel-horizon-001 -G "Visual Studio 17 2022" -A x64
+    & $cmakeExe --build out/rift-voxel-horizon-001 --config Release
+    & out/rift-voxel-horizon-001/Release/rift_voxel_native.exe experiments/voxel-worlds-003/prototype-rift-causeway-23fps/generated-native-horizon-001
+
+Compiler: MSVC 19.38.33145.0, Windows x64 Release.
+
+Harness output:
+
+    preset=0 name="Amber Rift" arena=101376 frames=37 initial_rgb565=0x6300693d0bbb1d24 final_rgb565=0xc259b8bf8aeae1fc final_state=0x66dce2b77eb95356
+    preset=1 name="Blue Glass Rift" arena=101376 frames=37 initial_rgb565=0x48475594668ccd14 final_rgb565=0xb0098a1ea61ea64c final_state=0x967cdad7746b5341
+    preset=2 name="Cinder Crown" arena=101376 frames=37 initial_rgb565=0x681c620f4ecf2e0d final_rgb565=0x7065bdfe6401c52d final_state=0x2f145e20a4351d8
+    PASS: 3 presets, exact arena bound, serial/worker parity, 36 dynamic frames each, and horizon override default/clamp checks.
+
+The horizon checks run independently for each preset. They verify that -1 and explicit row 72 have identical pixels and state; rows 32 and 144 differ from one another and from row 72 in pixels/state; and invalid inputs 31/145 clamp exactly to the corresponding 32/144 result. The serial scene and synchronous split-range executor match state and pixels over all 36 update frames per preset. The split executor is not a dual-core speed test.
+
+Visual-neutrality check
+----------------------
+The six native RGB PPM outputs (initial and final frame for each preset) were compared byte-for-byte with camera/kernel baseline `generated-native-v2/`. All matched at 230,415 bytes each. The default row therefore preserves those pixel outputs exactly. State hashes intentionally changed when horizon state was added to the canonical hash.
+
+Xtensa syntax check
+------------------
+Command:
+
+    C:\Users\_\.platformio\packages\toolchain-xtensa-esp32\bin\xtensa-esp32-elf-g++.exe -std=gnu++17 -fsyntax-only -Wall -Wextra -Wpedantic -I include -I src/population src/population/rift_voxel.cpp
+
+Result: exit code 0 with no diagnostics using xtensa-esp32-elf-g++ 8.4.0 (esp-2021r2-patch5). No PlatformIO target build was run. Physical operation counts, LCD timing, and the strict <=50,000 us inter-present goal remain unqualified.

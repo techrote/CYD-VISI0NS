@@ -1,0 +1,332 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-04T21:56:06.566222+00:00",
+  "scope": "host-only repeatability, native-size and control-clamp checks; no ESP32 or LCD qualification",
+  "resolution": [
+    320,
+    240
+  ],
+  "host_executable": {
+    "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\build\\Release\\citadel_capture.exe",
+    "sha256": "9132ca77d13de90d9bcb2ba2e69de1092be616c8e8fd19e172d9779e13501091"
+  },
+  "scene_source": {
+    "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\citadel_scene.cpp",
+    "sha256": "4b14b1826bf3d0af5c8f7a58915c5f7ec6e7c3f7d713539d139487613006401b"
+  },
+  "captures": {
+    "repeat-a": {
+      "name": "repeat-a",
+      "arguments": {
+        "preset": "0",
+        "horizon": "76",
+        "eye": "0.5",
+        "speed": "0.55"
+      },
+      "bytes": 230415,
+      "sha256": "496245e5f7907715219f498914549035aba6a0955b5f3a01bed411af15c4e912"
+    },
+    "repeat-b": {
+      "name": "repeat-b",
+      "arguments": {
+        "preset": "0",
+        "horizon": "76",
+        "eye": "0.5",
+        "speed": "0.55"
+      },
+      "bytes": 230415,
+      "sha256": "496245e5f7907715219f498914549035aba6a0955b5f3a01bed411af15c4e912"
+    },
+    "horizon-31": {
+      "name": "horizon-31",
+      "arguments": {
+        "preset": "0",
+        "horizon": "31",
+        "eye": "0.5",
+        "speed": "0.55"
+      },
+      "bytes": 230415,
+      "sha256": "8bb15736b8e26fd366da76123d245cd7deca01d2d92397e7075977e76bf6f946"
+    },
+    "horizon-32": {
+      "name": "horizon-32",
+      "arguments": {
+        "preset": "0",
+        "horizon": "32",
+        "eye": "0.5",
+        "speed": "0.55"
+      },
+      "bytes": 230415,
+      "sha256": "8bb15736b8e26fd366da76123d245cd7deca01d2d92397e7075977e76bf6f946"
+    },
+    "horizon-145": {
+      "name": "horizon-145",
+      "arguments": {
+        "preset": "0",
+        "horizon": "145",
+        "eye": "0.5",
+        "speed": "0.55"
+      },
+      "bytes": 230415,
+      "sha256": "daebd828e0c0cbf65fbe6d9b054c088b8e354d4ffd4885c93bbe0688c265cc1c"
+    },
+    "horizon-144": {
+      "name": "horizon-144",
+      "arguments": {
+        "preset": "0",
+        "horizon": "144",
+        "eye": "0.5",
+        "speed": "0.55"
+      },
+      "bytes": 230415,
+      "sha256": "daebd828e0c0cbf65fbe6d9b054c088b8e354d4ffd4885c93bbe0688c265cc1c"
+    },
+    "eye-neg": {
+      "name": "eye-neg",
+      "arguments": {
+        "preset": "0",
+        "horizon": "76",
+        "eye": "-0.1",
+        "speed": "0.55"
+      },
+      "bytes": 230415,
+      "sha256": "ccd4e79abb98ee0e71fd8524f39fd68dea845f04501e4f43bab51ce728caaf4d"
+    },
+    "eye-zero": {
+      "name": "eye-zero",
+      "arguments": {
+        "preset": "0",
+        "horizon": "76",
+        "eye": "0.0",
+        "speed": "0.55"
+      },
+      "bytes": 230415,
+      "sha256": "ccd4e79abb98ee0e71fd8524f39fd68dea845f04501e4f43bab51ce728caaf4d"
+    },
+    "eye-over": {
+      "name": "eye-over",
+      "arguments": {
+        "preset": "0",
+        "horizon": "76",
+        "eye": "1.1",
+        "speed": "0.55"
+      },
+      "bytes": 230415,
+      "sha256": "08ad3a297814416f4e148b5165f9c67a0fff6dcfa42e21024acff6e02d1f325d"
+    },
+    "eye-one": {
+      "name": "eye-one",
+      "arguments": {
+        "preset": "0",
+        "horizon": "76",
+        "eye": "1.0",
+        "speed": "0.55"
+      },
+      "bytes": 230415,
+      "sha256": "08ad3a297814416f4e148b5165f9c67a0fff6dcfa42e21024acff6e02d1f325d"
+    },
+    "pace-neg": {
+      "name": "pace-neg",
+      "arguments": {
+        "preset": "0",
+        "horizon": "76",
+        "eye": "0.5",
+        "speed": "-0.1"
+      },
+      "bytes": 230415,
+      "sha256": "fa8b5e4e0d724f4a72ce97968255a60f20d80edd2d85debde06c1ac2a189da1b"
+    },
+    "pace-zero": {
+      "name": "pace-zero",
+      "arguments": {
+        "preset": "0",
+        "horizon": "76",
+        "eye": "0.5",
+        "speed": "0.0"
+      },
+      "bytes": 230415,
+      "sha256": "fa8b5e4e0d724f4a72ce97968255a60f20d80edd2d85debde06c1ac2a189da1b"
+    },
+    "pace-over": {
+      "name": "pace-over",
+      "arguments": {
+        "preset": "0",
+        "horizon": "76",
+        "eye": "0.5",
+        "speed": "1.1"
+      },
+      "bytes": 230415,
+      "sha256": "5106bf400c828ca57388a1e5c116e5df68e218201c20ab16a648e640756d3ee0"
+    },
+    "pace-one": {
+      "name": "pace-one",
+      "arguments": {
+        "preset": "0",
+        "horizon": "76",
+        "eye": "0.5",
+        "speed": "1.0"
+      },
+      "bytes": 230415,
+      "sha256": "5106bf400c828ca57388a1e5c116e5df68e218201c20ab16a648e640756d3ee0"
+    },
+    "preset-3": {
+      "name": "preset-3",
+      "arguments": {
+        "preset": "3",
+        "horizon": "76",
+        "eye": "0.5",
+        "speed": "0.55"
+      },
+      "bytes": 230415,
+      "sha256": "496245e5f7907715219f498914549035aba6a0955b5f3a01bed411af15c4e912"
+    },
+    "preset-0": {
+      "name": "preset-0",
+      "arguments": {
+        "preset": "0",
+        "horizon": "76",
+        "eye": "0.5",
+        "speed": "0.55"
+      },
+      "bytes": 230415,
+      "sha256": "496245e5f7907715219f498914549035aba6a0955b5f3a01bed411af15c4e912"
+    },
+    "horizon-low-distinct": {
+      "name": "horizon-low-distinct",
+      "arguments": {
+        "preset": "0",
+        "horizon": "32",
+        "eye": "0.5",
+        "speed": "0.55"
+      },
+      "bytes": 230415,
+      "sha256": "8bb15736b8e26fd366da76123d245cd7deca01d2d92397e7075977e76bf6f946"
+    },
+    "horizon-high-distinct": {
+      "name": "horizon-high-distinct",
+      "arguments": {
+        "preset": "0",
+        "horizon": "144",
+        "eye": "0.5",
+        "speed": "0.55"
+      },
+      "bytes": 230415,
+      "sha256": "daebd828e0c0cbf65fbe6d9b054c088b8e354d4ffd4885c93bbe0688c265cc1c"
+    },
+    "palette-0-distinct": {
+      "name": "palette-0-distinct",
+      "arguments": {
+        "preset": "0",
+        "horizon": "76",
+        "eye": "0.5",
+        "speed": "0.55"
+      },
+      "bytes": 230415,
+      "sha256": "496245e5f7907715219f498914549035aba6a0955b5f3a01bed411af15c4e912"
+    },
+    "palette-1-distinct": {
+      "name": "palette-1-distinct",
+      "arguments": {
+        "preset": "1",
+        "horizon": "76",
+        "eye": "0.5",
+        "speed": "0.55"
+      },
+      "bytes": 230415,
+      "sha256": "514d744900ef4b00a29d6a64d3bdfd789c439d2886b6ecf459b648699faf6205"
+    }
+  },
+  "checks": [
+    {
+      "check": "same-seed-same-controls-repeat-exact",
+      "left": "repeat-a",
+      "right": "repeat-b",
+      "expected_equal": true,
+      "passed": true,
+      "left_sha256": "496245e5f7907715219f498914549035aba6a0955b5f3a01bed411af15c4e912",
+      "right_sha256": "496245e5f7907715219f498914549035aba6a0955b5f3a01bed411af15c4e912"
+    },
+    {
+      "check": "horizon-low-clamp-31-to-32",
+      "left": "horizon-31",
+      "right": "horizon-32",
+      "expected_equal": true,
+      "passed": true,
+      "left_sha256": "8bb15736b8e26fd366da76123d245cd7deca01d2d92397e7075977e76bf6f946",
+      "right_sha256": "8bb15736b8e26fd366da76123d245cd7deca01d2d92397e7075977e76bf6f946"
+    },
+    {
+      "check": "horizon-high-clamp-145-to-144",
+      "left": "horizon-145",
+      "right": "horizon-144",
+      "expected_equal": true,
+      "passed": true,
+      "left_sha256": "daebd828e0c0cbf65fbe6d9b054c088b8e354d4ffd4885c93bbe0688c265cc1c",
+      "right_sha256": "daebd828e0c0cbf65fbe6d9b054c088b8e354d4ffd4885c93bbe0688c265cc1c"
+    },
+    {
+      "check": "camera-low-clamp-negative-to-zero",
+      "left": "eye-neg",
+      "right": "eye-zero",
+      "expected_equal": true,
+      "passed": true,
+      "left_sha256": "ccd4e79abb98ee0e71fd8524f39fd68dea845f04501e4f43bab51ce728caaf4d",
+      "right_sha256": "ccd4e79abb98ee0e71fd8524f39fd68dea845f04501e4f43bab51ce728caaf4d"
+    },
+    {
+      "check": "camera-high-clamp-above-one-to-one",
+      "left": "eye-over",
+      "right": "eye-one",
+      "expected_equal": true,
+      "passed": true,
+      "left_sha256": "08ad3a297814416f4e148b5165f9c67a0fff6dcfa42e21024acff6e02d1f325d",
+      "right_sha256": "08ad3a297814416f4e148b5165f9c67a0fff6dcfa42e21024acff6e02d1f325d"
+    },
+    {
+      "check": "route-low-clamp-negative-to-zero",
+      "left": "pace-neg",
+      "right": "pace-zero",
+      "expected_equal": true,
+      "passed": true,
+      "left_sha256": "fa8b5e4e0d724f4a72ce97968255a60f20d80edd2d85debde06c1ac2a189da1b",
+      "right_sha256": "fa8b5e4e0d724f4a72ce97968255a60f20d80edd2d85debde06c1ac2a189da1b"
+    },
+    {
+      "check": "route-high-clamp-above-one-to-one",
+      "left": "pace-over",
+      "right": "pace-one",
+      "expected_equal": true,
+      "passed": true,
+      "left_sha256": "5106bf400c828ca57388a1e5c116e5df68e218201c20ab16a648e640756d3ee0",
+      "right_sha256": "5106bf400c828ca57388a1e5c116e5df68e218201c20ab16a648e640756d3ee0"
+    },
+    {
+      "check": "palette-index-wrap-3-to-0",
+      "left": "preset-3",
+      "right": "preset-0",
+      "expected_equal": true,
+      "passed": true,
+      "left_sha256": "496245e5f7907715219f498914549035aba6a0955b5f3a01bed411af15c4e912",
+      "right_sha256": "496245e5f7907715219f498914549035aba6a0955b5f3a01bed411af15c4e912"
+    },
+    {
+      "check": "horizon-control-visibly-changes-frame",
+      "left": "horizon-low-distinct",
+      "right": "horizon-high-distinct",
+      "expected_equal": false,
+      "passed": true,
+      "left_sha256": "8bb15736b8e26fd366da76123d245cd7deca01d2d92397e7075977e76bf6f946",
+      "right_sha256": "daebd828e0c0cbf65fbe6d9b054c088b8e354d4ffd4885c93bbe0688c265cc1c"
+    },
+    {
+      "check": "palette-control-visibly-changes-frame",
+      "left": "palette-0-distinct",
+      "right": "palette-1-distinct",
+      "expected_equal": false,
+      "passed": true,
+      "left_sha256": "496245e5f7907715219f498914549035aba6a0955b5f3a01bed411af15c4e912",
+      "right_sha256": "514d744900ef4b00a29d6a64d3bdfd789c439d2886b6ecf459b648699faf6205"
+    }
+  ],
+  "result": "PASS"
+}

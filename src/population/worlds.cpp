@@ -1,0 +1,572 @@
+#include "visions/population/common.h"
+#include "visions/population/depth_reciprocal.h"
+#include "visions/population/signed_quotient_stepper.h"
+
+namespace visions { namespace population {
+namespace {
+enum Material : uint8_t { Air, Sand, Stone, Verdant, Crystal, River, WetBank, Building, Avenue, Spire, BuildingLit };
+
+unsigned worldNoise(uint32_t seed, int x, int y, unsigned cell) {
+  const unsigned gx = unsigned(x) / cell, gy = unsigned(y) / cell;
+  unsigned fx = (unsigned(x) % cell) * 256u / cell;
+  unsigned fy = (unsigned(y) % cell) * 256u / cell;
+  fx = fx * fx * (768u - 2u * fx) / 65536u;
+  fy = fy * fy * (768u - 2u * fy) / 65536u;
+  const unsigned period = 128u / cell;
+  const auto corner = [&](unsigned cx, unsigned cy) {
+    return mix(seed ^ ((cx % period) * 73244475u) ^ ((cy % period) * 15267329u)) & 255u;
+  };
+  const unsigned a = (corner(gx, gy) * (256u - fx) + corner(gx + 1u, gy) * fx) >> 8;
+  const unsigned b = (corner(gx, gy + 1u) * (256u - fx) + corner(gx + 1u, gy + 1u) * fx) >> 8;
+  return (a * (256u - fy) + b * fy) >> 8;
+}
+
+int wrappedDistance(int a, int b) {
+  const int d = std::abs(a - b);
+  return std::min(d, 128 - d);
+}
+
+// The Rift river and camera route share this centerline. The sine phase closes
+// exactly at the 128-cell map seam (128 * 512 == 65536), while worldNoise is
+// already periodic at that boundary.
+int riftCenterCell(uint32_t seed, unsigned x) {
+  x &= 127u;
+  const int bend = sine(uint32_t(x * 512u) + uint32_t(worldNoise(seed, int(x), 0, 32) * 19u)) / 9000;
+  return 64 + bend;
+}
+
+int riftCenterQ8(uint32_t seed, int x_q8) {
+  const unsigned wrapped = unsigned(x_q8) & 32767u;
+  const unsigned x0 = wrapped >> 8;
+  const unsigned frac = wrapped & 255u;
+  const int y0 = riftCenterCell(seed, x0);
+  const int y1 = riftCenterCell(seed, x0 + 1u);
+  return y0 * int(256u - frac) + y1 * int(frac);
+}
+
+uint32_t riftTangent(uint32_t seed, int x_q8) {
+  // Approximate atan2(dy, 8) in the renderer's 16-bit turn units. The
+  // 8-cell baseline keeps this compact table smooth even where the centerline
+  // changes between adjacent map cells.
+  static constexpr int16_t angle_by_delta[17] = {
+    -8192, -7498, -6712, -5826, -4836, -3742, -2555, -1297, 0,
+     1297,  2555,  3742,  4836,  5826,  6712,  7498, 8192
+  };
+  const int before = riftCenterQ8(seed, x_q8 - 4 * 256);
+  const int after = riftCenterQ8(seed, x_q8 + 4 * 256);
+  const int delta = after - before;
+  const int rounded = delta >= 0 ? (delta + 128) / 256 : (delta - 128) / 256;
+  const int index = std::max(-8, std::min(8, rounded)) + 8;
+  return uint16_t(angle_by_delta[index]);
+}
+
+struct Island { int x, y, rx, ry, crown; };
+constexpr Island islands[] = {
+  {18, 64, 12, 8, 26}, {43, 51, 12, 9, 36}, {69, 72, 13, 9, 42},
+  {96, 55, 14, 9, 32}, {120, 73, 11, 8, 44}, {47, 96, 10, 7, 28},
+  {91, 101, 10, 7, 33}
+};
+
+int materialBase(unsigned material) {
+  switch (material) {
+    case Sand: return 73;
+    case Stone: return 102;
+    case Verdant: return 137;
+    case Crystal: return 173;
+    case River: return 194;
+    case WetBank: return 47;
+    case Building: return 110;
+    case BuildingLit: return 110;
+    case Avenue: return 61;
+    case Spire: return 168;
+    default: return 0;
+  }
+}
+
+class Worlds final : public Scene {
+  uint8_t *height_ = nullptr, *material_ = nullptr, *image_ = nullptr;
+  uint32_t angle_ = 0, route_phase_ = 0, frame_ = 0;
+  int camera_x_ = 0, camera_y_ = 0;
+  int camera_datum_ = 46, horizon_base_ = 56;
+  int horizon_override_ = -1;
+  int camera_eye_ = 0;
+  unsigned preset_ = 0;
+
+  void storeMaterial(unsigned index, unsigned material) {
+    uint8_t& packed = material_[index >> 1];
+    if (index & 1u) packed = uint8_t((packed & 0x0fu) | ((material & 0x0fu) << 4));
+    else packed = uint8_t((packed & 0xf0u) | (material & 0x0fu));
+  }
+
+  unsigned loadMaterial(unsigned index) const {
+    return (material_[index >> 1] >> ((index & 1u) * 4u)) & 0x0fu;
+  }
+
+  void buildCloudsea(uint32_t seed) {
+    for (int y = 0; y < 128; ++y) for (int x = 0; x < 128; ++x) {
+      int best = 1000, crown = 0;
+      unsigned island_id = 0;
+      for (unsigned n = 0; n < sizeof(islands) / sizeof(islands[0]); ++n) {
+        const Island& island = islands[n];
+        const int dx = wrappedDistance(x, island.x), dy = wrappedDistance(y, island.y);
+        const int nx = dx * 256 / island.rx, ny = dy * 256 / island.ry;
+        const int q = std::max(nx, ny) + std::min(nx, ny) / 4;
+        const int edge = int(worldNoise(seed ^ uint32_t(island.x * 193 + island.y * 71), x, y, 8)) - 128;
+        const int distorted = q - edge / 4;
+        if (distorted < best) { best = distorted; crown = island.crown; island_id = n; }
+      }
+      const int i = y * 128 + x;
+      if (best > 280) { height_[i] = 0; storeMaterial(unsigned(i), Air); continue; }
+      const int coarse = int(worldNoise(seed, x, y, 32));
+      const int medium = int(worldNoise(seed ^ 0x51ed270bu, x, y, 16));
+      const int fine = int(worldNoise(seed ^ 0x9e3779b9u, x, y, 4));
+      const int tier = std::max(0, std::min(7, (280 - best) / 31));
+      const int island_height = 52 + tier * 7 + crown * tier / 55;
+      const Island& island = islands[island_id];
+      const int sx = wrappedDistance(x, (island.x + island.rx / 3) & 127);
+      const int sy = wrappedDistance(y, (island.y - island.ry / 4 + 128) & 127);
+      const bool pinnacle = (island_id & 1u) == 0u && sx <= 1 && sy <= 1 && tier >= 4;
+      const int height = clamp8(island_height + (coarse - 128) / 18 +
+        (medium - 128) / 20 + (fine - 128) / 30 + (pinnacle ? 18 : 0));
+      height_[i] = uint8_t(height);
+      if (best > 230) storeMaterial(unsigned(i), Sand);
+      else if (pinnacle) storeMaterial(unsigned(i), Crystal);
+      else if (tier >= 5 && height < 118) storeMaterial(unsigned(i), Verdant);
+      else storeMaterial(unsigned(i), Stone);
+    }
+  }
+
+  void buildRift(uint32_t seed) {
+    for (int y = 0; y < 128; ++y) for (int x = 0; x < 128; ++x) {
+      const int i = y * 128 + x;
+      const int center = riftCenterCell(seed, unsigned(x));
+      const int dist = wrappedDistance(y, (center + 128) & 127);
+      const int coarse = int(worldNoise(seed, x, y, 32));
+      const int medium = int(worldNoise(seed ^ 0x68bc21ebu, x, y, 16));
+      const int fine = int(worldNoise(seed ^ 0x02e5be93u, x, y, 4));
+      const int width = 16 + int(worldNoise(seed ^ uint32_t(x * 977), x, y, 16)) / 48;
+      int height;
+      if (dist <= 1) {
+        height = 46 + medium / 20;
+        storeMaterial(unsigned(i), River);
+      } else if (dist == 2) {
+        height = 49 + medium / 25;
+        storeMaterial(unsigned(i), WetBank);
+      } else if (dist <= 8) {
+        height = 62 + medium / 30 + fine / 34;
+        storeMaterial(unsigned(i), Sand);
+      } else if (dist < width) {
+        const int wall = dist - 8;
+        const int terrace = std::min(5, wall / 2);
+        height = 74 + terrace * 22 + medium / 24 + fine / 36;
+        height = (height / 5) * 5;
+        storeMaterial(unsigned(i), (terrace & 1) ? Stone : Sand);
+      } else {
+        height = 152 + coarse / 7 + medium / 16 + fine / 30;
+        height = (height / 12) * 12;
+        storeMaterial(unsigned(i), (coarse > 196 && fine > 153) ? Crystal : Stone);
+      }
+      height_[i] = uint8_t(clamp8(height));
+    }
+  }
+
+  void buildCity(uint32_t seed) {
+    for (int y = 0; y < 128; ++y) for (int x = 0; x < 128; ++x) {
+      const int i = y * 128 + x;
+      const int dx = wrappedDistance(x, 64), dy = wrappedDistance(y, 64);
+      const int radius2 = dx * dx + dy * dy;
+      // The inner civic ring is a broad boulevard with room for the camera's
+      // collision margin; the outer ring keeps its original narrow profile.
+      const bool ring_road = std::abs(radius2 - 29 * 29) < 29 * 10 ||
+                             std::abs(radius2 - 51 * 51) < 80;
+      const int bx = (x + 128 - 64) & 31, by = (y + 128 - 64) & 31;
+      const bool arterial = bx < 6 || by < 6;
+      const bool grand_avenue = wrappedDistance(y, 64) < 6;
+      const bool plaza = radius2 < 15 * 15 && radius2 > 4 * 4;
+      const bool block = bx >= 6 && bx < 27 && by >= 6 && by < 27;
+      const unsigned lot_x = unsigned(x >> 3), lot_y = unsigned(y >> 3);
+      const uint32_t key = mix(seed ^ (lot_x * 0x45d9f3bu) ^ (lot_y * 0x119de1f3u));
+      int h = 58 + int(key & 7u);
+      unsigned material = Avenue;
+      if (!ring_road && !arterial && !grand_avenue && !plaza && block) {
+        const uint32_t block_key = mix(seed ^ (lot_x * 0x9e3779b9u) ^ (lot_y * 0x85ebca6bu));
+        const int lx = x & 7, ly = y & 7;
+        const bool footprint = lx >= 1 && lx <= 6 && ly >= 1 && ly <= 6;
+        const bool tower = footprint && (block_key & 7u) >= 1u;
+        if (tower) {
+          const int floors = 7 + int((block_key >> 16) % 18u);
+          h = 78 + floors * 6;
+          if (radius2 < 28 * 28) h += 28;
+          if (lx >= 2 && lx <= 5 && ly >= 2 && ly <= 5) h += 18;
+          h += (int(worldNoise(seed ^ block_key, x, y, 8)) - 128) / 24;
+          material = (radius2 < 15 * 15 && h > 205) ? Spire : Building;
+        } else if (footprint) {
+          h = 71 + int((block_key >> 4) & 23u);
+          material = (block_key & 1u) ? Stone : Verdant;
+        }
+      }
+      if (ring_road || arterial || grand_avenue) { h = 58 + int((key >> 8) & 3u); material = Avenue; }
+      if (plaza) { h = 61 + int((key >> 6) & 1u); material = Sand; }
+      if (radius2 < 4 * 4) { h = 236; material = Spire; }
+      // Store the static lit-window decision in the existing 4-bit material
+      // map. Projection no longer runs a 32-bit hash for every Building cell
+      // sampled by every ray on every frame.
+      if (material == Building && ((mix(uint32_t(x * 79 + y * 131)) >> 5) & 3u) != 0u)
+        material = BuildingLit;
+      height_[i] = uint8_t(clamp8(h));
+      storeMaterial(unsigned(i), material);
+    }
+  }
+
+  int cameraEye(float altitude) const {
+    if (preset_ == 2) {
+      // The city roads top out around 61 world units. Keep the default view
+      // about one-and-a-half building floors above them instead of several
+      // floors up, while retaining a useful (but bounded) altitude control.
+      return 66 + int(altitude * 18.0f + 0.5f);
+    }
+    if (preset_ == 0 && camera_eye_ > 0) return camera_eye_;
+    if (preset_ == 1) {
+      // Keep the eye above the River height range (46..58) at Y=0 while
+      // retaining an overall low canyon camera. The old 56..112 range could
+      // place the eye below the animated water surface and fill the view.
+      return 64 + int(altitude * 48.0f + 0.5f);
+    }
+    return camera_datum_ + 10 + int(altitude * 56.0f + 0.5f);
+  }
+
+  void projectColumns(float altitude, unsigned work_begin, unsigned work_end, bool interleave) {
+    const int dir_x = sine(angle_ + 16384u), dir_y = sine(angle_);
+    const int eye = cameraEye(altitude);
+    const int horizon = horizon_override_ >= 0
+      ? horizon_override_ : horizon_base_ + sine(angle_ * 2u) / 11000;
+    for (unsigned work = work_begin; work < work_end; ++work) {
+      const int x = static_cast<int>(interleave
+        ? (work < unsigned(kWidth / 2) ? work * 2u : (work - unsigned(kWidth / 2)) * 2u + 1u)
+        : work);
+      const int ray_x = (dir_x - dir_y * (x - kWidth / 2) / 190) / 128;
+      const int ray_y = (dir_y + dir_x * (x - kWidth / 2) / 190) / 128;
+      int sample_x = camera_x_ + ray_x * 2;
+      int sample_y = camera_y_ + ray_y * 2;
+      int ceiling = kHeight;
+      for (int z = 2; z <= 168 && ceiling > 0; ++z) {
+        const int wx = (sample_x >> 8) & 127;
+        const int wy = (sample_y >> 8) & 127;
+        sample_x += ray_x;
+        sample_y += ray_y;
+        const int map_i = wy * 128 + wx;
+        const unsigned material = loadMaterial(unsigned(map_i));
+        if (material == Air) continue;
+        const int h = height_[map_i];
+        const int top = std::max(0, horizon + detail::divideVoxelDepth((eye - h) * 40, unsigned(z)));
+        if (top >= ceiling) continue;
+        const int fog_mix = std::min(224, std::max(0, z - 52) * 3);
+        const int fog_target = preset_ == 0 ? 40 : preset_ == 1 ? 48 : 34;
+        const int base = materialBase(material);
+        const int light_dx = h - height_[wy * 128 + ((wx + 1) & 127)];
+        const int light_dy = h - height_[((wy + 1) & 127) * 128 + wx];
+        const int light = std::max(0, std::min(38, 15 + light_dx * 2 - light_dy * 2));
+        const int river_ripple = material == River
+          ? sine(uint32_t(wx * 3100 + wy * 870) + (frame_ >> 2) * 29u) / 5000 : 0;
+        const bool building = material == Building || material == BuildingLit;
+        const int window_col = building ? (wx * 5 + wy * 11) & 7 : 0;
+        const bool windows_lit = material == BuildingLit;
+        const int main_avenue_offset = preset_ == 2 && material == Avenue
+          ? wrappedDistance(wy, 64) : 99;
+        const bool needs_elevation = building || material == Spire ||
+          (preset_ == 1 && (material == Sand || material == Stone || material == WetBank));
+        if (!needs_elevation) {
+          int body = base + light;
+          if (material == River) body += river_ripple;
+          int edge = body;
+          if (material == Avenue && main_avenue_offset == 3) edge += 12;
+          else if (material == Avenue && main_avenue_offset == 0 && (wx & 7) < 4) edge += 7;
+          if (fog_mix) {
+            body += (fog_target - body) * fog_mix / 256;
+            edge += (fog_target - edge) * fog_mix / 256;
+          }
+          body = std::max(1, std::min(255, body));
+          edge = std::max(1, std::min(255, edge + 14));
+          int y = ceiling - 1;
+          uint8_t* destination = image_ + y * kWidth + x;
+          for (; y >= top; --y) {
+            *destination = uint8_t(y == top ? edge : body);
+            if (y > top) destination -= kWidth;
+          }
+          ceiling = top;
+          continue;
+        }
+        int y = ceiling - 1;
+        uint8_t* destination = image_ + y * kWidth + x;
+        detail::SignedQuotientStepper elevation(y - horizon, unsigned(z), 40);
+        for (; y >= top; --y) {
+          const int row_elevation = elevation.atEye(eye);
+          int color = base + light;
+          if ((material == Sand || material == Stone || material == WetBank) && preset_ == 1) {
+            if (((row_elevation + wx * 3 + wy) & 15) < 2) color -= 20;
+            if ((row_elevation & 31) < 2) color += 10;
+            if (material == WetBank) color -= 7;
+          } else if (building) {
+            const int window_row = (row_elevation + int((wx * 7 + wy * 3) & 3)) & 7;
+            if (window_row < 2 && window_col < 5 && row_elevation < h - 9 &&
+                windows_lit)
+              color = 219 + int((wx + wy) & 7);
+          } else if (material == Spire && ((row_elevation + wx + wy) & 7) < 2) color += 22;
+          if (fog_mix) color += (fog_target - color) * fog_mix / 256;
+          if (y == top) color += 14;
+          *destination = uint8_t(std::max(1, std::min(255, color)));
+          if (y > top) destination -= kWidth;
+          elevation.descend();
+        }
+        ceiling = top;
+      }
+    }
+  }
+
+  void project(float altitude, ComputeExecutor* compute = nullptr) {
+    std::fill(image_, image_ + kWidth * kHeight, uint8_t(0));
+    if (!compute) {
+      projectColumns(altitude, 0, kWidth, false);
+      return;
+    }
+    struct ProjectionJob { Worlds* world; float altitude; } job{this, altitude};
+    // Each worker owns disjoint x columns and writes only those image pixels.
+    // forRows is a synchronous barrier, so camera/maps remain immutable until
+    // the complete projection is ready for display.
+    compute->forRows(kWidth, [](void* context, unsigned begin, unsigned end) {
+      auto& work = *static_cast<ProjectionJob*>(context);
+      work.world->projectColumns(work.altitude, begin, end, true);
+    }, &job);
+  }
+
+  bool blocksCamera(int x, int y, int eye) const {
+    const int wx = (x >> 8) & 127, wy = (y >> 8) & 127;
+    const unsigned index = unsigned(wy * 128 + wx);
+    const unsigned material = loadMaterial(index);
+    const int height = height_[index];
+    if (preset_ == 2) {
+      const auto solid = [](unsigned value) {
+        return value == Building || value == BuildingLit || value == Spire || value == Stone || value == Verdant;
+      };
+      if (solid(material) && height >= eye - 8) return true;
+      if (material == Avenue || material == Sand) {
+        // Keep two cells from high lot walls. One cell still rendered as a
+        // giant near-field slab, while the avenues have enough width for a
+        // protected center lane.
+        for (int dy = -2; dy <= 2; ++dy) for (int dx = -2; dx <= 2; ++dx) {
+          if (!dx && !dy) continue;
+          const int nx = (wx + dx) & 127, ny = (wy + dy) & 127;
+          const unsigned ni = unsigned(ny * 128 + nx);
+          if (solid(loadMaterial(ni)) && height_[ni] >= eye - 8) return true;
+        }
+      }
+      return false;
+    }
+    if (material == Air || (preset_ == 1 && (material == River || material == WetBank))) return false;
+    return height >= eye - 8;
+  }
+
+  void turnToward(uint32_t target_angle) {
+    int delta = int((target_angle - angle_) & 65535u);
+    if (delta > 32767) delta -= 65536;
+    const int turn = std::max(-512, std::min(512, delta));
+    angle_ += uint32_t(turn);
+  }
+
+  void updateRift(float altitude, float steering) {
+    // X is forward speed here. The river center is interpolated in Q8, so the
+    // camera follows bends and the map seam without stepping between lanes.
+    const unsigned speed = 16u + unsigned(steering * 16.0f + 0.5f);
+    const int next_x = (camera_x_ + int(speed)) & 32767;
+    const int next_y = riftCenterQ8(route_phase_, next_x);
+    const int eye = cameraEye(altitude);
+    if (!blocksCamera(next_x, next_y, eye)) {
+      camera_x_ = next_x;
+      camera_y_ = next_y;
+      turnToward(riftTangent(route_phase_, camera_x_));
+    }
+  }
+
+  void updateCloudsea(float altitude, float steering) {
+    const int requested_eye = camera_datum_ + 10 + int(altitude * 56.0f + 0.5f);
+    if (camera_eye_ < requested_eye) {
+      // Move altitude gradually. This avoids an abrupt viewpoint jump when an
+      // external control changes Y while the camera is beside an island.
+      camera_eye_ = std::min(requested_eye, camera_eye_ + 2);
+    } else if (camera_eye_ > requested_eye) {
+      const int lower_eye = std::max(requested_eye, camera_eye_ - 2);
+      // Do not lower the eye into terrain. The camera keeps its current safe
+      // height while it steers back into open air, then descends smoothly.
+      if (!blocksCamera(camera_x_, camera_y_, lower_eye)) camera_eye_ = lower_eye;
+    }
+
+    angle_ += uint32_t(int((steering - 0.5f) * 420.0f) + 11);
+    const int dx = sine(angle_ + 16384u) / 1000;
+    const int dy = sine(angle_) / 1000;
+    const int next_x = (camera_x_ + dx) & 32767;
+    const int next_y = (camera_y_ + dy) & 32767;
+    const int eye = cameraEye(altitude);
+    if (!blocksCamera(next_x, next_y, eye)) {
+      camera_x_ = next_x;
+      camera_y_ = next_y;
+      return;
+    }
+
+    // Preserve the original axis-slide preference when one axis is clear.
+    const bool x_clear = !blocksCamera(next_x, camera_y_, eye);
+    const bool y_clear = !blocksCamera(camera_x_, next_y, eye);
+    if (x_clear && (!y_clear || std::abs(dx) >= std::abs(dy))) {
+      camera_x_ = next_x;
+      turnToward(dx >= 0 ? 0u : 32768u);
+      return;
+    }
+    if (y_clear) {
+      camera_y_ = next_y;
+      turnToward(dy >= 0 ? 16384u : 49152u);
+      return;
+    }
+
+    // Both component probes are blocked. Try one normal-sized step in the
+    // eight compass directions, starting nearest the current heading. Every
+    // recovery displacement is at most 32 Q8 units, so this cannot teleport.
+    static constexpr int8_t dx8[8] = {32, 23, 0, -23, -32, -23, 0, 23};
+    static constexpr int8_t dy8[8] = {0, 23, 32, 23, 0, -23, -32, -23};
+    const unsigned first = ((angle_ + 4096u) >> 13) & 7u;
+    for (unsigned n = 0; n < 8; ++n) {
+      const unsigned direction = (first + n) & 7u;
+      const int candidate_x = (camera_x_ + dx8[direction]) & 32767;
+      const int candidate_y = (camera_y_ + dy8[direction]) & 32767;
+      if (blocksCamera(candidate_x, candidate_y, eye)) continue;
+      camera_x_ = candidate_x;
+      camera_y_ = candidate_y;
+      turnToward(direction * 8192u);
+      return;
+    }
+    // A safe current point always has a same-cell escape direction. If a map
+    // invariant is violated and all probes fail, stay in place and scan the
+    // next heading sector on the following update.
+    turnToward((first + 1u) * 8192u);
+  }
+
+ public:
+  const SceneInfo& info() const override { return kInfo[WorldsIndex]; }
+  bool supportsParallelUpdate() const override { return true; }
+
+  bool init(Arena& arena, uint32_t seed, unsigned preset) override {
+    height_ = arena.array<uint8_t>(16384);
+    material_ = arena.array<uint8_t>(8192);
+    image_ = arena.array<uint8_t>(kWidth * kHeight);
+    if (!height_ || !material_ || !image_) return false;
+    preset_ = preset % 3; angle_ = 0; frame_ = 0; horizon_override_ = -1;
+    if (preset_ == 0) {
+      camera_datum_ = 92; horizon_base_ = 52; angle_ = 3650;
+      camera_eye_ = camera_datum_ + 10 + int(0.5f * 56.0f + 0.5f);
+      buildCloudsea(seed); camera_x_ = 28 * 256; camera_y_ = 32 * 256;
+      const unsigned start = unsigned(((camera_y_ >> 8) & 127) * 128 + ((camera_x_ >> 8) & 127));
+      if (blocksCamera(camera_x_, camera_y_, camera_eye_))
+        camera_eye_ = std::max(camera_eye_, int(height_[start]) + 9);
+    } else if (preset_ == 1) {
+      camera_datum_ = 46; horizon_base_ = 56;
+      route_phase_ = seed;
+      buildRift(seed); camera_x_ = 9 * 256; camera_y_ = riftCenterQ8(seed, camera_x_);
+      angle_ = riftTangent(seed, camera_x_);
+    } else {
+      camera_datum_ = 58; horizon_base_ = 58;
+      buildCity(seed);
+      // Circle the civic core on the new inner boulevard, looking along the
+      // tangent so that camera motion and perspective remain in agreement.
+      route_phase_ = 0;
+      angle_ = 16384u;
+      camera_x_ = (64 + 29) * 256;
+      camera_y_ = 64 * 256;
+    }
+    project(0.5f); return true;
+  }
+
+  void setHorizonRow(int16_t row, const Parameters& parameters) override {
+    horizon_override_ = row;
+    project(unit(parameters.y));
+  }
+
+  void update(const FrameContext& f) override {
+    horizon_override_ = f.horizon_row;
+    const float altitude = unit(f.params.y);
+    if (preset_ == 2) {
+      // X controls orbit pace (16..32 phase units per frame, never zero).
+      // Phase, camera position and tangent yaw advance together. The widened
+      // ring and collision test keep the route away from tower lots and the
+      // central spire without waypoint state or extra scene memory.
+      const unsigned route_step = 16u + unsigned(unit(f.params.x) * 16.0f + 0.5f);
+      const uint32_t next_phase = route_phase_ + route_step;
+      constexpr int orbit_radius = 29 * 256;
+      const int next_x = (64 * 256 + sine(next_phase + 16384u) * orbit_radius / 32768) & 32767;
+      const int next_y = (64 * 256 + sine(next_phase) * orbit_radius / 32768) & 32767;
+      if (!blocksCamera(next_x, next_y, cameraEye(altitude))) {
+        route_phase_ = next_phase;
+        camera_x_ = next_x;
+        camera_y_ = next_y;
+        angle_ = route_phase_ + 16384u;
+      }
+    } else if (preset_ == 1) {
+      updateRift(altitude, unit(f.params.x));
+    } else {
+      updateCloudsea(altitude, unit(f.params.x));
+    }
+    ++frame_; project(altitude, f.compute);
+  }
+
+  void renderSpan(int x, int y, int count, uint16_t* dst, const RenderContext& r) const override {
+    const int sun_x = preset_ == 2 ? 73 + sine(angle_ / 3u) / 2200 : 225 + sine(angle_ / 2u) / 1650;
+    const int sun_y = preset_ == 2 ? 25 + sine(angle_) / 5200 : 34 + sine(angle_) / 4200;
+    for (int k = 0; k < count; ++k) {
+      const int px = x + k;
+      const unsigned ground = image_[y * kWidth + px];
+      if (ground) { dst[k] = r.palette[ground]; continue; }
+      unsigned sky_index = preset_ == 2 ? unsigned(5 + std::min(y, 100) / 4) : unsigned(9 + std::min(y, 120) / 3);
+      int cloud_amount = 0;
+      if (preset_ == 0 && y > 45 && y < 154) {
+        // An anisotropic, two-scale field reads as broad cloud strata rather
+        // than isolated blobs. It is evaluated only where terrain left sky
+        // visible, so island silhouettes remain a natural foreground mask.
+        const int warp = sine(uint32_t(px * 12 - y * 520) + frame_ * 13u);
+        const uint32_t carrier_phase = uint32_t(px * 36 + y * 300) + frame_ * 19u + uint32_t(warp / 4);
+        cloud_amount = sine(carrier_phase) + warp / 2;
+      }
+      uint16_t color = r.palette[sky_index];
+      if (preset_ == 0 && y > 45 && y < 154 && cloud_amount > -20000) {
+        const int edge = std::min(y - 45, 154 - y);
+        const unsigned fade = unsigned(std::min(256, edge * 8));
+        const int density = std::max(0, std::min(38000, cloud_amount + 20000));
+        const unsigned strength = unsigned(density * 140 / 38000) * fade / 256u;
+        color = mix565(color, r.palette[96], strength);
+      }
+      if (preset_ == 2 && y < 58 && (mix(uint32_t(px * 271 + y * 353)) & 4095u) == 7u)
+        color = mix565(color, r.palette[134], 96);
+      const int dx = px - sun_x, dy = y - sun_y, d2 = dx * dx + dy * dy;
+      const int radius = preset_ == 2 ? 19 : 31;
+      if (d2 < radius * radius) color = mix565(color, r.palette[preset_ == 2 ? 207 : 202],
+        unsigned(radius * radius - d2) * 156u / unsigned(radius * radius));
+      if (d2 < 104) color = r.palette[preset_ == 2 ? 236 : 246];
+      if (preset_ == 0) {
+        const int mx = (px + 94) % 320 - 160, my = y - 24;
+        if (mx * mx + my * my < 16) color = r.palette[188];
+      }
+      dst[k] = color;
+    }
+  }
+
+  uint64_t stateHash() const override {
+    uint64_t h = hashBytes(height_, 16384);
+    h = hashBytes(material_, 8192, h);
+    h = hashBytes(image_, kWidth * kHeight, h);
+    h = hashWord(h, angle_); h = hashWord(h, uint32_t(camera_x_));
+    h = hashWord(h, uint32_t(camera_y_));
+    if (preset_ == 0) h = hashWord(h, uint32_t(camera_eye_));
+    h = hashWord(h, uint32_t(horizon_override_));
+    return hashWord(h, frame_);
+  }
+};
+}
+
+Scene* makeWorlds() { return new(std::nothrow) Worlds; }
+}} // namespace visions::population

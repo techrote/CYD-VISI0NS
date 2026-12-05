@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "evidence": "native-software-raster-oracle-for-physical-benchmark",
+  "source_commit": "e1150cc5a69726940270dec814eeae37997abc28",
+  "seed": 1464816204,
+  "steps": 126,
+  "hud": false,
+  "scope": "Exact software RGB565 render hash; not LCD GRAM readback",
+  "matches": [
+    {
+      "preset": 0,
+      "palette": 2,
+      "frame_hash": "19cc785a0fc25d39",
+      "state_hash": "7c84a016b5dbd5a5",
+      "exact_match": true
+    },
+    {
+      "preset": 1,
+      "palette": 1,
+      "frame_hash": "839bf268a829ab6a",
+      "state_hash": "b98af4fc60363813",
+      "exact_match": true
+    },
+    {
+      "preset": 2,
+      "palette": 0,
+      "frame_hash": "d2571e90868a7146",
+      "state_hash": "e551d4d5d3b8505a",
+      "exact_match": true
+    }
+  ]
+}

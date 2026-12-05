@@ -19,6 +19,7 @@ class PresentationDamage {
     unsigned palette=0;
     bool hud=false,paused=false,bounded=false;
     Parameters parameters{};
+    int16_t horizon_row=-1;
     display::Rect bounds{};
   } previous_,pending_;
   std::array<display::Rect,16> rectangles_{};

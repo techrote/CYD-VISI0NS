@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "mission": "VOXEL-WORLDS-001",
+  "candidate": "CITY-CAMERA-RING-002",
+  "date": "2026-12-04",
+  "status": "VERIFIED-AND-BOOTED",
+  "board": {
+    "model": "ESP32-2432S028R-ILI9341",
+    "chip": "ESP32-D0WD-V3",
+    "revision": "3.1",
+    "mac": "b8:bb:11:82:b2:24",
+    "port": "COM28",
+    "flash_bytes": 4194304,
+    "flash_manufacturer_id": "0xc8",
+    "flash_device_id": "0x4016"
+  },
+  "application": {
+    "source_commit": "8230fe14ee64f8f71447dedc64145faad7d25c5c",
+    "file": "firmware-o2.bin",
+    "bytes": 533440,
+    "sha256": "184d3d0df8cea22dd19cb9135c4e08f82d56868e78b4d87d8b7dcd0118ffaf38",
+    "offset": "0x10000",
+    "write_scope": "application only",
+    "write_time_hash": "PASS",
+    "separate_flash_readback": "PASS",
+    "readback_digest_match": true
+  },
+  "preserved_flash_state": {
+    "partition_table_recheck": "first 3072 packaged bytes matched",
+    "full_flash_backup_bytes": 4194304,
+    "full_flash_backup_sha256": "1ec000b60ddb973913c6aecca1edac895542b3fadd157ed3114b6696798f3c3f",
+    "backup_storage": "private local temp directory outside repository",
+    "bootloader_written": false,
+    "partition_table_written": false,
+    "efuses_written": false
+  },
+  "procedure_note": "The first guarded installer attempt encountered a wrong-boot-mode error after saving the complete backup. The board was manually returned to download mode; subsequent MAC, flash-ID, partition readback, application write and verify commands used no-reset transport. The verified application then booted after hard reset.",
+  "boot_status": {
+    "evidence": "physical-boot-status.raw.log",
+    "ready": true,
+    "build_identity": "VISIONS_BUILD:8230fe14ee64:clean",
+    "cpu_mhz": 240,
+    "lcd_spi_hz": 40000000,
+    "resolution": "320x240",
+    "arena_capacity_bytes": 101376,
+    "arena_used_bytes": 76800,
+    "heap_free_bytes": 134348,
+    "heap_min_bytes": 128868,
+    "largest_free_block_bytes": 86004,
+    "touch_ready": true
+  },
+  "physical_campaigns": [
+    {
+      "evidence": "physical-campaign-001/summary.json",
+      "windows": 6,
+      "samples_per_window": 96,
+      "status": "PASS"
+    },
+    {
+      "evidence": "physical-campaign-002/summary.json",
+      "windows": 6,
+      "samples_per_window": 96,
+      "status": "PASS"
+    }
+  ],
+  "owner_visual_review": "PASS; owner reports the ring-road motion looks spatially coherent",
+  "lcd_gram_readback": "NOT-RUN",
+  "other_specimens": "COM16 and COM27 untouched"
+}

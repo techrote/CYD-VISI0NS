@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "package_type": "resident-serial-ota-app-only",
+  "status": "HOLD_PHYSICAL_QUALIFICATION",
+  "source_commit": "1671aa12eabf3c48362a38bd02579a01575ad5e7",
+  "source_dirty": true,
+  "source_tree_sha256": "463d618337ee76dae45b0cf6e92d451705076c8563bbebf2bc2d3e7d6e73eb1d",
+  "target_mac": "b8:bb:11:82:b2:24",
+  "qualification_fault": false,
+  "installation": {
+    "state": "INSTALLED_RUNNING_VALID",
+    "evidence_file": "out/voxel-saltglass-001/postinstall-status.json",
+    "port": "COM28",
+    "target_mac": "b8:bb:11:82:b2:24",
+    "running_offset": 1638400,
+    "selected_offset": 1638400,
+    "image_state": 2,
+    "state_result": 0,
+    "qualification_reject": false,
+    "startup_self_test_event": "NOT_CAPTURED"
+  },
+  "physical_smoke": {
+    "state": "MEASURED_FAILS_TARGET",
+    "evidence_file": "experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-saltglass-smoke-001/summary.json",
+    "samples": 96,
+    "max_interval_limit_us": 35714,
+    "median_interval_us": 38032.5,
+    "p95_interval_us": 38099,
+    "max_interval_us": 38132,
+    "intervals_over_limit": 96
+  },
+  "full_matrix_state": "IN_PROGRESS",
+  "hardware": {
+    "board": "ESP32-2432S028R",
+    "chip": "ESP32",
+    "flash_bytes": 4194304,
+    "requires_psram": false
+  },
+  "ota_slot_bytes": 1572864,
+  "installation_images": [
+    {
+      "offset": 65536,
+      "file": "firmware/firmware.bin"
+    }
+  ],
+  "files": {
+    "firmware/firmware.bin": {
+      "bytes": 622736,
+      "sha256": "ffb3af56f7e594b4643d53b69488b45b03b1e3b43104cd4d36dca3abca7e9110"
+    }
+  }
+}

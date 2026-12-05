@@ -1,0 +1,115 @@
+{
+  "scope": "native-host-only; does not qualify Xtensa execution or LCD timing",
+  "scene": "stormglass",
+  "capture_size": "320x240 RGB565 source, written as native-size PPM",
+  "seed": "0x4f434541",
+  "parameters": {
+    "x": 0.53,
+    "y": 0.38,
+    "horizon_row": -1,
+    "compute_executor": "none"
+  },
+  "measured_frames_per_preset": 180,
+  "strict_12fps_complete_frame_deadline_us": 83333,
+  "presets": [
+    {
+      "preset": 0,
+      "name": "Ember Tidelands",
+      "palette_index": 2,
+      "palette": "Tidal",
+      "frames": 180,
+      "unique_pixel_hashes": 180,
+      "projection_samples": {
+        "min": 25600,
+        "p50": 25600,
+        "p95": 25600,
+        "max": 25600,
+        "hard_bound": 25600
+      },
+      "host_us": {
+        "update": {
+          "p50": 276,
+          "p95": 442,
+          "max": 572
+        },
+        "raster": {
+          "p50": 70,
+          "p95": 152,
+          "max": 192
+        },
+        "combined": {
+          "p50": 349,
+          "p95": 588,
+          "max": 643
+        }
+      },
+      "evidence_csv": "timing-p0.csv"
+    },
+    {
+      "preset": 1,
+      "name": "Glacial Passage",
+      "palette_index": 4,
+      "palette": "Mineral",
+      "frames": 180,
+      "unique_pixel_hashes": 180,
+      "projection_samples": {
+        "min": 25600,
+        "p50": 25600,
+        "p95": 25600,
+        "max": 25600,
+        "hard_bound": 25600
+      },
+      "host_us": {
+        "update": {
+          "p50": 273,
+          "p95": 395,
+          "max": 445
+        },
+        "raster": {
+          "p50": 70,
+          "p95": 150,
+          "max": 263
+        },
+        "combined": {
+          "p50": 344,
+          "p95": 549,
+          "max": 623
+        }
+      },
+      "evidence_csv": "timing-p1.csv"
+    },
+    {
+      "preset": 2,
+      "name": "Verdant Reach",
+      "palette_index": 7,
+      "palette": "Verdant",
+      "frames": 180,
+      "unique_pixel_hashes": 180,
+      "projection_samples": {
+        "min": 25600,
+        "p50": 25600,
+        "p95": 25600,
+        "max": 25600,
+        "hard_bound": 25600
+      },
+      "host_us": {
+        "update": {
+          "p50": 272,
+          "p95": 419,
+          "max": 459
+        },
+        "raster": {
+          "p50": 70,
+          "p95": 148,
+          "max": 163
+        },
+        "combined": {
+          "p50": 343,
+          "p95": 573,
+          "max": 607
+        }
+      },
+      "evidence_csv": "timing-p2.csv"
+    }
+  ]
+}

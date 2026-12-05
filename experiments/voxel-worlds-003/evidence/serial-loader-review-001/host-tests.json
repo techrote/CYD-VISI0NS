@@ -1,0 +1,53 @@
+{
+  "utc": "2026-12-04T16:14:28.428128+00:00",
+  "results": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "tests/tools/test_installation.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "experiments/voxel-worlds-003/serial-ota-prototype/test_protocol.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "experiments/voxel-worlds-003/serial-ota-prototype/test_uploader.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "experiments/voxel-worlds-003/serial-ota-prototype/test_partition_layout.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "tools/test_source_tree_fingerprint.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\out\\serial-ota-native\\serial_ota_receiver_tests.exe"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "evidence": "host-only; no serial hardware",
+  "log_sha256": "cfc5312128b529c708bea965b6b75abde3b6001fab717f1df972c5306a80fea7"
+}

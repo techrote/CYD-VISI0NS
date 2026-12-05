@@ -50,9 +50,14 @@ struct FrameContext {
   uint32_t time_ms = 0;
   float dt = 1.0f / 60.0f;
   Parameters params;
+  int16_t horizon_row = -1; // -1 keeps this scene's default framing.
   ComputeExecutor* compute=nullptr; // optional; most engines use their serial model unchanged.
 };
-struct RenderContext { const Palette& palette; Parameters params; };
+struct RenderContext {
+  const Palette& palette;
+  Parameters params;
+  int16_t horizon_row = -1; // Optional view override; scenes without horizons ignore it.
+};
 struct ContentBounds { int x=0; int y=0; int width=0; int height=0; };
 struct SceneInfo {
   const char* id;
@@ -71,6 +76,9 @@ class Scene {
   virtual const SceneInfo& info() const = 0;
   virtual bool init(Arena& arena, uint32_t seed, unsigned preset) = 0;
   virtual void update(const FrameContext& frame) = 0;
+  // A view-only control change. Camera scenes may rebuild their cached
+  // projection here without advancing simulation; other scenes ignore it.
+  virtual void setHorizonRow(int16_t, const Parameters&) {}
   // x/count are bounded to [0,320], y to [0,240). Must be pure and thread-safe.
   // dst is host-endian RGB565. Output ownership belongs to the pipeline.
   virtual void renderSpan(int x, int y, int count, uint16_t* dst, const RenderContext& render) const = 0;

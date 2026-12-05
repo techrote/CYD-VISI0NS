@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "mission": "VOXEL-WORLDS-001",
+  "evidence_kind": "target-build",
+  "source_commit": "e1150cc5a69726940270dec814eeae37997abc28",
+  "source_tree_clean": true,
+  "platformio_environment": "cyd",
+  "board": "classic ESP32 Dev Module / CYD, no PSRAM",
+  "cpu_hz": 240000000,
+  "lcd_spi_hz": 40000000,
+  "optimization": "O2",
+  "toolchain": "Espressif Xtensa GCC 8.4.0, ESP32 Arduino core 2.0.17",
+  "build_result": "SUCCESS",
+  "independent_rebuild": {
+    "evidence": "firmware-reproducibility.json",
+    "pass": true,
+    "exact_file_matches": 5
+  },
+  "static_memory_report": {
+    "ram_used_bytes": 40732,
+    "ram_total_bytes": 327680,
+    "ram_percent": 12.4,
+    "flash_used_bytes": 530037,
+    "flash_total_bytes": 3145728,
+    "flash_percent": 16.8
+  },
+  "application_image": {
+    "path": "firmware-o2.bin",
+    "sha256": "0c537061ec17cec1b097e3dad4ec02117a540c6e926099658ed95096cd888f86",
+    "size_bytes": 530400,
+    "flash_offset": "0x10000",
+    "flash_scope": "application image only; retain the existing bootloader and partition table"
+  },
+  "voxel_worlds_arena": {
+    "requested_bytes": 101376,
+    "scene_limit_bytes": 147456,
+    "logical_headroom_bytes": 46080,
+    "allocation_shape": "one contiguous internal SRAM block",
+    "previous_candidate_failure": {
+      "requested_bytes": 125952,
+      "largest_free_block_bytes": 110580,
+      "free_heap_bytes": 236700,
+      "failed_candidate": "firmware-o2-precompact-allocation-failure.bin"
+    },
+    "comparison_largest_block_headroom_bytes": 9204,
+    "physical_retest": "PASS-COMPACT-CANDIDATE-001-BOOT-AND-THREE-WORLD-96-FRAME-BASELINES"
+  },
+  "previous_physical_attempt": {
+    "status": "FAILED-SRAM-ALLOCATION",
+    "board": "ESP32-2432S028R mission CYD",
+    "mac": "b8:bb:11:82:b2:24",
+    "source": "d2b68f27104161ac413e8c62236d16e61e31e669",
+    "runtime": {
+      "ready": false,
+      "failure": "Internal SRAM allocation failed",
+      "heap_free_bytes": 236700,
+      "heap_min_bytes": 231220,
+      "largest_free_block_bytes": 110580,
+      "requested_arena_bytes": 125952,
+      "strip_heap_bytes": [10240, 10240],
+      "touch_ready": true
+    },
+    "observation": "The app-only image was installed after MAC and partition-table checks. Display DMA strips were allocated, but the one-block world Arena exceeded the reported largest free block. COM16 and COM27 remained untouched."
+  },
+  "compact_candidate": {
+    "requested_bytes": 101376,
+    "saving_bytes": 24576,
+    "host_frames_match_previous": true,
+    "physical_install_status": "INSTALLED-AND-STARTUP-VERIFIED; BASELINE-RUN-COMPLETE; FPS-TARGET-NOT-MET"
+  },
+  "physical_qualification": {
+    "status": "COMPACT-CANDIDATE-001-PASS-STARTUP-AND-BASELINE; CAMERA-CANDIDATE-002-INSTALLED-BOOTED-TWO-COHORTS-PASS-OWNER-VISUAL-PASS",
+    "expected_mac": "b8:bb:11:82:b2:24",
+    "com_port": "COM28",
+    "write_scope": "application only at 0x10000; preserve bootloader and partitions",
+    "candidate_001_runtime": {
+      "ready": true,
+      "arena_capacity_bytes": 101376,
+      "arena_used_bytes": 76800,
+      "heap_free_bytes": 134348,
+      "heap_min_bytes": 128868,
+      "largest_free_block_bytes": 86004,
+      "display_strip_bytes": [10240, 10240],
+      "touch_ready": true,
+      "telemetry_drops": 0
+    },
+    "candidate_001_benchmark": {
+      "samples_per_world": 96,
+      "warmup_frames": 30,
+      "fps_cap": 0,
+      "cpu_mhz": 240,
+      "lcd_spi_hz": 40000000,
+      "results": [
+        {"world": "Cloudsea Archipelago", "median_fps": 17.24, "p95_interval_us": 58050},
+        {"world": "The Amber Rift", "median_fps": 14.71, "p95_interval_us": 68099},
+        {"world": "Lumenopolis", "median_fps": 18.18, "p95_interval_us": 55342}
+      ],
+      "evidence_directory": "physical-compact-001/"
+    }
+  },
+  "camera_route_candidate_002": {
+    "source_commit": "8230fe14ee64f8f71447dedc64145faad7d25c5c",
+    "application_sha256": "184d3d0df8cea22dd19cb9135c4e08f82d56868e78b4d87d8b7dcd0118ffaf38",
+    "application_bytes": 533440,
+    "flash_offset": "0x10000",
+    "write_scope": "application only; existing bootloader and partition table retained",
+    "physical_status": "INSTALLED-BOOTED-TWO-REPEATED-COHORTS-PASS-OWNER-REVIEWED-COHERENT",
+    "physical_evidence": "camera-route-002/physical-installation.json",
+    "median_fps_serial_compute": {
+      "cloudsea": [17.20, 19.61],
+      "amber_rift": [14.93, 18.87],
+      "lumenopolis": [17.89, 21.00]
+    },
+    "physical_campaigns": [
+      "camera-route-002/physical-campaign-001/summary.json",
+      "camera-route-002/physical-campaign-002/summary.json"
+    ],
+    "minimum_free_heap_bytes": 129760,
+    "minimum_largest_block_bytes": 86004,
+    "serial_dual_core_output": "EXACT-FRAME-AND-STATE-MATCH-ALL-WORLDS",
+    "telemetry_drops": 0,
+    "owner_visual_review": "PASS-LUMENOPOLIS-LOOKS-SPATIALLY-COHERENT",
+    "lcd_gram_readback": "NOT-RUN"
+  },
+  "private_full_flash_backup": {
+    "sha256": "598a978bbdbb1abfcd12513976613d7ec59560d9ac256f8f6677858c62d921ee",
+    "location": "kept outside repository; not included in this evidence package"
+  }
+}

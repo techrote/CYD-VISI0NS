@@ -1,0 +1,6002 @@
+{
+  "schema": 1,
+  "expected_mac": "b8:bb:11:82:b2:24",
+  "expected_source_tree_sha256": "9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+  "samples_per_bench": 96,
+  "benchmarks": [
+    {
+      "scene": "voxelworld",
+      "preset": 0,
+      "palette": 2,
+      "mode": "serial",
+      "parallel": 0,
+      "compute": 0,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 24,
+        "source": "1671aa12eabf",
+        "scene": "voxelworld",
+        "preset": 0,
+        "model": "default",
+        "palette": 2,
+        "seed": 1464816204,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": false,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 24,
+        "samples": 96,
+        "state_hash": "223e123c79bcb037",
+        "frame_hash": "19cc785a0fc25d39",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          40580,
+          3,
+          40580,
+          39599
+        ],
+        "cpu_end": [
+          46244,
+          3,
+          46245,
+          45103
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 18735.5,
+          "p95": 19087,
+          "max": 19108
+        },
+        "raster_us": {
+          "median": 25089.0,
+          "p95": 25434,
+          "max": 25535
+        },
+        "compose_us": {
+          "median": 74.0,
+          "p95": 80,
+          "max": 89
+        },
+        "submit_us": {
+          "median": 3191.0,
+          "p95": 3206,
+          "max": 3216
+        },
+        "wait_us": {
+          "median": 9603.5,
+          "p95": 10024,
+          "max": 10086
+        },
+        "present_us": {
+          "median": 38914.0,
+          "p95": 39093,
+          "max": 39152
+        },
+        "interval_us": {
+          "median": 59003.0,
+          "p95": 59086,
+          "max": 59139
+        },
+        "main_render_us": {
+          "median": 25011.0,
+          "p95": 25357,
+          "max": 25462
+        },
+        "worker_render_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "join_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "service_gap_us": {
+          "median": 2604.0,
+          "p95": 2611,
+          "max": 2614
+        },
+        "heap_free": {
+          "median": 132768.0,
+          "p95": 132768,
+          "max": 132768
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 16.948,
+      "state_hash": "223e123c79bcb037",
+      "frame_hash": "19cc785a0fc25d39",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 24,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "voxelworld",
+        "preset": 0,
+        "model": "default",
+        "palette": 2,
+        "seed": 1464816204,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 101376,
+        "strip_bytes": 20480,
+        "heap_free": 132768,
+        "heap_min": 127220,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4140,
+        "worker_stack_hwm_bytes": 0,
+        "parallel": false,
+        "compute": false,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 333,
+        "clamped_simulation_us": 382929,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 129056,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          50094,
+          3,
+          50095,
+          45139
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 24,
+        "scene": "voxelworld",
+        "scene_object_heap_bytes": 52,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 0,
+      "palette": 2,
+      "mode": "parallel_rows",
+      "parallel": 1,
+      "compute": 0,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 30,
+        "source": "1671aa12eabf",
+        "scene": "voxelworld",
+        "preset": 0,
+        "model": "default",
+        "palette": 2,
+        "seed": 1464816204,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": true,
+        "compute": false,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 30,
+        "samples": 96,
+        "state_hash": "223e123c79bcb037",
+        "frame_hash": "19cc785a0fc25d39",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          56298,
+          580,
+          56298,
+          51207
+        ],
+        "cpu_end": [
+          61580,
+          1882,
+          61581,
+          56290
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 18743.5,
+          "p95": 19095,
+          "max": 19116
+        },
+        "raster_us": {
+          "median": 13746.0,
+          "p95": 13952,
+          "max": 13990
+        },
+        "compose_us": {
+          "median": 74.0,
+          "p95": 85,
+          "max": 88
+        },
+        "submit_us": {
+          "median": 3175.0,
+          "p95": 3185,
+          "max": 3187
+        },
+        "wait_us": {
+          "median": 17057.5,
+          "p95": 17363,
+          "max": 17412
+        },
+        "present_us": {
+          "median": 34937.0,
+          "p95": 34955,
+          "max": 34963
+        },
+        "interval_us": {
+          "median": 55004.0,
+          "p95": 55041,
+          "max": 55995
+        },
+        "main_render_us": {
+          "median": 12648.0,
+          "p95": 12817,
+          "max": 12875
+        },
+        "worker_render_us": {
+          "median": 12474.0,
+          "p95": 12661,
+          "max": 12691
+        },
+        "join_us": {
+          "median": 934.0,
+          "p95": 988,
+          "max": 997
+        },
+        "service_gap_us": {
+          "median": 1387.0,
+          "p95": 1392,
+          "max": 1392
+        },
+        "heap_free": {
+          "median": 128196.0,
+          "p95": 128196,
+          "max": 128196
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 18.18,
+      "state_hash": "223e123c79bcb037",
+      "frame_hash": "19cc785a0fc25d39",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 30,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "voxelworld",
+        "preset": 0,
+        "model": "default",
+        "palette": 2,
+        "seed": 1464816204,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 101376,
+        "strip_bytes": 20480,
+        "heap_free": 128196,
+        "heap_min": 122648,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4124,
+        "worker_stack_hwm_bytes": 3516,
+        "parallel": true,
+        "compute": false,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 396,
+        "clamped_simulation_us": 826926,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 129058,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          65487,
+          1882,
+          65488,
+          56326
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 30,
+        "scene": "voxelworld",
+        "scene_object_heap_bytes": 52,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 0,
+      "palette": 2,
+      "mode": "compute_worker",
+      "parallel": 0,
+      "compute": 1,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 36,
+        "source": "1671aa12eabf",
+        "scene": "voxelworld",
+        "preset": 0,
+        "model": "default",
+        "palette": 2,
+        "seed": 1464816204,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": true,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 36,
+        "samples": 96,
+        "state_hash": "223e123c79bcb037",
+        "frame_hash": "19cc785a0fc25d39",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          71470,
+          2834,
+          71470,
+          62147
+        ],
+        "cpu_end": [
+          76273,
+          3794,
+          76274,
+          66813
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 10014.0,
+          "p95": 10191,
+          "max": 10215
+        },
+        "raster_us": {
+          "median": 25087.5,
+          "p95": 25435,
+          "max": 25528
+        },
+        "compose_us": {
+          "median": 74.0,
+          "p95": 83,
+          "max": 89
+        },
+        "submit_us": {
+          "median": 3221.5,
+          "p95": 3237,
+          "max": 3238
+        },
+        "wait_us": {
+          "median": 9579.5,
+          "p95": 10013,
+          "max": 10068
+        },
+        "present_us": {
+          "median": 38926.0,
+          "p95": 39105,
+          "max": 39149
+        },
+        "interval_us": {
+          "median": 50005.0,
+          "p95": 50144,
+          "max": 50933
+        },
+        "main_render_us": {
+          "median": 25006.5,
+          "p95": 25356,
+          "max": 25453
+        },
+        "worker_render_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "join_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "service_gap_us": {
+          "median": 2600.0,
+          "p95": 2606,
+          "max": 2607
+        },
+        "heap_free": {
+          "median": 128196.0,
+          "p95": 128196,
+          "max": 128196
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 19.998,
+      "state_hash": "223e123c79bcb037",
+      "frame_hash": "19cc785a0fc25d39",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 36,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "voxelworld",
+        "preset": 0,
+        "model": "default",
+        "palette": 2,
+        "seed": 1464816204,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 101376,
+        "strip_bytes": 20480,
+        "heap_free": 128196,
+        "heap_min": 122648,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4124,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": false,
+        "compute": true,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 456,
+        "clamped_simulation_us": 1175059,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 129049,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          80120,
+          3794,
+          80121,
+          66849
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 36,
+        "scene": "voxelworld",
+        "scene_object_heap_bytes": 52,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 1,
+      "palette": 1,
+      "mode": "serial",
+      "parallel": 0,
+      "compute": 0,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 42,
+        "source": "1671aa12eabf",
+        "scene": "voxelworld",
+        "preset": 1,
+        "model": "default",
+        "palette": 1,
+        "seed": 1464816204,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": false,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 42,
+        "samples": 96,
+        "state_hash": "ec5ec3e57bcde21f",
+        "frame_hash": "9c3034a89a9cd653",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          86703,
+          5525,
+          86704,
+          73309
+        ],
+        "cpu_end": [
+          93537,
+          5525,
+          93538,
+          80010
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 35350.0,
+          "p95": 35658,
+          "max": 35679
+        },
+        "raster_us": {
+          "median": 8934.0,
+          "p95": 8953,
+          "max": 8955
+        },
+        "compose_us": {
+          "median": 73.0,
+          "p95": 80,
+          "max": 83
+        },
+        "submit_us": {
+          "median": 3190.0,
+          "p95": 3198,
+          "max": 3201
+        },
+        "wait_us": {
+          "median": 21416.0,
+          "p95": 21435,
+          "max": 21444
+        },
+        "present_us": {
+          "median": 34470.0,
+          "p95": 34482,
+          "max": 34501
+        },
+        "interval_us": {
+          "median": 71004.0,
+          "p95": 72022,
+          "max": 72172
+        },
+        "main_render_us": {
+          "median": 8863.0,
+          "p95": 8881,
+          "max": 8883
+        },
+        "worker_render_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "join_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "service_gap_us": {
+          "median": 1142.0,
+          "p95": 1150,
+          "max": 1150
+        },
+        "heap_free": {
+          "median": 128196.0,
+          "p95": 128196,
+          "max": 128196
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 14.084,
+      "state_hash": "ec5ec3e57bcde21f",
+      "frame_hash": "9c3034a89a9cd653",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 42,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "voxelworld",
+        "preset": 1,
+        "model": "default",
+        "palette": 1,
+        "seed": 1464816204,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 101376,
+        "strip_bytes": 20480,
+        "heap_free": 128196,
+        "heap_min": 122648,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4124,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": false,
+        "compute": false,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 507,
+        "clamped_simulation_us": 1730041,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 90924,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          97362,
+          5525,
+          97363,
+          80031
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 42,
+        "scene": "voxelworld",
+        "scene_object_heap_bytes": 52,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 1,
+      "palette": 1,
+      "mode": "parallel_rows",
+      "parallel": 1,
+      "compute": 0,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 48,
+        "source": "1671aa12eabf",
+        "scene": "voxelworld",
+        "preset": 1,
+        "model": "default",
+        "palette": 1,
+        "seed": 1464816204,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": true,
+        "compute": false,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 48,
+        "samples": 96,
+        "state_hash": "ec5ec3e57bcde21f",
+        "frame_hash": "9c3034a89a9cd653",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          105802,
+          5738,
+          105803,
+          88340
+        ],
+        "cpu_end": [
+          112618,
+          6215,
+          112618,
+          95000
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 35359.0,
+          "p95": 35667,
+          "max": 35687
+        },
+        "raster_us": {
+          "median": 5290.0,
+          "p95": 5314,
+          "max": 5326
+        },
+        "compose_us": {
+          "median": 75.0,
+          "p95": 81,
+          "max": 85
+        },
+        "submit_us": {
+          "median": 3178.0,
+          "p95": 3188,
+          "max": 3191
+        },
+        "wait_us": {
+          "median": 24893.5,
+          "p95": 24926,
+          "max": 24939
+        },
+        "present_us": {
+          "median": 34301.0,
+          "p95": 34312,
+          "max": 34316
+        },
+        "interval_us": {
+          "median": 71000.0,
+          "p95": 71051,
+          "max": 71186
+        },
+        "main_render_us": {
+          "median": 4477.0,
+          "p95": 4500,
+          "max": 4505
+        },
+        "worker_render_us": {
+          "median": 4418.5,
+          "p95": 4440,
+          "max": 4444
+        },
+        "join_us": {
+          "median": 650.0,
+          "p95": 690,
+          "max": 695
+        },
+        "service_gap_us": {
+          "median": 1143.0,
+          "p95": 1146,
+          "max": 1146
+        },
+        "heap_free": {
+          "median": 128196.0,
+          "p95": 128196,
+          "max": 128196
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 14.085,
+      "state_hash": "ec5ec3e57bcde21f",
+      "frame_hash": "9c3034a89a9cd653",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 48,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "voxelworld",
+        "preset": 1,
+        "model": "default",
+        "palette": 1,
+        "seed": 1464816204,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 101376,
+        "strip_bytes": 20480,
+        "heap_free": 128196,
+        "heap_min": 122648,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4124,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": true,
+        "compute": false,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 572,
+        "clamped_simulation_us": 3846137,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 90916,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          116484,
+          6215,
+          116485,
+          95021
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 48,
+        "scene": "voxelworld",
+        "scene_object_heap_bytes": 52,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 1,
+      "palette": 1,
+      "mode": "compute_worker",
+      "parallel": 0,
+      "compute": 1,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 54,
+        "source": "1671aa12eabf",
+        "scene": "voxelworld",
+        "preset": 1,
+        "model": "default",
+        "palette": 1,
+        "seed": 1464816204,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": true,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 54,
+        "samples": 96,
+        "state_hash": "ec5ec3e57bcde21f",
+        "frame_hash": "9c3034a89a9cd653",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          124088,
+          7436,
+          124088,
+          102491
+        ],
+        "cpu_end": [
+          129272,
+          9238,
+          129272,
+          107535
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 18256.5,
+          "p95": 18421,
+          "max": 18447
+        },
+        "raster_us": {
+          "median": 8913.0,
+          "p95": 8940,
+          "max": 8941
+        },
+        "compose_us": {
+          "median": 73.0,
+          "p95": 84,
+          "max": 84
+        },
+        "submit_us": {
+          "median": 3205.0,
+          "p95": 3217,
+          "max": 3220
+        },
+        "wait_us": {
+          "median": 21431.0,
+          "p95": 21448,
+          "max": 21450
+        },
+        "present_us": {
+          "median": 34472.0,
+          "p95": 34482,
+          "max": 34486
+        },
+        "interval_us": {
+          "median": 54000.0,
+          "p95": 54035,
+          "max": 54141
+        },
+        "main_render_us": {
+          "median": 8840.0,
+          "p95": 8868,
+          "max": 8870
+        },
+        "worker_render_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "join_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "service_gap_us": {
+          "median": 1149.0,
+          "p95": 1150,
+          "max": 1150
+        },
+        "heap_free": {
+          "median": 128196.0,
+          "p95": 128196,
+          "max": 128196
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 18.519,
+      "state_hash": "ec5ec3e57bcde21f",
+      "frame_hash": "9c3034a89a9cd653",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 54,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "voxelworld",
+        "preset": 1,
+        "model": "default",
+        "palette": 1,
+        "seed": 1464816204,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 101376,
+        "strip_bytes": 20480,
+        "heap_free": 128196,
+        "heap_min": 122648,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4124,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": false,
+        "compute": true,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 639,
+        "clamped_simulation_us": 5616193,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 90921,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          133097,
+          9238,
+          133098,
+          107557
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 54,
+        "scene": "voxelworld",
+        "scene_object_heap_bytes": 52,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 2,
+      "palette": 0,
+      "mode": "serial",
+      "parallel": 0,
+      "compute": 0,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 60,
+        "source": "1671aa12eabf",
+        "scene": "voxelworld",
+        "preset": 2,
+        "model": "default",
+        "palette": 0,
+        "seed": 1464816204,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": false,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 60,
+        "samples": 96,
+        "state_hash": "db199ad8d70f2f34",
+        "frame_hash": "2083e5102a6b95f7",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          138684,
+          10817,
+          138685,
+          113006
+        ],
+        "cpu_end": [
+          144142,
+          10817,
+          144142,
+          118287
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 20760.0,
+          "p95": 20984,
+          "max": 21202
+        },
+        "raster_us": {
+          "median": 9010.0,
+          "p95": 9052,
+          "max": 9094
+        },
+        "compose_us": {
+          "median": 73.0,
+          "p95": 77,
+          "max": 82
+        },
+        "submit_us": {
+          "median": 3227.0,
+          "p95": 3236,
+          "max": 3238
+        },
+        "wait_us": {
+          "median": 21339.5,
+          "p95": 21358,
+          "max": 21365
+        },
+        "present_us": {
+          "median": 34504.0,
+          "p95": 34515,
+          "max": 34522
+        },
+        "interval_us": {
+          "median": 56994.0,
+          "p95": 57165,
+          "max": 57212
+        },
+        "main_render_us": {
+          "median": 8922.0,
+          "p95": 8967,
+          "max": 9009
+        },
+        "worker_render_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "join_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "service_gap_us": {
+          "median": 1145.0,
+          "p95": 1146,
+          "max": 1154
+        },
+        "heap_free": {
+          "median": 128196.0,
+          "p95": 128196,
+          "max": 128196
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 17.546,
+      "state_hash": "db199ad8d70f2f34",
+      "frame_hash": "2083e5102a6b95f7",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 60,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "voxelworld",
+        "preset": 2,
+        "model": "default",
+        "palette": 0,
+        "seed": 1464816204,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 101376,
+        "strip_bytes": 20480,
+        "heap_free": 128196,
+        "heap_min": 122648,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4124,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": false,
+        "compute": false,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 678,
+        "clamped_simulation_us": 5763953,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 33808,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          147967,
+          10817,
+          147968,
+          118308
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 60,
+        "scene": "voxelworld",
+        "scene_object_heap_bytes": 52,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 2,
+      "palette": 0,
+      "mode": "parallel_rows",
+      "parallel": 1,
+      "compute": 0,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 66,
+        "source": "1671aa12eabf",
+        "scene": "voxelworld",
+        "preset": 2,
+        "model": "default",
+        "palette": 0,
+        "seed": 1464816204,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": true,
+        "compute": false,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 66,
+        "samples": 96,
+        "state_hash": "db199ad8d70f2f34",
+        "frame_hash": "2083e5102a6b95f7",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          154123,
+          11032,
+          154123,
+          124337
+        ],
+        "cpu_end": [
+          159556,
+          11486,
+          159556,
+          129612
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 20768.0,
+          "p95": 20992,
+          "max": 21211
+        },
+        "raster_us": {
+          "median": 5283.0,
+          "p95": 5330,
+          "max": 5355
+        },
+        "compose_us": {
+          "median": 75.0,
+          "p95": 83,
+          "max": 91
+        },
+        "submit_us": {
+          "median": 3203.0,
+          "p95": 3212,
+          "max": 3213
+        },
+        "wait_us": {
+          "median": 24897.5,
+          "p95": 24940,
+          "max": 24956
+        },
+        "present_us": {
+          "median": 34327.0,
+          "p95": 34341,
+          "max": 34357
+        },
+        "interval_us": {
+          "median": 56848.5,
+          "p95": 57117,
+          "max": 57224
+        },
+        "main_render_us": {
+          "median": 4517.0,
+          "p95": 4547,
+          "max": 4557
+        },
+        "worker_render_us": {
+          "median": 4420.0,
+          "p95": 4450,
+          "max": 4467
+        },
+        "join_us": {
+          "median": 599.0,
+          "p95": 666,
+          "max": 704
+        },
+        "service_gap_us": {
+          "median": 1142.0,
+          "p95": 1149,
+          "max": 1150
+        },
+        "heap_free": {
+          "median": 128196.0,
+          "p95": 128196,
+          "max": 128196
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 17.591,
+      "state_hash": "db199ad8d70f2f34",
+      "frame_hash": "2083e5102a6b95f7",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 66,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "voxelworld",
+        "preset": 2,
+        "model": "default",
+        "palette": 0,
+        "seed": 1464816204,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 101376,
+        "strip_bytes": 20480,
+        "heap_free": 128196,
+        "heap_min": 122648,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4124,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": true,
+        "compute": false,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 741,
+        "clamped_simulation_us": 6320874,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 33808,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          163422,
+          11486,
+          163423,
+          129633
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 66,
+        "scene": "voxelworld",
+        "scene_object_heap_bytes": 52,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "voxelworld",
+      "preset": 2,
+      "palette": 0,
+      "mode": "compute_worker",
+      "parallel": 0,
+      "compute": 1,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 72,
+        "source": "1671aa12eabf",
+        "scene": "voxelworld",
+        "preset": 2,
+        "model": "default",
+        "palette": 0,
+        "seed": 1464816204,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": true,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 72,
+        "samples": 96,
+        "state_hash": "db199ad8d70f2f34",
+        "frame_hash": "2083e5102a6b95f7",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          169226,
+          12339,
+          169226,
+          135304
+        ],
+        "cpu_end": [
+          173738,
+          13397,
+          173738,
+          139608
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 10992.5,
+          "p95": 11126,
+          "max": 11205
+        },
+        "raster_us": {
+          "median": 8998.5,
+          "p95": 9039,
+          "max": 9070
+        },
+        "compose_us": {
+          "median": 74.0,
+          "p95": 78,
+          "max": 87
+        },
+        "submit_us": {
+          "median": 3222.0,
+          "p95": 3231,
+          "max": 3232
+        },
+        "wait_us": {
+          "median": 21352.5,
+          "p95": 21370,
+          "max": 21379
+        },
+        "present_us": {
+          "median": 34491.0,
+          "p95": 34505,
+          "max": 34514
+        },
+        "interval_us": {
+          "median": 47005.5,
+          "p95": 47101,
+          "max": 47184
+        },
+        "main_render_us": {
+          "median": 8912.5,
+          "p95": 8951,
+          "max": 8982
+        },
+        "worker_render_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "join_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "service_gap_us": {
+          "median": 1145.0,
+          "p95": 1154,
+          "max": 1154
+        },
+        "heap_free": {
+          "median": 128196.0,
+          "p95": 128196,
+          "max": 128196
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 21.274,
+      "state_hash": "db199ad8d70f2f34",
+      "frame_hash": "2083e5102a6b95f7",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 72,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "voxelworld",
+        "preset": 2,
+        "model": "default",
+        "palette": 0,
+        "seed": 1464816204,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 101376,
+        "strip_bytes": 20480,
+        "heap_free": 128196,
+        "heap_min": 122648,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4124,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": false,
+        "compute": true,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 801,
+        "clamped_simulation_us": 6778999,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 33804,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          177563,
+          13397,
+          177564,
+          139629
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 72,
+        "scene": "voxelworld",
+        "scene_object_heap_bytes": 52,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "tidelock",
+      "preset": 0,
+      "palette": 2,
+      "mode": "serial",
+      "parallel": 0,
+      "compute": 0,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 78,
+        "source": "1671aa12eabf",
+        "scene": "tidelock",
+        "preset": 0,
+        "model": "default",
+        "palette": 2,
+        "seed": 1414087749,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": false,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 78,
+        "samples": 96,
+        "state_hash": "d8c244aadf139ec6",
+        "frame_hash": "21909a16ce126c93",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          184182,
+          15369,
+          184182,
+          146110
+        ],
+        "cpu_end": [
+          190619,
+          15369,
+          190619,
+          152369
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 30900.0,
+          "p95": 31686,
+          "max": 31793
+        },
+        "raster_us": {
+          "median": 9334.0,
+          "p95": 9457,
+          "max": 9474
+        },
+        "compose_us": {
+          "median": 77.0,
+          "p95": 86,
+          "max": 93
+        },
+        "submit_us": {
+          "median": 3134.5,
+          "p95": 3146,
+          "max": 3149
+        },
+        "wait_us": {
+          "median": 20990.0,
+          "p95": 21114,
+          "max": 21135
+        },
+        "present_us": {
+          "median": 34519.5,
+          "p95": 34537,
+          "max": 34538
+        },
+        "interval_us": {
+          "median": 66990.0,
+          "p95": 68029,
+          "max": 68225
+        },
+        "main_render_us": {
+          "median": 9260.5,
+          "p95": 9381,
+          "max": 9392
+        },
+        "worker_render_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "join_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "service_gap_us": {
+          "median": 1141.5,
+          "p95": 1149,
+          "max": 1150
+        },
+        "heap_free": {
+          "median": 128208.0,
+          "p95": 128208,
+          "max": 128208
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 14.928,
+      "state_hash": "d8c244aadf139ec6",
+      "frame_hash": "21909a16ce126c93",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 78,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "tidelock",
+        "preset": 0,
+        "model": "default",
+        "palette": 2,
+        "seed": 1414087749,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 101376,
+        "strip_bytes": 20480,
+        "heap_free": 128208,
+        "heap_min": 122648,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4124,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": false,
+        "compute": false,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 864,
+        "clamped_simulation_us": 7109242,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 71130,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          194445,
+          15369,
+          194446,
+          152390
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 78,
+        "scene": "tidelock",
+        "scene_object_heap_bytes": 40,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "tidelock",
+      "preset": 0,
+      "palette": 2,
+      "mode": "parallel_rows",
+      "parallel": 1,
+      "compute": 0,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 84,
+        "source": "1671aa12eabf",
+        "scene": "tidelock",
+        "preset": 0,
+        "model": "default",
+        "palette": 2,
+        "seed": 1414087749,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": true,
+        "compute": false,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 84,
+        "samples": 96,
+        "state_hash": "d8c244aadf139ec6",
+        "frame_hash": "21909a16ce126c93",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          202578,
+          15586,
+          202578,
+          160403
+        ],
+        "cpu_end": [
+          208978,
+          16003,
+          208978,
+          166653
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 30914.0,
+          "p95": 31698,
+          "max": 31805
+        },
+        "raster_us": {
+          "median": 5443.0,
+          "p95": 5522,
+          "max": 5550
+        },
+        "compose_us": {
+          "median": 78.0,
+          "p95": 87,
+          "max": 92
+        },
+        "submit_us": {
+          "median": 3119.0,
+          "p95": 3131,
+          "max": 3135
+        },
+        "wait_us": {
+          "median": 24683.0,
+          "p95": 24781,
+          "max": 24814
+        },
+        "present_us": {
+          "median": 34315.0,
+          "p95": 34333,
+          "max": 34345
+        },
+        "interval_us": {
+          "median": 66955.5,
+          "p95": 67363,
+          "max": 67969
+        },
+        "main_render_us": {
+          "median": 4728.5,
+          "p95": 4790,
+          "max": 4810
+        },
+        "worker_render_us": {
+          "median": 4559.5,
+          "p95": 4608,
+          "max": 4626
+        },
+        "join_us": {
+          "median": 540.0,
+          "p95": 627,
+          "max": 682
+        },
+        "service_gap_us": {
+          "median": 1138.0,
+          "p95": 1145,
+          "max": 1146
+        },
+        "heap_free": {
+          "median": 128196.0,
+          "p95": 128196,
+          "max": 128196
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 14.935,
+      "state_hash": "d8c244aadf139ec6",
+      "frame_hash": "21909a16ce126c93",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 84,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "tidelock",
+        "preset": 0,
+        "model": "default",
+        "palette": 2,
+        "seed": 1414087749,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 101376,
+        "strip_bytes": 20480,
+        "heap_free": 128196,
+        "heap_min": 122648,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4124,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": true,
+        "compute": false,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 932,
+        "clamped_simulation_us": 9000299,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 71126,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          212845,
+          16003,
+          212846,
+          166674
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 84,
+        "scene": "tidelock",
+        "scene_object_heap_bytes": 52,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "tidelock",
+      "preset": 0,
+      "palette": 2,
+      "mode": "compute_worker",
+      "parallel": 0,
+      "compute": 1,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 90,
+        "source": "1671aa12eabf",
+        "scene": "tidelock",
+        "preset": 0,
+        "model": "default",
+        "palette": 2,
+        "seed": 1414087749,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": true,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 90,
+        "samples": 96,
+        "state_hash": "d8c244aadf139ec6",
+        "frame_hash": "21909a16ce126c93",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          220137,
+          17020,
+          220137,
+          173842
+        ],
+        "cpu_end": [
+          225110,
+          18548,
+          225111,
+          178631
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 15657.5,
+          "p95": 16047,
+          "max": 16116
+        },
+        "raster_us": {
+          "median": 9337.5,
+          "p95": 9428,
+          "max": 9442
+        },
+        "compose_us": {
+          "median": 77.0,
+          "p95": 81,
+          "max": 92
+        },
+        "submit_us": {
+          "median": 3115.0,
+          "p95": 3125,
+          "max": 3130
+        },
+        "wait_us": {
+          "median": 21003.0,
+          "p95": 21125,
+          "max": 21138
+        },
+        "present_us": {
+          "median": 34504.0,
+          "p95": 34520,
+          "max": 34522
+        },
+        "interval_us": {
+          "median": 51984.5,
+          "p95": 52052,
+          "max": 52164
+        },
+        "main_render_us": {
+          "median": 9265.5,
+          "p95": 9359,
+          "max": 9370
+        },
+        "worker_render_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "join_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "service_gap_us": {
+          "median": 1142.0,
+          "p95": 1150,
+          "max": 1150
+        },
+        "heap_free": {
+          "median": 128208.0,
+          "p95": 128208,
+          "max": 128208
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 19.237,
+      "state_hash": "d8c244aadf139ec6",
+      "frame_hash": "21909a16ce126c93",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 90,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "tidelock",
+        "preset": 0,
+        "model": "default",
+        "palette": 2,
+        "seed": 1414087749,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 101376,
+        "strip_bytes": 20480,
+        "heap_free": 128208,
+        "heap_min": 122648,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4124,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": false,
+        "compute": true,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 1000,
+        "clamped_simulation_us": 10574372,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 71125,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          228936,
+          18548,
+          228937,
+          178652
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 90,
+        "scene": "tidelock",
+        "scene_object_heap_bytes": 40,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "tidelock",
+      "preset": 1,
+      "palette": 1,
+      "mode": "serial",
+      "parallel": 0,
+      "compute": 0,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 96,
+        "source": "1671aa12eabf",
+        "scene": "tidelock",
+        "preset": 1,
+        "model": "default",
+        "palette": 1,
+        "seed": 1414087749,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": false,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 96,
+        "samples": 96,
+        "state_hash": "4fd1223d10952f22",
+        "frame_hash": "e5f750a135f0cc12",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          235251,
+          20435,
+          235252,
+          184838
+        ],
+        "cpu_end": [
+          241356,
+          20435,
+          241356,
+          190773
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 27330.0,
+          "p95": 28637,
+          "max": 28688
+        },
+        "raster_us": {
+          "median": 8977.0,
+          "p95": 9320,
+          "max": 9401
+        },
+        "compose_us": {
+          "median": 77.5,
+          "p95": 86,
+          "max": 94
+        },
+        "submit_us": {
+          "median": 3135.0,
+          "p95": 3147,
+          "max": 3149
+        },
+        "wait_us": {
+          "median": 21293.0,
+          "p95": 21355,
+          "max": 21363
+        },
+        "present_us": {
+          "median": 34467.0,
+          "p95": 34484,
+          "max": 34487
+        },
+        "interval_us": {
+          "median": 63133.0,
+          "p95": 64994,
+          "max": 65055
+        },
+        "main_render_us": {
+          "median": 8906.5,
+          "p95": 9244,
+          "max": 9329
+        },
+        "worker_render_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "join_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "service_gap_us": {
+          "median": 1141.0,
+          "p95": 1150,
+          "max": 1150
+        },
+        "heap_free": {
+          "median": 128196.0,
+          "p95": 128196,
+          "max": 128196
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 15.84,
+      "state_hash": "4fd1223d10952f22",
+      "frame_hash": "e5f750a135f0cc12",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 96,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "tidelock",
+        "preset": 1,
+        "model": "default",
+        "palette": 1,
+        "seed": 1414087749,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 101376,
+        "strip_bytes": 20480,
+        "heap_free": 128196,
+        "heap_min": 122648,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4124,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": false,
+        "compute": false,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 1060,
+        "clamped_simulation_us": 10829252,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 68405,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          245181,
+          20435,
+          245182,
+          190794
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 96,
+        "scene": "tidelock",
+        "scene_object_heap_bytes": 52,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "tidelock",
+      "preset": 1,
+      "palette": 1,
+      "mode": "parallel_rows",
+      "parallel": 1,
+      "compute": 0,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 102,
+        "source": "1671aa12eabf",
+        "scene": "tidelock",
+        "preset": 1,
+        "model": "default",
+        "palette": 1,
+        "seed": 1414087749,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": true,
+        "compute": false,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 102,
+        "samples": 96,
+        "state_hash": "4fd1223d10952f22",
+        "frame_hash": "e5f750a135f0cc12",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          252832,
+          20661,
+          252832,
+          198322
+        ],
+        "cpu_end": [
+          258916,
+          21111,
+          258916,
+          204242
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 27342.0,
+          "p95": 28649,
+          "max": 28700
+        },
+        "raster_us": {
+          "median": 5292.0,
+          "p95": 5434,
+          "max": 5478
+        },
+        "compose_us": {
+          "median": 77.0,
+          "p95": 86,
+          "max": 91
+        },
+        "submit_us": {
+          "median": 3118.0,
+          "p95": 3131,
+          "max": 3133
+        },
+        "wait_us": {
+          "median": 24814.5,
+          "p95": 24893,
+          "max": 24935
+        },
+        "present_us": {
+          "median": 34285.5,
+          "p95": 34305,
+          "max": 34321
+        },
+        "interval_us": {
+          "median": 63093.0,
+          "p95": 64085,
+          "max": 64167
+        },
+        "main_render_us": {
+          "median": 4556.0,
+          "p95": 4736,
+          "max": 4779
+        },
+        "worker_render_us": {
+          "median": 4394.5,
+          "p95": 4561,
+          "max": 4610
+        },
+        "join_us": {
+          "median": 550.5,
+          "p95": 633,
+          "max": 678
+        },
+        "service_gap_us": {
+          "median": 1138.0,
+          "p95": 1146,
+          "max": 1147
+        },
+        "heap_free": {
+          "median": 128208.0,
+          "p95": 128208,
+          "max": 128208
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 15.85,
+      "state_hash": "4fd1223d10952f22",
+      "frame_hash": "e5f750a135f0cc12",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 102,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "tidelock",
+        "preset": 1,
+        "model": "default",
+        "palette": 1,
+        "seed": 1414087749,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 101376,
+        "strip_bytes": 20480,
+        "heap_free": 128208,
+        "heap_min": 122648,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4092,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": true,
+        "compute": false,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 1127,
+        "clamped_simulation_us": 12379229,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 68408,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          262791,
+          21111,
+          262792,
+          204263
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 102,
+        "scene": "tidelock",
+        "scene_object_heap_bytes": 40,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "tidelock",
+      "preset": 1,
+      "palette": 1,
+      "mode": "compute_worker",
+      "parallel": 0,
+      "compute": 1,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 108,
+        "source": "1671aa12eabf",
+        "scene": "tidelock",
+        "preset": 1,
+        "model": "default",
+        "palette": 1,
+        "seed": 1414087749,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": true,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 108,
+        "samples": 96,
+        "state_hash": "4fd1223d10952f22",
+        "frame_hash": "e5f750a135f0cc12",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          269784,
+          22087,
+          269784,
+          211135
+        ],
+        "cpu_end": [
+          274582,
+          23464,
+          274582,
+          215773
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 13826.0,
+          "p95": 14468,
+          "max": 14498
+        },
+        "raster_us": {
+          "median": 8985.5,
+          "p95": 9345,
+          "max": 9422
+        },
+        "compose_us": {
+          "median": 78.0,
+          "p95": 86,
+          "max": 88
+        },
+        "submit_us": {
+          "median": 3115.5,
+          "p95": 3126,
+          "max": 3127
+        },
+        "wait_us": {
+          "median": 21306.0,
+          "p95": 21370,
+          "max": 21391
+        },
+        "present_us": {
+          "median": 34455.0,
+          "p95": 34467,
+          "max": 34478
+        },
+        "interval_us": {
+          "median": 50000.0,
+          "p95": 50085,
+          "max": 50153
+        },
+        "main_render_us": {
+          "median": 8912.5,
+          "p95": 9271,
+          "max": 9350
+        },
+        "worker_render_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "join_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "service_gap_us": {
+          "median": 1141.0,
+          "p95": 1148,
+          "max": 1150
+        },
+        "heap_free": {
+          "median": 128196.0,
+          "p95": 128196,
+          "max": 128196
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 20.0,
+      "state_hash": "4fd1223d10952f22",
+      "frame_hash": "e5f750a135f0cc12",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 108,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "tidelock",
+        "preset": 1,
+        "model": "default",
+        "palette": 1,
+        "seed": 1414087749,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 101376,
+        "strip_bytes": 20480,
+        "heap_free": 128196,
+        "heap_min": 122648,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4092,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": false,
+        "compute": true,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 1193,
+        "clamped_simulation_us": 13686437,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 68402,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          278415,
+          23464,
+          278416,
+          215794
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 108,
+        "scene": "tidelock",
+        "scene_object_heap_bytes": 52,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "tidelock",
+      "preset": 2,
+      "palette": 0,
+      "mode": "serial",
+      "parallel": 0,
+      "compute": 0,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 114,
+        "source": "1671aa12eabf",
+        "scene": "tidelock",
+        "preset": 2,
+        "model": "default",
+        "palette": 0,
+        "seed": 1414087749,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": false,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 114,
+        "samples": 96,
+        "state_hash": "99df3b309e02f324",
+        "frame_hash": "2968aaa78b570dec",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          285107,
+          25496,
+          285108,
+          222360
+        ],
+        "cpu_end": [
+          291610,
+          25496,
+          291610,
+          228708
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 31520.0,
+          "p95": 33000,
+          "max": 33043
+        },
+        "raster_us": {
+          "median": 9530.5,
+          "p95": 9570,
+          "max": 9581
+        },
+        "compose_us": {
+          "median": 78.0,
+          "p95": 87,
+          "max": 94
+        },
+        "submit_us": {
+          "median": 3135.0,
+          "p95": 3145,
+          "max": 3150
+        },
+        "wait_us": {
+          "median": 20849.5,
+          "p95": 20976,
+          "max": 21003
+        },
+        "present_us": {
+          "median": 34572.0,
+          "p95": 34584,
+          "max": 34592
+        },
+        "interval_us": {
+          "median": 67901.5,
+          "p95": 69055,
+          "max": 69182
+        },
+        "main_render_us": {
+          "median": 9458.5,
+          "p95": 9499,
+          "max": 9511
+        },
+        "worker_render_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "join_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "service_gap_us": {
+          "median": 1142.0,
+          "p95": 1150,
+          "max": 1150
+        },
+        "heap_free": {
+          "median": 128208.0,
+          "p95": 128208,
+          "max": 128208
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 14.727,
+      "state_hash": "99df3b309e02f324",
+      "frame_hash": "2968aaa78b570dec",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 114,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "tidelock",
+        "preset": 2,
+        "model": "default",
+        "palette": 0,
+        "seed": 1414087749,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 101376,
+        "strip_bytes": 20480,
+        "heap_free": 128208,
+        "heap_min": 122648,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4092,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": false,
+        "compute": false,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 1259,
+        "clamped_simulation_us": 14060747,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 70413,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          295444,
+          25496,
+          295445,
+          228729
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 114,
+        "scene": "tidelock",
+        "scene_object_heap_bytes": 40,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "tidelock",
+      "preset": 2,
+      "palette": 0,
+      "mode": "parallel_rows",
+      "parallel": 1,
+      "compute": 0,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 120,
+        "source": "1671aa12eabf",
+        "scene": "tidelock",
+        "preset": 2,
+        "model": "default",
+        "palette": 0,
+        "seed": 1414087749,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": true,
+        "compute": false,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 120,
+        "samples": 96,
+        "state_hash": "99df3b309e02f324",
+        "frame_hash": "2968aaa78b570dec",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          303697,
+          25712,
+          303697,
+          236867
+        ],
+        "cpu_end": [
+          310179,
+          26221,
+          310179,
+          243192
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 31532.0,
+          "p95": 33012,
+          "max": 33055
+        },
+        "raster_us": {
+          "median": 5545.5,
+          "p95": 5622,
+          "max": 5631
+        },
+        "compose_us": {
+          "median": 78.0,
+          "p95": 88,
+          "max": 98
+        },
+        "submit_us": {
+          "median": 3118.0,
+          "p95": 3132,
+          "max": 3135
+        },
+        "wait_us": {
+          "median": 24615.5,
+          "p95": 24682,
+          "max": 24700
+        },
+        "present_us": {
+          "median": 34341.5,
+          "p95": 34361,
+          "max": 34363
+        },
+        "interval_us": {
+          "median": 67188.0,
+          "p95": 68994,
+          "max": 69165
+        },
+        "main_render_us": {
+          "median": 4836.0,
+          "p95": 4866,
+          "max": 4870
+        },
+        "worker_render_us": {
+          "median": 4653.0,
+          "p95": 4688,
+          "max": 4697
+        },
+        "join_us": {
+          "median": 548.5,
+          "p95": 622,
+          "max": 642
+        },
+        "service_gap_us": {
+          "median": 1138.0,
+          "p95": 1146,
+          "max": 1147
+        },
+        "heap_free": {
+          "median": 128196.0,
+          "p95": 128196,
+          "max": 128196
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 14.884,
+      "state_hash": "99df3b309e02f324",
+      "frame_hash": "2968aaa78b570dec",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 120,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "tidelock",
+        "preset": 2,
+        "model": "default",
+        "palette": 0,
+        "seed": 1414087749,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 101376,
+        "strip_bytes": 20480,
+        "heap_free": 128196,
+        "heap_min": 122648,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4092,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": true,
+        "compute": false,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 1327,
+        "clamped_simulation_us": 16047828,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 70413,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          314055,
+          26221,
+          314056,
+          243213
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 120,
+        "scene": "tidelock",
+        "scene_object_heap_bytes": 52,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "tidelock",
+      "preset": 2,
+      "palette": 0,
+      "mode": "compute_worker",
+      "parallel": 0,
+      "compute": 1,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 126,
+        "source": "1671aa12eabf",
+        "scene": "tidelock",
+        "preset": 2,
+        "model": "default",
+        "palette": 0,
+        "seed": 1414087749,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": true,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 126,
+        "samples": 96,
+        "state_hash": "99df3b309e02f324",
+        "frame_hash": "2968aaa78b570dec",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          321439,
+          27272,
+          321439,
+          250487
+        ],
+        "cpu_end": [
+          326452,
+          28843,
+          326452,
+          255314
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 15966.0,
+          "p95": 16718,
+          "max": 16760
+        },
+        "raster_us": {
+          "median": 9534.0,
+          "p95": 9582,
+          "max": 9593
+        },
+        "compose_us": {
+          "median": 78.0,
+          "p95": 87,
+          "max": 93
+        },
+        "submit_us": {
+          "median": 3115.0,
+          "p95": 3125,
+          "max": 3129
+        },
+        "wait_us": {
+          "median": 20855.0,
+          "p95": 21000,
+          "max": 21024
+        },
+        "present_us": {
+          "median": 34554.0,
+          "p95": 34568,
+          "max": 34576
+        },
+        "interval_us": {
+          "median": 52026.0,
+          "p95": 53021,
+          "max": 53099
+        },
+        "main_render_us": {
+          "median": 9462.0,
+          "p95": 9508,
+          "max": 9517
+        },
+        "worker_render_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "join_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "service_gap_us": {
+          "median": 1141.0,
+          "p95": 1150,
+          "max": 1150
+        },
+        "heap_free": {
+          "median": 128208.0,
+          "p95": 128208,
+          "max": 128208
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 19.221,
+      "state_hash": "99df3b309e02f324",
+      "frame_hash": "2968aaa78b570dec",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 126,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "tidelock",
+        "preset": 2,
+        "model": "default",
+        "palette": 0,
+        "seed": 1414087749,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 101376,
+        "strip_bytes": 20480,
+        "heap_free": 128208,
+        "heap_min": 122648,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4092,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": false,
+        "compute": true,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 1395,
+        "clamped_simulation_us": 17706872,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 70407,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          330286,
+          28843,
+          330287,
+          255335
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 126,
+        "scene": "tidelock",
+        "scene_object_heap_bytes": 40,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "squallglass",
+      "preset": 0,
+      "palette": 2,
+      "mode": "serial",
+      "parallel": 0,
+      "compute": 0,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 132,
+        "source": "1671aa12eabf",
+        "scene": "squallglass",
+        "preset": 0,
+        "model": "default",
+        "palette": 2,
+        "seed": 1329808705,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": false,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 132,
+        "samples": 96,
+        "state_hash": "3878c9a1036afece",
+        "frame_hash": "aa8099866a123a7e",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          340184,
+          32351,
+          340184,
+          265023
+        ],
+        "cpu_end": [
+          350641,
+          32351,
+          350641,
+          275309
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 71046.5,
+          "p95": 71550,
+          "max": 71592
+        },
+        "raster_us": {
+          "median": 18806.0,
+          "p95": 18892,
+          "max": 18929
+        },
+        "compose_us": {
+          "median": 82.0,
+          "p95": 90,
+          "max": 94
+        },
+        "submit_us": {
+          "median": 3643.5,
+          "p95": 3663,
+          "max": 3668
+        },
+        "wait_us": {
+          "median": 13135.5,
+          "p95": 13279,
+          "max": 13287
+        },
+        "present_us": {
+          "median": 36716.0,
+          "p95": 36793,
+          "max": 36817
+        },
+        "interval_us": {
+          "median": 109007.0,
+          "p95": 110054,
+          "max": 110118
+        },
+        "main_render_us": {
+          "median": 18728.0,
+          "p95": 18824,
+          "max": 18851
+        },
+        "worker_render_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "join_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "service_gap_us": {
+          "median": 1451.0,
+          "p95": 1462,
+          "max": 1471
+        },
+        "heap_free": {
+          "median": 126292.0,
+          "p95": 126292,
+          "max": 126292
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 9.174,
+      "state_hash": "3878c9a1036afece",
+      "frame_hash": "aa8099866a123a7e",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 132,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "squallglass",
+        "preset": 0,
+        "model": "default",
+        "palette": 2,
+        "seed": 1329808705,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 93184,
+        "strip_bytes": 20480,
+        "heap_free": 126292,
+        "heap_min": 118704,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4092,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": false,
+        "compute": false,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 1457,
+        "clamped_simulation_us": 20276882,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 69089,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          354510,
+          32351,
+          354510,
+          275338
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 132,
+        "scene": "squallglass",
+        "scene_object_heap_bytes": 1956,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "squallglass",
+      "preset": 0,
+      "palette": 2,
+      "mode": "parallel_rows",
+      "parallel": 1,
+      "compute": 0,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 138,
+        "source": "1671aa12eabf",
+        "scene": "squallglass",
+        "preset": 0,
+        "model": "default",
+        "palette": 2,
+        "seed": 1329808705,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": true,
+        "compute": false,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 138,
+        "samples": 96,
+        "state_hash": "3878c9a1036afece",
+        "frame_hash": "aa8099866a123a7e",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          367469,
+          32749,
+          367470,
+          288191
+        ],
+        "cpu_end": [
+          377785,
+          33729,
+          377786,
+          298340
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 71047.5,
+          "p95": 71558,
+          "max": 71600
+        },
+        "raster_us": {
+          "median": 10261.5,
+          "p95": 10364,
+          "max": 10391
+        },
+        "compose_us": {
+          "median": 82.0,
+          "p95": 89,
+          "max": 91
+        },
+        "submit_us": {
+          "median": 3638.0,
+          "p95": 3647,
+          "max": 3651
+        },
+        "wait_us": {
+          "median": 20142.5,
+          "p95": 20322,
+          "max": 20346
+        },
+        "present_us": {
+          "median": 35189.0,
+          "p95": 35219,
+          "max": 35234
+        },
+        "interval_us": {
+          "median": 107952.0,
+          "p95": 108084,
+          "max": 108136
+        },
+        "main_render_us": {
+          "median": 9705.0,
+          "p95": 9827,
+          "max": 9843
+        },
+        "worker_render_us": {
+          "median": 9120.5,
+          "p95": 9153,
+          "max": 9160
+        },
+        "join_us": {
+          "median": 410.5,
+          "p95": 482,
+          "max": 509
+        },
+        "service_gap_us": {
+          "median": 1157.0,
+          "p95": 1165,
+          "max": 1166
+        },
+        "heap_free": {
+          "median": 126292.0,
+          "p95": 126292,
+          "max": 126292
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 9.263,
+      "state_hash": "3878c9a1036afece",
+      "frame_hash": "aa8099866a123a7e",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 138,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "squallglass",
+        "preset": 0,
+        "model": "default",
+        "palette": 2,
+        "seed": 1329808705,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 93184,
+        "strip_bytes": 20480,
+        "heap_free": 126292,
+        "heap_min": 118704,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4092,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": true,
+        "compute": false,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 1513,
+        "clamped_simulation_us": 25960812,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 69084,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          381688,
+          33729,
+          381688,
+          298369
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 138,
+        "scene": "squallglass",
+        "scene_object_heap_bytes": 1956,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "squallglass",
+      "preset": 0,
+      "palette": 2,
+      "mode": "compute_worker",
+      "parallel": 0,
+      "compute": 1,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 144,
+        "source": "1671aa12eabf",
+        "scene": "squallglass",
+        "preset": 0,
+        "model": "default",
+        "palette": 2,
+        "seed": 1329808705,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": true,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 144,
+        "samples": 96,
+        "state_hash": "3878c9a1036afece",
+        "frame_hash": "aa8099866a123a7e",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          393433,
+          35844,
+          393433,
+          309942
+        ],
+        "cpu_end": [
+          400502,
+          39227,
+          400503,
+          316786
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 35569.5,
+          "p95": 35838,
+          "max": 35865
+        },
+        "raster_us": {
+          "median": 18793.0,
+          "p95": 18867,
+          "max": 18893
+        },
+        "compose_us": {
+          "median": 74.0,
+          "p95": 84,
+          "max": 88
+        },
+        "submit_us": {
+          "median": 3686.0,
+          "p95": 3701,
+          "max": 3709
+        },
+        "wait_us": {
+          "median": 13138.0,
+          "p95": 13293,
+          "max": 13296
+        },
+        "present_us": {
+          "median": 36736.0,
+          "p95": 36773,
+          "max": 36784
+        },
+        "interval_us": {
+          "median": 73970.5,
+          "p95": 74054,
+          "max": 74078
+        },
+        "main_render_us": {
+          "median": 18713.0,
+          "p95": 18778,
+          "max": 18810
+        },
+        "worker_render_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "join_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "service_gap_us": {
+          "median": 1456.0,
+          "p95": 1467,
+          "max": 1469
+        },
+        "heap_free": {
+          "median": 126292.0,
+          "p95": 126292,
+          "max": 126292
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 13.519,
+      "state_hash": "3878c9a1036afece",
+      "frame_hash": "aa8099866a123a7e",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 144,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "squallglass",
+        "preset": 0,
+        "model": "default",
+        "palette": 2,
+        "seed": 1329808705,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 93184,
+        "strip_bytes": 20480,
+        "heap_free": 126292,
+        "heap_min": 118704,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4092,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": false,
+        "compute": true,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 1573,
+        "clamped_simulation_us": 31369746,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 69077,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          404362,
+          39227,
+          404362,
+          316815
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 144,
+        "scene": "squallglass",
+        "scene_object_heap_bytes": 1956,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "squallglass",
+      "preset": 1,
+      "palette": 1,
+      "mode": "serial",
+      "parallel": 0,
+      "compute": 0,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 150,
+        "source": "1671aa12eabf",
+        "scene": "squallglass",
+        "preset": 1,
+        "model": "default",
+        "palette": 1,
+        "seed": 1329808705,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": false,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 150,
+        "samples": 96,
+        "state_hash": "ba865c67564ed6d5",
+        "frame_hash": "a5e04efa6a6d6f77",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          414689,
+          43126,
+          414689,
+          326928
+        ],
+        "cpu_end": [
+          425169,
+          43126,
+          425170,
+          337249
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 70692.0,
+          "p95": 71249,
+          "max": 71314
+        },
+        "raster_us": {
+          "median": 20470.5,
+          "p95": 20583,
+          "max": 20649
+        },
+        "compose_us": {
+          "median": 82.0,
+          "p95": 91,
+          "max": 96
+        },
+        "submit_us": {
+          "median": 3646.0,
+          "p95": 3662,
+          "max": 3671
+        },
+        "wait_us": {
+          "median": 12154.0,
+          "p95": 12327,
+          "max": 12343
+        },
+        "present_us": {
+          "median": 37408.0,
+          "p95": 37479,
+          "max": 37504
+        },
+        "interval_us": {
+          "median": 109067.0,
+          "p95": 110064,
+          "max": 110116
+        },
+        "main_render_us": {
+          "median": 20395.0,
+          "p95": 20502,
+          "max": 20572
+        },
+        "worker_render_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "join_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "service_gap_us": {
+          "median": 1566.0,
+          "p95": 1578,
+          "max": 1584
+        },
+        "heap_free": {
+          "median": 126292.0,
+          "p95": 126292,
+          "max": 126292
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 9.169,
+      "state_hash": "ba865c67564ed6d5",
+      "frame_hash": "a5e04efa6a6d6f77",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 150,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "squallglass",
+        "preset": 1,
+        "model": "default",
+        "palette": 1,
+        "seed": 1329808705,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 93184,
+        "strip_bytes": 20480,
+        "heap_free": 126292,
+        "heap_min": 118704,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4092,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": false,
+        "compute": false,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 1637,
+        "clamped_simulation_us": 34260660,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 68481,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          429040,
+          43126,
+          429040,
+          337280
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 150,
+        "scene": "squallglass",
+        "scene_object_heap_bytes": 1956,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "squallglass",
+      "preset": 1,
+      "palette": 1,
+      "mode": "parallel_rows",
+      "parallel": 1,
+      "compute": 0,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 156,
+        "source": "1671aa12eabf",
+        "scene": "squallglass",
+        "preset": 1,
+        "model": "default",
+        "palette": 1,
+        "seed": 1329808705,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": true,
+        "compute": false,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 156,
+        "samples": 96,
+        "state_hash": "ba865c67564ed6d5",
+        "frame_hash": "a5e04efa6a6d6f77",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          441939,
+          43556,
+          441939,
+          350068
+        ],
+        "cpu_end": [
+          452212,
+          44536,
+          452212,
+          360185
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 70692.5,
+          "p95": 71257,
+          "max": 71322
+        },
+        "raster_us": {
+          "median": 11090.0,
+          "p95": 11167,
+          "max": 11203
+        },
+        "compose_us": {
+          "median": 82.0,
+          "p95": 90,
+          "max": 95
+        },
+        "submit_us": {
+          "median": 3634.0,
+          "p95": 3644,
+          "max": 3648
+        },
+        "wait_us": {
+          "median": 19362.0,
+          "p95": 19486,
+          "max": 19498
+        },
+        "present_us": {
+          "median": 35231.5,
+          "p95": 35257,
+          "max": 35260
+        },
+        "interval_us": {
+          "median": 106996.0,
+          "p95": 108047,
+          "max": 108097
+        },
+        "main_render_us": {
+          "median": 10539.5,
+          "p95": 10617,
+          "max": 10655
+        },
+        "worker_render_us": {
+          "median": 9929.0,
+          "p95": 9980,
+          "max": 10013
+        },
+        "join_us": {
+          "median": 416.0,
+          "p95": 471,
+          "max": 503
+        },
+        "service_gap_us": {
+          "median": 1157.0,
+          "p95": 1165,
+          "max": 1166
+        },
+        "heap_free": {
+          "median": 126292.0,
+          "p95": 126292,
+          "max": 126292
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 9.346,
+      "state_hash": "ba865c67564ed6d5",
+      "frame_hash": "a5e04efa6a6d6f77",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 156,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "squallglass",
+        "preset": 1,
+        "model": "default",
+        "palette": 1,
+        "seed": 1329808705,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 93184,
+        "strip_bytes": 20480,
+        "heap_free": 126292,
+        "heap_min": 118704,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4092,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": true,
+        "compute": false,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 1693,
+        "clamped_simulation_us": 39909581,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 68476,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          456125,
+          44536,
+          456125,
+          360216
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 156,
+        "scene": "squallglass",
+        "scene_object_heap_bytes": 1956,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "squallglass",
+      "preset": 1,
+      "palette": 1,
+      "mode": "compute_worker",
+      "parallel": 0,
+      "compute": 1,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 162,
+        "source": "1671aa12eabf",
+        "scene": "squallglass",
+        "preset": 1,
+        "model": "default",
+        "palette": 1,
+        "seed": 1329808705,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": true,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 162,
+        "samples": 96,
+        "state_hash": "ba865c67564ed6d5",
+        "frame_hash": "a5e04efa6a6d6f77",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          467834,
+          46658,
+          467835,
+          371757
+        ],
+        "cpu_end": [
+          474957,
+          50025,
+          474957,
+          378618
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 35450.5,
+          "p95": 35754,
+          "max": 35809
+        },
+        "raster_us": {
+          "median": 20457.0,
+          "p95": 20515,
+          "max": 20544
+        },
+        "compose_us": {
+          "median": 73.0,
+          "p95": 79,
+          "max": 85
+        },
+        "submit_us": {
+          "median": 3685.0,
+          "p95": 3702,
+          "max": 3707
+        },
+        "wait_us": {
+          "median": 12168.0,
+          "p95": 12329,
+          "max": 12350
+        },
+        "present_us": {
+          "median": 37424.0,
+          "p95": 37460,
+          "max": 37493
+        },
+        "interval_us": {
+          "median": 74017.0,
+          "p95": 75016,
+          "max": 75058
+        },
+        "main_render_us": {
+          "median": 20379.0,
+          "p95": 20432,
+          "max": 20460
+        },
+        "worker_render_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "join_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "service_gap_us": {
+          "median": 1561.0,
+          "p95": 1571,
+          "max": 1573
+        },
+        "heap_free": {
+          "median": 126292.0,
+          "p95": 126292,
+          "max": 126292
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 13.51,
+      "state_hash": "ba865c67564ed6d5",
+      "frame_hash": "a5e04efa6a6d6f77",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 162,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "squallglass",
+        "preset": 1,
+        "model": "default",
+        "palette": 1,
+        "seed": 1329808705,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 93184,
+        "strip_bytes": 20480,
+        "heap_free": 126292,
+        "heap_min": 118704,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4092,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": false,
+        "compute": true,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 1753,
+        "clamped_simulation_us": 45277511,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 68469,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          478819,
+          50025,
+          478819,
+          378649
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 162,
+        "scene": "squallglass",
+        "scene_object_heap_bytes": 1956,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "squallglass",
+      "preset": 2,
+      "palette": 0,
+      "mode": "serial",
+      "parallel": 0,
+      "compute": 0,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 168,
+        "source": "1671aa12eabf",
+        "scene": "squallglass",
+        "preset": 2,
+        "model": "default",
+        "palette": 0,
+        "seed": 1329808705,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": false,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 168,
+        "samples": 96,
+        "state_hash": "4c3f587f34ddfdcd",
+        "frame_hash": "b8c698cc672e8859",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          489182,
+          53950,
+          489183,
+          388796
+        ],
+        "cpu_end": [
+          499697,
+          53950,
+          499697,
+          399151
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 70833.0,
+          "p95": 71369,
+          "max": 71394
+        },
+        "raster_us": {
+          "median": 19601.0,
+          "p95": 19716,
+          "max": 19780
+        },
+        "compose_us": {
+          "median": 82.0,
+          "p95": 89,
+          "max": 95
+        },
+        "submit_us": {
+          "median": 3643.0,
+          "p95": 3659,
+          "max": 3673
+        },
+        "wait_us": {
+          "median": 13117.0,
+          "p95": 13307,
+          "max": 13319
+        },
+        "present_us": {
+          "median": 37496.5,
+          "p95": 37571,
+          "max": 37589
+        },
+        "interval_us": {
+          "median": 109965.5,
+          "p95": 110106,
+          "max": 110157
+        },
+        "main_render_us": {
+          "median": 19524.0,
+          "p95": 19639,
+          "max": 19698
+        },
+        "worker_render_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "join_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "service_gap_us": {
+          "median": 1576.0,
+          "p95": 1590,
+          "max": 1595
+        },
+        "heap_free": {
+          "median": 126292.0,
+          "p95": 126292,
+          "max": 126292
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 9.094,
+      "state_hash": "4c3f587f34ddfdcd",
+      "frame_hash": "b8c698cc672e8859",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 168,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "squallglass",
+        "preset": 2,
+        "model": "default",
+        "palette": 0,
+        "seed": 1329808705,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 93184,
+        "strip_bytes": 20480,
+        "heap_free": 126292,
+        "heap_min": 118704,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4092,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": false,
+        "compute": false,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 1817,
+        "clamped_simulation_us": 48179429,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 68534,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          503567,
+          53950,
+          503567,
+          399181
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 168,
+        "scene": "squallglass",
+        "scene_object_heap_bytes": 1956,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "squallglass",
+      "preset": 2,
+      "palette": 0,
+      "mode": "parallel_rows",
+      "parallel": 1,
+      "compute": 0,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 174,
+        "source": "1671aa12eabf",
+        "scene": "squallglass",
+        "preset": 2,
+        "model": "default",
+        "palette": 0,
+        "seed": 1329808705,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": true,
+        "compute": false,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 174,
+        "samples": 96,
+        "state_hash": "4c3f587f34ddfdcd",
+        "frame_hash": "b8c698cc672e8859",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          516514,
+          54360,
+          516514,
+          412018
+        ],
+        "cpu_end": [
+          526806,
+          55338,
+          526807,
+          422152
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 70835.0,
+          "p95": 71369,
+          "max": 71402
+        },
+        "raster_us": {
+          "median": 10680.0,
+          "p95": 10768,
+          "max": 10788
+        },
+        "compose_us": {
+          "median": 82.0,
+          "p95": 88,
+          "max": 91
+        },
+        "submit_us": {
+          "median": 3636.5,
+          "p95": 3646,
+          "max": 3647
+        },
+        "wait_us": {
+          "median": 19772.0,
+          "p95": 19983,
+          "max": 20010
+        },
+        "present_us": {
+          "median": 35238.0,
+          "p95": 35264,
+          "max": 35274
+        },
+        "interval_us": {
+          "median": 107070.0,
+          "p95": 108044,
+          "max": 108191
+        },
+        "main_render_us": {
+          "median": 10125.5,
+          "p95": 10231,
+          "max": 10280
+        },
+        "worker_render_us": {
+          "median": 9493.0,
+          "p95": 9534,
+          "max": 9549
+        },
+        "join_us": {
+          "median": 418.0,
+          "p95": 479,
+          "max": 487
+        },
+        "service_gap_us": {
+          "median": 1157.0,
+          "p95": 1165,
+          "max": 1166
+        },
+        "heap_free": {
+          "median": 126292.0,
+          "p95": 126292,
+          "max": 126292
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 9.34,
+      "state_hash": "4c3f587f34ddfdcd",
+      "frame_hash": "b8c698cc672e8859",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 174,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "squallglass",
+        "preset": 2,
+        "model": "default",
+        "palette": 0,
+        "seed": 1329808705,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 93184,
+        "strip_bytes": 20480,
+        "heap_free": 126292,
+        "heap_min": 118704,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4092,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": true,
+        "compute": false,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 1873,
+        "clamped_simulation_us": 53857358,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 68530,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          530717,
+          55338,
+          530717,
+          422182
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 174,
+        "scene": "squallglass",
+        "scene_object_heap_bytes": 1956,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    },
+    {
+      "scene": "squallglass",
+      "preset": 2,
+      "palette": 0,
+      "mode": "compute_worker",
+      "parallel": 0,
+      "compute": 1,
+      "samples": 96,
+      "bench_begin": {
+        "type": "bench_begin",
+        "request_id": 180,
+        "source": "1671aa12eabf",
+        "scene": "squallglass",
+        "preset": 2,
+        "model": "default",
+        "palette": 0,
+        "seed": 1329808705,
+        "x": 0.5,
+        "y": 0.5,
+        "hud": false,
+        "samples": 96,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": true,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "bench_end": {
+        "type": "bench_end",
+        "request_id": 180,
+        "samples": 96,
+        "state_hash": "4c3f587f34ddfdcd",
+        "frame_hash": "b8c698cc672e8859",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          542466,
+          57439,
+          542466,
+          433754
+        ],
+        "cpu_end": [
+          549587,
+          60809,
+          549587,
+          440613
+        ]
+      },
+      "metrics": {
+        "sim_us": {
+          "median": 35438.0,
+          "p95": 35683,
+          "max": 35738
+        },
+        "raster_us": {
+          "median": 19589.5,
+          "p95": 19662,
+          "max": 19676
+        },
+        "compose_us": {
+          "median": 74.0,
+          "p95": 82,
+          "max": 87
+        },
+        "submit_us": {
+          "median": 3689.0,
+          "p95": 3711,
+          "max": 3715
+        },
+        "wait_us": {
+          "median": 13119.0,
+          "p95": 13293,
+          "max": 13307
+        },
+        "present_us": {
+          "median": 37515.0,
+          "p95": 37555,
+          "max": 37567
+        },
+        "interval_us": {
+          "median": 74012.0,
+          "p95": 75008,
+          "max": 75100
+        },
+        "main_render_us": {
+          "median": 19510.5,
+          "p95": 19584,
+          "max": 19595
+        },
+        "worker_render_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "join_us": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        },
+        "service_gap_us": {
+          "median": 1573.0,
+          "p95": 1583,
+          "max": 1589
+        },
+        "heap_free": {
+          "median": 126292.0,
+          "p95": 126292,
+          "max": 126292
+        },
+        "largest_block": {
+          "median": 86004.0,
+          "p95": 86004,
+          "max": 86004
+        },
+        "generated_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "transmitted_pixels": {
+          "median": 76800.0,
+          "p95": 76800,
+          "max": 76800
+        },
+        "submissions": {
+          "median": 30.0,
+          "p95": 30,
+          "max": 30
+        },
+        "skipped_tiles": {
+          "median": 0.0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "median_fps_from_interval": 13.511,
+      "state_hash": "4c3f587f34ddfdcd",
+      "frame_hash": "b8c698cc672e8859",
+      "frame_hash_scope": "post-window-software-raster",
+      "telemetry_drops": 0,
+      "final_status": {
+        "type": "status",
+        "schema": 1,
+        "request_id": 180,
+        "source": "1671aa12eabf",
+        "source_dirty": true,
+        "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "ready": true,
+        "failure": "",
+        "board": "ESP32-2432S028R-ILI9341",
+        "chip": "ESP32-D0WD-V3",
+        "mac": "b8:bb:11:82:b2:24",
+        "cores": 2,
+        "cpu_mhz": 240,
+        "flash_hz": 40000000,
+        "flash_bytes": 4194304,
+        "psram_bytes": 0,
+        "lcd_hz": 40000000,
+        "width": 320,
+        "height": 240,
+        "rotation": 5,
+        "scene": "squallglass",
+        "preset": 2,
+        "model": "default",
+        "palette": 0,
+        "seed": 1329808705,
+        "step": 126,
+        "x": 0.5,
+        "y": 0.5,
+        "paused": false,
+        "hud": false,
+        "arena_capacity": 101376,
+        "arena_used": 93184,
+        "strip_bytes": 20480,
+        "heap_free": 126292,
+        "heap_min": 118704,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4092,
+        "worker_stack_hwm_bytes": 3484,
+        "parallel": false,
+        "compute": true,
+        "strip_rows": 8,
+        "transport": "window",
+        "damage": false,
+        "cap_fps": 0,
+        "touch_ready": true,
+        "dropped_steps": 1933,
+        "clamped_simulation_us": 59251292,
+        "input_drops": 0,
+        "telemetry_drops": 0,
+        "transition_us": 68522,
+        "cpu_sampler": true,
+        "cpu_ticks": [
+          553448,
+          60809,
+          553448,
+          440643
+        ]
+      },
+      "final_resources": {
+        "type": "resource_status",
+        "request_id": 180,
+        "scene": "squallglass",
+        "scene_object_heap_bytes": 1956,
+        "app_object_heap_bytes": 592,
+        "arena_heap_bytes": 101376,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "benchmark_static_bytes": 11264,
+        "uart_driver_tx_bytes": 0,
+        "compute_supported": true,
+        "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+      }
+    }
+  ]
+}

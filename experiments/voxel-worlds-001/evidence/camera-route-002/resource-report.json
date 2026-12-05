@@ -1,0 +1,56 @@
+{
+  "allocated_sections": {
+    ".rtc_noinit": 16,
+    ".iram0.vectors": 1027,
+    ".iram0.text": 61299,
+    ".dram0.data": 17572,
+    ".dram0.bss": 23160,
+    ".flash.appdesc": 256,
+    ".flash.rodata": 122272,
+    ".flash.text": 330907,
+    ".iram0.text_end": 1
+  },
+  "static_dram_bytes": 40732,
+  "cpu_sampler_internal_memory": {
+    "pass": true,
+    "symbols": {
+      "_ZN7visions5board12_GLOBAL__N_18countersE": {
+        "section": ".dram0.bss",
+        "address": "0x3ffc6418",
+        "bytes": 24,
+        "internal_memory": true
+      },
+      "_ZN7visions5board12_GLOBAL__N_14idleE": {
+        "section": ".dram0.bss",
+        "address": "0x3ffc6410",
+        "bytes": 8,
+        "internal_memory": true
+      },
+      "_ZN7visions5board12_GLOBAL__N_14tickEj": {
+        "section": ".iram0.text",
+        "address": "0x40081290",
+        "bytes": 130,
+        "internal_memory": true
+      },
+      "_ZN7visions5board12_GLOBAL__N_15tick1Ev": {
+        "section": ".iram0.text",
+        "address": "0x40081314",
+        "bytes": 10,
+        "internal_memory": true
+      },
+      "_ZN7visions5board12_GLOBAL__N_15tick0Ev": {
+        "section": ".iram0.text",
+        "address": "0x40081320",
+        "bytes": 10,
+        "internal_memory": true
+      },
+      "xTaskGetCurrentTaskHandle": {
+        "section": ".iram0.text",
+        "address": "0x4008a338",
+        "bytes": 34,
+        "internal_memory": true
+      }
+    }
+  },
+  "dynamic_heap": "Runtime arena, DMA strips, driver and task allocations are additional; physical NOT-RUN."
+}

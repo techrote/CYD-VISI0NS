@@ -1,0 +1,50 @@
+[
+  {
+    "scene": "stormglass",
+    "preset": 0,
+    "param_x": 1.0,
+    "param_y": 1.0,
+    "horizon_row": 32,
+    "repeat": 0,
+    "parallel": 1,
+    "compute": 1,
+    "transport": "window",
+    "median_us": 51000,
+    "p95_us": 51121,
+    "max_us": 51167,
+    "passes_28fps": false,
+    "telemetry_drops_delta": 0
+  },
+  {
+    "scene": "verdantsink",
+    "preset": 0,
+    "param_x": 1.0,
+    "param_y": 1.0,
+    "horizon_row": 32,
+    "repeat": 0,
+    "parallel": 1,
+    "compute": 1,
+    "transport": "window",
+    "median_us": 69314,
+    "p95_us": 72040,
+    "max_us": 72312,
+    "passes_28fps": false,
+    "telemetry_drops_delta": 0
+  },
+  {
+    "scene": "citadelpass",
+    "preset": 0,
+    "param_x": 1.0,
+    "param_y": 1.0,
+    "horizon_row": 32,
+    "repeat": 0,
+    "parallel": 1,
+    "compute": 1,
+    "transport": "window",
+    "median_us": 50983,
+    "p95_us": 51191,
+    "max_us": 51405,
+    "passes_28fps": false,
+    "telemetry_drops_delta": 0
+  }
+]

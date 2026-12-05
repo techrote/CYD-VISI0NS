@@ -1,0 +1,672 @@
+{
+  "schema": 1,
+  "campaign": "CYD physical Squallglass projection comparison",
+  "mission_mac": "b8:bb:11:82:b2:24",
+  "source_tree_sha256": "9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+  "cohorts": {
+    "candidate006_split32": {
+      "provenance": null,
+      "results_sha256": "1dd74c69d5469308cb6b599ed1389652f70708afcdede01bcfa7738ca67f9250",
+      "uart_sha256": "3b6d5a78836a2160a6826947e0492740e33c178f6ab5dee1edb1d620b500a0c2"
+    },
+    "reference64": {
+      "provenance": {
+        "compute": 0,
+        "cpu_mhz": 240,
+        "macros": {
+          "VISIONS_OCEAN_Q12_RAY": 0,
+          "VISIONS_OCEAN_SPLIT_Q15_RAY": 0
+        },
+        "lcd_hz": 40000000,
+        "variant": "reference64",
+        "cap_fps": 0,
+        "source_commit": "1671aa12eabf3c48362a38bd02579a01575ad5e7",
+        "strip_rows": 8,
+        "compiler": "xtensa-esp32 8.4.0+2021r2-patch5 O2",
+        "transport": "window",
+        "params": [
+          0.5,
+          0.5
+        ],
+        "parallel": 0,
+        "app_sha256": "99915050677a9fc79039938a5b921baee84dc1472ff0a99931b219bc7d736938",
+        "samples": 96,
+        "source_tree_sha256": "9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "warmup": 30
+      },
+      "results_sha256": "0055aab5c24bed389dff79709880ae9d721eaff30228fd296990d71134886eaf",
+      "uart_sha256": "7a1d0e43ed2152d22edfc19700f4888cf76362b8122aca4d532670be2f8d8faf"
+    },
+    "split32_exact": {
+      "provenance": {
+        "variant": "split32_exact",
+        "compute": 0,
+        "macros": {
+          "VISIONS_OCEAN_SPLIT_Q15_RAY": 1,
+          "VISIONS_OCEAN_Q12_RAY": 0
+        },
+        "lcd_hz": 40000000,
+        "parallel": 0,
+        "strip_rows": 8,
+        "cap_fps": 0,
+        "compiler": "xtensa-esp32 8.4.0+2021r2-patch5 O2",
+        "source_tree_sha256": "9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+        "warmup": 30,
+        "app_sha256": "0e7e6710d6a9580be67f0527a30bdd74088bf316ded208035dd27a1751ff621d",
+        "samples": 96,
+        "cpu_mhz": 240,
+        "transport": "window",
+        "source_commit": "1671aa12eabf3c48362a38bd02579a01575ad5e7",
+        "params": [
+          0.5,
+          0.5
+        ]
+      },
+      "results_sha256": "f4d54fd769e29749e9988194769bfbf2582dd9f4492eefc7f874beb470155668",
+      "uart_sha256": "36b6a25f34c73e0f499187e3c850ae7d1db464b48c797cf0e84fe632ca17ef3a"
+    }
+  },
+  "presets": [
+    {
+      "preset": 0,
+      "palette": 2,
+      "seed": 1329808705,
+      "software_frame_hash": "aa8099866a123a7e",
+      "software_state_hash": "3878c9a1036afece",
+      "all_three_hashes_equal": true,
+      "reference64_median_fps": 9.095,
+      "split32_median_fps": 9.174,
+      "baseline_candidate006_median_fps": 9.174,
+      "metrics": {
+        "sim_us": {
+          "median": {
+            "reference64": 72216.0,
+            "split32": 71045.5,
+            "delta_percent": -1.6208
+          },
+          "p95": {
+            "reference64": 72720.0,
+            "split32": 71550.0,
+            "delta_percent": -1.6089
+          },
+          "max": {
+            "reference64": 72761.0,
+            "split32": 71591.0,
+            "delta_percent": -1.608
+          }
+        },
+        "raster_us": {
+          "median": {
+            "reference64": 18528.5,
+            "split32": 18806.0,
+            "delta_percent": 1.4977
+          },
+          "p95": {
+            "reference64": 18573.0,
+            "split32": 18896.0,
+            "delta_percent": 1.7391
+          },
+          "max": {
+            "reference64": 18587.0,
+            "split32": 18933.0,
+            "delta_percent": 1.8615
+          }
+        },
+        "compose_us": {
+          "median": {
+            "reference64": 74.0,
+            "split32": 82.0,
+            "delta_percent": 10.8108
+          },
+          "p95": {
+            "reference64": 82.0,
+            "split32": 90.0,
+            "delta_percent": 9.7561
+          },
+          "max": {
+            "reference64": 86.0,
+            "split32": 96.0,
+            "delta_percent": 11.6279
+          }
+        },
+        "submit_us": {
+          "median": {
+            "reference64": 3163.0,
+            "split32": 3644.0,
+            "delta_percent": 15.2071
+          },
+          "p95": {
+            "reference64": 3172.0,
+            "split32": 3660.0,
+            "delta_percent": 15.3846
+          },
+          "max": {
+            "reference64": 3177.0,
+            "split32": 3670.0,
+            "delta_percent": 15.5178
+          }
+        },
+        "wait_us": {
+          "median": {
+            "reference64": 13354.5,
+            "split32": 13134.0,
+            "delta_percent": -1.6511
+          },
+          "p95": {
+            "reference64": 13524.0,
+            "split32": 13276.0,
+            "delta_percent": -1.8338
+          },
+          "max": {
+            "reference64": 13535.0,
+            "split32": 13287.0,
+            "delta_percent": -1.8323
+          }
+        },
+        "present_us": {
+          "median": {
+            "reference64": 36106.0,
+            "split32": 36716.0,
+            "delta_percent": 1.6895
+          },
+          "p95": {
+            "reference64": 36130.0,
+            "split32": 36792.0,
+            "delta_percent": 1.8323
+          },
+          "max": {
+            "reference64": 36138.0,
+            "split32": 36818.0,
+            "delta_percent": 1.8817
+          }
+        },
+        "interval_us": {
+          "median": {
+            "reference64": 109946.0,
+            "split32": 109006.5,
+            "delta_percent": -0.8545
+          },
+          "p95": {
+            "reference64": 110097.0,
+            "split32": 110054.0,
+            "delta_percent": -0.0391
+          },
+          "max": {
+            "reference64": 110121.0,
+            "split32": 110118.0,
+            "delta_percent": -0.0027
+          }
+        },
+        "main_render_us": {
+          "median": {
+            "reference64": 18475.0,
+            "split32": 18730.5,
+            "delta_percent": 1.3829
+          },
+          "p95": {
+            "reference64": 18518.0,
+            "split32": 18819.0,
+            "delta_percent": 1.6254
+          },
+          "max": {
+            "reference64": 18528.0,
+            "split32": 18856.0,
+            "delta_percent": 1.7703
+          }
+        },
+        "worker_render_us": {
+          "median": {
+            "reference64": 0.0,
+            "split32": 0.0,
+            "delta_percent": null
+          },
+          "p95": {
+            "reference64": 0.0,
+            "split32": 0.0,
+            "delta_percent": null
+          },
+          "max": {
+            "reference64": 0.0,
+            "split32": 0.0,
+            "delta_percent": null
+          }
+        },
+        "join_us": {
+          "median": {
+            "reference64": 0.0,
+            "split32": 0.0,
+            "delta_percent": null
+          },
+          "p95": {
+            "reference64": 0.0,
+            "split32": 0.0,
+            "delta_percent": null
+          },
+          "max": {
+            "reference64": 0.0,
+            "split32": 0.0,
+            "delta_percent": null
+          }
+        },
+        "service_gap_us": {
+          "median": {
+            "reference64": 1408.0,
+            "split32": 1451.0,
+            "delta_percent": 3.054
+          },
+          "p95": {
+            "reference64": 1420.0,
+            "split32": 1463.0,
+            "delta_percent": 3.0282
+          },
+          "max": {
+            "reference64": 1429.0,
+            "split32": 1471.0,
+            "delta_percent": 2.9391
+          }
+        }
+      }
+    },
+    {
+      "preset": 1,
+      "palette": 1,
+      "seed": 1329808705,
+      "software_frame_hash": "a5e04efa6a6d6f77",
+      "software_state_hash": "ba865c67564ed6d5",
+      "all_three_hashes_equal": true,
+      "reference64_median_fps": 9.093,
+      "split32_median_fps": 9.169,
+      "baseline_candidate006_median_fps": 9.169,
+      "metrics": {
+        "sim_us": {
+          "median": {
+            "reference64": 71867.5,
+            "split32": 70691.5,
+            "delta_percent": -1.6363
+          },
+          "p95": {
+            "reference64": 72427.0,
+            "split32": 71248.0,
+            "delta_percent": -1.6278
+          },
+          "max": {
+            "reference64": 72492.0,
+            "split32": 71313.0,
+            "delta_percent": -1.6264
+          }
+        },
+        "raster_us": {
+          "median": {
+            "reference64": 20201.5,
+            "split32": 20473.0,
+            "delta_percent": 1.344
+          },
+          "p95": {
+            "reference64": 20229.0,
+            "split32": 20586.0,
+            "delta_percent": 1.7648
+          },
+          "max": {
+            "reference64": 20248.0,
+            "split32": 20651.0,
+            "delta_percent": 1.9903
+          }
+        },
+        "compose_us": {
+          "median": {
+            "reference64": 73.0,
+            "split32": 81.0,
+            "delta_percent": 10.9589
+          },
+          "p95": {
+            "reference64": 79.0,
+            "split32": 87.0,
+            "delta_percent": 10.1266
+          },
+          "max": {
+            "reference64": 85.0,
+            "split32": 91.0,
+            "delta_percent": 7.0588
+          }
+        },
+        "submit_us": {
+          "median": {
+            "reference64": 3162.0,
+            "split32": 3647.0,
+            "delta_percent": 15.3384
+          },
+          "p95": {
+            "reference64": 3174.0,
+            "split32": 3664.0,
+            "delta_percent": 15.4379
+          },
+          "max": {
+            "reference64": 3179.0,
+            "split32": 3673.0,
+            "delta_percent": 15.5395
+          }
+        },
+        "wait_us": {
+          "median": {
+            "reference64": 12376.5,
+            "split32": 12157.0,
+            "delta_percent": -1.7735
+          },
+          "p95": {
+            "reference64": 12580.0,
+            "split32": 12326.0,
+            "delta_percent": -2.0191
+          },
+          "max": {
+            "reference64": 12584.0,
+            "split32": 12342.0,
+            "delta_percent": -1.9231
+          }
+        },
+        "present_us": {
+          "median": {
+            "reference64": 36794.0,
+            "split32": 37408.5,
+            "delta_percent": 1.6701
+          },
+          "p95": {
+            "reference64": 36815.0,
+            "split32": 37480.0,
+            "delta_percent": 1.8063
+          },
+          "max": {
+            "reference64": 36823.0,
+            "split32": 37505.0,
+            "delta_percent": 1.8521
+          }
+        },
+        "interval_us": {
+          "median": {
+            "reference64": 109979.0,
+            "split32": 109067.5,
+            "delta_percent": -0.8288
+          },
+          "p95": {
+            "reference64": 111004.0,
+            "split32": 110064.0,
+            "delta_percent": -0.8468
+          },
+          "max": {
+            "reference64": 111050.0,
+            "split32": 110116.0,
+            "delta_percent": -0.8411
+          }
+        },
+        "main_render_us": {
+          "median": {
+            "reference64": 20145.0,
+            "split32": 20393.5,
+            "delta_percent": 1.2336
+          },
+          "p95": {
+            "reference64": 20174.0,
+            "split32": 20506.0,
+            "delta_percent": 1.6457
+          },
+          "max": {
+            "reference64": 20190.0,
+            "split32": 20569.0,
+            "delta_percent": 1.8772
+          }
+        },
+        "worker_render_us": {
+          "median": {
+            "reference64": 0.0,
+            "split32": 0.0,
+            "delta_percent": null
+          },
+          "p95": {
+            "reference64": 0.0,
+            "split32": 0.0,
+            "delta_percent": null
+          },
+          "max": {
+            "reference64": 0.0,
+            "split32": 0.0,
+            "delta_percent": null
+          }
+        },
+        "join_us": {
+          "median": {
+            "reference64": 0.0,
+            "split32": 0.0,
+            "delta_percent": null
+          },
+          "p95": {
+            "reference64": 0.0,
+            "split32": 0.0,
+            "delta_percent": null
+          },
+          "max": {
+            "reference64": 0.0,
+            "split32": 0.0,
+            "delta_percent": null
+          }
+        },
+        "service_gap_us": {
+          "median": {
+            "reference64": 1499.5,
+            "split32": 1566.0,
+            "delta_percent": 4.4348
+          },
+          "p95": {
+            "reference64": 1506.0,
+            "split32": 1579.0,
+            "delta_percent": 4.8473
+          },
+          "max": {
+            "reference64": 1511.0,
+            "split32": 1584.0,
+            "delta_percent": 4.8312
+          }
+        }
+      }
+    },
+    {
+      "preset": 2,
+      "palette": 0,
+      "seed": 1329808705,
+      "software_frame_hash": "b8c698cc672e8859",
+      "software_state_hash": "4c3f587f34ddfdcd",
+      "all_three_hashes_equal": true,
+      "reference64_median_fps": 9.09,
+      "split32_median_fps": 9.094,
+      "baseline_candidate006_median_fps": 9.094,
+      "metrics": {
+        "sim_us": {
+          "median": {
+            "reference64": 71918.5,
+            "split32": 70832.5,
+            "delta_percent": -1.51
+          },
+          "p95": {
+            "reference64": 72446.0,
+            "split32": 71369.0,
+            "delta_percent": -1.4866
+          },
+          "max": {
+            "reference64": 72478.0,
+            "split32": 71393.0,
+            "delta_percent": -1.497
+          }
+        },
+        "raster_us": {
+          "median": {
+            "reference64": 19329.0,
+            "split32": 19601.0,
+            "delta_percent": 1.4072
+          },
+          "p95": {
+            "reference64": 19371.0,
+            "split32": 19714.0,
+            "delta_percent": 1.7707
+          },
+          "max": {
+            "reference64": 19383.0,
+            "split32": 19778.0,
+            "delta_percent": 2.0379
+          }
+        },
+        "compose_us": {
+          "median": {
+            "reference64": 73.0,
+            "split32": 82.0,
+            "delta_percent": 12.3288
+          },
+          "p95": {
+            "reference64": 80.0,
+            "split32": 90.0,
+            "delta_percent": 12.5
+          },
+          "max": {
+            "reference64": 85.0,
+            "split32": 96.0,
+            "delta_percent": 12.9412
+          }
+        },
+        "submit_us": {
+          "median": {
+            "reference64": 3179.0,
+            "split32": 3643.0,
+            "delta_percent": 14.5958
+          },
+          "p95": {
+            "reference64": 3195.0,
+            "split32": 3663.0,
+            "delta_percent": 14.6479
+          },
+          "max": {
+            "reference64": 3199.0,
+            "split32": 3667.0,
+            "delta_percent": 14.6296
+          }
+        },
+        "wait_us": {
+          "median": {
+            "reference64": 13345.0,
+            "split32": 13116.5,
+            "delta_percent": -1.7123
+          },
+          "p95": {
+            "reference64": 13550.0,
+            "split32": 13310.0,
+            "delta_percent": -1.7712
+          },
+          "max": {
+            "reference64": 13561.0,
+            "split32": 13322.0,
+            "delta_percent": -1.7624
+          }
+        },
+        "present_us": {
+          "median": {
+            "reference64": 36918.0,
+            "split32": 37498.0,
+            "delta_percent": 1.571
+          },
+          "p95": {
+            "reference64": 36938.0,
+            "split32": 37571.0,
+            "delta_percent": 1.7137
+          },
+          "max": {
+            "reference64": 36942.0,
+            "split32": 37589.0,
+            "delta_percent": 1.7514
+          }
+        },
+        "interval_us": {
+          "median": {
+            "reference64": 110007.5,
+            "split32": 109965.5,
+            "delta_percent": -0.0382
+          },
+          "p95": {
+            "reference64": 111015.0,
+            "split32": 110106.0,
+            "delta_percent": -0.8188
+          },
+          "max": {
+            "reference64": 111138.0,
+            "split32": 110157.0,
+            "delta_percent": -0.8827
+          }
+        },
+        "main_render_us": {
+          "median": {
+            "reference64": 19270.5,
+            "split32": 19527.5,
+            "delta_percent": 1.3336
+          },
+          "p95": {
+            "reference64": 19316.0,
+            "split32": 19643.0,
+            "delta_percent": 1.6929
+          },
+          "max": {
+            "reference64": 19325.0,
+            "split32": 19697.0,
+            "delta_percent": 1.925
+          }
+        },
+        "worker_render_us": {
+          "median": {
+            "reference64": 0.0,
+            "split32": 0.0,
+            "delta_percent": null
+          },
+          "p95": {
+            "reference64": 0.0,
+            "split32": 0.0,
+            "delta_percent": null
+          },
+          "max": {
+            "reference64": 0.0,
+            "split32": 0.0,
+            "delta_percent": null
+          }
+        },
+        "join_us": {
+          "median": {
+            "reference64": 0.0,
+            "split32": 0.0,
+            "delta_percent": null
+          },
+          "p95": {
+            "reference64": 0.0,
+            "split32": 0.0,
+            "delta_percent": null
+          },
+          "max": {
+            "reference64": 0.0,
+            "split32": 0.0,
+            "delta_percent": null
+          }
+        },
+        "service_gap_us": {
+          "median": {
+            "reference64": 1536.5,
+            "split32": 1577.0,
+            "delta_percent": 2.6359
+          },
+          "p95": {
+            "reference64": 1550.0,
+            "split32": 1590.0,
+            "delta_percent": 2.5806
+          },
+          "max": {
+            "reference64": 1550.0,
+            "split32": 1595.0,
+            "delta_percent": 2.9032
+          }
+        }
+      }
+    }
+  ],
+  "conclusion": "Exact split32 output matches reference64, but the matched physical frame data do not demonstrate a useful speedup."
+}
