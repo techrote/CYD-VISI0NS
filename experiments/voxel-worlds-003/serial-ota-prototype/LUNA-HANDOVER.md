@@ -50,6 +50,8 @@ physically admitted; integrate/install only after its independent review and
 new full source/host/target/OTA gates. Do not confuse its ET_REL/frozen002 or
 shadow build evidence with a running displayed async renderer.
 
+NEXT SOURCE INTEGRATION (not installed): admission overlay001 is applied under `cyd-serial-ota-async-admission`. Root evidence `evidence/async-admission-integration-001/README.md` records shared native16/16, controller67 restores/11 faults, main bounds1476/3296 (margin105), event bounds708/268/1125 PASS. Full target/package/OTA/physical admission remain pending. D37 stays installed. Preserve its evaluator; new native output is `out/async-admission-native-001`. Root owns source freeze/hardware; separate agent rig/display work needs review.
+
 ## Historical checkpoint archive — superseded operational pointers
 
 Only the current resumption pointer above and its linked canonical board record

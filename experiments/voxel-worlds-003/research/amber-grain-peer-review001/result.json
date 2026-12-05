@@ -1,0 +1,12 @@
+{
+  "outcome": "PASS",
+  "scope": "fresh native peer build/exactness/work replay; no target runtime or port",
+  "frozen_inventory_files_checked": 108,
+  "frozen_inventory_sha256": "a46970552eea344846132965b230cabf9bd0ae96d2fe2573dde441dcc79d0aeb",
+  "artifacts": {
+    "grain_tests.exe": "87bc445d0bcfede6bf1a6b290053c05209cda4844ba94dc7ca23a819b2de385c",
+    "grain_work.exe": "ba1f336362b8d3cd3ef8f90337b87d2037316d576bc0ab9c9bce945aca430526"
+  },
+  "target_non_system_dependencies_checked": 13,
+  "target_dependency_scope": "13 local/non-system -MMD inputs; excludes compiler binary and system standard headers; retained target receipt records GCC version text"
+}
