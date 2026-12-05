@@ -112,9 +112,19 @@ static void cohort(std::ofstream& raw,std::ofstream& summary,
     const auto state=oracle.scene->stateHash();
     const auto hash=hashBytes(oracle.image.data(),oracle.image.size()*sizeof(uint16_t));
     for(const auto& m:modes) {
-      require(m->scene->stateHash()==state,"matched state");
       require(m->image==oracle.image,"matched RGB565");
     }
+    // The archived renderer is a pixel oracle. It predates the current route
+    // state-hash contract, so compare state only among like-for-like reference
+    // modes and among current serial/interleaved/grouped implementations.
+    if(family<2)
+      require(modes[0]->scene->stateHash()==modes[1]->scene->stateHash(),
+              "reference serial/parallel state");
+    const unsigned candidate_begin=family<2?2u:0u;
+    const auto candidate_state=modes[candidate_begin]->scene->stateHash();
+    for(unsigned i=candidate_begin+1;i<modes.size();++i)
+      require(modes[i]->scene->stateHash()==candidate_state,
+              "candidate serial/parallel state");
     if(frame>30) {
       const Damage d=damage(previous,oracle.image);
       tile_bytes.push_back(d.tiles*16*16*2);

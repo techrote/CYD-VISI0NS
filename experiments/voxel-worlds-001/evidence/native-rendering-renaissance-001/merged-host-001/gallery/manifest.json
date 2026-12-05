@@ -1,0 +1,1063 @@
+{
+  "source": "4fd4fedf5f84",
+  "evidence": "native-host-only",
+  "lcd_transfer": "NOT RUN",
+  "scenes": [
+    {
+      "id": "voxelworld",
+      "preset": 0,
+      "name": "Cloudsea archipelago",
+      "native_png": "voxelworld-0.png",
+      "animation": null,
+      "rgb_sha256": "6779839f885f5f6c288201bf296ace73ae110da8701dbd23f21089b44cebeb3b",
+      "render_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "voxelworld",
+          "preset": 0,
+          "model": "default",
+          "compute": false,
+          "palette": 2,
+          "seed": 1464816204,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "7c58d51c7c0c4018",
+          "state_hash": "c19a9f5a16a9f719"
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "voxelworld",
+          "preset": 0,
+          "model": "default",
+          "compute": true,
+          "palette": 2,
+          "seed": 1464816204,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "7c58d51c7c0c4018",
+          "state_hash": "c19a9f5a16a9f719"
+        }
+      ],
+      "benchmark_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": false,
+          "scenes": [
+            {
+              "scene": "voxelworld",
+              "model": "default",
+              "sim_p50_us": 203,
+              "sim_p99_us": 513,
+              "sim_max_us": 513,
+              "raster_p50_us": 395,
+              "raster_p99_us": 665,
+              "raster_max_us": 665,
+              "arena_bytes": 101376
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": true,
+          "scenes": [
+            {
+              "scene": "voxelworld",
+              "model": "default",
+              "sim_p50_us": 178,
+              "sim_p99_us": 1532,
+              "sim_max_us": 1532,
+              "raster_p50_us": 516,
+              "raster_p99_us": 3230,
+              "raster_max_us": 3230,
+              "arena_bytes": 101376
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voxelworld",
+      "preset": 1,
+      "name": "The Amber Rift",
+      "native_png": "voxelworld-1.png",
+      "animation": null,
+      "rgb_sha256": "f686e4031f7387468aa7b7bc7a57a04a864d0cab3d3c350c19be771046a1c970",
+      "render_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "voxelworld",
+          "preset": 1,
+          "model": "default",
+          "compute": false,
+          "palette": 1,
+          "seed": 1464816204,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "ef31a49e0d06ae95",
+          "state_hash": "17ad2527e985e2a1"
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "voxelworld",
+          "preset": 1,
+          "model": "default",
+          "compute": true,
+          "palette": 1,
+          "seed": 1464816204,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "ef31a49e0d06ae95",
+          "state_hash": "17ad2527e985e2a1"
+        }
+      ],
+      "benchmark_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": false,
+          "scenes": [
+            {
+              "scene": "voxelworld",
+              "model": "default",
+              "sim_p50_us": 276,
+              "sim_p99_us": 857,
+              "sim_max_us": 857,
+              "raster_p50_us": 99,
+              "raster_p99_us": 235,
+              "raster_max_us": 235,
+              "arena_bytes": 101376
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": true,
+          "scenes": [
+            {
+              "scene": "voxelworld",
+              "model": "default",
+              "sim_p50_us": 206,
+              "sim_p99_us": 404,
+              "sim_max_us": 404,
+              "raster_p50_us": 99,
+              "raster_p99_us": 193,
+              "raster_max_us": 193,
+              "arena_bytes": 101376
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voxelworld",
+      "preset": 2,
+      "name": "Lumenopolis",
+      "native_png": "voxelworld-2.png",
+      "animation": null,
+      "rgb_sha256": "e2c83c7418e010cfe5dab44bd9bceef3f3d62ddfca3ab5c55f12c3a7fd6e36e6",
+      "render_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "voxelworld",
+          "preset": 2,
+          "model": "default",
+          "compute": false,
+          "palette": 0,
+          "seed": 1464816204,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "6647a9f2c1cbca87",
+          "state_hash": "2a4e83a9da984cbb"
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "voxelworld",
+          "preset": 2,
+          "model": "default",
+          "compute": true,
+          "palette": 0,
+          "seed": 1464816204,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "6647a9f2c1cbca87",
+          "state_hash": "2a4e83a9da984cbb"
+        }
+      ],
+      "benchmark_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": false,
+          "scenes": [
+            {
+              "scene": "voxelworld",
+              "model": "default",
+              "sim_p50_us": 182,
+              "sim_p99_us": 411,
+              "sim_max_us": 411,
+              "raster_p50_us": 105,
+              "raster_p99_us": 196,
+              "raster_max_us": 196,
+              "arena_bytes": 101376
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": true,
+          "scenes": [
+            {
+              "scene": "voxelworld",
+              "model": "default",
+              "sim_p50_us": 128,
+              "sim_p99_us": 241,
+              "sim_max_us": 241,
+              "raster_p50_us": 97,
+              "raster_p99_us": 266,
+              "raster_max_us": 266,
+              "arena_bytes": 101376
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tidelock",
+      "preset": 0,
+      "name": "Tidelock Chasm",
+      "native_png": "tidelock-0.png",
+      "animation": null,
+      "rgb_sha256": "4fe3c4e6c0ebd59e65d0acee4c1297c5c32cce79fee14b2c3c2bf36fb57a4892",
+      "render_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "tidelock",
+          "preset": 0,
+          "model": "default",
+          "compute": false,
+          "palette": 2,
+          "seed": 1414087749,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "e2bd13ee21515721",
+          "state_hash": "51ee8c546ce9ced4"
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "tidelock",
+          "preset": 0,
+          "model": "default",
+          "compute": true,
+          "palette": 2,
+          "seed": 1414087749,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "e2bd13ee21515721",
+          "state_hash": "51ee8c546ce9ced4"
+        }
+      ],
+      "benchmark_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": false,
+          "scenes": [
+            {
+              "scene": "tidelock",
+              "model": "default",
+              "sim_p50_us": 197,
+              "sim_p99_us": 408,
+              "sim_max_us": 408,
+              "raster_p50_us": 97,
+              "raster_p99_us": 253,
+              "raster_max_us": 253,
+              "arena_bytes": 101376
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": true,
+          "scenes": [
+            {
+              "scene": "tidelock",
+              "model": "default",
+              "sim_p50_us": 169,
+              "sim_p99_us": 338,
+              "sim_max_us": 338,
+              "raster_p50_us": 160,
+              "raster_p99_us": 402,
+              "raster_max_us": 402,
+              "arena_bytes": 101376
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tidelock",
+      "preset": 1,
+      "name": "Obsidian Fault",
+      "native_png": "tidelock-1.png",
+      "animation": null,
+      "rgb_sha256": "fe435ddd55762a1f64421049a31a299437e1390f72920564bfa7f47c020b7f5a",
+      "render_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "tidelock",
+          "preset": 1,
+          "model": "default",
+          "compute": false,
+          "palette": 6,
+          "seed": 1414087749,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "3b5ff78b933f78f9",
+          "state_hash": "5fa10961a27b712c"
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "tidelock",
+          "preset": 1,
+          "model": "default",
+          "compute": true,
+          "palette": 6,
+          "seed": 1414087749,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "3b5ff78b933f78f9",
+          "state_hash": "5fa10961a27b712c"
+        }
+      ],
+      "benchmark_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": false,
+          "scenes": [
+            {
+              "scene": "tidelock",
+              "model": "default",
+              "sim_p50_us": 178,
+              "sim_p99_us": 388,
+              "sim_max_us": 388,
+              "raster_p50_us": 90,
+              "raster_p99_us": 262,
+              "raster_max_us": 262,
+              "arena_bytes": 101376
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": true,
+          "scenes": [
+            {
+              "scene": "tidelock",
+              "model": "default",
+              "sim_p50_us": 175,
+              "sim_p99_us": 368,
+              "sim_max_us": 368,
+              "raster_p50_us": 154,
+              "raster_p99_us": 496,
+              "raster_max_us": 496,
+              "arena_bytes": 101376
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tidelock",
+      "preset": 2,
+      "name": "Amber Reach",
+      "native_png": "tidelock-2.png",
+      "animation": null,
+      "rgb_sha256": "5fa0f857f06673ebe85c937903c2452d41f88bdc5604fb1bb066e91a8719b094",
+      "render_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "tidelock",
+          "preset": 2,
+          "model": "default",
+          "compute": false,
+          "palette": 4,
+          "seed": 1414087749,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "91c87f2c2bc27bad",
+          "state_hash": "1c7ca852532248c0"
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "tidelock",
+          "preset": 2,
+          "model": "default",
+          "compute": true,
+          "palette": 4,
+          "seed": 1414087749,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "91c87f2c2bc27bad",
+          "state_hash": "1c7ca852532248c0"
+        }
+      ],
+      "benchmark_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": false,
+          "scenes": [
+            {
+              "scene": "tidelock",
+              "model": "default",
+              "sim_p50_us": 264,
+              "sim_p99_us": 367,
+              "sim_max_us": 367,
+              "raster_p50_us": 170,
+              "raster_p99_us": 245,
+              "raster_max_us": 245,
+              "arena_bytes": 101376
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": true,
+          "scenes": [
+            {
+              "scene": "tidelock",
+              "model": "default",
+              "sim_p50_us": 178,
+              "sim_p99_us": 488,
+              "sim_max_us": 488,
+              "raster_p50_us": 154,
+              "raster_p99_us": 296,
+              "raster_max_us": 296,
+              "arena_bytes": 101376
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renaissance",
+      "preset": 0,
+      "name": "Crystal Floodlands",
+      "native_png": "renaissance-0.png",
+      "animation": "renaissance-0.webp",
+      "rgb_sha256": "781fb7ab1fbe5ecd7344737227329401f52bb374a81a4f53fba8a65fa727723e",
+      "render_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "renaissance",
+          "preset": 0,
+          "model": "default",
+          "compute": false,
+          "palette": 2,
+          "seed": 1380273729,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "06c18dbfc8b0a1b8",
+          "state_hash": "3cfd6cb773d5b392"
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "renaissance",
+          "preset": 0,
+          "model": "default",
+          "compute": true,
+          "palette": 2,
+          "seed": 1380273729,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "06c18dbfc8b0a1b8",
+          "state_hash": "3cfd6cb773d5b392"
+        }
+      ],
+      "benchmark_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": false,
+          "scenes": [
+            {
+              "scene": "renaissance",
+              "model": "default",
+              "sim_p50_us": 240,
+              "sim_p99_us": 585,
+              "sim_max_us": 585,
+              "raster_p50_us": 100,
+              "raster_p99_us": 181,
+              "raster_max_us": 181,
+              "arena_bytes": 101376
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": true,
+          "scenes": [
+            {
+              "scene": "renaissance",
+              "model": "default",
+              "sim_p50_us": 161,
+              "sim_p99_us": 280,
+              "sim_max_us": 280,
+              "raster_p50_us": 88,
+              "raster_p99_us": 157,
+              "raster_max_us": 157,
+              "arena_bytes": 101376
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renaissance",
+      "preset": 1,
+      "name": "Basalt Cathedral",
+      "native_png": "renaissance-1.png",
+      "animation": "renaissance-1.webp",
+      "rgb_sha256": "67440e4b39c920b5e1ce915a0f952eb67c25a5ee84f80618ee52360584cbf4c3",
+      "render_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "renaissance",
+          "preset": 1,
+          "model": "default",
+          "compute": false,
+          "palette": 6,
+          "seed": 1380273729,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "d006415f104d72b2",
+          "state_hash": "bb91cea8c9cec0de"
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "renaissance",
+          "preset": 1,
+          "model": "default",
+          "compute": true,
+          "palette": 6,
+          "seed": 1380273729,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "d006415f104d72b2",
+          "state_hash": "bb91cea8c9cec0de"
+        }
+      ],
+      "benchmark_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": false,
+          "scenes": [
+            {
+              "scene": "renaissance",
+              "model": "default",
+              "sim_p50_us": 314,
+              "sim_p99_us": 1130,
+              "sim_max_us": 1130,
+              "raster_p50_us": 113,
+              "raster_p99_us": 791,
+              "raster_max_us": 791,
+              "arena_bytes": 101376
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": true,
+          "scenes": [
+            {
+              "scene": "renaissance",
+              "model": "default",
+              "sim_p50_us": 220,
+              "sim_p99_us": 532,
+              "sim_max_us": 532,
+              "raster_p50_us": 118,
+              "raster_p99_us": 242,
+              "raster_max_us": 242,
+              "arena_bytes": 101376
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renaissance",
+      "preset": 2,
+      "name": "Mycelial Expanse",
+      "native_png": "renaissance-2.png",
+      "animation": "renaissance-2.webp",
+      "rgb_sha256": "af9ba26276586de8257891c69eadda414be39739472ca36d3e2becd121fdd04e",
+      "render_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "renaissance",
+          "preset": 2,
+          "model": "default",
+          "compute": false,
+          "palette": 7,
+          "seed": 1380273729,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "b51be3d2a29da451",
+          "state_hash": "0bbb2c70e0d5a6f4"
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "renaissance",
+          "preset": 2,
+          "model": "default",
+          "compute": true,
+          "palette": 7,
+          "seed": 1380273729,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "b51be3d2a29da451",
+          "state_hash": "0bbb2c70e0d5a6f4"
+        }
+      ],
+      "benchmark_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": false,
+          "scenes": [
+            {
+              "scene": "renaissance",
+              "model": "default",
+              "sim_p50_us": 208,
+              "sim_p99_us": 316,
+              "sim_max_us": 316,
+              "raster_p50_us": 86,
+              "raster_p99_us": 142,
+              "raster_max_us": 142,
+              "arena_bytes": 101376
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": true,
+          "scenes": [
+            {
+              "scene": "renaissance",
+              "model": "default",
+              "sim_p50_us": 152,
+              "sim_p99_us": 243,
+              "sim_max_us": 243,
+              "raster_p50_us": 103,
+              "raster_p99_us": 169,
+              "raster_max_us": 169,
+              "arena_bytes": 101376
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expedition",
+      "preset": 0,
+      "name": "Cloudfall Gorge",
+      "native_png": "expedition-0.png",
+      "animation": "expedition-0.webp",
+      "rgb_sha256": "0f01e841d308673cec8176aa65d17cb94fb88509a3ba968b68b99c85775ee9da",
+      "render_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "expedition",
+          "preset": 0,
+          "model": "default",
+          "compute": false,
+          "palette": 4,
+          "seed": 1163415621,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "6bbed0f434e5187a",
+          "state_hash": "f3a80f5346c5d0f7"
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "expedition",
+          "preset": 0,
+          "model": "default",
+          "compute": true,
+          "palette": 4,
+          "seed": 1163415621,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "6bbed0f434e5187a",
+          "state_hash": "f3a80f5346c5d0f7"
+        }
+      ],
+      "benchmark_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": false,
+          "scenes": [
+            {
+              "scene": "expedition",
+              "model": "default",
+              "sim_p50_us": 333,
+              "sim_p99_us": 597,
+              "sim_max_us": 597,
+              "raster_p50_us": 100,
+              "raster_p99_us": 158,
+              "raster_max_us": 158,
+              "arena_bytes": 101376
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": true,
+          "scenes": [
+            {
+              "scene": "expedition",
+              "model": "default",
+              "sim_p50_us": 267,
+              "sim_p99_us": 801,
+              "sim_max_us": 801,
+              "raster_p50_us": 101,
+              "raster_p99_us": 218,
+              "raster_max_us": 218,
+              "arena_bytes": 101376
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expedition",
+      "preset": 1,
+      "name": "Obsidian Metropolis",
+      "native_png": "expedition-1.png",
+      "animation": "expedition-1.webp",
+      "rgb_sha256": "10fdcb1815243c39afe235274a2d2e3e2dc705d6216f60b61f90a23cbebf05b9",
+      "render_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "expedition",
+          "preset": 1,
+          "model": "default",
+          "compute": false,
+          "palette": 0,
+          "seed": 1163415621,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "aa1c295ffe5d6a99",
+          "state_hash": "22a168258c85c8b6"
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "expedition",
+          "preset": 1,
+          "model": "default",
+          "compute": true,
+          "palette": 0,
+          "seed": 1163415621,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "aa1c295ffe5d6a99",
+          "state_hash": "22a168258c85c8b6"
+        }
+      ],
+      "benchmark_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": false,
+          "scenes": [
+            {
+              "scene": "expedition",
+              "model": "default",
+              "sim_p50_us": 180,
+              "sim_p99_us": 365,
+              "sim_max_us": 365,
+              "raster_p50_us": 88,
+              "raster_p99_us": 142,
+              "raster_max_us": 142,
+              "arena_bytes": 101376
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": true,
+          "scenes": [
+            {
+              "scene": "expedition",
+              "model": "default",
+              "sim_p50_us": 171,
+              "sim_p99_us": 261,
+              "sim_max_us": 261,
+              "raster_p50_us": 99,
+              "raster_p99_us": 155,
+              "raster_max_us": 155,
+              "arena_bytes": 101376
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expedition",
+      "preset": 2,
+      "name": "Spectral Dunes",
+      "native_png": "expedition-2.png",
+      "animation": "expedition-2.webp",
+      "rgb_sha256": "5645a11a31235af33ab1eebb7d37fe077d65b4d899eaf8d51fd63130b562f2e7",
+      "render_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "expedition",
+          "preset": 2,
+          "model": "default",
+          "compute": false,
+          "palette": 5,
+          "seed": 1163415621,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "eae8541650305220",
+          "state_hash": "0de9785aaec475fb"
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "build_identity": "VISIONS_BUILD:4fd4fedf5f84:clean",
+          "scene": "expedition",
+          "preset": 2,
+          "model": "default",
+          "compute": true,
+          "palette": 5,
+          "seed": 1163415621,
+          "steps": 240,
+          "arena_bytes": 101376,
+          "frame_hash": "eae8541650305220",
+          "state_hash": "0de9785aaec475fb"
+        }
+      ],
+      "benchmark_receipts": [
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": false,
+          "scenes": [
+            {
+              "scene": "expedition",
+              "model": "default",
+              "sim_p50_us": 309,
+              "sim_p99_us": 1397,
+              "sim_max_us": 1397,
+              "raster_p50_us": 136,
+              "raster_p99_us": 1447,
+              "raster_max_us": 1447,
+              "arena_bytes": 101376
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "evidence": "native-host-only",
+          "source": "4fd4fedf5f84",
+          "source_dirty": false,
+          "lcd_transfer": "NOT-RUN",
+          "compute": true,
+          "scenes": [
+            {
+              "scene": "expedition",
+              "model": "default",
+              "sim_p50_us": 147,
+              "sim_p99_us": 240,
+              "sim_max_us": 240,
+              "raster_p50_us": 101,
+              "raster_p99_us": 154,
+              "raster_max_us": 154,
+              "arena_bytes": 101376
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
