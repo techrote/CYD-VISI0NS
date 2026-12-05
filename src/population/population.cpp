@@ -49,7 +49,10 @@ const SceneInfo kInfo[SceneCount] = {
   {"strata-frontier", "FRONTIER ATLAS", "Voxel landscapes", "Open eclipse dunes, mineral shoals and a continuous sandstone descent", "Travel speed", "Eye height", {"Eclipse Expanse", "Prismatic Shoals", "Saffron Escarpment"}, 101376, 0x53545246u},
   {"volume-relics", "SKYBOUND RELICS", "Packed voxel volumes", "Finite arches, suspended islands and luminous gates with open voids", "Travel speed", "Eye height", {"Aether Arches", "Floating Citadel", "Halo Gate"}, 101376, 0x564f4c52u},
   {"volume-life", "LIVING VOLUMES", "Packed voxel volumes", "Lantern crowns, porous coral and floating mineral masses", "Travel speed", "Eye height", {"Lantern Forest", "Coral Vaults", "Bioluminescent Drift"}, 101376, 0x564f4c4cu},
-  {"volume-horizons", "DEEP HORIZONS", "Packed voxel volumes", "Finite viaducts, hollow mountains and a volcanic descent", "Travel speed", "Eye height", {"Cobalt Viaduct", "Hollow Mountain", "Ember Descent"}, 101376, 0x564f4c48u}
+  {"volume-horizons", "DEEP HORIZONS", "Packed voxel volumes", "Finite viaducts, hollow mountains and a volcanic descent", "Travel speed", "Eye height", {"Cobalt Viaduct", "Hollow Mountain", "Ember Descent"}, 101376, 0x564f4c48u},
+  {"kinetic-cosmos", "KINETIC COSMOS", "Animated voxel structures", "Orbiting satellites, rotating lattice cages and turning monumental rings", "Travel speed", "Eye height", {"Astral Orrery", "Tesseract Garden", "Gyre Cathedral"}, 101376, 0x4b494e43u},
+  {"kinetic-life", "KINETIC LIFE", "Animated voxel structures", "Pulsating medusae, twisting helices and flapping flying mantas", "Travel speed", "Eye height", {"Medusa Sea", "Helix Gardens", "Manta Drift"}, 101376, 0x4b494e4cu},
+  {"kinetic-machina", "KINETIC MACHINA", "Animated voxel structures", "Turning rotors, floating lanterns and a continuous volcanic descent", "Travel speed", "Eye height", {"Clockwork Viaduct", "Monsoon Lanterns", "Furnace Run"}, 101376, 0x4b494e4du}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -77,6 +80,7 @@ Scene* createPopulationScene(size_t index) {
     case AtlasCelestialIndex: return makeAtlasCelestial(); case AtlasBiomesIndex: return makeAtlasBiomes(); case AtlasVoyagerIndex: return makeAtlasVoyager();
     case StrataDepthsIndex: return makeStrataDepths(); case StrataSkyworksIndex: return makeStrataSkyworks(); case StrataFrontierIndex: return makeStrataFrontier();
     case VolumeRelicsIndex: return makeVolumeRelics(); case VolumeLifeIndex: return makeVolumeLife(); case VolumeHorizonsIndex: return makeVolumeHorizons();
+    case KineticCosmosIndex: return makeKineticCosmos(); case KineticLifeIndex: return makeKineticLife(); case KineticMachinaIndex: return makeKineticMachina();
     default: return nullptr;
   }
 }

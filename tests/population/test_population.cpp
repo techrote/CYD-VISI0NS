@@ -448,7 +448,8 @@ int main(int argc, char** argv) {
       "stormglass-v2a", "stormglass-v2b", "renaissance", "expedition",
       "atlas-celestial", "atlas-biomes", "atlas-voyager",
       "strata-depths", "strata-skyworks", "strata-frontier",
-      "volume-relics", "volume-life", "volume-horizons"
+      "volume-relics", "volume-life", "volume-horizons",
+      "kinetic-cosmos", "kinetic-life", "kinetic-machina"
     };
     require(count == population::SceneCount &&
             count == sizeof(expected) / sizeof(expected[0]),

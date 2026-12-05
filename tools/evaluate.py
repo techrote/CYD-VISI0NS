@@ -18,7 +18,7 @@ from pathlib import Path
 
 SCENES = ["plasma", "interference", "warp", "spectral", "fractal", "gate", "ashfire", "kaleido",
           "glyphfall", "attractor", "flowfield", "morphogen", "excitable", "organism", "feedback", "voxel", "reticulum", "fluid", "voxelworld", "tidelock",
-          "squallglass", "canopy", "riftvoxel", "solarflux", "saltglass", "stormglass", "verdantsink", "citadelpass", "stormglass-v2a", "stormglass-v2b", "renaissance", "expedition", "atlas-celestial", "atlas-biomes", "atlas-voyager", "strata-depths", "strata-skyworks", "strata-frontier", "volume-relics", "volume-life", "volume-horizons"]
+          "squallglass", "canopy", "riftvoxel", "solarflux", "saltglass", "stormglass", "verdantsink", "citadelpass", "stormglass-v2a", "stormglass-v2b", "renaissance", "expedition", "atlas-celestial", "atlas-biomes", "atlas-voyager", "strata-depths", "strata-skyworks", "strata-frontier", "volume-relics", "volume-life", "volume-horizons", "kinetic-cosmos", "kinetic-life", "kinetic-machina"]
 # Exact classic-family model strings returned by the pinned Arduino core's
 # Esp.cpp. An ESP32 prefix alone would also admit S2/C6 and future families.
 CLASSIC_CHIPS = {"ESP32-D0WDQ6-V3", "ESP32-D0WDQ6", "ESP32-D0WD-V3", "ESP32-D0WD",
@@ -317,6 +317,11 @@ def plan(name: str) -> list[dict]:
                 for cycle in range(2) for scene, palettes in families for p in range(3)]
     if name == "volume":
         families = (("volume-relics", (2, 3, 5)), ("volume-life", (7, 2, 3)), ("volume-horizons", (4, 1, 1)))
+        return [dict(scene=scene, preset=p, palette=palettes[p], rows=16, parallel=1, compute=1,
+                     transport="stream", cycle=cycle)
+                for cycle in range(2) for scene, palettes in families for p in range(3)]
+    if name == "kinetic":
+        families = (("kinetic-cosmos", (2, 3, 5)), ("kinetic-life", (3, 7, 2)), ("kinetic-machina", (4, 3, 1)))
         return [dict(scene=scene, preset=p, palette=palettes[p], rows=16, parallel=1, compute=1,
                      transport="stream", cycle=cycle)
                 for cycle in range(2) for scene, palettes in families for p in range(3)]
@@ -737,7 +742,7 @@ def main() -> None:
     cap = sub.add_parser("capture", help="Capture finite benchmarks from already installed VISI0NS firmware")
     cap.add_argument("--port", required=True); cap.add_argument("--expected-mac", required=True)
     cap.add_argument("--expected-source"); cap.add_argument("--out", type=Path, required=True)
-    cap.add_argument("--plan", choices=("quick", "portfolio", "endurance", "display", "transport", "damage", "compute", "models", "voxelworld", "tidelock", "voxelrows", "voxelparallel", "voxeltransport", "voxelreference", "voxelrenaissance", "atlas", "strata", "volume"), default="quick")
+    cap.add_argument("--plan", choices=("quick", "portfolio", "endurance", "display", "transport", "damage", "compute", "models", "voxelworld", "tidelock", "voxelrows", "voxelparallel", "voxeltransport", "voxelreference", "voxelrenaissance", "atlas", "strata", "volume", "kinetic"), default="quick")
     cap.add_argument("--samples", type=int, choices=range(1,129), default=96, metavar="1..128")
     cap.add_argument("--timeout", type=float, default=180)
     kernels=sub.add_parser("kernels",help="Capture finite numerical gates and matched target kernel timings")
