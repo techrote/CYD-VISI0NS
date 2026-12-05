@@ -7,64 +7,53 @@ firmware on a physical board.
 
 ## Mission CYD
 
-The current installed image is the O2 voxel app with Stormglass Reach, corrected
-Verdant Sink, Citadel Pass, and the Stormglass v2a/v2b derivatives. It was
-installed through the resident updater at `0x190000` on COM28. The mission
-CYD is ESP32-D0WD-V3 revision 3.1, MAC `b8:bb:11:82:b2:24`, with 4 MiB flash
-and no initialized PSRAM. CPU is 240 MHz; ILI9341 writes are 40 MHz SPI.
-Output is native 320×240 RGB565. COM16 and COM27 are other specimens and are
-not part of this campaign.
+The mission CYD is COM28, MAC b8:bb:11:82:b2:24, ESP32-D0WD-V3 revision
+3.1 with 4 MiB flash and no PSRAM. CPU is 240 MHz; ILI9341 writes are 40 MHz
+SPI and output is native 320×240 RGB565. COM16 and COM27 are other specimens
+and were not accessed during this campaign.
 
 | Identity | Value |
 |---|---|
-| Retained application | [Stormglass v2 registered O2 image](../experiments/voxel-worlds-003/evidence/stormglass-v2-registered-001/ota-app-only/firmware/firmware.bin) |
-| Image length | 669,504 bytes |
-| Image SHA-256 | `0d65a6a28662344d7052d944742bc15d22e73be358cf75c6ae69a24bf91ea132` |
-| Source-tree digest | `0ce3c10c0b5e04fa670dfd4504b71fa00b45d4f6a7b8e73fd951768e31bd7a51` |
-| Source commit | `1671aa12eabf3c48362a38bd02579a01575ad5e7` plus dirty changes |
-| Running/selected slot | `0x190000`, VALID (`image_state=2`) |
-| Last displayed scene | Stormglass v2a, preset 0, HUD off, native 320×240, stream transport; resident status verified after the owner’s reset, both captures and the final transport selection |
-| Qualification | Window and stream paths: 36 cohorts / 3,456 samples. Every v2a/v2b preset passed the 12 FPS floor; worst interval 50,220 µs (19.91 FPS). |
-| Package/evidence | [Retained app-only manifest](../experiments/voxel-worlds-003/evidence/stormglass-v2-registered-001/ota-app-only/manifest.json), [window physical report](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/stormglass-v2-install-001/physical-qualification-001/PHYSICAL-RESULTS-001.md), [transport A/B and raw evidence](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/stormglass-v2-install-001/transport-stream-ab-001/PHYSICAL-TRANSPORT-AB-001.md), [reproducible A/B analyzer](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/stormglass-v2-install-001/transport-stream-ab-001/analyze_transport_ab.py) |
+| Retained application | [Clean integrated O3 image](../experiments/voxel-worlds-001/evidence/native-rendering-renaissance-001/installed-image-001/ota-app-only/firmware/firmware.bin) |
+| Image length | 692,944 bytes |
+| Image SHA-256 | 93bab76b81eeb796d82806794565c748a73e19eaf5fc71631db6f95d2b594342 |
+| Source-tree digest | 722deee8f04005fa401104affbb47f7fd0145c20b145828c637ef683821e7bae |
+| Source commit | 35301f769b7a2e2fcb0d79c7258ab7f19a53b6b6, clean |
+| Running/selected slot | 0x190000, VALID (image_state=2, state_result=0) |
+| First-frame self-test | PASS; qualification_reject=false |
+| Last displayed scene | Renaissance, preset 0, HUD off, window transport; native 320×240 |
+| Physical matrix | Four voxel families × three presets × two transports × two repeats; 48 cohorts / 4,608 frames. All frames passed the >12 FPS interval floor; none met the 28 FPS stretch. |
+| Package and evidence | [Immutable image record](../experiments/voxel-worlds-001/evidence/native-rendering-renaissance-001/installed-image-001/README.md), [install receipt](../experiments/voxel-worlds-001/evidence/native-rendering-renaissance-001/ota-install-final-002/receipt.json), [physical report](../experiments/voxel-worlds-001/evidence/native-rendering-renaissance-001/final-physical-campaign-002/PHYSICAL-QUALIFICATION.md) |
 
-Both physical captures verify the image on COM28 before and after 36 matched
-cohorts; the separate post-campaign status also verifies stream selection.
-COM16 and COM27 remain separate specimens and were not
-touched. The app is an experimental development image, not a release build.
-The owner reset the CYD after a suspected title-click hang; read-only status
-and the completed capture show a responsive application, so the observed pause
-was consistent with unlucky timing rather than a confirmed crash. The
-startup `ota_self_test` event was not captured during installation and remains
-an evidence gap; the running image reports ready and VALID.
+The exact-image campaign reported pooled median interval 48.220 ms (20.74 FPS),
+P95 53.998 ms, P99 54.037 ms and a worst interval of 55.169 ms (18.13 FPS
+equivalent). Minimum free heap was 128,152 bytes and the largest free block
+86,004 bytes. No malformed UART rows, invalid cohorts or telemetry-drop
+increases occurred. Window and stream output hashes matched in all 24 paired
+comparisons.
 
-The merged laboratory source additionally restores the original compositor's
-wire-order submission type: optimized compositor tiles were already byte
-swapped and must use `lgfx::swap565_t` to avoid a second conversion. The mask
-path already used that type correctly. This source repair does not alter the
-installed candidate-004 image, whose gallery uses `richer_main.cpp` rather than
-the original lab's `main.cpp`. A mocked submission regression checks generated
-compositor bytes against its scalar oracle; changed-lab physical readback
-remains pending a separately identified image and campaign.
+This qualifies firmware frame rendering, submission and transfer timing. LCD
+GRAM contents, optical panel scanout, tearing, color correctness and
+contact-to-photon latency were not measured. The first-frame OTA self-test did
+pass during installation, unlike the older Stormglass and Saltglass records.
+The app is an experimental development image, not a production release.
 
 ## Previous richer candidate-004 gallery (historical image)
 
-Richer candidate 004, which preceded the current Saltglass install, has 114
+Richer candidate 004 is an earlier exact-image checkpoint and is not the current installation. It has 114
 scenes: 36 new fields/material textures, 72 preserved Claude
 HQ scenes, and six dramatic derivatives. A separate PFX renderer provides
 serial control of layered procedural fields. See the
 [richer-effects guide](../experiments/physical-envelope-001/RICHER-EFFECTS-001.md)
 for commands and scene ranges.
 
-The Foundation instrument in the repository-root `src/`, `include/` and
-CMake/PlatformIO projects registers 20 scenes and 60 presets. Native and
-target-build checks pass; physical qualification is scene-specific. Its
-current board image is the Stormglass v2 O2 app recorded above, not the
-historical Saltglass checkpoint. The corrected trio remains a prior
-exact-image qualification.
-See [Foundation findings](MISSION-FINDINGS.md) and
-[physical evaluation](PHYSICAL-EVALUATION.md). Building the root default
-PlatformIO environment therefore produces a different application from the
-currently installed richer gallery.
+The repository-root Foundation application registers five kernel scenes and 27
+population scenes (96 preset frames). Native and target builds pass; physical
+qualification remains scene-specific. The current O3 image is the integrated
+Foundation application, not the historical richer gallery. See
+[Foundation findings](MISSION-FINDINGS.md) and
+[physical evaluation](PHYSICAL-EVALUATION.md). The default PlatformIO
+environment is not the resident-OTA application build.
 
 | Gesture | Intended behavior |
 |---|---|
@@ -102,77 +91,54 @@ does not convert pending or failed measurements into physical acceptance.
 
 ## Current voxel campaign
 
-The installed O2 app registers the original trio plus Stormglass v2a (`Cobalt
-Runnel`) and v2b (`Low Squall Run`). The corrected Verdant Sink route and its
-three-scene measurements remain qualified for the earlier exact app image;
-the current image has not repeated that trio matrix. The current exact-image
-measurements cover both new Stormglass derivatives.
+The exact installed O3 image contains the original native voxel worlds, Tidelock,
+Renaissance and Expedition. The final physical matrix exercised Voxelworld,
+Tidelock, Renaissance and Expedition at all three presets, over window and
+stream transport, with two repeated 96-frame cohorts per configuration. HUD was
+off, FPS cap disabled, 16-row strips and dual-core compute enabled, and the
+horizon remained automatic. It generated and submitted all 76,800 native pixels
+per frame.
 
-| Scene | Presets/cohorts | Frames | Median | p95 | Max | Worst observed | Minimum free heap / largest block |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Stormglass v2a — Cobalt Runnel | 3 × 3 | 864 | 46,082 µs | 48,173 µs | 49,034 µs | 20.39 FPS | 126,956 / 86,004 B |
-| Stormglass v2b — Low Squall Run | 3 × 3 | 864 | 48,988 µs | 50,038 µs | 50,220 µs | 19.91 FPS | 126,964 / 86,004 B |
+| Scene | Preset | Window median FPS | Stream median FPS | Window max interval | Stream max interval | 12 FPS floor |
+|---|---:|---:|---:|---:|---:|---|
+| Voxelworld | 0–2 | 21.28 / 20.00 / 22.22 | 21.28 / 20.00 / 22.22 | 47.062 / 50.064 / 45.140 ms | 47.088 / 50.089 / 45.124 ms | All 1,152 pass |
+| Tidelock | 0–2 | 21.71 / 22.17 / 21.75 | 21.74 / 22.22 / 21.80 | 47.220 / 46.062 / 47.177 ms | 47.096 / 46.137 / 47.128 ms | All 1,152 pass |
+| Renaissance | 0–2 | 18.52 / 20.83 / 20.00 | 18.52 / 20.83 / 20.00 | 55.169 / 48.150 / 51.128 ms | 54.114 / 48.220 / 50.094 ms | All 1,152 pass |
+| Expedition | 0–2 | 19.23 / 19.23 / 18.87 | 19.23 / 19.23 / 18.87 | 52.089 / 52.180 / 54.132 ms | 52.186 / 52.132 / 54.128 ms | All 1,152 pass |
 
-Each 1,728-sample transport run used full native frames with one fixed
-simulation step and zero per-cohort telemetry drops, totaling 3,456 samples.
-The tested floor was 12 FPS (maximum interval
-83,333 µs); both derivatives passed at maximum scene parameters and horizon
-row 32. Stream transfer matched each preset's final frame/state hash and
-improved median/p95/max across all six scene/preset combinations. Average FPS
-was 21.56→21.89 for v2a and 20.44→20.68 for v2b; peak samples were 22.73 FPS
-(v2a) and 20.92 FPS (v2b) on stream. The setting is now selected on the CYD.
-Both modes leave at least 33 ms of measured frame-interval headroom over the
-12 FPS floor. Median presentation time remains about 34–35 ms, so LCD transfer
-is still the largest single component. The captures provide software frame
-hashes and UART timings, not LCD GRAM readback or multi-day endurance. See the
-[window report](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/stormglass-v2-install-001/physical-qualification-001/PHYSICAL-RESULTS-001.md)
-and [transport A/B report](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/stormglass-v2-install-001/transport-stream-ab-001/PHYSICAL-TRANSPORT-AB-001.md).
+FPS values are reciprocal median intervals, not peak frame rates. Each scene/preset
+row pools two repeats × 96 frames × two transport modes; the full matrix has
+4,608 timed frames. No frame reached 28 FPS. All 24 paired transport runs had
+matching seeds and identical final software frame/state hashes. The physical
+report, analyzer, per-cohort CSV, raw capture data and UART record are retained
+under [final physical campaign 002](../experiments/voxel-worlds-001/evidence/native-rendering-renaissance-001/final-physical-campaign-002/).
 
-The previous Saltglass physical matrices and depth comparisons remain valid
-for their exact earlier images, but no longer describe the installed app.
-Their hashes and limits are retained in the [Saltglass campaign report](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-saltglass-analysis-001/PHYSICAL-RESULTS-001.md)
-and [depth comparison](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-framing-ab-001/README.md).
+The app reports a 101,376-byte scene arena and two 16-row RGB565 strip buffers
+totalling 20,480 bytes. Minimum free heap across samples was 128,152 bytes,
+with an 86,004-byte minimum largest block. The renderer source provides live
+horizon and parameter controls; this timing matrix used automatic horizon and
+fixed parameters (0.5, 0.5). These tests do not imply visual or panel-scanout
+acceptance of every registered scene.
 
-The installed experimental O2 image includes `horizon ROW|auto` and live
-`params X Y`. `horizon` is available in all six physically exercised voxel
-families; automatic/42/32 settings changed software frame hashes in all 33
-tested scene/preset/parameter groups. Saltglass maps Y to camera eye height
-27–39. In Voxel Worlds, Tidelock, Rift Causeway, Saltglass and the Canopy
-routes, Y is scene-local (camera height on terrain scenes, density on Canopy).
-Canopy preset 1 produced identical low/high Y frame hashes; Solar Flux Y is
-flare lift, not camera height. This is software-frame evidence, not LCD GRAM
-readback.
-
-The 99-cohort framing matrix sampled Voxel Worlds, Tidelock, Rift Causeway,
-Canopy, Saltglass and Solar Flux at automatic, row 42 and row 32 framing. It
-recorded 9,504 frames with pooled median/p95/max 41.751/52.974/56.059 ms; all
-met the 83.333 ms (12 FPS) floor. The comparison is exploratory, one cohort
-per configuration, not repeated endurance qualification.
-
-Saltglass draw depth is not live-adjustable. Three O2 images from the same
-source fingerprint were physically measured at compile-time depths 48, 56
-and 72, each with six 96-frame cohorts. Their medians were 37.010/37.001/37.000
-ms, so fewer projection visits did not materially improve complete-frame
-cadence. Keep depth 72 as the full-quality default. Depth 56 and 48 remain
-optional variants; their evidence and host pixel-difference audition are in
-the [physical framing campaign](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-framing-ab-001/README.md).
-
-The exact installed artifact, corrected/failed capture evidence and current
-optimization hypothesis are recorded in the [voxel day ledger](../experiments/voxel-worlds-003/evidence/voxel-day-20261204-001.md)
-and [durable handover](../experiments/voxel-worlds-003/serial-ota-prototype/LUNA-HANDOVER.md).
+Earlier corrected-trio, Saltglass and Stormglass O2 results remain valid for
+their exact historical images and settings, but they do not qualify the current
+O3 image. Their source and raw evidence remain linked in the voxel campaign
+ledger and reports.
 
 ## Next useful physical work
 
-1. Collect an owner visual judgment of v2a versus v2b while each runs on the
-   LCD; this physical performance campaign has no LCD GRAM readback.
-2. Run longer heat/power-cycle stability on the selected Stormglass scene.
-3. Profile scene generation against the roughly 35 ms median presentation
-   component, then use measured timing headroom for optional detail without
-   degrading the current full-quality defaults.
-4. Requalify the corrected three-scene set on the new image if it is to remain
-   a routine lineup; its existing results remain bound to the earlier image.
-5. Preserve both v2 image provenance and the corrected trio package as
-   recoverable checkpoints.
+1. Capture the current four-family O3 matrix with LCD GRAM readback where the
+   screen-capture path is available; the existing UART run does not see panel
+   memory or scanout.
+2. Compare projection and simulation budgets in Renaissance and Expedition,
+   which own the slowest cohorts, then test quality-preserving work reduction
+   against the 20.74 FPS pooled baseline.
+3. Run a longer thermal and power-cycle stability cohort on the exact current
+   image after the optimization choice is frozen.
+4. Expand physical timing to the remaining registered scenes before describing
+   the whole Foundation lineup as qualified.
+5. Keep Stormglass v2c–v2h prototypes isolated until host cross-review and a
+   matched target image provide useful evidence.
 
 [Build and run](BUILD-AND-RUN.md) gives reproducible host, build and capture
 commands. [Performance](PERFORMANCE.md) explains the measured transport limits

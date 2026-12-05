@@ -9,6 +9,30 @@ not enlarge a low-resolution view. There are no text or benchmark overlays in
 the scene image. The output remains the standard Foundation scene, palette and
 parameter interface.
 
+## Current integrated O3 checkpoint — 2026-12-05
+
+The current mission CYD image is the clean integrated O3 build from commit
+35301f769b7a2e2fcb0d79c7258ab7f19a53b6b6, source-tree SHA-256
+722deee8f04005fa401104affbb47f7fd0145c20b145828c637ef683821e7bae, app
+SHA-256 93bab76b81eeb796d82806794565c748a73e19eaf5fc71631db6f95d2b594342.
+It runs VALID in slot 0x190000 and passed the first-frame OTA self-test.
+
+The exact-image matrix covered Voxelworld, Tidelock, Renaissance and Expedition:
+four scene families, all three presets, window/stream transports and two
+repeats of 96 frames. All 4,608 timed frames passed the >12 FPS floor; pooled
+median was 20.74 FPS, slowest interval 55.169 ms (18.13 FPS equivalent), and
+none met 28 FPS. Window/stream software frame/state hashes matched in all
+paired cohorts and telemetry-drop delta was zero. The retained
+[image package](evidence/native-rendering-renaissance-001/installed-image-001/README.md),
+[physical report](evidence/native-rendering-renaissance-001/final-physical-campaign-002/PHYSICAL-QUALIFICATION.md),
+[reproduction analyzer](evidence/native-rendering-renaissance-001/analyze_final_campaign.py)
+and [raw evidence](evidence/native-rendering-renaissance-001/final-physical-campaign-002/)
+bind the measurements to this build.
+
+The sections below preserve the initial three-world study and candidate 001/002
+results as historical exact-image evidence. They do not describe the current
+installed app unless explicitly stated.
+
 ## Worlds
 
 | Preset | Scene | Visual construction |

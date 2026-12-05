@@ -21,10 +21,14 @@ firmware and retains misses as useful evidence.
 | Candidate 004 largest observed free block | 110,580 bytes |
 | Candidate 004 linked program flash | 601,105 / 3,145,728 bytes |
 | Candidate 004 application file | 601,472 bytes |
-| Current Stormglass v2 O2 OTA image (mission app) | 669,504 bytes |
-| Current image static linked RAM | 42,244 / 327,680 bytes |
+| Historical Stormglass v2 O2 OTA image | 669,504 bytes |
+| Current O3 target static linked RAM | 42,244 / 327,680 bytes |
+| Current O3 target linked program flash | 692,581 / 1,572,864 bytes |
+| Current integrated O3 application image | 692,944 bytes |
+| Current integrated O3 source static linked RAM | 42,244 / 327,680 bytes |
 | Current scenes' arena | 101,376 bytes |
-| Minimum observed current v2 free heap / largest block | 126,956 / 86,004 bytes |
+| Historical Stormglass v2 minimum free heap / largest block | 126,956 / 86,004 bytes |
+| Current integrated image minimum free heap / largest block | 128,152 / 86,004 bytes |
 | Historical Saltglass max-depth-72 O2 image | 622,736 bytes |
 
 Byte count, linked flash usage, static RAM, live heap and largest free block
@@ -80,9 +84,9 @@ work separately from the complete displayed-frame path.
 | Richer candidate 004 | Six derivatives × three 600-frame repeats, 10,800 samples; only Ringed World meets inherited target | [Candidate-004 report](../experiments/physical-envelope-001/evidence/richer-effects-004/PHYSICAL-RESULTS-001.md) |
 | Saltglass O2 original image (`ffb3af56…`) | Historical 180-cohort campaign: 17,280/17,280 samples miss >28 FPS; 0/17,280 exceed the 20 FPS floor; median/p95/max 37.014/38.081/38.192 ms | [Original physical results](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-saltglass-analysis-001/PHYSICAL-RESULTS-001.md) |
 | Saltglass depth48/56/72 matched builds | 576 samples per image; median complete-frame intervals 37.010/37.001/37.000 ms; all below the 12 FPS interval limit | [Physical depth comparison](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-framing-ab-001/depth-comparison-001/PHYSICAL-RESULTS-001.md) |
-| Current O2 camera matrix | 99 cohorts / 9,504 frames across six voxel families; pooled median/p95/max 41.751/52.974/56.059 ms; all pass 12 FPS | [Physical framing report](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-framing-ab-001/scene-camera-matrix-001/analysis/PHYSICAL-RESULTS-001.md) |
+| Historical O2 camera matrix | 99 cohorts / 9,504 frames across six voxel families; pooled median/p95/max 41.751/52.974/56.059 ms; all pass 12 FPS | [Physical framing report](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-framing-ab-001/scene-camera-matrix-001/analysis/PHYSICAL-RESULTS-001.md) |
 | Corrected three-scene O2 image | Stormglass, Verdant Sink and Citadel Pass: 9 cohorts / 864 samples per scene; worst maxima 52.091/73.323/51.398 ms; all 2,592 measured samples pass 12 FPS | [Exact-image physical report](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/scene-trio-stress-spatial-fix-001/analysis/PHYSICAL-RESULTS-001.md) |
-| Current Stormglass v2 O2 image | v2a/v2b: 9 cohorts / 864 samples per scene; max 49.034/50.220 ms; all 1,728 measured samples pass 12 FPS; pooled median/p95/max 47.976/50.000/50.220 ms | [Exact-image physical report and 12 FPS analyzer](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/stormglass-v2-install-001/physical-qualification-001/PHYSICAL-RESULTS-001.md) |
+| Historical Stormglass v2 O2 image | v2a/v2b: 9 cohorts / 864 samples per scene; max 49.034/50.220 ms; all 1,728 measured samples pass 12 FPS; pooled median/p95/max 47.976/50.000/50.220 ms | [Exact-image physical report and 12 FPS analyzer](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/stormglass-v2-install-001/physical-qualification-001/PHYSICAL-RESULTS-001.md) |
 | Stormglass v2 window/stream A/B | Same image, 3,456 frames; identical hashes; stream improves median/p95/max in all six scene/preset groups. Mean FPS: v2a 21.562→21.890, v2b 20.443→20.682. | [Transport A/B report](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/stormglass-v2-install-001/transport-stream-ab-001/PHYSICAL-TRANSPORT-AB-001.md) |
 
 Results belong to their exact firmware hashes, workload, transport, parameters
@@ -116,26 +120,19 @@ and the panel has no GRAM readback; neither gap is inferred from software frame 
 includes six repeats for each of 30 preset/parameter/transport configurations,
 all raw-data provenance, and the recovery audit.
 
-The currently installed O2 image is the Stormglass v2 registered build, app
-SHA-256 `0d65a6a28662344d7052d944742bc15d22e73be358cf75c6ae69a24bf91ea132`,
-source-tree fingerprint
-`0ce3c10c0b5e04fa670dfd4504b71fa00b45d4f6a7b8e73fd951768e31bd7a51`.
-The [v2 window-path physical run](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/stormglass-v2-install-001/physical-qualification-001/PHYSICAL-RESULTS-001.md)
-contains 18 cohorts / 1,728 timed frames, matched to MAC `b8:bb:11:82:b2:24`,
-at 240 MHz CPU and 40 MHz LCD. V2a/v2b worst intervals were 49.034/50.220 ms;
-all samples met the current 12 FPS limit. V2a/v2b medians were 46.082/48.988 ms.
-A second matched [window/stream comparison](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/stormglass-v2-install-001/transport-stream-ab-001/PHYSICAL-TRANSPORT-AB-001.md)
-found mean rates of 21.562→21.890 FPS for v2a and 20.443→20.682 FPS for v2b;
-peak stream samples were 22.729 and 20.922 FPS. Stream retained identical
-per-preset seeds and final frame/state hashes and improved median/p95/max intervals across
-all six combinations. The CYD is left on v2a in stream mode. Median presentation
-time fell from about 35.1 to 34.5 ms (v2a) and 34.5 to 33.9 ms (v2b), remaining
-the largest measured component. LCD readback and longer endurance are out of
-scope.
-
+The Stormglass v2 registered O2 image is a historical checkpoint and is no
+longer installed. Its exact-image window-path run covered 18 cohorts / 1,728
+timed frames at 240 MHz CPU and 40 MHz LCD. V2a/v2b worst intervals were
+49.034/50.220 ms; every sample passed the 12 FPS floor. V2a/v2b medians were
+46.082/48.988 ms. A matched window/stream comparison found mean rates of
+21.562→21.890 FPS for v2a and 20.443→20.682 FPS for v2b; peak stream samples
+were 22.729 and 20.922 FPS. Paired seeds and final frame/state hashes matched,
+and stream improved median/p95/max across all six combinations. The old
+campaign ended on v2a in stream mode. Its exact reports remain linked here;
+those measurements do not describe the current O3 app.
 The corrected original trio remains physically qualified on its separate exact
 image: 27 cohorts / 2,592 timed frames and a 73.323 ms worst interval in
-Verdant Sink. Requalify it on the current image before treating all five scenes
+Verdant Sink. Requalify it on the current integrated image before treating all five scenes
 as one fully validated lineup.
 
 The current source also contains the lightweight live horizon-row command and

@@ -6,7 +6,7 @@
   "build": {
     "compiler": "C:\\Program Files\\LLVM\\bin\\clang++.exe",
     "compiler_version": "clang version 23.1.4 (https://github.com/llvm/llvm-project 7a941dfb2877a0b8cf30323fefa85ad019e0b0f5)",
-    "renderer_executable_sha256": "a15780a8c25cc0a9ad46bef36034e3b14f8641717d616a0fdfd2cbe85236c5c4",
+    "renderer_executable_sha256": "f83ed7f8c116f016bac63846547eefa6792b613912223d0d38865a7a013ee64c",
     "renderer_harness_sha256": "167899c60fc36fd82eb31b519546765b7e3bbd6521da70a1b1ff0b3853ae7a4a",
     "input_source_sha256": {
       "experiments/artist-packs-001/src/retro29_art_pack.h": "144755c23b229fef1bdee3ec7491eeaf8774d7ef05923d29bfaf8dfe6355e3b2",
@@ -22,9 +22,9 @@
     "input_scene_count": 1536,
     "output_frame_count": 1538,
     "render_count": 1538,
-    "compile_seconds": 9.58,
-    "render_seconds": 7.174,
-    "total_seconds": 35.29,
+    "compile_seconds": 9.312,
+    "render_seconds": 6.332,
+    "total_seconds": 33.948,
     "retained_png_bytes": 19507967,
     "qualification": "Renderer previews at tick 17; target FPS classes are design goals, not measured results."
   },
