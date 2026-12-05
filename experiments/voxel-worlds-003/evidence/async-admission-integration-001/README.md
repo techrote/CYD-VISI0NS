@@ -25,10 +25,22 @@ command/private FreeRTOS producer. Ordinary behavior is unchanged.
 Logs/model commands/bounds remain here. D37 evaluator is untouched; the new
 native build uses `out/async-admission-native-001`.
 
+## Clean full-image checkpoint
+
+Clean source `3c8744f8eab50fea86a4654105c34ef2fd539aea`, tree
+`5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52`.
+All168 input bytes match HEAD. Full target passes185.11s; post-freeze native
+16/16 passes28.09s. [App-only manifest](candidate-image-001/ota-app-only/manifest.json):
+847,040 B, SHA256 `7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e`.
+Linked program846,677 B/static42,956 B, +43,184 B program/BIN and +80 B static
+versus D37. These are link deltas, not live allocator results.
+[Retained methods/compiler hash](target-retention-001.json) and
+[ELF/map archive](debug-symbols-001/receipt.json) preserve exact provenance;
+never upload that archive. Nine offline installer/package guards pass.
+
 ## Next gates
 
-Freeze/commit inputs, build/package full dedicated target with new complete
-marker, then repeat resident install/first-frame PASS/selected-running VALID.
+Source freeze/build/package pass. Finish independent rig review, then repeat resident install/first-frame PASS/selected-running VALID.
 Use the independently reviewed physical rig for one quiet probe before repeats.
 Never upload an isolated object or old dirty shadow image.
 

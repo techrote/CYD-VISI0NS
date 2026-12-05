@@ -43,6 +43,10 @@ The [latest non-reset status](../experiments/voxel-worlds-003/evidence/amber003-
 Initial plus follow-up evidence contains 96 cohorts / 9,216 timed intervals and 96 exact cohort-final native pairs. This is not a native check of every displayed frame. Broader control extremes/routes, owner motion, optical cadence and endurance remain separate. The older
 batching/DMA images below remain independent immutable checkpoints.
 
+## Next image: allocation probe compiled, not installed
+
+The [admission integration](../experiments/voxel-worlds-003/evidence/async-admission-integration-001/README.md) is clean source3c8744f8, tree5360b368 (full values in its report), app SHA256 `7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e`. Full dedicated target/post-freeze native16/16 pass. BIN847,040 B/static42,956 B. All168 input bytes match HEAD; methods/compiler hash/ELF-map provenance pass. Model67 restores/11faults and nine offline installer guards pass. It completes an opt-in copied job then restores frame0; no prepared image is displayed or FPS claimed. Rig/review, resident install, actual allocation/task admission and repeated cleanup remain next gates. D37 is still installed, COM28 closed.
+
 ## Completed update-batching timing qualification — 2026-12-05
 
 The previous qualified batching image was clean source

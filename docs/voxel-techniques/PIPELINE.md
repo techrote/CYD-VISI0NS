@@ -303,6 +303,10 @@ The separately gated [admission probe](../../experiments/voxel-worlds-003/protot
 
 Its classic target accounting requests 76,800 B back + 2,272 B aligned control + 8,192 B stack + 344 B API TCB type = **87,608 nominal extra dynamic bytes**, before allocator overhead, fragmentation and deferred cleanup. The actual dynamic TCB request is not proved by the API type size. Complete target link/model/native restore checks pass; installation, repeated real allocation, resource recovery and async display remain pending. The probe never displays its prepared image or reports a speedup. These contracts and failure paths are reusable even if the eventual pipeline proves slower.
 
+The later [finite async-display core](../../experiments/voxel-worlds-003/prototype-async-display-001/README.md) implements the next ownership stage without changing App/Pipeline APIs. A fieldwise Sink bridge connects a private Pipeline/SerialRows to the live Sink contract; it adds no implicit swap or borrow. Core0 produces back while core1 expands and submits front, then promotes only after the last real wait. Distinct displayed/prepared sequences and control revisions expose the one-prepared-frame latency and final unshown result. Its bounded runner accepts 1…128 presents with one reusable packet, no per-frame UART or sample allocation.
+
+That portable specimen passes 240 exact RGB565 frames/600 contexts and 8,400 held-strip lease assertions with a real host producer; boolean I/O failures drain before stop. Classic SDK O3 objects retain the methods and bind 253 dependencies plus the compiler executable. Session/packet/frame-result sizes are 152/640/184 B; the finite runner's static compiler frame is 912 B, not a call-chain peak or physical high-water mark. It uses the older Amber002/current-M projection, so a future A/B must name that difference from Amber003. Full target command integration, physical overlap, unique-frame cadence and input latency remain pending; this core is not an installed async renderer.
+
 ## 8. Catch-up scheduling can obscure the result
 
 The completed batch 002 experiment now demonstrates the catch-up cost on the

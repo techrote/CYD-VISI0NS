@@ -83,7 +83,8 @@
   "pending_physical_candidates": [
     "experiments/voxel-worlds-003/prototype-voxel-double-index-002/README.md",
     "experiments/voxel-worlds-003/prototype-async-admission-001/README.md",
-    "experiments/voxel-worlds-003/prototype-amber-grain-lut-001/README.md"
+    "experiments/voxel-worlds-003/prototype-amber-grain-lut-001/README.md",
+    "experiments/voxel-worlds-003/prototype-async-display-001/README.md"
   ],
   "scope": "Measured firmware timing and software oracles are image/workload specific. Candidate host or compile evidence does not establish a target gain; LCD GRAM, optical motion and longer endurance remain separate.",
   "current_measured_checkpoint": {
@@ -239,5 +240,15 @@
       "LCD GRAM and optical cadence",
       "long endurance"
     ]
+  },
+  "next_integrated_checkpoint": {
+    "source_commit": "3c8744f8eab50fea86a4654105c34ef2fd539aea",
+    "source_tree_sha256": "5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52",
+    "app_sha256": "7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e",
+    "app_bytes": 847040,
+    "linked_program_bytes": 846677,
+    "linked_static_ram_bytes": 42956,
+    "status": "Clean full target/native and package pass; NOT installed or physically admitted",
+    "report": "experiments/voxel-worlds-003/evidence/async-admission-integration-001/README.md"
   }
 }

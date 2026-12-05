@@ -1,0 +1,12 @@
+pipeline.h:27:16:virtual bool visions::display::Sink::prepare(visions::display::Rect, uint16_t*)	48	static
+session.h:15:8:virtual bool visions::async_display::SinkBridge::beginFrame()	32	static
+session.h:17:8:virtual bool visions::async_display::SinkBridge::submit(async_display_kernel::display::Rect, uint16_t*)	64	static
+session.h:18:8:virtual bool visions::async_display::SinkBridge::wait()	32	static
+session.h:19:8:virtual void visions::async_display::SinkBridge::endFrame()	32	static
+session.h:12:7:visions::async_display::SinkBridge::~SinkBridge()	32	static
+session.h:12:7:virtual visions::async_display::SinkBridge::~SinkBridge()	32	static
+session.h:16:8:virtual bool visions::async_display::SinkBridge::prepare(async_display_kernel::display::Rect, uint16_t*)	64	static
+session.cpp:13:6:bool visions::async_display::Session::begin(const visions::async_display::Start&, async_display_kernel::double_index::Hook)	688	static
+session.cpp:28:6:bool visions::async_display::Session::prepare(const visions::FrameContext*, unsigned int, const visions::Palette&, uint64_t)	672	static
+session.cpp:38:6:bool visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)	192	static
+session.cpp:51:6:bool visions::async_display::Session::stop()	112	static
