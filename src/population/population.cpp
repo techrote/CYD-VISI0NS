@@ -43,7 +43,10 @@ const SceneInfo kInfo[SceneCount] = {
   {"expedition", "EXPEDITION", "Voxel landscapes", "Continuous native canyon, city and dune routes", "Travel speed", "Eye height", {"Cloudfall Gorge", "Obsidian Metropolis", "Spectral Dunes"}, 101376, 0x45585045u},
   {"atlas-celestial", "CELESTIAL ATLAS", "Voxel landscapes", "Native glacial fjords, volcanic calderas and planetary impact basins", "Travel speed", "Eye height", {"Aurora Fjords", "Cinder Caldera", "Pale Ring Basin"}, 101376, 0x41544c43u},
   {"atlas-biomes", "ALIEN BIOMES", "Voxel landscapes", "Native coral atolls, fungal hills and luminous faultlands", "Travel speed", "Eye height", {"Coral Labyrinth", "Titan Garden", "Electric Badlands"}, 101376, 0x41544c42u},
-  {"atlas-voyager", "VOYAGER ATLAS", "Voxel landscapes", "Continuous travel through terraced watersheds, megaliths and glacial descents", "Travel speed", "Eye height", {"Terraced Eden", "Megalith Causeway", "Shardfall Pass"}, 101376, 0x41544c56u}
+  {"atlas-voyager", "VOYAGER ATLAS", "Voxel landscapes", "Continuous travel through terraced watersheds, megaliths and glacial descents", "Travel speed", "Eye height", {"Terraced Eden", "Megalith Causeway", "Shardfall Pass"}, 101376, 0x41544c56u},
+  {"strata-depths", "SUBTERRANEAN ATLAS", "Dual-surface voxel worlds", "Flooded crystal grottos, fiery chambers and luminous caverns", "Travel speed", "Eye height", {"Lapis Grotto", "Ember Vault", "Spore Cathedral"}, 101376, 0x53545244u},
+  {"strata-skyworks", "SKYWORKS", "Dual-surface voxel worlds", "Vaulted aqueducts, layered canopy and covered megalithic passages", "Travel speed", "Eye height", {"Celestial Aqueduct", "Glasswood Sanctuary", "Hanging Monastery"}, 101376, 0x53545253u},
+  {"strata-frontier", "FRONTIER ATLAS", "Voxel landscapes", "Open eclipse dunes, mineral shoals and a continuous sandstone descent", "Travel speed", "Eye height", {"Eclipse Expanse", "Prismatic Shoals", "Saffron Escarpment"}, 101376, 0x53545246u}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -69,6 +72,7 @@ Scene* createPopulationScene(size_t index) {
     case StormglassV2BIndex: return makeStormglassV2b();
     case RenaissanceIndex: return makeRenaissance(); case ExpeditionIndex: return makeExpedition();
     case AtlasCelestialIndex: return makeAtlasCelestial(); case AtlasBiomesIndex: return makeAtlasBiomes(); case AtlasVoyagerIndex: return makeAtlasVoyager();
+    case StrataDepthsIndex: return makeStrataDepths(); case StrataSkyworksIndex: return makeStrataSkyworks(); case StrataFrontierIndex: return makeStrataFrontier();
     default: return nullptr;
   }
 }
