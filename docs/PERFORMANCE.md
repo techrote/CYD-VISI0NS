@@ -38,6 +38,9 @@ records its distinct image, live mode, ABBA plan and admission evidence.
 | DMA comparison static linked RAM | 42,820 / 327,680 bytes |
 | DMA comparison linked program flash | 778,429 / 1,572,864 bytes |
 | DMA comparison application image | 778,800 bytes |
+| Batching comparison static linked RAM | 42,876 / 327,680 bytes |
+| Batching comparison linked program flash / application file | 791,197 / 791,568 bytes |
+| Batching comparison minimum timed heap / largest block | 127,496 / 86,004 bytes |
 | Current l/m/n scene arena / application reservation | 101,376 bytes |
 | Historical Stormglass v2 minimum free heap / largest block | 126,956 / 86,004 bytes |
 | Previous four-family image minimum free heap / largest block | 128,152 / 86,004 bytes |
@@ -129,12 +132,50 @@ is effectively tied (9.099 /45.791 ms). Prefer the simpler interleaved path for
 now; grouped mapping has no demonstrated extra benefit. Serial Breakwater
 ignores the compute-worker setting, confirmed by identical measured timings.
 
-The [Amber kernels](../experiments/voxel-worlds-003/prototype-amber-kernel-002/README.md)
-and [exact update batching](../experiments/voxel-worlds-003/prototype-voxel-update-batch-001/README.md)
-have host evidence and cross-review but no physical speedup claim. Batching
-addresses the normal interactive loop's repeated full projections during
-catch-up; the fixed one-step benchmark cannot evaluate that scheduler change.
+The [Amber kernels](../experiments/voxel-worlds-003/prototype-amber-kernel-003/README.md)
+have exact host evidence and cross-review but no physical speedup claim yet.
+Exact update batching now has its own completed physical campaign below;
+the original fixed-one-step kernel matrix did not evaluate that scheduler change.
 See the [physical tables and raw audits](../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md).
+
+## Exact update batching and ordinary cadence — 2026-12-05
+
+The [completed same-image report](../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/PHYSICAL-RESULTS-001.md)
+binds clean source `6802b113`, tree `141fe681…1145b`, app `ee50fd49…5845d`,
+the retained first-frame/VALID installation, 48 fixed-work ABBA cohorts and
+24 ordinary-playback ABBA cohorts. All 72 final software image/state pairs
+match full-tree native references. The 6,912 measured presents retain both
+improvements and valid misses. Settings remain native 320×240, CPU240/LCD40 MHz,
+rows16/window, preset0, prepare1, common workers, palette/parameters/horizon.
+
+The l/m/n static maps and camera evolution do not read intermediate projected
+images. `updateBatch` preserves every supplied simulation context and projects
+only the last image. Other scenes default to sequential updates. No detail,
+colour, pixels, clock or supplied state updates are removed. Single-step
+medians change by at most 1 µs; there is no meaningful one-step gain.
+
+| Scene | Four equal steps/present: median off → on | Interval reduction | Ordinary cap-0 average FPS off → on | Ordinary cap-0 P95 off → on |
+|---|---:|---:|---:|---:|
+| Lantern Gorge | 58.449 → 40.001 ms | 31.56% | 18.738 → 25.003 | 59.208 → 40.102 ms |
+| Amber Shear | 116.989 → 54.985 ms | 53.00% | 8.548 → 18.218 | 118.960 → 55.204 ms |
+| Breakwater interleaved | 69.739 → 42.786 ms | 38.65% | 14.249 → 23.398 | 75.470 → 44.175 ms |
+
+Equal-work N=2/3/4 improves P95/P99/max in every scene; small N=1 tail
+regressions remain in the report. Ordinary modes perform different actual
+step counts and end at different camera positions, each with its own exact
+oracle. Per 96-present ordinary control cohort, Amber drops 192 simulation
+steps and clamps 1,631,297 µs, while Breakwater drops 20 steps; all batched
+ordinary cohorts have zero measured drops/clamp. This concerns simulation
+time, not lost LCD frames. Average FPS is sample count / total interval time.
+
+All 3,456 batch-on intervals pass 12 FPS, with a worst 56.082 ms. The 768
+deadline misses are preserved unbatched Amber samples. None of all 6,912
+samples meets 28 FPS. These are firmware intervals and final software-state
+checks; LCD GRAM, optical refresh, owner motion acceptance and multi-hour
+endurance remain separate. Compiled batching stays off; select `batch 1`
+explicitly for continued measured-world auditions. The [kernel guide](voxel-techniques/KERNELS.md)
+records exactness/preconditions, while the [pipeline guide](voxel-techniques/PIPELINE.md)
+explains the catch-up feedback model, buffers and measurement boundaries.
 
 ## Same-image DMA preparation gains — 2026-12-05
 

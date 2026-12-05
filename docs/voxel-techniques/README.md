@@ -13,8 +13,8 @@ before moving a result to another image, scene, camera or workload.
 | Reimplement the worlds, camera, materials and composition | [Rendering recipes](RENDERING.md) |
 | Choose exact arithmetic and per-pixel kernels | [Kernel recipes and domains](KERNELS.md) |
 | Budget SPI, strips, DMA, workers and byte order | [Pipeline recipes](PIPELINE.md) |
-| Inspect measured samples and current comparisons | [Kernel baseline](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md), [DMA ABBA report](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md) |
-| Reproduce capture and strict analysis | [Kernel rig](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/README.md), [DMA rig](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/README.md) |
+| Inspect measured samples and current comparisons | [Kernel baseline](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md), [DMA ABBA report](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md), [batching report](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/PHYSICAL-RESULTS-001.md) |
+| Reproduce capture and strict analysis | [Kernel rig](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/README.md), [DMA rig](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/README.md), [fixed/ordinary batching rig](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/README.md) |
 | Resume installation and hardware work | [Current board record](../CURRENT-STATE.md), [durable loader handover](../../experiments/voxel-worlds-003/serial-ota-prototype/LUNA-HANDOVER.md) |
 | Select the next experiment | [Concrete run plan](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/NEXT-EXPERIMENTS.md) |
 | Browse source and native visuals | [Prototype index](../../experiments/voxel-worlds-003/prototype-stormglass-v2x/INDEX.md), [exact oracle gallery](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/README.md) |
@@ -35,8 +35,8 @@ software frame/state hash matches the exact native oracle.
 | Breakwater interleaved update worker | Update 18.737→9.088 ms; complete frame 55.115→45.786 ms | Measured; current audition uses interleaved |
 | Breakwater grouped-four | Update 9.099 ms / frame 45.791 ms with worker | Effectively tied; no demonstrated extra gain |
 | Free-peer byte-order preparation before prior DMA wait | Same-image 24-cohort / 2,304-frame ABBA: complete interval P50 improves 2.053–3.058 ms (3.60–7.27%); P95/max improve in all six groups; final native output unchanged | Measured on `a367498a…08bde`; keep live off/on control |
-| Amber sky/shade/quotient caches | 741 full frames per variant, 17,307 state checks, 2,609,376 arithmetic cases; Xtensa objects | Implemented candidates; physical gain pending |
-| Batched voxel updates | 7,680 fixed steps retained, 3,072 final frame/state checks; update projections 6,720→2,688 for tested 1/2/3/4 mixtures | Implemented candidate; target/scheduler checks pass, physical gain pending |
+| Amber sky/shade/quotient caches | Original741 full frames/variant and 2,609,376 arithmetic cases; rebased Amber003 adds 4,800 full frames and an exact column worker | Host/object-qualified candidates; physical gain pending |
+| Batched voxel updates | 72 physical ABBA cohorts / 6,912 presents; N=4 complete medians31.56/53.00/38.65% lower; ordinary average FPS18.74→25.00 /8.55→18.22 /14.25→23.40 | Measured on `ee50fd49…5845d`; live default-off control, all supplied contexts retained; N=1 no meaningful gain |
 
 The newer DMA comparison image is clean source `49c83777…`, tree
 `ada9e830…028b86`, application `a367498a…08bde`, 778,800 bytes and 42,820 bytes
@@ -47,20 +47,31 @@ passed 24 cohorts / 2,304 timed frames with separate image-bound native referenc
 The [results record](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md)
 records all six comparisons, tails, phase costs, memory/stack observations, source provenance and remaining qualification.
 
+The current batching image is clean source `6802b113…`, full tree
+`141fe681bd9f6e523c5728072998ceb5fb9de5349d63db30d355851fdf41145b`, app
+`ee50fd49109900ae4a37311a1b57811aaf4f702e4519f55538edd73f2ed5845d`,
+791,568 B, static RAM42,876 B. It is selected/running VALID at `0x10000`,
+first-frame self-test PASS. Its [complete report](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/PHYSICAL-RESULTS-001.md)
+separates equal supplied contexts from ordinary scheduling. Every final pair
+matches native. All3,456 batch-on intervals pass12FPS; no sample reaches28FPS.
+Ordinary batched cases have zero measured simulation drops/clamp, with
+different actual camera endpoints from the slower controls. Keep optical
+cadence, owner motion acceptance and long endurance as separate gates.
+
 ## Budgets that shape the design
 
 | Allocation / transfer | Bytes or time | Interpretation |
 |---|---:|---|
 | Native RGB565 output | 153,600 B/frame | Packed/indexed state does not reduce full-screen SPI payload |
 | Ideal 40 MHz payload | 30.720 ms/frame | Excludes commands, conversions, waits and scheduling |
-| Current measured presentation phase | Off: about 34–35 ms; on/stream: 32.070–32.375 ms | Includes overlapping raster/composition/DMA work; not optical scanout |
+| DMA image `a367498a` measured presentation phase | Off: about34–35 ms; on/stream:32.070–32.375 ms | Historical image/settings; overlapping raster/composition/DMA, not optical scanout |
 | Height map | 16,384 B | 128×128 unsigned byte heights |
 | Packed material map | 8,192 B | Two four-bit material indices per byte |
 | Native indexed cached image | 76,800 B | 320×240; no output scaling |
 | Baseline scene arena | 101,376 B | Maps plus cached image; excludes object, stack, driver and framework |
 | Two 16-row RGB565 strips | 20,480 B | DMA-capable buffers, released only after transfer completion |
-| Baseline / DMA candidate linked static RAM | 42,244 / 42,820 B | +576 B in complete linked image; separate from arena, buffers and RTOS/library overhead |
-| Lowest measured free heap / largest block | 128,128 / 86,004 B | Observations during these matrices, not future allocation guarantees |
+| Baseline / DMA / batching linked static RAM | 42,244 / 42,820 / 42,876 B | Complete-image link totals; separate from arena, buffers and RTOS/library overhead |
+| Batching minimum timed free heap / largest block | 127,496 / 86,004 B | Observations during fixed+ordinary matrices, not future allocation guarantees |
 | Optional Amber quotient LUT | +8,736 B | Exact extra SRAM candidate, arena 110,112 B; not installed |
 
 Classic ESP32 LX6 has no S3 SIMD. These implementations use portable integer
@@ -86,7 +97,9 @@ ICE; a successful compile is not runtime or memory qualification.
   retention and hardware execution are three different evidence levels.
 - An early telemetry-capacity calculation omitted 65 bytes of OTA identity.
   The corrected live-control bound is 1,421 bytes/status and 2,819 bytes/finish
-  batch, within 1,535/3,001 byte limits. Preserve the superseded receipt.
+  batch, within 1,535/3,001 byte limits. The later batch002 full-identity bound
+  is1,469 bytes/status and3,289 bytes/trace finish within1,535/3,401. Preserve
+  each image's own receipt and the superseded calculation.
 
 ## Reuse and qualification recipe
 

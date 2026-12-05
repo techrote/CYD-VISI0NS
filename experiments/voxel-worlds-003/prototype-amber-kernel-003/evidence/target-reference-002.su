@@ -1,0 +1,13 @@
+scene.h:97:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const	32	static
+scene.h:98:16:virtual bool visions::Scene::supportsParallelUpdate() const	32	static
+amber_reference.cpp:90:20:virtual const visions::SceneInfo& visions::population::{anonymous}::AmberShear::info() const	32	static
+amber_reference.cpp:158:12:virtual uint64_t visions::population::{anonymous}::AmberShear::stateHash() const	32	static
+amber_reference.cpp:150:8:virtual void visions::population::{anonymous}::AmberShear::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const	48	static
+amber_reference.cpp:82:7:visions::population::{anonymous}::AmberShear::~AmberShear()	32	static
+amber_reference.cpp:82:7:virtual visions::population::{anonymous}::AmberShear::~AmberShear()	32	static
+amber_reference.cpp:129:8:virtual void visions::population::{anonymous}::AmberShear::updateBatch(const visions::FrameContext*, unsigned int)	176	static
+amber_reference.cpp:110:8:virtual void visions::population::{anonymous}::AmberShear::setHorizonRow(int16_t, const visions::Parameters&)	160	static
+amber_reference.cpp:115:8:virtual void visions::population::{anonymous}::AmberShear::update(const visions::FrameContext&)	160	static
+amber_reference.cpp:91:8:virtual bool visions::population::{anonymous}::AmberShear::init(visions::Arena&, uint32_t, unsigned int)	160	static
+amber_reference.cpp:407:8:visions::Scene* visions::population::makeAmber003Reference()	32	static
+amber_reference.cpp:419:8:size_t visions::population::amber003ReferenceObjectBytes()	32	static

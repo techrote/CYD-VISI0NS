@@ -1,7 +1,9 @@
 # Exact voxel update batching: physical qualification rig
 
-**Tools prepared; no new physical result is claimed.** Root alone owns COM28.
-This folder adds separate fixed-work and ordinary-playback plans. Existing
+**Completed: 72 physical ABBA cohorts / 6,912 measured presents, raw and final
+native audits PASS.** The [results report](PHYSICAL-RESULTS-001.md) records the
+exact installed image, gains, misses, tails and remaining optical/endurance
+gates. Root alone owns COM28. This folder retains separate fixed-work and ordinary-playback plans. Existing
 DMA/l/m/n tools and captures remain frozen; shared helpers are imported
 read-only. Do not overwrite root's `baseline-preflight-001`.
 
@@ -111,4 +113,5 @@ Offline tests use explicitly synthetic in-memory mutations of retained older
 captures and removed temporary files. They are guard tests, not new hardware
 measurements. Ten offline groups, three CLI help checks and both profile plans
 pass in [tool-validation-001.log](tool-validation-001.log). Independent protocol
-review also passed. Physical timings remain pending root execution.
+review also passed. The completed physical timings are separate from these
+synthetic guard checks; preserve both the captures and original tool evidence.

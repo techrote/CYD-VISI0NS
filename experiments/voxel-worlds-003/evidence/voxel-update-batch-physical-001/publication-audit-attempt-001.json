@@ -1,0 +1,7 @@
+{
+  "outcome": "REJECTED_SCOPE",
+  "scope": "Offline staging audit only; no source/firmware/hardware failure",
+  "reason": "Initial audit incorrectly required byte identity for ordinary LUNA-HANDOVER.md prose, which intentionally follows repository LF normalization. Byte-preserved evidence/prototype archives passed before that assertion.",
+  "fix": "Restrict exact staged-byte admission to explicit -text evidence/prototype archives; keep ordinary documentation under its existing LF policy. Batch Git blob reads rather than spawning a Git process per file.",
+  "source_inputs_changed": false
+}

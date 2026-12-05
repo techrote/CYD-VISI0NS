@@ -1,0 +1,26 @@
+HOST ONLY: exact/concurrency/ownership; no physical claims.
+COMMAND: C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe --build C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-voxel-double-index-001\build --config Release
+EXIT:0
+MSBuild version 17.14.60+43b635718 for .NET Framework
+
+  double_index.cpp
+  test_double_index.cpp
+  Generating Code...
+  double_index_test.vcxproj -> C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-voxel-double-index-001\build\Release\double_index_test.exe
+
+COMMAND: C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-voxel-double-index-001\build\Release\double_index_test.exe
+EXIT:0
+EXACT preset=0 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT preset=0 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT preset=0 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT preset=1 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT preset=1 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT preset=1 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT preset=2 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT preset=2 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT preset=2 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+SEQUENCE PASS full_RGB565=891 supplied_contexts=2160 (host oracle, not hardware FPS)
+OWNERSHIP PASS producer overlapped immutable front; final RGB565 DMA borrow blocks promotion/scene reset; reentrant lifecycle rejected
+LIFETIME PASS cancel retains accepted contexts without publication; producer failure quarantined; reset recovers; stop joins before storage release
+FAILURE PASS short allocation before worker; bad controls/borrowed executor rejected; begin/prepare/submit/wait/final-drain failures release all RGB565 borrows
+HOST_ONLY arena=178176 extra_cache=76800 host_engine_object=2024; no ESP32 allocation/performance claim

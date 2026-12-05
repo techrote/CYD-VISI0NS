@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "scope": "Independent native exactness and executor ownership; no target timing/hardware",
+  "cases": 108,
+  "state_comparisons": 6912,
+  "full_native_rgb565_comparisons": 2700,
+  "candidate_sha256": "a4e62de0b1f9459b524f5a35f79b369f1c53e8a6d9403bf524c83fc2a7d06a05",
+  "inputs_unchanged_before_after_sha256": {
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/candidate/amber003.cpp": "a4e62de0b1f9459b524f5a35f79b369f1c53e8a6d9403bf524c83fc2a7d06a05",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/reference/amber_reference.cpp": "a4c1556c058f452fff16cfe1e0f747b9c82691b712a08532458f70004c6879d6",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/include/amber003.h": "ac16106c50876dce30af64dfc4f2592df0c8bde0701582a0ffb43330a5e5fde5",
+    "src/population/stormglass_lmn/v2m.inc": "4a858fa024e537338273f467e1a479043bd06be4d8ce4983e0bee8b3fb2910f8",
+    "src/app/palette.cpp": "bc55aaf08f07e9af1049ac0cd9c23b49491bc490c607a6ac125f0e4b3047f21b",
+    "src/population/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+    "src/display/native_rows.cpp": "ee3b46b31fede70970f10543970081181932da7911fac231f773bc3e680076f5",
+    "src/display/pipeline.cpp": "e9cbb33d245fb8f592e432b5e19fbbde6440025860815ac92b2c59d035e9f676"
+  },
+  "exe_bytes": 46080,
+  "exe_sha256": "3334f1500d227f8f2276f81eee1a1741b5fec99afb704668e0dc872d73b4008a",
+  "review_source_sha256": {
+    "test_amber_oracle.cpp": "e3c3f8bf3b7c0b2202fbae40a105d759c9b0dfef6a746b4bbcadd154f8330fbe",
+    "CMakeLists.txt": "c326b14dc92f88bb7c15e7413222ff8c387759edd5900a60de125cc16684e0e2"
+  },
+  "execution_log_sha256": "6a62ee5ec0e41f0eef53bba0e88e7742fb22e562540ef6642799c33763b6948e"
+}

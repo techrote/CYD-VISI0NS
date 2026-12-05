@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "scope": "GitHub connector response for source commit; CI software checks, no hardware measurement",
+  "repository": "techrote/CYD-VISI0NS",
+  "source_commit": "6802b11316588576eb86d6a4c81a35572256b740",
+  "event": "pull_request",
+  "workflow_runs": [
+    {
+      "id": 47491817146,
+      "name": "Documentation and FX atlas",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 26,
+      "jobs_url": "https://api.github.com/repos/techrote/CYD-VISI0NS/actions/runs/47491817146/jobs",
+      "logs_url": "https://api.github.com/repos/techrote/CYD-VISI0NS/actions/runs/47491817146/logs",
+      "workflow_id": 440264729
+    },
+    {
+      "id": 47491817119,
+      "name": "Foundation qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 49,
+      "jobs_url": "https://api.github.com/repos/techrote/CYD-VISI0NS/actions/runs/47491817119/jobs",
+      "logs_url": "https://api.github.com/repos/techrote/CYD-VISI0NS/actions/runs/47491817119/logs",
+      "workflow_id": 435929559
+    }
+  ]
+}

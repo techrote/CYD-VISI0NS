@@ -5,9 +5,52 @@ handovers and evidence directories describe their own source/image
 checkpoints. A repository merge or a new host build does not change the
 firmware on a physical board.
 
-## Active DMA-preparation comparison — 2026-12-05
+## Completed update-batching timing qualification — 2026-12-05
 
-The mission board is now running the default-off live `prepare 0/1` comparison
+The mission CYD now runs clean source
+`6802b11316588576eb86d6a4c81a35572256b740`, firmware tree
+`141fe681bd9f6e523c5728072998ceb5fb9de5349d63db30d355851fdf41145b`,
+application SHA-256
+`ee50fd49109900ae4a37311a1b57811aaf4f702e4519f55538edd73f2ed5845d`.
+The BIN is 791,568 B, linked flash 791,197 B and static RAM 42,876 B. It retains
+240 MHz CPU / 40 MHz LCD, native 320×240, 16-row strips and the 101,376 B arena.
+[Resident installation](../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/install-candidate-001/receipt.json)
+captured first-frame self-test PASS and selected/running `0x10000` VALID.
+[Exact app package](../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/installed-image-001/ota-app-only/manifest.json)
+and [strict rig](../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/README.md)
+are retained. The fixed-work hardware campaign completed 48 cohorts / 4,608
+frames; raw all-command/cohort/mode and final native audits pass. For four
+supplied steps per present, complete median intervals are Lantern
+58.449→40.001 ms (31.56% lower), Amber 116.989→54.985 ms (53.00% lower), and
+interleaved Breakwater 69.739→42.786 ms (38.65% lower). Single-step medians
+change by at most 1 µs. The ordinary-playback trace matrix also completed: 24 cohorts / 2,304
+intervals, dynamic final native audits PASS. Cap-0 average FPS improves
+18.74→25.00 / 8.55→18.22 / 14.25→23.40 for L/M/N. Amber loses 192 dropped
+steps and 1,631,297 µs clamped time per 96-present control cohort; Breakwater
+loses 20 dropped steps; all batched cohorts record zero drop/clamp. This is
+firmware cadence and final software-state evidence, not optical qualification.
+The 12 fresh final-step references pass native
+compute0/1 parity and carry the full matching firmware tree marker.
+
+`batch 0/1` defaults off, `benchsteps 1…4` defaults one, and `trace` records the
+ordinary accumulator/cap/clamp/drop path using existing sample storage. Host
+models and actual-shared regressions pass; their software scope is separate
+from the physical campaign. Both captures are terminal. The last non-reset
+status confirms an advancing interleaved Breakwater p0, palette2, window,
+batch1/prepare1, cap30, HUD off; COM28 is closed. All 3,456 batched timed
+intervals pass 12 FPS across both profiles; none of the 6,912 total samples
+meets 28 FPS. Two later read-only status receipts, about16 minutes apart,
+advance App steps29,922→87,873 with unchanged heap/block/stack and no increase
+in cumulative drop/clamp counters. This is sparse liveness evidence, not a
+frame-rate or uninterrupted-endurance measurement. See the
+[completed report](../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/PHYSICAL-RESULTS-001.md).
+Remaining owner visual/endurance checks are separate.
+The completed DMA comparison below belongs to the previous image and is
+preserved independently.
+
+## Completed DMA-preparation comparison — 2026-12-05
+
+The preceding mission image ran the default-off live `prepare 0/1` comparison
 image in the same resident-OTA l/m/n lane. The complete target build and fresh
 native evaluator passed. All 21 scene/preset references retain the earlier
 frame/state output and compute/alias parity. The same-image ABBA campaign and

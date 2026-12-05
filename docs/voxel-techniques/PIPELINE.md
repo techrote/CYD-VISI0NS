@@ -38,7 +38,7 @@ leave the complete interval unchanged.
 | Integrated Renaissance O3 image `93bab76b…594342` | Present P50 34.556 ms, P95 35.457 ms; complete interval P50 48.220 ms | 48 cohorts / 4,608 timed frames, four voxel families. Update, raster and display phases have separate costs. |
 | Stormglass l/m/n O3 image `86e07ef4…6dc72` | Primary-scene present medians 34.941 / 34.700 / 34.849 ms; complete rates 23.71 / 17.53 / 18.11 median FPS | 36 primary cohorts / 3,456 timed frames. Same-image kernel comparison adds 24 cohorts / 2,304 frames. |
 
-The latest [l/m/n physical report](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md)
+The original [l/m/n baseline report](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md)
 binds the 60 cohorts / 5,760 frames to source
 `9d3ce64d9933048e745a4977de1d61693929fc56`, clean tree
 `5411fd31f6cf15d69abb43a873d3582860169853402e55e70c5b992665f32c45`,
@@ -52,11 +52,11 @@ stretch. Final software frame/state pairs match the native oracles.
 The earlier [Renaissance exact-image report](../../experiments/voxel-worlds-001/evidence/native-rendering-renaissance-001/final-physical-campaign-002/PHYSICAL-QUALIFICATION.md)
 records simulation/update P50 12.405 ms, raster 6.003 ms, compose 0.068 ms,
 submit 2.788 ms and explicit wait 24.445 ms. These durations overlap inside
-presentation; summing them would count time more than once. The current
-Foundation display path spends roughly 34–35 ms presenting these workloads,
-several milliseconds above the wire floor, even before scene update and loop
-scheduling are included. There is room to investigate transport preparation,
-but a display improvement alone will not remove Amber's roughly 21 ms update.
+presentation; summing them would count time more than once. That historical
+unprepared Foundation path spends roughly 34–35 ms presenting these workloads.
+The later measured preparation-on path is roughly32 ms (section6); each value
+belongs to its named image and settings. Display improvements alone do not
+remove Amber's roughly21 ms baseline projection.
 
 The [retro transport qualification](../../experiments/physical-envelope-001/evidence/retro-catalog-candidate-002/TRANSPORT-QUALIFICATION-001.md)
 shows that 30.77 ms is physically achievable on this board with another
@@ -291,20 +291,48 @@ scrolling is not part of the qualified Foundation paths described here.
 
 ## 8. Catch-up scheduling can obscure the result
 
-Interactive playback can perform up to four fixed `App::step()` calls before
-one presentation. Current l/m/n updates rebuild their entire indexed image
-on each call. The controlled benchmark instead uses exactly one step per
-present. A good one-step timing result therefore does not prove smooth normal
-playback when catch-up repeatedly multiplies projection work.
+The completed batch002 experiment now demonstrates the catch-up cost on the
+device. Ordinary cap-0 average FPS is 18.74→25.00 for Lantern, 8.55→18.22 for
+Amber and 14.25→23.40 for interleaved Breakwater. In each 96-present Amber
+control cohort, 192 simulation steps were dropped and 1,631,297 µs of elapsed
+time was clamped; the corresponding batched cohorts record zero of both.
+Breakwater's 20 dropped steps become zero. See the
+[raw counters and comparisons](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/trace-abba-001/analysis.json).
+
+A useful **explanatory model**, ignoring integer scheduling, clamps, caps and
+route variation, is `T ≈ N×U + P` and `N ≈ T/Δ`, where `Δ=16.667 ms`, `U` is
+the cost of one full update/projection, and `P` is non-update elapsed work.
+This gives `T ≈ P/(1-U/Δ)` when `U<Δ`. It is not a fitted performance result.
+Amber's roughly 21 ms update already exceeds one fixed-step period, so doing
+another whole projection for each due step cannot catch up in that model.
+The real firmware instead reaches its four-step limit, drops excess steps and
+clamps long elapsed intervals. The measured controls show that saturation.
+
+Batching changes the expensive term to one final projection plus the cheaper
+state advances. It preserves every supplied context while reducing the work
+that feeds back into the next accumulator pass. Fixed-N measurements hold the
+contexts equal; normal traces deliberately allow the actual due-step count to
+change with elapsed time. Their different final App frames are checked against
+different exact native references. Never compare those endpoints as if they
+were the same camera position or infer simulation rate from presented frames.
+
+With batching off, interactive playback can perform up to four fixed
+`App::step()` calls before one presentation, rebuilding the l/m/n indexed image
+on each call. The historical benchmark used exactly one step per present;
+the current `benchsteps` control supplies one through four. A good one-step
+timing result therefore does not prove smooth normal playback when catch-up
+repeatedly multiplies projection work.
 
 The separate [exact update-batching candidate](../../experiments/voxel-worlds-003/prototype-voxel-update-batch-001/README.md)
 retains every camera/time/state update but projects only the final image in a
 batch for these static-map scenes. It passes 3,072 full-image/state native
 comparisons, preserving 7,680 steps; update projection calls fall from 6,720
 to 2,688 for its chosen 1/2/3/4-step mixture. Feedback scenes retain the
-default sequential fallback. The interactive scheduler branch, target stack
-use and physical motion still need qualification. Its single-step benchmark
-path is deliberately unchanged, so that benchmark cannot prove this saving.
+default sequential fallback. That first prototype is preserved independently;
+the later batch002 [complete physical report](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/PHYSICAL-RESULTS-001.md)
+records the shared-source integration, exact fixed-N and ordinary traces,
+observed target stack/heap and remaining motion/endurance gates. Single-step
+timing still cannot prove a repeated-projection saving.
 
 ## 9. Preserve negative compiler and evidence findings
 
@@ -333,7 +361,9 @@ New fields must pass the actual format/ring bound, not just an average live row.
 
 ## 10. Reproduce, integrate and compare without changing the experiment
 
-Run offline checks from the repository root:
+The isolated probe checks below run from the repository root. The final
+patch-application check belongs only in a matched pre-integration worktree;
+current shared source already integrates that change:
 
 ```powershell
 & experiments/voxel-worlds-003/prototype-dma-overlap-002/tools/build-runtime.ps1
@@ -351,17 +381,18 @@ directory with the normal fingerprint/manifest gates. Keep the rollback hook,
 receiver protocol, slot layout, first-frame self-test and final VALID check.
 The [operator guide](../../experiments/voxel-worlds-003/serial-ota-prototype/QUALIFICATION.md)
 and [current next experiments](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/NEXT-EXPERIMENTS.md)
-give the installation and campaign boundaries. The live-control variant still
-requires this full target build before physical admission.
+give the installation and campaign boundaries. The live-control image passed
+the complete build/installation/physical gates in the completed DMA report;
+a newly changed image must repeat its own admission gates.
 
 For the same-image DMA A/B, keep 240/40 MHz, seed, preset, palette, parameters,
 horizon, strip height, raster/compute workers, HUD, cap and damage fixed. Select
 the mode between cohorts, confirm both status and `bench_begin`, and use
 repeated ABBA ordering to expose drift. Begin with the three primary scenes,
 both transports, preset 0 and two repeats per mode: 24 cohorts / 2,304 timed
-frames at 96 samples each. Keep captures in fresh directories and preserve
-invalid/missed runs. The existing strict rig needs its mode plan/grouping
-extended rather than silently mixing prepare settings.
+frames at96 samples each. This matrix is complete in the DMA report; its
+strict rig explicitly groups the prepare mode. Keep any repeat captures in
+fresh directories and preserve invalid/missed runs rather than mixing modes.
 
 Collect the complete correlated begin/sample/end sequence, full source/image
 provenance, exactly one fixed step, all 76,800 pixels and submission counts,

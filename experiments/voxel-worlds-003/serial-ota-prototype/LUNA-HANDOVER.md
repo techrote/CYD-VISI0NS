@@ -14,7 +14,33 @@ The Stormglass v2l/m/n integration uses the explicit
 16-row default strips. Snapshots are under `src/population/stormglass_lmn/`
 so the firmware fingerprint covers them. The ordinary roster is unchanged.
 
-The current image is now the DMA live-control comparison: clean source
+The current board now runs batch002, clean source `6802b11316588576eb86d6a4c81a35572256b740`,
+firmware tree `141fe681bd9f6e523c5728072998ceb5fb9de5349d63db30d355851fdf41145b`,
+BIN 791,568 B SHA-256 `ee50fd49109900ae4a37311a1b57811aaf4f702e4519f55538edd73f2ed5845d`,
+static RAM 42,876 B, selected/running `0x10000` VALID; retained first-frame
+self-test PASS. Exact package, install and fresh native references are in
+[`../evidence/voxel-update-batch-physical-001/`](../evidence/voxel-update-batch-physical-001/README.md).
+Fixed48 is terminal and analyzed PASS: 48 cohorts / 4,608 frames, all final
+native pairs match. N4 complete intervals L58.449→40.001 ms, M116.989→54.985 ms,
+N69.739→42.786 ms (31.56/53.00/38.65% lower); N1 medians unchanged within1 µs.
+Trace24 is also terminal and analyzed PASS, with six dynamically generated
+native references covering its actual final App steps. Ordinary cap-0 average
+FPS L18.74→25.00, M8.55→18.22, N14.25→23.40. Batched measured windows have
+zero drops/clamping, versus M192 drops +1,631,297 µs clamp and N20 drops per
+96-present control. All 72 cohort-final native pairs match. All3,456 batched
+intervals pass12FPS, none of6,912 total samples meets28FPS. Capture handles
+96044/41045 are terminal; COM28 has no owner. Selected-runtime-001 verifies
+interleaved Breakwater p0/palette2/window, batch1+prepare1/cap30/HUDoff, step29922.
+Selected-runtime-002 about16 minutes later confirms step87873, same VALID slot,
+unchanged resources and no increase in cumulative drop/clamp counters; sparse
+liveness only. Focused final native12/12 PASS in native-tests-004.log; preserve
+the overbroad003 run and legacy window-marker refusal, explained in
+NATIVE-VALIDATION-003.md.
+Batch compiled default remains off; benchsteps defaults1. Owner visual/endurance
+qualification remains separate. The completed PHYSICAL-RESULTS-001.md and both plots are retained in that evidence folder. Next: publish this milestone, then integrate the separately reviewed Amber003 cache/math/worker aliases for matched same-image target testing. The async double-index target backend remains isolated and unqualified.
+
+The following paragraphs preserve the previous completed DMA baseline.
+The previous image was the DMA live-control comparison: clean source
 `49c83777af2ee73328212418652139e9bf46d509`, tree
 `ada9e83001b8318247756673571e0166b9e292f9daa20021c9c70983f5028b86`,
 app SHA-256 `a367498ae8ff9e16342eb119681a10369a0ab78a28bfe078b70d154e6fb08bde`,
@@ -55,24 +81,25 @@ preset 0, palette2, HUDoff, cap30, compute/rasterworkers on, advancing/VALID.
 There is no active COM28 owner after selected-runtime-001 was recorded.
 
 Shared source now includes reviewed batch002 and the opt-in native full-tree
-identity feature; **the installed CYD is still the DMA image above**. Batch002
+identity feature; **the installed CYD is now the batch002 image identified above**. Batch002
 adds default-off `batch`, default-one `benchsteps` and a bounded ordinary-loop
 `trace` using the existing sample buffer. Complete shared native tests pass
-12/12; the permanent actual-source regression passes 3/3. No new physical
-batching speedup is claimed. The new campaign directory is
+12/12; the permanent actual-source regression passes 3/3. The completed physical
+batching results are summarized above. The campaign directory is
 [`../evidence/voxel-update-batch-physical-001/`](../evidence/voxel-update-batch-physical-001/README.md).
-Its baseline preflight identifies the old image, not the pending new candidate.
-The operator contract, strict rig and separate fixed/trace plans are there.
+Its baseline preflight identifies the preserved older image; new-image-preflight
+and selected-runtime receipts identify installed batch002. The operator contract,
+strict rig and completed separate fixed/trace captures are there.
 
-Next concrete action: build/package a clean complete resident-OTA batch002
-image, install through COM28 with first-frame self-test/VALID receipt, then run
-48 fixed-work ABBA cohorts and 24 ordinary-playback trace cohorts. Generate
-fresh exact native references with `VISIONS_NATIVE_SOURCE_FINGERPRINT=ON`;
-trace references use the actual final App step after capture. Preserve all
-older images and failures. Then evaluate
-`prototype-amber-kernel-002` (variants 0/1 first, optional 8,736 B LUT). The batch
-prototype's earlier retained-method probe is not a complete-app or physical
-result. The rendering reference is
+Next concrete action: publish both completed profiles, raw evidence, report,
+plots and current-state documentation. Preserve all older images and failures.
+Then integrate/physically compare the independently qualified Amber003 variants;
+keep double-index 001/002 separate pending FreeRTOS/storage/resource proof.
+The native reference build requires `VISIONS_NATIVE_SOURCE_FINGERPRINT=ON`.
+Amber003 rebases the earlier Amber002 caches/math onto the current batch API
+and adds an exact optional column worker; no quotient LUT is selected. The
+batch001 prototype's earlier retained-method probe is not a complete-app or
+physical result. The rendering reference is
 [docs/voxel-techniques](../../../../docs/voxel-techniques/README.md).
 
 After each update record exact package, image/tree hashes, first-frame self-test

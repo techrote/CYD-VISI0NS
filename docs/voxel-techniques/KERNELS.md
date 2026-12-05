@@ -22,7 +22,7 @@ unapproved clocks or a reduced-resolution render.
 | Serial/interleaved/grouped-four column scheduling | Host ownership/parity tests; physical Breakwater worker matrix | Worker interleaving improves update time about 51.5%; grouped-four is effectively tied |
 | Amber cached sky, shade table and specialized stepper | Frozen-source exact native comparisons and Xtensa object compilation | Ready for matched target integration; no measured physical gain yet |
 | Amber optional SRAM quotient LUT | Same native oracle and object compilation; explicit larger arena | Exact memory-for-compute alternative, with target heap/cache cost still unmeasured |
-| Skip intermediate projection during fixed-step catch-up | Exact native App/scene batching comparison and supplied-context tests | 60% fewer counted projections for the supplied workload; no physical scheduling/smoothness result yet |
+| Skip intermediate projection during fixed-step catch-up | Exact native App/scene checks plus 72 physical ABBA cohorts / 6,912 presents | Four-step complete medians 31.56–53.00% lower; ordinary average FPS 18.74→25.00 / 8.55→18.22 / 14.25→23.40; N=1 no meaningful gain |
 
 The shared implementations are
 [`voxel_projection.h`](../../include/visions/population/voxel_projection.h) and
@@ -317,18 +317,18 @@ The probe's 279,201-byte flash/21,048-byte static RAM totals include framework;
 it allocates no scene arena and never runs the scenes. They do not describe the
 complete renderer or its memory headroom. It is not an installable application.
 
-The [patch and reproduction commands](../../experiments/voxel-worlds-003/prototype-voxel-update-batch-001/README.md)
-remain isolated. Adding a virtual Scene method requires rebuilding every scene
-and application translation unit together. Complete-app target integration,
-physical execution, actual stack high-water and interactive smoothness remain
-**NOT-RUN**. Measure real 2/3/4-step catch-up with step counts, dropped/clamped
-time, service gaps and frame tails. Faster work changes future wall-time
-catch-up counts, even when final state is exact for the same supplied contexts.
-Feedback scenes need a separate proof before omitting any update/projection.
+The original [patch and reproduction commands](../../experiments/voxel-worlds-003/prototype-voxel-update-batch-001/README.md)
+remain frozen as the first prototype. Adding a virtual Scene method requires
+rebuilding every scene and application translation unit together. The later
+batch002 image below completes that integration and physical timing campaign;
+it does not retroactively turn this first probe into an executed application.
+Faster work changes future wall-time catch-up counts, even when final state is
+exact for the same supplied contexts. Feedback scenes need a separate proof
+before omitting any update/projection.
 
 The subsequent [batch002 candidate](../../experiments/voxel-worlds-003/prototype-voxel-update-batch-002/README.md)
-has now been applied to shared source, with physical qualification still
-pending. It adds default-off `batch 0/1`, default-one `benchsteps 1…4` and a
+is applied to shared source and physically exercised on clean source `6802b113`.
+It adds default-off `batch 0/1`, default-one `benchsteps 1…4` and a
 bounded `trace` recorder using the existing sample array. Fixed-work off/on
 pairs supply identical contexts; ordinary traces use the actual accumulator,
 cap, clamp and drop paths. The collection boundary removes only UART barrier
@@ -343,9 +343,27 @@ image/state comparisons, 192 fixed-work cases, 16 traces over 856 ordinary
 loops, and the unchanged legacy six-group protocol model. Separate review
 adds all-39-scene fallback checks, nonzero-cost clock tests and immediate
 host-command closure tests. These are software qualification, not physical
-speedup. The [new physical rig](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/README.md)
+speedup. The [physical rig](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/README.md)
 keeps fixed-work and ordinary-playback cohorts distinct and requires final
 native references at the actual supplied/recorded simulation frame.
+
+The [completed report](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/PHYSICAL-RESULTS-001.md)
+retains 48 fixed-work cohorts / 4,608 presents and 24 ordinary cohorts / 2,304
+presents. All 72 final state/image pairs match full-tree native references.
+At N=4, complete medians fall 58.449→40.001 ms (Lantern),
+116.989→54.985 ms (Amber), and 69.739→42.786 ms (interleaved Breakwater).
+N=1 medians change by at most 1 µs; small tail regressions are retained.
+Ordinary cap-0 average FPS is 18.738→25.003 / 8.548→18.218 / 14.249→23.398.
+Amber's 192 dropped steps and 1,631,297 µs clamped time per measured control
+cohort become zero with batching; Breakwater's 20 dropped steps become zero.
+Ordinary modes reach different final camera states and each has its own oracle.
+No detail, colour, native pixels or supplied simulation contexts are removed.
+All 3,456 batched intervals pass 12 FPS; none of 6,912 samples meets 28 FPS.
+The slowest batched interval is 56.082 ms. Timed free heap/largest block minima
+are 127,496/86,004 B; observed loop/worker stack high-water minima are
+4,028/3,500 B remaining. These observations do not prove long endurance,
+optical cadence or owner motion acceptance. Keep `batch 1` explicit for continued
+auditions until broader scene/preset/transition qualification is complete.
 
 ## Older exact recipes worth preserving
 
