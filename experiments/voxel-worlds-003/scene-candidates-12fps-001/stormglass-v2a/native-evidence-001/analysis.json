@@ -1,0 +1,115 @@
+{
+  "scope": "native-host-only; does not qualify Xtensa execution or LCD timing",
+  "scene": "stormglass-v2a / Cobalt Runnel",
+  "capture_size": "320x240 RGB565 source, written as native-size PPM",
+  "seed": "0x53544732",
+  "parameters": {
+    "x": 0.53,
+    "y": 0.38,
+    "horizon_row": -1,
+    "compute_executor": "none"
+  },
+  "measured_frames_per_preset": 180,
+  "strict_12fps_complete_frame_deadline_us": 83333,
+  "presets": [
+    {
+      "preset": 0,
+      "name": "Cobalt Break",
+      "palette_index": 2,
+      "palette": "Tidal",
+      "frames": 180,
+      "unique_pixel_hashes": 180,
+      "projection_samples": {
+        "min": 12916,
+        "p50": 15360,
+        "p95": 15360,
+        "max": 15360,
+        "hard_bound": 15360
+      },
+      "host_us": {
+        "update": {
+          "p50": 184,
+          "p95": 288,
+          "max": 393
+        },
+        "raster": {
+          "p50": 91,
+          "p95": 190,
+          "max": 227
+        },
+        "combined": {
+          "p50": 274,
+          "p95": 467,
+          "max": 567
+        }
+      },
+      "evidence_csv": "timing-p0.csv"
+    },
+    {
+      "preset": 1,
+      "name": "Ember Breach",
+      "palette_index": 4,
+      "palette": "Mineral",
+      "frames": 180,
+      "unique_pixel_hashes": 180,
+      "projection_samples": {
+        "min": 12916,
+        "p50": 15360,
+        "p95": 15360,
+        "max": 15360,
+        "hard_bound": 15360
+      },
+      "host_us": {
+        "update": {
+          "p50": 178,
+          "p95": 279,
+          "max": 421
+        },
+        "raster": {
+          "p50": 90,
+          "p95": 157,
+          "max": 202
+        },
+        "combined": {
+          "p50": 267,
+          "p95": 449,
+          "max": 572
+        }
+      },
+      "evidence_csv": "timing-p1.csv"
+    },
+    {
+      "preset": 2,
+      "name": "Green Tempest",
+      "palette_index": 7,
+      "palette": "Verdant",
+      "frames": 180,
+      "unique_pixel_hashes": 180,
+      "projection_samples": {
+        "min": 12916,
+        "p50": 15360,
+        "p95": 15360,
+        "max": 15360,
+        "hard_bound": 15360
+      },
+      "host_us": {
+        "update": {
+          "p50": 178,
+          "p95": 287,
+          "max": 431
+        },
+        "raster": {
+          "p50": 90,
+          "p95": 150,
+          "max": 171
+        },
+        "combined": {
+          "p50": 272,
+          "p95": 437,
+          "max": 582
+        }
+      },
+      "evidence_csv": "timing-p2.csv"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+python -B experiments/voxel-worlds-003/serial-ota-prototype/test_uploader.py
+................
+----------------------------------------------------------------------
+Ran 16 tests in 2.875s
+
+OK
+Receiver: ESP32-2432S028R, MAC b8:bb:11:82:b2:24, running abcdef012345 tree 0123456789ab, inactive slot 0x190000 (1572864 bytes)
+Package: source 0123456789ab, image 290 bytes, SHA-256 7b69de53ee13966116384fde4b7e879534b0ab4d9f44642130cdf5fb53269b41, tree 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef, state clean
+Transferred 290/290 bytes
+Image SHA and ESP image validation passed. Current app remains active until COMMIT.
+Commit target MAC b8:bb:11:82:b2:24; app SHA-256 7b69de53ee13966116384fde4b7e879534b0ab4d9f44642130cdf5fb53269b41; source tree 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef; state clean.
+Commit declined; staged image aborted and old app remains selected for boot.
+Receiver: ESP32-2432S028R, MAC b8:bb:11:82:b2:24, running abcdef012345 tree 0123456789ab, inactive slot 0x190000 (1572864 bytes)
+Package: source 0123456789ab, image 290 bytes, SHA-256 7b69de53ee13966116384fde4b7e879534b0ab4d9f44642130cdf5fb53269b41, tree 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef, state clean
+Transferred 290/290 bytes
+Image SHA and ESP image validation passed. Current app remains active until COMMIT.
+Commit target MAC b8:bb:11:82:b2:24; app SHA-256 7b69de53ee13966116384fde4b7e879534b0ab4d9f44642130cdf5fb53269b41; source tree 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef; state clean.
+Receiver selected the verified image. It may now restart in software.
+Receiver: ESP32-2432S028R, MAC b8:bb:11:82:b2:24, running abcdef012345 tree 0123456789ab, inactive slot 0x190000 (1572864 bytes)
+Package: source 0123456789ab, image 290 bytes, SHA-256 7b69de53ee13966116384fde4b7e879534b0ab4d9f44642130cdf5fb53269b41, tree 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef, state clean
+Transferred 290/290 bytes
+Image SHA and ESP image validation passed. Current app remains active until COMMIT.
+Verified image staged then aborted; old app remains selected for boot.
+Receiver: ESP32-2432S028R, MAC b8:bb:11:82:b2:24, running abcdef012345 tree 0123456789ab, inactive slot 0x190000 (1572864 bytes)
+Package: source 0123456789ab, image 290 bytes, SHA-256 981bc9806b32a72b81893ab1c86068b9e08b4d01886cd53e8d7c40a0201737dd, tree 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef, state dirty
+Transferred 290/290 bytes
+Image SHA and ESP image validation passed. Current app remains active until COMMIT.
+Commit target MAC b8:bb:11:82:b2:24; app SHA-256 981bc9806b32a72b81893ab1c86068b9e08b4d01886cd53e8d7c40a0201737dd; source tree 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef; state dirty.
+Receiver selected the verified image. It may now restart in software.
+Receiver: ESP32-2432S028R, MAC b8:bb:11:82:b2:24, running abcdef012345 tree 0123456789ab, inactive slot 0x190000 (1572864 bytes)
+Package: source 0123456789ab, image 290 bytes, SHA-256 7b69de53ee13966116384fde4b7e879534b0ab4d9f44642130cdf5fb53269b41, tree 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef, state clean
+Transferred 290/290 bytes
+Image SHA and ESP image validation passed. Current app remains active until COMMIT.
+Commit target MAC b8:bb:11:82:b2:24; app SHA-256 7b69de53ee13966116384fde4b7e879534b0ab4d9f44642130cdf5fb53269b41; source tree 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef; state clean.
+Receiver selected the verified image. It may now restart in software.
+
+python -B experiments/voxel-worlds-003/serial-ota-prototype/test_qualification.py
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+
+python -B tests/serial_ota/test_rollback_hook_binding.py
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.901s
+
+OK
+

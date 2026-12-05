@@ -65,11 +65,24 @@ inline void line(uint8_t* field, int x0, int y0, int x1, int y1, unsigned value)
 }
 enum SceneIndex : size_t { GateIndex, AshfireIndex, KaleidoIndex, GlyphfallIndex,
   AttractorIndex, FlowfieldIndex, MorphogenIndex, ExcitableIndex, OrganismIndex,
-  FeedbackIndex, VoxelIndex, ReticulumIndex, FluidIndex, WorldsIndex, TidelockIndex, SceneCount };
+  FeedbackIndex, VoxelIndex, ReticulumIndex, FluidIndex, WorldsIndex, TidelockIndex,
+  OceanIndex, CanopyVoxelIndex, RiftVoxelIndex, SolarFluxVoxelIndex,
+  SaltglassDunesVoxelIndex, StormglassVoxelIndex, VerdantSinkVoxelIndex,
+  CitadelVoxelIndex, StormglassV2AIndex, StormglassV2BIndex, SceneCount };
 extern const SceneInfo kInfo[SceneCount];
 Scene* makeGate(); Scene* makeAshfire(); Scene* makeKaleido(); Scene* makeGlyphfall();
 Scene* makeAttractor(); Scene* makeFlowfield(); Scene* makeMorphogen(); Scene* makeExcitable();
 Scene* makeOrganism(); Scene* makeFeedback(); Scene* makeVoxel(); Scene* makeReticulum();
 Scene* makeWorlds();
 Scene* makeTidelock();
+Scene* makeOcean();
+Scene* makeCanopyVoxel();
+Scene* makeRiftVoxel();
+Scene* makeSolarFluxVoxel();
+Scene* makeSaltglassDunesVoxel();
+Scene* makeStormglassVoxel();
+Scene* makeVerdantSinkVoxel();
+Scene* makeCitadelVoxel();
+Scene* makeStormglassV2A();
+Scene* makeStormglassV2b();
 }} // namespace visions::population

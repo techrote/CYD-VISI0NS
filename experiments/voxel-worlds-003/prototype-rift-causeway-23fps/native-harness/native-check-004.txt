@@ -1,0 +1,67 @@
+Rift Causeway view-only horizon setter — scene and App native qualification
+
+Scope
+-----
+Validates Rift's Scene::setHorizonRow override and the App call sites for fresh-scene selection and paused updates. This is native-host evidence; it is not a target build, LCD capture, or physical timing result.
+
+Implementation
+--------------
+`RiftVoxel::setHorizonRow(int16_t, const Parameters&)` normalizes auto/-1 to row 72 and clamps explicit rows to 32..144. It refreshes the eye-height value from the supplied current parameters, then runs the existing projection using the current camera coordinate and current frame count. It does not step the route, advance animation/frame state, allocate memory, or modify the world/route tables. Its normal image and derived centerline buffers are reused. The effective horizon remains part of `stateHash()`.
+
+The App's base `Scene` view hook is invoked on `App::setHorizonRow()` and immediately after `App::select()` initializes a fresh scene. The App-level harness exercises those production call paths.
+
+Native scene harness
+--------------------
+Build and run:
+
+    $cmakeExe = "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
+    & $cmakeExe --build out/rift-voxel-horizon-001 --config Release
+    & out/rift-voxel-horizon-001/Release/rift_voxel_native.exe experiments/voxel-worlds-003/prototype-rift-causeway-23fps/generated-native-view-hook-001
+
+MSVC 19.38.33145.0 / Windows x64 Release result:
+
+    preset=0 name="Amber Rift" arena=101376 frames=37 initial_rgb565=0x6300693d0bbb1d24 final_rgb565=0xc259b8bf8aeae1fc final_state=0x66dce2b77eb95356
+    preset=1 name="Blue Glass Rift" arena=101376 frames=37 initial_rgb565=0x48475594668ccd14 final_rgb565=0xb0098a1ea61ea64c final_state=0x967cdad7746b5341
+    preset=2 name="Cinder Crown" arena=101376 frames=37 initial_rgb565=0x681c620f4ecf2e0d final_rgb565=0x7065bdfe6401c52d final_state=0x2f145e20a4351d8
+    PASS: 3 presets, exact arena bound, serial/worker parity, 36 dynamic frames each, horizon default/clamp checks, and view-only setter fresh/paused/auto checks.
+
+All six initial/final PPM files for the three presets are byte-identical to `generated-native-v2/` (230,415 bytes each). Initial RGB565 hashes match the original H72 evidence: Amber `6300693d0bbb1d24`, Blue `48475594668ccd14`, Cinder `681c620f4ecf2e0d`.
+
+App hook harness
+----------------
+The native `visions_core` library was configured and built with:
+
+    $cmakeExe -S . -B out/rift-app-core-001 -G "Visual Studio 17 2022" -A x64 -DVISIONS_BUILD_TESTS=OFF
+    & $cmakeExe --build out/rift-app-core-001 --config Release --target visions_core
+
+The separate App harness source is `app_horizon_native.cpp`. It was compiled against that library in a Visual Studio 2022 x64 developer environment using:
+
+    cl /nologo /EHsc /std:c++17 /W4 /MD /Iinclude /Iout/rift-app-core-001/generated experiments/voxel-worlds-003/prototype-rift-causeway-23fps/native-harness/app_horizon_native.cpp out/rift-app-core-001/Release/visions_core.lib /Fe:out/rift-app-core-001/Release/rift_app_horizon_native.exe
+    out/rift-app-core-001/Release/rift_app_horizon_native.exe
+
+MSVC 19.38.33145.0 result:
+
+    preset=0 fresh_auto_pixels=0x6300693d0bbb1d24 fresh_auto_state=0x2ea9fdf83e23e1a7 fresh_144_pixels=0x34e4bd7b5506264a fresh_144_state=0xa202eac9a5c5a38c
+    preset=0 paused_frame=2 auto_pixels=0xbe3c5262722aee87 auto_state=0xf8d16816d3a26bcf row32_pixels=0xee8a8490e76b87da row32_state=0x0c5eacbc9615fd61
+    preset=1 fresh_auto_pixels=0x48475594668ccd14 fresh_auto_state=0xb118d2a1c667cd57 fresh_144_pixels=0x86fa8a38db91eb72 fresh_144_state=0xd7a8d53ffc2a2b4b
+    preset=1 paused_frame=2 auto_pixels=0x7a5aaa2890d4b28a auto_state=0xcbf9338868cf3105 row32_pixels=0x40653bc8b02be5a5 row32_state=0xee71008282492022
+    preset=2 fresh_auto_pixels=0x681c620f4ecf2e0d fresh_auto_state=0x6a508633edb4f005 fresh_144_pixels=0x2fc27cdf7386c26a fresh_144_state=0x665c628df634952e
+    preset=2 paused_frame=2 auto_pixels=0x69ae17e76f376123 auto_state=0xb48d40312a5c87e9 row32_pixels=0x738aa0daffb3cc72 row32_state=0x91f1125f83895907
+    PASS: App fresh-selection horizon hook, paused view-only updates, auto restore, H72 equivalence for all Rift presets.
+
+The core build succeeded with existing MSVC warnings in `src/display/damage.cpp` (C4127) and `src/population/solar_flux_voxel.cpp` (C4244); neither file is part of the Rift setter change.
+
+Assertions verify for each preset:
+- A stored row 144 set before fresh `App::select(findScene("riftvoxel"), ...)` gives the same pixels and state as selecting at auto and then setting row 144.
+- Auto/default equals explicit row 72 on a fresh App scene and after paused rendering.
+- With the App paused at frame 2, setting row 32 changes the rendered pixel hash and scene state hash immediately without changing the App frame.
+- The paused row-32 result matches a separately advanced one-frame reference at the same route and parameters, proving that the setter itself does not advance travel/frame state.
+- Returning to auto restores the exact frozen default pixels and state hash.
+
+Xtensa syntax validation
+------------------------
+Command:
+
+    C:\Users\_\.platformio\packages\toolchain-xtensa-esp32\bin\xtensa-esp32-elf-g++.exe -std=gnu++17 -fsyntax-only -Wall -Wextra -Wpedantic -I include -I src/population src/population/rift_voxel.cpp
+
+Result: exit code 0 with no diagnostics using xtensa-esp32-elf-g++ 8.4.0 (esp-2021r2-patch5). No PlatformIO or hardware test was run. Physical FPS remains unmeasured.

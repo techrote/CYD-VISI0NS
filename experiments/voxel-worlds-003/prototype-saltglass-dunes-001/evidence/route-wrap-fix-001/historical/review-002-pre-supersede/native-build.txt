@@ -1,0 +1,14 @@
+MSBuild version 17.14.60+43b635718 for .NET Framework
+
+MSBuild version 17.14.60+43b635718 for .NET Framework
+
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(548,5): warning MSB8029: The Intermediate directory or Output directory cannot reside under the Temporary directory as it could lead to issues with incremental build. [C:\Users\_\AppData\Local\Temp\saltglass-dunes-native\ZERO_CHECK.vcxproj]
+  1>Checking Build System
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(548,5): warning MSB8029: The Intermediate directory or Output directory cannot reside under the Temporary directory as it could lead to issues with incremental build. [C:\Users\_\AppData\Local\Temp\saltglass-dunes-native\saltglass_native.vcxproj]
+  Building Custom Rule C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-saltglass-dunes-001/native/CMakeLists.txt
+  saltglass_native.cpp
+  saltglass_dunes_voxel.cpp
+  sine.cpp
+  Generating Code...
+  saltglass_native.vcxproj -> C:\Users\_\AppData\Local\Temp\saltglass-dunes-native\Release\saltglass_native.exe
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(548,5): warning MSB8029: The Intermediate directory or Output directory cannot reside under the Temporary directory as it could lead to issues with incremental build. [C:\Users\_\AppData\Local\Temp\saltglass-dunes-native\ALL_BUILD.vcxproj]

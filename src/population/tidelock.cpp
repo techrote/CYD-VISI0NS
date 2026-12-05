@@ -1,4 +1,5 @@
 #include "visions/population/common.h"
+#include "visions/population/signed_quotient_stepper.h"
 #include <array>
 
 namespace visions { namespace population {
@@ -95,6 +96,7 @@ class Tidelock final : public Scene {
   uint32_t seed_ = 0, frame_ = 0, angle_ = 16384u;
   int camera_x_ = 64 * 256, camera_y_ = 11 * 256;
   unsigned preset_ = 0;
+  int horizon_override_ = -1;
 
   void storeMaterial(unsigned index, unsigned material) {
     uint8_t& packed = material_[index >> 1];
@@ -170,7 +172,8 @@ class Tidelock final : public Scene {
 
   void projectColumns(int eye, unsigned work_begin, unsigned work_end, bool interleave) {
     const int dir_x = sine(angle_ + 16384u), dir_y = sine(angle_);
-    const int horizon = 66 + sine(angle_ * 2u) / 18000;
+    const int horizon = horizon_override_ >= 0
+      ? horizon_override_ : 66 + sine(angle_ * 2u) / 18000;
     for (unsigned work = work_begin; work < work_end; ++work) {
       const int x = int(interleave
         ? (work < unsigned(kWidth / 2) ? work * 2u : (work - unsigned(kWidth / 2)) * 2u + 1u)
@@ -202,21 +205,27 @@ class Tidelock final : public Scene {
           : 0;
         const int base = materialBase(material, preset_);
 
-        for (int y = ceiling - 1; y >= top; --y) {
-          const int elevation = eye - (y - horizon) * int(z) / kFocal;
+        // Preserve the original signed, truncating division exactly while
+        // advancing the elevation one output row at a time. The old expression
+        // multiplied and divided for every filled pixel.
+        int y = ceiling - 1;
+        detail::SignedQuotientStepper elevation(y - horizon, z, kFocal);
+        for (; y >= top; --y) {
+          const int row_elevation = elevation.atEye(eye);
           int body = base + light + ripple;
           if (material == Strata || material == Basalt) {
-            const int band = (elevation + wx * 3 + wy * 2) & 31;
+            const int band = (row_elevation + wx * 3 + wy * 2) & 31;
             if (band < 3) body -= material == Basalt ? 12 : 19;
             else if (band >= 14 && band < 17) body += 9;
           } else if (material == Crystal && ((wx * 7 + wy * 3 + int(frame_ >> 3)) & 7) < 2) {
             body += 24;
-          } else if (material == Sand && ((elevation + wx + wy) & 15) < 2) {
+          } else if (material == Sand && ((row_elevation + wx + wy) & 15) < 2) {
             body -= 7;
           }
           if (fog_mix) body += (fog_target - body) * fog_mix / 256;
           if (y == top) body += 13;
           image_[y * kWidth + x] = uint8_t(std::max(1, std::min(255, body)));
+          elevation.descend();
         }
         ceiling = top;
       }
@@ -255,6 +264,7 @@ class Tidelock final : public Scene {
     image_ = arena.array<uint8_t>(kWidth * kHeight);
     if (!height_ || !material_ || !image_) return false;
     preset_ = preset % kPresetCount;
+    horizon_override_ = -1;
     seed_ = seed ? seed : kInfo[TidelockIndex].default_seed;
     frame_ = 0;
     camera_y_ = 11 * 256;
@@ -264,7 +274,13 @@ class Tidelock final : public Scene {
     return !arena.failed();
   }
 
+  void setHorizonRow(int16_t row, const Parameters& parameters) override {
+    horizon_override_ = row;
+    project(parameters.y);
+  }
+
   void update(const FrameContext& frame) override {
+    horizon_override_ = frame.horizon_row;
     const unsigned speed_parameter = unsigned(unit(frame.params.x) * 255.0f + 0.5f);
     const int speed_q8 = 76 + int(speed_parameter * 88u / 255u);
     camera_y_ = (camera_y_ + speed_q8) & 32767;
@@ -309,6 +325,7 @@ class Tidelock final : public Scene {
     hash = hashWord(hash, camera_x_);
     hash = hashWord(hash, camera_y_);
     hash = hashWord(hash, angle_);
+    hash = hashWord(hash, uint32_t(horizon_override_));
     return hashWord(hash, frame_);
   }
 };

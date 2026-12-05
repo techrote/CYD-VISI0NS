@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 TOOLS = Path(__file__).resolve().parents[2]/"tools"
 sys.path.insert(0,str(TOOLS))
-from evaluate import normalize_mac, require_status, validate_begin, validate_window, validate_kernels, capture_kernels, matched_oracle, KERNEL_CASES, KERNEL_CHECKS, KERNEL_WORKLOADS, KERNEL_LIMITS, Link, plan
+from evaluate import normalize_mac, require_status, validate_begin, validate_window, validate_kernels, capture_kernels, matched_oracle, KERNEL_CASES, KERNEL_CHECKS, KERNEL_WORKLOADS, KERNEL_LIMITS, Link, SCENES, plan
 from analyse_capture import nearest_rank, summarize, lifecycle_summary
 from package import manifest_for, verify
 
@@ -103,7 +103,8 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(nearest_rank([1],99),1)
         with self.assertRaises(ValueError):nearest_rank([],99)
     def test_plans(self):
-        self.assertEqual(len(plan("portfolio")),54)
+        self.assertEqual(len(SCENES),20)
+        self.assertEqual(len(plan("portfolio")),len(SCENES)*3)
         self.assertEqual(len(plan("endurance")),3*len(plan("portfolio")))
         self.assertEqual({c["cycle"] for c in plan("endurance")},{0,1,2})
         self.assertEqual(len(plan("display")),28)

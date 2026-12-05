@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "scene": "Canopy voxel corridor, down-tilt short-range candidate",
+  "base_git_head": "1671aa12eabf3c48362a38bd02579a01575ad5e7",
+  "source_state": "uncommitted working tree; other repository files may also be dirty",
+  "target_status": "Xtensa compiler syntax-only passed; no target image built, installed or physically qualified by this agent",
+  "hardware_status": "No serial or COM access; physical qualification remains with root",
+  "qualification_gate": {
+    "metric": "inter-present interval",
+    "maximum_us_each_sample": 50000,
+    "scope": "every sample in each of the 3 presets"
+  },
+  "sha256": {
+    "src/population/canopy_voxel.cpp": "d4ecf736391e937221350383f6947b31c234b89fae40a27372432ebe0fee934b",
+    "src/population/canopy_voxel.h": "efb780a217e7935a171c13ab4c427477e9632a53708083c3ae7b0c63cd83e601",
+    "src/population/canopy_voxel_assets.h": "9ad470b3709fb66e3d5ff522c7d3f98a23b1ebc103f6564e5fd4add657764f11",
+    "experiments/voxel-worlds-003/prototype-canopy-voxel-23fps/render_canopy_voxel.py": "290aabbb74adcd85934463bc3f77f9980f01e1c35cc73e3d1ac45fd7f4e429a2",
+    "experiments/voxel-worlds-003/prototype-canopy-voxel-23fps/README.md": "14383787c205e3224792617d8e21c40c81a96843f9f3dc97abb9b39487ef443e",
+    "experiments/voxel-worlds-003/prototype-canopy-voxel-23fps/evidence-native-010/sha256.json": "239fc74cab5b1538057e884343a026b6df61770d39086d9069e0635a707aa03e"
+  }
+}

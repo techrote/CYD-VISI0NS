@@ -1,6 +1,16 @@
 #include "visions/population/common.h"
 #include "visions/population/fluid.h"
+#include "visions/population/ocean.h"
 #include "visions/population/tidelock.h"
+#include "canopy_voxel.h"
+#include "rift_voxel.h"
+#include "solar_flux_voxel.h"
+#include "saltglass_dunes_voxel.h"
+#include "stormglass_voxel.h"
+#include "verdant_sink_voxel.h"
+#include "citadel_voxel.h"
+#include "stormglass_v2a.h"
+#include "stormglass_v2b.h"
 
 namespace visions { namespace population {
 const SceneInfo kInfo[SceneCount] = {
@@ -18,8 +28,19 @@ const SceneInfo kInfo[SceneCount] = {
   {"reticulum", "RETICULUM", "Particle chemotaxis", "Sensing and depositing agents form evolving transport meshes in their own trail field", "Sensor reach", "Trail memory", {"Living mesh", "Foraging veins", "Nomad colonies"}, 53088, 0x52455449u},
   {"fluid", "FLUID", "Pressure-projected flow", "Staggered fluid velocities advect dye through a periodic pressure-projected domain", "Drive", "Dye life", {"Thermal plumes", "Counter-rotors", "Shear tapestry"}, 79872, 0x464c5549u},
   {"voxelworld", "VOXEL WORLDS", "Voxel landscapes", "Three traversable worlds projected to native 320 by 240 indexed pixels", "Flight", "Altitude", {"Cloudsea archipelago", "The Amber Rift", "Lumenopolis"}, 101376, 0x574f524cu},
-  {"tidelock", "TIDELOCK", "Voxel landscapes", "Low-camera canyon worlds with a tangent-following river route", "Travel speed", "Eye height", {"Tidelock Chasm", "Obsidian Fault", "Amber Reach"}, 101376, 0x54494445u}
+  {"tidelock", "TIDELOCK", "Voxel landscapes", "Low-camera canyon worlds with a tangent-following river route", "Travel speed", "Eye height", {"Tidelock Chasm", "Obsidian Fault", "Amber Reach"}, 101376, 0x54494445u},
+  {"squallglass", "SQUALLGLASS", "Heightfield ocean", "Low open-sea flyover with crossing swell, broken foam and a narrow sunset reflection", "Flyover speed", "Camera height", {"Squallglass", "Bluewater", "Stormbreak"}, 93184, 0x4f434541u},
+  {"canopy", "CANOPY VOXEL", "Low-camera voxel jungle", "A native-resolution creek flyover framed by stepped banks and pre-baked canopy silhouettes", "Route pace", "Canopy density", {"Mosslight Creek", "Amberbreak Shallows", "Deep Canopy Basin"}, 101376, 0x51A7C0DEu},
+  {"riftvoxel", "RIFT CAUSEWAY", "Voxel landscapes", "Low-camera fault canyon with terraced walls, advancing stone ribs and an animated central seam", "Cruise speed", "Eye height", {"Amber Rift", "Blue Glass Rift", "Cinder Crown"}, 101376, 0x52494654u},
+  {"solarflux", "SOLAR FLUX", "Centered voxel solar orbit", "A starless convex photosphere with a close forward-facing orbit and moving flux filaments", "Orbit speed", "Flare lift", {"Crown Arc", "Active Meridian", "Flare Braid"}, 5248, 0x51A2F10Du},
+  {"saltglass", "SALTGLASS DUNES", "Fast voxel landscapes", "A low flight over wind-folded dunes and a wandering luminous salt ribbon.", "FLIGHT PACE", "CAMERA HEIGHT", {"ROSEGLASS DAWN", "BLUE SALT MOON", "VERDIGRIS MIRAGE"}, 101376, 0x53414c54u},
+  {"stormglass", "STORMGLASS REACH", "Voxel ocean archipelago", "Low forward flight through terraced islands above a rough, world-anchored sea.", "FLIGHT PACE", "EYE HEIGHT", {"EMBER TIDELANDS", "GLACIAL PASSAGE", "VERDANT REACH"}, 101376, 0x53544752u},
+  {"verdantsink", "VERDANT SINK", "Low-camera voxel jungle", "Native-resolution creek flyover beneath layered voxel canopies.", "ROUTE PACE", "CAMERA HEIGHT", {"Mosslight Gorge", "Amberbreak Hollow", "Deep Cyan Basin"}, 101376, 0x4a554e47u},
+  {"citadelpass", "CITADEL PASS", "Voxel megastructure", "Low-camera forward flight through a stepped citadel canyon with a clear transit lane.", "Route pace", "Camera height", {"Brass Sepulchre", "Cyan Ossuary", "Verdigris Garden"}, 93184, 0x43495459u},
+  {"stormglass-v2a", "COBALT RUNNEL", "Voxel storm-ocean flight", "Low flight through a breached basalt sea wall above a rough cobalt channel.", "FLIGHT PACE", "EYE HEIGHT", {"COBALT BREAK", "EMBER BREACH", "GREEN TEMPEST"}, 101376, 0x53544732u},
+  {"stormglass-v2b", "LOW SQUALL RUN", "Low-camera storm ocean", "A low flight follows a dark trough between close cross-swells and wind-torn foam.", "FLIGHT PACE", "WAVE CLEARANCE", {"BLACK SQUALL", "CROSS SWELL", "BLUE HOUR"}, 101376, 0x53515632u}
 };
+const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
 const SceneInfo* populationSceneInfo(size_t& count) { count = population::SceneCount; return population::kInfo; }
 Scene* createPopulationScene(size_t index) {
@@ -32,7 +53,16 @@ Scene* createPopulationScene(size_t index) {
     case OrganismIndex: return makeOrganism(); case FeedbackIndex: return makeFeedback();
     case VoxelIndex: return makeVoxel(); case ReticulumIndex: return makeReticulum();
     case FluidIndex: return makeFluid(); case WorldsIndex: return makeWorlds();
-    case TidelockIndex: return makeTidelock(); default: return nullptr;
+    case TidelockIndex: return makeTidelock(); case OceanIndex: return makeOcean();
+    case CanopyVoxelIndex: return makeCanopyVoxel(); case RiftVoxelIndex: return makeRiftVoxel();
+    case SolarFluxVoxelIndex: return makeSolarFluxVoxel();
+    case SaltglassDunesVoxelIndex: return makeSaltglassDunesVoxel();
+    case StormglassVoxelIndex: return makeStormglassVoxel();
+    case VerdantSinkVoxelIndex: return makeVerdantSinkVoxel();
+    case CitadelVoxelIndex: return makeCitadelVoxel();
+    case StormglassV2AIndex: return makeStormglassV2A();
+    case StormglassV2BIndex: return makeStormglassV2b();
+    default: return nullptr;
   }
 }
 } // namespace visions

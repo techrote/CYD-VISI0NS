@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "candidate": "VERDANT SINK",
+  "qualification": "HOST_ONLY_NOT_TARGET_QUALIFIED",
+  "fps_target": ">=12 FPS continuous; unqualified on ESP32",
+  "repo_head": "1671aa12eabf3c48362a38bd02579a01575ad5e7",
+  "repo_worktree_dirty": true,
+  "source_layout": "isolated experiment; not in firmware source tree or registry",
+  "native_output": [
+    320,
+    240
+  ],
+  "scene_arena_bytes": 101376,
+  "max_projection_depth": 56,
+  "terrain_depth_step": 2,
+  "max_terrain_samples_per_frame": 6720,
+  "tree_descriptors": 80,
+  "max_sprites_per_frame": 24,
+  "max_tree_candidates_per_frame": 80,
+  "max_tree_insertion_shifts_per_frame": 1920,
+  "max_sprite_pixel_writes_per_frame": 287376,
+  "host_toolchain": "MSVC 19.38.33145, Visual Studio 2022, x64 Release /O2",
+  "aggregate_sha256": "23852578ad205f093471856d5fb27bc6208e95e200598315bb728a46117e84ac",
+  "files": {
+    "README.md": {
+      "bytes": 7800,
+      "sha256": "3deebb15a8ae5f82e8010df711f33a205d2cc0e5db24474263dee5d579601bd3"
+    },
+    "CMakeLists.txt": {
+      "bytes": 648,
+      "sha256": "aa4cab47628e39aaef89b9da71c66e9919a5b9230b378094e163ae503f718023"
+    },
+    ".gitignore": {
+      "bytes": 7,
+      "sha256": "181314065df2f2fdaf920b1a8b5311daa216a2d6489a06ada5b49cc514d89417"
+    },
+    "jungle_scene.h": {
+      "bytes": 276,
+      "sha256": "3c81aacf72f1250eb77a2c4fe2c00978eac316838da3d44b8d1a17ac15674732"
+    },
+    "jungle_scene.cpp": {
+      "bytes": 21829,
+      "sha256": "5a8e5e57da63f519114a60d3f0c8a497045276ec9a38a67e759a01d34c454476"
+    },
+    "preview.cpp": {
+      "bytes": 9089,
+      "sha256": "f1132fd34e8e9c3fc31b693b688ffb8e0e95034da0932eef9f338fffde244d24"
+    },
+    "make_gallery.py": {
+      "bytes": 2353,
+      "sha256": "67271a83c6fbcaba79a1c26755c55cd8704b7452b14f46e70dd51450faa4a624"
+    },
+    "make_manifest.py": {
+      "bytes": 2481,
+      "sha256": "a9e0a90be25c9ccd5d1f5c9d25f226ef7a70b6851d24595fb5b09220c61b96e9"
+    },
+    "host-run-001.txt": {
+      "bytes": 1291,
+      "sha256": "886b8da1cb0039bdc2717b7611ecd523460b926c2b08c37e8991794b443ff54a"
+    },
+    "previews/mosslight.ppm": {
+      "bytes": 230415,
+      "sha256": "b14b3ccfe8d4690e0f0b42db6dd3469509134cc675769de09ccbd26cc6e1d9d1"
+    },
+    "previews/amberbreak.ppm": {
+      "bytes": 230415,
+      "sha256": "0d85ab6afa91ba8a1fa46946138025334e8b63c732332a0fd41da9fb4f8aabf4"
+    },
+    "previews/deep-cyan.ppm": {
+      "bytes": 230415,
+      "sha256": "a0480d44aa76a6a3e017097924c1f153b06f04e2cc3e0e91dd56ff3a0c4c5de1"
+    },
+    "previews/camera-low.ppm": {
+      "bytes": 230415,
+      "sha256": "24ea71a7acf82756d3069920090a478c9e05b206074e922dea34e24c2e61527a"
+    },
+    "previews/camera-mid.ppm": {
+      "bytes": 230415,
+      "sha256": "2ccf77c6bb92cdae8727c23be8889c4b833838eefc31713f32470b45161a7449"
+    },
+    "previews/camera-high.ppm": {
+      "bytes": 230415,
+      "sha256": "a255494c5f7c5d3dad9fa0cac5011977e42c3bcf09642665ad3b8fe5f038da66"
+    },
+    "previews/horizon-row-32.ppm": {
+      "bytes": 230415,
+      "sha256": "d8099ad13bd08cce77ce3b7cc16db0ce103cd7ec50274eef451c7ab0080e3cd4"
+    },
+    "previews/horizon-row-60.ppm": {
+      "bytes": 230415,
+      "sha256": "b14b3ccfe8d4690e0f0b42db6dd3469509134cc675769de09ccbd26cc6e1d9d1"
+    },
+    "previews/horizon-row-112.ppm": {
+      "bytes": 230415,
+      "sha256": "c9ca7ac0ba4f1aff3450b9e232b4bd0fd5eccfcac60f47ac4452985883920a85"
+    },
+    "previews/mosslight-repeat.ppm": {
+      "bytes": 230415,
+      "sha256": "b14b3ccfe8d4690e0f0b42db6dd3469509134cc675769de09ccbd26cc6e1d9d1"
+    },
+    "previews/jungle-comparison.png": {
+      "bytes": 151242,
+      "sha256": "2956dfd45eaacddf5e41607ff93ff287f113eea87176b70aa838f01767711115"
+    },
+    "previews/motion/verdant-sink-motion.gif": {
+      "bytes": 148158,
+      "sha256": "becb2098290ebba6eb07d88574ec51c36be47cfe9f549c1af446fc479fc126a2"
+    },
+    "previews/motion/frame-160.ppm": {
+      "bytes": 230415,
+      "sha256": "c074b93b8fb6a1928247e3fcfb093f5c467d08037924a1036013c77c8a299a4b"
+    },
+    "previews/motion/frame-161.ppm": {
+      "bytes": 230415,
+      "sha256": "f1bea52ef10f6223ab5436ed8a01b5b38d23bc3563ec06a027fc89e7786e5710"
+    },
+    "previews/motion/frame-162.ppm": {
+      "bytes": 230415,
+      "sha256": "a9e137c202bc37039c549b26154a9fc76c9c5abd1ce17ee2d83e28770007012d"
+    },
+    "previews/motion/frame-163.ppm": {
+      "bytes": 230415,
+      "sha256": "857ea4c26d6a289ca455e4cc0d57e409c9f7c1c6b7ac9886ccf847236ee9e056"
+    },
+    "previews/motion/frame-164.ppm": {
+      "bytes": 230415,
+      "sha256": "af708f92361417d377f249c50691862406540631bcb573588c50a8b5a8bceeef"
+    },
+    "previews/motion/frame-165.ppm": {
+      "bytes": 230415,
+      "sha256": "a36cfcf168c4ecd96cbbe42289464520fa1498fc32e2207122f6b8aadaa9f2ac"
+    },
+    "previews/motion/frame-166.ppm": {
+      "bytes": 230415,
+      "sha256": "a99a9e83ddb4be0f0d274c276794409289e001fdaf2cad928dcf99c67066c2d3"
+    },
+    "previews/motion/frame-167.ppm": {
+      "bytes": 230415,
+      "sha256": "541506ce2a57a203dea2aa28cef1d4a62de03966bf63fa8b9234271de4d6bee8"
+    },
+    "previews/motion/frame-168.ppm": {
+      "bytes": 230415,
+      "sha256": "d2fec769a43a95d6717ea0e7eae3d9608d5101b3d5a37663ef5b59d9363a6cac"
+    },
+    "previews/motion/frame-169.ppm": {
+      "bytes": 230415,
+      "sha256": "03c4c12e09a7524c642b5d1d264270b0fcfee1973b2f01be5c3ada9293bd4af2"
+    },
+    "previews/motion/frame-170.ppm": {
+      "bytes": 230415,
+      "sha256": "b3c50e553a107fe3583437fc124e8f32fec371ebab0469b8b5cfae3ffa3dc2b9"
+    },
+    "previews/motion/frame-171.ppm": {
+      "bytes": 230415,
+      "sha256": "f1ac9446d43f1eff77b15a0d8d640532ae6dfddbf2311685cc3ebb802b41e8d8"
+    }
+  }
+}

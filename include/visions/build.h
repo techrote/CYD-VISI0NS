@@ -11,8 +11,15 @@
 #ifndef VISIONS_SOURCE_STATE
 #define VISIONS_SOURCE_STATE "dirty"
 #endif
+#ifndef VISIONS_SOURCE_TREE_SHA256
+#define VISIONS_SOURCE_TREE_SHA256 "unfingerprinted"
+#endif
 namespace visions {
 // Referenced by each executable's identity receipt, so packaging can reject a
 // stale binary even when its surrounding working tree has since been committed.
+#if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+constexpr const char* kBuildIdentity="VISIONS_BUILD:" VISIONS_SOURCE_SHA ":" VISIONS_SOURCE_STATE ":" VISIONS_SOURCE_TREE_SHA256;
+#else
 constexpr const char* kBuildIdentity="VISIONS_BUILD:" VISIONS_SOURCE_SHA ":" VISIONS_SOURCE_STATE;
+#endif
 }

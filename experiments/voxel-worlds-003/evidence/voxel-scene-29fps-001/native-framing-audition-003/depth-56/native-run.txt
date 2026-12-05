@@ -1,0 +1,7 @@
+preset,frames,host_mean_ms,host_max_ms,projection_samples_max,frame_hash
+route_wrap preset=0 frames=402 edge_height_delta=8 camera_q8=32760->160 route_seam_delta_q8=24 hook_route_delta_q8=24 seam1_pixels=30243/32424 seam2_pixels=30243/32424 samples_max=8960 serial_parallel=exact
+0,180,0.336114,4.4953,8960,7b3e8414f95005b2
+route_wrap preset=1 frames=402 edge_height_delta=10 camera_q8=32760->160 route_seam_delta_q8=24 hook_route_delta_q8=24 seam1_pixels=31296/33602 seam2_pixels=31296/33602 samples_max=8960 serial_parallel=exact
+1,180,0.345662,0.5809,8960,1cc055f6875cee9d
+route_wrap preset=2 frames=402 edge_height_delta=8 camera_q8=32760->160 route_seam_delta_q8=24 hook_route_delta_q8=24 seam1_pixels=31664/34889 seam2_pixels=31664/34889 samples_max=8960 serial_parallel=exact
+2,180,0.445261,2.9557,8960,b6d84f08da208168

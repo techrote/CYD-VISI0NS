@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "started_utc": "2026-12-04T19:33:24.856470+00:00",
+  "port": "COM28",
+  "dtr": false,
+  "rts": false,
+  "physical_scope": "scene selection and horizon command/status only; no LCD GRAM readback or timing",
+  "scenes": [
+    {
+      "scene": "voxel",
+      "explicit_row_persisted_on_select": 54,
+      "rows": [
+        {
+          "command": "horizon 32",
+          "row": 32
+        },
+        {
+          "command": "horizon 144",
+          "row": 144
+        },
+        {
+          "command": "horizon auto",
+          "row": -1
+        }
+      ],
+      "paused": true,
+      "2d_noop_visual_behavior": null
+    },
+    {
+      "scene": "voxelworld",
+      "explicit_row_persisted_on_select": 54,
+      "rows": [
+        {
+          "command": "horizon 32",
+          "row": 32
+        },
+        {
+          "command": "horizon 144",
+          "row": 144
+        },
+        {
+          "command": "horizon auto",
+          "row": -1
+        }
+      ],
+      "paused": true,
+      "2d_noop_visual_behavior": null
+    },
+    {
+      "scene": "tidelock",
+      "explicit_row_persisted_on_select": 54,
+      "rows": [
+        {
+          "command": "horizon 32",
+          "row": 32
+        },
+        {
+          "command": "horizon 144",
+          "row": 144
+        },
+        {
+          "command": "horizon auto",
+          "row": -1
+        }
+      ],
+      "paused": true,
+      "2d_noop_visual_behavior": null
+    },
+    {
+      "scene": "squallglass",
+      "explicit_row_persisted_on_select": 54,
+      "rows": [
+        {
+          "command": "horizon 32",
+          "row": 32
+        },
+        {
+          "command": "horizon 144",
+          "row": 144
+        },
+        {
+          "command": "horizon auto",
+          "row": -1
+        }
+      ],
+      "paused": true,
+      "2d_noop_visual_behavior": null
+    },
+    {
+      "scene": "canopy",
+      "explicit_row_persisted_on_select": 54,
+      "rows": [
+        {
+          "command": "horizon 32",
+          "row": 32
+        },
+        {
+          "command": "horizon 144",
+          "row": 144
+        },
+        {
+          "command": "horizon auto",
+          "row": -1
+        }
+      ],
+      "paused": true,
+      "2d_noop_visual_behavior": null
+    },
+    {
+      "scene": "riftvoxel",
+      "explicit_row_persisted_on_select": 54,
+      "rows": [
+        {
+          "command": "horizon 32",
+          "row": 32
+        },
+        {
+          "command": "horizon 144",
+          "row": 144
+        },
+        {
+          "command": "horizon auto",
+          "row": -1
+        }
+      ],
+      "paused": true,
+      "2d_noop_visual_behavior": null
+    },
+    {
+      "scene": "solarflux",
+      "explicit_row_persisted_on_select": 54,
+      "rows": [
+        {
+          "command": "horizon 32",
+          "row": 32
+        },
+        {
+          "command": "horizon 144",
+          "row": 144
+        },
+        {
+          "command": "horizon auto",
+          "row": -1
+        }
+      ],
+      "paused": true,
+      "2d_noop_visual_behavior": null
+    },
+    {
+      "scene": "gate",
+      "explicit_row_persisted_on_select": 54,
+      "rows": [
+        {
+          "command": "horizon 32",
+          "row": 32
+        },
+        {
+          "command": "horizon 144",
+          "row": 144
+        },
+        {
+          "command": "horizon auto",
+          "row": -1
+        }
+      ],
+      "paused": true,
+      "2d_noop_visual_behavior": "native tests only"
+    }
+  ],
+  "outcome": "PASS",
+  "initial_identity": {
+    "type": "ota_status",
+    "request_id": 700,
+    "source_commit": "1671aa12eabf3c48362a38bd02579a01575ad5e7",
+    "source_tree_sha256": "d0612da90bd64d2d2f144da8958c3413113e0fc8c99bc5b4b7aa1cd34248f396",
+    "running_offset": 65536,
+    "selected_offset": 65536,
+    "inactive_offset": 1638400,
+    "slot_bytes": 1572864,
+    "image_state": 2,
+    "state_result": 0,
+    "qualification_reject": false
+  },
+  "final_status": {
+    "status": {
+      "type": "status",
+      "schema": 1,
+      "request_id": 752,
+      "source": "1671aa12eabf",
+      "source_dirty": true,
+      "build_identity": "VISIONS_BUILD:1671aa12eabf:dirty:d0612da90bd64d2d2f144da8958c3413113e0fc8c99bc5b4b7aa1cd34248f396",
+      "ready": true,
+      "failure": "",
+      "board": "ESP32-2432S028R-ILI9341",
+      "chip": "ESP32-D0WD-V3",
+      "mac": "b8:bb:11:82:b2:24",
+      "cores": 2,
+      "cpu_mhz": 240,
+      "flash_hz": 40000000,
+      "flash_bytes": 4194304,
+      "psram_bytes": 0,
+      "lcd_hz": 40000000,
+      "width": 320,
+      "height": 240,
+      "rotation": 5,
+      "scene": "canopy",
+      "preset": 0,
+      "model": "default",
+      "palette": 0,
+      "seed": 1369948382,
+      "step": 134,
+      "x": 0.5,
+      "y": 0.5,
+      "horizon_override_row": -1,
+      "paused": false,
+      "hud": false,
+      "arena_capacity": 101376,
+      "arena_used": 101376,
+      "strip_bytes": 20480,
+      "heap_free": 126160,
+      "heap_min": 116520,
+      "largest_block": 86004,
+      "loop_stack_hwm_bytes": 4060,
+      "worker_stack_hwm_bytes": 3516,
+      "parallel": true,
+      "compute": true,
+      "strip_rows": 16,
+      "transport": "window",
+      "damage": false,
+      "cap_fps": 30,
+      "touch_ready": true,
+      "dropped_steps": 361,
+      "clamped_simulation_us": 125209,
+      "input_drops": 0,
+      "telemetry_drops": 0,
+      "transition_us": 17428,
+      "cpu_sampler": true,
+      "cpu_ticks": [
+        862689,
+        301909,
+        862690,
+        811517
+      ]
+    },
+    "touch_status": {
+      "type": "touch_status",
+      "request_id": 752,
+      "poll_gap_us_max": 154361,
+      "acquisition_us_max": 368,
+      "event_dispatch_ms_max": 0,
+      "queue_high_water": 0,
+      "input_drops": 0,
+      "scope": "software-interactive-lifetime; physical-contact-latency-NOT-RUN"
+    },
+    "resource_status": {
+      "type": "resource_status",
+      "request_id": 752,
+      "scene": "canopy",
+      "scene_object_heap_bytes": 2056,
+      "app_object_heap_bytes": 596,
+      "arena_heap_bytes": 101376,
+      "strip_heap_bytes": [
+        10240,
+        10240
+      ],
+      "benchmark_static_bytes": 11264,
+      "uart_driver_tx_bytes": 0,
+      "compute_supported": true,
+      "scope": "live-allocator-block-sizes; driver-RTOS-overhead-additional"
+    },
+    "ota_status": {
+      "type": "ota_status",
+      "request_id": 752,
+      "source_commit": "1671aa12eabf3c48362a38bd02579a01575ad5e7",
+      "source_tree_sha256": "d0612da90bd64d2d2f144da8958c3413113e0fc8c99bc5b4b7aa1cd34248f396",
+      "running_offset": 65536,
+      "selected_offset": 65536,
+      "inactive_offset": 1638400,
+      "slot_bytes": 1572864,
+      "image_state": 2,
+      "state_result": 0,
+      "qualification_reject": false
+    }
+  },
+  "finished_utc": "2026-12-04T19:33:47.912350+00:00"
+}

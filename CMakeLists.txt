@@ -99,6 +99,14 @@ if(VISIONS_BUILD_TESTS)
   target_include_directories(profiler_tests BEFORE PRIVATE tests/display/profiler_mock src/platform/esp32)
   target_link_libraries(profiler_tests PRIVATE visions_core)
   add_test(NAME cpu_sampler_source_model COMMAND profiler_tests)
+  add_executable(serial_ota_receiver_tests tests/serial_ota/test_receiver.cpp
+    src/platform/esp32/serial_ota.cpp)
+  target_include_directories(serial_ota_receiver_tests BEFORE PRIVATE
+    tests/serial_ota/mock src/platform/esp32)
+  target_compile_definitions(serial_ota_receiver_tests PRIVATE
+    ARDUINO_ARCH_ESP32=1 VISIONS_SERIAL_OTA_EXPERIMENT=1)
+  add_test(NAME serial_ota_receiver_native COMMAND serial_ota_receiver_tests)
+  set_tests_properties(serial_ota_receiver_native PROPERTIES TIMEOUT 30)
   add_executable(display_scene_benchmark tests/display/bench_scenes.cpp)
   target_link_libraries(display_scene_benchmark PRIVATE visions_core)
   add_executable(display_compute_benchmark tests/display/bench_compute.cpp)

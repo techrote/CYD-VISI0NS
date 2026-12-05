@@ -28,3 +28,9 @@ experiments/physical-envelope-001/evidence/richer-effects-001/fields-host/check-
 experiments/voxel-worlds-001/out-compact/
 /.venv/
 *.pyc
+
+# Generated compiler artifacts from the exploratory Abyssal target prototype.
+/experiments/voxel-worlds-003/prototype-abyssal-archive/target-prototype/build/
+/app_horizon_native.obj
+/capture.obj
+/citadel_scene.obj

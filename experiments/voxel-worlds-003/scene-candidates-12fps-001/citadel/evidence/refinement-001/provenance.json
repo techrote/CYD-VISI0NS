@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-04T21:46:49.965478+00:00",
+  "candidate": "Citadel Pass voxel scene candidate",
+  "qualification_scope": "host-only; no ESP32 flash or physical LCD measurement",
+  "repo_head": "1671aa12eabf3c48362a38bd02579a01575ad5e7",
+  "repo_branch": "lab/voxel-worlds-001",
+  "repo_worktree_dirty": true,
+  "host_toolchain": {
+    "cmake_generator": "Visual Studio 17 2022 x64",
+    "configuration": "Release /O2",
+    "msvc": "19.38.33145.0",
+    "host": "Windows x64"
+  },
+  "tested_configuration": {
+    "resolution": [
+      320,
+      240
+    ],
+    "palettes": [
+      0,
+      1,
+      2
+    ],
+    "horizon_rows": [
+      32,
+      54,
+      76,
+      96,
+      144
+    ],
+    "camera_height_params": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "route_pace_params": [
+      0.0,
+      0.55,
+      1.0
+    ],
+    "depth_builds": [
+      84,
+      56,
+      48
+    ]
+  },
+  "timing_runs": [
+    {
+      "max_depth": 84,
+      "frames": 3000,
+      "arena_used_bytes": 93184,
+      "projection_samples_per_frame": 13440,
+      "host_average_us": 247,
+      "host_median_us": 202,
+      "host_p95_us": 371,
+      "host_max_us": 1012
+    },
+    {
+      "max_depth": 56,
+      "frames": 3000,
+      "arena_used_bytes": 93184,
+      "projection_samples_per_frame": 8960,
+      "host_average_us": 160,
+      "host_median_us": 136,
+      "host_p95_us": 262,
+      "host_max_us": 1545
+    },
+    {
+      "max_depth": 48,
+      "frames": 3000,
+      "arena_used_bytes": 93184,
+      "projection_samples_per_frame": 7680,
+      "host_average_us": 142,
+      "host_median_us": 121,
+      "host_p95_us": 226,
+      "host_max_us": 606
+    }
+  ],
+  "source_and_log_files": [
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\citadel_scene.h",
+      "bytes": 264,
+      "sha256": "002b8885d53e52cfc68b536bae60e138c10476e6bee3685359365a98de3a5ca0"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\citadel_scene.cpp",
+      "bytes": 14376,
+      "sha256": "4ed91b70374afb21b31c8d3df74ea845febf7d4ae5ff618fc5b56a6f850a5e78"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\capture.cpp",
+      "bytes": 4009,
+      "sha256": "15e5f6a8b415030c0385a0a0ff48bbbc1b6bce451ea73c4dbc9446c667bfd5a4"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\CMakeLists.txt",
+      "bytes": 789,
+      "sha256": "50fe821fbacfe7ea9509a6591002fe6bc7d772b31adddbe014b4e49ca7cfe3ba"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\generate_gallery.ps1",
+      "bytes": 1634,
+      "sha256": "aad3a3a6aeae64b8272ed3081f033a1859b7fe1322a28d0ea84cc9077c740798"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\qualify_host.ps1",
+      "bytes": 2645,
+      "sha256": "d6bf543f0596ef4bac8a9fd8612a9dbb724f039cdf528a50017c9d1368644f50"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\analyze_gallery.py",
+      "bytes": 2900,
+      "sha256": "213293fe51a5e8405462b03a09c0e1b1f91d3b97c6e3793d6dcf0bbc121c3497"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\record_provenance.py",
+      "bytes": 4095,
+      "sha256": "e433ef8c90f7b78129d4452e7dd76dc6a683d03612507588dc52dda81a1b3246"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\README.md",
+      "bytes": 7008,
+      "sha256": "8b7b01969106f7f5f22a4fd3a7e3c066ddc41cabd5410077a01396ae6bbbd73e"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\.gitignore",
+      "bytes": 21,
+      "sha256": "ef2d3a662976b2c26a55d13b98b4be552bc693a37d446e8f29db5ea5b32a3b90"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\qualification-logs\\host-qualification.log",
+      "bytes": 8811,
+      "sha256": "5147b16a44ac3f230849c2af97d66f581265a82198561e6db30d122bacae54ed"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\visual-differences.json",
+      "bytes": 3160,
+      "sha256": "2d6d174dc4dfe27db5df07c09db942bfbc77cf204d4be19ab714928d81ab3cda"
+    }
+  ],
+  "host_executables": [
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\build\\Release\\citadel_capture.exe",
+      "bytes": 48128,
+      "sha256": "d0ade26c8b6495e21e3d72577234223c7ec94399dac80d0725438dd6677f487f"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\build-depth-56\\Release\\citadel_capture.exe",
+      "bytes": 48128,
+      "sha256": "82770a0f16942c19391cb85dbe4f1944e9a2ad3e5c53674f96213b4a7d41aee0"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\build-depth-48\\Release\\citadel_capture.exe",
+      "bytes": 48128,
+      "sha256": "eca92ff93df431b86aa0c5cf370a6e794ea051ba50272ef45733bfbad2b7712a"
+    }
+  ],
+  "native_gallery_files": [
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\benchmark-depth48.png",
+      "bytes": 5631,
+      "sha256": "9fab7cb67226312a9e57441281b573aa4115fdc3f9e570100a6fcd033fccf9c1"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\benchmark-depth48.ppm",
+      "bytes": 230415,
+      "sha256": "c3a581081613f686b09b013ce106446f7bfda22efc46acb663c4ff4f742ae73c"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\benchmark-depth56.png",
+      "bytes": 5848,
+      "sha256": "647b840d7c550bc5b3ce509b1bdb60761c5398664fc6783ac904af7266a5c073"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\benchmark-depth56.ppm",
+      "bytes": 230415,
+      "sha256": "98bb71614cd8b4a6ac39abe9a480ef37004df9743c202a639304bcdd01772aca"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\benchmark-final.png",
+      "bytes": 7913,
+      "sha256": "378c684ebe27886807a920f85a029035b969c4a8c41e5fac011c1332ad0c6888"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\benchmark-final.ppm",
+      "bytes": 230415,
+      "sha256": "e1f0526dcc4ffd2b654acc88b3c7c5890f61bbaea2e443f4a6e11cb5eea18f66"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\brass-default.png",
+      "bytes": 9715,
+      "sha256": "e92e4ad77c762a2799df1b85e7c75fac8d3924a7f31f399e92825b098490613d"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\brass-default.ppm",
+      "bytes": 230415,
+      "sha256": "74c9cde0d8f38cc1c902059cb2edb9828f988b3a766aed545eea37e673b687f9"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\brass-steeper-high-eye.png",
+      "bytes": 8436,
+      "sha256": "e72ee94fa99289b9944bb4d84f6eb9a333105f5156afc3cf7664b3c611fc3187"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\brass-steeper-high-eye.ppm",
+      "bytes": 230415,
+      "sha256": "3e884c24875ed4fed13bd77be9b87c1c6add534924e15bddff6e08f6a60b4fe5"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\brass-steeper.png",
+      "bytes": 9974,
+      "sha256": "d5a1abef53d0eb21c1145ab90b2fd4f58fa6805a4cab06f06f3539ec3e72b9c1"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\brass-steeper.ppm",
+      "bytes": 230415,
+      "sha256": "7c634ca86f5394af6f23c458d2baa0526fa7d2f9886ac1aa65bb8057531e0b80"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\cyan-default.png",
+      "bytes": 9704,
+      "sha256": "abbee5181403a52699c77d09284236cbf4fc3e502740215dbc8ba35200249acc"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\cyan-default.ppm",
+      "bytes": 230415,
+      "sha256": "101e4527ae5a943de8faf29cbf7d4c3e3e778f8e99881ef65a2ebc8a82c47120"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\depth-48-steeper-high-eye.png",
+      "bytes": 5732,
+      "sha256": "87c6443820d826240793256366972551e77e91fa97afa27e7a3c391349a3cf65"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\depth-48-steeper-high-eye.ppm",
+      "bytes": 230415,
+      "sha256": "90b82e62e923c2ec4a3f96a22690679206927d3f6a57be8cc50732b49a32583d"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\depth-56-steeper-high-eye.png",
+      "bytes": 6723,
+      "sha256": "7f52a7d12e9f17b2d91d37dec22d8930521fa0f16883d33cdcabb66b2c060db7"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\depth-56-steeper-high-eye.ppm",
+      "bytes": 230415,
+      "sha256": "dbb9430618b24d8200700109b4841f6ad3fd5815d54bbec0390806a2d6312fd9"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\edge-horizon144-eye1.png",
+      "bytes": 6973,
+      "sha256": "85ffa1c9ea35d5691da9e6e1f9a5120752eb893dd757a319b167d28dcdaf2eb9"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\edge-horizon144-eye1.ppm",
+      "bytes": 230415,
+      "sha256": "576623fe961489e8c9d7982e7e00d71d385c726864906de0485fde0874b51661"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\edge-horizon32-eye0.png",
+      "bytes": 7564,
+      "sha256": "ee7c7c15694e6a8d09bee2bae2cbb3bd05a8b9ce5c8380f053d27f4aa90678f1"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\edge-horizon32-eye0.ppm",
+      "bytes": 230415,
+      "sha256": "f635e1ef5bdd367ae2ac805b3cc3c02b356398d3facd5453fe6d8e9ca467af87"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\motion-frame-160.png",
+      "bytes": 9715,
+      "sha256": "e92e4ad77c762a2799df1b85e7c75fac8d3924a7f31f399e92825b098490613d"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\motion-frame-160.ppm",
+      "bytes": 230415,
+      "sha256": "74c9cde0d8f38cc1c902059cb2edb9828f988b3a766aed545eea37e673b687f9"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\motion-frame-161.png",
+      "bytes": 9583,
+      "sha256": "4f979e34e781cfa58ecb78397bffc5f947e7177b16be462bc159e3e5072deae9"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\motion-frame-161.ppm",
+      "bytes": 230415,
+      "sha256": "828367e41affd82372dc1ec52bf723b7632d1e049bf5995778b406c157297491"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\verdigris-default.png",
+      "bytes": 9872,
+      "sha256": "439e94aa1d1ee20aae3daf1f749dab933c83970bc9b3714bcb52272b1b05b3f6"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\verdigris-default.ppm",
+      "bytes": 230415,
+      "sha256": "d39e9e53886bd6ffb8c2a142e17ecba6a8eb7930464fbfe4423cf4b6a7daf973"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\verdigris-low-eye-down-tilt.png",
+      "bytes": 9545,
+      "sha256": "633e6f96cd85140c9e8116a3175a6948fa5d08e6af67b88470b6d76102a6c416"
+    },
+    {
+      "path": "experiments\\voxel-worlds-003\\scene-candidates-12fps-001\\citadel\\gallery\\verdigris-low-eye-down-tilt.ppm",
+      "bytes": 230415,
+      "sha256": "9d23188259dd212bd333a934aa54980da7f9b59dca48f32c2babe9948f85d0e7"
+    }
+  ]
+}

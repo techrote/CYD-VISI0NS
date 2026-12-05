@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "frames": 36,
+  "native_size": [
+    320,
+    240
+  ],
+  "pixel_identical_all_frames": true,
+  "atlas_bytes": {
+    "flat_packed": 184,
+    "row_aligned": 236,
+    "nonzero_row_spans": 598,
+    "span_descriptors": 102
+  },
+  "totals": {
+    "packed": {
+      "atlas_texel_visits": 904551,
+      "atlas_byte_checks": 0,
+      "nonzero_groups": 0,
+      "span_descriptor_visits": 0,
+      "framebuffer_pixel_writes": 562237
+    },
+    "spans": {
+      "atlas_texel_visits": 562237,
+      "atlas_byte_checks": 0,
+      "nonzero_groups": 0,
+      "span_descriptor_visits": 162839,
+      "framebuffer_pixel_writes": 562237
+    }
+  },
+  "mean_per_frame": {
+    "packed": {
+      "atlas_texel_visits": 25126.42,
+      "atlas_byte_checks": 0.0,
+      "nonzero_groups": 0.0,
+      "span_descriptor_visits": 0.0,
+      "framebuffer_pixel_writes": 15617.69
+    },
+    "spans": {
+      "atlas_texel_visits": 15617.69,
+      "atlas_byte_checks": 0.0,
+      "nonzero_groups": 0.0,
+      "span_descriptor_visits": 4523.31,
+      "framebuffer_pixel_writes": 15617.69
+    }
+  },
+  "interpretation": "Deterministic host operation counts only; no host elapsed-time or CYD FPS claim."
+}

@@ -3,17 +3,27 @@ Import("env")
 import subprocess
 from pathlib import Path
 import shutil
+import sys
 project = Path(env.subst("$PROJECT_DIR")).resolve()
+sys.path.insert(0, str(project / "tools"))
+from source_tree_fingerprint import source_tree_dirty, source_tree_sha256
+
 try:
-    sha = subprocess.check_output(["git", "-C", str(project), "rev-parse", "--short=12", "HEAD"], text=True).strip()
+    full_sha = subprocess.check_output(["git", "-C", str(project), "rev-parse", "HEAD"], text=True).strip().lower()
+    sha = full_sha[:12]
     epoch = subprocess.check_output(["git", "-C", str(project), "show", "-s", "--format=%ct", "HEAD"], text=True).strip()
-    dirty = bool(subprocess.check_output(["git", "-C", str(project), "status", "--porcelain", "--untracked-files=normal"], text=True).strip())
+    dirty = source_tree_dirty(project)
+    tree_sha = source_tree_sha256(project)
 except (OSError, subprocess.CalledProcessError):
+    full_sha = "0" * 40
     sha = "source-archive"
     epoch = "0"
     dirty = True
+    tree_sha = "0" * 64
 env.Append(CPPDEFINES=[("VISIONS_SOURCE_SHA", '\\"' + sha + '\\"')])
+env.Append(CPPDEFINES=[("VISIONS_SOURCE_COMMIT", '\\"' + full_sha + '\\"')])
 env.Append(CPPDEFINES=[("VISIONS_SOURCE_DIRTY", int(dirty)),("VISIONS_SOURCE_STATE", '\\"' + ("dirty" if dirty else "clean") + '\\"')])
+env.Append(CPPDEFINES=[("VISIONS_SOURCE_TREE_SHA256", '\\"' + tree_sha + '\\"')])
 env["ENV"]["SOURCE_DATE_EPOCH"] = epoch
 # GCC 8 supports both mappings. Absolute checkout/package locations must not
 # change __FILE__, assertions, debug paths or the ELF digest in the app image.

@@ -1,0 +1,199 @@
+{
+  "schema": 2,
+  "candidate": "VERDANT SINK",
+  "qualification": "PHYSICALLY_STRESS_QUALIFIED_AT_12_FPS_TESTED_CONFIGURATION",
+  "fps_target": "At least 12 FPS in every measured frame of the documented physical stress run",
+  "repo_head": "1671aa12eabf3c48362a38bd02579a01575ad5e7",
+  "repo_worktree_dirty": true,
+  "source_layout": "host_candidate_and_separately_ported_registered_firmware_scene",
+  "host_candidate": {
+    "source": "jungle_scene.cpp",
+    "role": "isolated native host prototype used for design audition and native preview generation",
+    "is_firmware_source": false,
+    "latest_run": "evidence/spatial-coherence-after-002/host-run-002.txt",
+    "toolchain": "MSVC 19.38.33145, Visual Studio 2022, x64 Release /O2"
+  },
+  "target_firmware": {
+    "source": "../../../../src/population/verdant_sink_voxel.cpp",
+    "scene_id": "verdantsink",
+    "registered": true,
+    "relationship": "separately ported target implementation; host prototype is not compiled into firmware"
+  },
+  "physical_qualification": {
+    "report": "../../evidence/voxel-scene-29fps-001/scene-trio-stress-spatial-fix-001/analysis/PHYSICAL-RESULTS-001.md",
+    "mission_board_mac": "b8:bb:11:82:b2:24",
+    "app_sha256": "cf365ff510855d192faa80e6621fcf589336c07c26123d485b7e1551ff33b16c",
+    "source_tree_sha256": "375f40b016d68a6b8d29dc678a981af4c82e43d144b4c187c0e6abff053d92b1",
+    "verdant_sink_cohorts": 9,
+    "verdant_sink_frames": 864,
+    "median_frame_us": 71676,
+    "p95_frame_us": 72796,
+    "maximum_frame_us": 73323,
+    "slowest_observed_fps": 13.64,
+    "minimum_free_heap_bytes": 127020,
+    "minimum_largest_free_block_bytes": 86004,
+    "all_frames_within_12_fps_deadline": true,
+    "operating_point": "native 320x240 RGB565; O2; 240 MHz CPU; 40 MHz LCD SPI; 16-row window transfers; dual-core raster and compute enabled; normalized route pace and eye height 1.0; horizon row 32",
+    "limits": "UART timing and firmware-rendered hashes; LCD GRAM readback is unavailable, so this does not prove panel-pixel identity or optical presentation quality. This is not multi-day endurance qualification."
+  },
+  "native_output": [
+    320,
+    240
+  ],
+  "scene_arena_bytes": 101376,
+  "max_projection_depth": 56,
+  "terrain_depth_step": 2,
+  "max_terrain_samples_per_frame": 6720,
+  "tree_descriptors": 80,
+  "max_sprites_per_frame": 24,
+  "max_tree_candidates_per_frame": 80,
+  "max_tree_insertion_shifts_per_frame": 1920,
+  "max_sprite_pixel_writes_per_frame": 287376,
+  "aggregate_sha256": "7f7b176b356d4936cc0726f44b7ad04f883c7e35955d7a8fc12beb208cb85bd1",
+  "files": {
+    "README.md": {
+      "bytes": 5078,
+      "sha256": "c3a3fa7c1aa5a87318415ca04367069bb0dcc3d3a5f150d754fc47d3e99f60c0"
+    },
+    "CMakeLists.txt": {
+      "bytes": 648,
+      "sha256": "aa4cab47628e39aaef89b9da71c66e9919a5b9230b378094e163ae503f718023"
+    },
+    ".gitignore": {
+      "bytes": 7,
+      "sha256": "181314065df2f2fdaf920b1a8b5311daa216a2d6489a06ada5b49cc514d89417"
+    },
+    "jungle_scene.h": {
+      "bytes": 276,
+      "sha256": "3c81aacf72f1250eb77a2c4fe2c00978eac316838da3d44b8d1a17ac15674732"
+    },
+    "jungle_scene.cpp": {
+      "bytes": 21906,
+      "sha256": "d44a1e20f70d000f812b7dcf772c75fed014fe1f8606b1fda79421500b9304aa"
+    },
+    "preview.cpp": {
+      "bytes": 9089,
+      "sha256": "f1132fd34e8e9c3fc31b693b688ffb8e0e95034da0932eef9f338fffde244d24"
+    },
+    "make_gallery.py": {
+      "bytes": 2353,
+      "sha256": "67271a83c6fbcaba79a1c26755c55cd8704b7452b14f46e70dd51450faa4a624"
+    },
+    "make_manifest.py": {
+      "bytes": 4457,
+      "sha256": "3bd9dc352756f35bb551e98d531d87101b5c9ac077ec26a5776159f3d6cbc167"
+    },
+    "host-run-001.txt": {
+      "bytes": 1291,
+      "sha256": "886b8da1cb0039bdc2717b7611ecd523460b926c2b08c37e8991794b443ff54a"
+    },
+    "evidence/spatial-coherence-after-002/host-run-002.txt": {
+      "bytes": 1471,
+      "sha256": "b18b92569a41c38af1b0dac6bb8675be01cafd23a23fb58dd491691ff51cef87"
+    },
+    "../../../../src/population/verdant_sink_voxel.cpp": {
+      "bytes": 21897,
+      "sha256": "3d0eadaca611919e2adc1e5c17fd5df2f237710df3cb2f70975e5470eb555b13"
+    },
+    "../../evidence/voxel-scene-29fps-001/scene-trio-stress-spatial-fix-001/analysis/PHYSICAL-RESULTS-001.md": {
+      "bytes": 2776,
+      "sha256": "229631b5bc06a3079339f2b0e9e60995b5b27693436f989cb23ffa6706501d21"
+    },
+    "previews/mosslight.ppm": {
+      "bytes": 230415,
+      "sha256": "421f955d77aaaca44424367ed8042345a9332ee832ad0b140e82f4e5deb33f3c"
+    },
+    "previews/amberbreak.ppm": {
+      "bytes": 230415,
+      "sha256": "849cc9aeda9a5464def891f99c393b1197a4b6499b47bde478861d97c110e99c"
+    },
+    "previews/deep-cyan.ppm": {
+      "bytes": 230415,
+      "sha256": "002649f1a9628bbc2ccde0f5c658cc3c0b20ec32ce67291f9a438a50ad86ee92"
+    },
+    "previews/camera-low.ppm": {
+      "bytes": 230415,
+      "sha256": "169d559dadf4fb470e7a6e270058ece05892d310b36fb66b682f466a0de28dd0"
+    },
+    "previews/camera-mid.ppm": {
+      "bytes": 230415,
+      "sha256": "5cc0f1a01b4051f1212238f91ab650429f9836f5b88cf7d917fd5cdf9c1676c1"
+    },
+    "previews/camera-high.ppm": {
+      "bytes": 230415,
+      "sha256": "30d4caf2fedeaf629934ef0b6b47aa92082d96dfa117e97f13b62375d4b1f42a"
+    },
+    "previews/horizon-row-32.ppm": {
+      "bytes": 230415,
+      "sha256": "7ca4beec8aea22a8f5618e9074f066bbf4f5b0d70afac0d32fd66a7b0100e43c"
+    },
+    "previews/horizon-row-60.ppm": {
+      "bytes": 230415,
+      "sha256": "421f955d77aaaca44424367ed8042345a9332ee832ad0b140e82f4e5deb33f3c"
+    },
+    "previews/horizon-row-112.ppm": {
+      "bytes": 230415,
+      "sha256": "9b8860f0c7634b37344390d8db1463b24450a6ec09813548e5dc395d44759c22"
+    },
+    "previews/mosslight-repeat.ppm": {
+      "bytes": 230415,
+      "sha256": "421f955d77aaaca44424367ed8042345a9332ee832ad0b140e82f4e5deb33f3c"
+    },
+    "previews/jungle-comparison.png": {
+      "bytes": 171293,
+      "sha256": "9aa1c3ea5405676ccc506cd1928e702e093809c367af971b6ce3e9531e9fec4b"
+    },
+    "previews/motion/verdant-sink-motion.gif": {
+      "bytes": 154451,
+      "sha256": "89d9c75de452004a19bbed92ef027b4a0a4ea4e2660dc70a146d33d1daf13e27"
+    },
+    "previews/motion/frame-160.ppm": {
+      "bytes": 230415,
+      "sha256": "a9d294d27ceb92b98e2dbb1ffeba7c7af338f99639a0a668c50db9893433d23d"
+    },
+    "previews/motion/frame-161.ppm": {
+      "bytes": 230415,
+      "sha256": "101ad11a5208fec64a50388b82d0fa55d4ce4112718c6c3adee1302b6ecbef3f"
+    },
+    "previews/motion/frame-162.ppm": {
+      "bytes": 230415,
+      "sha256": "8587e3b5b7a4ebd5209bd0eeb3f88485d6d782fc887543af25a6a8b0bdfcd27f"
+    },
+    "previews/motion/frame-163.ppm": {
+      "bytes": 230415,
+      "sha256": "a2f19090e3df89fe731773783ccbf605639a236d9a6c5b00b501346cd0b6b4a9"
+    },
+    "previews/motion/frame-164.ppm": {
+      "bytes": 230415,
+      "sha256": "62c65412d3c9d1af84f3d85df9450ae5faacad0beb4c0524a0ff7555b1e64006"
+    },
+    "previews/motion/frame-165.ppm": {
+      "bytes": 230415,
+      "sha256": "42cce200d6642e1e3d68b84d61533c3161a66d7d6711b4d700e86c5244b9f79e"
+    },
+    "previews/motion/frame-166.ppm": {
+      "bytes": 230415,
+      "sha256": "6e224a9ff7aaace5c5c99cc54fed12db932f407b9c7de7057edd3ce493ffd234"
+    },
+    "previews/motion/frame-167.ppm": {
+      "bytes": 230415,
+      "sha256": "f6c2a4e2b68e52bd7210e828afac77ff86b264d5005f4327feeb359154f839ca"
+    },
+    "previews/motion/frame-168.ppm": {
+      "bytes": 230415,
+      "sha256": "429f14ee01ee21d2c51d841a83c01843ee24d184975a9d686ea99908006651ea"
+    },
+    "previews/motion/frame-169.ppm": {
+      "bytes": 230415,
+      "sha256": "ae41a1935999412159e8267d103ee4c9b1a4f4f28facc8e7eafac06a8bd6c262"
+    },
+    "previews/motion/frame-170.ppm": {
+      "bytes": 230415,
+      "sha256": "a00cf9542cc91a59f233527977dafadf6b39bdb088f36e1c5a276c10ce5a283a"
+    },
+    "previews/motion/frame-171.ppm": {
+      "bytes": 230415,
+      "sha256": "9edd2b1afe0fd0497a4b6117f5c16b6b751cee1504e613edb2bc78118ea02cb5"
+    }
+  }
+}

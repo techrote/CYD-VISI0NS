@@ -1,0 +1,9 @@
+{
+  "outcome": "PASS",
+  "benchmarks": 3,
+  "notes": [
+    "Physical CYD telemetry only; software frame hashes are not LCD readbacks.",
+    "Candidate006 split32 O2 app was restored by resident serial OTA; install-split32-001/receipt.json records the passing first-frame self-test.",
+    "All runs use the qualified 240 MHz CPU and 40 MHz LCD profile."
+  ]
+}

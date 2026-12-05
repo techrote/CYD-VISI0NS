@@ -1,27 +1,10 @@
 #include "visions/population/common.h"
-#include <array>
+#include "visions/population/depth_reciprocal.h"
+#include "visions/population/signed_quotient_stepper.h"
 
 namespace visions { namespace population {
 namespace {
-enum Material : uint8_t { Air, Sand, Stone, Verdant, Crystal, River, WetBank, Building, Avenue, Spire };
-
-constexpr std::array<uint16_t, 169> makeDepthReciprocals() {
-  std::array<uint16_t, 169> values{};
-  for (unsigned z = 2; z <= 168; ++z) values[z] = uint16_t(65536u / z);
-  return values;
-}
-constexpr auto kDepthReciprocal = makeDepthReciprocals();
-
-// Projection calls this only for depth 2..168 and a bounded height difference
-// (|numerator| < 8,000); the reciprocal product therefore fits in uint32_t.
-int divideByDepth(int numerator, unsigned depth) {
-  const bool negative = numerator < 0;
-  const unsigned magnitude = unsigned(negative ? -numerator : numerator);
-  unsigned quotient = (magnitude * kDepthReciprocal[depth]) >> 16;
-  while (quotient * depth > magnitude) --quotient;
-  while ((quotient + 1u) * depth <= magnitude) ++quotient;
-  return negative ? -int(quotient) : int(quotient);
-}
+enum Material : uint8_t { Air, Sand, Stone, Verdant, Crystal, River, WetBank, Building, Avenue, Spire, BuildingLit };
 
 unsigned worldNoise(uint32_t seed, int x, int y, unsigned cell) {
   const unsigned gx = unsigned(x) / cell, gy = unsigned(y) / cell;
@@ -93,6 +76,7 @@ int materialBase(unsigned material) {
     case River: return 194;
     case WetBank: return 47;
     case Building: return 110;
+    case BuildingLit: return 110;
     case Avenue: return 61;
     case Spire: return 168;
     default: return 0;
@@ -104,6 +88,7 @@ class Worlds final : public Scene {
   uint32_t angle_ = 0, route_phase_ = 0, frame_ = 0;
   int camera_x_ = 0, camera_y_ = 0;
   int camera_datum_ = 46, horizon_base_ = 56;
+  int horizon_override_ = -1;
   int camera_eye_ = 0;
   unsigned preset_ = 0;
 
@@ -223,6 +208,11 @@ class Worlds final : public Scene {
       if (ring_road || arterial || grand_avenue) { h = 58 + int((key >> 8) & 3u); material = Avenue; }
       if (plaza) { h = 61 + int((key >> 6) & 1u); material = Sand; }
       if (radius2 < 4 * 4) { h = 236; material = Spire; }
+      // Store the static lit-window decision in the existing 4-bit material
+      // map. Projection no longer runs a 32-bit hash for every Building cell
+      // sampled by every ray on every frame.
+      if (material == Building && ((mix(uint32_t(x * 79 + y * 131)) >> 5) & 3u) != 0u)
+        material = BuildingLit;
       height_[i] = uint8_t(clamp8(h));
       storeMaterial(unsigned(i), material);
     }
@@ -248,7 +238,8 @@ class Worlds final : public Scene {
   void projectColumns(float altitude, unsigned work_begin, unsigned work_end, bool interleave) {
     const int dir_x = sine(angle_ + 16384u), dir_y = sine(angle_);
     const int eye = cameraEye(altitude);
-    const int horizon = horizon_base_ + sine(angle_ * 2u) / 11000;
+    const int horizon = horizon_override_ >= 0
+      ? horizon_override_ : horizon_base_ + sine(angle_ * 2u) / 11000;
     for (unsigned work = work_begin; work < work_end; ++work) {
       const int x = static_cast<int>(interleave
         ? (work < unsigned(kWidth / 2) ? work * 2u : (work - unsigned(kWidth / 2)) * 2u + 1u)
@@ -267,7 +258,7 @@ class Worlds final : public Scene {
         const unsigned material = loadMaterial(unsigned(map_i));
         if (material == Air) continue;
         const int h = height_[map_i];
-        const int top = std::max(0, horizon + divideByDepth((eye - h) * 40, unsigned(z)));
+        const int top = std::max(0, horizon + detail::divideVoxelDepth((eye - h) * 40, unsigned(z)));
         if (top >= ceiling) continue;
         const int fog_mix = std::min(224, std::max(0, z - 52) * 3);
         const int fog_target = preset_ == 0 ? 40 : preset_ == 1 ? 48 : 34;
@@ -277,12 +268,12 @@ class Worlds final : public Scene {
         const int light = std::max(0, std::min(38, 15 + light_dx * 2 - light_dy * 2));
         const int river_ripple = material == River
           ? sine(uint32_t(wx * 3100 + wy * 870) + (frame_ >> 2) * 29u) / 5000 : 0;
-        const int window_col = material == Building ? (wx * 5 + wy * 11) & 7 : 0;
-        const bool windows_lit = material == Building &&
-          ((mix(uint32_t(wx * 79 + wy * 131)) >> 5) & 3u) != 0u;
+        const bool building = material == Building || material == BuildingLit;
+        const int window_col = building ? (wx * 5 + wy * 11) & 7 : 0;
+        const bool windows_lit = material == BuildingLit;
         const int main_avenue_offset = preset_ == 2 && material == Avenue
           ? wrappedDistance(wy, 64) : 99;
-        const bool needs_elevation = material == Building || material == Spire ||
+        const bool needs_elevation = building || material == Spire ||
           (preset_ == 1 && (material == Sand || material == Stone || material == WetBank));
         if (!needs_elevation) {
           int body = base + light;
@@ -296,27 +287,36 @@ class Worlds final : public Scene {
           }
           body = std::max(1, std::min(255, body));
           edge = std::max(1, std::min(255, edge + 14));
-          for (int y = ceiling - 1; y >= top; --y)
-            image_[y * kWidth + x] = uint8_t(y == top ? edge : body);
+          int y = ceiling - 1;
+          uint8_t* destination = image_ + y * kWidth + x;
+          for (; y >= top; --y) {
+            *destination = uint8_t(y == top ? edge : body);
+            if (y > top) destination -= kWidth;
+          }
           ceiling = top;
           continue;
         }
-        for (int y = ceiling - 1; y >= top; --y) {
-          const int elevation = eye - (y - horizon) * z / 40;
+        int y = ceiling - 1;
+        uint8_t* destination = image_ + y * kWidth + x;
+        detail::SignedQuotientStepper elevation(y - horizon, unsigned(z), 40);
+        for (; y >= top; --y) {
+          const int row_elevation = elevation.atEye(eye);
           int color = base + light;
           if ((material == Sand || material == Stone || material == WetBank) && preset_ == 1) {
-            if (((elevation + wx * 3 + wy) & 15) < 2) color -= 20;
-            if ((elevation & 31) < 2) color += 10;
+            if (((row_elevation + wx * 3 + wy) & 15) < 2) color -= 20;
+            if ((row_elevation & 31) < 2) color += 10;
             if (material == WetBank) color -= 7;
-          } else if (material == Building) {
-            const int window_row = (elevation + int((wx * 7 + wy * 3) & 3)) & 7;
-            if (window_row < 2 && window_col < 5 && elevation < h - 9 &&
+          } else if (building) {
+            const int window_row = (row_elevation + int((wx * 7 + wy * 3) & 3)) & 7;
+            if (window_row < 2 && window_col < 5 && row_elevation < h - 9 &&
                 windows_lit)
               color = 219 + int((wx + wy) & 7);
-          } else if (material == Spire && ((elevation + wx + wy) & 7) < 2) color += 22;
+          } else if (material == Spire && ((row_elevation + wx + wy) & 7) < 2) color += 22;
           if (fog_mix) color += (fog_target - color) * fog_mix / 256;
           if (y == top) color += 14;
-          image_[y * kWidth + x] = uint8_t(std::max(1, std::min(255, color)));
+          *destination = uint8_t(std::max(1, std::min(255, color)));
+          if (y > top) destination -= kWidth;
+          elevation.descend();
         }
         ceiling = top;
       }
@@ -346,7 +346,7 @@ class Worlds final : public Scene {
     const int height = height_[index];
     if (preset_ == 2) {
       const auto solid = [](unsigned value) {
-        return value == Building || value == Spire || value == Stone || value == Verdant;
+        return value == Building || value == BuildingLit || value == Spire || value == Stone || value == Verdant;
       };
       if (solid(material) && height >= eye - 8) return true;
       if (material == Avenue || material == Sand) {
@@ -457,7 +457,7 @@ class Worlds final : public Scene {
     material_ = arena.array<uint8_t>(8192);
     image_ = arena.array<uint8_t>(kWidth * kHeight);
     if (!height_ || !material_ || !image_) return false;
-    preset_ = preset % 3; angle_ = 0; frame_ = 0;
+    preset_ = preset % 3; angle_ = 0; frame_ = 0; horizon_override_ = -1;
     if (preset_ == 0) {
       camera_datum_ = 92; horizon_base_ = 52; angle_ = 3650;
       camera_eye_ = camera_datum_ + 10 + int(0.5f * 56.0f + 0.5f);
@@ -483,7 +483,13 @@ class Worlds final : public Scene {
     project(0.5f); return true;
   }
 
+  void setHorizonRow(int16_t row, const Parameters& parameters) override {
+    horizon_override_ = row;
+    project(unit(parameters.y));
+  }
+
   void update(const FrameContext& f) override {
+    horizon_override_ = f.horizon_row;
     const float altitude = unit(f.params.y);
     if (preset_ == 2) {
       // X controls orbit pace (16..32 phase units per frame, never zero).
@@ -556,6 +562,7 @@ class Worlds final : public Scene {
     h = hashWord(h, angle_); h = hashWord(h, uint32_t(camera_x_));
     h = hashWord(h, uint32_t(camera_y_));
     if (preset_ == 0) h = hashWord(h, uint32_t(camera_eye_));
+    h = hashWord(h, uint32_t(horizon_override_));
     return hashWord(h, frame_);
   }
 };

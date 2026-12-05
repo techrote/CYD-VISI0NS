@@ -80,10 +80,10 @@ in this cohort at 21.41 FPS.
 
 ## Memory and interpretation
 
-| Cohort | Minimum free heap | Minimum largest block | Loop stack high-water | Worker stack high-water |
+| Cohort | Minimum free heap | Minimum largest block | Maximum loop stack high-water | Maximum worker stack high-water |
 |---|---:|---:|---:|---:|
 | Tidelock | 129,756 bytes | 86,004 bytes | 4,124 bytes | 3,516 bytes |
-| Existing voxelworld | 129,744 bytes | 86,004 bytes | 4,124 bytes | 3,516 bytes |
+| Existing voxelworld | 129,744 bytes | 86,004 bytes | 4,124 bytes | 3,484 bytes |
 
 The small heap difference between cohorts is stable across all windows; no
 allocation failure appeared. The CPU busy percentages are tick-sampled task

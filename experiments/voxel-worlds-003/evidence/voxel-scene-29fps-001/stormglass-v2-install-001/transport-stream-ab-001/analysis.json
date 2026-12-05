@@ -1,0 +1,446 @@
+{
+  "schema": 1,
+  "outcome": "PASS_MATCHED_12FPS",
+  "acceptance": {
+    "minimum_fps": 12,
+    "maximum_interval_us": 83333,
+    "all_samples": true
+  },
+  "image_sha256": "0d65a6a28662344d7052d944742bc15d22e73be358cf75c6ae69a24bf91ea132",
+  "source_tree_sha256": "0ce3c10c0b5e04fa670dfd4504b71fa00b45d4f6a7b8e73fd951768e31bd7a51",
+  "window_results": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\voxel-scene-29fps-001\\stormglass-v2-install-001\\physical-qualification-001\\results.json",
+  "stream_results": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\voxel-scene-29fps-001\\stormglass-v2-install-001\\transport-stream-ab-001\\results.json",
+  "overall": {
+    "window": {
+      "cohorts": 18,
+      "samples": 1728,
+      "median_interval_us": 47976,
+      "p95_interval_us": 50000,
+      "max_interval_us": 50220,
+      "peak_fps": 22.556,
+      "mean_fps": 21.003,
+      "fps_from_mean_interval": 20.983,
+      "passes_12fps_all_samples": true,
+      "median_sim_us": 12196,
+      "median_raster_us": 4766,
+      "median_present_us": 34808,
+      "minimum_heap_free_bytes": 126956,
+      "minimum_largest_block_bytes": 86004,
+      "telemetry_drop_delta": 0,
+      "all_samples_full_native_single_step": true
+    },
+    "stream": {
+      "cohorts": 18,
+      "samples": 1728,
+      "median_interval_us": 47893,
+      "p95_interval_us": 49030,
+      "max_interval_us": 49306,
+      "peak_fps": 22.729,
+      "mean_fps": 21.286,
+      "fps_from_mean_interval": 21.264,
+      "passes_12fps_all_samples": true,
+      "median_sim_us": 12183,
+      "median_raster_us": 4408,
+      "median_present_us": 34194,
+      "minimum_heap_free_bytes": 126956,
+      "minimum_largest_block_bytes": 86004,
+      "telemetry_drop_delta": 0,
+      "all_samples_full_native_single_step": true
+    }
+  },
+  "by_scene": {
+    "stormglass-v2a": {
+      "window": {
+        "cohorts": 9,
+        "samples": 864,
+        "median_interval_us": 46082,
+        "p95_interval_us": 48173,
+        "max_interval_us": 49034,
+        "peak_fps": 22.556,
+        "mean_fps": 21.562,
+        "fps_from_mean_interval": 21.556,
+        "passes_12fps_all_samples": true,
+        "median_sim_us": 9604,
+        "median_raster_us": 5855,
+        "median_present_us": 35123,
+        "minimum_heap_free_bytes": 126956,
+        "minimum_largest_block_bytes": 86004,
+        "telemetry_drop_delta": 0,
+        "all_samples_full_native_single_step": true
+      },
+      "stream": {
+        "cohorts": 9,
+        "samples": 864,
+        "median_interval_us": 45179,
+        "p95_interval_us": 47232,
+        "max_interval_us": 48250,
+        "peak_fps": 22.729,
+        "mean_fps": 21.89,
+        "fps_from_mean_interval": 21.882,
+        "passes_12fps_all_samples": true,
+        "median_sim_us": 9587,
+        "median_raster_us": 5424,
+        "median_present_us": 34458,
+        "minimum_heap_free_bytes": 126956,
+        "minimum_largest_block_bytes": 86004,
+        "telemetry_drop_delta": 0,
+        "all_samples_full_native_single_step": true
+      },
+      "stream_minus_window_mean_fps": 0.328,
+      "window_minus_stream_median_us": 903,
+      "window_minus_stream_max_us": 784
+    },
+    "stormglass-v2b": {
+      "window": {
+        "cohorts": 9,
+        "samples": 864,
+        "median_interval_us": 48988,
+        "p95_interval_us": 50038,
+        "max_interval_us": 50220,
+        "peak_fps": 21.179,
+        "mean_fps": 20.443,
+        "fps_from_mean_interval": 20.439,
+        "passes_12fps_all_samples": true,
+        "median_sim_us": 12897,
+        "median_raster_us": 4022,
+        "median_present_us": 34504,
+        "minimum_heap_free_bytes": 126964,
+        "minimum_largest_block_bytes": 86004,
+        "telemetry_drop_delta": 0,
+        "all_samples_full_native_single_step": true
+      },
+      "stream": {
+        "cohorts": 9,
+        "samples": 864,
+        "median_interval_us": 48036,
+        "p95_interval_us": 49075,
+        "max_interval_us": 49306,
+        "peak_fps": 20.922,
+        "mean_fps": 20.682,
+        "fps_from_mean_interval": 20.68,
+        "passes_12fps_all_samples": true,
+        "median_sim_us": 12903,
+        "median_raster_us": 3722,
+        "median_present_us": 33925,
+        "minimum_heap_free_bytes": 126964,
+        "minimum_largest_block_bytes": 86004,
+        "telemetry_drop_delta": 0,
+        "all_samples_full_native_single_step": true
+      },
+      "stream_minus_window_mean_fps": 0.239,
+      "window_minus_stream_median_us": 952,
+      "window_minus_stream_max_us": 914
+    }
+  },
+  "by_scene_and_preset": {
+    "stormglass-v2a/p0": {
+      "window": {
+        "cohorts": 3,
+        "samples": 288,
+        "median_interval_us": 46080,
+        "p95_interval_us": 48193,
+        "max_interval_us": 49034,
+        "peak_fps": 22.293,
+        "mean_fps": 21.558,
+        "fps_from_mean_interval": 21.552,
+        "passes_12fps_all_samples": true,
+        "median_sim_us": 9589,
+        "median_raster_us": 5860,
+        "median_present_us": 35126,
+        "minimum_heap_free_bytes": 126956,
+        "minimum_largest_block_bytes": 86004,
+        "telemetry_drop_delta": 0,
+        "all_samples_full_native_single_step": true
+      },
+      "stream": {
+        "cohorts": 3,
+        "samples": 288,
+        "median_interval_us": 45142,
+        "p95_interval_us": 47232,
+        "max_interval_us": 48249,
+        "peak_fps": 22.592,
+        "mean_fps": 21.904,
+        "fps_from_mean_interval": 21.896,
+        "passes_12fps_all_samples": true,
+        "median_sim_us": 9555,
+        "median_raster_us": 5420,
+        "median_present_us": 34458,
+        "minimum_heap_free_bytes": 126956,
+        "minimum_largest_block_bytes": 86004,
+        "telemetry_drop_delta": 0,
+        "all_samples_full_native_single_step": true
+      }
+    },
+    "stormglass-v2a/p1": {
+      "window": {
+        "cohorts": 3,
+        "samples": 288,
+        "median_interval_us": 46068,
+        "p95_interval_us": 47991,
+        "max_interval_us": 48338,
+        "peak_fps": 22.556,
+        "mean_fps": 21.603,
+        "fps_from_mean_interval": 21.598,
+        "passes_12fps_all_samples": true,
+        "median_sim_us": 9503,
+        "median_raster_us": 5851,
+        "median_present_us": 35122,
+        "minimum_heap_free_bytes": 126956,
+        "minimum_largest_block_bytes": 86004,
+        "telemetry_drop_delta": 0,
+        "all_samples_full_native_single_step": true
+      },
+      "stream": {
+        "cohorts": 3,
+        "samples": 288,
+        "median_interval_us": 45114,
+        "p95_interval_us": 47232,
+        "max_interval_us": 48250,
+        "peak_fps": 22.532,
+        "mean_fps": 21.932,
+        "fps_from_mean_interval": 21.925,
+        "passes_12fps_all_samples": true,
+        "median_sim_us": 9517,
+        "median_raster_us": 5435,
+        "median_present_us": 34459,
+        "minimum_heap_free_bytes": 126956,
+        "minimum_largest_block_bytes": 86004,
+        "telemetry_drop_delta": 0,
+        "all_samples_full_native_single_step": true
+      }
+    },
+    "stormglass-v2a/p2": {
+      "window": {
+        "cohorts": 3,
+        "samples": 288,
+        "median_interval_us": 46094,
+        "p95_interval_us": 48230,
+        "max_interval_us": 49023,
+        "peak_fps": 22.211,
+        "mean_fps": 21.525,
+        "fps_from_mean_interval": 21.518,
+        "passes_12fps_all_samples": true,
+        "median_sim_us": 9684,
+        "median_raster_us": 5856,
+        "median_present_us": 35124,
+        "minimum_heap_free_bytes": 126956,
+        "minimum_largest_block_bytes": 86004,
+        "telemetry_drop_delta": 0,
+        "all_samples_full_native_single_step": true
+      },
+      "stream": {
+        "cohorts": 3,
+        "samples": 288,
+        "median_interval_us": 45904,
+        "p95_interval_us": 47235,
+        "max_interval_us": 48217,
+        "peak_fps": 22.729,
+        "mean_fps": 21.832,
+        "fps_from_mean_interval": 21.824,
+        "passes_12fps_all_samples": true,
+        "median_sim_us": 9646,
+        "median_raster_us": 5421,
+        "median_present_us": 34456,
+        "minimum_heap_free_bytes": 126956,
+        "minimum_largest_block_bytes": 86004,
+        "telemetry_drop_delta": 0,
+        "all_samples_full_native_single_step": true
+      }
+    },
+    "stormglass-v2b/p0": {
+      "window": {
+        "cohorts": 3,
+        "samples": 288,
+        "median_interval_us": 48044,
+        "p95_interval_us": 49070,
+        "max_interval_us": 49142,
+        "peak_fps": 21.179,
+        "mean_fps": 20.663,
+        "fps_from_mean_interval": 20.661,
+        "passes_12fps_all_samples": true,
+        "median_sim_us": 12499,
+        "median_raster_us": 4018,
+        "median_present_us": 34505,
+        "minimum_heap_free_bytes": 126964,
+        "minimum_largest_block_bytes": 86004,
+        "telemetry_drop_delta": 0,
+        "all_samples_full_native_single_step": true
+      },
+      "stream": {
+        "cohorts": 3,
+        "samples": 288,
+        "median_interval_us": 48003,
+        "p95_interval_us": 48086,
+        "max_interval_us": 49103,
+        "peak_fps": 20.921,
+        "mean_fps": 20.826,
+        "fps_from_mean_interval": 20.826,
+        "passes_12fps_all_samples": true,
+        "median_sim_us": 12519,
+        "median_raster_us": 3724,
+        "median_present_us": 33921,
+        "minimum_heap_free_bytes": 126964,
+        "minimum_largest_block_bytes": 86004,
+        "telemetry_drop_delta": 0,
+        "all_samples_full_native_single_step": true
+      }
+    },
+    "stormglass-v2b/p1": {
+      "window": {
+        "cohorts": 3,
+        "samples": 288,
+        "median_interval_us": 49002,
+        "p95_interval_us": 50053,
+        "max_interval_us": 50220,
+        "peak_fps": 21.169,
+        "mean_fps": 20.392,
+        "fps_from_mean_interval": 20.388,
+        "passes_12fps_all_samples": true,
+        "median_sim_us": 12881,
+        "median_raster_us": 4021,
+        "median_present_us": 34501,
+        "minimum_heap_free_bytes": 126964,
+        "minimum_largest_block_bytes": 86004,
+        "telemetry_drop_delta": 0,
+        "all_samples_full_native_single_step": true
+      },
+      "stream": {
+        "cohorts": 3,
+        "samples": 288,
+        "median_interval_us": 48045,
+        "p95_interval_us": 49088,
+        "max_interval_us": 49306,
+        "peak_fps": 20.904,
+        "mean_fps": 20.665,
+        "fps_from_mean_interval": 20.663,
+        "passes_12fps_all_samples": true,
+        "median_sim_us": 12858,
+        "median_raster_us": 3717,
+        "median_present_us": 33921,
+        "minimum_heap_free_bytes": 126964,
+        "minimum_largest_block_bytes": 86004,
+        "telemetry_drop_delta": 0,
+        "all_samples_full_native_single_step": true
+      }
+    },
+    "stormglass-v2b/p2": {
+      "window": {
+        "cohorts": 3,
+        "samples": 288,
+        "median_interval_us": 49040,
+        "p95_interval_us": 50066,
+        "max_interval_us": 50200,
+        "peak_fps": 20.859,
+        "mean_fps": 20.276,
+        "fps_from_mean_interval": 20.274,
+        "passes_12fps_all_samples": true,
+        "median_sim_us": 13278,
+        "median_raster_us": 4026,
+        "median_present_us": 34505,
+        "minimum_heap_free_bytes": 126964,
+        "minimum_largest_block_bytes": 86004,
+        "telemetry_drop_delta": 0,
+        "all_samples_full_native_single_step": true
+      },
+      "stream": {
+        "cohorts": 3,
+        "samples": 288,
+        "median_interval_us": 48960,
+        "p95_interval_us": 49085,
+        "max_interval_us": 49210,
+        "peak_fps": 20.922,
+        "mean_fps": 20.555,
+        "fps_from_mean_interval": 20.553,
+        "passes_12fps_all_samples": true,
+        "median_sim_us": 13302,
+        "median_raster_us": 3729,
+        "median_present_us": 33933,
+        "minimum_heap_free_bytes": 126964,
+        "minimum_largest_block_bytes": 86004,
+        "telemetry_drop_delta": 0,
+        "all_samples_full_native_single_step": true
+      }
+    }
+  },
+  "matched_hashes": {
+    "stormglass-v2a/p0": {
+      "identical_seed_final_frame_state_hashes": true,
+      "window": [
+        "c389bccc1accfe43",
+        "1f51b7709e58f93b",
+        1398032178
+      ],
+      "stream": [
+        "c389bccc1accfe43",
+        "1f51b7709e58f93b",
+        1398032178
+      ]
+    },
+    "stormglass-v2a/p1": {
+      "identical_seed_final_frame_state_hashes": true,
+      "window": [
+        "93256db2b4daa60b",
+        "d103e8103ec731e7",
+        1398032178
+      ],
+      "stream": [
+        "93256db2b4daa60b",
+        "d103e8103ec731e7",
+        1398032178
+      ]
+    },
+    "stormglass-v2a/p2": {
+      "identical_seed_final_frame_state_hashes": true,
+      "window": [
+        "699dcab8bfbaeef0",
+        "839a2a3cec2c1d9a",
+        1398032178
+      ],
+      "stream": [
+        "699dcab8bfbaeef0",
+        "839a2a3cec2c1d9a",
+        1398032178
+      ]
+    },
+    "stormglass-v2b/p0": {
+      "identical_seed_final_frame_state_hashes": true,
+      "window": [
+        "77800fea9c4981c8",
+        "28b805742c86a2a3",
+        1397839410
+      ],
+      "stream": [
+        "77800fea9c4981c8",
+        "28b805742c86a2a3",
+        1397839410
+      ]
+    },
+    "stormglass-v2b/p1": {
+      "identical_seed_final_frame_state_hashes": true,
+      "window": [
+        "4cb23989f9cc073b",
+        "6dea6b22766e9a16",
+        1397839410
+      ],
+      "stream": [
+        "4cb23989f9cc073b",
+        "6dea6b22766e9a16",
+        1397839410
+      ]
+    },
+    "stormglass-v2b/p2": {
+      "identical_seed_final_frame_state_hashes": true,
+      "window": [
+        "630d84563098a9e2",
+        "dda3bcc77ae567e2",
+        1397839410
+      ],
+      "stream": [
+        "630d84563098a9e2",
+        "dda3bcc77ae567e2",
+        1397839410
+      ]
+    }
+  },
+  "integrity_failures": []
+}

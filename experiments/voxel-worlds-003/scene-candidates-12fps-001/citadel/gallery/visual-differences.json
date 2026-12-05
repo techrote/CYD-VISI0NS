@@ -1,0 +1,135 @@
+{
+  "scope": "host-rendered candidate only; not physical LCD readback",
+  "resolution": [
+    320,
+    240
+  ],
+  "comparisons": [
+    {
+      "comparison": "depth84_vs_depth56",
+      "left": "brass-steeper-high-eye.png",
+      "left_sha256": "017f7e9a845f6ee59c91f8884da5f5bf15fddc08fea696cdb4e312d14da0225b",
+      "right": "depth-56-steeper-high-eye.png",
+      "right_sha256": "e06faf5cda942a93a75b680bb78dfa36e11681dbbdaad996834abbc8f20b23ee",
+      "changed_pixels": 45781,
+      "total_pixels": 76800,
+      "changed_percent": 59.6107,
+      "mean_abs_rgb_delta": [
+        21.25198,
+        14.93245,
+        13.80615
+      ],
+      "changed_bbox": [
+        0,
+        45,
+        320,
+        240
+      ]
+    },
+    {
+      "comparison": "depth84_vs_depth48",
+      "left": "brass-steeper-high-eye.png",
+      "left_sha256": "017f7e9a845f6ee59c91f8884da5f5bf15fddc08fea696cdb4e312d14da0225b",
+      "right": "depth-48-steeper-high-eye.png",
+      "right_sha256": "2d43bdcc7ae1e07050c82f763b6a70719a96071ab83770630e6b382676bce3aa",
+      "changed_pixels": 45187,
+      "total_pixels": 76800,
+      "changed_percent": 58.8372,
+      "mean_abs_rgb_delta": [
+        20.34353,
+        14.62832,
+        17.33158
+      ],
+      "changed_bbox": [
+        0,
+        45,
+        320,
+        240
+      ]
+    },
+    {
+      "comparison": "depth56_vs_depth48",
+      "left": "depth-56-steeper-high-eye.png",
+      "left_sha256": "e06faf5cda942a93a75b680bb78dfa36e11681dbbdaad996834abbc8f20b23ee",
+      "right": "depth-48-steeper-high-eye.png",
+      "right_sha256": "2d43bdcc7ae1e07050c82f763b6a70719a96071ab83770630e6b382676bce3aa",
+      "changed_pixels": 33149,
+      "total_pixels": 76800,
+      "changed_percent": 43.1628,
+      "mean_abs_rgb_delta": [
+        13.67546,
+        9.15465,
+        8.26035
+      ],
+      "changed_bbox": [
+        0,
+        45,
+        320,
+        240
+      ]
+    },
+    {
+      "comparison": "default_vs_steeper_horizon",
+      "left": "brass-default.png",
+      "left_sha256": "fd9df90089d1e64f7f3c4e3392f18c53700d6d306c8cc2bd04aaae5236f05bd0",
+      "right": "brass-steeper.png",
+      "right_sha256": "ac789f1db68e7228233f7e803b3b23ebec976753007f01dc815cf095fad004f9",
+      "changed_pixels": 40481,
+      "total_pixels": 76800,
+      "changed_percent": 52.7096,
+      "mean_abs_rgb_delta": [
+        20.76477,
+        14.09423,
+        9.66288
+      ],
+      "changed_bbox": [
+        0,
+        0,
+        320,
+        240
+      ]
+    },
+    {
+      "comparison": "steeper_vs_higher_eye",
+      "left": "brass-steeper.png",
+      "left_sha256": "ac789f1db68e7228233f7e803b3b23ebec976753007f01dc815cf095fad004f9",
+      "right": "brass-steeper-high-eye.png",
+      "right_sha256": "017f7e9a845f6ee59c91f8884da5f5bf15fddc08fea696cdb4e312d14da0225b",
+      "changed_pixels": 30639,
+      "total_pixels": 76800,
+      "changed_percent": 39.8945,
+      "mean_abs_rgb_delta": [
+        21.34426,
+        13.60777,
+        11.16301
+      ],
+      "changed_bbox": [
+        0,
+        0,
+        320,
+        240
+      ]
+    },
+    {
+      "comparison": "one_update_motion",
+      "left": "motion-frame-160.png",
+      "left_sha256": "fd9df90089d1e64f7f3c4e3392f18c53700d6d306c8cc2bd04aaae5236f05bd0",
+      "right": "motion-frame-161.png",
+      "right_sha256": "1a0fa644487e8870fb34dc9d343239391a0e7c69f3af3821f73c47f595932c9f",
+      "changed_pixels": 23656,
+      "total_pixels": 76800,
+      "changed_percent": 30.8021,
+      "mean_abs_rgb_delta": [
+        2.89512,
+        1.39592,
+        0.55301
+      ],
+      "changed_bbox": [
+        0,
+        1,
+        320,
+        240
+      ]
+    }
+  ]
+}

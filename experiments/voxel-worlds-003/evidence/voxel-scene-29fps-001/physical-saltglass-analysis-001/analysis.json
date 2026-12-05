@@ -1,0 +1,1045 @@
+{
+  "schema": 1,
+  "title": "Saltglass 180-cohort physical campaign",
+  "gate_us": 35714,
+  "project_floor_us": 50000,
+  "inputs": [
+    "experiments\\voxel-worlds-003\\evidence\\voxel-scene-29fps-001\\physical-saltglass-full-001",
+    "experiments\\voxel-worlds-003\\evidence\\voxel-scene-29fps-001\\physical-saltglass-resume-tail-001",
+    "experiments\\voxel-worlds-003\\evidence\\voxel-scene-29fps-001\\physical-saltglass-resume-tail-002",
+    "experiments\\voxel-worlds-003\\evidence\\voxel-scene-29fps-001\\physical-saltglass-resume-center-001"
+  ],
+  "runs": [
+    {
+      "directory": "physical-saltglass-full-001",
+      "recorded_outcome": "FAILED_RESTORE",
+      "recorded_cohorts": 164,
+      "recovered_cohorts": 0,
+      "invalid_attempts": 0,
+      "recorded_error": "JSONDecodeError: Expecting ':' delimiter: line 1 column 341 (char 340)",
+      "restore_error": "JSONDecodeError: Expecting ',' delimiter: line 1 column 104 (char 103)"
+    },
+    {
+      "directory": "physical-saltglass-resume-tail-001",
+      "recorded_outcome": "FAILED_CAPTURE",
+      "recorded_cohorts": 0,
+      "recovered_cohorts": 3,
+      "invalid_attempts": 3,
+      "recorded_error": "RuntimeError: no valid cohort after 3 attempts: {'scene': 'saltglass', 'preset': 2, 'transport': 'stream', 'pipeline': 16, 'parallel': 1, 'compute': 1, 'param_x': 1.0, 'param_y': 1.0, 'damage': False, 'seed': 1396788308}, repeat=0",
+      "restore_error": null
+    },
+    {
+      "directory": "physical-saltglass-resume-tail-002",
+      "recorded_outcome": "MEASURED",
+      "recorded_cohorts": 1,
+      "recovered_cohorts": 0,
+      "invalid_attempts": 0,
+      "recorded_error": null,
+      "restore_error": null
+    },
+    {
+      "directory": "physical-saltglass-resume-center-001",
+      "recorded_outcome": "MEASURED",
+      "recorded_cohorts": 12,
+      "recovered_cohorts": 0,
+      "invalid_attempts": 0,
+      "recorded_error": null,
+      "restore_error": null
+    }
+  ],
+  "overall": {
+    "source_tree_sha256": "463d618337ee76dae45b0cf6e92d451705076c8563bbebf2bc2d3e7d6e73eb1d",
+    "firmware_sha256": "ffb3af56f7e594b4643d53b69488b45b03b1e3b43104cd4d36dca3abca7e9110",
+    "cohorts": 180,
+    "samples": 17280,
+    "configuration_groups": 30,
+    "all_groups_have_six_cohorts": true,
+    "median_interval_us": 37014,
+    "p95_interval_us": 38081,
+    "max_interval_us": 38192,
+    "samples_over_28fps_limit": 17280,
+    "samples_over_20fps_floor": 0,
+    "telemetry_drops_delta_max": 0,
+    "all_full_frame_transfers": true
+  },
+  "transport_summary": [
+    {
+      "transport": "window",
+      "samples": 8640,
+      "median_interval_us": 38022,
+      "p95_interval_us": 38088,
+      "max_interval_us": 38192,
+      "samples_over_28fps_limit": 8640
+    },
+    {
+      "transport": "stream",
+      "samples": 8640,
+      "median_interval_us": 37000,
+      "p95_interval_us": 37028,
+      "max_interval_us": 37108,
+      "samples_over_28fps_limit": 8640
+    }
+  ],
+  "eye_height_summary": [
+    {
+      "param_y": 0.0,
+      "eye_height_units": 27,
+      "samples": 6912,
+      "median_interval_us": 37008,
+      "p95_interval_us": 38075,
+      "max_interval_us": 38156,
+      "samples_over_28fps_limit": 6912
+    },
+    {
+      "param_y": 0.5,
+      "eye_height_units": 33,
+      "samples": 3456,
+      "median_interval_us": 37014,
+      "p95_interval_us": 38085,
+      "max_interval_us": 38192,
+      "samples_over_28fps_limit": 3456
+    },
+    {
+      "param_y": 1.0,
+      "eye_height_units": 39,
+      "samples": 6912,
+      "median_interval_us": 37066,
+      "p95_interval_us": 38084,
+      "max_interval_us": 38177,
+      "samples_over_28fps_limit": 6912
+    }
+  ],
+  "configurations": [
+    {
+      "scene": "saltglass",
+      "preset": 0,
+      "param_x": 0.0,
+      "param_y": 0.0,
+      "transport": "stream",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 37000,
+      "p95_interval_us": 37028,
+      "max_interval_us": 37057,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2010,
+      "median_raster_us": 4030,
+      "median_present_us": 33871,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "e47bbf65c801130d"
+      ],
+      "state_hashes": [
+        "72e9875eb3e9751c"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 0,
+      "param_x": 0.0,
+      "param_y": 0.0,
+      "transport": "window",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 38028,
+      "p95_interval_us": 38080,
+      "max_interval_us": 38133,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2019,
+      "median_raster_us": 4136,
+      "median_present_us": 34161,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "e47bbf65c801130d"
+      ],
+      "state_hashes": [
+        "72e9875eb3e9751c"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 0,
+      "param_x": 0.0,
+      "param_y": 1.0,
+      "transport": "stream",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 37000,
+      "p95_interval_us": 37020,
+      "max_interval_us": 37052,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2078,
+      "median_raster_us": 3846,
+      "median_present_us": 33867,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "94439b748cdf6467"
+      ],
+      "state_hashes": [
+        "2f441fcb4ea8d786"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 0,
+      "param_x": 0.0,
+      "param_y": 1.0,
+      "transport": "window",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 38029,
+      "p95_interval_us": 38089,
+      "max_interval_us": 38133,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2086,
+      "median_raster_us": 4004,
+      "median_present_us": 34142,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "94439b748cdf6467"
+      ],
+      "state_hashes": [
+        "2f441fcb4ea8d786"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 0,
+      "param_x": 0.5,
+      "param_y": 0.5,
+      "transport": "stream",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 37000,
+      "p95_interval_us": 37025,
+      "max_interval_us": 37062,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2064,
+      "median_raster_us": 3921,
+      "median_present_us": 33882,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "5928444e802c4e4a"
+      ],
+      "state_hashes": [
+        "3f23fdf2555fb042"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 0,
+      "param_x": 0.5,
+      "param_y": 0.5,
+      "transport": "window",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 38028,
+      "p95_interval_us": 38096,
+      "max_interval_us": 38138,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2069,
+      "median_raster_us": 4077,
+      "median_present_us": 34141,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "5928444e802c4e4a"
+      ],
+      "state_hashes": [
+        "3f23fdf2555fb042"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 0,
+      "param_x": 1.0,
+      "param_y": 0.0,
+      "transport": "stream",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 37000,
+      "p95_interval_us": 37050,
+      "max_interval_us": 37074,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 1947,
+      "median_raster_us": 3975,
+      "median_present_us": 33871,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "b0ee8d43d3af11dc"
+      ],
+      "state_hashes": [
+        "14f9f68d5d4241e6"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 0,
+      "param_x": 1.0,
+      "param_y": 0.0,
+      "transport": "window",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 37018,
+      "p95_interval_us": 38079,
+      "max_interval_us": 38140,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 1956,
+      "median_raster_us": 4143,
+      "median_present_us": 34126,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "b0ee8d43d3af11dc"
+      ],
+      "state_hashes": [
+        "14f9f68d5d4241e6"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 0,
+      "param_x": 1.0,
+      "param_y": 1.0,
+      "transport": "stream",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 37000,
+      "p95_interval_us": 37020,
+      "max_interval_us": 37098,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2078,
+      "median_raster_us": 3814,
+      "median_present_us": 33869,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "edabb570f87aad3d"
+      ],
+      "state_hashes": [
+        "babc39f339822b28"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 0,
+      "param_x": 1.0,
+      "param_y": 1.0,
+      "transport": "window",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 38026,
+      "p95_interval_us": 38098,
+      "max_interval_us": 38177,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2087,
+      "median_raster_us": 3972,
+      "median_present_us": 34146,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "edabb570f87aad3d"
+      ],
+      "state_hashes": [
+        "babc39f339822b28"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 1,
+      "param_x": 0.0,
+      "param_y": 0.0,
+      "transport": "stream",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 37000,
+      "p95_interval_us": 37026,
+      "max_interval_us": 37079,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2002,
+      "median_raster_us": 3985,
+      "median_present_us": 33870,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "26190d39c472f6fd"
+      ],
+      "state_hashes": [
+        "366848ab107e8b2b"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 1,
+      "param_x": 0.0,
+      "param_y": 0.0,
+      "transport": "window",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 38012,
+      "p95_interval_us": 38079,
+      "max_interval_us": 38099,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2012,
+      "median_raster_us": 4129,
+      "median_present_us": 34149,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "26190d39c472f6fd"
+      ],
+      "state_hashes": [
+        "366848ab107e8b2b"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 1,
+      "param_x": 0.0,
+      "param_y": 1.0,
+      "transport": "stream",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 37000,
+      "p95_interval_us": 37018,
+      "max_interval_us": 37068,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2102,
+      "median_raster_us": 3848,
+      "median_present_us": 33875,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "a03afe26ac8f4540"
+      ],
+      "state_hashes": [
+        "aaf04d15bdddce68"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 1,
+      "param_x": 0.0,
+      "param_y": 1.0,
+      "transport": "window",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 38036,
+      "p95_interval_us": 38087,
+      "max_interval_us": 38114,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2111,
+      "median_raster_us": 3995,
+      "median_present_us": 34144,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "a03afe26ac8f4540"
+      ],
+      "state_hashes": [
+        "aaf04d15bdddce68"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 1,
+      "param_x": 0.5,
+      "param_y": 0.5,
+      "transport": "stream",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 37000,
+      "p95_interval_us": 37017,
+      "max_interval_us": 37065,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2067,
+      "median_raster_us": 3914,
+      "median_present_us": 33880,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "1b6bf2444d312af2"
+      ],
+      "state_hashes": [
+        "720389308b2e1419"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 1,
+      "param_x": 0.5,
+      "param_y": 0.5,
+      "transport": "window",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 38020,
+      "p95_interval_us": 38091,
+      "max_interval_us": 38181,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2074,
+      "median_raster_us": 4064,
+      "median_present_us": 34127,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "1b6bf2444d312af2"
+      ],
+      "state_hashes": [
+        "720389308b2e1419"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 1,
+      "param_x": 1.0,
+      "param_y": 0.0,
+      "transport": "stream",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 37000,
+      "p95_interval_us": 37030,
+      "max_interval_us": 37073,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 1967,
+      "median_raster_us": 3984,
+      "median_present_us": 33954,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "29662a460bbf342b"
+      ],
+      "state_hashes": [
+        "0b6694c96038a1a9"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 1,
+      "param_x": 1.0,
+      "param_y": 0.0,
+      "transport": "window",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 37037,
+      "p95_interval_us": 38079,
+      "max_interval_us": 38147,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 1975,
+      "median_raster_us": 4131,
+      "median_present_us": 34123,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "29662a460bbf342b"
+      ],
+      "state_hashes": [
+        "0b6694c96038a1a9"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 1,
+      "param_x": 1.0,
+      "param_y": 1.0,
+      "transport": "stream",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 37000,
+      "p95_interval_us": 37028,
+      "max_interval_us": 37057,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2075,
+      "median_raster_us": 3812,
+      "median_present_us": 33866,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "cbe2008f8e84206c"
+      ],
+      "state_hashes": [
+        "93021cb0439b42f5"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 1,
+      "param_x": 1.0,
+      "param_y": 1.0,
+      "transport": "window",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 38032,
+      "p95_interval_us": 38088,
+      "max_interval_us": 38113,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2082,
+      "median_raster_us": 3961,
+      "median_present_us": 34150,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "cbe2008f8e84206c"
+      ],
+      "state_hashes": [
+        "93021cb0439b42f5"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 2,
+      "param_x": 0.0,
+      "param_y": 0.0,
+      "transport": "stream",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 37000,
+      "p95_interval_us": 37027,
+      "max_interval_us": 37080,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 1990,
+      "median_raster_us": 3984,
+      "median_present_us": 33872,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "43eb4e59409ff342"
+      ],
+      "state_hashes": [
+        "5c8574c2b63c0aa5"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 2,
+      "param_x": 0.0,
+      "param_y": 0.0,
+      "transport": "window",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 38012,
+      "p95_interval_us": 38079,
+      "max_interval_us": 38095,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2001,
+      "median_raster_us": 4141,
+      "median_present_us": 34147,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "43eb4e59409ff342"
+      ],
+      "state_hashes": [
+        "5c8574c2b63c0aa5"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 2,
+      "param_x": 0.0,
+      "param_y": 1.0,
+      "transport": "stream",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 37000,
+      "p95_interval_us": 37021,
+      "max_interval_us": 37050,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2111,
+      "median_raster_us": 3849,
+      "median_present_us": 33864,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "0b19e228e4285b12"
+      ],
+      "state_hashes": [
+        "96ebf6dceaabbdc3"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 2,
+      "param_x": 0.0,
+      "param_y": 1.0,
+      "transport": "window",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 38042,
+      "p95_interval_us": 38095,
+      "max_interval_us": 38161,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2119,
+      "median_raster_us": 3977,
+      "median_present_us": 34147,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "0b19e228e4285b12"
+      ],
+      "state_hashes": [
+        "96ebf6dceaabbdc3"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 2,
+      "param_x": 0.5,
+      "param_y": 0.5,
+      "transport": "stream",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 37000,
+      "p95_interval_us": 37032,
+      "max_interval_us": 37098,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2072,
+      "median_raster_us": 3897,
+      "median_present_us": 33873,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "3628b4c67a7b0930"
+      ],
+      "state_hashes": [
+        "137666cb4f86f531"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 2,
+      "param_x": 0.5,
+      "param_y": 0.5,
+      "transport": "window",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 38024,
+      "p95_interval_us": 38092,
+      "max_interval_us": 38192,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2080,
+      "median_raster_us": 4052,
+      "median_present_us": 34127,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "3628b4c67a7b0930"
+      ],
+      "state_hashes": [
+        "137666cb4f86f531"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 2,
+      "param_x": 1.0,
+      "param_y": 0.0,
+      "transport": "stream",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 37000,
+      "p95_interval_us": 37055,
+      "max_interval_us": 37108,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 1986,
+      "median_raster_us": 3969,
+      "median_present_us": 33872,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "23961fc7e90882d4"
+      ],
+      "state_hashes": [
+        "788a5bb339527764"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 2,
+      "param_x": 1.0,
+      "param_y": 0.0,
+      "transport": "window",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 37860,
+      "p95_interval_us": 38089,
+      "max_interval_us": 38156,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 1995,
+      "median_raster_us": 4124,
+      "median_present_us": 34128,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "23961fc7e90882d4"
+      ],
+      "state_hashes": [
+        "788a5bb339527764"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 2,
+      "param_x": 1.0,
+      "param_y": 1.0,
+      "transport": "stream",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 36997,
+      "p95_interval_us": 37029,
+      "max_interval_us": 37059,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2073,
+      "median_raster_us": 3824,
+      "median_present_us": 33869,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "ba4e60cd34259637"
+      ],
+      "state_hashes": [
+        "0c75cea6db597d45"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    },
+    {
+      "scene": "saltglass",
+      "preset": 2,
+      "param_x": 1.0,
+      "param_y": 1.0,
+      "transport": "window",
+      "pipeline": 16,
+      "parallel": 1,
+      "compute": 1,
+      "cohorts": 6,
+      "samples": 576,
+      "median_interval_us": 38032,
+      "p95_interval_us": 38087,
+      "max_interval_us": 38156,
+      "samples_over_28fps_limit": 576,
+      "samples_over_20fps_floor": 0,
+      "median_update_us": 2079,
+      "median_raster_us": 3956,
+      "median_present_us": 34153,
+      "min_heap_free": 126036,
+      "min_largest_block": 86004,
+      "frame_hashes": [
+        "ba4e60cd34259637"
+      ],
+      "state_hashes": [
+        "0c75cea6db597d45"
+      ],
+      "telemetry_drop_deltas": [
+        0
+      ]
+    }
+  ],
+  "recovery_note": "Three request IDs in physical-saltglass-resume-tail-001 were initially rejected because the capture tool compared a lifetime telemetry-drop total of 4 to zero. Their pre-run status baseline and bench_end total are both 4; raw RX has 96 ordered samples per ID, zero malformed lines and external_commands=0. They are recovered with per-cohort delta 0. The earlier request 1557 in physical-saltglass-full-001 remains an invalid interrupted attempt and is not counted."
+}

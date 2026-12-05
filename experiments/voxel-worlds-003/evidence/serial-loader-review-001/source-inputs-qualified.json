@@ -1,0 +1,593 @@
+{
+  "source_commit": "1671aa12eabf3c48362a38bd02579a01575ad5e7",
+  "source_dirty": true,
+  "firmware_input_tree_sha256": "9ad0b629c1133a9b873903848a2f507fd5c47ea024f2ee27f90391f9e86e7a37",
+  "archive_sha256": "3ce90ec739fe62201513350bf5a5bf94dd137d9a86ca34995c8b57f6055fbb76",
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 8697,
+      "sha256": "8fb20a9aede4084cd2c0093b4813608898164a5f572bae05c92b0a5f8f987645"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/research/serial-ota-loader.md",
+      "bytes": 15145,
+      "sha256": "6dde3b8179b9bba8308dc65f7e890a6cc8561428881f0a3440fe560d6916ef99"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/serial-ota-prototype/README.md",
+      "bytes": 5561,
+      "sha256": "5e5f83e10aa3da96e55d2a987b45cedcd736804cd8d943fa55950cf1ed77b755"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/serial-ota-prototype/analyze_qualification.py",
+      "bytes": 2312,
+      "sha256": "1966b8abeb269f7e3fa65e06107d557dcf8f2ece87a487a84b63acb58ff969ee"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/serial-ota-prototype/package_candidate.py",
+      "bytes": 11433,
+      "sha256": "19cca9eb6201ae8dd95c51d9a84075f072d7a20406c915903872bfd7df70b254"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/serial-ota-prototype/partitions-dual-ota.csv",
+      "bytes": 208,
+      "sha256": "79b5ddf11d975662d8a7a3ceb4297bcd7d3afeca04caed09cce293d781929f73"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/serial-ota-prototype/protocol.py",
+      "bytes": 7323,
+      "sha256": "8c7afc572b6cd849f3df3a4de7b3d8d0c738a9a580c0c679500ed912358842fc"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/serial-ota-prototype/qualify.py",
+      "bytes": 37223,
+      "sha256": "d6da179a62f53993001417cfb443ed29fc747862754ac35df5b03ab8a03fe23d"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/serial-ota-prototype/test_partition_layout.py",
+      "bytes": 1867,
+      "sha256": "fafbcfa60ebd9df1920dfb868496fc26ef5a9eb70e5d57b5efb1b9292dbbf2ef"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/serial-ota-prototype/test_protocol.py",
+      "bytes": 15704,
+      "sha256": "265439f0494c63c099309ee9fbff89d1726dca2ce70d14a5c3da25ed1aa49fe8"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/serial-ota-prototype/test_qualification.py",
+      "bytes": 2518,
+      "sha256": "df6e8419720562c820eb2f985aca20cf114720195afc953508f08cfb4afeb25b"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/serial-ota-prototype/test_uploader.py",
+      "bytes": 18106,
+      "sha256": "d892889ea7ab9c4b0b40c9795e4cba4849f3d6e141e8faf11154b0a47bcaea1f"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/serial-ota-prototype/uploader.py",
+      "bytes": 14143,
+      "sha256": "8f04ff792e43c4a46b7c1ca305911ddf44e1fd964c56e2e7985df38ed168fd4b"
+    },
+    {
+      "path": "include/visions/app.h",
+      "bytes": 3011,
+      "sha256": "c6b530e8fce45ca84fd0fc5fea0eec6ab03b8c87c8f048d928da3e43f729250f"
+    },
+    {
+      "path": "include/visions/build.h",
+      "bytes": 867,
+      "sha256": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7"
+    },
+    {
+      "path": "include/visions/command.h",
+      "bytes": 950,
+      "sha256": "d698d106b2ebdbeee79c811c8c4eb246fd9a06f23edbb5d9b98525e5957a0875"
+    },
+    {
+      "path": "include/visions/compute.h",
+      "bytes": 739,
+      "sha256": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711"
+    },
+    {
+      "path": "include/visions/display/byte_order.h",
+      "bytes": 725,
+      "sha256": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5"
+    },
+    {
+      "path": "include/visions/display/damage.h",
+      "bytes": 1369,
+      "sha256": "56b89b341ac1c19142da83175db652625638b2872909d7a9a2d36abbda03c2ac"
+    },
+    {
+      "path": "include/visions/display/esp32.h",
+      "bytes": 3200,
+      "sha256": "fd5b22dada00cd0314133c0a3b3a57276af23e0e39f8275195bb5ec01fcc199f"
+    },
+    {
+      "path": "include/visions/display/native_rows.h",
+      "bytes": 935,
+      "sha256": "fc0769db0a863c03dd07db6a301260fb82712401df07a2662ed1053997480a3c"
+    },
+    {
+      "path": "include/visions/display/pipeline.h",
+      "bytes": 5167,
+      "sha256": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27"
+    },
+    {
+      "path": "include/visions/kernels/benchmark.h",
+      "bytes": 1210,
+      "sha256": "52d29c3e2e14ead94aeca8852b3de49c6866585ded0966f0d2073bb033916bdb"
+    },
+    {
+      "path": "include/visions/kernels/fractal.h",
+      "bytes": 1147,
+      "sha256": "b7ff041999e49a6b14af61c9825f512f727fb224f8fa59a384897e8a3c05de6f"
+    },
+    {
+      "path": "include/visions/kernels/math.h",
+      "bytes": 6462,
+      "sha256": "a5ac32d2c6f583aa5d15c968aa80c87a19c02fd5e55a78f78502079984b28e5e"
+    },
+    {
+      "path": "include/visions/population/cellular.h",
+      "bytes": 569,
+      "sha256": "4f55539207ca01fc8ec30ec638cbf64c220414a5751e551d415169443e98e1b9"
+    },
+    {
+      "path": "include/visions/population/chemotaxis.h",
+      "bytes": 735,
+      "sha256": "2dede8fb26ee373c8bb36192338dc00923578f3008202d54091b8d3c445fe82b"
+    },
+    {
+      "path": "include/visions/population/common.h",
+      "bytes": 3756,
+      "sha256": "0e788224cdd24a4f157fe6890c0bfa8d31a568dfb7945a55f0894202ebbf908f"
+    },
+    {
+      "path": "include/visions/population/depth_reciprocal.h",
+      "bytes": 1092,
+      "sha256": "0fb9b9346916c569c6bd4ba89c66d3f679843cd82fdfcdada54d04801d24676c"
+    },
+    {
+      "path": "include/visions/population/fluid.h",
+      "bytes": 3275,
+      "sha256": "9091e367877a8040ca524bca442a6eb46c39f3de0f0ba09c4a772004912f5887"
+    },
+    {
+      "path": "include/visions/population/morphogen_raster.h",
+      "bytes": 802,
+      "sha256": "04fce674076fe7ac54c6ccce1da79446da96032dd7ee15e144138ec6c453579a"
+    },
+    {
+      "path": "include/visions/population/ocean.h",
+      "bytes": 258,
+      "sha256": "6b0b277bec3cff12413f04e97ed1b2789532c13c1b4536e925b4bfa00675148d"
+    },
+    {
+      "path": "include/visions/population/ocean_ray.h",
+      "bytes": 1656,
+      "sha256": "9218b2810b66f94236a4add251ec4a2c0df4f49d223ece818cec15fb34cec418"
+    },
+    {
+      "path": "include/visions/population/reaction_diffusion.h",
+      "bytes": 2923,
+      "sha256": "b9a3f94b5f7b1f87da4128a3eba861611e2201a9329fa346adcb8216d4921a29"
+    },
+    {
+      "path": "include/visions/population/signed_quotient_stepper.h",
+      "bytes": 1187,
+      "sha256": "a64d9bb0465e9cdaf761373df0379cb673dbe611314403380186998fd1ebddfc"
+    },
+    {
+      "path": "include/visions/population/tidelock.h",
+      "bytes": 111,
+      "sha256": "21539be82032fb46f83b52592d74200f28723d23179b38bdcfe6294136a4ae35"
+    },
+    {
+      "path": "include/visions/presentation.h",
+      "bytes": 910,
+      "sha256": "003eae40ab6fb66bc39a986b070ab7316da8f43e034a05ad56f266837813ef4f"
+    },
+    {
+      "path": "include/visions/scene.h",
+      "bytes": 4427,
+      "sha256": "fadd57f4d1bea70f2ef516ad45d172550b4fa2c9b660ee73c4176bfcc4ce880b"
+    },
+    {
+      "path": "partitions.csv",
+      "bytes": 174,
+      "sha256": "62a04453202fc9edb9c09672da413abf7e6c813e8725e69746e01a3ff7faabc4"
+    },
+    {
+      "path": "platformio.ini",
+      "bytes": 1800,
+      "sha256": "cd5120fb43c06eaa971901ca50e5379891a0465c93b635af8a4be8914837ca37"
+    },
+    {
+      "path": "src/app/app.cpp",
+      "bytes": 5466,
+      "sha256": "65c54934a736c540c8d6d06ab49e62feb838aadea04e8a9fb0a98061eb5b8086"
+    },
+    {
+      "path": "src/app/command.cpp",
+      "bytes": 5220,
+      "sha256": "38cf7a19bd67f749a9c6d160e286bce4142fe0de6cc01ca9378cff71cb87184b"
+    },
+    {
+      "path": "src/app/overlay.cpp",
+      "bytes": 2820,
+      "sha256": "3370726253e2885a7974f1cb92a2d6f5cdb069bce68c529b56f64c33ee10c02b"
+    },
+    {
+      "path": "src/app/palette.cpp",
+      "bytes": 1364,
+      "sha256": "bc55aaf08f07e9af1049ac0cd9c23b49491bc490c607a6ac125f0e4b3047f21b"
+    },
+    {
+      "path": "src/app/presentation.cpp",
+      "bytes": 1561,
+      "sha256": "b00c9cf5bffdb40f8c36a973f546efa6f9d15e6dbbb998a2e82f05540b767c8d"
+    },
+    {
+      "path": "src/display/byte_order.cpp",
+      "bytes": 884,
+      "sha256": "bdd712c5c579dbccbec42b26b6bfcd8d7a85684ff60baf2c53ca2d0b20d8e5a9"
+    },
+    {
+      "path": "src/display/damage.cpp",
+      "bytes": 2159,
+      "sha256": "6f98e0fa06b1e4c4b6b84880c3bad8e01a30f64942434fc3532e30eb41febe35"
+    },
+    {
+      "path": "src/display/esp32.cpp",
+      "bytes": 6615,
+      "sha256": "e8e91123d28ccaadc99278f3d0a66936ea855584f83db27aa3e247cbcdf7eba0"
+    },
+    {
+      "path": "src/display/native_rows.cpp",
+      "bytes": 4013,
+      "sha256": "ee3b46b31fede70970f10543970081181932da7911fac231f773bc3e680076f5"
+    },
+    {
+      "path": "src/display/pipeline.cpp",
+      "bytes": 8873,
+      "sha256": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb"
+    },
+    {
+      "path": "src/kernel_scenes/fractal.cpp",
+      "bytes": 4731,
+      "sha256": "6130420c20c46f987105acb9c983d0cbd112f48356a8c7bf1916de1767529936"
+    },
+    {
+      "path": "src/kernel_scenes/interference.cpp",
+      "bytes": 4451,
+      "sha256": "077ae62ce6ff9eeb91879ba02bb50cd659f8eeb20a9ea960b9376b3d192f3b0a"
+    },
+    {
+      "path": "src/kernel_scenes/internal.h",
+      "bytes": 808,
+      "sha256": "a81606d5a8abd2b7625c8e9f369d6c10ba639fa5ae62602143784c63f872ad2e"
+    },
+    {
+      "path": "src/kernel_scenes/plasma.cpp",
+      "bytes": 3622,
+      "sha256": "6489769abdc4983d50ffb642c374b897d79cfdc7f2eebbed9e41ff325107e7dc"
+    },
+    {
+      "path": "src/kernel_scenes/registry.cpp",
+      "bytes": 1731,
+      "sha256": "c1ecd5ee30120a8c085dca02bdb3d1cf3eb5306eb1f0fb1a3a6b186e7231514d"
+    },
+    {
+      "path": "src/kernel_scenes/spectral.cpp",
+      "bytes": 3805,
+      "sha256": "4babf3f59bb388163485979f648d85096eee78313120f2786f25716cdad0547d"
+    },
+    {
+      "path": "src/kernel_scenes/warp.cpp",
+      "bytes": 2852,
+      "sha256": "5c1e6041a213f216fbf4683ff9f14a527cb1093cb7d0d0c2b3611c7fdca45f6f"
+    },
+    {
+      "path": "src/kernels/benchmark.cpp",
+      "bytes": 14683,
+      "sha256": "d534d1cb26a50b2a8a40071c254f71fad19d8e0c54055fcaca9dc0998a1e6842"
+    },
+    {
+      "path": "src/kernels/fractal.cpp",
+      "bytes": 2043,
+      "sha256": "636d839635ce699e4f49dc09b0decdd3fb2e13bad6db63acc6be9cc0665f3dc7"
+    },
+    {
+      "path": "src/kernels/math.cpp",
+      "bytes": 9687,
+      "sha256": "3f186687fd4a6123eea3623257d91a3a26d42cb12b8340a48c1f8e1adef7026a"
+    },
+    {
+      "path": "src/kernels/sine_table.cpp",
+      "bytes": 7771,
+      "sha256": "787ae41b86d4de43ee8c25121eb08c1c5f2b5e5ce2bb217f5ff171df373cceb9"
+    },
+    {
+      "path": "src/platform/esp32/board.h",
+      "bytes": 1645,
+      "sha256": "e16beda06aa8fe66cca2bb7c53ce88fb876ad8568d7c7b8c695b798877fc7d20"
+    },
+    {
+      "path": "src/platform/esp32/main.cpp",
+      "bytes": 35921,
+      "sha256": "b56fdeda599117e8f7acd7009277ca08557e304ae5e1a6b6ffd942fecb2238ce"
+    },
+    {
+      "path": "src/platform/esp32/profiler.cpp",
+      "bytes": 1628,
+      "sha256": "5518a4499628f3e760f9a66cc05a7b7674227f7495da407dcb17160a30d3481e"
+    },
+    {
+      "path": "src/platform/esp32/profiler.h",
+      "bytes": 161,
+      "sha256": "058d4cde781e6e0b69f500d72d992d14497fa6d8dba83c960371010d1ecfbc52"
+    },
+    {
+      "path": "src/platform/esp32/serial_ota.cpp",
+      "bytes": 16829,
+      "sha256": "d7488e044064c4bbd1b81c2044765d4732ea1785e893138cdd5cc356654975e2"
+    },
+    {
+      "path": "src/platform/esp32/serial_ota.h",
+      "bytes": 3512,
+      "sha256": "ea16ee4f4c97499bc372380f8327f9a3a20a829653d464fddf7d809085c4833f"
+    },
+    {
+      "path": "src/platform/esp32/telemetry.h",
+      "bytes": 1772,
+      "sha256": "17b2f5d56903dcaa1a2d06a334d252961cc89849c58137efe42723a73a9a7bec"
+    },
+    {
+      "path": "src/platform/native/host.h",
+      "bytes": 2604,
+      "sha256": "30a5bdff3c48755069c606999622f6c92a96d09dafd046459513fcef46102912"
+    },
+    {
+      "path": "src/platform/native/main.cpp",
+      "bytes": 9056,
+      "sha256": "88a7450665546ca48c488a25239cb458f8806f308f86ffee120da44a5bec1c0a"
+    },
+    {
+      "path": "src/platform/native/window_win32.cpp",
+      "bytes": 16474,
+      "sha256": "a65615308d8d7267db62d6b900805fec4d1c16323f8d03400f5f7bc461053028"
+    },
+    {
+      "path": "src/population/ashfire.cpp",
+      "bytes": 2477,
+      "sha256": "02f96ee428459f5d5b44722a265353d220c3eda77ae2bb099a7ab2ad1e16b3dd"
+    },
+    {
+      "path": "src/population/attractor.cpp",
+      "bytes": 3084,
+      "sha256": "8f2a395ed69fea67479d85c4ab7835d1b33091f85b9294c69ed67e613495aef1"
+    },
+    {
+      "path": "src/population/excitable.cpp",
+      "bytes": 4865,
+      "sha256": "0900c48abd0ea0031470929687afc9c39ab28e28beb0ba46cad9881d5f0b3724"
+    },
+    {
+      "path": "src/population/feedback.cpp",
+      "bytes": 5344,
+      "sha256": "5cf5d638ea1574616adab3365018cf9bd259f4292e425020f251d4a8e8619dea"
+    },
+    {
+      "path": "src/population/flowfield.cpp",
+      "bytes": 3999,
+      "sha256": "b41de473ea45f32c31946441a1b8164edc3bf890745baeb70f0c4a10f1118568"
+    },
+    {
+      "path": "src/population/fluid.cpp",
+      "bytes": 12157,
+      "sha256": "d89f8fc04045921a4d2f56ee5e2c8a16cc02876abdb52f35990e8dbba7a5b05e"
+    },
+    {
+      "path": "src/population/fluid_kernels.cpp",
+      "bytes": 7450,
+      "sha256": "34d476d0a1439f1f4c95a82bbd1ba4d1f80cd612af5a9815a4b43c78239b3952"
+    },
+    {
+      "path": "src/population/gate.cpp",
+      "bytes": 3234,
+      "sha256": "c6198ad07913e44af621abecbb610e253ebc59efcf8f42859b54201a3b5bfbaf"
+    },
+    {
+      "path": "src/population/glyphfall.cpp",
+      "bytes": 3739,
+      "sha256": "a2879d79c288c45c5bdf30cccfe402958f19052f83ca4817c960fb728e01cc79"
+    },
+    {
+      "path": "src/population/kaleido.cpp",
+      "bytes": 5146,
+      "sha256": "1a68d3faac5995e9d84125ac6ca09da60fa2c78bb3562d0cb98ae6241270c7e1"
+    },
+    {
+      "path": "src/population/morphogen.cpp",
+      "bytes": 14493,
+      "sha256": "21754f9946a206525c506013ab6dffd987fb2f53215bfc2cf589db3664a2ba3d"
+    },
+    {
+      "path": "src/population/morphogen_raster.cpp",
+      "bytes": 3324,
+      "sha256": "d42113dc328643765274715ccfc4db32379c28b7e16de0cbf51c440e66ff34ec"
+    },
+    {
+      "path": "src/population/ocean.cpp",
+      "bytes": 15955,
+      "sha256": "668dae74f61e3289fe7e03e80d1b6d1f88ef196418603ad7d35609c4e3bc84c3"
+    },
+    {
+      "path": "src/population/organism.cpp",
+      "bytes": 5123,
+      "sha256": "e1ed27aa01ab0d865934d871b615f7567917451d8ad20daa682aa7454481bccd"
+    },
+    {
+      "path": "src/population/population.cpp",
+      "bytes": 4817,
+      "sha256": "a5726a29c52c1cc3840fa60d3f0dcf0722335c4a366b7c7ca6940a0d19b7166a"
+    },
+    {
+      "path": "src/population/reticulum.cpp",
+      "bytes": 5817,
+      "sha256": "4f6af28ff3602446ca4516f046a7c6e31d8b16b0229195651806bede745fc042"
+    },
+    {
+      "path": "src/population/sine.cpp",
+      "bytes": 2085,
+      "sha256": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10"
+    },
+    {
+      "path": "src/population/tidelock.cpp",
+      "bytes": 14092,
+      "sha256": "d1992ffb689073148b37c7a2340355fc878a292ee13de6c2916f89e3384e4015"
+    },
+    {
+      "path": "src/population/voxel.cpp",
+      "bytes": 5189,
+      "sha256": "4f338d73aa44eb39db3f8c8b30487d3ea37e568517dee6ea9a2f0427bc4faaaf"
+    },
+    {
+      "path": "src/population/worlds.cpp",
+      "bytes": 26017,
+      "sha256": "b52042c379608aa6480685afd674b4ab3dffd251b13ca0852d25a72bcdf113f7"
+    },
+    {
+      "path": "tests/serial_ota/mock/Arduino.h",
+      "bytes": 359,
+      "sha256": "3c5e2242dc57f0a18fe62eb341a68d7f8ebe690fe60113f78ea95baa60d8fd7e"
+    },
+    {
+      "path": "tests/serial_ota/mock/esp_mac.h",
+      "bytes": 240,
+      "sha256": "6a729dc5ef8ebbf1f1c83222cca5eb5849d38b61d2be5d0dc91cbda94a68f95d"
+    },
+    {
+      "path": "tests/serial_ota/mock/esp_ota_ops.h",
+      "bytes": 911,
+      "sha256": "ff835f866ee4a29b0c6240f2923c8d1561632877444ef60108f12732d638657a"
+    },
+    {
+      "path": "tests/serial_ota/mock/esp_system.h",
+      "bytes": 57,
+      "sha256": "ac688a6695edd6a8c1dc76a813f8ab835e72a61091fbe2ab74081aac7417824c"
+    },
+    {
+      "path": "tests/serial_ota/mock/mbedtls/sha256.h",
+      "bytes": 771,
+      "sha256": "9c67c7dd4cb720ba3344c19805d34626185b2e65c07bf6c0eb72b5fab5114704"
+    },
+    {
+      "path": "tests/serial_ota/test_receiver.cpp",
+      "bytes": 15491,
+      "sha256": "6d4858f91d2b064e7179a6c1e33ee3e2f563735c2b9af0d77e917c898752d903"
+    },
+    {
+      "path": "tests/serial_ota/test_rollback_hook_binding.py",
+      "bytes": 4459,
+      "sha256": "dd63333cfad7420d9c61ec9c2e4eeeed6aa7034535a4752f0719f1f9611f01fc"
+    },
+    {
+      "path": "tests/tools/test_installation.py",
+      "bytes": 20047,
+      "sha256": "acc93d53ceeedd0e500ef34c48f48f01ba7e5c691b5af4e5bca4411d90edac5c"
+    },
+    {
+      "path": "tools/analyse_capture.py",
+      "bytes": 8063,
+      "sha256": "0d03776f131f9bf23c4abaad3de561bda2038e2918a2d6fe211359d47935575e"
+    },
+    {
+      "path": "tools/archive_merge_alternatives.py",
+      "bytes": 1506,
+      "sha256": "fcfa900599012716d81693989b2a3874a6f94c0b893c62842cd189f954c0b2a7"
+    },
+    {
+      "path": "tools/build_fx_atlas.py",
+      "bytes": 83202,
+      "sha256": "0b0f5454d0ddf740db4a6427c8f9f9340a5010eea397561aae3c7e5abef1351d"
+    },
+    {
+      "path": "tools/bundle.py",
+      "bytes": 6717,
+      "sha256": "1620e8894849a39edf95c2f4960ea84eba0c9e4c50cb2307674a4dd72a529edc"
+    },
+    {
+      "path": "tools/check_gallery.py",
+      "bytes": 4143,
+      "sha256": "92637b4da1796cf6067b2d782ffdf8dd74468a8be12128c8958fa6c6e89e2fe5"
+    },
+    {
+      "path": "tools/check_repository_docs.py",
+      "bytes": 1877,
+      "sha256": "664278c992c8f6b418c50e75c52e86959bd66e17ffdafef7a9836928343e439b"
+    },
+    {
+      "path": "tools/evaluate.py",
+      "bytes": 52553,
+      "sha256": "21d4f744af8651b5c74bdb4df980dbb5fa938ea1aae8eb2af9bf0d5c07d57073"
+    },
+    {
+      "path": "tools/gallery.py",
+      "bytes": 12903,
+      "sha256": "6d5bd600d8b8ee1ad07d36e8f5ce69cb2793c6e6c8da1c4ff8ea0248479e3b3e"
+    },
+    {
+      "path": "tools/package.py",
+      "bytes": 15393,
+      "sha256": "d6dff47717eafe6934e67ab32d347d33881c637d49079b1d4bc196fed175bf94"
+    },
+    {
+      "path": "tools/pio_version.py",
+      "bytes": 2073,
+      "sha256": "53c2ffe748a60cdfa6e117f3a416bdf2c5bb1b71630453e2a8d141a1dba483a9"
+    },
+    {
+      "path": "tools/qualify_window.py",
+      "bytes": 5797,
+      "sha256": "b42271cc6497fb242721794d60a5216ce5860209aabd506f7960d99ed2a42af5"
+    },
+    {
+      "path": "tools/reproducibility.py",
+      "bytes": 2792,
+      "sha256": "d1697a148f309057b45d4a294bfd2744e472bd6cf48a8506fa8f3f04a1ac637d"
+    },
+    {
+      "path": "tools/requirements-evaluator.txt",
+      "bytes": 30,
+      "sha256": "4c3078cd15567f8dc0824090ffe311abaee4b045dca7a99d760a33e9b5560451"
+    },
+    {
+      "path": "tools/source_tree_fingerprint.py",
+      "bytes": 2903,
+      "sha256": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f"
+    },
+    {
+      "path": "tools/temporal_review.py",
+      "bytes": 6504,
+      "sha256": "ee6752a8b89837afe1f7904285d46dd77b05940ac19938b93f20244b2f0d2b7a"
+    },
+    {
+      "path": "tools/test_source_tree_fingerprint.py",
+      "bytes": 1997,
+      "sha256": "45425da5f2a7fda7ee49e37ba3739acfea951d6c1eeb93d3644642771b1f158e"
+    },
+    {
+      "path": "tools/verify_delivery.py",
+      "bytes": 8101,
+      "sha256": "25ba8651b302613d9cd00ab0fda026765f8a33ed22d3f26ddff6ea5adbfdf59a"
+    },
+    {
+      "path": "tools/verify_firmware_model.py",
+      "bytes": 3706,
+      "sha256": "3fcecd685a292dec2926faebbf51aa37c70c0228a26f6a0b957ed9b86954501b"
+    }
+  ]
+}

@@ -4,6 +4,9 @@
 #include "visions/population/morphogen_raster.h"
 #include "visions/population/cellular.h"
 #include "visions/population/chemotaxis.h"
+#include "visions/population/depth_reciprocal.h"
+#include "visions/population/signed_quotient_stepper.h"
+#include "visions/population/ocean_ray.h"
 #include "visions/compute.h"
 #include <array>
 #include <fstream>
@@ -182,7 +185,8 @@ class ReversePartitions final : public ComputeExecutor {
   }
 };
 void testComputePartitions() {
-  for (const size_t index : {size_t(population::MorphogenIndex), size_t(population::ReticulumIndex)}) {
+  for (const size_t index : {size_t(population::MorphogenIndex), size_t(population::ReticulumIndex),
+                             size_t(population::OceanIndex), size_t(population::SaltglassDunesVoxelIndex)}) {
     for (unsigned preset = 0; preset < 3; ++preset) {
       std::unique_ptr<Scene> serial(createPopulationScene(index)), partitioned(createPopulationScene(index));
       const auto& info = serial->info();
@@ -202,7 +206,9 @@ void testComputePartitions() {
           require(image_a == image_b, "Compute partition changed full-frame pixels");
         }
       }
-      require(executor.calls == (index == population::MorphogenIndex ? 192u : 48u), "Missing per-microstep compute barrier");
+      const unsigned expected_calls = index == population::MorphogenIndex ? 192u
+                                    : index == population::OceanIndex ? 96u : 48u;
+      require(executor.calls == expected_calls, "Missing per-microstep compute barrier");
       require(aa.used() == ab.used() && aa.used() == info.state_bytes, "Compute path changed Arena use");
     }
   }
@@ -298,6 +304,10 @@ void testScene(size_t index, unsigned preset, const std::string& gallery, bool f
   const auto create = [index, floating_variant]() { return floating_variant ? population::makeMorphogenFloat() : createPopulationScene(index); };
   std::unique_ptr<Scene> scene(create());
   require(bool(scene), "Factory failed");
+  require(std::strcmp(scene->info().id, info.id) == 0 &&
+          scene->info().state_bytes == info.state_bytes &&
+          scene->info().default_seed == info.default_seed,
+          "Population metadata differs from factory scene identity or budget");
   std::vector<uint64_t> memory((info.state_bytes + 7u) / 8u + 2u, 0x123456789abcdef0ull);
   // Exercise both first-allocation and partial-admission failures. No failed
   // scene is rendered; its destructor must remain safe after any prefix of
@@ -353,15 +363,82 @@ void testScene(size_t index, unsigned preset, const std::string& gallery, bool f
   std::cout << "{\"scene\":\"" << info.id << "\",\"variant\":\"" << (floating_variant ? "fp32-rolling" : "default") << "\",\"preset\":" << preset << ",\"arena_bytes\":" << admitted
             << ",\"frame_hash\":\"" << std::hex << frame_hash << "\",\"state_hash\":\"" << state_hash << std::dec << "\",\"status\":\"PASS\"}\n";
 }
+void testSignedQuotientStepper() {
+  constexpr int minimum_delta = -272;
+  constexpr int maximum_delta = 239;
+  const auto verify = [minimum_delta, maximum_delta](unsigned maximum_step, int divisor) {
+    for (unsigned step = 2; step <= maximum_step; ++step) {
+      for (int starting_delta = minimum_delta; starting_delta <= maximum_delta; ++starting_delta) {
+        population::detail::SignedQuotientStepper stepper(starting_delta, step, divisor);
+        for (int delta = starting_delta; delta >= minimum_delta; --delta) {
+          const int expected = 88 - delta * int(step) / divisor;
+          require(stepper.atEye(88) == expected,
+                  "Voxel row recurrence differs from signed truncating division");
+          stepper.descend();
+        }
+      }
+    }
+  };
+  verify(124, 220); // Tidelock depth/focal range.
+  verify(168, 40);  // Existing voxel-world depth/focal range.
+}
+void testVoxelDepthReciprocal() {
+  uint64_t checked = 0;
+  for (unsigned depth = 2; depth <= 168; ++depth) {
+    for (int numerator = -7999; numerator <= 7999; ++numerator) {
+      const int actual = population::detail::divideVoxelDepth(numerator, depth);
+      const int expected = numerator / int(depth);
+      if (actual != expected)
+        throw std::runtime_error("Voxel reciprocal projection differs from exact signed division");
+      ++checked;
+    }
+  }
+  std::cout << "Voxel depth reciprocal: " << checked << " exact signed quotient cases\n";
+}
+void testOceanRayProjection() {
+  constexpr int maximum_ray_q15 = 32768 + (320 * 32768 / 260) + 1;
+  constexpr uint32_t maximum_distance_q8 = 226u * 256u;
+  constexpr std::array<uint32_t, 6> boundary_distances{{0u, 1u, 819u, 32768u,
+                                                       maximum_distance_q8 - 1u,
+                                                       maximum_distance_q8}};
+  uint64_t checked = 0;
+  for (int ray = -maximum_ray_q15; ray <= maximum_ray_q15; ++ray) {
+    for (const uint32_t distance : boundary_distances) {
+      const int32_t exact = population::detail::oceanOffsetQ8Reference(ray, distance);
+      require(population::detail::oceanOffsetQ8Split32(ray, distance) == exact,
+              "Split 32-bit ocean projection differs from exact signed division");
+      const int32_t q12 = population::detail::oceanOffsetQ8Q12(
+          population::detail::oceanRayQ12(ray), distance);
+      require(std::abs(q12 - exact) <= 8,
+              "Q12 ocean projection exceeded its 8/256-world-unit bound");
+      ++checked;
+    }
+  }
+  uint32_t rng = 0x4f434e31u;
+  for (unsigned sample = 0; sample < 1'000'000u; ++sample) {
+    const int ray = int(random32(rng) % unsigned(maximum_ray_q15 * 2 + 1)) - maximum_ray_q15;
+    const uint32_t distance = random32(rng) % (maximum_distance_q8 + 1u);
+    const int32_t exact = population::detail::oceanOffsetQ8Reference(ray, distance);
+    require(population::detail::oceanOffsetQ8Split32(ray, distance) == exact,
+            "Random split 32-bit ocean projection differs from exact division");
+    const int32_t q12 = population::detail::oceanOffsetQ8Q12(
+        population::detail::oceanRayQ12(ray), distance);
+    require(std::abs(q12 - exact) <= 8,
+            "Random Q12 ocean projection exceeded its 8/256-world-unit bound");
+    ++checked;
+  }
+  std::cout << "Ocean ray projection: " << checked
+            << " split-exact/Q12-bound cases\n";
+}
 } // namespace
 int main(int argc, char** argv) {
   try {
     std::string gallery;
     if (argc == 3 && std::string(argv[1]) == "--gallery") gallery = argv[2];
     else if (argc != 1) throw std::runtime_error("Usage: population_tests [--gallery EXISTING_DIRECTORY]");
-    testChemistry(); testHighPrecisionChemistry(); testRollingFloatChemistry(); testMorphogenRaster(); testMorphogenSeedPrecision(); testComputePartitions(); testRawRowKernels(); testPackedCellular(); testSineApproximation(); testTrailDiffusion();
+    testChemistry(); testHighPrecisionChemistry(); testRollingFloatChemistry(); testMorphogenRaster(); testMorphogenSeedPrecision(); testComputePartitions(); testRawRowKernels(); testPackedCellular(); testSineApproximation(); testTrailDiffusion(); testSignedQuotientStepper(); testVoxelDepthReciprocal(); testOceanRayProjection();
     size_t count = 0; const SceneInfo* info = populationSceneInfo(count);
-    require(count == 13, "Unexpected population count");
+    require(count == population::SceneCount, "Population metadata count disagrees with factory enum");
     std::set<std::string> ids;
     for (size_t i = 0; i < count; ++i) {
       require(ids.insert(info[i].id).second, "Duplicate scene ID");
@@ -369,7 +446,8 @@ int main(int argc, char** argv) {
     }
     for (unsigned preset = 0; preset < 3; ++preset) testScene(population::MorphogenIndex, preset, gallery, true);
     require(createPopulationScene(count) == nullptr, "Out-of-range factory accepted");
-    std::cout << "Population qualification: PASS (39 presets plus 3 FP32 variants, replay, bounds, spans, admission, parameter corners, Q12 bounds, packed-byte oracle, trail-diffusion oracle, sine tolerance)\n";
+    std::cout << "Population qualification: PASS (" << count * 3
+              << " presets plus 3 FP32 variants, replay, bounds, spans, admission, parameter corners, Q12 bounds, packed-byte oracle, trail-diffusion oracle, sine tolerance, exact signed quotient recurrences, ocean ray projection)\n";
     return 0;
   } catch (const std::exception& error) { std::cerr << "FAIL: " << error.what() << '\n'; return 1; }
 }

@@ -1,0 +1,9 @@
+Standalone native harness: MSVC Release, x64 host; three presets, 180 timed frames/preset after 16 warm-up frames.
+Determinism check: 96 route frames/preset, same seed; exact serial vs four-thread ComputeExecutor state and RGB565 hash equality.
+Horizon check: 54-row reprojection changes output; restoring auto reproduces initial state and RGB565 hash.
+
+preset=0 update_us p50/p95/max 208/286/470; raster_us 274/403/7734; combined_us 488/656/7950
+preset=1 update_us p50/p95/max 147/252/769; raster_us 209/293/619; combined_us 356/537/1183
+preset=2 update_us p50/p95/max 139/229/324; raster_us 202/265/325; combined_us 339/487/520
+PASS: arena=101376 bytes; maximum projection samples/update=14080; measured frames=540.
+Note: Windows host scheduling produced a 7.7 ms maximum raster outlier; these are not ESP32 timings.

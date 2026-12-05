@@ -1,0 +1,25 @@
+# Cross-review 001 — Canopy Voxel and Rift Causeway
+
+**Scope:** read-only review of both C++ candidates, generated sprite data, native/host evidence, target-work bounds, and camera readability. No PlatformIO build, hardware access, or physical timing was performed. These remain unqualified against the strict `interval_us <= 50,000` all-samples gate.
+
+## Canopy Voxel
+
+**Good fit for the close, downward forest brief.** At native 320×240 the low horizon (row 60), 36-cell depth cutoff, winding creek, stepped banks, and 1:1 tree sprites read as a close forward flyover. The contact sheet shows useful parallax and route continuity. The view is perspective rather than axonometric/isometric. Tree coverage is intentionally bounded (16–25 visible, 19.19 mean over the final 36-frame evidence); it reads as a creek corridor with tree groups rather than a fully enclosed jungle canopy.
+
+**C++17/LX6 suitability:** scene updates use fixed arrays and integer/Q-format projection; floating point is limited to small parameter conversions and tree-density selection. `supportsParallelUpdate()` is consistent with the synchronous executor contract: sky is filled first, projection workers write disjoint columns, then tree selection/drawing starts after the join. The hot projection loop performs a variable integer division for each projected depth sample in `top = ... / (depth * kQ)`, up to **11,200 samples/frame**. This is the clearest performance risk; compare a reciprocal table or bounded stepper on target before redesigning the scene. The arena itself is 101,376 bytes; fixed selection/tree arrays also live in the scene object, whose exact target `sizeof` is not recorded. The generated sprite payload is 11.6kB in flash. Largest-free-block and total internal heap must be measured at scene admission.
+
+**Sprite table and evidence audit:** parsed `kPixels[8200]`, `kRuns[1138]`, and all 16 sprite descriptors from `canopy_voxel_assets.h`; every pixel/run range fits, every span contains only nontransparent 2bpp codes, and no spans overlap. The source asserts the array sizes. All 14 hashes in `evidence-native-010/sha256.json` and all six source/evidence hashes in `source-provenance.json` matched the current files. Its 101,376-byte arena accounting and 50,000µs strict gate agree with the C++ source and work-count JSON. The recorded Xtensa syntax-only pass is useful, but the provenance lacks compiler version and exact invocation; it does not establish a complete target build.
+
+## Rift Causeway
+
+**Good, readable canyon composition.** The native C++ final frame retains a clear central seam and advancing stone gates between high terraced walls. Horizon row 72 increases visible floor while preserving the low FPV. The 96-cell ray limit is shorter than its earlier 128-cell version, but still substantially longer than Canopy’s 36-cell route; consider a separately named 72-cell camera comparison if the new closer-camera direction remains important. It is perspective, not true isometric projection.
+
+**C++17/LX6 suitability:** fixed arena buffers and small automatic locals keep stack use bounded; there are no per-frame heap allocations. The hot ray loop is capped at 15,360 samples/frame and exits on a full ceiling. Projection uses a small reciprocal table plus one exact correction rather than per-sample variable division. Theme tables are compile-time `constexpr`; the pixel loop is integer-only. Dual-core suitability is structurally sound: interleaved workers own disjoint columns and `drawRibs()` runs after the synchronous join. The 101,376-byte arena, 76.8kB indexed frame clear, terrain-span writes, and final RGB565 expansion still need target heap/bandwidth profiling.
+
+**Reciprocal-bound note:** `depth_reciprocal.h` documents `divideVoxelDepth()` for `|numerator| < 8,000`, while Rift’s local wrapper uses that table for a projection numerator bounded by `(112 − 12) × 142 = 14,200` (the source asserts the broader `<16,384` limit). The table plus one-correction algorithm remains sufficient at 14,200 because the reciprocal truncation error is less than `14,200/65,536 < 1`; the mismatch is in the documented helper contract. Tie the bound to the source’s actual maximum (or use a shared helper with a corrected contract) so a future edit cannot invalidate the argument silently.
+
+**Evidence boundary:** the native MSVC harness checks all three presets, exact arena use, serial/split-range state and pixel parity, and 37 distinct images per preset. Its “split” executor runs sequentially, correctly proving partition correctness but not parallel speed. Host counts and native PPMs are separate evidence; the README says so. Unlike Canopy’s package, Rift has no source/app-artifact SHA manifest; add hashes for the candidate, harness, and native outputs when freezing the comparison. No evidence claims CYD timing.
+
+## Camera coordination
+
+Apply the newer shorter-distance/downward-camera iteration only to terrestrial voxel scenes. Keep Solar Flux’s existing centered, convex, starless forward solar-orbit composition and its filament-led framing unchanged.

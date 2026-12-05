@@ -1,0 +1,634 @@
+00000000 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)>:
+   0:	010136        	entry	a1, 128
+   3:	0258      	l32i.n	a5, a2, 0
+   5:	aca192        	movi	a9, 0x1ac
+   8:	45b8      	l32i.n	a11, a5, 16
+   a:	62a3c2        	movi	a12, 0x362
+   d:	829b90        	mull	a9, a11, a9
+  10:	82cbc0        	mull	a12, a11, a12
+  13:	74a890        	extui	a10, a9, 8, 8
+  16:	7478c0        	extui	a7, a12, 8, 8
+  19:	6a1b      	addi.n	a6, a10, 1
+  1b:	3159      	s32i.n	a5, a1, 12
+  1d:	571b      	addi.n	a5, a7, 1
+  1f:	000081        	l32r	a8, fffc0020 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc0020>
+  22:	746060        	extui	a6, a6, 0, 8
+  25:	745050        	extui	a5, a5, 0, 8
+  28:	1166f0        	slli	a6, a6, 1
+  2b:	1155f0        	slli	a5, a5, 1
+  2e:	11aaf0        	slli	a10, a10, 1
+  31:	1177f0        	slli	a7, a7, 1
+  34:	d86a      	add.n	a13, a8, a6
+  36:	e85a      	add.n	a14, a8, a5
+  38:	a8aa      	add.n	a10, a8, a10
+  3a:	787a      	add.n	a7, a8, a7
+  3c:	009a62        	l16si	a6, a10, 0
+  3f:	009772        	l16si	a7, a7, 0
+  42:	009d52        	l16si	a5, a13, 0
+  45:	009ea2        	l16si	a10, a14, 0
+  48:	c0d560        	sub	a13, a5, a6
+  4b:	c0aa70        	sub	a10, a10, a7
+  4e:	745090        	extui	a5, a9, 0, 8
+  51:	74c0c0        	extui	a12, a12, 0, 8
+  54:	825d50        	mull	a5, a13, a5
+  57:	82aac0        	mull	a10, a10, a12
+  5a:	ffa092        	movi	a9, 255
+  5d:	d59a      	add.n	a13, a5, a9
+  5f:	ca9a      	add.n	a12, a10, a9
+  61:	a35d50        	movltz	a5, a13, a5
+  64:	a3aca0        	movltz	a10, a12, a10
+  67:	215850        	srai	a5, a5, 8
+  6a:	21a8a0        	srai	a10, a10, 8
+  6d:	aa7a      	add.n	a10, a10, a7
+  6f:	656a      	add.n	a6, a5, a6
+  71:	115bd0        	slli	a5, a11, 3
+  74:	11c6f0        	slli	a12, a6, 1
+  77:	117af0        	slli	a7, a10, 1
+  7a:	55ba      	add.n	a5, a5, a11
+  7c:	6c6a      	add.n	a6, a12, a6
+  7e:	77aa      	add.n	a7, a7, a10
+  80:	1155f0        	slli	a5, a5, 1
+  83:	b5ba      	add.n	a11, a5, a11
+  85:	1177e0        	slli	a7, a7, 2
+  88:	1156b0        	slli	a5, a6, 5
+  8b:	665a      	add.n	a6, a6, a5
+  8d:	77aa      	add.n	a7, a7, a10
+  8f:	11abc0        	slli	a10, a11, 4
+  92:	1156e0        	slli	a5, a6, 2
+  95:	6baa      	add.n	a6, a11, a10
+  97:	0000b1        	l32r	a11, fffc0098 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc0098>
+  9a:	1177d0        	slli	a7, a7, 3
+  9d:	c5ba      	add.n	a12, a5, a11
+  9f:	b7ba      	add.n	a11, a7, a11
+  a1:	74a860        	extui	a10, a6, 8, 8
+  a4:	a35c50        	movltz	a5, a12, a5
+  a7:	a37b70        	movltz	a7, a11, a7
+  aa:	da1b      	addi.n	a13, a10, 1
+  ac:	217f70        	srai	a7, a7, 15
+  af:	215f50        	srai	a5, a5, 15
+  b2:	557a      	add.n	a5, a5, a7
+  b4:	10dd90        	and	a13, a13, a9
+  b7:	11aaf0        	slli	a10, a10, 1
+  ba:	74c850        	extui	a12, a5, 8, 8
+  bd:	40d572        	addmi	a7, a5, 0x4000
+  c0:	a8aa      	add.n	a10, a8, a10
+  c2:	11ddf0        	slli	a13, a13, 1
+  c5:	009af2        	l16si	a15, a10, 0
+  c8:	d8da      	add.n	a13, a8, a13
+  ca:	41b870        	srli	a11, a7, 8
+  cd:	ac1b      	addi.n	a10, a12, 1
+  cf:	009de2        	l16si	a14, a13, 0
+  d2:	10aa90        	and	a10, a10, a9
+  d5:	db1b      	addi.n	a13, a11, 1
+  d7:	11ccf0        	slli	a12, a12, 1
+  da:	11aaf0        	slli	a10, a10, 1
+  dd:	11bbf0        	slli	a11, a11, 1
+  e0:	11ddf0        	slli	a13, a13, 1
+  e3:	c8ca      	add.n	a12, a8, a12
+  e5:	a8aa      	add.n	a10, a8, a10
+  e7:	b8ba      	add.n	a11, a8, a11
+  e9:	88da      	add.n	a8, a8, a13
+  eb:	c0eef0        	sub	a14, a14, a15
+  ee:	106690        	and	a6, a6, a9
+  f1:	009cc2        	l16si	a12, a12, 0
+  f4:	009bb2        	l16si	a11, a11, 0
+  f7:	009aa2        	l16si	a10, a10, 0
+  fa:	009882        	l16si	a8, a8, 0
+  fd:	826e60        	mull	a6, a14, a6
+ 100:	105590        	and	a5, a5, a9
+ 103:	107790        	and	a7, a7, a9
+ 106:	c0aac0        	sub	a10, a10, a12
+ 109:	c088b0        	sub	a8, a8, a11
+ 10c:	e69a      	add.n	a14, a6, a9
+ 10e:	82aa50        	mull	a10, a10, a5
+ 111:	828870        	mull	a8, a8, a7
+ 114:	a36e60        	movltz	a6, a14, a6
+ 117:	5a9a      	add.n	a5, a10, a9
+ 119:	216860        	srai	a6, a6, 8
+ 11c:	989a      	add.n	a9, a8, a9
+ 11e:	66fa      	add.n	a6, a6, a15
+ 120:	a3a5a0        	movltz	a10, a5, a10
+ 123:	b39880        	movgez	a9, a8, a8
+ 126:	11f6d0        	slli	a15, a6, 3
+ 129:	21a8a0        	srai	a10, a10, 8
+ 12c:	219890        	srai	a9, a9, 8
+ 12f:	1228      	l32i.n	a2, a2, 4
+ 131:	c0ff60        	sub	a15, a15, a6
+ 134:	aaca      	add.n	a10, a10, a12
+ 136:	99ba      	add.n	a9, a9, a11
+ 138:	11fff0        	slli	a15, a15, 1
+ 13b:	e149      	s32i.n	a4, a1, 56
+ 13d:	106122        	s32i	a2, a1, 64
+ 140:	a1a9      	s32i.n	a10, a1, 40
+ 142:	b199      	s32i.n	a9, a1, 44
+ 144:	03ed      	mov.n	a14, a3
+ 146:	52af96        	bltz	a15, 674 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x674>
+ 149:	000021        	l32r	a2, fffc014c <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc014c>
+ 14c:	000031        	l32r	a3, fffc014c <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc014c>
+ 14f:	2f2a      	add.n	a2, a15, a2
+ 151:	a22230        	muluh	a2, a2, a3
+ 154:	d52220        	extui	a2, a2, 18, 14
+ 157:	42c232        	addi	a3, a2, 66
+ 15a:	e148      	l32i.n	a4, a1, 56
+ 15c:	136132        	s32i	a3, a1, 76
+ 15f:	023e47        	bltu	a14, a4, 165 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x165>
+ 162:	013486        	j	638 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x638>
+ 165:	41c222        	addi	a2, a2, 65
+ 168:	176122        	s32i	a2, a1, 92
+ 16b:	21e9      	s32i.n	a14, a1, 8
+ 16d:	0003c6        	j	180 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x180>
+ 170:	00          	.byte 00
+ 171:	00          	.byte 00
+ 172:	21c8      	l32i.n	a12, a1, 8
+ 174:	e1d8      	l32i.n	a13, a1, 56
+ 176:	cc1b      	addi.n	a12, a12, 1
+ 178:	21c9      	s32i.n	a12, a1, 8
+ 17a:	029dc7        	bne	a13, a12, 180 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x180>
+ 17d:	012dc6        	j	638 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x638>
+ 180:	2158      	l32i.n	a5, a1, 8
+ 182:	c1ae62        	movi	a6, 0xfffffec1
+ 185:	1135f0        	slli	a3, a5, 1
+ 188:	336a      	add.n	a3, a3, a6
+ 18a:	000081        	l32r	a8, fffc018c <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc018c>
+ 18d:	113310        	slli	a3, a3, 15
+ 190:	b22380        	mulsh	a2, a3, a8
+ 193:	b198      	l32i.n	a9, a1, 44
+ 195:	a1b8      	l32i.n	a11, a1, 40
+ 197:	313f30        	srai	a3, a3, 31
+ 19a:	212720        	srai	a2, a2, 7
+ 19d:	c02230        	sub	a2, a2, a3
+ 1a0:	823920        	mull	a3, a9, a2
+ 1a3:	0000c1        	l32r	a12, fffc01a4 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc01a4>
+ 1a6:	822b20        	mull	a2, a11, a2
+ 1a9:	53ca      	add.n	a5, a3, a12
+ 1ab:	42ca      	add.n	a4, a2, a12
+ 1ad:	a32420        	movltz	a2, a4, a2
+ 1b0:	212f20        	srai	a2, a2, 15
+ 1b3:	c02920        	sub	a2, a9, a2
+ 1b6:	a33530        	movltz	a3, a5, a3
+ 1b9:	6129      	s32i.n	a2, a1, 24
+ 1bb:	213f30        	srai	a3, a3, 15
+ 1be:	33ba      	add.n	a3, a3, a11
+ 1c0:	61d8      	l32i.n	a13, a1, 24
+ 1c2:	314f30        	srai	a4, a3, 31
+ 1c5:	312f20        	srai	a2, a2, 31
+ 1c8:	305430        	xor	a5, a4, a3
+ 1cb:	5139      	s32i.n	a3, a1, 20
+ 1cd:	3032d0        	xor	a3, a2, a13
+ 1d0:	c04540        	sub	a4, a5, a4
+ 1d3:	c03320        	sub	a3, a3, a2
+ 1d6:	2158      	l32i.n	a5, a1, 8
+ 1d8:	020c      	movi.n	a2, 0
+ 1da:	9129      	s32i.n	a2, a1, 36
+ 1dc:	2daf22        	movi	a2, -211
+ 1df:	252a      	add.n	a2, a5, a2
+ 1e1:	9198      	l32i.n	a9, a1, 36
+ 1e3:	40a1b2        	movi	a11, 0x140
+ 1e6:	416740        	srli	a6, a4, 7
+ 1e9:	418730        	srli	a8, a3, 7
+ 1ec:	644040        	extui	a4, a4, 0, 7
+ 1ef:	643030        	extui	a3, a3, 0, 7
+ 1f2:	b5ba      	add.n	a11, a5, a11
+ 1f4:	602120        	abs	a2, a2
+ 1f7:	116162        	s32i	a6, a1, 68
+ 1fa:	126182        	s32i	a8, a1, 72
+ 1fd:	146142        	s32i	a4, a1, 80
+ 200:	156132        	s32i	a3, a1, 84
+ 203:	efa0e2        	movi	a14, 239
+ 206:	33a3f2        	movi	a15, 0x333
+ 209:	8199      	s32i.n	a9, a1, 32
+ 20b:	1661b2        	s32i	a11, a1, 88
+ 20e:	f129      	s32i.n	a2, a1, 60
+ 210:	1221d2        	l32i	a13, a1, 72
+ 213:	112122        	l32i	a2, a1, 68
+ 216:	827df0        	mull	a7, a13, a15
+ 219:	152132        	l32i	a3, a1, 84
+ 21c:	8262f0        	mull	a6, a2, a15
+ 21f:	000091        	l32r	a9, fffc0220 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc0220>
+ 222:	142182        	l32i	a8, a1, 80
+ 225:	115790        	slli	a5, a7, 7
+ 228:	822f30        	mull	a2, a15, a3
+ 22b:	105590        	and	a5, a5, a9
+ 22e:	114690        	slli	a4, a6, 7
+ 231:	823f80        	mull	a3, a15, a8
+ 234:	104490        	and	a4, a4, a9
+ 237:	252a      	add.n	a2, a5, a2
+ 239:	343a      	add.n	a3, a4, a3
+ 23b:	417870        	srli	a7, a7, 8
+ 23e:	412f20        	srli	a2, a2, 15
+ 241:	31b8      	l32i.n	a11, a1, 12
+ 243:	227a      	add.n	a2, a2, a7
+ 245:	416860        	srli	a6, a6, 8
+ 248:	61c8      	l32i.n	a12, a1, 24
+ 24a:	413f30        	srli	a3, a3, 15
+ 24d:	336a      	add.n	a3, a3, a6
+ 24f:	604020        	neg	a4, a2
+ 252:	51d8      	l32i.n	a13, a1, 20
+ 254:	a324c0        	movltz	a2, a4, a12
+ 257:	605030        	neg	a5, a3
+ 25a:	5b48      	l32i.n	a4, a11, 20
+ 25c:	6b68      	l32i.n	a6, a11, 24
+ 25e:	a335d0        	movltz	a3, a5, a13
+ 261:	334a      	add.n	a3, a3, a4
+ 263:	1b48      	l32i.n	a4, a11, 4
+ 265:	226a      	add.n	a2, a2, a6
+ 267:	646920        	extui	a6, a2, 9, 7
+ 26a:	7149      	s32i.n	a4, a1, 28
+ 26c:	64a930        	extui	a10, a3, 9, 7
+ 26f:	7188      	l32i.n	a8, a1, 28
+ 271:	561b      	addi.n	a5, a6, 1
+ 273:	4a1b      	addi.n	a4, a10, 1
+ 275:	116690        	slli	a6, a6, 7
+ 278:	645050        	extui	a5, a5, 0, 7
+ 27b:	64b040        	extui	a11, a4, 0, 7
+ 27e:	115590        	slli	a5, a5, 7
+ 281:	486a      	add.n	a4, a8, a6
+ 283:	4159      	s32i.n	a5, a1, 16
+ 285:	585a      	add.n	a5, a8, a5
+ 287:	84ba      	add.n	a8, a4, a11
+ 289:	44aa      	add.n	a4, a4, a10
+ 28b:	419130        	srli	a9, a3, 1
+ 28e:	000442        	l8ui	a4, a4, 0
+ 291:	74c090        	extui	a12, a9, 0, 8
+ 294:	00a1d2        	movi	a13, 0x100
+ 297:	c0ddc0        	sub	a13, a13, a12
+ 29a:	75ba      	add.n	a7, a5, a11
+ 29c:	644040        	extui	a4, a4, 0, 7
+ 29f:	8244d0        	mull	a4, a4, a13
+ 2a2:	000882        	l8ui	a8, a8, 0
+ 2a5:	000772        	l8ui	a7, a7, 0
+ 2a8:	55aa      	add.n	a5, a5, a10
+ 2aa:	d1d9      	s32i.n	a13, a1, 52
+ 2ac:	1149      	s32i.n	a4, a1, 4
+ 2ae:	000552        	l8ui	a5, a5, 0
+ 2b1:	648080        	extui	a8, a8, 0, 7
+ 2b4:	647070        	extui	a7, a7, 0, 7
+ 2b7:	8288c0        	mull	a8, a8, a12
+ 2ba:	8277c0        	mull	a7, a7, a12
+ 2bd:	d148      	l32i.n	a4, a1, 52
+ 2bf:	11c8      	l32i.n	a12, a1, 4
+ 2c1:	c199      	s32i.n	a9, a1, 48
+ 2c3:	645050        	extui	a5, a5, 0, 7
+ 2c6:	419120        	srli	a9, a2, 1
+ 2c9:	74d090        	extui	a13, a9, 0, 8
+ 2cc:	825540        	mull	a5, a5, a4
+ 2cf:	4c8a      	add.n	a4, a12, a8
+ 2d1:	00a1c2        	movi	a12, 0x100
+ 2d4:	c08cd0        	sub	a8, a12, a13
+ 2d7:	824480        	mull	a4, a4, a8
+ 2da:	557a      	add.n	a5, a5, a7
+ 2dc:	8255d0        	mull	a5, a5, a13
+ 2df:	80a0d2        	movi	a13, 128
+ 2e2:	44da      	add.n	a4, a4, a13
+ 2e4:	545a      	add.n	a5, a4, a5
+ 2e6:	000081        	l32r	a8, fffc02e8 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc02e8>
+ 2e9:	41d850        	srli	a13, a5, 8
+ 2ec:	c0dd52        	addmi	a5, a13, 0xffffc000
+ 2ef:	b24580        	mulsh	a4, a5, a8
+ 2f2:	1021c2        	l32i	a12, a1, 64
+ 2f5:	315f50        	srai	a5, a5, 31
+ 2f8:	214140        	srai	a4, a4, 1
+ 2fb:	c04450        	sub	a4, a4, a5
+ 2fe:	c05c40        	sub	a5, a12, a4
+ 301:	11c5a0        	slli	a12, a5, 6
+ 304:	cc5a      	add.n	a12, a12, a5
+ 306:	11ccf0        	slli	a12, a12, 1
+ 309:	c188      	l32i.n	a8, a1, 48
+ 30b:	d27cf0        	quos	a7, a12, a15
+ 30e:	80a0c2        	movi	a12, 128
+ 311:	1058c0        	and	a5, a8, a12
+ 314:	83ba50        	moveqz	a11, a10, a5
+ 317:	4158      	l32i.n	a5, a1, 16
+ 319:	1099c0        	and	a9, a9, a12
+ 31c:	132182        	l32i	a8, a1, 76
+ 31f:	835690        	moveqz	a5, a6, a9
+ 322:	c78a      	add.n	a12, a7, a8
+ 324:	4159      	s32i.n	a5, a1, 16
+ 326:	eea062        	movi	a6, 238
+ 329:	3ca6c7        	bge	a6, a12, 369 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x369>
+ 32c:	112fd0        	slli	a2, a15, 3
+ 32f:	c022f0        	sub	a2, a2, a15
+ 332:	000091        	l32r	a9, fffc0334 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc0334>
+ 335:	1122f0        	slli	a2, a2, 1
+ 338:	81b8      	l32i.n	a11, a1, 32
+ 33a:	a22290        	muluh	a2, a2, a9
+ 33d:	bb1b      	addi.n	a11, a11, 1
+ 33f:	412620        	srli	a2, a2, 6
+ 342:	48c222        	addi	a2, a2, 72
+ 345:	81b9      	s32i.n	a11, a1, 32
+ 347:	afa032        	movi	a3, 175
+ 34a:	ff2a      	add.n	a15, a15, a2
+ 34c:	02a3b7        	bge	a3, a11, 352 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x352>
+ 34f:	ff87c6        	j	172 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x172>
+ 352:	000021        	l32r	a2, fffc0354 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc0354>
+ 355:	02b2f7        	bgeu	a2, a15, 35b <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x35b>
+ 358:	ff8586        	j	172 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x172>
+ 35b:	1721c2        	l32i	a12, a1, 92
+ 35e:	9149      	s32i.n	a4, a1, 36
+ 360:	022ec7        	blt	a14, a12, 366 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x366>
+ 363:	ffaa46        	j	210 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x210>
+ 366:	ff8206        	j	172 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x172>
+ 369:	021ca6        	blti	a12, 1, 36f <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x36f>
+ 36c:	00afc6        	j	62f <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x62f>
+ 36f:	0c0c      	movi.n	a12, 0
+ 371:	413830        	srli	a3, a3, 8
+ 374:	000081        	l32r	a8, fffc0374 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc0374>
+ 377:	1153d0        	slli	a5, a3, 3
+ 37a:	412820        	srli	a2, a2, 8
+ 37d:	553a      	add.n	a5, a5, a3
+ 37f:	1122e0        	slli	a2, a2, 2
+ 382:	a25580        	muluh	a5, a5, a8
+ 385:	a22280        	muluh	a2, a2, a8
+ 388:	000061        	l32r	a6, fffc0388 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc0388>
+ 38b:	f45350        	extui	a5, a5, 3, 16
+ 38e:	f42220        	extui	a2, a2, 2, 16
+ 391:	823520        	mull	a3, a5, a2
+ 394:	825560        	mull	a5, a5, a6
+ 397:	000061        	l32r	a6, fffc0398 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc0398>
+ 39a:	9198      	l32i.n	a9, a1, 36
+ 39c:	822260        	mull	a2, a2, a6
+ 39f:	000061        	l32r	a6, fffc03a0 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc03a0>
+ 3a2:	305520        	xor	a5, a5, a2
+ 3a5:	823360        	mull	a3, a3, a6
+ 3a8:	cda422        	movi	a2, 0x4cd
+ 3ab:	303530        	xor	a3, a5, a3
+ 3ae:	542a      	add.n	a5, a4, a2
+ 3b0:	000061        	l32r	a6, fffc03b0 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc03b0>
+ 3b3:	1125d0        	slli	a2, a5, 3
+ 3b6:	443030        	extui	a3, a3, 0, 5
+ 3b9:	225a      	add.n	a2, a2, a5
+ 3bb:	a27360        	muluh	a7, a3, a6
+ 3be:	1122e0        	slli	a2, a2, 2
+ 3c1:	225a      	add.n	a2, a2, a5
+ 3c3:	c06370        	sub	a6, a3, a7
+ 3c6:	1122f0        	slli	a2, a2, 1
+ 3c9:	0000a1        	l32r	a10, fffc03cc <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc03cc>
+ 3cc:	c05490        	sub	a5, a4, a9
+ 3cf:	05d222        	addmi	a2, a2, 0x500
+ 3d2:	416160        	srli	a6, a6, 1
+ 3d5:	605150        	abs	a5, a5
+ 3d8:	667a      	add.n	a6, a6, a7
+ 3da:	b292a0        	mulsh	a9, a2, a10
+ 3dd:	416260        	srli	a6, a6, 2
+ 3e0:	1185f0        	slli	a8, a5, 1
+ 3e3:	885a      	add.n	a8, a8, a5
+ 3e5:	1176d0        	slli	a7, a6, 3
+ 3e8:	219a90        	srai	a9, a9, 10
+ 3eb:	312f20        	srai	a2, a2, 31
+ 3ee:	c06760        	sub	a6, a7, a6
+ 3f1:	c02920        	sub	a2, a9, a2
+ 3f4:	1178d0        	slli	a7, a8, 3
+ 3f7:	000091        	l32r	a9, fffc03f8 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc03f8>
+ 3fa:	c06360        	sub	a6, a3, a6
+ 3fd:	c07780        	sub	a7, a7, a8
+ 400:	24c662        	addi	a6, a6, 36
+ 403:	880c      	movi.n	a8, 8
+ 405:	082977        	blt	a9, a7, 411 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x411>
+ 408:	000081        	l32r	a8, fffc0408 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc0408>
+ 40b:	a27780        	muluh	a7, a7, a8
+ 40e:	418b70        	srli	a8, a7, 11
+ 411:	226a      	add.n	a2, a2, a6
+ 413:	828a      	add.n	a8, a2, a8
+ 415:	8ea022        	movi	a2, 142
+ 418:	02b287        	bgeu	a2, a8, 41e <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x41e>
+ 41b:	8fa082        	movi	a8, 143
+ 41e:	7198      	l32i.n	a9, a1, 28
+ 420:	29ba      	add.n	a2, a9, a11
+ 422:	41b8      	l32i.n	a11, a1, 16
+ 424:	3198      	l32i.n	a9, a1, 12
+ 426:	22ba      	add.n	a2, a2, a11
+ 428:	000262        	l8ui	a6, a2, 0
+ 42b:	8928      	l32i.n	a2, a9, 32
+ 42d:	08bd      	mov.n	a11, a8
+ 42f:	416760        	srli	a6, a6, 7
+ 432:	022266        	bnei	a2, 2, 438 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x438>
+ 435:	0080c6        	j	63c <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x63c>
+ 438:	ffc222        	addi	a2, a2, -1
+ 43b:	b3a192        	movi	a9, 0x1b3
+ 43e:	f4a172        	movi	a7, 0x1f4
+ 441:	839720        	moveqz	a9, a7, a2
+ 444:	11a947        	bge	a9, a4, 459 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x459>
+ 447:	08a022        	movi	a2, 8
+ 44a:	02b327        	bgeu	a3, a2, 450 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x450>
+ 44d:	004b06        	j	57d <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x57d>
+ 450:	66a022        	movi	a2, 102
+ 453:	02a257        	bge	a2, a5, 459 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x459>
+ 456:	123656        	bnez	a6, 57d <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x57d>
+ 459:	000051        	l32r	a5, fffc045c <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc045c>
+ 45c:	820c      	movi.n	a2, 8
+ 45e:	1e35f7        	bltu	a5, a15, 480 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x480>
+ 461:	115fe0        	slli	a5, a15, 2
+ 464:	c05f50        	sub	a5, a15, a5
+ 467:	1175e0        	slli	a7, a5, 2
+ 46a:	000051        	l32r	a5, fffc046c <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc046c>
+ 46d:	000091        	l32r	a9, fffc0470 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc0470>
+ 470:	575a      	add.n	a5, a7, a5
+ 472:	0ab957        	bgeu	a9, a5, 480 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x480>
+ 475:	000021        	l32r	a2, fffc0478 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc0478>
+ 478:	a22520        	muluh	a2, a5, a2
+ 47b:	412d20        	srli	a2, a2, 13
+ 47e:	228b      	addi.n	a2, a2, 8
+ 480:	271c      	movi.n	a7, 18
+ 482:	150c      	movi.n	a5, 1
+ 484:	01b737        	bgeu	a7, a3, 489 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x489>
+ 487:	050c      	movi.n	a5, 0
+ 489:	000071        	l32r	a7, fffc048c <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc048c>
+ 48c:	01a032        	movi	a3, 1
+ 48f:	0127d7        	blt	a7, a13, 494 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x494>
+ 492:	030c      	movi.n	a3, 0
+ 494:	105530        	and	a5, a5, a3
+ 497:	028657        	bany	a6, a5, 49d <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x49d>
+ 49a:	006306        	j	62a <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x62a>
+ 49d:	f138      	l32i.n	a3, a1, 60
+ 49f:	022327        	blt	a3, a2, 4a5 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x4a5>
+ 4a2:	006106        	j	62a <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x62a>
+ 4a5:	c02230        	sub	a2, a2, a3
+ 4a8:	1132f0        	slli	a3, a2, 1
+ 4ab:	803320        	add	a3, a3, a2
+ 4ae:	20a122        	movi	a2, 0x120
+ 4b1:	802420        	add	a2, a4, a2
+ 4b4:	b2a3a0        	mulsh	a10, a3, a10
+ 4b7:	3fc252        	addi	a5, a2, 63
+ 4ba:	21a2a0        	srai	a10, a10, 2
+ 4bd:	313f30        	srai	a3, a3, 31
+ 4c0:	a32520        	movltz	a2, a5, a2
+ 4c3:	c03a30        	sub	a3, a10, a3
+ 4c6:	212620        	srai	a2, a2, 6
+ 4c9:	232a      	add.n	a2, a3, a2
+ 4cb:	c0a032        	movi	a3, 192
+ 4ce:	0212a6        	blti	a2, 1, 4d4 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x4d4>
+ 4d1:	006246        	j	65e <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x65e>
+ 4d4:	000021        	l32r	a2, fffc04d4 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc04d4>
+ 4d7:	02b2f7        	bgeu	a2, a15, 4dd <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x4dd>
+ 4da:	003586        	j	5b4 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x5b4>
+ 4dd:	40c352        	addi	a5, a3, 64
+ 4e0:	745050        	extui	a5, a5, 0, 8
+ 4e3:	f61c      	movi.n	a6, 31
+ 4e5:	0c2d      	mov.n	a2, a12
+ 4e7:	5a3657        	bltu	a6, a5, 545 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x545>
+ 4ea:	4151f0        	srli	a5, a15, 1
+ 4ed:	08d552        	addmi	a5, a5, 0x800
+ 4f0:	160c      	movi.n	a6, 1
+ 4f2:	c255f0        	quou	a5, a5, a15
+ 4f5:	c02ec0        	sub	a2, a14, a12
+ 4f8:	735560        	maxu	a5, a5, a6
+ 4fb:	226a      	add.n	a2, a2, a6
+ 4fd:	432520        	min	a2, a5, a2
+ 500:	22ca      	add.n	a2, a2, a12
+ 502:	3fac27        	bge	a12, a2, 545 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x545>
+ 505:	116ce0        	slli	a6, a12, 2
+ 508:	1152e0        	slli	a5, a2, 2
+ 50b:	66ca      	add.n	a6, a6, a12
+ 50d:	552a      	add.n	a5, a5, a2
+ 50f:	1166a0        	slli	a6, a6, 6
+ 512:	1155a0        	slli	a5, a5, 6
+ 515:	c05560        	sub	a5, a5, a6
+ 518:	c0ae72        	movi	a7, 0xfffffec0
+ 51b:	557a      	add.n	a5, a5, a7
+ 51d:	000071        	l32r	a7, fffc0520 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc0520>
+ 520:	415650        	srli	a5, a5, 6
+ 523:	825570        	mull	a5, a5, a7
+ 526:	2188      	l32i.n	a8, a1, 8
+ 528:	000071        	l32r	a7, fffc0528 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc0528>
+ 52b:	668a      	add.n	a6, a6, a8
+ 52d:	105570        	and	a5, a5, a7
+ 530:	3188      	l32i.n	a8, a1, 12
+ 532:	551b      	addi.n	a5, a5, 1
+ 534:	2878      	l32i.n	a7, a8, 8
+ 536:	40a192        	movi	a9, 0x140
+ 539:	776a      	add.n	a7, a7, a6
+ 53b:	004732        	s8i	a3, a7, 0
+ 53e:	669a      	add.n	a6, a6, a9
+ 540:	550b      	addi.n	a5, a5, -1
+ 542:	fee556        	bnez	a5, 534 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x534>
+ 545:	2c2e27        	blt	a14, a2, 575 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x575>
+ 548:	1132e0        	slli	a3, a2, 2
+ 54b:	115ee0        	slli	a5, a14, 2
+ 54e:	232a      	add.n	a2, a3, a2
+ 550:	21d8      	l32i.n	a13, a1, 8
+ 552:	35ea      	add.n	a3, a5, a14
+ 554:	162152        	l32i	a5, a1, 88
+ 557:	1122a0        	slli	a2, a2, 6
+ 55a:	1133a0        	slli	a3, a3, 6
+ 55d:	3168      	l32i.n	a6, a1, 12
+ 55f:	74b0b0        	extui	a11, a11, 0, 8
+ 562:	22da      	add.n	a2, a2, a13
+ 564:	353a      	add.n	a3, a5, a3
+ 566:	2658      	l32i.n	a5, a6, 8
+ 568:	40a182        	movi	a8, 0x140
+ 56b:	552a      	add.n	a5, a5, a2
+ 56d:	0045b2        	s8i	a11, a5, 0
+ 570:	228a      	add.n	a2, a2, a8
+ 572:	f09327        	bne	a3, a2, 566 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x566>
+ 575:	0ced      	mov.n	a14, a12
+ 577:	ff6c46        	j	32c <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x32c>
+ 57a:	00          	.byte 00
+ 57b:	00          	.byte 00
+ 57c:	00          	.byte 00
+ 57d:	95ae32        	movi	a3, 0xfffffe95
+ 580:	243a      	add.n	a2, a4, a3
+ 582:	1132c0        	slli	a3, a2, 4
+ 585:	332a      	add.n	a3, a3, a2
+ 587:	80a0d2        	movi	a13, 128
+ 58a:	33da      	add.n	a3, a3, a13
+ 58c:	ffa022        	movi	a2, 255
+ 58f:	232a      	add.n	a2, a3, a2
+ 591:	a33230        	movltz	a3, a2, a3
+ 594:	10c552        	addi	a5, a5, 16
+ 597:	213830        	srai	a3, a3, 8
+ 59a:	215550        	srai	a5, a5, 5
+ 59d:	335a      	add.n	a3, a3, a5
+ 59f:	0a7356        	bnez	a3, 64a <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x64a>
+ 5a2:	000021        	l32r	a2, fffc05a4 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc05a4>
+ 5a5:	90a032        	movi	a3, 144
+ 5a8:	65b2f7        	bgeu	a2, a15, 611 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x611>
+ 5ab:	90a032        	movi	a3, 144
+ 5ae:	000021        	l32r	a2, fffc05b0 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc05b0>
+ 5b1:	5cb2f7        	bgeu	a2, a15, 611 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x611>
+ 5b4:	0000b1        	l32r	a11, fffc05b4 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc05b4>
+ 5b7:	000051        	l32r	a5, fffc05b8 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc05b8>
+ 5ba:	bfba      	add.n	a11, a15, a11
+ 5bc:	11bb80        	slli	a11, a11, 8
+ 5bf:	00a162        	movi	a6, 0x100
+ 5c2:	000021        	l32r	a2, fffc05c4 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc05c4>
+ 5c5:	0535b7        	bltu	a5, a11, 5ce <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x5ce>
+ 5c8:	a2bb20        	muluh	a11, a11, a2
+ 5cb:	416db0        	srli	a6, a11, 13
+ 5ce:	11b8f0        	slli	a11, a8, 1
+ 5d1:	5b8a      	add.n	a5, a11, a8
+ 5d3:	11b5d0        	slli	a11, a5, 3
+ 5d6:	c0bb50        	sub	a11, a11, a5
+ 5d9:	11bbf0        	slli	a11, a11, 1
+ 5dc:	a2bb20        	muluh	a11, a11, a2
+ 5df:	ffa022        	movi	a2, 255
+ 5e2:	41b5b0        	srli	a11, a11, 5
+ 5e5:	69cbb2        	addi	a11, a11, 105
+ 5e8:	c0bb80        	sub	a11, a11, a8
+ 5eb:	82bb60        	mull	a11, a11, a6
+ 5ee:	052c      	movi.n	a5, 32
+ 5f0:	2b2a      	add.n	a2, a11, a2
+ 5f2:	a3b2b0        	movltz	a11, a2, a11
+ 5f5:	21b8b0        	srai	a11, a11, 8
+ 5f8:	b8ba      	add.n	a11, a8, a11
+ 5fa:	70c322        	addi	a2, a3, 112
+ 5fd:	53bb50        	max	a11, a11, a5
+ 600:	8fa062        	movi	a6, 143
+ 603:	742020        	extui	a2, a2, 0, 8
+ 606:	f52c      	movi.n	a5, 47
+ 608:	43bb60        	min	a11, a11, a6
+ 60b:	02b527        	bgeu	a5, a2, 611 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x611>
+ 60e:	ffb2c6        	j	4dd <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x4dd>
+ 611:	4161f0        	srli	a6, a15, 1
+ 614:	12d662        	addmi	a6, a6, 0x1200
+ 617:	150c      	movi.n	a5, 1
+ 619:	c266f0        	quou	a6, a6, a15
+ 61c:	c02ec0        	sub	a2, a14, a12
+ 61f:	736650        	maxu	a6, a6, a5
+ 622:	225a      	add.n	a2, a2, a5
+ 624:	432620        	min	a2, a6, a2
+ 627:	ffb546        	j	500 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x500>
+ 62a:	030c      	movi.n	a3, 0
+ 62c:	ffa906        	j	4d4 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x4d4>
+ 62f:	022ce7        	blt	a12, a14, 635 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x635>
+ 632:	ff3d86        	j	32c <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x32c>
+ 635:	ff4e06        	j	371 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x371>
+ 638:	f01d      	retw.n
+ 63a:	00          	.byte 00
+ 63b:	00          	.byte 00
+ 63c:	000021        	l32r	a2, fffc063c <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc063c>
+ 63f:	0232d7        	bltu	a2, a13, 645 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x645>
+ 642:	ff84c6        	j	459 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x459>
+ 645:	c20c      	movi.n	a2, 12
+ 647:	ff7fc6        	j	44a <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x44a>
+ 64a:	d22c      	movi.n	a2, 45
+ 64c:	3ca237        	bge	a2, a3, 68c <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x68c>
+ 64f:	000021        	l32r	a2, fffc0650 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc0650>
+ 652:	bea032        	movi	a3, 190
+ 655:	b8b2f7        	bgeu	a2, a15, 611 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x611>
+ 658:	bea032        	movi	a3, 190
+ 65b:	ffd3c6        	j	5ae <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x5ae>
+ 65e:	e51c      	movi.n	a5, 30
+ 660:	dfa032        	movi	a3, 223
+ 663:	02a527        	bge	a5, a2, 669 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x669>
+ 666:	ff9a86        	j	4d4 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x4d4>
+ 669:	c0c222        	addi	a2, a2, -64
+ 66c:	743020        	extui	a3, a2, 0, 8
+ 66f:	ff9846        	j	4d4 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x4d4>
+ 672:	00          	.byte 00
+ 673:	00          	.byte 00
+ 674:	000021        	l32r	a2, fffc0674 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc0674>
+ 677:	ff2a      	add.n	a15, a15, a2
+ 679:	000021        	l32r	a2, fffc067c <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc067c>
+ 67c:	b22f20        	mulsh	a2, a15, a2
+ 67f:	31fff0        	srai	a15, a15, 31
+ 682:	312120        	srai	a2, a2, 17
+ 685:	c022f0        	sub	a2, a2, a15
+ 688:	feb2c6        	j	157 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x157>
+ 68b:	00          	.byte 00
+ 68c:	000021        	l32r	a2, fffc068c <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0xfffc068c>
+ 68f:	90c332        	addi	a3, a3, -112
+ 692:	743030        	extui	a3, a3, 0, 8
+ 695:	0232f7        	bltu	a2, a15, 69b <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x69b>
+ 698:	ffdd46        	j	611 <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x611>
+ 69b:	ffc3c6        	j	5ae <visions::population::(anonymous namespace)::Ocean::project(int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)+0x5ae>
+

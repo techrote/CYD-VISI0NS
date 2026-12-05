@@ -1,0 +1,9 @@
+{
+  "outcome": "PASS",
+  "benchmarks": 27,
+  "notes": [
+    "Physical CYD telemetry only; software frame hashes are not LCD readbacks.",
+    "No firmware was flashed; COM28 was opened with DTR=RTS=false.",
+    "All work used the verified installed candidate 006 source-tree fingerprint."
+  ]
+}

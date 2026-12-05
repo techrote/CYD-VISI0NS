@@ -1,0 +1,9 @@
+PASS presets=3 updates=128 per-preset arena=101376
+preset_frame_hashes=df53621a5548f1eb,592bac0d7a1be180,4aa198e7ac5f4a2e
+preset0_host_projection_us median=278.4 p95=320.0 max=413.4
+preset1_host_projection_us median=188.4 p95=318.8 max=439.3
+preset2_host_projection_us median=182.0 p95=322.4 max=348.8
+preset0_work_per_update samples_avg=14944 samples_max=15764 clear=76800 floor=30369 wall=35975 ribs=9019
+preset1_work_per_update samples_avg=14944 samples_max=15764 clear=76800 floor=30369 wall=35975 ribs=9019
+preset2_work_per_update samples_avg=14944 samples_max=15764 clear=76800 floor=30369 wall=35975 ribs=9019
+preview_prefix=experiments/voxel-worlds-003/prototype-abyssal-archive/evidence-native-001/preview

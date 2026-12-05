@@ -17,11 +17,13 @@ class Voxel final : public Scene {
   uint32_t angle_ = 0, frame_ = 0;
   int camera_x_ = 0, camera_y_ = 0;
   unsigned preset_ = 0;
+  int horizon_override_ = -1;
   int highest_ = 0;
   void project(float altitude) {
     const int dir_x = sine(angle_ + 16384u), dir_y = sine(angle_);
     const int eye = std::max(highest_ + 12, 230 + int(altitude * 70.0f));
-    const int horizon = 40 + sine(angle_ * 2u) / 5000;
+    const int horizon = horizon_override_ >= 0
+      ? horizon_override_ / 2 : 40 + sine(angle_ * 2u) / 5000;
     std::fill(image_, image_ + 19200, uint8_t(0));
     for (int x = 0; x < 160; ++x) {
       const int ray_x = (dir_x - dir_y * (x - 80) / 95) / 128;
@@ -55,6 +57,7 @@ class Voxel final : public Scene {
     height_ = arena.array<uint8_t>(16384); image_ = arena.array<uint8_t>(19200);
     if (!height_ || !image_) return false;
     preset_ = preset % 3; frame_ = 0; highest_ = 0; angle_ = mix(seed) & 65535u;
+    horizon_override_ = -1;
     camera_x_ = 43 * 256; camera_y_ = 37 * 256;
     for (int y = 0; y < 128; ++y) for (int x = 0; x < 128; ++x) {
       const int coarse = int(noise(seed, x, y, 32)), medium = int(noise(seed ^ 331u, x, y, 16));
@@ -71,7 +74,12 @@ class Voxel final : public Scene {
     }
     project(0.5f); return true;
   }
+  void setHorizonRow(int16_t row, const Parameters& parameters) override {
+    horizon_override_ = row;
+    project(unit(parameters.y));
+  }
   void update(const FrameContext& f) override {
+    horizon_override_ = f.horizon_row;
     angle_ += uint32_t(int((unit(f.params.x) - 0.5f) * 450.0f) + 17);
     camera_x_ = (camera_x_ + sine(angle_ + 16384u) / 500) & 32767;
     camera_y_ = (camera_y_ + sine(angle_) / 500) & 32767;
@@ -94,7 +102,8 @@ class Voxel final : public Scene {
   }
   uint64_t stateHash() const override {
     uint64_t h = hashBytes(height_, 16384); h = hashBytes(image_, 19200, h);
-    h = hashWord(h, angle_); h = hashWord(h, uint32_t(camera_x_)); h = hashWord(h, uint32_t(camera_y_)); return hashWord(h, frame_);
+    h = hashWord(h, angle_); h = hashWord(h, uint32_t(camera_x_)); h = hashWord(h, uint32_t(camera_y_));
+    h = hashWord(h, uint32_t(horizon_override_)); return hashWord(h, frame_);
   }
 };
 }

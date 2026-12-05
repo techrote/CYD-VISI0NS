@@ -1,0 +1,50 @@
+Internal ctest changing into directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/build-voxel-worlds
+Test project C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/build-voxel-worlds
+      Start  7: population_qualification
+      Start 13: display_actual_scenes
+      Start 17: compute_render_integration
+      Start 10: fluid_parallel_reference
+      Start  8: fluid_corrected_qualification
+      Start  5: kernel_numerical
+      Start  1: app_qualification
+      Start  9: fluid_first_order_qualification
+ 1/22 Test  #5: kernel_numerical ..................   Passed    4.39 sec
+      Start  6: interference_reconstruction
+ 2/22 Test  #9: fluid_first_order_qualification ...   Passed    5.29 sec
+      Start 18: firmware_source_normal
+ 3/22 Test  #1: app_qualification .................   Passed    5.77 sec
+      Start 22: windows_window_execution
+ 4/22 Test  #8: fluid_corrected_qualification .....   Passed    6.40 sec
+      Start 14: display_esp32_adapter_model
+ 5/22 Test #22: windows_window_execution ..........   Passed    0.98 sec
+      Start  2: command_protocol
+ 6/22 Test  #2: command_protocol ..................   Passed    0.39 sec
+      Start 15: cpu_sampler_source_model
+ 7/22 Test #14: display_esp32_adapter_model .......   Passed    1.33 sec
+      Start 16: serial_ota_receiver_native
+ 8/22 Test #15: cpu_sampler_source_model ..........   Passed    0.60 sec
+      Start  3: display_pipeline
+ 9/22 Test #16: serial_ota_receiver_native ........   Passed    0.73 sec
+      Start 12: fluid_phase_rollover
+10/22 Test #12: fluid_phase_rollover ..............   Passed    0.39 sec
+      Start 11: fluid_projection_spectrum
+11/22 Test  #3: display_pipeline ..................   Passed    0.99 sec
+      Start 20: firmware_source_heap-fail
+12/22 Test #20: firmware_source_heap-fail .........   Passed    0.14 sec
+      Start  4: display_allocations
+13/22 Test #10: fluid_parallel_reference ..........   Passed    9.43 sec
+14/22 Test #18: firmware_source_normal ............   Passed    4.02 sec
+      Start 21: firmware_source_touch-fail
+      Start 19: firmware_source_lcd-fail
+15/22 Test  #4: display_allocations ...............   Passed    0.52 sec
+16/22 Test #21: firmware_source_touch-fail ........   Passed    0.22 sec
+17/22 Test #11: fluid_projection_spectrum .........   Passed    0.73 sec
+18/22 Test #19: firmware_source_lcd-fail ..........   Passed    0.25 sec
+19/22 Test  #6: interference_reconstruction .......   Passed    6.15 sec
+20/22 Test  #7: population_qualification ..........   Passed   10.99 sec
+21/22 Test #17: compute_render_integration ........   Passed   11.28 sec
+22/22 Test #13: display_actual_scenes .............   Passed   13.91 sec
+
+100% tests passed, 0 tests failed out of 22
+
+Total Test time (real) =  14.07 sec

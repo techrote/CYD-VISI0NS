@@ -2,10 +2,13 @@
 """Explicit owner-operated CYD identification, capture and selected installation."""
 from __future__ import annotations
 import argparse
+import csv
 import hashlib
+import hmac
 import json
 import math
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -62,6 +65,92 @@ KERNEL_EXACT_HASH_GROUPS = (
     ("rgb565_swap_scalar", "rgb565_swap_pairs"), ("rgb565_blend_scalar", "rgb565_blend_lanes"),
 )
 ROOT = Path(__file__).resolve().parents[1]
+from source_tree_fingerprint import source_tree_dirty, source_tree_sha256
+
+EXPECTED_DUAL_OTA_PARTITIONS = (
+    ("nvs", 1, 2, 0x9000, 0x5000, 0),
+    ("otadata", 1, 0, 0xE000, 0x2000, 0),
+    ("app0", 0, 0x10, 0x10000, 0x180000, 0),
+    ("app1", 0, 0x11, 0x190000, 0x180000, 0),
+    ("spiffs", 1, 0x82, 0x310000, 0x0F0000, 0),
+)
+EXPECTED_LEGACY_SINGLE_OTA_PARTITIONS = (
+    ("nvs", 1, 2, 0x9000, 0x5000, 0),
+    ("otadata", 1, 0, 0xE000, 0x2000, 0),
+    ("app0", 0, 0x10, 0x10000, 0x300000, 0),
+    ("spiffs", 1, 0x82, 0x310000, 0x0F0000, 0),
+)
+
+def partition_csv_entries(path: Path) -> tuple[tuple[str, int, int, int, int, int], ...]:
+    types = {"app": 0, "data": 1}
+    subtypes = {"app": {"ota_0": 0x10, "ota_1": 0x11},
+                "data": {"ota": 0, "nvs": 2, "spiffs": 0x82}}
+    entries = []
+    with path.open(newline="", encoding="ascii") as source:
+        rows = csv.reader(line for line in source if line.strip() and not line.lstrip().startswith("#"))
+        for row in rows:
+            if len(row) != 6:
+                raise ValueError("Partition CSV row must have six fields")
+            name, kind, subtype, offset, size, flags = (value.strip() for value in row)
+            if kind not in types or subtype not in subtypes[kind]:
+                raise ValueError("Unexpected partition type/subtype in CSV")
+            if flags:
+                raise ValueError("Unexpected partition flags in candidate CSV")
+            try:
+                entry = (name, types[kind], subtypes[kind][subtype], int(offset, 0), int(size, 0), 0)
+            except ValueError as error:
+                raise ValueError("Invalid partition offset/size in CSV") from error
+            entries.append(entry)
+    return tuple(entries)
+
+def partition_binary_entries(data: bytes) -> tuple[tuple[str, int, int, int, int, int], ...]:
+    entries = []
+    offset = 0
+    while offset + 32 <= len(data) and data[offset:offset + 2] == b"\xaa\x50":
+        magic, kind, subtype, start, size, label_raw, flags = struct.unpack_from("<HBBII16sI", data, offset)
+        if magic != 0x50AA:
+            raise ValueError("Invalid partition binary entry magic")
+        label = label_raw.split(b"\0", 1)[0].decode("ascii")
+        entries.append((label, kind, subtype, start, size, flags))
+        offset += 32
+    if not entries or offset + 32 > len(data) or data[offset:offset + 2] != b"\xeb\xeb":
+        raise ValueError("Partition binary lacks its MD5 record")
+    if data[offset + 2:offset + 16] != b"\xff" * 14:
+        raise ValueError("Unexpected partition binary MD5 record padding")
+    if data[offset + 16:offset + 32] != hashlib.md5(data[:offset]).digest():
+        raise ValueError("Partition binary MD5 does not match its entries")
+    if data[offset + 32:] != b"\xff" * (len(data) - offset - 32):
+        raise ValueError("Unexpected bytes after partition binary MD5 record")
+    return tuple(entries)
+
+def validate_dual_ota_table(package: Path, manifest: dict) -> None:
+    table = manifest.get("partition_table", {})
+    if table != {"csv": "partitions-dual-ota.csv", "binary": "firmware/partitions.bin",
+                 "flash_bytes": 4194304, "ota_slot_bytes": 0x180000}:
+        raise ValueError("Unexpected dual-OTA partition-table declaration")
+    csv_path = package / table["csv"]
+    csv_record = manifest.get("files", {}).get(table["csv"])
+    csv_bytes = csv_path.read_bytes()
+    if not csv_record or len(csv_bytes) != csv_record.get("bytes") or hashlib.sha256(csv_bytes).hexdigest() != csv_record.get("sha256"):
+        raise ValueError("Partition CSV checksum/size mismatch")
+    if partition_csv_entries(csv_path) != EXPECTED_DUAL_OTA_PARTITIONS:
+        raise ValueError("Partition CSV does not preserve the approved NVS/otadata/SPIFFS layout")
+    binary = (package / table["binary"]).read_bytes()
+    if partition_binary_entries(binary) != partition_csv_entries(csv_path):
+        raise ValueError("Partition binary entries do not match the packaged CSV")
+
+def validate_current_migration_table(current_binary: bytes, proposed_binary: bytes) -> None:
+    try:
+        current = partition_binary_entries(current_binary)
+    except ValueError as error:
+        raise ValueError("Current partition table is not the known original single-slot or dual-slot CYD layout") from error
+    proposed = partition_binary_entries(proposed_binary)
+    if current not in (EXPECTED_LEGACY_SINGLE_OTA_PARTITIONS, EXPECTED_DUAL_OTA_PARTITIONS):
+        raise ValueError("Current partition table is not the known original single-slot or dual-slot CYD layout")
+    preserved = {"nvs", "otadata", "spiffs"}
+    if tuple(entry for entry in current if entry[0] in preserved) != tuple(
+            entry for entry in proposed if entry[0] in preserved):
+        raise ValueError("Current NVS/otadata/SPIFFS data ranges differ from the proposed migration table")
 def utc() -> str: return datetime.now(timezone.utc).isoformat()
 def reject_json_constant(value: str): raise ValueError("Nonfinite JSON constant: "+value)
 def default_model(scene: str) -> str:
@@ -413,7 +502,11 @@ def capture_kernels(args) -> None:
         if link:link.close()
 
 def esptool(port: str, *args: str, before: str = "default_reset") -> str:
-    command = [sys.executable, "-m", "esptool", "--chip", "esp32", "--port", port,
+    # Match the pinned PlatformIO tool used to build this firmware, rather than
+    # silently picking a different esptool from the host Python installation.
+    pinned = Path.home()/".platformio/packages/tool-esptoolpy/esptool.py"
+    if not pinned.is_file():raise RuntimeError("Pinned PlatformIO esptool.py is missing")
+    command = [sys.executable, str(pinned), "--chip", "esp32", "--port", port,
                "--before", before, "--after", "no_reset", *args]
     result = subprocess.run(command, capture_output=True, text=True)
     if result.returncode: raise RuntimeError(result.stdout + result.stderr)
@@ -425,11 +518,51 @@ def identify_mac(port: str, before: str = "default_reset") -> tuple[str, str]:
     if not matches: raise ValueError("esptool did not identify a classic ESP32 MAC")
     return normalize_mac(matches[-1]), output
 
-def checked_installation(package: Path, full: bool) -> tuple[dict, list[tuple[int, Path]]]:
+def checked_installation(package: Path, full: bool, allow_hold_dirty: bool = False) -> tuple[dict, list[tuple[int, Path]]]:
     manifest=json.loads((package/"manifest.json").read_text())
+    package_type=manifest.get("package_type")
+    dirty=manifest.get("source_dirty")
+    legacy_package=package_type is None and dirty is False
+    if not full and package_type=="full-system-hold":
+        raise ValueError("flash-app rejects full-system HOLD migration packages")
+    if full and package_type=="resident-serial-ota-app-only":
+        raise ValueError("flash-full rejects resident OTA app-only packages")
+    if full and package_type not in (None,"full-system-hold"):
+        raise ValueError("flash-full accepts legacy full packages or explicitly typed full-system HOLD packages")
+    schema=manifest.get("schema")
+    if not legacy_package and (type(schema) is not int or schema!=1):
+        raise ValueError("Unsupported installation manifest schema")
+    if legacy_package and schema is not None and (type(schema) is not int or schema!=1):
+        raise ValueError("Unsupported legacy installation manifest schema")
+    hold_migration=full and package_type=="full-system-hold"
     source=manifest.get("source_commit","")
-    if manifest.get("source_dirty") is not False or not re.fullmatch(r"[0-9a-f]{40}",source):
-        raise ValueError("A committed source identity is required")
+    if type(dirty) is not bool or not re.fullmatch(r"[0-9a-f]{40}",source):
+        raise ValueError("A valid source identity is required")
+    tree=manifest.get("source_tree_sha256","")
+    if dirty:
+        if not (hold_migration and allow_hold_dirty):
+            raise ValueError("Dirty source is accepted only for the explicit HOLD full migration")
+        if manifest.get("status")!="HOLD_BUILD_EVIDENCE_ONLY" or not re.fullmatch(r"[0-9a-f]{64}",tree):
+            raise ValueError("Dirty migration package must carry a HOLD status and source-tree fingerprint")
+        if manifest.get("qualification_fault") is not False:
+            raise ValueError("A rollback-reject qualification image cannot be installed as the migration app")
+        build=manifest.get("build",{})
+        if build.get("rollback_enabled_in_package_sdkconfig") is not True or build.get("physical_qualification") is not False:
+            raise ValueError("HOLD migration package lacks the expected rollback build evidence/status")
+        current_commit=subprocess.check_output(["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip().lower()
+        if current_commit!=source or source_tree_sha256(ROOT)!=tree or not source_tree_dirty(ROOT):
+            raise ValueError("HOLD package source commit/tree does not match this checkout")
+        if not re.fullmatch(r"(?:[0-9a-f]{2}:){5}[0-9a-f]{2}",manifest.get("target_mac","")):
+            raise ValueError("HOLD migration package must pin the mission MAC")
+    elif hold_migration:
+        if manifest.get("status")!="HOLD_BUILD_EVIDENCE_ONLY":
+            raise ValueError("Full-system HOLD package is not an ordinary migration image")
+        if manifest.get("qualification_fault") is not False:
+            raise ValueError("A rollback-reject qualification image cannot be installed as the migration app")
+        if not re.fullmatch(r"(?:[0-9a-f]{2}:){5}[0-9a-f]{2}",manifest.get("target_mac","")):
+            raise ValueError("Full-system HOLD migration package must pin the mission MAC")
+    elif manifest.get("status")=="HOLD_BUILD_EVIDENCE_ONLY":
+        raise ValueError("HOLD build evidence cannot be installed as a clean package")
     hardware=manifest.get("hardware",{})
     if hardware.get("board")!="ESP32-2432S028R" or hardware.get("flash_bytes")!=4194304 or hardware.get("requires_psram") is not False:
         raise ValueError("Package is not the selected classic-CYD profile")
@@ -437,31 +570,75 @@ def checked_installation(package: Path, full: bool) -> tuple[dict, list[tuple[in
     expected=[{"offset":offset,"file":"firmware/"+name} for offset,name in layout]
     if manifest.get("installation_images")!=expected:raise ValueError("Unexpected installation layout")
     images=[]
-    limits={0x1000:0x8000,0x8000:0x9000,0xe000:0x10000,0x10000:0x310000}
+    limits={0x1000:0x8000,0x8000:0x9000,0xe000:0x10000,
+            0x10000:0x190000 if hold_migration else 0x310000}
+    files=manifest.get("files")
+    if not isinstance(files,dict):raise ValueError("Manifest files must be an object")
+    if hold_migration and set(files)!={"firmware/bootloader.bin","firmware/partitions.bin","firmware/boot_app0.bin",
+                                       "firmware/firmware.bin","partitions-dual-ota.csv"}:
+        raise ValueError("Full migration manifest contains missing or unexpected files")
     for offset,name in layout:
-        path=package/"firmware"/name;record=manifest["files"]["firmware/"+name]
+        path=package/"firmware"/name;record=files.get("firmware/"+name)
+        if (not isinstance(record,dict) or type(record.get("bytes")) is not int or record["bytes"]<1
+                or not re.fullmatch(r"[0-9a-f]{64}",record.get("sha256",""))):
+            raise ValueError(f"Malformed file record: {name}")
         data=path.read_bytes()
         if len(data)!=record["bytes"] or hashlib.sha256(data).hexdigest()!=record["sha256"]:
             raise ValueError(f"Image checksum/size mismatch: {name}")
         if not data or offset+len(data)>limits[offset]:raise ValueError(f"Image exceeds its admitted region: {name}")
-        if name=="firmware.bin" and ("VISIONS_BUILD:"+source[:12]+":clean").encode("ascii") not in data:
-            raise ValueError("Application source marker does not match package")
+        if name=="firmware.bin":
+            marker=("VISIONS_BUILD:"+source[:12]+(":dirty:"+tree if dirty else ":clean"+(":"+tree if hold_migration else ""))).encode("ascii")
+            if marker not in data:raise ValueError("Application source marker does not match package")
         if full or name=="firmware.bin":images.append((offset,path))
+    if hold_migration:
+        validate_dual_ota_table(package,manifest)
     return manifest,images
+
+def hold_migration_token(mac: str, app_sha256: str, backup: Path, backup_sha256: str) -> str:
+    return "MIGRATE " + mac + " " + app_sha256 + " " + backup_sha256 + " " + json.dumps(str(backup.resolve()),ensure_ascii=False)
 
 def flash_app(args, full: bool=False) -> None:
     # Only explicit owner CLI entry points reach this function. A full install
     # additionally requires the owner's system-image flag. Neither path writes
     # eFuses, changes electrical settings or requests a global flash erase.
     if full and not args.allow_system_images:raise ValueError("Full installation requires --allow-system-images")
-    package=args.package.resolve();manifest,images=checked_installation(package,full)
+    allow_hold_dirty=bool(getattr(args,"allow_hold_dirty",False))
+    execute_hold=bool(getattr(args,"execute_hold_migration",False))
+    if execute_hold and not allow_hold_dirty:raise ValueError("--execute-hold-migration requires --allow-hold-dirty")
+    if allow_hold_dirty and not execute_hold:raise ValueError("--allow-hold-dirty also requires --execute-hold-migration")
+    package=args.package.resolve();manifest,images=checked_installation(package,full,allow_hold_dirty=allow_hold_dirty)
     selected_mac=normalize_mac(args.expected_mac)
-    observed,identification=identify_mac(args.port)
+    if (manifest.get("package_type")=="full-system-hold"
+            and normalize_mac(manifest.get("target_mac",""))!=selected_mac):
+        raise ValueError("HOLD package is pinned to a different mission MAC")
+    folder=args.backup.resolve()
+    try:
+        folder.relative_to(ROOT.resolve())
+    except ValueError:
+        pass
+    else:
+        raise ValueError("Full-flash backups must be stored outside the repository")
+    observed,identification=identify_mac(args.port,before=getattr(args,"before","default_reset"))
     if observed!=selected_mac:raise ValueError("Board MAC mismatch; no write performed")
-    folder=args.backup.resolve();folder.mkdir(parents=True,exist_ok=False)
+    folder.mkdir(parents=True,exist_ok=False)
     receipt={"schema":1,"operation":"full-install" if full else "application-only","source":manifest["source_commit"],
              "board_mac":selected_mac,"started":utc(),"status":"PREPARING","images":[{"offset":offset,"file":path.name} for offset,path in images]}
     try:
+        staged_dir=folder/"install-images"
+        staged_dir.mkdir()
+        staged_images=[]
+        for offset,source_path in images:
+            staged_path=staged_dir/source_path.name
+            shutil.copyfile(source_path,staged_path)
+            record=manifest["files"]["firmware/"+source_path.name]
+            staged_bytes=staged_path.read_bytes()
+            if len(staged_bytes)!=record["bytes"] or hashlib.sha256(staged_bytes).hexdigest()!=record["sha256"]:
+                raise ValueError("Staged image checksum/size mismatch; no write performed")
+            staged_images.append((offset,staged_path))
+        images=staged_images
+        receipt["images"]=[{"offset":offset,"file":path.name,"path":str(path.resolve()),
+                             "sha256":manifest["files"]["firmware/"+path.name]["sha256"]}
+                            for offset,path in images]
         (folder/"identity.txt").write_text(identification)
         # Enter ROM download mode once. Keep it there across the subsequent
         # esptool subprocesses; repeated auto-reset toggles on some USB-UART
@@ -470,7 +647,10 @@ def flash_app(args, full: bool=False) -> None:
         if "Detected flash size: 4MB" not in flash:raise ValueError("Expected identified 4 MiB flash")
         table=folder/"partition-table.bin"
         esptool(args.port,"read_flash","0x8000","0x1000",str(table),before="no_reset")
-        if not full:
+        if full and manifest.get("package_type")=="full-system-hold":
+            proposed_table=(package/"firmware/partitions.bin").read_bytes()
+            validate_current_migration_table(table.read_bytes(),proposed_table)
+        elif not full:
             expected_table=(package/"firmware/partitions.bin").read_bytes()
             if table.read_bytes()[:len(expected_table)]!=expected_table:
                 raise ValueError("Existing partition table differs. No write performed. Read the separately selected flash-full procedure.")
@@ -478,9 +658,38 @@ def flash_app(args, full: bool=False) -> None:
         esptool(args.port,"read_flash","0","0x400000",str(backup),before="no_reset")
         if backup.stat().st_size!=4194304:raise ValueError("Incomplete backup; no write performed")
         receipt["backup_sha256"]=hashlib.sha256(backup.read_bytes()).hexdigest()
+        receipt["backup_path"]=str(backup.resolve())
         (folder/"backup-sha256.txt").write_text(receipt["backup_sha256"]+"\n")
         observed,_=identify_mac(args.port,before="no_reset")
         if observed!=selected_mac:raise ValueError("Board identity changed; no write performed")
+        if full:
+            app_sha=manifest["files"]["firmware/firmware.bin"]["sha256"]
+            confirmation=hold_migration_token(selected_mac,app_sha,backup,receipt["backup_sha256"])
+            receipt["required_confirmation"]=confirmation
+            receipt["status"]="AWAITING_TYPED_CONFIRMATION"
+            (folder/"installation.json").write_text(json.dumps(receipt,indent=2)+"\n")
+            print("Full-system image migration will replace the bootloader, partition table, boot metadata and app.")
+            print("The 4 MiB backup is complete; no write has started. Type the following exact line to proceed:")
+            print(confirmation)
+            typed=input("Confirm migration: ").strip()
+            if not hmac.compare_digest(typed,confirmation):raise ValueError("Typed migration confirmation did not match; no write performed")
+            try:
+                backup.resolve().relative_to(ROOT.resolve())
+            except ValueError:
+                pass
+            else:
+                raise ValueError("Backup path changed into the repository after confirmation; no write performed")
+            if (not backup.is_file() or backup.resolve()!=Path(receipt["backup_path"])
+                    or backup.stat().st_size!=4194304
+                    or hashlib.sha256(backup.read_bytes()).hexdigest()!=receipt["backup_sha256"]):
+                raise ValueError("Backup changed after confirmation; no write performed")
+            observed,_=identify_mac(args.port,before="no_reset")
+            if observed!=selected_mac:raise ValueError("Board identity changed after confirmation; no write performed")
+        for offset,path in images:
+            record=manifest["files"]["firmware/"+path.name]
+            data=path.read_bytes()
+            if len(data)!=record["bytes"] or hashlib.sha256(data).hexdigest()!=record["sha256"]:
+                raise ValueError("Staged image changed after validation; no write performed")
         receipt["status"]="WRITING"
         (folder/"installation.json").write_text(json.dumps(receipt,indent=2)+"\n")
         arguments=[value for offset,path in images for value in (hex(offset),str(path))]
@@ -500,6 +709,7 @@ def main() -> None:
     sub.add_parser("ports", help="List serial ports; no board access")
     identify = sub.add_parser("identify", help="Read classic ESP32 ROM identity; resets into loader, does not flash")
     identify.add_argument("--port", required=True)
+    identify.add_argument("--before",choices=("default_reset","no_reset"),default="default_reset")
     cap = sub.add_parser("capture", help="Capture finite benchmarks from already installed VISI0NS firmware")
     cap.add_argument("--port", required=True); cap.add_argument("--expected-mac", required=True)
     cap.add_argument("--expected-source"); cap.add_argument("--out", type=Path, required=True)
@@ -515,11 +725,15 @@ def main() -> None:
     install.add_argument("--port", required=True); install.add_argument("--expected-mac", required=True)
     install.add_argument("--board", required=True, choices=["ESP32-2432S028R"])
     install.add_argument("--package", type=Path, default=ROOT); install.add_argument("--backup", type=Path, required=True)
+    install.add_argument("--before",choices=("default_reset","no_reset"),default="default_reset")
     full_install = sub.add_parser("flash-full",help="Explicit full install including bootloader/partitions after backup; never automatic")
     full_install.add_argument("--port",required=True);full_install.add_argument("--expected-mac",required=True)
     full_install.add_argument("--board",required=True,choices=["ESP32-2432S028R"])
     full_install.add_argument("--package",type=Path,default=ROOT);full_install.add_argument("--backup",type=Path,required=True)
     full_install.add_argument("--allow-system-images",action="store_true",required=True)
+    full_install.add_argument("--before",choices=("default_reset","no_reset"),default="default_reset")
+    full_install.add_argument("--allow-hold-dirty",action="store_true",help="Admit only the pinned dirty HOLD migration package")
+    full_install.add_argument("--execute-hold-migration",action="store_true",help="Enable writes for the separately reviewed HOLD migration")
     args = parser.parse_args()
     if hasattr(args, "timeout") and (not math.isfinite(args.timeout) or args.timeout <= 0):
         parser.error("--timeout must be finite and positive")
@@ -527,7 +741,7 @@ def main() -> None:
         from serial.tools import list_ports
         for p in list_ports.comports(): print(f"{p.device}: {p.description} [{p.hwid}]")
     elif args.command == "identify":
-        mac, details = identify_mac(args.port); print(details); print("Record this MAC:", mac)
+        mac, details = identify_mac(args.port,before=args.before); print(details); print("Record this MAC:", mac)
     elif args.command == "capture": capture(args)
     elif args.command == "kernels": capture_kernels(args)
     elif args.command == "flash-app": flash_app(args)

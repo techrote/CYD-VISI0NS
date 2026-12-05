@@ -1,0 +1,37 @@
+Receiver: ESP32-2432S028R, MAC b8:bb:11:82:b2:24, running 1671aa12eabf tree 9ad0b629c113, inactive slot 0x010000 (1572864 bytes)
+Package: source 1671aa12eabf, image 615872 bytes, SHA-256 a3423e63d0ade5f23984313d0243b6e8be78a4042b2c08162d8b7d73eabe1b6b, tree d0612da90bd64d2d2f144da8958c3413113e0fc8c99bc5b4b7aa1cd34248f396, state dirty
+Transferred 65536/615872 bytes
+Transferred 131072/615872 bytes
+Transferred 196608/615872 bytes
+Transferred 262144/615872 bytes
+Transferred 327680/615872 bytes
+Transferred 393216/615872 bytes
+Transferred 458752/615872 bytes
+Transferred 524288/615872 bytes
+Transferred 589824/615872 bytes
+Transferred 615872/615872 bytes
+Image SHA and ESP image validation passed. Current app remains active until COMMIT.
+Commit target MAC b8:bb:11:82:b2:24; app SHA-256 a3423e63d0ade5f23984313d0243b6e8be78a4042b2c08162d8b7d73eabe1b6b; source tree d0612da90bd64d2d2f144da8958c3413113e0fc8c99bc5b4b7aa1cd34248f396; state dirty.
+
+The device has not selected the staged image. COMMIT will select it and restart.
+ESP-IDF bootloader rollback is enabled in this candidate, but physical rollback has not been qualified.
+Board ESP32-2432S028R, MAC b8:bb:11:82:b2:24, image 615872 bytes, source 1671aa12eabf3c48362a38bd02579a01575ad5e7.
+Traceback (most recent call last):
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\serial-ota-prototype\uploader.py", line 258, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\serial-ota-prototype\uploader.py", line 248, in main
+    upload(args.port, args.package, expected_mac, args.commit,
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           confirm_commit if args.commit else None, args.allow_dirty,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           args.allow_qualification_fault)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\serial-ota-prototype\uploader.py", line 213, in upload
+    if confirm_commit is None or not confirm_commit(board, observed_mac, source, len(image)):
+                                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\serial-ota-prototype\uploader.py", line 247, in confirm_commit
+    return input("Type COMMIT to activate this image: ").strip() == "COMMIT"
+           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+EOFError: EOF when reading a line
+Type COMMIT to activate this image: 
