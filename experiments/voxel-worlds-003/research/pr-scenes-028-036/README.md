@@ -29,7 +29,7 @@ O3 object probes and all72 source-bound previews are retained. These are host
 and target-compilation findings. Physical performance belongs to the separate
 [physical packet](../../evidence/pr-scenes-028-036-physical001/README.md).
 
-The installed baseline is clean source
+The historical physically measured baseline is clean source
 `7d9446cfb691287efe4ccadb7727d6bf0a9dd15c`, firmware-input tree
 `718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410`,
 app SHA256 `0e0c5e7d3d7263d8d329994496f3971fbfe13d6c3ccb7a8b5b1c5d111390fde4`.
@@ -45,8 +45,15 @@ arithmetic and the packaged input fingerprint are unchanged.
 [Optional Atlas/Strata/Volume batching](agent-a/optional-batch-001/README.md)
 has host qualification and independent source review. It preserves every
 simulation context and projects only the final image. It is separate from the
-installed baseline and has no physical speedup claim yet. Later candidates
-require their own source/image, native proof and matched measurements.
+baseline. Root adopted the reviewed patches across all eight packs in source
+`244194ff7912dbb7edfe845def887e81677a584f`, tree
+`ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b`.
+All eight adopted files and 201 unchanged inputs are verified by
+[the adoption receipt](batch-integration-001.json). The new image passes 64/64
+native checks, target build, retained install, first-frame self-test and VALID
+selection. Its [integration packet](../../evidence/pr-scenes-batch-integration001/README.md)
+and [matched comparison packet](../../evidence/pr-scenes-batch-comparison001/README.md)
+keep new-image proof separate from the complete original baseline.
 
 Newly commissioned agents use Luna with max reasoning, as requested by the
 owner. Root alone accesses COM28; reviews and optimisations stay offline.

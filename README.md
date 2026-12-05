@@ -10,20 +10,20 @@ graphics are the focus; no PSRAM, radio, audio or auxiliary processor is require
 
 ## Current mission CYD
 
-The mission CYD (COM28, MAC b8:bb:11:82:b2:24) runs the reviewed PR28/30–36 scene image: clean source `7d9446cfb691287efe4ccadb7727d6bf0a9dd15c`, firmware-input tree `718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410`, app SHA256 `0e0c5e7d3d7263d8d329994496f3971fbfe13d6c3ccb7a8b5b1c5d111390fde4`. The 972,032 B app is selected/running VALID at `0x190000`, with retained first-frame self-test PASS. It keeps application O3 / dependencies O2, CPU 240 / LCD 40 MHz, native 320×240, no PSRAM and no HUD. Static RAM is 42,876 B; each OTA slot retains 600,832 B headroom.
+The mission CYD (COM28, MAC b8:bb:11:82:b2:24) runs the exact batch-projection candidate: clean source `244194ff7912dbb7edfe845def887e81677a584f`, firmware-input tree `ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b`, app SHA256 `a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da`. The 986,112 B app is selected/running VALID at `0x10000`, with retained first-frame self-test PASS. It keeps app O3 / dependencies O2, CPU 240 / LCD 40 MHz, native 320×240, no PSRAM and no HUD. Static RAM is 42,876 B; each OTA slot retains 586,752 B headroom. The [integration packet](experiments/voxel-worlds-003/evidence/pr-scenes-batch-integration001/README.md) retains all build/source/install proof.
 
-The [eight-PR review](experiments/voxel-worlds-003/research/pr-scenes-028-036/README.md) adds 24 families / 72 presets behind a dedicated build gate, preserving old indices and original renderer arithmetic. All 72 fixed-step cohorts pass: **6,912 measured frames and 72 exact final native software image/state pairs**. Individual preset averages span 10.812–21.740 FPS; the worst observed interval is 93.121 ms. Sampled free heap / largest block minima are 126,176 / 86,004 B. The [physical packet](experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/README.md) retains the exact package, install, raw UART, native references and independent replay. Ordinary accumulator playback across all 72 presets is in progress; it remains separate from these fixed-N1 rates.
+The [eight-PR review](experiments/voxel-worlds-003/research/pr-scenes-028-036/README.md) adds 24 families / 72 presets behind a dedicated gate, preserving old indices. The historical source 7d [complete baseline report](experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/report-002/REPORT.md) passes **144 cohorts / 13,824 measured frames / all 144 final native software image/state pairs**. Fixed-N1 preset averages span 10.812–21.740 FPS; ordinary accumulator averages span 3.764–12.469 FPS. The ordinary workload repeatedly projects catch-up images and drops 12,262 simulation steps in measured windows. The new source 244 candidate preserves every supplied context and projects only the final image, with live `batch 0/1` attribution. Native64/64 and target builds pass; its [matched physical comparison](experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/README.md) is a separate result set. The [reboot checkpoint](experiments/voxel-worlds-003/evidence/reboot-checkpoint-2026-12-05-001/README.md) records the pause and next work.
 
-| Pack | Fixed-N1 pooled average FPS |
-| --- | ---: |
-| PR28 Atlas | 20.83 |
-| PR30 Strata | 20.81 |
-| PR31 Volume | 14.42 |
-| PR32 Kinetic | 16.37 |
-| PR33 Aether | 20.71 |
-| PR34 Hydrosphere | 15.28 |
-| PR35 Nimbus | 14.94 |
-| PR36 Radiance | 11.26 |
+| Historical source 7d pack | Fixed-N1 pooled FPS | Ordinary cap30 pooled FPS |
+| --- | ---: | ---: |
+| PR28 Atlas | 20.83 | 11.00 |
+| PR30 Strata | 20.81 | 11.18 |
+| PR31 Volume | 14.42 | 5.62 |
+| PR32 Kinetic | 16.37 | 6.98 |
+| PR33 Aether | 20.71 | 10.91 |
+| PR34 Hydrosphere | 15.28 | 6.23 |
+| PR35 Nimbus | 14.94 | 6.12 |
+| PR36 Radiance | 11.26 | 3.97 |
 
 Each row pools 864 measured frames across nine presets at the same clocks,
 window 16 / compute 1 / parallel 1 / prepare 1, batch 0, parameters (.5,.5), horizon auto.
@@ -31,7 +31,13 @@ These are firmware timing observations. The native atlas below preserves each
 320×240 reference cell, matched to the CYD's post-window software hash; it is
 not a panel photograph or LCD GRAM readback.
 
-![All72 native PR scene references](experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/atlas-fixed-n126/all-72-native.png)
+![All 72 native PR scene references](experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/atlas-fixed-n126/all-72-native.png)
+
+### Closed exact-batching comparison and reboot pause
+
+The installed source 244 image passes **32 ABBA cohorts / 3,072 measured frames** across eight baseline-selected representatives. Equal N4 complete-interval P50 falls **47.87–65.30%**. All modes retain the same 504-step native final image/state endpoint. This is a same-image fixed-work comparison; the new all 72 ordinary playback is deferred.
+
+Testing is paused at the owner’s request, with COM28 closed. [Matched results](experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/PHYSICAL-RESULTS-001.md) and the [checkpoint](experiments/voxel-worlds-003/evidence/reboot-checkpoint-2026-12-05-001/README.md) retain the complete restart record.
 
 ### Previous allocation study — source3c
 

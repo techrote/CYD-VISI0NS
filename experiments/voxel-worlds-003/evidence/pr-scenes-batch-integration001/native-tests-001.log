@@ -1,0 +1,134 @@
+Internal ctest changing into directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/out/pr-scenes-batch-native001
+Test project C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/out/pr-scenes-batch-native001
+      Start  1: app_qualification
+      Start  2: command_protocol
+      Start  3: display_pipeline
+ 1/64 Test  #2: command_protocol .................   Passed    0.83 sec
+      Start  4: display_allocations
+ 2/64 Test  #4: display_allocations ..............   Passed    0.26 sec
+      Start  8: stormglass_lmn_integration
+ 3/64 Test  #3: display_pipeline .................   Passed    1.34 sec
+      Start  9: amber003_integration
+ 4/64 Test  #8: stormglass_lmn_integration .......   Passed    3.20 sec
+      Start 10: amber003_boot_normal
+ 5/64 Test #10: amber003_boot_normal .............   Passed    0.50 sec
+      Start 11: amber003_boot_worker-fail
+ 6/64 Test #11: amber003_boot_worker-fail ........   Passed    0.55 sec
+      Start 12: amber003_boot_heap-fail
+ 7/64 Test #12: amber003_boot_heap-fail ..........   Passed    0.61 sec
+      Start 15: atlas_voxel_qualification
+ 8/64 Test  #9: amber003_integration .............   Passed   17.14 sec
+      Start 16: strata_voxel_qualification
+ 9/64 Test  #1: app_qualification ................   Passed   46.60 sec
+      Start 17: volume_voxel_qualification
+10/64 Test #15: atlas_voxel_qualification ........   Passed   45.01 sec
+      Start 18: kinetic_voxel_0
+11/64 Test #18: kinetic_voxel_0 ..................   Passed   10.21 sec
+      Start 19: kinetic_voxel_1
+12/64 Test #19: kinetic_voxel_1 ..................   Passed    8.36 sec
+      Start 20: kinetic_voxel_2
+13/64 Test #16: strata_voxel_qualification .......   Passed   51.36 sec
+      Start 21: kinetic_voxel_3
+14/64 Test #20: kinetic_voxel_2 ..................   Passed    7.90 sec
+      Start 22: kinetic_voxel_4
+15/64 Test #21: kinetic_voxel_3 ..................   Passed    8.77 sec
+      Start 23: kinetic_voxel_5
+16/64 Test #22: kinetic_voxel_4 ..................   Passed    9.40 sec
+      Start 24: kinetic_voxel_6
+17/64 Test #23: kinetic_voxel_5 ..................   Passed   10.50 sec
+      Start 25: kinetic_voxel_7
+18/64 Test #24: kinetic_voxel_6 ..................   Passed    9.25 sec
+      Start 26: kinetic_voxel_8
+19/64 Test #25: kinetic_voxel_7 ..................   Passed   10.65 sec
+      Start 27: aether_voxel_0
+20/64 Test #26: kinetic_voxel_8 ..................   Passed    9.83 sec
+      Start 28: aether_voxel_1
+21/64 Test #27: aether_voxel_0 ...................   Passed    7.15 sec
+      Start 29: aether_voxel_2
+22/64 Test #28: aether_voxel_1 ...................   Passed    4.66 sec
+      Start 30: aether_voxel_3
+23/64 Test #29: aether_voxel_2 ...................   Passed    5.36 sec
+      Start 31: aether_voxel_4
+24/64 Test #30: aether_voxel_3 ...................   Passed    7.26 sec
+      Start 32: aether_voxel_5
+25/64 Test #31: aether_voxel_4 ...................   Passed    8.08 sec
+      Start 33: aether_voxel_6
+26/64 Test #32: aether_voxel_5 ...................   Passed    5.74 sec
+      Start 34: aether_voxel_7
+27/64 Test #33: aether_voxel_6 ...................   Passed    5.38 sec
+      Start 35: aether_voxel_8
+28/64 Test #34: aether_voxel_7 ...................   Passed    4.96 sec
+      Start 36: hydro_voxel_0
+29/64 Test #35: aether_voxel_8 ...................   Passed    5.99 sec
+      Start 37: hydro_voxel_1
+30/64 Test #36: hydro_voxel_0 ....................   Passed   10.57 sec
+      Start 38: hydro_voxel_2
+31/64 Test #37: hydro_voxel_1 ....................   Passed    9.99 sec
+      Start 39: hydro_voxel_3
+32/64 Test #38: hydro_voxel_2 ....................   Passed    8.93 sec
+      Start 40: hydro_voxel_4
+33/64 Test #39: hydro_voxel_3 ....................   Passed    9.44 sec
+      Start 41: hydro_voxel_5
+34/64 Test #40: hydro_voxel_4 ....................   Passed    9.47 sec
+      Start 42: hydro_voxel_6
+35/64 Test #41: hydro_voxel_5 ....................   Passed    8.01 sec
+      Start 43: hydro_voxel_7
+36/64 Test #17: volume_voxel_qualification .......   Passed  116.15 sec
+      Start 44: hydro_voxel_8
+37/64 Test #44: hydro_voxel_8 ....................   Passed   14.07 sec
+      Start 45: nimbus_voxel_0
+38/64 Test #42: hydro_voxel_6 ....................   Passed   19.59 sec
+39/64 Test #43: hydro_voxel_7 ....................   Passed   17.59 sec
+      Start 46: nimbus_voxel_1
+      Start 47: nimbus_voxel_2
+40/64 Test #45: nimbus_voxel_0 ...................   Passed   10.88 sec
+      Start 48: nimbus_voxel_3
+41/64 Test #47: nimbus_voxel_2 ...................   Passed   11.19 sec
+      Start 49: nimbus_voxel_4
+42/64 Test #46: nimbus_voxel_1 ...................   Passed   11.77 sec
+      Start 50: nimbus_voxel_5
+43/64 Test #49: nimbus_voxel_4 ...................   Passed   12.45 sec
+      Start 51: nimbus_voxel_6
+44/64 Test #48: nimbus_voxel_3 ...................   Passed   13.47 sec
+      Start 52: nimbus_voxel_7
+45/64 Test #50: nimbus_voxel_5 ...................   Passed   13.06 sec
+      Start 53: nimbus_voxel_8
+46/64 Test #52: nimbus_voxel_7 ...................   Passed   10.33 sec
+      Start 54: radiance_voxel_0
+47/64 Test #51: nimbus_voxel_6 ...................   Passed   11.15 sec
+      Start 55: radiance_voxel_1
+48/64 Test #53: nimbus_voxel_8 ...................   Passed   11.80 sec
+      Start 56: radiance_voxel_2
+49/64 Test #56: radiance_voxel_2 .................   Passed   16.95 sec
+      Start 57: radiance_voxel_3
+50/64 Test #55: radiance_voxel_1 .................   Passed   20.71 sec
+      Start 58: radiance_voxel_4
+51/64 Test #54: radiance_voxel_0 .................   Passed   21.92 sec
+      Start 59: radiance_voxel_5
+52/64 Test #57: radiance_voxel_3 .................   Passed   18.33 sec
+      Start 60: radiance_voxel_6
+53/64 Test #58: radiance_voxel_4 .................   Passed   18.41 sec
+      Start 61: radiance_voxel_7
+54/64 Test #59: radiance_voxel_5 .................   Passed   19.27 sec
+      Start 62: radiance_voxel_8
+55/64 Test #60: radiance_voxel_6 .................   Passed   20.06 sec
+      Start 69: display_esp32_adapter_model
+56/64 Test #69: display_esp32_adapter_model ......   Passed    2.92 sec
+      Start 71: serial_ota_receiver_native
+57/64 Test #71: serial_ota_receiver_native .......   Passed    0.26 sec
+      Start 72: compute_render_integration
+58/64 Test #61: radiance_voxel_7 .................   Passed   21.62 sec
+      Start 73: firmware_source_normal
+59/64 Test #62: radiance_voxel_8 .................   Passed   21.11 sec
+      Start 74: firmware_source_lcd-fail
+60/64 Test #74: firmware_source_lcd-fail .........   Passed    0.36 sec
+      Start 75: firmware_source_heap-fail
+61/64 Test #75: firmware_source_heap-fail ........   Passed    0.04 sec
+      Start 76: firmware_source_touch-fail
+62/64 Test #76: firmware_source_touch-fail .......   Passed    0.06 sec
+63/64 Test #73: firmware_source_normal ...........   Passed    4.04 sec
+64/64 Test #72: compute_render_integration .......   Passed   40.55 sec
+
+100% tests passed, 0 tests failed out of 64
+
+Total Test time (real) = 313.12 sec

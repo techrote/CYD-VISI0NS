@@ -6,6 +6,12 @@ transfer. Added visual complexity still has to fit that budget; target labels
 are not guarantees. This document links comparative results to their exact
 firmware and retains misses as useful evidence.
 
+## Eight-PR baseline and exact final-projection comparison
+
+The installed source 244 image passes **32 ABBA cohorts / 3,072 measured frames** across eight baseline-selected representatives. Equal N4 complete-interval P50 falls **47.87–65.30%**. All modes retain the same 504-step native final image/state endpoint. This is a same-image fixed-work comparison; the new all 72 ordinary playback is deferred.
+
+[Full source-bound results](../experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/PHYSICAL-RESULTS-001.md), [historical baseline](../experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/report-002/REPORT.md), and [implementation recipe](voxel-techniques/PR-PACKS-001.md) retain tails, phases, budgets, failures and proof limits. No all 72 ordinary speedup is claimed yet.
+
 ## Display and memory budgets
 
 The [voxel rendering and optimisation guide](voxel-techniques/README.md)

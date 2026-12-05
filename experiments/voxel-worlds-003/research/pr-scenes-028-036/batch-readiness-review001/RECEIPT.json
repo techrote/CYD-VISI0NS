@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "review_type": "independent_offline_batch_candidate_readiness_followup",
+  "reviewer": "delegated read-only reviewer",
+  "disposition": "READY",
+  "scope": {
+    "host_rig": "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001",
+    "integration_utility": "experiments/voxel-worlds-003/evidence/pr-scenes-batch-integration001/select_runtime.py",
+    "review_artifact": "experiments/voxel-worlds-003/research/pr-scenes-028-036/batch-readiness-review001/REVIEW.md"
+  },
+  "candidate": {
+    "source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+    "source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+    "target_package_source_dirty": false,
+    "target_image_sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da",
+    "old_baseline_7d9446_rejected": true
+  },
+  "native_identity_review": {
+    "firmware_inputs_dirty": false,
+    "native_source_dirty": true,
+    "native_build_identity": "VISIONS_BUILD:244194ff7912:dirty:ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+    "identity_contract": "Native dirty flag must be an exact bool; the short commit prefix and full build marker must bind to the clean candidate commit/tree. Target firmware fingerprint remains exact and clean.",
+    "mutation_rejections": ["wrong commit prefix", "wrong full tree marker", "non-bool native dirty flag"],
+    "fresh_oracles": [
+      {
+        "manifest": "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/smoke-oracles-002/manifest.json",
+        "sha256": "f184a2a74fea6655e8053ad271cd5107aae24f95bec2d3ddf1b2c1412a52cd7a",
+        "records": 1,
+        "steps": [504],
+        "native_commands": 2
+      },
+      {
+        "manifest": "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/fixed-oracles-001/manifest.json",
+        "sha256": "928a3a51ce844ab141f989a54f8e32f57f5ca1fe18a79662dbd06259d17d13d5",
+        "records": 8,
+        "steps": [504, 504, 504, 504, 504, 504, 504, 504],
+        "native_commands": 16
+      }
+    ],
+    "preserved_bad_output": "smoke-oracles-001 remains untouched with its original lone PPM artifact."
+  },
+  "resource_schema_failure_history": {
+    "failed_capture": "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/smoke-run-001",
+    "outcome": "FAILED_NO_RETRY",
+    "stage": "initial status quartet before configuration; no timed window",
+    "result_sha256": "8c31e71713a70f60c2022419f6d63c9df8ff5c4533beca54de4a6fc0a6aefccf",
+    "uart_sha256": "f17de591e8bb1dec471a5389a3eaf772f6b130ffb023b9a8c5ec0f998f869ab4",
+    "old_expected_field": "strip_heap",
+    "actual_candidate_field": "strip_heap_bytes",
+    "actual_strip_heap_bytes": [10240, 10240],
+    "fixture": "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/fixtures/candidate-status-quartet-001.json",
+    "fixture_sha256": "deced6b67f9c265d38a3b5684eec1cfda946426bcc5909e95e9f72ee6c1d5dca",
+    "independent_checks": [
+      "fixture UART and results hashes match preserved failed capture",
+      "decoded fixture events exactly match concatenated RX events",
+      "full strict and inherited rig.identity passes offline against the exact clean physical candidate package"
+    ],
+    "agent_reported_offline_suite": "15/15 after schema fix"
+  },
+  "select_runtime_review": {
+    "path": "experiments/voxel-worlds-003/evidence/pr-scenes-batch-integration001/select_runtime.py",
+    "sha256": "b12e07a8c0cbc9e38c49530f4f7f3bdc582387b9f9b8aca7eb8c5c68bc0c6e0a",
+    "syntax_ast_parse": "PASS",
+    "static_review": "No blocking fix for root-owned liveness-only role. Uses exact package/install admission, prior successful same-package analysis metadata, creates fresh local output, records prior-analysis hash/UART, sends status/configuration only, checks App advancement and closes in finally. Not imported by capture client.",
+    "low_priority_hardening": [
+      "The analysis admission trusts JSON outcome/package/install fields and does not independently revalidate prior report artifacts; use only trusted analyze.py output.",
+      "A link.close() exception can skip the remaining final receipt save in finally. Consider capturing close errors while still persisting closure metadata."
+    ],
+    "executed": false,
+    "serial_or_port_opened": false
+  },
+  "reviewer_actions": {
+    "host_rig_or_firmware_source_edited": false,
+    "integration_client_edited": false,
+    "serial_instance_created": false,
+    "hardware_accessed": false,
+    "uart_sent": false
+  }
+}

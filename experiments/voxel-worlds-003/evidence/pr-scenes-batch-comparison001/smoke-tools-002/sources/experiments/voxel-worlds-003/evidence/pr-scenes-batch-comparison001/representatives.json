@@ -1,0 +1,24 @@
+{
+  "scope": "Eight representative scenes, one per reviewed PR, selected from the closed 72-scene batch-off fixed-N1 baseline",
+  "selection_rule": "Within each donor_pr group, choose the row with the greatest interval_p50_us; ties retain the first catalog order row.",
+  "baseline_source_commit": "7d9446cfb691287efe4ccadb7727d6bf0a9dd15c",
+  "baseline_source_tree_sha256": "718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410",
+  "baseline_image_sha256": "0e0c5e7d3d7263d8d329994496f3971fbfe13d6c3ccb7a8b5b1c5d111390fde4",
+  "baseline_analysis": "../pr-scenes-028-036-physical001/fixed-analysis001/analysis.json",
+  "baseline_analysis_sha256": "21e21512e2a33e81f9710916631c44d25f6fc1d07a1e7430a2ccfc0035b08bed",
+  "baseline_groups": "../pr-scenes-028-036-physical001/fixed-analysis001/groups.csv",
+  "baseline_groups_sha256": "64ce86c679b628c230fb05da7a2493c30d18f0719f76b65136344701242851ce",
+  "baseline_profile": "fixed",
+  "baseline_batch_updates": false,
+  "baseline_bench_steps": 1,
+  "representatives": [
+    {"donor_pr": 28, "scene": "atlas-biomes", "preset": 0, "palette": 3, "seed": 1096043586, "name": "Coral Labyrinth", "interval_p50_us": 53000, "interval_p95_us": 53040, "interval_p99_us": 53075, "interval_max_us": 53075, "samples": 96, "final_App_steps": 126},
+    {"donor_pr": 30, "scene": "strata-skyworks", "preset": 0, "palette": 2, "seed": 1398035027, "name": "Celestial Aqueduct", "interval_p50_us": 51996, "interval_p95_us": 52045, "interval_p99_us": 52081, "interval_max_us": 52081, "samples": 96, "final_App_steps": 126},
+    {"donor_pr": 31, "scene": "volume-relics", "preset": 1, "palette": 3, "seed": 1448037458, "name": "Floating Citadel", "interval_p50_us": 83972, "interval_p95_us": 84052, "interval_p99_us": 84091, "interval_max_us": 84091, "samples": 96, "final_App_steps": 126},
+    {"donor_pr": 32, "scene": "kinetic-life", "preset": 2, "palette": 2, "seed": 1263095372, "name": "Manta Drift", "interval_p50_us": 68006, "interval_p95_us": 69043, "interval_p99_us": 69222, "interval_max_us": 69222, "samples": 96, "final_App_steps": 126},
+    {"donor_pr": 33, "scene": "aether-ecology", "preset": 0, "palette": 7, "seed": 1095062597, "name": "Firefly Fen", "interval_p50_us": 50995, "interval_p95_us": 51102, "interval_p99_us": 51135, "interval_max_us": 51135, "samples": 96, "final_App_steps": 126},
+    {"donor_pr": 34, "scene": "hydro-rivers", "preset": 1, "palette": 1, "seed": 1213809746, "name": "Obsidian Rapids", "interval_p50_us": 74001, "interval_p95_us": 74043, "interval_p99_us": 74182, "interval_max_us": 74182, "samples": 96, "final_App_steps": 126},
+    {"donor_pr": 35, "scene": "nimbus-climes", "preset": 0, "palette": 2, "seed": 1313426755, "name": "Skyglass Archipelago", "interval_p50_us": 69003, "interval_p95_us": 69055, "interval_p99_us": 69075, "interval_max_us": 69075, "samples": 96, "final_App_steps": 126},
+    {"donor_pr": 36, "scene": "radiance-nebula", "preset": 2, "palette": 2, "seed": 1380009038, "name": "Stellar Estuary", "interval_p50_us": 92067, "interval_p95_us": 93093, "interval_p99_us": 93121, "interval_max_us": 93121, "samples": 96, "final_App_steps": 126}
+  ]
+}

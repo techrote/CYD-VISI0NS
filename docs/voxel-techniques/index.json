@@ -78,6 +78,25 @@
         "Why does async projection need another indexed buffer and a final front lease?",
         "Which allocation and cleanup gates must precede a physical overlap claim?"
       ]
+    },
+    {
+      "path": "docs/voxel-techniques/PR-PACKS-001.md",
+      "tags": [
+        "PR28",
+        "PR30-36",
+        "scene-packs",
+        "physical-baseline",
+        "accumulator",
+        "batch-projection",
+        "simulation-contexts",
+        "native-equivalence",
+        "negative-result"
+      ],
+      "questions": [
+        "What is the measured physical baseline for the eight new scene packs?",
+        "How can catch-up projections be batched without skipping simulation contexts?",
+        "Which host checks and physical result boundaries apply to exact batching?"
+      ]
     }
   ],
   "pending_physical_candidates": [

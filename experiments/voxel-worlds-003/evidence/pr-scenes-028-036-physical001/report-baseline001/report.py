@@ -10,6 +10,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -24,6 +25,7 @@ PR_PACKS = {28: "Atlas", 30: "Strata", 31: "Volume", 32: "Kinetic",
             33: "Aether", 34: "Hydrosphere", 35: "Nimbus", 36: "Radiance"}
 PR_ORDER = tuple(PR_PACKS)
 PHASES = ("sim_us", "raster_us", "prepare_us", "wait_us", "present_us")
+PEER = PACKET.parents[1] / "research/pr-scenes-028-036/rig-peer-review-001"
 INK = "#e7edf4"
 MUTED = "#aebbc8"
 BG = "#111923"
@@ -46,6 +48,10 @@ def read_json(path: Path) -> dict:
 def demand(test: bool, message: str) -> None:
     if not test:
         raise ValueError(message)
+
+
+def rel_link(base: Path, target: Path) -> str:
+    return os.path.relpath(target, base).replace("\\", "/")
 
 
 def rank(values: list[int], fraction: float) -> int:
@@ -250,6 +256,28 @@ def extract_case_samples(data: dict, profile: str) -> tuple[dict, dict]:
     return by_case, raw_cases
 
 
+def validated_trace_counters(analysis: dict, data: dict) -> dict[tuple[str, int], dict]:
+    rows = analysis.get("trace_counters", [])
+    demand(len(rows) == 72, "trace analysis must have 72 per-preset accumulator counter rows")
+    index = {(r["scene"], r["preset"]): r for r in rows}
+    demand(len(index) == 72, "duplicate or missing trace counter keys")
+    cohorts = {(c["case"]["scene"], c["case"]["preset"]): c for c in data["cohorts"]}
+    demand(len(cohorts) == 72 and set(cohorts) == set(index), "trace counter/raw cohort roster mismatch")
+    for key, row in index.items():
+        cohort = cohorts[key]
+        begin, end = cohort["begin"], cohort["end"]
+        expected = {
+            "measured_steps": end["app_step_end"] - end["app_step_collect_begin"],
+            "measured_dropped_steps": end["dropped_steps_end"] - end["dropped_steps_collect_begin"],
+            "measured_clamped_simulation_us": end["clamped_simulation_us_end"] - end["clamped_simulation_us_collect_begin"],
+            "whole_trace_dropped_steps": end["dropped_steps_end"] - begin["dropped_steps_begin"],
+            "whole_trace_clamped_simulation_us": end["clamped_simulation_us_end"] - begin["clamped_simulation_us_begin"],
+        }
+        for field, value in expected.items():
+            demand(row.get(field) == value, f"trace counter/raw endpoint mismatch {key}: {field}")
+    return index
+
+
 def summarize_case(samples: list[dict]) -> dict:
     intervals = [s["interval_us"] for s in samples]
     return {
@@ -347,15 +375,46 @@ def pct(n: int, total: int) -> str:
 def build_report(args: argparse.Namespace) -> list[Path]:
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    fixed_data, fixed_analysis, fixed_native, _ = validate_closed(
+    fixed_data, fixed_analysis, fixed_native, fixed_oracle_index = validate_closed(
         "fixed", args.fixed_capture, args.fixed_analysis, args.fixed_oracles)
-    trace_data, trace_analysis, trace_native, _ = validate_closed(
+    trace_data, trace_analysis, trace_native, trace_oracle_index = validate_closed(
         "trace", args.trace_capture, args.trace_analysis, args.trace_oracles)
     pkg = fixed_data["rig_package"]
     demand(pkg == trace_data["rig_package"], "fixed and trace package identities differ")
+    fixed_peer_path = PEER / "fixed-replay-001.json"
+    trace_peer_path = PEER / "trace-replay-001.json"
+    freeze_peer_path = PEER / "trace-source-freeze-replay-001.json"
+    fixed_peer, trace_peer, freeze_peer = (read_json(p) for p in (fixed_peer_path, trace_peer_path, freeze_peer_path))
+    for profile, peer, capture_dir, oracle_path in (
+            ("fixed", fixed_peer, args.fixed_capture.resolve(), args.fixed_oracles.resolve()),
+            ("trace", trace_peer, args.trace_capture.resolve(), args.trace_oracles.resolve())):
+        demand(peer.get("outcome") == "PASS" and peer.get("profile") == profile and
+               peer.get("audit_outcome") == "TIMING_AND_NATIVE_EVIDENCE_VALID" and
+               peer.get("cohorts") == 72 and peer.get("samples") == 6912,
+               f"{profile}: independent offline peer replay is not a 72x96 PASS")
+        demand(peer.get("capture_results_sha256") == sha(capture_dir / "results.json") and
+               peer.get("capture_uart_sha256") == sha(capture_dir / "uart.jsonl") and
+               peer.get("native_manifest", {}).get("sha256") == sha(oracle_path),
+               f"{profile}: independent peer replay is not bound to these raw/native inputs")
+    demand(freeze_peer.get("outcome") == "PASS" and
+           freeze_peer.get("capture_profile") == "trace" and
+           freeze_peer.get("wrapper_outcome") == "CAPTURE_AND_SOURCE_FREEZE_PASS" and
+           freeze_peer.get("source_files") == 11 and
+           freeze_peer.get("snapshot_file_set_matches") is True and
+           freeze_peer.get("all_snapshot_and_mtime_checks_pass") is True and
+           freeze_peer.get("changed_sources") == [] and
+           freeze_peer.get("firmware_fingerprint_matches") is True,
+           "trace: independent source-freeze receipt did not pass")
+    wrapper_dir = args.trace_capture.resolve().parent / "trace-072-001-tools"
+    wrapper_receipt = read_json(wrapper_dir / "receipt.json")
+    freeze_child_log = wrapper_dir / "child-output.log"
+    demand(wrapper_receipt.get("outcome") == "CAPTURE_AND_SOURCE_FREEZE_PASS" and
+           sha(freeze_child_log) == freeze_peer.get("child_output_sha256"),
+           "trace: frozen-launcher receipt/output binding differs from peer replay")
 
     fixed_case, fixed_raw = extract_case_samples(fixed_data, "fixed")
     trace_case, trace_raw = extract_case_samples(trace_data, "trace")
+    trace_counter_index = validated_trace_counters(trace_analysis, trace_data)
     demand(set(fixed_case) == set(trace_case), "fixed and trace case rosters differ")
     fixed_summary = overall_rows(fixed_data, fixed_case, fixed_raw)
     trace_summary = overall_rows(trace_data, trace_case, trace_raw)
@@ -376,19 +435,38 @@ def build_report(args: argparse.Namespace) -> list[Path]:
         f = summarize_case(fixed_case[key]); t = summarize_case(trace_case[key])
         fixed_cohorts = fixed_raw[key]
         steps = [c.get("final_App_steps") for c in fixed_cohorts]
+        fixed_ref, trace_ref = fixed_oracle_index[key], trace_oracle_index[key]
+        trace_final_steps = [c.get("final_App_steps") for c in trace_raw[key]]
+        demand(all(step == fixed_ref["steps"] for step in steps) and
+               all(step == trace_ref["steps"] for step in trace_final_steps),
+               f"native endpoint step/oracle mismatch for {key}")
         detail_rows.append({
             "donor_pr": row["donor_pr"], "pack": PR_PACKS[row["donor_pr"]],
             "scene": row["scene"], "preset": row["preset"], "title": row["name"],
             "palette": row["palette"], "seed": row["seed"],
             "fixed_steps": ";".join(map(str, steps)),
+            "fixed_endpoint_frame_hash": fixed_ref["frame_hash"],
+            "fixed_endpoint_state_hash": fixed_ref["state_hash"],
+            "fixed_native_png": fixed_ref["png"],
             "fixed_avg_fps": f"{f['avg_fps']:.3f}",
             "fixed_p95_ms": f"{f['p95_us']/1000:.3f}", "fixed_p99_ms": f"{f['p99_us']/1000:.3f}",
             "trace_avg_fps": f"{t['avg_fps']:.3f}",
             "trace_p95_ms": f"{t['p95_us']/1000:.3f}", "trace_p99_ms": f"{t['p99_us']/1000:.3f}",
             "trace_worst_interval_ms": f"{t['worst_us']/1000:.3f}",
-            "trace_pass20": t["pass20"], "trace_pass24": t["pass24"], "trace_pass30": t["pass30"],
+            "trace_samples_ge20_fps_interval_lte50ms": t["pass20"],
+            "trace_samples_ge24_fps_interval_lte41_667ms": t["pass24"],
+            "trace_samples_ge30_fps_interval_lte33_333ms": t["pass30"],
             "trace_samples": t["samples"], "trace_min_heap_free_bytes": t["min_heap"],
             "trace_min_largest_block_bytes": t["min_largest"],
+            "trace_measured_steps": trace_counter_index[key]["measured_steps"],
+            "trace_final_App_steps": trace_ref["steps"],
+            "trace_endpoint_frame_hash": trace_ref["frame_hash"],
+            "trace_endpoint_state_hash": trace_ref["state_hash"],
+            "trace_native_png": trace_ref["png"],
+            "trace_measured_dropped_steps": trace_counter_index[key]["measured_dropped_steps"],
+            "trace_measured_clamped_simulation_us": trace_counter_index[key]["measured_clamped_simulation_us"],
+            "trace_whole_trace_dropped_steps": trace_counter_index[key]["whole_trace_dropped_steps"],
+            "trace_whole_trace_clamped_simulation_us": trace_counter_index[key]["whole_trace_clamped_simulation_us"],
         })
     detail_path = out / "preset-detail.csv"
     write_csv(detail_path, detail_rows)
@@ -398,6 +476,7 @@ def build_report(args: argparse.Namespace) -> list[Path]:
     phase_out = []
     for pr in PR_ORDER:
         f, t = fixed_summary[pr], trace_summary[pr]
+        pr_keys = [(r["scene"], r["preset"]) for r in catalog if r["donor_pr"] == pr]
         pr_rows.append({
             "donor_pr": pr, "pack": PR_PACKS[pr], "trace_samples": t["samples"],
             "trace_pooled_avg_fps": f"{t['pooled_avg_fps']:.3f}",
@@ -407,7 +486,12 @@ def build_report(args: argparse.Namespace) -> list[Path]:
             "trace_worst_min_fps": f"{t['min_fps']:.3f}",
             "trace_p95_interval_ms": f"{t['p95_us']/1000:.3f}",
             "trace_p99_interval_ms": f"{t['p99_us']/1000:.3f}",
-            "trace_pass20": t["pass20"], "trace_pass24": t["pass24"], "trace_pass30": t["pass30"],
+            "trace_samples_ge20_fps_interval_lte50ms": t["pass20"],
+            "trace_samples_ge24_fps_interval_lte41_667ms": t["pass24"],
+            "trace_samples_ge30_fps_interval_lte33_333ms": t["pass30"],
+            "trace_measured_dropped_steps": sum(trace_counter_index[key]["measured_dropped_steps"] for key in pr_keys),
+            "trace_measured_clamped_simulation_us": sum(trace_counter_index[key]["measured_clamped_simulation_us"] for key in pr_keys),
+            "trace_measured_simulation_steps": sum(trace_counter_index[key]["measured_steps"] for key in pr_keys),
             "min_heap_free_bytes": t["min_heap_free"], "min_largest_block_bytes": t["min_largest_block"],
             "max_arena_used_bytes": t["max_arena_used"], "arena_capacity_bytes": t["arena_capacity"],
             "min_owner_stack_hwm_bytes": t["min_owner_stack_hwm"],
@@ -436,18 +520,29 @@ def build_report(args: argparse.Namespace) -> list[Path]:
                    if static_match else "linked static RAM is in target-build-001.log")
     image_bytes = int(pkg["image_bytes"]); slot_bytes = int(read_json(PACKET / "candidate-image-001/ota-app-only/manifest.json")["ota_slot_bytes"])
     total_thresholds = sum(trace_summary[pr]["samples"] for pr in PR_ORDER)
+    trace_counter_rows = list(trace_counter_index.values())
+    measured_dropped_steps = sum(r["measured_dropped_steps"] for r in trace_counter_rows)
+    measured_clamped_us = sum(r["measured_clamped_simulation_us"] for r in trace_counter_rows)
+    measured_sim_steps = sum(r["measured_steps"] for r in trace_counter_rows)
+    whole_trace_dropped_steps = sum(r["whole_trace_dropped_steps"] for r in trace_counter_rows)
+    whole_trace_clamped_us = sum(r["whole_trace_clamped_simulation_us"] for r in trace_counter_rows)
 
     md = []
     md += ["# PR28 / PR30–36 physical baseline", "",
            "## Scope and identity", "",
-           f"The installed baseline is clean source `{pkg['source_commit']}`, firmware-input tree "
+           f"The historical benchmark image was clean source `{pkg['source_commit']}`, firmware-input tree "
            f"`{pkg['source_tree_sha256']}`, app SHA-256 `{pkg['image_sha256']}` ({image_bytes:,} B; "
            f"{slot_bytes-image_bytes:,} B left in the {slot_bytes:,} B OTA app slot). Build evidence: "
            f"{static_note}; board status identifies ESP32-2432S028R-ILI9341 / ESP32-D0WD-V3, "
-           "dual-core at 240 MHz, ILI9341 SPI at 40 MHz, 320×240 RGB565, no PSRAM. The app is "
-           "running and selected VALID in OTA1 at 0x190000; retained first-frame self-test passed. "
+           "dual-core at 240 MHz, ILI9341 SPI at 40 MHz, 320×240 RGB565, no PSRAM. During capture, "
+           "this app was running and selected VALID in OTA1 at 0x190000; its retained first-frame "
+           "self-test had passed. The board now runs the later source-244 / image-a6 build, VALID in "
+           "OTA0 at 0x10000. That current image is not measured here; every "
+           "result below remains bound to the historical source-7d image above. "
            "The work measures all 24 added families and 72 presets, 96 measured "
-           "samples per preset after a 30-frame warmup.", "",
+           "samples per preset after a 30-frame warmup. Across the two separate profiles this is 144 "
+           "cohorts and 13,824 timed samples; all 144 final software frame/state pairs match their "
+           "exact native references.", "",
            "The fixed-work series runs one simulation step per present, cap disabled, batch updates off, "
            "and ends at step 126. The ordinary series uses the live accumulator, 30 FPS cap and batch "
            "updates off; its actual step counts and software endpoint references are retained per case. "
@@ -455,7 +550,8 @@ def build_report(args: argparse.Namespace) -> list[Path]:
            "## Ordinary playback by PR", "",
            "Pooled average FPS uses all measured intervals for the PR. Preset range is the minimum and "
            "maximum of each of its nine preset averages. P95/P99 and worst interval use pooled raw "
-           "intervals. Pass counts are samples at or under the named service interval.", "",
+           "intervals. A sample meets a target when its interval is no longer than the corresponding "
+           "frame time: 50.000 ms for ≥20 FPS, 41.667 ms for ≥24 FPS, and 33.333 ms for ≥30 FPS.", "",
            "| PR / pack | Samples | Pooled FPS | Preset avg range | Worst interval / min FPS | P95 / P99 | Min free heap | Min largest block | Max used / reserved arena | Min owner / worker stack HWM |",
            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for pr in PR_ORDER:
@@ -467,29 +563,42 @@ def build_report(args: argparse.Namespace) -> list[Path]:
                   f"{kb(t['max_arena_used'])} / {kb(t['arena_capacity'])} KiB | "
                   f"{kb(t['min_owner_stack_hwm'])} / {kb(t['min_worker_stack_hwm'])} KiB |")
     md += ["", "## Threshold observations and operating guidance", "",
-           "| PR / pack | ≤20 FPS interval samples | ≤24 FPS interval samples | ≤30 FPS interval samples |",
+           "| PR / pack | ≥20 FPS samples (interval ≤50.000 ms) | ≥24 FPS samples (interval ≤41.667 ms) | ≥30 FPS samples (interval ≤33.333 ms) |",
            "|---|---:|---:|---:|"]
     for pr in PR_ORDER:
         t = trace_summary[pr]
         md.append(f"| PR{pr} {PR_PACKS[pr]} | {t['pass20']}/{t['samples']} ({pct(t['pass20'], t['samples'])}) | "
                   f"{t['pass24']}/{t['samples']} ({pct(t['pass24'], t['samples'])}) | "
                   f"{t['pass30']}/{t['samples']} ({pct(t['pass30'], t['samples'])}) |")
-    md += ["", f"Across all {total_thresholds:,} ordinary samples, select 30 FPS only for presets whose "
-           "recorded samples all meet 30 FPS; use 24 or 20 FPS caps only where the corresponding full "
-           "preset sample set meets that threshold. Where a preset has misses, lower the cap or choose "
-           "a lighter preset and leave margin. These 96-sample observations support per-preset choices, "
-           "not a universal rating or long-duration guarantee.", "",
+    pass20_total = sum(trace_summary[pr]["pass20"] for pr in PR_ORDER)
+    pass24_total = sum(trace_summary[pr]["pass24"] for pr in PR_ORDER)
+    pass30_total = sum(trace_summary[pr]["pass30"] for pr in PR_ORDER)
+    md += ["", f"Across all {total_thresholds:,} ordinary samples, the totals meeting ≥20, ≥24 and ≥30 FPS "
+           f"are {pass20_total}, {pass24_total} and {pass30_total}. The quality-preserving next step is a "
+           "matched physical comparison against the exact batched implementation that has already been "
+           "host-tested, built and installed. Its physical performance relative to this baseline remains "
+           "unmeasured, so no batching gain is claimed here. If that comparison still misses a target, "
+           "consider lowering simulation update rate or render quality as explicit optional tradeoffs; "
+           "lowering the display cap alone does not shorten render service. These 96-sample observations "
+           "support per-preset choices, not a universal rating or long-duration guarantee. Across the "
+           f"96-frame measured windows, the live accumulator supplied {measured_sim_steps:,} steps, dropped "
+           f"{measured_dropped_steps:,} steps, and clamped {measured_clamped_us/1_000_000:.1f} s of simulation "
+           f"time. Including warmup, whole-trace counters total {whole_trace_dropped_steps:,} dropped steps "
+           f"and {whole_trace_clamped_us/1_000_000:.1f} s clamped. The 30 FPS display cap did not prevent "
+           "accumulator drops in these workloads; verify motion coherence in any follow-up comparison.", "",
            "## Fixed-work and ordinary per-preset detail", "",
            "Fixed and ordinary measurements remain adjacent for lookup but are not directly comparable "
            "as equal-work timing. `fixed_steps` is the actual final App step. Ordinary actual endpoint "
            "step/hash proof is in the trace native oracle manifest.", "",
-           "| PR | Preset | Fixed FPS | Ordinary FPS | Ordinary P95/P99/max interval ms | ≤20/24/30 samples | Min free heap / largest block KiB |",
+           "| PR | Preset | Fixed FPS | Ordinary FPS | Ordinary P95/P99/max interval ms | Samples ≥20/≥24/≥30 FPS (intervals ≤50.000/≤41.667/≤33.333 ms; of 96) | Min free heap / largest block KiB |",
            "|---:|---|---:|---:|---:|---:|---:|"]
     for row in detail_rows:
         md.append(f"| {row['donor_pr']} | `{row['scene']}` P{row['preset']} · {row['title']} | "
                   f"{row['fixed_avg_fps']} | {row['trace_avg_fps']} | "
                   f"{row['trace_p95_ms']}/{row['trace_p99_ms']}/{row['trace_worst_interval_ms']} | "
-                  f"{row['trace_pass20']}/{row['trace_pass24']}/{row['trace_pass30']} of {row['trace_samples']} | "
+                  f"{row['trace_samples_ge20_fps_interval_lte50ms']}/"
+                  f"{row['trace_samples_ge24_fps_interval_lte41_667ms']}/"
+                  f"{row['trace_samples_ge30_fps_interval_lte33_333ms']} of {row['trace_samples']} | "
                   f"{kb(int(row['trace_min_heap_free_bytes']))}/{kb(int(row['trace_min_largest_block_bytes']))} |")
     md += ["", "## Phase budgets", "",
            "Times below are pooled sample percentiles in milliseconds. `present_us` is the full observed "
@@ -511,36 +620,37 @@ def build_report(args: argparse.Namespace) -> list[Path]:
            "software raster for each ordinary trace endpoint. Both are native host references checked "
            "against the target software frame/state hashes; they are not LCD GRAM captures and say nothing "
            "about optical refresh, scanout, touch-to-photon latency, motion quality, or viewing-angle effects.", "",
-           "- [PR review/catalog and source lineage](../../../research/pr-scenes-028-036/README.md): exact PR heads, donor pack names and adopted-file review links.",
-           "- [Native qualification](../native-qualification-001.json): the initial legacy Amber roster assertion failed after the gated roster grew from 42 to 66; the two roster fixtures were corrected test-only and 64 distinct checks pass. Firmware source/image inputs were unchanged.",
-           "- [Packet notes](../README.md): build/install scope and baseline setup.",
-           "- [Source review caveats](../../../research/pr-scenes-028-036/agent-a/README.md), [PR32–34 review](../../../research/pr-scenes-028-036/agent-b/FINAL-REVIEW.md), and [PR35–36 import audit](../../../research/pr-scenes-028-036/agent-c/BASELINE-IMPORT-001.json).", "",
-           "The fixed process has an additional runtime-tool attribution limit. The peer replay concludes that the process-start timestamps support attribution to the recovered pre-edit modules as a strong inference, not a prelaunch snapshot. Completion-time tool hashes still identify later file bytes; raw UART, results and final-time hashes remain unchanged. See the [source-binding peer addendum](../../../research/pr-scenes-028-036/rig-peer-review-001/REVIEW.md), [independent fixed replay](../../../research/pr-scenes-028-036/rig-peer-review-001/fixed-replay-001.json), and [exact runtime-tool recovery](../../../research/pr-scenes-028-036/agent-c/smoke-runtime-recovery-001/README.md). The peer also identifies an analyzer integer-type hardening gap; its separate guard rejects ten synthetic mutations across every fixed cohort, while real MCU counters are integers and saved timings are unchanged.", "",
+           f"- [PR review/catalog and source lineage]({rel_link(out, PACKET.parents[1] / 'research/pr-scenes-028-036/README.md')}): exact PR heads, donor pack names and adopted-file review links.",
+           f"- [Native qualification]({rel_link(out, PACKET / 'native-qualification-001.json')}): the initial legacy Amber roster assertion failed after the gated roster grew from 42 to 66; the two roster fixtures were corrected test-only and 64 distinct checks pass. Firmware source/image inputs were unchanged.",
+           f"- [Packet notes]({rel_link(out, PACKET / 'README.md')}): build/install scope and baseline setup.",
+           f"- [Source review caveats]({rel_link(out, PACKET.parents[1] / 'research/pr-scenes-028-036/agent-a/README.md')}), [PR32–34 review]({rel_link(out, PACKET.parents[1] / 'research/pr-scenes-028-036/agent-b/FINAL-REVIEW.md')}), and [PR35–36 import audit]({rel_link(out, PACKET.parents[1] / 'research/pr-scenes-028-036/agent-c/BASELINE-IMPORT-001.json')}).", "",
+           f"The fixed process has an additional runtime-tool attribution limit. The peer replay concludes that the process-start timestamps support attribution to the recovered pre-edit modules as a strong inference, not a prelaunch snapshot. Completion-time tool hashes still identify later file bytes; raw UART, results and final-time hashes remain unchanged. See the [source-binding peer addendum]({rel_link(out, PEER / 'REVIEW.md')}), [independent fixed replay]({rel_link(out, PEER / 'fixed-replay-001.json')}), and [exact runtime-tool recovery]({rel_link(out, PACKET.parents[1] / 'research/pr-scenes-028-036/agent-c/smoke-runtime-recovery-001/README.md')}). The peer also identifies an analyzer integer-type hardening gap; its separate guard rejects ten synthetic mutations across every fixed cohort, while real MCU counters are integers and saved timings are unchanged.", "",
+           f"The ordinary trace independently passed all 72 raw/native cohorts. Its frozen launcher snapshotted 11 Python/metadata inputs and verified source bytes, mtimes and the clean firmware fingerprint after exit. See the [trace peer replay]({rel_link(out, PEER / 'trace-replay-001.json')}), [source-freeze replay]({rel_link(out, PEER / 'trace-source-freeze-replay-001.json')}), [wrapper receipt]({rel_link(out, wrapper_dir / 'receipt.json')}), and [peer review]({rel_link(out, PEER / 'REVIEW.md')}).", "",
            "Software frame equality validates the pixel buffer after rasterization only. The physical samples "
            "do not prove how the LCD glass emits or when the viewer sees a pixel. This campaign does not "
            "cover long endurance, thermal stability, touch interaction, or other panel variants.", "",
            "## Reproduction and provenance", "",
-           "Re-run the strict close analysis first, then call the report generator with those closed artifacts:", "",
+           "Re-run the strict close analysis first. From the parent `report-baseline001` directory, reproduce this report with the archived closed artifacts:", "",
            "```powershell",
            "python report.py report `",
            "  --fixed-capture ..\\fixed-072-001 `",
-           "  --fixed-analysis ..\\<closed-fixed-analysis>\\analysis.json `",
+           "  --fixed-analysis ..\\fixed-analysis001\\analysis.json `",
            "  --fixed-oracles ..\\fixed-oracles-001\\manifest.json `",
-           "  --trace-capture ..\\<closed-trace-capture> `",
-           "  --trace-analysis ..\\<closed-trace-analysis>\\analysis.json `",
-           "  --trace-oracles ..\\<trace-native-oracles>\\manifest.json `",
-           "  --output .",
+           "  --trace-capture ..\\trace-072-001 `",
+           "  --trace-analysis ..\\trace-analysis001\\analysis.json `",
+           "  --trace-oracles ..\\trace-oracles001\\manifest.json `",
+           "  --output report-002",
            "```", "",
            "The generator refuses partial captures and checks the closed analysis/raw UART hashes, 72×96 "
            "cohort counts, package identity, native manifest identity, and trace-oracle capture binding. "
-           "See the [fixed N1 atlas](atlas-fixed-n126/all-72-native.png) and [ordinary endpoint atlas](atlas-trace-endpoints/all-72-native.png). Per-PR native sheets:", "",
+           f"See the [fixed N1 atlas]({rel_link(out, fixed_atlas / 'all-72-native.png')}) and [ordinary endpoint atlas]({rel_link(out, trace_atlas / 'all-72-native.png')}). Per-PR native sheets:", "",
            "| PR | Fixed N1 | Ordinary endpoint |", "|---|---|---|"]
     for pr in PR_ORDER:
         pack = PR_PACKS[pr].lower()
-        md.append(f"| PR{pr} | [fixed](atlas-fixed-n126/pr-{pr:02d}-{pack}.png) | [trace](atlas-trace-endpoints/pr-{pr:02d}-{pack}.png) |")
+        md.append(f"| PR{pr} | [fixed]({rel_link(out, fixed_atlas / f'pr-{pr:02d}-{pack}.png')}) | [trace]({rel_link(out, trace_atlas / f'pr-{pr:02d}-{pack}.png')}) |")
     md += ["", "[Complete 72-row detail](preset-detail.csv), "
            "[PR summaries](pr-summary.csv), and [phase budgets](phase-budgets.csv) are machine-readable. "
-           "The standalone [report and atlas generator](report.py) refuses partial captures. Exact hashes for inputs, generator, and generated outputs are in `manifest.json`.", ""]
+           f"The standalone [report and atlas generator]({rel_link(out, HERE / 'report.py')}) refuses partial captures. Exact hashes for inputs, generator, and generated outputs are in `manifest.json`.", ""]
     report_path = out / "REPORT.md"
     report_path.write_text("\n".join(md), encoding="utf-8")
     validate_markdown_links(report_path)
@@ -561,7 +671,13 @@ def build_report(args: argparse.Namespace) -> list[Path]:
                    PACKET / "native-qualification-001.json",
                    PACKET.parents[1] / "research/pr-scenes-028-036/agent-c/smoke-runtime-recovery-001/recovery.json",
                    PACKET.parents[1] / "research/pr-scenes-028-036/rig-peer-review-001/REVIEW.md",
-                   PACKET.parents[1] / "research/pr-scenes-028-036/rig-peer-review-001/fixed-replay-001.json"]
+                   PACKET.parents[1] / "research/pr-scenes-028-036/rig-peer-review-001/peer_audit.py",
+                   PACKET.parents[1] / "research/pr-scenes-028-036/rig-peer-review-001/fixed-replay-001.json",
+                   PACKET.parents[1] / "research/pr-scenes-028-036/rig-peer-review-001/trace-replay-001.json",
+                   PACKET.parents[1] / "research/pr-scenes-028-036/rig-peer-review-001/trace-source-freeze-replay-001.json",
+                   PACKET.parents[1] / "research/pr-scenes-028-036/rig-peer-review-001/trace_source_freeze_audit.py",
+                   args.trace_capture.resolve().parent / "trace-072-001-tools/receipt.json",
+                   args.trace_capture.resolve().parent / "trace-072-001-tools/child-output.log"]
     outputs += [out / "manifest.json"]
     manifest = {
         "scope": "Physical timing/resource report + native software FX atlas; no LCD GRAM/optical qualification",
@@ -583,6 +699,26 @@ def build_report(args: argparse.Namespace) -> list[Path]:
                       "native_commands_sha256": trace_native.get("native_commands_sha256"),
                       "capture_results_sha256": trace_native.get("capture_results_sha256"),
                       "capture_uart_sha256": trace_native.get("capture_uart_sha256")},
+        },
+        "independent_peer_receipts": {
+            "fixed_replay": {"path": str(fixed_peer_path.resolve()), "sha256": sha(fixed_peer_path),
+                              "outcome": fixed_peer.get("outcome"), "cohorts": fixed_peer.get("cohorts"),
+                              "samples": fixed_peer.get("samples")},
+            "trace_replay": {"path": str(trace_peer_path.resolve()), "sha256": sha(trace_peer_path),
+                             "outcome": trace_peer.get("outcome"), "cohorts": trace_peer.get("cohorts"),
+                             "samples": trace_peer.get("samples"),
+                             "capture_results_sha256": trace_peer.get("capture_results_sha256"),
+                             "capture_uart_sha256": trace_peer.get("capture_uart_sha256"),
+                             "native_manifest_sha256": trace_peer.get("native_manifest", {}).get("sha256")},
+            "trace_source_freeze": {"path": str(freeze_peer_path.resolve()), "sha256": sha(freeze_peer_path),
+                                    "outcome": freeze_peer.get("outcome"),
+                                    "source_files": freeze_peer.get("source_files"),
+                                    "snapshot_file_set_matches": freeze_peer.get("snapshot_file_set_matches"),
+                                    "firmware_fingerprint_matches": freeze_peer.get("firmware_fingerprint_matches"),
+                                    "child_output_sha256": freeze_peer.get("child_output_sha256")},
+            "trace_wrapper_receipt": {"path": str((wrapper_dir / "receipt.json").resolve()),
+                                      "sha256": sha(wrapper_dir / "receipt.json"),
+                                      "outcome": wrapper_receipt.get("outcome")},
         },
         "generator": {"path": str(Path(__file__).resolve()), "sha256": sha(Path(__file__).resolve())},
         "outputs": [{"path": str(p.resolve()), "sha256": sha(p), "bytes": p.stat().st_size,
@@ -653,7 +789,9 @@ def build_fixed_report(args: argparse.Namespace) -> list[Path]:
             "arena_capacity_bytes": row["arena_capacity"],
             "min_owner_stack_hwm_bytes": row["min_owner_stack_hwm"],
             "min_worker_stack_hwm_bytes": row["min_worker_stack_hwm"],
-            "pass20": row["pass20"], "pass24": row["pass24"], "pass30": row["pass30"],
+            "samples_ge20_fps_interval_lte50ms": row["pass20"],
+            "samples_ge24_fps_interval_lte41_667ms": row["pass24"],
+            "samples_ge30_fps_interval_lte33_333ms": row["pass30"],
         })
         p = phases[pr]
         phase_row = {"donor_pr": pr, "pack": PR_PACKS[pr], "samples": len(p["present_us"])}

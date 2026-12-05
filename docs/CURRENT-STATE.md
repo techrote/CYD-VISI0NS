@@ -5,41 +5,19 @@ handovers and evidence directories describe their own source/image
 checkpoints. A repository merge or a new host build does not change the
 firmware on a physical board.
 
-## Current PR28/30–36 image — installed, fixed72 PASS
+## Current image and owner-requested pause — 2026-12-05
 
-Mission COM28/MAC `b8:bb:11:82:b2:24` runs clean source
-`7d9446cfb691287efe4ccadb7727d6bf0a9dd15c`, firmware-input tree
-`718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410`.
-The972032 B app SHA256 is
-`0e0c5e7d3d7263d8d329994496f3971fbfe13d6c3ccb7a8b5b1c5d111390fde4`;
-linked program/static RAM971673/42876 B; slot headroom600832 B.
-The [retained resident install](../experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/install-candidate-001/receipt.json)
-passes first-frame confirmation and selected/running `0x190000` VALID.
+Physical testing is closed for the computer reboot. COM28 is released. The mission CYD/MAC `b8:bb:11:82:b2:24` runs clean source `244194ff7912dbb7edfe845def887e81677a584f`, input tree `ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b`, app SHA256 `a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da`. The 986,112 B app is selected/running VALID at0x10000, with retained first-frame PASS. Linked program/static RAM985753/42876 B; slot headroom586752 B. CPU 240/LCD 40 MHz, native 320×240, noPSRAM, appO3/dependenciesO2. Native64/64 and target builds pass; all 209 inputs and all8 linked overrides are audited. [Exact integration](../experiments/voxel-worlds-003/evidence/pr-scenes-batch-integration001/README.md).
 
-The gated lane adds24 families/72 presets while preserving old indices,
-native320×240, CPU240/LCD40 MHz, no PSRAM, appO3/dependenciesO2,
-primary arena101376 B and two16-row DMA strips20480 B. Renderer arithmetic is
-unchanged. Three [exact-head reviews](../experiments/voxel-worlds-003/research/pr-scenes-028-036/README.md)
-found no required scene correction. Integrated64 distinct native checks pass
-after a test-only correction to legacy roster assertions; negative logs remain.
+The installed source 244 image passes **32 ABBA cohorts / 3,072 measured frames** across eight baseline-selected representatives. Equal N4 complete-interval P50 falls **47.87–65.30%**. All modes retain the same 504-step native final image/state endpoint. This is a same-image fixed-work comparison; the new all 72 ordinary playback is deferred.
 
-The closed [fixed72 analysis](../experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-analysis001/analysis.json)
-passes72 cohorts/6912 measured frames and all72 final native software image/state
-pairs (N1,30warmup+96samples,compute1/parallel1/prepare1/window16,batch0,HUDoff).
-Preset averages range10.812–21.740 FPS; overall worst interval93.121 ms.
-Sampled heap/largest block minima126176/86004 B; owner/worker remaining-stack
-minima4028/3084 B. Independent full raw/native/type replay passes.
+[Comparison evidence](../experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/PHYSICAL-RESULTS-001.md) includes raw UART and prelaunch/post-run source snapshots; smoke adds192 samples. All 34 final software/native pairs match.
 
-Ordinary cap30/batch0 playback across all72 presets is running under root
-frozen-launcher session49514 in `trace-072-001`. Do not open another COM28
-connection until wrapper and child close. Actual-final-step native references
-and strict analysis follow closure. Tool snapshot/guard: `trace-072-001-tools`.
-Fixed capture's original host scripts were recovered byte-exact after a live
-host-only revision; the [peer review/addendum](../experiments/voxel-worlds-003/research/pr-scenes-028-036/rig-peer-review-001/REVIEW.md)
-distinguishes loaded-source inference from finally-recorded path hashes.
-Raw data and old receipts remain intact. This is software timing/final-state
-evidence; LCD GRAM, optical cadence and owner visual acceptance are separate.
-Optional exact batching and finite async display remain unflashed experiments.
+The historical source 7d baseline is fully closed:144 cohorts/13824 samples/all 144 final pairs PASS. FixedN1 preset averages10.812–21.740 FPS; ordinary accumulator averages3.764–12.469 FPS, with12262 measured dropped steps. These are separate workloads, not equal-work A/B. [Canonical baseline/atlases](../experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/report-002/REPORT.md).
+
+Final liveness control leaves Aurora Fjords (`atlas-celestial` P0/palette2), batch1/prepare1/compute1/parallel1, window16, cap30, benchsteps1, HUDoff/damageoff, params(.5,.5), horizonauto, pausedfalse; its App step advances. This is a control observation, not a new FPS result. Runtime choices are volatile; power-on defaults remain Amber003 worker with batchoff. [Final status](../experiments/voxel-worlds-003/evidence/pr-scenes-batch-integration001/selected-runtime-001/results.json).
+
+The [reboot checkpoint](../experiments/voxel-worlds-003/evidence/reboot-checkpoint-2026-12-05-001/README.md) indexes all recent work and negatives. Resume only when the owner requests it, starting with non-reset source/tree/VALID identity; no BOOT/RESET is needed for resident application updates. Finite async display and Lumen Marsh remain unflashed. Optical cadence, broader controls/routes, physical touch and endurance remain separate.
 
 ## Previous allocation-probe image — repeated admission PASS
 

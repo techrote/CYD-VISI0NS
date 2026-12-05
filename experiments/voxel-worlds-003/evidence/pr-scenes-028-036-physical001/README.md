@@ -3,7 +3,12 @@
 Owner-requested review, fixes, application-only resident update and physical
 benchmarks of PRs 28, 30, 31, 32, 33, 34, 35 and 36. The stack adds 24 families
 and 72 presets. The clean image is installed with first-frame/VALID proof.
-The fixed-N1 phase is complete; ordinary accumulator playback is in progress.
+Both phases are complete: fixed N1 and ordinary accumulator playback pass
+144 cohorts / 13,824 measured frames / all 144 final software image/state pairs.
+The [canonical combined report](report-baseline001/report-002/REPORT.md) retains
+per-preset tails, simulation drop/clamp counters, phase budgets and both native
+atlases. This packet records the historical source-7d baseline; the installed
+exact batch candidate has its own [integration packet](../pr-scenes-batch-integration001/README.md).
 
 ## Completed fixed-work phase
 
@@ -34,12 +39,20 @@ binds all 209 firmware inputs, compiler and retained ELF/map archive.
 [Native qualification](native-qualification-001.json) records 64 distinct
 checks passing after a test-only legacy roster assertion correction.
 
-Ordinary cap-30 / batch-0 playback runs as `trace-072-001` through root's
-`run_frozen_capture.py`. Its source snapshot and bounded child cleanup
-prevent the earlier host revision ambiguity. Actual-step native oracles
-and combined conclusions follow closure. These are software timing/state
-measurements; panel readback, optical cadence and owner visual acceptance
-are separate evidence categories.
+Ordinary cap-30 / batch-0 playback is closed in
+[trace-072-001](trace-072-001/results.json), with strict/native
+[analysis](trace-analysis001/analysis.json), actual-endpoint
+[oracles](trace-oracles001/manifest.json) and a passing eleven-file
+[source freeze](trace-072-001-tools/receipt.json). Individual preset average FPS
+spans 3.764–12.469; the largest observed interval is 268.073 ms. Measured windows
+drop 12,262 simulation steps and clamp 344.8 seconds; warmup-inclusive counters
+are kept separately. All ordinary samples miss 20/24/30 FPS. These are useful
+misses: the original implementation reprojects after each supplied catch-up
+context, motivating the separate exact final-projection candidate. Fixed and
+ordinary workloads are not an equal-work optimisation comparison.
+
+These are software timing/state measurements; panel readback, optical cadence
+and owner visual acceptance remain separate evidence categories.
 
 ## Source and operating controls
 
@@ -55,7 +68,8 @@ dependencies O2, CPU 240 MHz, LCD 40 MHz, native 320×240, 16-row strips,
 resident dual-slot updater. No async display/admission probe is enabled.
 Only the nested `ota-app-only` package is eligible for installation.
 
-Source/native/target/package, retained COM28 identity/first-frame/VALID install
-and fixed-work phases pass. Ordinary playback/tails, resource checks and
-repeated transitions continue.
+Source/native/target/package, retained COM28 identity/first-frame/VALID install,
+fixed-work and ordinary playback phases pass. Raw/native/type replay and source
+freeze checks pass. Longer endurance, physical touch and optical cadence remain
+separate follow-up qualification.
 Any subsequent batch optimisation is a separately identified source/image.

@@ -1,0 +1,1751 @@
+{
+  "scope": "NATIVE HOST SOFTWARE ORACLES; no physical FPS/LCD/optical result",
+  "profile": "trace",
+  "package_source_commit": "7d9446cfb691287efe4ccadb7727d6bf0a9dd15c",
+  "package_source_tree_sha256": "718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410",
+  "firmware_inputs_dirty": false,
+  "package_image_sha256": "0e0c5e7d3d7263d8d329994496f3971fbfe13d6c3ccb7a8b5b1c5d111390fde4",
+  "native_executable": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\out\\pr-scenes-028-036-native001\\Release\\visions.exe",
+  "native_executable_sha256": "06862ae81f3873c1ebc16d4fcedb610551a0ae3e5476f8939a561d6ceb21b5e6",
+  "generator_sha256": "51892af8b211fe73a212c5c03b8c7ab8d0d0929456068cbf8d7b44daeebb62e8",
+  "native_commands_sha256": "0a63a979cd32007409e27bfd91d8081e5ea889c99f692a4e746bb776a80a59f4",
+  "helper_sha256": {
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/pr_rig.py": "fc5d9175e4f5653f4f7d610f7d1c36bba68cd7716cde356eb6a1e9bb52739ac4",
+    "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/campaign.py": "8d82c27405ff1868d0850603c10264cd60ddcdc4fc32a4db87f5fbd7dede3b55",
+    "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/generate.py": "ca947d481efe99ac65a8a69247360d98ca63091a824496bde2bc89115a170520",
+    "tools/source_tree_fingerprint.py": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f"
+  },
+  "native_dirty_note": "Native CMake may mark unrelated worktree files dirty; full commit/tree marker must match target.",
+  "records": [
+    {
+      "scene": "aether-cosmos",
+      "preset": 0,
+      "palette": 1,
+      "seed": 1095062595,
+      "steps": 497,
+      "arena_bytes": 98560,
+      "frame_hash": "d382b50fe9fb08d4",
+      "state_hash": "f4bac30e266cb990",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "aether-cosmos-p0-s1095062595-f497.png",
+      "rgb565le": "aether-cosmos-p0-s1095062595-f497.rgb565le",
+      "png_sha256": "fce7d678add5eca33fba8c1aca302b895a1adfe978132217c89a1f46b4357fbb",
+      "rgb565le_sha256": "19a8292794a3d62c8ca21cf97f8b780f640874d9ac757615edca609a8fa4b9d0"
+    },
+    {
+      "scene": "aether-cosmos",
+      "preset": 1,
+      "palette": 5,
+      "seed": 1095062595,
+      "steps": 497,
+      "arena_bytes": 98560,
+      "frame_hash": "fbd6c3293ec3b88f",
+      "state_hash": "e32de67b1b5da6b7",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "aether-cosmos-p1-s1095062595-f497.png",
+      "rgb565le": "aether-cosmos-p1-s1095062595-f497.rgb565le",
+      "png_sha256": "b28afde79aae0e4e260c96105cd02b9e4969fcb60b686989a7afda33b671a0b0",
+      "rgb565le_sha256": "1fbce77627ecf2911bd8b612f8496593d709bb154e25f5e96f52f4af23dc4d37"
+    },
+    {
+      "scene": "aether-cosmos",
+      "preset": 2,
+      "palette": 1,
+      "seed": 1095062595,
+      "steps": 497,
+      "arena_bytes": 98560,
+      "frame_hash": "a62498c0d6d89e6b",
+      "state_hash": "a897f926783f2b16",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "aether-cosmos-p2-s1095062595-f497.png",
+      "rgb565le": "aether-cosmos-p2-s1095062595-f497.rgb565le",
+      "png_sha256": "2587c694b0a25f13bcbd1d881c03e1ba986f1fee274916bd0c9786d2c26f0276",
+      "rgb565le_sha256": "d6b2c89ef4c47ff2a198d045d56191cc1998d58a503d6be6df9906304d0f458c"
+    },
+    {
+      "scene": "aether-ecology",
+      "preset": 0,
+      "palette": 7,
+      "seed": 1095062597,
+      "steps": 498,
+      "arena_bytes": 98560,
+      "frame_hash": "708900a7648eb63e",
+      "state_hash": "6fcf4d6d3b3ecbeb",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "aether-ecology-p0-s1095062597-f498.png",
+      "rgb565le": "aether-ecology-p0-s1095062597-f498.rgb565le",
+      "png_sha256": "5512184da6db1a1d2556e41b8ab1b2d1c6bcb84d1a6c5d82ba3e6d51cb215faf",
+      "rgb565le_sha256": "d222ffa2bd3742c524ffa2c6c5a385d6a787e5262b765c02dc976152ef5c1a87"
+    },
+    {
+      "scene": "aether-ecology",
+      "preset": 1,
+      "palette": 4,
+      "seed": 1095062597,
+      "steps": 497,
+      "arena_bytes": 98560,
+      "frame_hash": "ad1aebaa660a0570",
+      "state_hash": "e77cd955b5cb27e4",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "aether-ecology-p1-s1095062597-f497.png",
+      "rgb565le": "aether-ecology-p1-s1095062597-f497.rgb565le",
+      "png_sha256": "74561db9bc5752a4519d0e45b32781aa1325f1540c6bead5445130f3d0036305",
+      "rgb565le_sha256": "c24cf9cfc2b8d77acb9a2005e81f2a4f571d71837c7ade1e918133dec3a5f502"
+    },
+    {
+      "scene": "aether-ecology",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1095062597,
+      "steps": 497,
+      "arena_bytes": 98560,
+      "frame_hash": "3d5df12a860a7920",
+      "state_hash": "259f7ad557e6497e",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "aether-ecology-p2-s1095062597-f497.png",
+      "rgb565le": "aether-ecology-p2-s1095062597-f497.rgb565le",
+      "png_sha256": "2f784ae067a73559dcc62664e3d9ab863e611ed8cfd3608fcd85a51e9bc99a25",
+      "rgb565le_sha256": "f6b7690f8f837b111e16a7e3e539c78060a4f4697a58dc6c14cb3dafd1a97bcf"
+    },
+    {
+      "scene": "aether-storm",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1095062611,
+      "steps": 498,
+      "arena_bytes": 98560,
+      "frame_hash": "4ee0b4ddbd76916e",
+      "state_hash": "c51a0f9039a43909",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "aether-storm-p0-s1095062611-f498.png",
+      "rgb565le": "aether-storm-p0-s1095062611-f498.rgb565le",
+      "png_sha256": "7018bf67566d166cd349f482e71a57059f3576309588b1ed81cc006d236a9511",
+      "rgb565le_sha256": "84a9942788554b2099e3fbdfc10ac3a7390a7e30199ef3c41825b95c1d873efd"
+    },
+    {
+      "scene": "aether-storm",
+      "preset": 1,
+      "palette": 6,
+      "seed": 1095062611,
+      "steps": 497,
+      "arena_bytes": 98560,
+      "frame_hash": "9903ce18b87ab271",
+      "state_hash": "872efd4fc97967fb",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "aether-storm-p1-s1095062611-f497.png",
+      "rgb565le": "aether-storm-p1-s1095062611-f497.rgb565le",
+      "png_sha256": "903b1998fb3e61270389cc0ae2d7ebf5d21a80c4ac5a3b5271c0646caaf1d96a",
+      "rgb565le_sha256": "11ce704724729a4b335bbb77accce2847614f98781c401efcb610dbf19000f2c"
+    },
+    {
+      "scene": "aether-storm",
+      "preset": 2,
+      "palette": 1,
+      "seed": 1095062611,
+      "steps": 497,
+      "arena_bytes": 98560,
+      "frame_hash": "bdfbe0389a9e454d",
+      "state_hash": "f3b6e6d1e57b74c0",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "aether-storm-p2-s1095062611-f497.png",
+      "rgb565le": "aether-storm-p2-s1095062611-f497.rgb565le",
+      "png_sha256": "b994ea32df4deedacbbad917b68d1018f23510d3bba7952022fdb03c98c90514",
+      "rgb565le_sha256": "1ec37d734ed1d7c45503570c6e2ebc348a9911feb928500e141eebb99869b480"
+    },
+    {
+      "scene": "atlas-biomes",
+      "preset": 0,
+      "palette": 3,
+      "seed": 1096043586,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "2fb1b7ba7b755371",
+      "state_hash": "38c2718a2a922983",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "atlas-biomes-p0-s1096043586-f498.png",
+      "rgb565le": "atlas-biomes-p0-s1096043586-f498.rgb565le",
+      "png_sha256": "c39569f86a46ff8513b1285a469edc63c82a1e6ea60205a40bb38ff24a032328",
+      "rgb565le_sha256": "2a8c29844e3b93b0000d20f16d30eaa6a63abac67a8af233d154997264226741"
+    },
+    {
+      "scene": "atlas-biomes",
+      "preset": 1,
+      "palette": 7,
+      "seed": 1096043586,
+      "steps": 497,
+      "arena_bytes": 101376,
+      "frame_hash": "9caafab2b3d8633e",
+      "state_hash": "07b73d724cb2d2f3",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "atlas-biomes-p1-s1096043586-f497.png",
+      "rgb565le": "atlas-biomes-p1-s1096043586-f497.rgb565le",
+      "png_sha256": "b2064bca884bbfd9d0502e6dfe5505900b05aab77a8d759a8046baa89668f352",
+      "rgb565le_sha256": "9582a9a1d23ea8fe55f007d0ce9d7316ef768ea25db67c37464b07780b88e8bc"
+    },
+    {
+      "scene": "atlas-biomes",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1096043586,
+      "steps": 497,
+      "arena_bytes": 101376,
+      "frame_hash": "45676dc81b6ff9e7",
+      "state_hash": "c4f0b7f8dbdef3fd",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "atlas-biomes-p2-s1096043586-f497.png",
+      "rgb565le": "atlas-biomes-p2-s1096043586-f497.rgb565le",
+      "png_sha256": "0f8e960b75176f2d669a92ddfeb5d178478f76a25fe6f27f118005c3cebbc1b6",
+      "rgb565le_sha256": "aa5558451604d5b67391b63c2c1007c08d5d7b9b7eb0213dbb821279015caa22"
+    },
+    {
+      "scene": "atlas-celestial",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1096043587,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "3bd30898dd289899",
+      "state_hash": "9744f880b3901905",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "atlas-celestial-p0-s1096043587-f498.png",
+      "rgb565le": "atlas-celestial-p0-s1096043587-f498.rgb565le",
+      "png_sha256": "ab0c050ab18d9ca4354f99988b8aa7daf1a808d814219c8fd7458177222735d7",
+      "rgb565le_sha256": "9bf047163d2677dfb4be67d37ba48c554cef3b85c3121d3a79e6f3f7ea892ed5"
+    },
+    {
+      "scene": "atlas-celestial",
+      "preset": 1,
+      "palette": 1,
+      "seed": 1096043587,
+      "steps": 497,
+      "arena_bytes": 101376,
+      "frame_hash": "739e235fb7127654",
+      "state_hash": "1710a290c790e16b",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "atlas-celestial-p1-s1096043587-f497.png",
+      "rgb565le": "atlas-celestial-p1-s1096043587-f497.rgb565le",
+      "png_sha256": "bf345def6597cf40aa66e132448106f8cccde41da5496b3bf1914bfbe7acc2cc",
+      "rgb565le_sha256": "e9631ad878e9a4ef1cb6a1c48af29b995c9ffeca9d9a3d8d46532d43a098454a"
+    },
+    {
+      "scene": "atlas-celestial",
+      "preset": 2,
+      "palette": 3,
+      "seed": 1096043587,
+      "steps": 497,
+      "arena_bytes": 101376,
+      "frame_hash": "f849d0e7200384a2",
+      "state_hash": "caf8fa003580ce1b",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "atlas-celestial-p2-s1096043587-f497.png",
+      "rgb565le": "atlas-celestial-p2-s1096043587-f497.rgb565le",
+      "png_sha256": "ac733fcad2ec8599f5bd2136d00bf65019be9fc6db1fb35d1d29be6f2f6d808e",
+      "rgb565le_sha256": "25ecef2ff33bb1d15654bf1b84d950fd4fbf97a6796b9fe227d956fe9c728fd3"
+    },
+    {
+      "scene": "atlas-voyager",
+      "preset": 0,
+      "palette": 7,
+      "seed": 1096043606,
+      "steps": 497,
+      "arena_bytes": 101376,
+      "frame_hash": "1cafa8dbc23128c7",
+      "state_hash": "8b680c9b5ee2bde9",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "atlas-voyager-p0-s1096043606-f497.png",
+      "rgb565le": "atlas-voyager-p0-s1096043606-f497.rgb565le",
+      "png_sha256": "d4f3f467a2a11990b12d7b7cbb71cebd7f55e918452a8fa2792775b26309c380",
+      "rgb565le_sha256": "89d39a5db9fbe9e1df4df47cb5154e56e909249098d63564a888e8713f9635e8"
+    },
+    {
+      "scene": "atlas-voyager",
+      "preset": 1,
+      "palette": 4,
+      "seed": 1096043606,
+      "steps": 497,
+      "arena_bytes": 101376,
+      "frame_hash": "b90a8caf7cab2aad",
+      "state_hash": "95f72ea5b220f746",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "atlas-voyager-p1-s1096043606-f497.png",
+      "rgb565le": "atlas-voyager-p1-s1096043606-f497.rgb565le",
+      "png_sha256": "47c89862b10bd57926c31954a6d630da794b6af11f120d37c77395fd568950ec",
+      "rgb565le_sha256": "85ea4620d64f411cc4dc2dd47648eb6c7dfa41732caca5df85b43a0b24ec9891"
+    },
+    {
+      "scene": "atlas-voyager",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1096043606,
+      "steps": 497,
+      "arena_bytes": 101376,
+      "frame_hash": "0d7c7151cc2df7a8",
+      "state_hash": "18e3990ecccaedd3",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "atlas-voyager-p2-s1096043606-f497.png",
+      "rgb565le": "atlas-voyager-p2-s1096043606-f497.rgb565le",
+      "png_sha256": "236bfae2b2269324773e8596b5675e75a005a369e90742d811d1fc32d10f9a7d",
+      "rgb565le_sha256": "a95e561c08929a68e10ad9b13e3a1e2b5364be0d5cf70766a08f09eee4ff6ed9"
+    },
+    {
+      "scene": "hydro-mirror",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1213809741,
+      "steps": 498,
+      "arena_bytes": 93184,
+      "frame_hash": "71bb9e19b780737e",
+      "state_hash": "bcb5ba27e9495f3e",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "hydro-mirror-p0-s1213809741-f498.png",
+      "rgb565le": "hydro-mirror-p0-s1213809741-f498.rgb565le",
+      "png_sha256": "f4d332242448d977abf4b269e9c3d6c231e0fb140e23a247fd716cd3712c27fc",
+      "rgb565le_sha256": "fe7afb7992cfaf13a0c9783c3a1dbb5e97f45831b43f1aba36f17b764f24bec0"
+    },
+    {
+      "scene": "hydro-mirror",
+      "preset": 1,
+      "palette": 1,
+      "seed": 1213809741,
+      "steps": 498,
+      "arena_bytes": 93184,
+      "frame_hash": "eb0983d7fa65211c",
+      "state_hash": "ad47c2633917bc78",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "hydro-mirror-p1-s1213809741-f498.png",
+      "rgb565le": "hydro-mirror-p1-s1213809741-f498.rgb565le",
+      "png_sha256": "b48a74b8b9d76bcd08aaa615e9d0a2bea790dc9ed88b4cf5ac875785e03f66aa",
+      "rgb565le_sha256": "9a4836787d5981ab5e7636809386991abc74a34088bdf20cafad378035912db4"
+    },
+    {
+      "scene": "hydro-mirror",
+      "preset": 2,
+      "palette": 6,
+      "seed": 1213809741,
+      "steps": 498,
+      "arena_bytes": 93184,
+      "frame_hash": "7931fc6648b5ea6a",
+      "state_hash": "2ba9efe404cd9cfe",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "hydro-mirror-p2-s1213809741-f498.png",
+      "rgb565le": "hydro-mirror-p2-s1213809741-f498.rgb565le",
+      "png_sha256": "413b70fd5f627b7eb1c206d57934f63730dc6e31c5a231d4ffaa15a7937d5b5d",
+      "rgb565le_sha256": "a2ff453a3af7688f5f2022f4f568e22843788b7f81053cc7fe9dee15c0b2ae9f"
+    },
+    {
+      "scene": "hydro-rivers",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1213809746,
+      "steps": 498,
+      "arena_bytes": 93184,
+      "frame_hash": "90082957f4aa45f0",
+      "state_hash": "b7f8287dee6e336d",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "hydro-rivers-p0-s1213809746-f498.png",
+      "rgb565le": "hydro-rivers-p0-s1213809746-f498.rgb565le",
+      "png_sha256": "7a68c830f7aefa047902d96d42bbcf6e805f37c5d7e3c1ade1173beefc9be03f",
+      "rgb565le_sha256": "d0589d6ccf5233f47e5b9316498f6e4fca77b6a5185f8efbc657343dba6519ef"
+    },
+    {
+      "scene": "hydro-rivers",
+      "preset": 1,
+      "palette": 1,
+      "seed": 1213809746,
+      "steps": 498,
+      "arena_bytes": 93184,
+      "frame_hash": "416efd764f6af183",
+      "state_hash": "8344307f49225412",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "hydro-rivers-p1-s1213809746-f498.png",
+      "rgb565le": "hydro-rivers-p1-s1213809746-f498.rgb565le",
+      "png_sha256": "ea098b32833a9fb35a11fd1a4e12cbcee188c7c33790f6007bad61f437e2b0bf",
+      "rgb565le_sha256": "1bbc12abb9187622814a29b74aa36bbe38203375125ea4c26a8590216b7c8bd6"
+    },
+    {
+      "scene": "hydro-rivers",
+      "preset": 2,
+      "palette": 4,
+      "seed": 1213809746,
+      "steps": 498,
+      "arena_bytes": 93184,
+      "frame_hash": "ce492420fb933de5",
+      "state_hash": "ae63e6ad5b7ccfd7",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "hydro-rivers-p2-s1213809746-f498.png",
+      "rgb565le": "hydro-rivers-p2-s1213809746-f498.rgb565le",
+      "png_sha256": "9791bf36684c2ceb37a5fadd9434687d541d28ec309bc7c8019b9b618c0129f6",
+      "rgb565le_sha256": "f5cb44541788ae3795ecd3c91269d4665cf0b04982ec56d85cd4766134184b5b"
+    },
+    {
+      "scene": "hydro-shoals",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1213809747,
+      "steps": 498,
+      "arena_bytes": 93184,
+      "frame_hash": "42e5f3300ca43c1f",
+      "state_hash": "dc6def205d799f3b",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "hydro-shoals-p0-s1213809747-f498.png",
+      "rgb565le": "hydro-shoals-p0-s1213809747-f498.rgb565le",
+      "png_sha256": "f682bf857d93a8756e5e7c3f84a502ccf271a6a9c0d274069a302901ef00a2a7",
+      "rgb565le_sha256": "528dce4b4f37482482269b730961c2681dd97b7a809be63fbc47411f3767bd71"
+    },
+    {
+      "scene": "hydro-shoals",
+      "preset": 1,
+      "palette": 7,
+      "seed": 1213809747,
+      "steps": 498,
+      "arena_bytes": 93184,
+      "frame_hash": "95e95d82873b34e1",
+      "state_hash": "7443a87a88017788",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "hydro-shoals-p1-s1213809747-f498.png",
+      "rgb565le": "hydro-shoals-p1-s1213809747-f498.rgb565le",
+      "png_sha256": "7e89b257891c2dda73e72062b845ab06d49ae069055462017aedcdaac28a984d",
+      "rgb565le_sha256": "af463ce7792bf2d4303649126d4bf8d548ad4526fff396e44bc0175342b0c7b3"
+    },
+    {
+      "scene": "hydro-shoals",
+      "preset": 2,
+      "palette": 5,
+      "seed": 1213809747,
+      "steps": 498,
+      "arena_bytes": 93184,
+      "frame_hash": "1c46671daf637810",
+      "state_hash": "5e41397d6d8cc564",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "hydro-shoals-p2-s1213809747-f498.png",
+      "rgb565le": "hydro-shoals-p2-s1213809747-f498.rgb565le",
+      "png_sha256": "a83130f5a843d3ce2b787e0fa9d0727946fff276d937693a373d15005681845e",
+      "rgb565le_sha256": "57a1a102291d81992f5ad30a137970a25e78bb91cd982250690f9adba1d4bcc6"
+    },
+    {
+      "scene": "kinetic-cosmos",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1263095363,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "b1cae607af45ae90",
+      "state_hash": "01f77c3a153afec6",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "kinetic-cosmos-p0-s1263095363-f498.png",
+      "rgb565le": "kinetic-cosmos-p0-s1263095363-f498.rgb565le",
+      "png_sha256": "0d88aee76fb45435497d88b17460100d6a4f946c2ca0a4500190a37e813326c0",
+      "rgb565le_sha256": "cadb82ae08d733d3358305feb550f7de3cab60183bf13fafab4206bd085ee5cc"
+    },
+    {
+      "scene": "kinetic-cosmos",
+      "preset": 1,
+      "palette": 3,
+      "seed": 1263095363,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "74a24e010d58366b",
+      "state_hash": "7f79d485b39c9c00",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "kinetic-cosmos-p1-s1263095363-f498.png",
+      "rgb565le": "kinetic-cosmos-p1-s1263095363-f498.rgb565le",
+      "png_sha256": "e312174019465af17827fdaa27cc81872a0a3ead826bfba54b96dce8e140296d",
+      "rgb565le_sha256": "35dc18679ea064ccefb2596a925ddcec8cdb0ef2a9ff83cbdeeadec96496f784"
+    },
+    {
+      "scene": "kinetic-cosmos",
+      "preset": 2,
+      "palette": 5,
+      "seed": 1263095363,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "bed22aba22296f3b",
+      "state_hash": "67c3b702675cfcbf",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "kinetic-cosmos-p2-s1263095363-f498.png",
+      "rgb565le": "kinetic-cosmos-p2-s1263095363-f498.rgb565le",
+      "png_sha256": "a76e5904b4672b39a86a0c8100e4019e96c0c17724c2fbd960e71d163662aa47",
+      "rgb565le_sha256": "5227662a25bb5e467a6adcba56b3793d7487c31d4316f0affd209c14a7564328"
+    },
+    {
+      "scene": "kinetic-life",
+      "preset": 0,
+      "palette": 3,
+      "seed": 1263095372,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "3fd7af1624da6ddc",
+      "state_hash": "021c1e5b056eb864",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "kinetic-life-p0-s1263095372-f498.png",
+      "rgb565le": "kinetic-life-p0-s1263095372-f498.rgb565le",
+      "png_sha256": "bb000228229e3eb67106d2d467793cd54fb63510d597fdaf46312249101d71aa",
+      "rgb565le_sha256": "9f5246bdd64c8a09ff91876b28994b9f953c12598201b3835fabb919200b2627"
+    },
+    {
+      "scene": "kinetic-life",
+      "preset": 1,
+      "palette": 7,
+      "seed": 1263095372,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "6d5230b58dd0b542",
+      "state_hash": "a99963334fe60948",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "kinetic-life-p1-s1263095372-f498.png",
+      "rgb565le": "kinetic-life-p1-s1263095372-f498.rgb565le",
+      "png_sha256": "a95cadc7cd66223634ba0d4a14bf5271e080dcf94c6a4a992fca54a314327259",
+      "rgb565le_sha256": "f7a57d7458826a832de10ba1fa261d5872004f58c3e5d07ebdeab1fb27946755"
+    },
+    {
+      "scene": "kinetic-life",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1263095372,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "7f4bc1f441b5eeb3",
+      "state_hash": "ddd448bb13b0316c",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "kinetic-life-p2-s1263095372-f498.png",
+      "rgb565le": "kinetic-life-p2-s1263095372-f498.rgb565le",
+      "png_sha256": "23176bff4f7ddc688a63eb4697d29eb06e50aa74678315107ddd19e0b2c8a3d0",
+      "rgb565le_sha256": "fbd82cea071df0ce4a41b6a14582a5039b3097ab7098aa70a0b0f6b41074ef1a"
+    },
+    {
+      "scene": "kinetic-machina",
+      "preset": 0,
+      "palette": 4,
+      "seed": 1263095373,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "faa436658cbb6f8b",
+      "state_hash": "3746ceb591939d5a",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "kinetic-machina-p0-s1263095373-f498.png",
+      "rgb565le": "kinetic-machina-p0-s1263095373-f498.rgb565le",
+      "png_sha256": "f29f072848b2cd78939e9de34402816efa825b5d6f26315543d5ef5311f9852b",
+      "rgb565le_sha256": "91d50ee38141e3163959fd81f7f460fa825c1f3a9c97650adeebb74ff9038e48"
+    },
+    {
+      "scene": "kinetic-machina",
+      "preset": 1,
+      "palette": 3,
+      "seed": 1263095373,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "8d9d1949974feac9",
+      "state_hash": "dd7a9e9ea5412066",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "kinetic-machina-p1-s1263095373-f498.png",
+      "rgb565le": "kinetic-machina-p1-s1263095373-f498.rgb565le",
+      "png_sha256": "6df9fd1f89d1f4e6e5ba48122bd3ed8dc561f494767149cfdcdc3978c86a473d",
+      "rgb565le_sha256": "efdf2b9ca6a5fd9fe1de922f283f1ecc9b76cc4b49f5bb63450e218fd7fbfb4d"
+    },
+    {
+      "scene": "kinetic-machina",
+      "preset": 2,
+      "palette": 1,
+      "seed": 1263095373,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "0349b86ca2e0d226",
+      "state_hash": "fb276f440ae41242",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "kinetic-machina-p2-s1263095373-f498.png",
+      "rgb565le": "kinetic-machina-p2-s1263095373-f498.rgb565le",
+      "png_sha256": "8bca6f617fed9459a5188abd76e77a6a3e0194c3d158eddfbdcace54472e12a1",
+      "rgb565le_sha256": "56fd80f85eb4153f89c8733eced59d7dfca6ac98e7d6f0ca554e49a2bba127ee"
+    },
+    {
+      "scene": "nimbus-climes",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1313426755,
+      "steps": 498,
+      "arena_bytes": 100864,
+      "frame_hash": "18ada3b78e519cd9",
+      "state_hash": "6270690819d5fab2",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "nimbus-climes-p0-s1313426755-f498.png",
+      "rgb565le": "nimbus-climes-p0-s1313426755-f498.rgb565le",
+      "png_sha256": "49f33f7eda58499cff98be6a936d88c72f0ea0b2a1de0fea3273db0f0c788a0c",
+      "rgb565le_sha256": "d71e0879b82378682cf2f16c63a97c3057415626b69e6cb74442a8f880a946bd"
+    },
+    {
+      "scene": "nimbus-climes",
+      "preset": 1,
+      "palette": 5,
+      "seed": 1313426755,
+      "steps": 498,
+      "arena_bytes": 100864,
+      "frame_hash": "3e9acc3e8aa0e8c1",
+      "state_hash": "0728b32c83ddca22",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "nimbus-climes-p1-s1313426755-f498.png",
+      "rgb565le": "nimbus-climes-p1-s1313426755-f498.rgb565le",
+      "png_sha256": "761a29fa0fb679d0fa438604f245df4ae9ee17a7a3dfef963ddab46de029bb11",
+      "rgb565le_sha256": "2e27bf03204bc08b38477b85dac870cdc410a97a1d55614f13328e6f1f6067bf"
+    },
+    {
+      "scene": "nimbus-climes",
+      "preset": 2,
+      "palette": 7,
+      "seed": 1313426755,
+      "steps": 498,
+      "arena_bytes": 100864,
+      "frame_hash": "520563363b8e7d67",
+      "state_hash": "447655aae9fdf118",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "nimbus-climes-p2-s1313426755-f498.png",
+      "rgb565le": "nimbus-climes-p2-s1313426755-f498.rgb565le",
+      "png_sha256": "00ceee38f1d1b11c4919fc11550977a021b149325619b8a293709b253ce5a8b8",
+      "rgb565le_sha256": "367c8f11badd18fd8737c0aa009f1688326bc37b0616206d1ad0c292da395f8c"
+    },
+    {
+      "scene": "nimbus-expeditions",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1313426757,
+      "steps": 498,
+      "arena_bytes": 100864,
+      "frame_hash": "52267248aec5b777",
+      "state_hash": "fde392b32b175ddc",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "nimbus-expeditions-p0-s1313426757-f498.png",
+      "rgb565le": "nimbus-expeditions-p0-s1313426757-f498.rgb565le",
+      "png_sha256": "e6dc371cc0487299bfc8fa0fea730f4be52383ad551302f080a8b3055bcd0cc2",
+      "rgb565le_sha256": "f6003c686d3587e0895f607f7fa97d7220c911056f8fbb3b21e25a360d43fa05"
+    },
+    {
+      "scene": "nimbus-expeditions",
+      "preset": 1,
+      "palette": 5,
+      "seed": 1313426757,
+      "steps": 498,
+      "arena_bytes": 100864,
+      "frame_hash": "b105b586edc27536",
+      "state_hash": "e73ec8980c039434",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "nimbus-expeditions-p1-s1313426757-f498.png",
+      "rgb565le": "nimbus-expeditions-p1-s1313426757-f498.rgb565le",
+      "png_sha256": "d74eb288e9c83fc108e268033ec5b4aa50c8a5f17f0b0c2907bd1c4172e411e8",
+      "rgb565le_sha256": "ac10abded160356052d243656b7d0e223b99bd7e34872632e45ec8d48976b879"
+    },
+    {
+      "scene": "nimbus-expeditions",
+      "preset": 2,
+      "palette": 1,
+      "seed": 1313426757,
+      "steps": 498,
+      "arena_bytes": 100864,
+      "frame_hash": "4904ab91b61d1fd2",
+      "state_hash": "97ce9e7480fae0a4",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "nimbus-expeditions-p2-s1313426757-f498.png",
+      "rgb565le": "nimbus-expeditions-p2-s1313426757-f498.rgb565le",
+      "png_sha256": "21d2bf4862ae79333e79a37ad955ba2f92d67938b15497f5009577ba396ea849",
+      "rgb565le_sha256": "57b39386af9ddebde6210729d4a9ba01997d70e25fe977845c2ac5be4441df10"
+    },
+    {
+      "scene": "nimbus-skies",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1313426771,
+      "steps": 498,
+      "arena_bytes": 100864,
+      "frame_hash": "c9417e1f0586b4e6",
+      "state_hash": "10aa3652198a731c",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "nimbus-skies-p0-s1313426771-f498.png",
+      "rgb565le": "nimbus-skies-p0-s1313426771-f498.rgb565le",
+      "png_sha256": "650c9ecf26a1b48d88c0fc4fc817345a52fbf96c7818cd6213db35f76486a50d",
+      "rgb565le_sha256": "ff80bcb0f1b30b2a6a1f6d2b6c63b50a741a82fad5c1d4fe1d7f9ac570661553"
+    },
+    {
+      "scene": "nimbus-skies",
+      "preset": 1,
+      "palette": 1,
+      "seed": 1313426771,
+      "steps": 498,
+      "arena_bytes": 100864,
+      "frame_hash": "7661eb755ef59562",
+      "state_hash": "fe471223fb45566a",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "nimbus-skies-p1-s1313426771-f498.png",
+      "rgb565le": "nimbus-skies-p1-s1313426771-f498.rgb565le",
+      "png_sha256": "8c45078a51fab2389cf9822e32c90becc945dad90b10786742efc202a162638f",
+      "rgb565le_sha256": "57b211e6cd1b60cb5ca8ba2169cb264240f2d7e17161c58174756113f0c454f9"
+    },
+    {
+      "scene": "nimbus-skies",
+      "preset": 2,
+      "palette": 6,
+      "seed": 1313426771,
+      "steps": 498,
+      "arena_bytes": 100864,
+      "frame_hash": "d14dad5e33949282",
+      "state_hash": "b58703e59d0bbd26",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "nimbus-skies-p2-s1313426771-f498.png",
+      "rgb565le": "nimbus-skies-p2-s1313426771-f498.rgb565le",
+      "png_sha256": "eb15a41005a68fbfb536b59d478123c3e750dd1a5ba2553315872c92e13542c6",
+      "rgb565le_sha256": "33b116fb448f2ed078186cd34ec6a7932595d8d22ed74689e0476b01143c3ba9"
+    },
+    {
+      "scene": "radiance-expeditions",
+      "preset": 0,
+      "palette": 7,
+      "seed": 1380009029,
+      "steps": 498,
+      "arena_bytes": 99328,
+      "frame_hash": "b51f268f8787f5d5",
+      "state_hash": "99d0208a6e66ad4e",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "radiance-expeditions-p0-s1380009029-f498.png",
+      "rgb565le": "radiance-expeditions-p0-s1380009029-f498.rgb565le",
+      "png_sha256": "e43bc4887a6e6931075d86c8d00ecec4c4bd5e8de7ac2ff4d75fdcc06eb4086c",
+      "rgb565le_sha256": "ecda34f3b3939e5dd94102844e74d842b953ccd4d518823fe7c03c8c257cca54"
+    },
+    {
+      "scene": "radiance-expeditions",
+      "preset": 1,
+      "palette": 5,
+      "seed": 1380009029,
+      "steps": 498,
+      "arena_bytes": 99328,
+      "frame_hash": "c5b4e5dbd30b5450",
+      "state_hash": "8eef2a26dc25a14f",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "radiance-expeditions-p1-s1380009029-f498.png",
+      "rgb565le": "radiance-expeditions-p1-s1380009029-f498.rgb565le",
+      "png_sha256": "4c0c52b8c7339886aab3720dc6604563135ce9b66bb890980785c130a71d65d4",
+      "rgb565le_sha256": "f82bb0a89e4792e962e3eb81ec40980dffc1f862aaf708a8c8fcf213c492d564"
+    },
+    {
+      "scene": "radiance-expeditions",
+      "preset": 2,
+      "palette": 1,
+      "seed": 1380009029,
+      "steps": 498,
+      "arena_bytes": 99328,
+      "frame_hash": "b4f6e6f91683ab00",
+      "state_hash": "4f6398305b6be68f",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "radiance-expeditions-p2-s1380009029-f498.png",
+      "rgb565le": "radiance-expeditions-p2-s1380009029-f498.rgb565le",
+      "png_sha256": "f5b1a1e72799bb7ce8671007d4ef9f5b7701115c24caeee515c74855f95adf0b",
+      "rgb565le_sha256": "d1b52c556df7f9b62ce170abb937a836d2030999ea9b0c9c1ad5bac4d07a9403"
+    },
+    {
+      "scene": "radiance-nebula",
+      "preset": 0,
+      "palette": 1,
+      "seed": 1380009038,
+      "steps": 498,
+      "arena_bytes": 99328,
+      "frame_hash": "42ee5ad1c3ade3ad",
+      "state_hash": "87fbf8ba8028ea2c",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "radiance-nebula-p0-s1380009038-f498.png",
+      "rgb565le": "radiance-nebula-p0-s1380009038-f498.rgb565le",
+      "png_sha256": "d12abd30f669c547ac645d840b71e0deb555f0b01616804b8fc6446b5b49c292",
+      "rgb565le_sha256": "874ce52c32c5985f52fa220237b70292b8bbaf71a9a7d5a922f5548e5eaec9ef"
+    },
+    {
+      "scene": "radiance-nebula",
+      "preset": 1,
+      "palette": 5,
+      "seed": 1380009038,
+      "steps": 498,
+      "arena_bytes": 99328,
+      "frame_hash": "fb4f0b97b9615941",
+      "state_hash": "cd676fd3837d4559",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "radiance-nebula-p1-s1380009038-f498.png",
+      "rgb565le": "radiance-nebula-p1-s1380009038-f498.rgb565le",
+      "png_sha256": "a87ccb26856a180a80f2018572e83d3fa4d370988d014ed787b787327c010550",
+      "rgb565le_sha256": "03e7bd1009d414fa33181c394a2021d5c6c417ef1191d3fb329665dfc799499e"
+    },
+    {
+      "scene": "radiance-nebula",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1380009038,
+      "steps": 498,
+      "arena_bytes": 99328,
+      "frame_hash": "5e25e151746036cd",
+      "state_hash": "6d262488b3d7907f",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "radiance-nebula-p2-s1380009038-f498.png",
+      "rgb565le": "radiance-nebula-p2-s1380009038-f498.rgb565le",
+      "png_sha256": "a9379509df0baed9dd5d8091af2ad740f58836713e7218b372f6684288467cfe",
+      "rgb565le_sha256": "3eda703f6f22f6bc41c267eb5847d673b652e5a939ad29431ba541a60bf867ba"
+    },
+    {
+      "scene": "radiance-polar",
+      "preset": 0,
+      "palette": 7,
+      "seed": 1380009040,
+      "steps": 498,
+      "arena_bytes": 99328,
+      "frame_hash": "1c852e03cab40aae",
+      "state_hash": "0d1437c6e5b41604",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "radiance-polar-p0-s1380009040-f498.png",
+      "rgb565le": "radiance-polar-p0-s1380009040-f498.rgb565le",
+      "png_sha256": "6bd490f6bc50508aa32093b0896ec8ebb45a929df1c99cebcc16145735af0810",
+      "rgb565le_sha256": "c11945a79ea400f129df9b5f71d97d0b8c9af8b2543cffe01f90d673d6d98599"
+    },
+    {
+      "scene": "radiance-polar",
+      "preset": 1,
+      "palette": 3,
+      "seed": 1380009040,
+      "steps": 498,
+      "arena_bytes": 99328,
+      "frame_hash": "b5a2b81e4ba287b0",
+      "state_hash": "092bb76944f2d10e",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "radiance-polar-p1-s1380009040-f498.png",
+      "rgb565le": "radiance-polar-p1-s1380009040-f498.rgb565le",
+      "png_sha256": "f4dd7c2b5aa1950119adb356a7171f3f5d78d0811cf49be09c0d869a2ff31a4d",
+      "rgb565le_sha256": "691e3a5b9cc02becf2df131729e297cd17665839454f1a7de199299b6d7cb878"
+    },
+    {
+      "scene": "radiance-polar",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1380009040,
+      "steps": 498,
+      "arena_bytes": 99328,
+      "frame_hash": "a41128e89cc196b2",
+      "state_hash": "9e4b9cb253dfa5eb",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "radiance-polar-p2-s1380009040-f498.png",
+      "rgb565le": "radiance-polar-p2-s1380009040-f498.rgb565le",
+      "png_sha256": "57687cba4e6ef5209cecd7065956393e0bc9f802418d971a58f5307e04693818",
+      "rgb565le_sha256": "43e3b4386d1c61d2aafab0db94ee892ab960f13e818a198bdafacdd08920cbcf"
+    },
+    {
+      "scene": "strata-depths",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1398035012,
+      "steps": 497,
+      "arena_bytes": 101376,
+      "frame_hash": "1cc767fb5bca038f",
+      "state_hash": "ddbe85b4ca7d89a7",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "strata-depths-p0-s1398035012-f497.png",
+      "rgb565le": "strata-depths-p0-s1398035012-f497.rgb565le",
+      "png_sha256": "b3a71d4bbcb703ef3df9a614288e19a87d51d5de3130fc08bf55419c5cd979bb",
+      "rgb565le_sha256": "da3f9c48a6c0cb98d14c219b494489201952b960bee3ea916da23b2ffdcd085a"
+    },
+    {
+      "scene": "strata-depths",
+      "preset": 1,
+      "palette": 1,
+      "seed": 1398035012,
+      "steps": 497,
+      "arena_bytes": 101376,
+      "frame_hash": "6d8291c59193282f",
+      "state_hash": "e6f714eb7b463ddf",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "strata-depths-p1-s1398035012-f497.png",
+      "rgb565le": "strata-depths-p1-s1398035012-f497.rgb565le",
+      "png_sha256": "fe6a7e839f7044dcdc75974fed666c4e71edce260d0aa08bd4b258aadbb5d64d",
+      "rgb565le_sha256": "2b0df19080b1a44535d0fabf749a0b73cde1c49dd152ac6ae7eec3019876163a"
+    },
+    {
+      "scene": "strata-depths",
+      "preset": 2,
+      "palette": 7,
+      "seed": 1398035012,
+      "steps": 497,
+      "arena_bytes": 101376,
+      "frame_hash": "f49c0610448061d8",
+      "state_hash": "5e9d369cfa2bd369",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "strata-depths-p2-s1398035012-f497.png",
+      "rgb565le": "strata-depths-p2-s1398035012-f497.rgb565le",
+      "png_sha256": "f5d5edf3ec66452a196add6585fdf5233e6e03dea072f543020c3cb910c504ee",
+      "rgb565le_sha256": "851faca7f295dbf9c53ed696de2bb08e39d438ff243692b5110ddcab67b1282f"
+    },
+    {
+      "scene": "strata-frontier",
+      "preset": 0,
+      "palette": 3,
+      "seed": 1398035014,
+      "steps": 497,
+      "arena_bytes": 101376,
+      "frame_hash": "98bd6cdd3f7f5a87",
+      "state_hash": "64ab7f32c5bc6203",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "strata-frontier-p0-s1398035014-f497.png",
+      "rgb565le": "strata-frontier-p0-s1398035014-f497.rgb565le",
+      "png_sha256": "c3a6e800da182aff6f913453d7bfcbbad744d4dde3f69d83cffe5db4f09c68fc",
+      "rgb565le_sha256": "724f7f35529e1642a5fe89ed7bb411cb77a6439f12133aae7d9df6dd88231f78"
+    },
+    {
+      "scene": "strata-frontier",
+      "preset": 1,
+      "palette": 2,
+      "seed": 1398035014,
+      "steps": 497,
+      "arena_bytes": 101376,
+      "frame_hash": "27f273c559a6ce73",
+      "state_hash": "6b028fd0d3cc9689",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "strata-frontier-p1-s1398035014-f497.png",
+      "rgb565le": "strata-frontier-p1-s1398035014-f497.rgb565le",
+      "png_sha256": "ec2f35d3e4e6b4edfc25709b91afc30194d05afa9d228705b6e693f900b51d9e",
+      "rgb565le_sha256": "5f160365fede0e3e7e89d21341afc486c92ee8688dc197ad89a54229dd7c2005"
+    },
+    {
+      "scene": "strata-frontier",
+      "preset": 2,
+      "palette": 1,
+      "seed": 1398035014,
+      "steps": 497,
+      "arena_bytes": 101376,
+      "frame_hash": "960ab5e6bef10aa3",
+      "state_hash": "3cf664a3b11c2068",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "strata-frontier-p2-s1398035014-f497.png",
+      "rgb565le": "strata-frontier-p2-s1398035014-f497.rgb565le",
+      "png_sha256": "e6b324c65485ad5c095b829c04e243f23d739ff5d1a127f31b50d4a7a343067e",
+      "rgb565le_sha256": "8552d505b76229b439311281d4ef37ee8944990ae2e4bcc1488d8ccfac8e94b2"
+    },
+    {
+      "scene": "strata-skyworks",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1398035027,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "de5b5d48fb60b79d",
+      "state_hash": "d4c919877ff3f5e2",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "strata-skyworks-p0-s1398035027-f498.png",
+      "rgb565le": "strata-skyworks-p0-s1398035027-f498.rgb565le",
+      "png_sha256": "c432fc287137954274f1fb8ac96b94c5241d067a5920d358a6e8d2113a7e706d",
+      "rgb565le_sha256": "358578b9b2067d42365ede3bb79ce05a19143c96a2f14d0ecf92dd02681339f3"
+    },
+    {
+      "scene": "strata-skyworks",
+      "preset": 1,
+      "palette": 7,
+      "seed": 1398035027,
+      "steps": 497,
+      "arena_bytes": 101376,
+      "frame_hash": "40dbf334f01aa1a8",
+      "state_hash": "9942ce5ca5c5f365",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "strata-skyworks-p1-s1398035027-f497.png",
+      "rgb565le": "strata-skyworks-p1-s1398035027-f497.rgb565le",
+      "png_sha256": "a223656d8943e1a3942823476321bcf1eb441537641b3880c47a50e26b1d846c",
+      "rgb565le_sha256": "2d50c4064eb9ad8f51d03cf4b89cce3e63d26b0d2888e24a8cdd96295df9dcbc"
+    },
+    {
+      "scene": "strata-skyworks",
+      "preset": 2,
+      "palette": 4,
+      "seed": 1398035027,
+      "steps": 497,
+      "arena_bytes": 101376,
+      "frame_hash": "ad94d194a27c02b7",
+      "state_hash": "f1ec11c4cfd3b706",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "strata-skyworks-p2-s1398035027-f497.png",
+      "rgb565le": "strata-skyworks-p2-s1398035027-f497.rgb565le",
+      "png_sha256": "0849cae9af2ba546ffbc7567098148fd215cd6a5bde250e2bcf0974fb4ac843f",
+      "rgb565le_sha256": "28fa23364c073a0b560657d7b1d0775d9b8114de117131c91ead4fd6d9b6b14a"
+    },
+    {
+      "scene": "volume-horizons",
+      "preset": 0,
+      "palette": 4,
+      "seed": 1448037448,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "c507d4ab41fd0533",
+      "state_hash": "968e45bc79d69a19",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "volume-horizons-p0-s1448037448-f498.png",
+      "rgb565le": "volume-horizons-p0-s1448037448-f498.rgb565le",
+      "png_sha256": "36807ccc01ffd61127660ff411166272425cc0e70f5cb371cb3ca47a5bcafad1",
+      "rgb565le_sha256": "bc542e6bffa3b32c95c97467b18ae6d4d5ff7b66cb222d78e6b9ea367ab0beeb"
+    },
+    {
+      "scene": "volume-horizons",
+      "preset": 1,
+      "palette": 1,
+      "seed": 1448037448,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "9853398ae997be90",
+      "state_hash": "b449121acb204e95",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "volume-horizons-p1-s1448037448-f498.png",
+      "rgb565le": "volume-horizons-p1-s1448037448-f498.rgb565le",
+      "png_sha256": "815b10e92007d93da3c47aa418ea308dcea6a0deee6bc9d44890aa67d345ba07",
+      "rgb565le_sha256": "c468f6524f4c05a9158fe28aa0250ba81ca881576964b34345a85661175c89a5"
+    },
+    {
+      "scene": "volume-horizons",
+      "preset": 2,
+      "palette": 1,
+      "seed": 1448037448,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "01828ffe80beff6e",
+      "state_hash": "618828de59406af1",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "volume-horizons-p2-s1448037448-f498.png",
+      "rgb565le": "volume-horizons-p2-s1448037448-f498.rgb565le",
+      "png_sha256": "780e5a25b43afe8094e4d87071f2001ee0a316b23693dc23e056306464bac1d7",
+      "rgb565le_sha256": "2a722ed7a5b528b25b6d4d37137009f8357218736a435b081d0d300d0e9a0177"
+    },
+    {
+      "scene": "volume-life",
+      "preset": 0,
+      "palette": 7,
+      "seed": 1448037452,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "e4b2bed979f11fab",
+      "state_hash": "afd5ee2acd144a8e",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "volume-life-p0-s1448037452-f498.png",
+      "rgb565le": "volume-life-p0-s1448037452-f498.rgb565le",
+      "png_sha256": "dbdd000eafffcbaa5ef071807922aa90a8748ed798a2efe8aff2d9cd53408d83",
+      "rgb565le_sha256": "99366a17ece3c58eba1f09b14fcbd287bf54beda79b9a89a1dd8697564d79238"
+    },
+    {
+      "scene": "volume-life",
+      "preset": 1,
+      "palette": 2,
+      "seed": 1448037452,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "c7e00dc443c73ee4",
+      "state_hash": "33b02ba60bf5d626",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "volume-life-p1-s1448037452-f498.png",
+      "rgb565le": "volume-life-p1-s1448037452-f498.rgb565le",
+      "png_sha256": "6cdd85ffbd4b4fb0ea2ba9213f7e3ed4a7f359348788dd26d917330d824a4254",
+      "rgb565le_sha256": "8e66e098c4bf47dc0887288adb8f9bfea93dd4956d23632879531fb04a6e6129"
+    },
+    {
+      "scene": "volume-life",
+      "preset": 2,
+      "palette": 3,
+      "seed": 1448037452,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "41a2c51a433bcd63",
+      "state_hash": "aec12541014fe61c",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "volume-life-p2-s1448037452-f498.png",
+      "rgb565le": "volume-life-p2-s1448037452-f498.rgb565le",
+      "png_sha256": "b196aeeb5c092a4449388ae1963b4fc0830466b21c3657a33d6c893be9303695",
+      "rgb565le_sha256": "0e8fb3ff22e63bc0b50b875305b5bff066f41be2986913f6133a235f325b4c43"
+    },
+    {
+      "scene": "volume-relics",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1448037458,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "2537c9af575af16b",
+      "state_hash": "9d4f52c18ae9efc5",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "volume-relics-p0-s1448037458-f498.png",
+      "rgb565le": "volume-relics-p0-s1448037458-f498.rgb565le",
+      "png_sha256": "8710c9d3d6bb0d5f5d9c7fd7eed868ceaaecadcd12aaf91b06e823ca7558176a",
+      "rgb565le_sha256": "7b8c27024dac28d71dbd41e0a6178cf9e0e77ab8e85438dd63cb3bec952a8822"
+    },
+    {
+      "scene": "volume-relics",
+      "preset": 1,
+      "palette": 3,
+      "seed": 1448037458,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "ca7a86a1dc0b51aa",
+      "state_hash": "b26064336cbdb698",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "volume-relics-p1-s1448037458-f498.png",
+      "rgb565le": "volume-relics-p1-s1448037458-f498.rgb565le",
+      "png_sha256": "4387706dfee3907dbc5d5e3b1cf813bee5e79c7e48f46133ecf655a4eef0b495",
+      "rgb565le_sha256": "2c050c26e544dac9ea663a40a908ed5b106abd4c666a3720d21ce67db50f3830"
+    },
+    {
+      "scene": "volume-relics",
+      "preset": 2,
+      "palette": 5,
+      "seed": 1448037458,
+      "steps": 498,
+      "arena_bytes": 101376,
+      "frame_hash": "47050b3223a92c7d",
+      "state_hash": "dc0c9ca25dd104d8",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "volume-relics-p2-s1448037458-f498.png",
+      "rgb565le": "volume-relics-p2-s1448037458-f498.rgb565le",
+      "png_sha256": "9a80477c0d11a4413d873d4cf5c0e6b379b23a1709c02afba2790c6b3fe2f082",
+      "rgb565le_sha256": "1442c8713eb2918026114f67f6b0eabfa64b487746f61a4e66f8d7a009a071f1"
+    }
+  ],
+  "capture_results_sha256": "c0e7f79567573ff808759a7672afd7cd7845360a26718ee26ce2a4a0469c8b27",
+  "capture_uart_sha256": "0d4b80beb966eb3ed048cadffc556719a35ba5fb70f5d68ff2b4e3de34e6ef2c"
+}

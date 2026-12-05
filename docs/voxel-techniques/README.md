@@ -13,6 +13,7 @@ before moving a result to another image, scene, camera or workload.
 | Reimplement the worlds, camera, materials and composition | [Rendering recipes](RENDERING.md) |
 | Choose exact arithmetic and per-pixel kernels | [Kernel recipes and domains](KERNELS.md) |
 | Budget SPI, strips, DMA, workers and byte order | [Pipeline recipes](PIPELINE.md) |
+| Review PR28 / PR30–36 physical baseline and exact batch projection | [Eight-pack baseline and recipe](PR-PACKS-001.md) |
 | Inspect measured samples and current comparisons | [Kernel baseline](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md), [DMA ABBA report](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md), [batching report](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/PHYSICAL-RESULTS-001.md) |
 | Reproduce capture and strict analysis | [Kernel rig](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/README.md), [DMA rig](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/README.md), [fixed/ordinary batching rig](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/README.md) |
 | Resume installation and hardware work | [Current board record](../CURRENT-STATE.md), [durable loader handover](../../experiments/voxel-worlds-003/serial-ota-prototype/LUNA-HANDOVER.md) |

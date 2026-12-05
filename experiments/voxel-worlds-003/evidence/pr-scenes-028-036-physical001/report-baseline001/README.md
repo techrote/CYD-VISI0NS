@@ -4,12 +4,16 @@
 native oracle manifest and native PNGs. It never opens serial or invokes the
 hardware. Generated files and reports are restricted to this directory.
 
-The closed fixed-work output is currently available in
+The canonical closed combined baseline report is available at
+[`report-002/REPORT.md`](report-002/REPORT.md). It has both fixed N1 and ordinary
+accumulator results, 72-row preset detail, phase budgets and peer/source
+bindings. Earlier combined outputs are retained in [`report-001`](report-001/).
+The closed fixed-only section remains in
 [`fixed-report-002/FIXED-RESULTS.md`](fixed-report-002/FIXED-RESULTS.md) and the
 [`atlas-fixed-n126`](atlas-fixed-n126/) directory. It is labeled as N1 fixed
 work at step 126 and carries the recovered-runner loaded-vs-finally attribution
-caveat. Ordinary trace and combined report generation waits for its closed
-72-case analysis and actual-endpoint native references.
+caveat. Combined fixed and actual ordinary endpoint atlases are in
+[`report-002`](report-002/).
 
 Build the fixed-only section:
 
@@ -31,7 +35,7 @@ python report.py atlas `
   --output atlas-fixed-n126
 ```
 
-After both campaign analyzers report strict native PASS and the trace oracle
-manifest is bound to the closed trace results and UART, run `report.py report`
-with those six fixed/trace input paths. It refuses partial captures. See the
-final `REPORT.md` for the full command, output table links and scope limits.
+`report.py report` refuses partial captures and verifies independent fixed and
+trace peer receipts, actual endpoint oracle binding, and source-freeze receipts.
+The complete command and input/output hashes are in the combined report's
+`manifest.json`.

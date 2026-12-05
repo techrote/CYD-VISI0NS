@@ -1,0 +1,161 @@
+{
+  "scope": "OFFLINE PLAN; no serial link constructed",
+  "profile": "smoke",
+  "protocol": "fixed",
+  "hardware_contract": {
+    "mac": "b8:bb:11:82:b2:24",
+    "board": "ESP32-2432S028R-ILI9341",
+    "chip": "ESP32-D0WD-V3",
+    "cpu_mhz": 240,
+    "lcd_hz": 40000000,
+    "flash_hz": 40000000,
+    "flash_bytes": 4194304,
+    "psram_bytes": 0,
+    "width": 320,
+    "height": 240,
+    "rotation": 5
+  },
+  "build_contract": {
+    "environment": "cyd-serial-ota-pr-scenes-028-036",
+    "optimization": "O3",
+    "dependency_optimization": "O2",
+    "required_flags": [
+      "-DVISIONS_PR_SCENES_028_036=1",
+      "-DVISIONS_STORMGLASS_LMN_EXPERIMENT=1",
+      "-DVISIONS_AMBER003_EXPERIMENT=1",
+      "-DVISIONS_AMBER003_BOOT_SELF_TEST=1"
+    ]
+  },
+  "approved_candidate_source": {
+    "source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+    "source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+    "source_dirty": false
+  },
+  "reserved_port": "COM28",
+  "package": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-batch-integration001\\candidate-image-001\\ota-app-only",
+    "source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+    "source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+    "source_dirty": false,
+    "image_sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da",
+    "image_bytes": 986112,
+    "manifest_sha256": "143150a58b766ea3ebd224f07e8e288fa2d6ed4bd907e4f82ba68cc8b127a7dd"
+  },
+  "installation": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-batch-integration001\\install-candidate-001\\receipt.json",
+    "sha256": "2b0ae80516b6a12c68bb3e47d259bfb84bfe4bedc4f7531f4859f318b13926fb",
+    "self_test_pass": true
+  },
+  "native_oracles": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-batch-comparison001\\smoke-oracles-002\\manifest.json",
+    "sha256": "f184a2a74fea6655e8053ad271cd5107aae24f95bec2d3ddf1b2c1412a52cd7a"
+  },
+  "catalog_sha256": "f18ddc1e3a92b04696c4ef0a4ed0d09761d1beb51666a7d4f1adb39e3973c225",
+  "representatives_sha256": "f00c5df9bcc50aeebda731c3171e37a65bc86b5606a2ada6ac359cd9bbaf0338",
+  "source_lineage_sha256": "8e58d9223a8cb3b6d7f446f852196a51b8ad49220289d884da3a86950756aca1",
+  "optional_batch_patch_inputs": [
+    {
+      "scope": "PR28/30/31 exact batch projection",
+      "path": "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/tip36-exact-batch.patch",
+      "sha256": "0e47efd98304dd9c07efa2abc99f82719ce2a722862adbef40e03e41d68dad80"
+    },
+    {
+      "scope": "PR32/33/34/35/36 dynamic batch projection",
+      "path": "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/dynamic-batch.patch",
+      "sha256": "7c94c7718ef93963b7f021f80b6ce881db7c83ff00a397db956767ac7ad866e2"
+    }
+  ],
+  "cohorts": 2,
+  "timed_samples": 192,
+  "planned_commands": [
+    "status",
+    "prepare 1",
+    "hud 0",
+    "cap 0",
+    "damage 0",
+    "transport window",
+    "pipeline 16",
+    "parallel 1",
+    "compute 1",
+    "pause 0",
+    "horizon auto",
+    "params 0.500000 0.500000",
+    "batch 0",
+    "benchsteps 1",
+    "cap 0",
+    "batch 0",
+    "benchsteps 4",
+    "scene radiance-nebula",
+    "preset 2",
+    "palette 2",
+    "bench 96",
+    "cap 0",
+    "batch 1",
+    "benchsteps 4",
+    "scene radiance-nebula",
+    "preset 2",
+    "palette 2",
+    "bench 96"
+  ],
+  "expected_transaction_count": 28,
+  "cases": [
+    {
+      "scene": "radiance-nebula",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1380009038,
+      "arena_bytes": 99328,
+      "name": "Stellar Estuary",
+      "donor_pr": 36,
+      "interval_p50_us": 92067,
+      "interval_p95_us": 93093,
+      "interval_p99_us": 93121,
+      "interval_max_us": 93121,
+      "samples": 96,
+      "final_App_steps": 126,
+      "transport": "window",
+      "parallel": 1,
+      "compute": 1,
+      "pipeline": 16,
+      "param_x": 0.5,
+      "param_y": 0.5,
+      "horizon_row": -1,
+      "prepare_before_wait": true,
+      "batch_updates": false,
+      "bench_steps": 4,
+      "cap_fps": 0,
+      "repeat": 0,
+      "abba_slot": 0,
+      "ordinal": 0
+    },
+    {
+      "scene": "radiance-nebula",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1380009038,
+      "arena_bytes": 99328,
+      "name": "Stellar Estuary",
+      "donor_pr": 36,
+      "interval_p50_us": 92067,
+      "interval_p95_us": 93093,
+      "interval_p99_us": 93121,
+      "interval_max_us": 93121,
+      "samples": 96,
+      "final_App_steps": 126,
+      "transport": "window",
+      "parallel": 1,
+      "compute": 1,
+      "pipeline": 16,
+      "param_x": 0.5,
+      "param_y": 0.5,
+      "horizon_row": -1,
+      "prepare_before_wait": true,
+      "batch_updates": true,
+      "bench_steps": 4,
+      "cap_fps": 0,
+      "repeat": 0,
+      "abba_slot": 1,
+      "ordinal": 1
+    }
+  ]
+}
