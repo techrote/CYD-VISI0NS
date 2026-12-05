@@ -63,24 +63,41 @@ scene work can reduce the benefit.
 
 An isolated classic ESP32 probe compiles/links the candidate display code with
 Xtensa GCC 8.4.0, Arduino 2.0.17 and LovyanGFX 1.2.32. Candidate application
-source is `-O3`; framework/library source is `-O2`. The probe reports 22,004 B
-static RAM and 301,725 B linked flash. Those include Arduino/LovyanGFX and are
-not full application/runtime budgets. The probe constructs display adapter
-objects without panel initialization, worker dispatch or rendering. It was not
-flashed and is not a usable CYD firmware package.
+source is `-O3`; framework/library source is `-O2`. The current retention probe
+reports 22,012 B static RAM and 312,709 B linked flash. Those include
+Arduino/LovyanGFX and are not full application/runtime budgets. Volatile
+function/member-pointer indirection and runtime-gated virtual dispatch retain
+the candidate methods despite O3 and linker garbage collection. The gate is
+false and never changed; the probe performs no panel initialization, worker
+dispatch or rendering. It was not flashed and is not a usable CYD firmware
+package. [The symbol receipt](evidence/target-symbols-002.json) verifies six
+required preparation/submission/presentation/swap entry points are present in
+the linked ELF, rather than merely in its translation-unit object.
 
 The first probe attempt used global `-O3` and hit a compiler internal error in
 LovyanGFX's floating gradient routine. Its [failed log](evidence/target-build-o3-global-FAILED.log)
 is retained. Limiting O3 to application source passes; the
-[successful target log](evidence/target-build-001.log) preserves that result.
+[successful original target log](evidence/target-build-001.log) preserves that
+compile result. An independent review then found that this constructor-only
+probe allowed the linker to discard all candidate rendering methods. That
+first link is insufficient retention evidence. The corrected runtime-gated
+probe and [new target log](evidence/target-build-002.log), together with the
+six-symbol check above, supersede that boundary. They still do not establish
+target execution or hardware performance.
 
 ## Reproduction and integration
+
+The separate [live-control candidate](RUNTIME-CONTROL.md) adds `prepare 0/1`
+for matched same-image experiments. It includes its own combined patch,
+firmware-source model tests and truthful status/mode telemetry; the original
+preparation-only patch remains preserved for comparison.
 
 From the repository root:
 
 ```powershell
 cmd /c experiments\voxel-worlds-003\prototype-dma-overlap-002\tools\build-host.cmd
 python -m platformio run -d . -c experiments/voxel-worlds-003/prototype-dma-overlap-002/platformio.probe.ini -e dma-overlap-probe
+python experiments/voxel-worlds-003/prototype-dma-overlap-002/tools/check_target_symbols.py
 ```
 
 The host command uses Visual Studio 2022 Build Tools and Python 3. The generator

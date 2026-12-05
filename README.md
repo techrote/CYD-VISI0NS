@@ -10,12 +10,26 @@ graphics are the focus; no PSRAM, radio, audio or auxiliary processor is require
 
 ## Current mission CYD
 
-The mission CYD (COM28, MAC b8:bb:11:82:b2:24) runs a clean O3 application built from source commit 35301f769b7a2e2fcb0d79c7258ab7f19a53b6b6, source-tree SHA-256 722deee8f04005fa401104affbb47f7fd0145c20b145828c637ef683821e7bae, app SHA-256 93bab76b81eeb796d82806794565c748a73e19eaf5fc71631db6f95d2b594342. It is a classic ESP32-D0WD-V3 at 240 MHz, 40 MHz LCD SPI, native 320×240 RGB565, 4 MiB flash and no PSRAM. The image is VALID in running/selected slot 0x190000; its first-frame OTA self-test passed.
+The mission CYD (COM28, MAC b8:bb:11:82:b2:24) now runs the explicit **Stormglass l/m/n comparison lane**: clean source commit `9d3ce64d9933048e745a4977de1d61693929fc56`, tree `5411fd31f6cf15d69abb43a873d3582860169853402e55e70c5b992665f32c45`, app SHA-256 `86e07ef403fbd50ff064aaab3f3f4f505afc3040d5f81cd68b05303d9576dc72`. The 777,472-byte image is VALID in running/selected slot `0x10000`, with first-frame self-test PASS. It uses O3 application code/O2 dependencies at 240 MHz CPU, 40 MHz LCD, native 320×240, 4 MiB flash and no PSRAM. Seven gated scene/kernel IDs extend the experimental roster to 39; ordinary builds keep 32. Completed physical timing is recorded in [the l/m/n campaign](experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/README.md).
 
-The exact-image physical matrix covered Voxelworld, Tidelock, Renaissance and Expedition, all three presets, window and stream transport, two repeats and 96 measured frames per cohort: 48 cohorts / 4,608 frames. Every sample passed the >12 FPS floor; pooled median was 20.74 FPS and the slowest measured interval was 55.169 ms (18.13 FPS equivalent). None met the 28 FPS stretch. Window/stream output hashes matched in all 24 paired comparisons, with zero telemetry drops. These are firmware render/submit/transfer intervals; LCD GRAM, panel scanout and optical refresh were not measured.
+The previous clean O3 image's physical matrix covered Voxelworld, Tidelock, Renaissance and Expedition, all three presets, window and stream transport, two repeats and 96 measured frames per cohort: 48 cohorts / 4,608 frames. Every sample passed the >12 FPS floor; pooled median was 20.74 FPS and the slowest measured interval was 55.169 ms (18.13 FPS equivalent). None met the 28 FPS stretch. Window/stream output hashes matched in all 24 paired comparisons, with zero telemetry drops. These are firmware render/submit/transfer intervals on that exact earlier image; LCD GRAM, panel scanout and optical refresh were not measured.
 
 See the [physical qualification report](experiments/voxel-worlds-001/evidence/native-rendering-renaissance-001/final-physical-campaign-002/PHYSICAL-QUALIFICATION.md), [immutable app-only package](experiments/voxel-worlds-001/evidence/native-rendering-renaissance-001/installed-image-001/README.md), [current board record](docs/CURRENT-STATE.md) and [performance findings](docs/PERFORMANCE.md).
 ## See every effect
+
+The new [Stormglass l/m/n physical report](experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md)
+records 3,456 measured frames: all meet the 12 FPS floor; pooled scene median
+rates are 23.71 FPS (Lantern Gorge), 17.53 (Amber Shear), and 18.11 (Breakwater
+serial traversal). All final software hashes match native oracles. The
+same-image kernel/schedule comparison is also complete; this is fixed-step
+timing, with panel scanout and full interactive timing still unmeasured.
+
+![Stormglass l/m/n native final-frame references](experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/primary-contact-sheet.png)
+
+These native host frames match the completed physical software hashes; they
+are not LCD GRAM captures. The [voxel technique guide](docs/voxel-techniques/README.md)
+documents the rendering recipes, measured wins and losses, source domains,
+memory/transport budgets and next experiments.
 
 The **[complete FX atlas](docs/fx-atlas/README.md)** contains an individual
 screenshot for every catalogued test effect, grouped by firmware family, with
@@ -48,6 +62,7 @@ captures as current-image qualification.
 | Build, run and reproduce checks | [Build and run](docs/BUILD-AND-RUN.md) |
 | Identify firmware lanes and last recorded board image | [Current state](docs/CURRENT-STATE.md) |
 | Understand measured limits and rendering choices | [Performance findings](docs/PERFORMANCE.md) |
+| Reuse voxel rendering and optimisation tricks | [Voxel technique guide](docs/voxel-techniques/README.md) |
 | Understand PR consolidation and independent alternatives | [Merge ledger](docs/MERGEDOWN-001.md) |
 | Port shaders into another context | [Shader reference cards](experiments/physical-envelope-001/research/shader-reference/INDEX.md) |
 | Inspect physical measurement methodology | [Qualification contract](docs/QUALIFICATION.md), [lab test suite](experiments/physical-envelope-001/TEST-SUITE.md) |
@@ -57,9 +72,9 @@ captures as current-image qualification.
 The Foundation application provides scene engines, presets, parameters, touch
 interaction and a native desktop evaluator. Its registered native lineup
 contains five kernel scenes and 27 population scenes, with 96 preset frames.
-The current merged O3 image contains that source lineup; the physical matrix
-linked above is specifically a four-family voxel timing campaign, not a
-full-lineup physical qualification.
+The gated l/m/n image adds seven experimental selections for 39 total; its
+60-cohort campaign is separate from the previous four-family O3 checkpoint.
+Neither matrix physically qualifies every registered scene.
 
 The laboratory retains independent kernels and transport experiments. The
 oil/material, retro/HQ, optical-texture and richer builds are separate
@@ -77,9 +92,10 @@ The isolated [Stormglass prototype family](experiments/voxel-worlds-003/prototyp
 now contains v2c–v2n with per-scene source, native host previews, replay
 evidence and clearly bounded claims. The v2l–v2n tranche applies and tests
 techniques from PR #27: visibility/depth rejection, signed quotient stepping
-with fog hoisting, and serial/interleaved/grouped column scheduling. These
-prototypes are not in the firmware registry, and host parity, operation counts
-and compile-only probes are not physical FPS results.
+with fog hoisting, and serial/interleaved/grouped column scheduling. Original
+specimens remain isolated; exact v2l/m/n snapshots are now admitted by the
+explicit experimental build gate for matched physical tests. Host operation
+counts and probes remain distinct from the image-specific physical findings.
 
 The richer gallery has 114 scenes: 36 new demonstrations, 72 preserved Claude
 HQ scenes and six dramatic derivatives. It starts a twelve-second automatic

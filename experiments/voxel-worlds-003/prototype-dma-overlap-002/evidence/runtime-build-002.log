@@ -1,0 +1,20 @@
+MSBuild version 17.14.60+43b635718 for .NET Framework
+
+  Checking File Globs
+  command.cpp
+  pipeline.cpp
+  presentation.cpp
+  damage.cpp
+  native_rows.cpp
+C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\src\display\damage.cpp(8,6): warning C4127: conditional expression is constant [C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-dma-overlap-002\runtime-build\candidate_core.vcxproj]
+      C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\src\display\damage.cpp(8,6):
+      consider using 'if constexpr' statement instead
+  
+  Generating Code...
+  candidate_core.vcxproj -> C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-dma-overlap-002\runtime-build\Release\candidate_core.lib
+  command_tests.cpp
+  esp32.cpp
+  test_main.cpp
+  command_live_tests.vcxproj -> C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-dma-overlap-002\runtime-build\Release\command_live_tests.exe
+  Generating Code...
+  firmware_live_tests.vcxproj -> C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-dma-overlap-002\runtime-build\Release\firmware_live_tests.exe

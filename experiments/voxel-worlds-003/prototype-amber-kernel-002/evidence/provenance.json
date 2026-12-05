@@ -1,0 +1,57 @@
+{
+  "scope": "isolated exact-output host and Xtensa translation-unit experiments; no firmware link/board/FPS",
+  "worktree_head": "9d3ce64d9933048e745a4977de1d61693929fc56",
+  "tree_fingerprint_sha256": "e3369bb2c0b001069835833a1eaf6166db7e57091ecf815ad0b8c74ba5dde4ee",
+  "tree_rule": "SHA256 of sorted POSIX repository path + TAB + per-file SHA256 + LF; self/build excluded",
+  "files_sha256": {
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/.gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/.gitignore": "c7cd0fc55d4b88bc4ed87b1cdc33670d9046174ab762188a0f2ce10290bb56e0",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/candidate/amber002.cpp": "0d0ff4740a636bae30925e639d64b114a7291094dd4a7096f6de6e5b69b07735",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/evidence/host-001.log": "597b64775cdc51215fa71515bbd307b15473ae5dcecb3a013140134d7036a1ea",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/evidence/host-002.log": "e231d3d0e9b235fec0d09582c3c074d6cd5b90fb7341710003038e26f9070272",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/evidence/host-003.log": "62ab6210b8b6e66c71ed46680b73600ff0ad4bbcba8581bacc7cc25a015609cf",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/evidence/source-inputs.json": "bc98f438703fff0b75053a7734e47cafcc3f83e719f7522b2901b404156d65bb",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/evidence/target-001.log": "446c647927d799a0fc3d9ea21cff02c4d1372f9a6078e6c24ecb0be3b88d18d9",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/frozen/stormglass_v2m.cpp": "65aec2b89e1419bdc95fe40b74718ecb684c6e2648039b14ae39b105ee9c1779",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/frozen/stormglass_v2m.h": "7fa2631dbfeea41a577cb790df094693653cb2eb1f961b6107fe3c37650a9ee9",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/include/amber002.h": "3b5b62d6cbde50bc118ac55590c698d3843dae653a1b19e88ba2c53319db735e",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/README.md": "83248f4e82ac03c181f84daf756cd9960e53faeb8e77ec851ecac8715b5e4b8a",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/test_amber.cpp": "6040b22c86765de4d223096335391b9b5e7a37ca04978e70dd90eb953e149aad",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/tools/build-host.cmd": "bf66593b574a6e0c2d4c9aec40e27833a686123590d3b26dc8720e1cafdf9946",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/tools/compile-target.ps1": "edcbdc75dfc03d546c7e420cf2a4502eaab9e1235a0c05df9696f85a9158fa65",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/tools/make_candidate.py": "3457dbd7d69468dc716e582cde9b09b255356ba7b47e7795402112b6af332ef1",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/tools/provenance.py": "b6e4726bf72dcb2401d3995e582176133116ec5f1a5f61d5d7ae4197470e80aa",
+    "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+    "include/visions/population/common.h": "5553a72604cb7e23da47a031905e9b6e36cd39b58aa93223213bce10c735f327",
+    "include/visions/population/signed_quotient_stepper.h": "a64d9bb0465e9cdaf761373df0379cb673dbe611314403380186998fd1ebddfc",
+    "include/visions/population/voxel_projection.h": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d",
+    "include/visions/scene.h": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099",
+    "src/app/palette.cpp": "bc55aaf08f07e9af1049ac0cd9c23b49491bc490c607a6ac125f0e4b3047f21b",
+    "src/population/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10"
+  },
+  "binary_artifacts": {
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/build/amber002-xtensa-o3.o": {
+      "bytes": 19504,
+      "sha256": "e99565b65da3ae266f27a3b7e9ec0e0354bcdb4576e24ba061df5898bf40fe50"
+    },
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/build/frozen-xtensa-o3.o": {
+      "bytes": 24684,
+      "sha256": "12b81af96d1decd0bf2420d0dedc8463cd2c5c58e137720ffc82beef77af079b"
+    },
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/build/test-amber.exe": {
+      "bytes": 193536,
+      "sha256": "e6e23397664f27249df76acf65b4c9c2becabec7b524555a2b123a9a2841237a"
+    }
+  },
+  "toolchains": {
+    "host": "MSVC2022 C++17 /O2 /W4 /fp:precise",
+    "target": "Xtensa ESP32 GCC8.4 O3 translation units, ARDUINO paths"
+  },
+  "canonical_receipts": [
+    "evidence/host-003.log",
+    "evidence/target-001.log"
+  ],
+  "native_exact_frames_per_candidate": 741,
+  "native_state_comparisons": 17307,
+  "quotient_oracle_cases": 2609376
+}

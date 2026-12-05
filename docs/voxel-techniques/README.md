@@ -1,0 +1,148 @@
+# Voxel rendering and optimisation reference
+
+[Machine-readable retrieval index](index.json) provides topic tags, questions,
+guide paths and the exact measured source/image checkpoint for other agents.
+
+This is the reusable guide to the CYD voxel investigation. It joins the
+rendering recipes, actual classic ESP32 gains, failed hypotheses, resource
+contracts, source provenance and pending experiments. Read the named evidence
+before moving a result to another image, scene, camera or workload.
+
+| Need | Reference |
+|---|---|
+| Reimplement the worlds, camera, materials and composition | [Rendering recipes](RENDERING.md) |
+| Choose exact arithmetic and per-pixel kernels | [Kernel recipes and domains](KERNELS.md) |
+| Budget SPI, strips, DMA, workers and byte order | [Pipeline recipes](PIPELINE.md) |
+| Inspect measured samples and current comparisons | [Physical report](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md) |
+| Reproduce capture and strict analysis | [Qualification rig](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/README.md) |
+| Resume installation and hardware work | [Current board record](../CURRENT-STATE.md), [durable loader handover](../../experiments/voxel-worlds-003/serial-ota-prototype/LUNA-HANDOVER.md) |
+| Select the next experiment | [Concrete run plan](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/NEXT-EXPERIMENTS.md) |
+| Browse source and native visuals | [Prototype index](../../experiments/voxel-worlds-003/prototype-stormglass-v2x/INDEX.md), [exact oracle gallery](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/README.md) |
+
+## What has actually improved
+
+The installed comparison image is clean source `9d3ce64â€¦`, tree `5411fd31â€¦f32c45`,
+app `86e07ef4â€¦6dc72`, 777,472 bytes. It runs at 240 MHz CPU / 40 MHz LCD without
+PSRAM. The resident installation captured first-frame self-test PASS and VALID
+selection. Two matrices cover **60 cohorts / 5,760 timed frames**. Every
+interval passes the 12 FPS floor; no sample reaches 28 FPS. Every final
+software frame/state hash matches the exact native oracle.
+
+| Approach | Result and scope | Adoption status |
+|---|---|---|
+| Lantern conservative depth bound plus visibility/reciprocal traversal | Same-image update 15.557â†’11.262 ms on one core, 8.069â†’5.802 ms with worker; complete-frame medians 52.014â†’48.000 and 44.998â†’42.829 ms | Measured; retain bounded traversal |
+| Lantern visibility-only path | One-core update 15.838 ms versus direct 15.557 ms; no benefit with worker in complete-frame timing | Negative evidence; do not select from operation counts alone |
+| Breakwater interleaved update worker | Update 18.737â†’9.088 ms; complete frame 55.115â†’45.786 ms | Measured; current audition uses interleaved |
+| Breakwater grouped-four | Update 9.099 ms / frame 45.791 ms with worker | Effectively tied; no demonstrated extra gain |
+| Free-peer byte-order preparation before prior DMA wait | 120 new exact host frames + 60 adapter frames, retained-method target probe, live-control source-model tests | Implemented candidate; physical gain pending |
+| Amber sky/shade/quotient caches | 741 full frames per variant, 17,307 state checks, 2,609,376 arithmetic cases; Xtensa objects | Implemented candidates; physical gain pending |
+| Batched voxel updates | 7,680 fixed steps retained, 3,072 final frame/state checks; update projections 6,720â†’2,688 for tested 1/2/3/4 mixtures | Implemented candidate; target/scheduler/physical checks pending |
+
+## Budgets that shape the design
+
+| Allocation / transfer | Bytes or time | Interpretation |
+|---|---:|---|
+| Native RGB565 output | 153,600 B/frame | Packed/indexed state does not reduce full-screen SPI payload |
+| Ideal 40 MHz payload | 30.720 ms/frame | Excludes commands, conversions, waits and scheduling |
+| Current measured presentation phase | About 34â€“35 ms | Includes overlapping raster/composition/DMA work; not optical scanout |
+| Height map | 16,384 B | 128Ã—128 unsigned byte heights |
+| Packed material map | 8,192 B | Two four-bit material indices per byte |
+| Native indexed cached image | 76,800 B | 320Ã—240; no output scaling |
+| Baseline scene arena | 101,376 B | Maps plus cached image; excludes object, stack, driver and framework |
+| Two 16-row RGB565 strips | 20,480 B | DMA-capable buffers, released only after transfer completion |
+| Current linked static RAM | 42,244 B | Separate from dynamic arena, buffers and RTOS/library overhead |
+| Lowest measured free heap / largest block | 128,128 / 86,004 B | Observations during these matrices, not future allocation guarantees |
+| Optional Amber quotient LUT | +8,736 B | Exact extra SRAM candidate, arena 110,112 B; not installed |
+
+Classic ESP32 LX6 has no S3 SIMD. These implementations use portable integer
+arithmetic, bounded lookups, native floating operations where already present,
+and disjoint worker ownership. Compiler flags, range contracts and alignment
+belong to the implementation; an instruction-count idea still needs a target
+test. O3 application/O2 dependency flags avoid the recorded LovyanGFX compiler
+ICE; a successful compile is not runtime or memory qualification.
+
+## Negative findings to carry forward
+
+- Saltglass max-depth 48/56/72 reduced projection ceilings but left complete-frame
+  medians at 37.010/37.001/37.000 ms. Keep full depth 72 as default. See
+  [depth/camera trial](../../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-framing-ab-001/README.md).
+- Steeper horizon and higher eye are visual controls, not universal speed
+  controls. High eye increased one Amber Rift case from about 49 to 55 ms;
+  routes differ. Horizon changes are lightweight but depth is not globally live.
+- Exact split32 ocean projection preserved output but did not prove a physical
+  speed gain over 64-bit projection. See [physical A/B](../../experiments/voxel-worlds-003/research/ocean-ray-physical-ab-001.md)
+  and [raw summary](../../experiments/voxel-worlds-003/evidence/ocean-ab-001/summary.json).
+- The first DMA probe linked only unused constructors; GC removed its render
+  methods. The corrected probe retains six named methods. Compile, linked
+  retention and hardware execution are three different evidence levels.
+- An early telemetry-capacity calculation omitted 65 bytes of OTA identity.
+  The corrected live-control bound is 1,421 bytes/status and 2,819 bytes/finish
+  batch, within 1,535/3,001 byte limits. Preserve the superseded receipt.
+
+## Reuse and qualification recipe
+
+1. Choose one measured bottleneck and an exact reference. Freeze seed, map,
+   route, palette, camera, controls, update count, strip size and transport.
+   Keep deliberate visual approximations as named optional variants.
+2. Preserve cheap state representations: static maps, packed materials and a
+   native indexed image. Bake invariant geometry once; hoist row/span/frame
+   work only after checking which inputs can change.
+3. Prove domains and ownership. A reciprocal/helper must cover every reachable
+   numerator/depth. A worker must write disjoint output, finish before its
+   stack-backed job expires, and never mutate a DMA-borrowed buffer.
+4. Check complete native frame/state output against a simple oracle across
+   presets, route positions, seeds, palettes, parameter and horizon endpoints,
+   partial spans and short-arena rejection. Read the test scope before citing it.
+5. Build the complete resident-OTA application with pinned dependencies and a
+   source-tree fingerprint covering every compiled input. Package after the
+   final source/commit state is frozen. Require MAC match, first-frame self-test
+   PASS, matching full tree and final selected/running VALID state.
+6. Run repeated physical cohorts and preserve raw UART. Assert actual mode in
+   status and bench_begin; retain all ordered samples, full pixel counts,
+   zero external commands/loss, matching final hashes and complete matrix.
+   Report update/raster/present and interval P50/P95/P99/max separately.
+7. Exercise normal playback too. Fixed one-step benchmarks do not measure
+   catch-up amplification, optical motion, touch, long transitions or endurance.
+
+Median FPS is reciprocal median interval. Average FPS is frames divided by
+total interval time; peak FPS is the shortest sample. Report which is used.
+The 12 FPS floor is an interval test on every sampled frame, not a guarantee
+outside the tested route/window. Observed worker gains do not imply every
+scene uses the worker; serial Breakwater is an explicit control example.
+
+## Source, evidence and known corrections
+
+The [physical report](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md)
+links raw data, analyzers, source/image identity, exact package, self-test,
+native oracles and the selected runtime. The raw analyzer rejects changed
+saved samples, incomplete plans and timed-window traffic; the native auditor
+independently compares completed final states. A matching software hash is not
+an LCD GRAM readback or an optical photograph.
+
+Exact source snapshots and [lineage](../../src/population/stormglass_lmn/lineage.json)
+live under `src/` so the firmware fingerprint includes them. Original
+prototypes remain separate. Archive attributes preserve Windows log/manifest
+bytes; Git newline normalization had changed four of 42 listed v2l inputs
+before that correction. Original experiment hashes apply to their named
+source checkpoint, not arbitrary later shared headers.
+
+Current source corrects one historical documentation value: Lantern's depth
+ceiling 144 and step 3 use 145 uint16 reciprocal entries, **290 B**, not the 386 B
+stated in its original isolated README. The [kernel guide](KERNELS.md) records
+the actual caller domains; preserve historical receipts rather than relabeling
+them as new measurements.
+
+For earlier plasma, packed colour/alpha, Boolean mask/bitplane, MoirÃ©mapping,
+material and shader approaches, use the [shader reference index](../../experiments/physical-envelope-001/research/shader-reference/INDEX.md),
+[kernel reference](../KERNELS.md), [performance ledger](../PERFORMANCE.md) and
+[FX atlas](../fx-atlas/README.md). Those independent renderer results retain
+their own image and transport scopes.
+
+The earlier [RGB565 compositor gallery](../fx-atlas/families/compositors-7.md)
+links dual fields, masks, four layers, ARGB1555 and RGB222 compositors to their
+retained implementation/oracle. The [modifier-plane gallery](../fx-atlas/families/mask-planes-4.md)
+links one/two/four/eight 1bpp planes to their kernels. These can inspire voxel
+overlays, with costs that depend on visible area, packing and layer count.
+The [SRAM polar-table option](../../experiments/physical-envelope-001/research/RICHER-POLAR-LUT-001.md)
+is another exact memory/cache tradeoff; its measured gains belong to the
+separate richer renderer, not automatically to voxel lookups.

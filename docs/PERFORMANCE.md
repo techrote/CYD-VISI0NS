@@ -8,6 +8,12 @@ firmware and retains misses as useful evidence.
 
 ## Display and memory budgets
 
+The [voxel rendering and optimisation guide](voxel-techniques/README.md)
+consolidates implementation recipes, measured gains, negative results, memory
+contracts, pending candidates and reproducible qualification commands.
+The latest [Stormglass l/m/n report](../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md)
+contains 60 cohorts / 5,760 timed frames with exact native software oracles.
+
 | Resource | Budget / observation |
 |---|---:|
 | Native 320×240 RGB565 frame | 153,600 bytes |
@@ -23,12 +29,15 @@ firmware and retains misses as useful evidence.
 | Candidate 004 application file | 601,472 bytes |
 | Historical Stormglass v2 O2 OTA image | 669,504 bytes |
 | Current O3 target static linked RAM | 42,244 / 327,680 bytes |
-| Current O3 target linked program flash | 692,581 / 1,572,864 bytes |
-| Current integrated O3 application image | 692,944 bytes |
+| Previous four-family O3 linked program flash | 692,581 / 1,572,864 bytes |
+| Previous four-family O3 application image | 692,944 bytes |
+| Current l/m/n linked program flash | 777,105 / 1,572,864 bytes |
+| Current l/m/n application image | 777,472 bytes |
 | Current integrated O3 source static linked RAM | 42,244 / 327,680 bytes |
-| Current scenes' arena | 101,376 bytes |
+| Current l/m/n scene arena / application reservation | 101,376 bytes |
 | Historical Stormglass v2 minimum free heap / largest block | 126,956 / 86,004 bytes |
-| Current integrated image minimum free heap / largest block | 128,152 / 86,004 bytes |
+| Previous four-family image minimum free heap / largest block | 128,152 / 86,004 bytes |
+| Current l/m/n minimum free heap / largest block | 128,128 / 86,004 bytes |
 | Historical Saltglass max-depth-72 O2 image | 622,736 bytes |
 
 Byte count, linked flash usage, static RAM, live heap and largest free block
@@ -83,7 +92,7 @@ work separately from the complete displayed-frame path.
 | Richer candidate 002 | New 35/36 meet 30 fps p95/p99, with zero deadline misses in those 600-frame sequences | [Candidate-002 report](../experiments/physical-envelope-001/evidence/richer-effects-002/PHYSICAL-RESULTS-001.md) |
 | Richer candidate 004 | Six derivatives × three 600-frame repeats, 10,800 samples; only Ringed World meets inherited target | [Candidate-004 report](../experiments/physical-envelope-001/evidence/richer-effects-004/PHYSICAL-RESULTS-001.md) |
 | Saltglass O2 original image (`ffb3af56…`) | Historical 180-cohort campaign: 17,280/17,280 samples miss >28 FPS; 0/17,280 exceed the 20 FPS floor; median/p95/max 37.014/38.081/38.192 ms | [Original physical results](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-saltglass-analysis-001/PHYSICAL-RESULTS-001.md) |
-| Saltglass depth48/56/72 matched builds | 576 samples per image; median complete-frame intervals 37.010/37.001/37.000 ms; all below the 12 FPS interval limit | [Physical depth comparison](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-framing-ab-001/depth-comparison-001/PHYSICAL-RESULTS-001.md) |
+| Saltglass depth 48/56/72 matched builds | 576 samples per image; median complete-frame intervals 37.010/37.001/37.000 ms; all below the 12 FPS interval limit | [Physical depth comparison](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-framing-ab-001/depth-comparison-001/PHYSICAL-RESULTS-001.md) |
 | Historical O2 camera matrix | 99 cohorts / 9,504 frames across six voxel families; pooled median/p95/max 41.751/52.974/56.059 ms; all pass 12 FPS | [Physical framing report](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physical-framing-ab-001/scene-camera-matrix-001/analysis/PHYSICAL-RESULTS-001.md) |
 | Corrected three-scene O2 image | Stormglass, Verdant Sink and Citadel Pass: 9 cohorts / 864 samples per scene; worst maxima 52.091/73.323/51.398 ms; all 2,592 measured samples pass 12 FPS | [Exact-image physical report](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/scene-trio-stress-spatial-fix-001/analysis/PHYSICAL-RESULTS-001.md) |
 | Historical Stormglass v2 O2 image | v2a/v2b: 9 cohorts / 864 samples per scene; max 49.034/50.220 ms; all 1,728 measured samples pass 12 FPS; pooled median/p95/max 47.976/50.000/50.220 ms | [Exact-image physical report and 12 FPS analyzer](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/stormglass-v2-install-001/physical-qualification-001/PHYSICAL-RESULTS-001.md) |
@@ -94,6 +103,35 @@ Results belong to their exact firmware hashes, workload, transport, parameters
 and sample windows. The richer SRAM screen of preserved HQ scenes and the
 earlier HQ application are different configurations. They must not be merged
 into one claimed pass count.
+
+## Stormglass l/m/n measured kernel lessons — 2026-12-05
+
+The clean O3-application/O2-dependency comparison image has completed 60 cohorts
+and 5,760 frames. All pass the 12 FPS floor, none reaches 28 FPS; all final
+software frame/state pairs match native 126-step oracles. The primary matrix
+has median FPS 23.71/17.53/18.11 for Lantern/Amber/serial Breakwater.
+
+Same-image preset 0 kernel comparisons hold the raster worker, palette, seed,
+camera, transport and native pixels fixed. Bounded Lantern update time is
+11.262 ms versus direct15.557 ms on one core; with the compute worker it is
+5.802 versus 8.069 ms. These are 27.6%/28.1% update reductions, but only 7.7%/4.8%
+complete-frame interval reductions. Visibility-only traversal is slightly
+slower than direct on one core:15.838 ms. Reduced expression counts did not
+predict this result.
+
+Interleaved Breakwater with the compute worker reduces update time from
+18.737 to 9.088 ms and complete-frame median from 55.115 to 45.786 ms. Grouped-four
+is effectively tied (9.099 /45.791 ms). Prefer the simpler interleaved path for
+now; grouped mapping has no demonstrated extra benefit. Serial Breakwater
+ignores the compute-worker setting, confirmed by identical measured timings.
+
+The independent [DMA preparation candidate](../experiments/voxel-worlds-003/prototype-dma-overlap-002/README.md),
+[Amber kernels](../experiments/voxel-worlds-003/prototype-amber-kernel-002/README.md)
+and [exact update batching](../experiments/voxel-worlds-003/prototype-voxel-update-batch-001/README.md)
+have host evidence and cross-review but no physical speedup claim. Batching
+addresses the normal interactive loop's repeated full projections during
+catch-up; the fixed one-step benchmark cannot evaluate that scheduler change.
+See the [physical tables and raw audits](../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md).
 
 ## Saltglass display-path investigation
 
@@ -110,8 +148,11 @@ strip before waiting for the previous DMA, then submit it already prepared.
 The current display pipeline renders the next block while transfer is active,
 but drains DMA before doing conversion in `submit()`. The integrated review
 estimates that about 2.6–2.8 ms of conversion may move into roughly 2.25 ms of
-strip transfer overlap. This has not been implemented or physically tested;
-shared SRAM contention and scheduler effects may reduce or erase the gain.
+strip transfer overlap. This is now implemented as the isolated
+[DMA preparation candidate](../experiments/voxel-worlds-003/prototype-dma-overlap-002/README.md)
+with live control, exact host/lifetime tests and a retained-method Xtensa probe.
+It remains outside the installed image and has not been physically timed;
+shared SRAM contention and scheduling may reduce or erase the gain.
 The detailed [optimization review](../experiments/voxel-worlds-003/prototype-skyreef-performance-001/cross-review/saltglass-integrated-optimization-review-001.md)
 and [Saltglass campaign evidence](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/README.md)
 keep measurements, estimates and open tests separate. The startup OTA
@@ -184,9 +225,9 @@ analysis](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/physica
 
 The separate Foundation instrument retains its own numerical, native desktop
 and target-build findings in [MISSION-FINDINGS](MISSION-FINDINGS.md). Its
-normal 30 fps scheduling cap is a control setting. No achieved physical FPS,
-touch latency or sustained target-memory result is claimed for that
-application until its own board campaign is recorded. Its state arenas,
+normal 30 fps scheduling cap is a control setting. The measured image/workload
+combinations are recorded above; touch latency and full-lineup physical
+qualification remain separate. Its state arenas,
 simulation resolutions and rendering alternatives belong to that lane's
 [architecture](ARCHITECTURE.md) and [display contract](DISPLAY.md), rather than
 the richer timing tables here.

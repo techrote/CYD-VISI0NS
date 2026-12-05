@@ -1,0 +1,344 @@
+# Voxel display pipeline: budgets, measured gains and next experiments
+
+This guide records what the classic ESP32 CYD display path has demonstrated,
+which changes preserve output, and which candidates still need device testing.
+The working target is native 320×240 RGB565 on the mission ESP32-D0WD-V3 at
+240 MHz with a 40 MHz ILI9341 SPI bus, 4 MiB flash and no PSRAM. Measurements
+belong to their exact images. The [current board record](../CURRENT-STATE.md)
+and [qualification contract](../QUALIFICATION.md) govern new runs.
+
+## 1. Budget pixels and the bus before optimizing the scene
+
+A full frame is 76,800 pixels × two bytes = **153,600 bytes**, or 1,228,800
+bits. At 40 MHz the ideal payload-only floor is **30.720 ms**, equivalent to
+32.55 full frames/s. Commands, CPU preparation, scheduling and synchronization
+consume additional time. A smaller indexed field or greyscale palette can
+reduce computation/storage but sends the same bytes when expanded into a full
+RGB565 screen. This programme preserves native output resolution.
+
+| Workload deadline | Complete interval | Budget beyond the ideal wire payload |
+|---|---:|---:|
+| 32 FPS | 31.250 ms | 0.530 ms |
+| 30 FPS | 33.333 ms | 2.613 ms |
+| 28 FPS | 35.714 ms | 4.994 ms |
+| 24 FPS | 41.667 ms | 10.947 ms |
+| 12 FPS floor used for the current detailed worlds | 83.333 ms | 52.613 ms |
+
+These are arithmetic budgets, not performance results. For an interval floor,
+every measured interval must meet the bound; a median or P95 pass has a
+different scope. Rendering can overlap DMA, while current voxel projection
+runs before presentation. Optimizing a stage already hidden under DMA may
+leave the complete interval unchanged.
+
+## 2. What the physical measurements actually show
+
+| Exact image / workload | Relevant physical result | Scope |
+|---|---|---|
+| Historical retro candidate #18, 40 MHz, stream/16 rows/PIPE1 | Full 140-scene run: worst scene P95 30.774 ms; repeated 36-scene 32 FPS group: 30.776 ms | Different laboratory firmware with prepared wire-order tiles and cross-frame overlap. Three LCD GRAM readbacks match their host references. |
+| Integrated Renaissance O3 image `93bab76b…594342` | Present P50 34.556 ms, P95 35.457 ms; complete interval P50 48.220 ms | 48 cohorts / 4,608 timed frames, four voxel families. Update, raster and display phases have separate costs. |
+| Stormglass l/m/n O3 image `86e07ef4…6dc72` | Primary-scene present medians 34.941 / 34.700 / 34.849 ms; complete rates 23.71 / 17.53 / 18.11 median FPS | 36 primary cohorts / 3,456 timed frames. Same-image kernel comparison adds 24 cohorts / 2,304 frames. |
+
+The latest [l/m/n physical report](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md)
+binds the 60 cohorts / 5,760 frames to source
+`9d3ce64d9933048e745a4977de1d61693929fc56`, clean tree
+`5411fd31f6cf15d69abb43a873d3582860169853402e55e70c5b992665f32c45`,
+and application SHA-256
+`86e07ef403fbd50ff064aaab3f3f4f505afc3040d5f81cd68b05303d9576dc72`.
+The image is 777,472 bytes. Each cohort has 30 warmups and 96 measured frames,
+one fixed simulation step per present, HUD/cap/damage off and full native
+generation/transmission. All intervals pass 12 FPS; none meets the 28 FPS
+stretch. Final software frame/state pairs match the native oracles.
+
+The earlier [Renaissance exact-image report](../../experiments/voxel-worlds-001/evidence/native-rendering-renaissance-001/final-physical-campaign-002/PHYSICAL-QUALIFICATION.md)
+records simulation/update P50 12.405 ms, raster 6.003 ms, compose 0.068 ms,
+submit 2.788 ms and explicit wait 24.445 ms. These durations overlap inside
+presentation; summing them would count time more than once. The current
+Foundation display path spends roughly 34–35 ms presenting these workloads,
+several milliseconds above the wire floor, even before scene update and loop
+scheduling are included. There is room to investigate transport preparation,
+but a display improvement alone will not remove Amber's roughly 21 ms update.
+
+The [retro transport qualification](../../experiments/physical-envelope-001/evidence/retro-catalog-candidate-002/TRANSPORT-QUALIFICATION-001.md)
+shows that 30.77 ms is physically achievable on this board with another
+pipeline. It does not prove that the current Foundation implementation or its
+new DMA candidate attains that number. Service intervals do not measure panel
+scanout, optical tearing or contact-to-photon latency. Current l/m/n software
+hashes do not read back LCD GRAM.
+
+## 3. The existing pipeline and its ownership contract
+
+The relevant implementation is [Pipeline](../../src/display/pipeline.cpp), its
+[interface and timing fields](../../include/visions/display/pipeline.h), and
+the [Lovyan adapters and persistent worker](../../src/display/esp32.cpp).
+The firmware [loop/configuration](../../src/platform/esp32/main.cpp) owns all
+LCD API calls. `Esp32Rows` can render or compute on core 0, but it does not
+submit LCD transfers. Each render/compute job completes before its call returns.
+
+For ping-pong strips, the current sequence is:
+
+```text
+DMA reads A
+  render B -> compose B -> optional native cache compare/copy B
+  wait for A -> swap B to SPI byte order -> submit B
+DMA reads B
+  render A -> ...
+```
+
+Only one transfer is outstanding. Successful `submit()` borrows that buffer
+until `wait()` returns. A rejected submit borrows nothing; wait releases its
+borrow even when reporting failure. The peer is safe for CPU writes. Buffer
+lifetimes extend through the final drain and `endFrame()`, before scene
+release, reconfiguration, OTA receive or application transition can reuse memory.
+
+This arrangement already overlaps row generation with transfer. Conversion
+inside `submit()` occurs after draining the preceding transfer, so it remains
+serialized between strips. Removing the wait without replacing its ownership
+contract can let the CPU overwrite bytes still being read by DMA. The useful
+change is to move safe CPU work earlier while preserving that barrier.
+
+Service callbacks may poll/enqueue input and drain telemetry. They cannot
+replace scenes, mutate palettes, reconfigure the pipeline, release buffers or
+issue another display transaction during a frame. Preserve the explicit
+scheduling/yield behavior and measure service gaps after pipeline changes.
+
+## 4. Strip height: useful tuning, bounded by allocation and measured scope
+
+| Buffer plan | Pixel-storage bytes | Qualification boundary |
+|---|---:|---|
+| One blocking 320×1 RGB565 row | 640 | Generic scanline reference can use one buffer. |
+| Two 320×4 strips | 5,120 | Arithmetic storage requirement; existing firmware keeps maximum-size allocations. |
+| Two 320×8 strips | 10,240 | Generic pipeline and historical physical comparisons. |
+| Two 320×16 strips | 20,480 | Current l/m/n full-image allocation and physical campaign. |
+| Two 320×32 strips | 40,960 | Generic pipeline and candidate host tests support 32; current firmware hard limit is 16, so this is not an admitted physical option. |
+
+The current application allocates two buffers at `kMaxRows=16`, regardless of
+the selected `pipeline 1/4/8/16` setting. Reducing the configured row count does
+not release those reservations. DMA storage must be internal, DMA-capable and
+four-byte aligned; preserve padding, odd-tail behavior and capacity checks.
+Raising the hardware cap to 32 would add 20,480 bytes to the two-buffer plan
+and needs startup/transition allocation, stack, touch-service and endurance checks.
+
+The [historical Voxelworld 30-case sweep](../../experiments/voxel-worlds-003/evidence/voxel-pipeline-sweep-001/README.md)
+tested 4/8/16 rows on one O2 image. Strip height alone made little difference
+to most full intervals; preset 1 missed its 20 FPS floor in every tested mode.
+Parallel rows reduced its raster median from about 8.9 to 4.8 ms, while the
+complete interval remained about 54 ms. This is a useful example of optimizing
+a slice that was largely hidden under transfer.
+
+In the separate retro stream/PIPE1 firmware, 16/8/4 rows produced worst scene
+P95 intervals 30.774/30.813/30.901 ms. Sixteen rows was the measured winner
+there, by tens to hundreds of microseconds. That result does not qualify 32
+rows or set a universal best size for a different scene/display implementation.
+
+## 5. Window versus continuous stream
+
+`LovyanSink` uses `pushImageDMA()` for each rectangle. `LovyanStreamSink`
+sets one full-frame address window, then writes successive full-width bands
+using `writePixelsDMA()`. Stream validates contiguous y order, starts at row
+zero and holds exclusive LCD transaction ownership. Both send the same
+153,600 pixel bytes for a full frame. Stream cannot silently accept sparse
+damage rectangles or intervening LCD commands.
+
+The [Stormglass v2 O2 A/B](../../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/stormglass-v2-install-001/transport-stream-ab-001/PHYSICAL-TRANSPORT-AB-001.md)
+measured 3,456 frames with matching software hashes. Stream improved pooled
+median intervals by about 0.9 ms: v2a 46.082→45.179 ms and v2b
+48.988→48.036 ms. Mean rates rose 21.562→21.890 and 20.443→20.682 FPS.
+V2b's peak instantaneous rate did not improve even though its tail improved.
+
+In the latest l/m/n preset-0 Lantern cohorts, stream versus window present
+medians are 34.752 versus 35.297 ms, and complete medians 42.067 versus
+42.827 ms. See the [configuration CSV](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/qualification-001/groups.csv).
+The earlier Renaissance image showed small or negligible complete-rate
+differences in several matched groups. Keep both transports available and
+measure the current image; address-window savings are not a frame-rate multiplier.
+
+## 6. Free-peer byte-order preparation: implemented candidate, not a physical gain
+
+The isolated [DMA candidate](../../experiments/voxel-worlds-003/prototype-dma-overlap-002/README.md)
+moves the same scalar swap before the preceding wait:
+
+```text
+DMA reads A
+  render B -> compose/cache B -> swap free B -> wait for A -> submit B
+```
+
+Composition, dirty-cache comparisons and copies still operate on native
+RGB565. Preparation checks that its range cannot overlap the pending DMA
+borrow. Submission recognizes the prepared pointer/rectangle and avoids a
+second swap. Repeated preparation, mismatched submission, invalid storage and
+overlapping borrowed ranges reject; error cleanup cancels prepared state.
+The default `Sink::prepare()` hook is a no-op for other sink implementations.
+Final drain and first-frame OTA confirmation remain required.
+
+The [live-control combined patch](../../experiments/voxel-worlds-003/prototype-dma-overlap-002/RUNTIME-CONTROL.md)
+adds default-off `prepare 0/1` so both modes can be measured on one installed
+image. Effective mode is reported by status and `bench_begin`, survives strip,
+damage, transport and scene changes, and is blocked during active benchmark
+phases. The original preparation-only patch is preserved; apply one combined
+candidate, not both. Existing capture profiles do not yet vary/group the new
+mode, so extend their strict plan and grouping before a physical comparison.
+
+`prepare_us` records conversion CPU work explicitly; `submit_us` measures
+legacy conversion plus submission when disabled, and direct submission when
+enabled. The new sample field costs **512 bytes** for 128 stored samples, plus
+adapter metadata and one eight-byte `FrameStats` counter. It allocates no new
+pixel buffer and performs no per-frame heap allocation. Measure the actual
+complete-app static/runtime delta after integration.
+
+Host validation covers 120 exact frames across both adapters, preparation
+off/on, rows 1/4/7/8/16/32, composition, dirty-cache/skips, damage and failure
+recovery; the existing 60-frame adapter suite also passes. The live-control
+firmware-source model passes five cases and retains a 720-record synthetic
+transcript, including exact off/on image/state hashes and rejection during
+warmup/collection/dump. These establish software behavior, not device timing.
+
+Its deterministic model uses fifteen strips, 270 µs rendering, 200 µs scalar
+swap, 10 µs submission and 2,048 µs transfer per strip. Moving preparation
+reduces **simulated** presentation from 34.140 to 31.340 ms while retaining
+3.000 ms conversion work. The 2.800 ms saving is not a forecast: SRAM
+contention, library waits, scene cost and scheduling must be measured on target.
+There is currently **no physical DMA-preparation speedup result**.
+
+The existing [aligned pair-swap implementation](../../src/display/byte_order.cpp)
+is another exact alternative. It transforms two RGB565 pixels per 32-bit
+operation, preserves odd tails and falls back on unsuitable alignment. The
+[byte-order evidence](../../tests/display/evidence/byte-order.json) includes
+all 65,536 values, guards/involution, sanitizers and Xtensa O2 compilation.
+Its shorter assembly loop is a reason to test it after isolating overlap,
+not evidence of a physical speed gain. Keep scalar preparation first so
+scheduling and conversion-kernel changes can be distinguished.
+
+## 7. Core allocation and memory bandwidth
+
+The same persistent `Esp32Rows` worker supports update compute and row raster
+jobs sequentially. Main and worker own disjoint ranges and join before later
+code mutates job state or submits its output. A scene must dispatch work to use
+the update worker; enabling the setting alone does not create parallelism.
+
+The latest same-image Breakwater comparison demonstrates this: the serial
+variant stays around 18.737 ms update / 55.115 ms complete interval with either
+compute setting. Interleaved worker mode reaches 9.088 ms update / 45.786 ms
+complete interval, about 51.5% and 16.9% reductions. Grouped-four is effectively
+tied at 9.099 / 45.791 ms. These are schedule/projection gains, not DMA gains.
+See the [kernel matrix](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/kernels-001/groups.csv).
+
+CPU and DMA share internal memory bandwidth. Moving conversion into the DMA
+window may add contention; splitting tiny row tasks may add notification/join
+overhead. Record main/worker render time, join time, update time and complete
+interval rather than inferring useful work from task-busy counters. Do not
+nest row and compute jobs on the one worker.
+
+The current 101,376-byte scene arena contains 16,384 bytes of heights, 8,192
+packed-material bytes and a 76,800-byte indexed image. Two 16-row strips add
+20,480 bytes: **121,856 bytes** for that scene-plus-strip storage, before
+objects, palettes, RTOS, telemetry, driver state and stacks. Current l/m/n
+sample minima are 128,128 bytes free internal heap and an 86,004-byte largest
+block. Neither figure is interchangeable with nominal 327,680-byte DRAM.
+
+Generic exact dirty-tile comparison additionally needs a full RGB565 cache,
+153,600 bytes. That cache alone exceeds the current measured free heap and
+largest block, and is not implicitly admitted by the target. The current voxel
+camera frames generate/transmit every pixel; partial updates need genuinely
+unchanged screen regions or a different explicit storage plan. Controller
+scrolling is not part of the qualified Foundation paths described here.
+
+## 8. Catch-up scheduling can obscure the result
+
+Interactive playback can perform up to four fixed `App::step()` calls before
+one presentation. Current l/m/n updates rebuild their entire indexed image
+on each call. The controlled benchmark instead uses exactly one step per
+present. A good one-step timing result therefore does not prove smooth normal
+playback when catch-up repeatedly multiplies projection work.
+
+The separate [exact update-batching candidate](../../experiments/voxel-worlds-003/prototype-voxel-update-batch-001/README.md)
+retains every camera/time/state update but projects only the final image in a
+batch for these static-map scenes. It passes 3,072 full-image/state native
+comparisons, preserving 7,680 steps; update projection calls fall from 6,720
+to 2,688 for its chosen 1/2/3/4-step mixture. Feedback scenes retain the
+default sequential fallback. The interactive scheduler branch, target stack
+use and physical motion still need qualification. Its single-step benchmark
+path is deliberately unchanged, so that benchmark cannot prove this saving.
+
+## 9. Preserve negative compiler and evidence findings
+
+The DMA compile probe's global O3 attempt hit a GCC 8.4 internal compiler error
+in LovyanGFX's floating gradient code. Application O3 with framework/library
+O2 compiles successfully. Keep these optimization scopes distinct in the
+manifest; a global flag can affect dependencies as well as the scene.
+
+An initial constructor-only probe linked successfully but O3 and section
+garbage collection discarded all candidate rendering methods. The corrected
+probe uses volatile function/member pointers and a false runtime gate to
+retain both sinks' prepare/submit methods, `Pipeline::present()` and scalar
+swap. The [symbol receipt](../../experiments/voxel-worlds-003/prototype-dma-overlap-002/evidence/target-symbols-002.json)
+proves all six are present in the ELF. The probe was not executed on hardware;
+its 22,012-byte RAM / 312,709-byte linked-flash figures are framework-inclusive
+probe sizes, not full application budgets. A successful link alone is too weak
+to claim that the intended code survived optimization.
+
+The live-control telemetry bound initially omitted the OTA build marker's
+colon plus 64-character source-tree suffix. The [corrected receipt 002](../../experiments/voxel-worlds-003/prototype-dma-overlap-002/evidence/runtime-capacity-002.json)
+uses the full marker and longest experimental ID: status is bounded to 1,421
+bytes below its 1,535-byte formatting limit; the finish batch is 2,819 bytes
+within its 3,001-byte reservation, leaving 182 bytes. The older 001 receipt
+and original embedded script output are retained as superseded evidence.
+New fields must pass the actual format/ring bound, not just an average live row.
+
+## 10. Reproduce, integrate and compare without changing the experiment
+
+Run offline checks from the repository root:
+
+```powershell
+& experiments/voxel-worlds-003/prototype-dma-overlap-002/tools/build-runtime.ps1
+python -m platformio run -d . -c experiments/voxel-worlds-003/prototype-dma-overlap-002/platformio.probe.ini -e dma-overlap-probe
+python experiments/voxel-worlds-003/prototype-dma-overlap-002/tools/check_target_symbols.py
+git apply --check experiments/voxel-worlds-003/prototype-dma-overlap-002/prepare-live-control.patch
+```
+
+The PowerShell tool discovers CMake on PATH or Visual Studio 2022 Build Tools.
+The probe command compiles an isolated incomplete application; never upload
+that probe. The generators write only their experiment directories. Apply the
+reviewed combined patch to a matched experimental worktree, build the complete
+`cyd-serial-ota-stormglass-lmn` resident-OTA lane, and package into a fresh
+directory with the normal fingerprint/manifest gates. Keep the rollback hook,
+receiver protocol, slot layout, first-frame self-test and final VALID check.
+The [operator guide](../../experiments/voxel-worlds-003/serial-ota-prototype/QUALIFICATION.md)
+and [current next experiments](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/NEXT-EXPERIMENTS.md)
+give the installation and campaign boundaries. The live-control variant still
+requires this full target build before physical admission.
+
+For the same-image DMA A/B, keep 240/40 MHz, seed, preset, palette, parameters,
+horizon, strip height, raster/compute workers, HUD, cap and damage fixed. Select
+the mode between cohorts, confirm both status and `bench_begin`, and use
+repeated ABBA ordering to expose drift. Begin with the three primary scenes,
+both transports, preset 0 and two repeats per mode: 24 cohorts / 2,304 timed
+frames at 96 samples each. Keep captures in fresh directories and preserve
+invalid/missed runs. The existing strict rig needs its mode plan/grouping
+extended rather than silently mixing prepare settings.
+
+Collect the complete correlated begin/sample/end sequence, full source/image
+provenance, exactly one fixed step, all 76,800 pixels and submission counts,
+state/frame hashes, interval P50/P95/P99/max, prepare/submit/wait/present times,
+worker/join costs, service gaps, heap/largest block and stack high-water.
+Do not send status or configuration traffic inside timed cohorts. Compare
+the native final oracles and obtain LCD readback/owner motion review separately.
+
+The [l/m/n rig guide](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/README.md)
+documents the offline plan, single-owner non-reset COM28 link, strict raw-UART
+audit and parameter/palette mappings. It verifies mission MAC, clocks,
+manifest/installation receipt, source-tree fingerprint and VALID slot before
+configuration. Never identify a board from its COM number alone. Existing
+owner authorization covers the mission's resident updates; subagents do not
+open ports.
+
+To regenerate the completed physical tables without opening UART:
+
+```powershell
+python experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/write_report.py
+python experiments/voxel-worlds-001/evidence/native-rendering-renaissance-001/analyze_final_campaign.py
+```
+
+Accept a pipeline change from measured complete-frame tails, output parity,
+memory/service stability and scene motion. Keep shorter draw distance, fewer
+layers, alternate materials and other visual approximations explicit optional
+variants so an exact scheduling experiment is not confounded by less work.

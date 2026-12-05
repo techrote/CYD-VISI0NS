@@ -18,7 +18,31 @@ New physical work is in
 [`../evidence/stormglass-lmn-physical-001/`](../evidence/stormglass-lmn-physical-001/).
 Preflight and four repeated Renaissance/Tidelock preset-0 cohorts confirmed the
 previous clean O3 image, source tree `722deee8…7bae`, VALID in slot `0x190000`.
-New candidate install and scene timings are pending their own receipts.
+The new clean l/m/n app is now installed: source commit
+`9d3ce64d9933048e745a4977de1d61693929fc56`, tree
+`5411fd31f6cf15d69abb43a873d3582860169853402e55e70c5b992665f32c45`,
+app SHA-256 `86e07ef403fbd50ff064aaab3f3f4f505afc3040d5f81cd68b05303d9576dc72`,
+777,472 bytes, running/selected `0x10000`, VALID. The retained-session
+`install-candidate-001/receipt.json` captures first-frame self-test PASS.
+The exact archived package is `installed-image-001/ota-app-only/` in that
+campaign folder. Primary qualification completed 36 cohorts / 3,456 frames;
+all pass 12 FPS, worst 59.119 ms, no 28 FPS samples. All final software hashes
+match native oracles. Median FPS: l23.71, m17.53, n-serial 18.11. Read the new
+physical report. Kernels-001 is also complete: 24 cohorts / 2,304 frames, raw
+and native audits PASS. Bounded Lantern update is 5.802 ms vs direct8.069 ms with
+the worker; visibility-only is no win. Breakwater interleaved update9.088 ms vs
+serial 18.737 ms, total45.786 ms vs55.115 ms. Current audition: interleaved Breakwater,
+preset 0, palette2, HUDoff, cap30, compute/rasterworkers on, advancing/VALID.
+There is no active COM28 owner after selected-runtime-001 was recorded.
+
+Next concrete action: integrate the independently reviewed combined DMA
+`prototype-dma-overlap-002/prepare-live-control.patch` into a fresh candidate,
+keep defaultoff, build/package/update through resident loader, and run matched
+prepare0/1 cohorts with mode asserted in status/bench_begin and grouping keys.
+Use corrected runtime-capacity-002;001 is superseded. Preserve this baseline.
+Then evaluate `prototype-amber-kernel-002` (variants0/1 first, optional8736 B LUT),
+and `prototype-voxel-update-batch-001` for interactive multiple-step projection
+cost. Both have exact host evidence and cross-review, but no physical gain yet.
 
 The next pipeline candidate is
 [`../prototype-dma-overlap-002/README.md`](../prototype-dma-overlap-002/README.md).
@@ -69,7 +93,7 @@ must not open serial ports or flash hardware. Serialize all board operations.
 | App SHA-256 | `0d65a6a28662344d7052d944742bc15d22e73be358cf75c6ae69a24bf91ea132` (669,504 bytes) |
 | Source-tree fingerprint | `0ce3c10c0b5e04fa670dfd4504b71fa00b45d4f6a7b8e73fd951768e31bd7a51` at dirty commit `1671aa12eabf3c48362a38bd02579a01575ad5e7` |
 | Build/package | O2, 240 MHz CPU, 40 MHz LCD; package `out/stormglass-v2-registered-001/ota-app-only/` |
-| Active display state | Stormglass v2a preset0, HUD off, 320×240, stream transport selected after matched A/B |
+| Active display state | Stormglass v2a preset 0, HUD off, 320×240, stream transport selected after matched A/B |
 | Qualification | Window and stream: 36 cohorts / 3,456 samples, three presets × three repeats per scene per path; all met 12 FPS, worst 50,220 µs (19.91 FPS) |
 | Runtime resources | Scene arena 101,376 B; lowest measured free internal heap 126,956 B; largest free block 86,004 B |
 | Startup evidence | Image is selected, VALID and reports ready; one-shot `ota_self_test` was not captured during uploader installation and remains a separate evidence gap |
@@ -123,7 +147,7 @@ Some older prototype documents and generated package READMEs describe their
 pre-qualification state. The current operator guide and physical receipts
 supersede those historical first-install claims. The current app is the
 Stormglass v2 image recorded above. The corrected trio remains a prior physical
-checkpoint, while Saltglass depth72 and depth48/56 remain older historical
+checkpoint, while Saltglass depth 72 and depth 48/56 remain older historical
 images; each report remains bound to its own exact app hash.
 
 ## Routine native application update
@@ -446,7 +470,7 @@ outside firmware fingerprint inputs:
 | Prototype | Design/evidence | Bounds and checks | Qualification |
 |---|---|---|---|
 | [Skyreef / Cloudreef Run](../prototype-skyreef-performance-001/README.md) | v002 broadens floating mesas and adds an air gap above cloud decks; three native motion previews | 101,376 B arena; max 14,080 projection samples/update; deterministic replay, serial/four-thread parity and Xtensa compile checks | Native only; target integration and >28 FPS physical qualification remain open |
-| [Saltglass Dunes](../prototype-saltglass-dunes-001/README.md) | Three-palette salt valley; route fields tile over 128 rows | 101,376 B arena; 11,520 visits at depth72; direct seam captures and serial/four-thread parity | Integrated; at this earlier checkpoint the depth72 O2 image was installed; the original 180-cohort >28 FPS matrix is complete and bound to its earlier image; depth and camera comparisons are complete at the 12 FPS floor |
+| [Saltglass Dunes](../prototype-saltglass-dunes-001/README.md) | Three-palette salt valley; route fields tile over 128 rows | 101,376 B arena; 11,520 visits at depth 72; direct seam captures and serial/four-thread parity | Integrated; at this earlier checkpoint the depth 72 O2 image was installed; the original 180-cohort >28 FPS matrix is complete and bound to its earlier image; depth and camera comparisons are complete at the 12 FPS floor |
 | [Abyssal Archive](../prototype-abyssal-archive/README.md) | Low-camera flooded nave, aisle, piers and broken ribs; three palettes | 101,376 B arena; max 15,764 observed samples; Xtensa `-Os/-O2/-O3` checks | Native only; wrap-adjacent silhouette comparison pending; >28 FPS unproven |
 
 Cross-review recommends Saltglass first, Skyreef second for stronger visual
@@ -544,7 +568,7 @@ parameter controls eye height 27–39. Max draw depth is selected at compile
 time. Three matched O2 images at max depth 48/56/72 were measured with the
 same route, high eye, horizon, transport and pipeline. Their median complete
 frame intervals were 37.010/37.001/37.000 ms; fewer projection visits did not
-materially increase full-frame cadence, so depth72 stays the quality default.
+materially increase full-frame cadence, so depth 72 stays the quality default.
 
 The combined physical camera sweep covers Voxel Worlds, Tidelock, Rift
 Causeway, Canopy, Saltglass and Solar Flux: 99 cohorts / 9,504 samples, pooled

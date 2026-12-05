@@ -5,7 +5,39 @@ handovers and evidence directories describe their own source/image
 checkpoints. A repository merge or a new host build does not change the
 firmware on a physical board.
 
-## Mission CYD
+## Active Stormglass l/m/n experiment — 2026-12-05
+
+COM28 was updated through the resident serial loader to the explicit
+`cyd-serial-ota-stormglass-lmn` lane. Its 39-scene roster includes seven gated
+scene/kernel selections; ordinary builds retain the previous 32-scene roster.
+Application sources use O3; framework/libraries use O2. CPU/LCD remain 240 MHz /
+40 MHz, native 320×240, with two 16-row strips and a 101,376-byte scene arena.
+
+| Installed identity | Value |
+|---|---|
+| Source commit, clean | `9d3ce64d9933048e745a4977de1d61693929fc56` |
+| Source-tree SHA-256 | `5411fd31f6cf15d69abb43a873d3582860169853402e55e70c5b992665f32c45` |
+| Application SHA-256 | `86e07ef403fbd50ff064aaab3f3f4f505afc3040d5f81cd68b05303d9576dc72` |
+| Application bytes / slot | 777,472 / 1,572,864 |
+| Running / selected slot | `0x10000`, VALID; first-frame self-test PASS |
+| Exact package / installation | [App-only package](../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/installed-image-001/ota-app-only/manifest.json), [retained-session receipt](../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/install-candidate-001/receipt.json) |
+
+The primary-scene matrix completed 36 cohorts / 3,456 frames, all within the
+12 FPS floor. Pooled P95/P99/worst intervals: 58.050/58.842/59.119 ms; none met
+28 FPS. All nine preset groups matched across transports/repeats, and all 36
+final frame/state pairs matched exact 126-step native oracles. Minimum free
+heap/largest block: 128,128/86,004 B. The exact-output kernel matrix also passed:
+24 cohorts / 2,304 frames, all final software hashes matching native oracles.
+Breakwater interleaved update is 9.088 ms versus serial 18.737 ms, with complete
+frame medians 45.786 versus 55.115 ms. Lantern bounded/direct update medians
+are 5.802/8.069 ms with the worker; visibility-only is no improvement. See
+[the l/m/n campaign](../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/README.md).
+See [the physical report](../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md)
+for scene-specific timing and scope. The independent DMA-preparation
+candidate remains outside this image. Earlier image-specific results below
+remain historical evidence; they do not characterize this new image.
+
+## Previous four-family mission image
 
 The mission CYD is COM28, MAC b8:bb:11:82:b2:24, ESP32-D0WD-V3 revision
 3.1 with 4 MiB flash and no PSRAM. CPU is 240 MHz; ILI9341 writes are 40 MHz
@@ -89,7 +121,7 @@ memory content; optical cadence, tearing and animation appeal require their
 own observations. A source merge accepts research and reproducibility; it
 does not convert pending or failed measurements into physical acceptance.
 
-## Current voxel campaign
+## Previous four-family voxel campaign
 
 The exact installed O3 image contains the original native voxel worlds, Tidelock,
 Renaissance and Expedition. The final physical matrix exercised Voxelworld,
@@ -137,13 +169,12 @@ ledger and reports.
    image after the optimization choice is frozen.
 4. Expand physical timing to the remaining registered scenes before describing
    the whole Foundation lineup as qualified.
-5. Keep Stormglass v2c–v2n prototypes outside the registered firmware until
+5. Keep Stormglass v2c–v2k prototypes outside the registered firmware until
    host cross-review and a matched target image provide useful evidence. v2g
    retains a visual HOLD; v2i–v2k have host replay and bounded compile evidence
-   only; v2l–v2n now have host parity/work-count evidence and compile probes for
-   PR #27's visibility/depth, exact scanline-stepper and column-scheduling
-   techniques. None of those prototypes has a physical FPS result or a proven
-   on-device speedup.
+   only. v2l–v2n now have the gated application and physical evidence at the top
+   of this document. Next compare the exact-output DMA, Amber and update-batch
+   candidates, followed by longer endurance and full interactive timing.
 
 [Build and run](BUILD-AND-RUN.md) gives reproducible host, build and capture
 commands. [Performance](PERFORMANCE.md) explains the measured transport limits

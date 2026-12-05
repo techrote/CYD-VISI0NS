@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "title": "CYD voxel rendering and performance reference",
+  "entry": "docs/voxel-techniques/README.md",
+  "measured_checkpoint": {
+    "source_commit": "9d3ce64d9933048e745a4977de1d61693929fc56",
+    "source_tree_sha256": "5411fd31f6cf15d69abb43a873d3582860169853402e55e70c5b992665f32c45",
+    "app_sha256": "86e07ef403fbd50ff064aaab3f3f4f505afc3040d5f81cd68b05303d9576dc72",
+    "cohorts": 60,
+    "timed_frames": 5760,
+    "report": "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md"
+  },
+  "guides": [
+    {
+      "path": "docs/voxel-techniques/RENDERING.md",
+      "tags": ["heightfield", "voxel-space", "packed-material", "indexed-colour", "camera-route", "horizon", "forest", "sprite", "sun", "filament", "ocean", "aurora"],
+      "questions": ["How are native voxel worlds composed?", "How do terrain and sprites share a coherent camera?", "Which framing changes preserve spatial coherence?"]
+    },
+    {
+      "path": "docs/voxel-techniques/KERNELS.md",
+      "tags": ["LX6", "reciprocal", "visibility", "depth-bound", "signed-quotient", "fog", "SRAM-LUT", "batch-update", "column-interleave", "negative-result"],
+      "questions": ["Which arithmetic changes actually improved target time?", "What are the exact integer domains?", "How can intermediate projection be skipped without dropping simulation steps?"]
+    },
+    {
+      "path": "docs/voxel-techniques/PIPELINE.md",
+      "tags": ["SPI", "ILI9341", "RGB565", "DMA", "ping-pong", "byte-order", "strip", "worker", "telemetry", "compiler", "ownership"],
+      "questions": ["Why do 40 MHz full frames approach a 30.72 ms floor?", "Which preparation work can overlap DMA?", "How are buffers and live test modes qualified?"]
+    }
+  ],
+  "pending_physical_candidates": [
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/RUNTIME-CONTROL.md",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/README.md",
+    "experiments/voxel-worlds-003/prototype-voxel-update-batch-001/README.md"
+  ],
+  "scope": "Measured firmware timing and software oracles are image/workload specific. Candidate host or compile evidence does not establish a target gain; LCD GRAM, optical motion and longer endurance remain separate."
+}
