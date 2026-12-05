@@ -25,16 +25,31 @@ static void arithmetic() {
   // Exhaust every reachable projection numerator, including signed boundary
   // cases, at both inherited focal lengths and the new 100-unit focal length.
   unsigned long long cases = 0;
-  for (int focal : {40, 100, 220}) for (int diff = -255; diff <= 255; ++diff)
+  for (int focal : {40, 64, 100, 220}) for (int diff = -255; diff <= 255; ++diff)
     for (int z = 2; z <= 168; ++z) {
       const int n = diff * focal;
       const int q = n / z;
+      require(voxelDivideByDepth(n,unsigned(z),65536u/unsigned(z))==q,"single-correction depth division");
       for (int limit : {q-1, q, q+1, -1, 0, 1, 240}) {
         require(voxelVisible(n,z,limit) == (q < limit), "signed visibility");
         ++cases;
       }
     }
   std::printf("visibility arithmetic: %llu cases\n", cases);
+  unsigned long long depth_cases = 0;
+  for (int focal : {40, 64, 100, 220}) for (int diff=-255;diff<=255;++diff)
+    for(int limit=-240;limit<=240;++limit) for(int depth : {2,31,64,124,168}) {
+      const int budget=diff*focal;
+      const int last=voxelLastDepth(depth,limit,budget);
+      require(last>=0 && last<=depth,"last depth bounds");
+      if(limit>0) require(last==depth,"positive skyline preserves all depths");
+      else {
+        if(last>=1) require((-budget)/last<limit,"last depth is visible at height bound");
+        if(last<depth) require((-budget)/(last+1)>=limit,"no visible next depth at height bound");
+      }
+      ++depth_cases;
+    }
+  std::printf("conservative depth bound: %llu cases\n",depth_cases);
   for (bool grouped : {false, true}) {
     std::array<unsigned,kWidth> seen{};
     for (unsigned work=0; work<kWidth; ++work) {
@@ -146,8 +161,60 @@ static void routes() {
       i.scene->info().id,preset,seams,minimum_clearance,downward,upward,images.size());
   }
 }
+static void landscapes() {
+  // Exercise the actual arena and camera on each of the six new routes. The
+  // four open-world revisions must retain a useful visible sky at default
+  // and higher altitudes; the two intentional canyon routes are exempt.
+  for(unsigned family=0;family<2;++family) for(unsigned preset=0;preset<3;++preset) {
+    Instance i(family==0 ? makeRenaissance() : makeExpedition());
+    const auto& meta=i.scene->info();
+    require(i.scene->init(i.arena,meta.default_seed,preset),"landscape init");
+    require(i.arena.used()==101376,"landscape arena");
+    VoxelRouteAudit prev{};
+    require(inspectExpeditionRoute(*i.scene,prev),"landscape audit");
+    int min_clearance=255;
+    unsigned seams=0, sampled=0, min_sky=kWidth*kHeight;
+    std::set<uint64_t> frames;
+    const bool open=(family==0 && preset!=1)||(family==1 && preset==2);
+    for(unsigned f=1;f<=4096;++f) {
+      FrameContext frame{}; frame.frame=f;
+      frame.params={f<1025 ? 0.0f : f<2049 ? 1.0f : 0.5f,
+                    f<1025 ? 0.0f : f<2049 ? 1.0f : 0.5f};
+      i.scene->update(frame);
+      VoxelRouteAudit now{};
+      require(inspectExpeditionRoute(*i.scene,now),"landscape route audit");
+      const int step=f<1025 ? 9 : f<2049 ? 21 : 15;
+      require(((now.x_q8-prev.x_q8)&32767)==step,"landscape forward step");
+      const int dy=(now.y_q8-prev.y_q8)&32767;
+      require(dy<=64 || dy>=32704,"landscape lateral continuity");
+      require(std::abs(now.eye-prev.eye)<=2,"landscape eye continuity");
+      const unsigned index=unsigned(((now.y_q8>>8)&127)*128+((now.x_q8>>8)&127));
+      const int clearance=now.eye-int(i.storage[index]);
+      require(clearance>8,"landscape terrain/water clearance");
+      min_clearance=std::min(min_clearance,clearance);
+      if(now.x_q8<prev.x_q8) ++seams;
+      if(f%64==0) {
+        const auto* image=i.storage.data()+16384+8192;
+        const unsigned sky=unsigned(std::count(image,image+kWidth*kHeight,uint8_t(0)));
+        if(f>=1152 && open) {
+          // This is a geometric occlusion guard, not an aesthetic score.
+          require(sky>=kWidth*kHeight/10,"open landscape sky occlusion");
+          min_sky=std::min(min_sky,sky);
+          ++sampled;
+        }
+        frames.insert(hashBytes(image,kWidth*kHeight));
+      }
+      require(i.arena.used()==101376,"landscape frame allocation");
+      prev=now;
+    }
+    require(seams>=1,"landscape seam traversal");
+    require(frames.size()>=56,"landscape sampled temporal diversity");
+    std::printf("%s preset %u: 4096 steps, %u seams, clearance %d, %zu distinct indexed frames, open sky samples %u minimum %u pixels\n",
+      meta.id,preset,seams,min_clearance,frames.size(),sampled,sampled?min_sky:0);
+  }
+}
 int main(int argc, char** argv) {
-  if(argc==2 && std::strcmp(argv[1],"--routes")==0){routes();return 0;}
+  if(argc==2 && std::strcmp(argv[1],"--routes")==0){routes();landscapes();return 0;}
   arithmetic();
   display::NativeRows worker;
   require(worker.begin(),"worker start");

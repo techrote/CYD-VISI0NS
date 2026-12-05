@@ -18,12 +18,7 @@ constexpr std::array<uint16_t, kMaxDepth + 1> makeDepthReciprocals() {
 constexpr auto kDepthReciprocal = makeDepthReciprocals();
 
 int divideByDepth(int numerator, unsigned depth) {
-  const bool negative = numerator < 0;
-  const unsigned magnitude = unsigned(negative ? -numerator : numerator);
-  unsigned quotient = (magnitude * kDepthReciprocal[depth]) >> 16;
-  while (quotient * depth > magnitude) --quotient;
-  while ((quotient + 1u) * depth <= magnitude) ++quotient;
-  return negative ? -int(quotient) : int(quotient);
+  return voxelDivideByDepth(numerator, depth, kDepthReciprocal[depth]);
 }
 
 unsigned terrainNoise(uint32_t seed, int x, int y, unsigned cell) {
