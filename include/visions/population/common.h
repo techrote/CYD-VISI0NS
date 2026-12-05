@@ -69,7 +69,7 @@ enum SceneIndex : size_t { GateIndex, AshfireIndex, KaleidoIndex, GlyphfallIndex
   OceanIndex, CanopyVoxelIndex, RiftVoxelIndex, SolarFluxVoxelIndex,
   SaltglassDunesVoxelIndex, StormglassVoxelIndex, VerdantSinkVoxelIndex,
   CitadelVoxelIndex, StormglassV2AIndex, StormglassV2BIndex,
-  RenaissanceIndex, ExpeditionIndex, AtlasCelestialIndex, AtlasBiomesIndex, AtlasVoyagerIndex, SceneCount };
+  RenaissanceIndex, ExpeditionIndex, AtlasCelestialIndex, AtlasBiomesIndex, AtlasVoyagerIndex, StrataDepthsIndex, StrataSkyworksIndex, StrataFrontierIndex, SceneCount };
 extern const SceneInfo kInfo[SceneCount];
 Scene* makeGate(); Scene* makeAshfire(); Scene* makeKaleido(); Scene* makeGlyphfall();
 Scene* makeAttractor(); Scene* makeFlowfield(); Scene* makeMorphogen(); Scene* makeExcitable();
@@ -88,4 +88,5 @@ Scene* makeStormglassV2A();
 Scene* makeStormglassV2b();
 Scene* makeRenaissance(); Scene* makeExpedition();
 Scene* makeAtlasCelestial(); Scene* makeAtlasBiomes(); Scene* makeAtlasVoyager();
+Scene* makeStrataDepths(); Scene* makeStrataSkyworks(); Scene* makeStrataFrontier();
 }} // namespace visions::population
