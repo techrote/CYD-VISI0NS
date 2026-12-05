@@ -361,15 +361,23 @@ int main(int argc, char** argv) {
     else if (argc != 1) throw std::runtime_error("Usage: population_tests [--gallery EXISTING_DIRECTORY]");
     testChemistry(); testHighPrecisionChemistry(); testRollingFloatChemistry(); testMorphogenRaster(); testMorphogenSeedPrecision(); testComputePartitions(); testRawRowKernels(); testPackedCellular(); testSineApproximation(); testTrailDiffusion();
     size_t count = 0; const SceneInfo* info = populationSceneInfo(count);
-    require(count == 13, "Unexpected population count");
+    // Append-only registry: keep every original index stable and ensure the
+    // newly admitted families are really present, not just increase a count.
+    static constexpr const char* expected[] = {
+      "gate", "ashfire", "kaleido", "glyphfall", "attractor", "flowfield",
+      "morphogen", "excitable", "organism", "feedback", "voxel", "reticulum",
+      "fluid", "voxelworld", "tidelock", "renaissance", "expedition"
+    };
+    require(count == sizeof(expected) / sizeof(expected[0]), "Unexpected population count");
     std::set<std::string> ids;
     for (size_t i = 0; i < count; ++i) {
+      require(std::string(info[i].id) == expected[i], "Population registry identity/order changed");
       require(ids.insert(info[i].id).second, "Duplicate scene ID");
       for (unsigned preset = 0; preset < 3; ++preset) testScene(i, preset, gallery);
     }
     for (unsigned preset = 0; preset < 3; ++preset) testScene(population::MorphogenIndex, preset, gallery, true);
     require(createPopulationScene(count) == nullptr, "Out-of-range factory accepted");
-    std::cout << "Population qualification: PASS (39 presets plus 3 FP32 variants, replay, bounds, spans, admission, parameter corners, Q12 bounds, packed-byte oracle, trail-diffusion oracle, sine tolerance)\n";
+    std::cout << "Population qualification: PASS (51 presets plus 3 FP32 variants, replay, bounds, spans, admission, parameter corners, Q12 bounds, packed-byte oracle, trail-diffusion oracle, sine tolerance)\n";
     return 0;
   } catch (const std::exception& error) { std::cerr << "FAIL: " << error.what() << '\n'; return 1; }
 }
