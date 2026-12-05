@@ -10,7 +10,7 @@ MAIN = ROOT / "src/platform/esp32/main.cpp"
 TELEMETRY = ROOT / "src/platform/esp32/telemetry.h"
 LITERAL = r'"(?:\\.|[^"\\])*"'
 CALL = re.compile(r'telemetry\.(?:tryLine|line)\(\s*((?:' + LITERAL + r'\s*)+)')
-SPECIFIER = re.compile(r'%(?:\.\d+)?(?:0?\d+)?(?:llu|llx|u|s|f)')
+SPECIFIER = re.compile(r'%(?:\.\d+)?(?:0?\d+)?(?:llu|llx|u|s|f|d)')
 
 
 def formats(source):
@@ -32,7 +32,8 @@ def main():
     fatal_reasons.extend(json.loads(text) for text in re.findall(r'failure_reason\s*=\s*(' + LITERAL + r')', source))
     assert fatal_reasons
     strings = {
-        "source": "a" * 40, "source_dirty": "false",
+        "source": "a" * 40, "source_commit": "a" * 40,
+        "source_tree_sha256": "b" * 64, "source_dirty": "false",
         "build_identity": "VISIONS_BUILD:" + "a" * 40 + ":clean",
         # Maximum classic model name in pinned Arduino Esp.cpp; S2/S3 are not
         # part of this board contract. Unknown future strings fail the check.
@@ -40,6 +41,9 @@ def main():
         "scene": max(scene_ids, key=len), "transport": "window",
         "model": max(("default", "q15", "float", "maccormack", "first-order"), key=len),
         "failure": max(fatal_reasons, key=len), "ready": "false",
+        # horizon_override_row is -1 or in the validated row range 32..144.
+        "horizon_override_row": "144", "image_state": "-2147483648",
+        "state_result": "-2147483648", "qualification_reject": "false",
         **{key: "false" for key in ("paused", "hud", "parallel", "compute", "damage", "touch_ready", "cpu_sampler", "compute_supported")},
     }
     status_source = source[source.index("void status()"):source.index("void pollTouch()")]
@@ -56,6 +60,8 @@ def main():
                 return strings[field]
             if token == "%u":
                 return str(2**32 - 1)
+            if token == "%d":
+                return strings[field]
             if token == "%llu":
                 return str(2**64 - 1)
             if token == "%016llx":
