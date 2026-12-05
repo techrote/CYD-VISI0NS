@@ -61,13 +61,19 @@ frames. Its pooled median was 20.74 FPS, its slowest interval was 55.169 ms
 12 FPS floor; paired window/stream hashes matched. Those results apply to that
 exact image and matrix only.
 
-## v2l–v2n comparison plan
+## v2l–v2n comparison results
 
-| Prototype | PR #27 technique | Required comparison |
+| Prototype | PR #27 technique | Result |
 |---|---|---|
-| v2l | Early integer visibility reject, conservative last-depth bound and reciprocal divide | Compare against an exact reference traversal; prove pixel/state equality and report work counts before/after. |
-| v2m | `SignedQuotientStepper`, discrete fog and hoisted span decisions | Compare exact signed-division reference shading with the stepped path; report host time separately from pixel parity. |
-| v2n | `voxelColumn()` interleaved/grouped-four ownership | Prove complete, disjoint column coverage and identical frame/state hashes for every scheduling mode; treat speed as unproven until target timing. |
+| v2l — Lantern Gorge | Early integer visibility reject, conservative last-depth bound and reciprocal divide | Three host paths retain exact state and RGB565 parity over 12 route panels. For the nine nonzero-update snapshots, bounded projection visits fell from 20,547,387 to 4,653,387; quotient/material operations fell from 20,547,387 to 3,094,623. |
+| v2m — Amber Shear | `SignedQuotientStepper`, discrete fog and hoisted span decisions | Twenty full-image/state host comparisons match the direct signed-division/per-row-fog oracle. At Saffron Divide frame 64: 12,854 visits, 4,965 spans, 57,884 reference row divisions versus 4,965 stepper setups; fog evaluations fell from 57,884 to 19,860 (66%). |
+| v2n — Breakwater Switchback | `voxelColumn()` serial/interleaved/grouped-four ownership | Twelve native host captures match exact state and RGB565 across schedules. All 321 split points, additional full/partial range partitions, the 168-depth reciprocal limit and one-byte-short arena refusal pass. |
+
+These are exact-output, range and work-count findings. The route work totals
+count operations in the host harness; they are not target cycle measurements.
+The v2n schedule executor uses host threads, and its parity results do not
+establish ESP32 dual-core speedup. The minimal Xtensa probes compile/link scene
+translation units but do not initialize or render scenes.
 
 No v2l–v2n result should inherit the O3 image's physical performance. Each
 prototype still needs its own target integration, full-frame timing and visual

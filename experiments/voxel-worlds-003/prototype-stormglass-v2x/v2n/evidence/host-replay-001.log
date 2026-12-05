@@ -1,0 +1,26 @@
+PR27 voxelDivideByDepth: maximum depth=168, 42 samples/column, visits<=13440 PASS
+PR27 voxelColumn: serial/interleave/grouped4 full map and all 321 split points PASS
+PR27 voxelColumn: six additional full-width splits and three arbitrary disjoint partial-range sets PASS
+preset=0 frame=0 serial/interleaved/grouped4=EXACT state_hash=3123207425721007783 rgb565_hash=11686797944068713219 arena=101376 visits<=13440
+preset=0 frame=48 serial/interleaved/grouped4=EXACT state_hash=17161561856212187539 rgb565_hash=11570373483846637261 arena=101376 visits<=13440
+preset=0 frame=144 serial/interleaved/grouped4=EXACT state_hash=11741483453685423592 rgb565_hash=5917873079262300652 arena=101376 visits<=13440
+preset=0 frame=288 serial/interleaved/grouped4=EXACT state_hash=7114682899368357840 rgb565_hash=15349323607383780160 arena=101376 visits<=13440
+preset=1 frame=0 serial/interleaved/grouped4=EXACT state_hash=13019707089330455909 rgb565_hash=14937961475068259293 arena=101376 visits<=13440
+preset=1 frame=48 serial/interleaved/grouped4=EXACT state_hash=747578860957691914 rgb565_hash=18033920718798719739 arena=101376 visits<=13440
+preset=1 frame=144 serial/interleaved/grouped4=EXACT state_hash=6280211286008673023 rgb565_hash=11998129021919415483 arena=101376 visits<=13440
+preset=1 frame=288 serial/interleaved/grouped4=EXACT state_hash=6650150736628647247 rgb565_hash=10623789246565932451 arena=101376 visits<=13440
+preset=2 frame=0 serial/interleaved/grouped4=EXACT state_hash=10802109356346847713 rgb565_hash=4882727941274487707 arena=101376 visits<=13440
+preset=2 frame=48 serial/interleaved/grouped4=EXACT state_hash=5775636518904485410 rgb565_hash=17225346527831654087 arena=101376 visits<=13440
+preset=2 frame=144 serial/interleaved/grouped4=EXACT state_hash=6505953482825575660 rgb565_hash=12894632391334439475 arena=101376 visits<=13440
+preset=2 frame=288 serial/interleaved/grouped4=EXACT state_hash=9007959426404508162 rgb565_hash=13266240225775841282 arena=101376 visits<=13440
+schedule parity: all 12 native RGB565 route samples and state hashes EXACT across three schedules
+control=pace-low state_hash=2233698626863031239 rgb565_hash=8337546867485128691 pixels=PASS
+control=pace-high state_hash=5786041229389439409 rgb565_hash=568594188844992725 pixels=PASS
+control=eye-low state_hash=938125988789764137 rgb565_hash=16577508081416518637 pixels=PASS
+control=eye-high state_hash=1916591778326290113 rgb565_hash=11536235866822691416 pixels=PASS
+control=horizon-32 state_hash=4998508067242073040 rgb565_hash=4714181723492769653 pixels=PASS
+control=horizon-144 state_hash=4533937021356665287 rgb565_hash=13731313336343433366 pixels=PASS
+arena-underflow refusal: PASS (101375 B rejected)
+PASS: host schedule audit only; no ESP32 FPS or display-transfer claim
+preview PNGs=12 contact_sheet=C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-stormglass-v2x\v2n\evidence\previews\stormglass-v2n-contact-sheet.png
+source render dimensions=320x240; contact thumbnails=160x120 nearest-neighbour

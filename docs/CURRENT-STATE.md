@@ -140,9 +140,10 @@ ledger and reports.
 5. Keep Stormglass v2c–v2n prototypes outside the registered firmware until
    host cross-review and a matched target image provide useful evidence. v2g
    retains a visual HOLD; v2i–v2k have host replay and bounded compile evidence
-   only; v2l–v2n are exploring PR #27's visibility/depth, exact scanline-stepper
-   and column-scheduling techniques. None of those prototypes has a physical
-   FPS result.
+   only; v2l–v2n now have host parity/work-count evidence and compile probes for
+   PR #27's visibility/depth, exact scanline-stepper and column-scheduling
+   techniques. None of those prototypes has a physical FPS result or a proven
+   on-device speedup.
 
 [Build and run](BUILD-AND-RUN.md) gives reproducible host, build and capture
 commands. [Performance](PERFORMANCE.md) explains the measured transport limits

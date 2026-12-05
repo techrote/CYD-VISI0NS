@@ -1,10 +1,10 @@
-# Stormglass v2c–v2k prototype family
+# Stormglass v2c–v2n prototype family
 
 These are separate experimental voxel scenes built around the existing 101,376-byte native-resolution arena. Each prototype has its own source, host audition harness, previews, and evidence. The scenes are not registered in the production firmware and have not been physically qualified on the mission CYD. Host workload counts and target compile-only results are not FPS measurements.
 
 The [PR #27 kernel baseline](evidence/PR27-KERNEL-BASELINE-001.md) records
 the exact helpers, passing native regression run, physical campaign limits and
-the v2l–v2n comparison plan.
+the completed v2l–v2n experiments.
 
 | Version | Scene | Character | Work budget | Evidence state |
 |---|---|---|---:|---|
@@ -17,6 +17,9 @@ the v2l–v2n comparison plan.
 | [v2i](v2i/README.md) | Thunderhead Cliffs | Curved basalt coast with a notched headland and lightning into the cleft | 15,360 max projection visits/frame | 19 deterministic host replay cases; exact arena; Xtensa object-only compile (17,446 B text, 0 data/BSS); cross-review verified source/evidence hashes and identified/fixed the detached strike; no physical result |
 | [v2j](v2j/README.md) | Icefall Chasm | Covered glacier cleft opening into a fractured meltwater lagoon | 15,360 max projection visits/update | 19 deterministic host replay cases; exact arena; minimal Xtensa/Arduino compile-link probe (21,032 B RAM / 247,485 B flash, framework-inclusive); independent source/provenance review passed; exit remains portal-like and water bands visible; no physical result |
 | [v2k](v2k/README.md) | Blackwater Delta | Winding current with split/rejoin distributaries, silt shelves, reeds and lightning | 15,360 max projection visits/frame | 20 deterministic host replay cases; exact arena; Xtensa syntax and conversion-warning checks; source/evidence hashes checked; no physical result |
+| [v2l](v2l/README.md) | Lantern Gorge | Low flight along a winding river between basalt walls, cyan seep falls and mineral seams | 15,360 max visits/frame | Three host paths match state/RGB565 across 12 route samples; visibility and conservative depth bound cut counted divides by 84.94% and visits by 77.35%; Xtensa compile/link; no physical result |
+| [v2m](v2m/README.md) | Amber Shear | Low flight through a serpentine amber river gorge and fractured shelves | 13,440 max visits/frame | 20 exact host comparisons against direct signed-division/fog reference; scanline quotient stepping and per-span fog counts; Xtensa compile/link; independent provenance review; no physical result |
+| [v2n](v2n/README.md) | Breakwater Switchback | Low flight along a branched coastal inlet between reef shelves and basalt breakwaters | 13,440 max visits/update | 12 exact route frames across serial/interleaved/grouped-four schedules; all 321 column split points and partial ranges; bounded reciprocal depth; Xtensa compile/link; no physical result |
 
 ## How to compare
 
@@ -28,6 +31,10 @@ the v2l–v2n comparison plan.
 
 ## Visual contact sheets
 
+- [v2l — Lantern Gorge](v2l/evidence/previews/stormglass-v2l-contact-sheet.png)
+- [v2m — Amber Shear](v2m/evidence/previews/stormglass-v2m-contact-sheet.png)
+- [v2n — Breakwater Switchback](v2n/evidence/previews/stormglass-v2n-contact-sheet.png)
+
 - [v2f — Gale Runner](v2f/evidence/previews/stormglass-v2f-contact-sheet.png)
 - [v2g — Eyewall Run](v2g/previews/stormglass-v2g-contact-sheet.png)
 - [v2g pace/eye endpoints](v2g/previews/stormglass-v2g-control-endpoints.png)
@@ -36,8 +43,10 @@ the v2l–v2n comparison plan.
 - [v2j — Icefall Chasm](v2j/evidence/previews/stormglass-v2j-contact-sheet.png)
 - [v2k — Blackwater Delta](v2k/evidence/previews/stormglass-v2k-contact-sheet.png)
 
-The next PR-27-inspired tranche, v2l–v2n, is in progress. It will isolate
-visibility/depth rejection, exact scanline quotient stepping and dual-core
-column scheduling as separate scene experiments. Their host results will remain
-distinct from the existing physical O3 matrix until a candidate is integrated
-and measured on the CYD.
+The PR-27-inspired tranche, v2l–v2n, is complete as isolated host and compile
+experiments. v2l separates visibility rejection and conservative depth pruning;
+v2m compares exact signed scanline quotient stepping and precomputed fog;
+v2n checks serial, interleaved and grouped-four column ownership and output
+parity. Work counts and parity are not elapsed-time or FPS evidence. None of
+these scenes is registered or physically qualified; any speed benefit remains
+to be measured in a matched CYD application build.

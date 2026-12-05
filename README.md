@@ -74,11 +74,12 @@ source/image qualification is recorded above; older trio, Saltglass and
 Stormglass O2 measurements remain useful historical evidence only.
 
 The isolated [Stormglass prototype family](experiments/voxel-worlds-003/prototype-stormglass-v2x/INDEX.md)
-now contains v2c–v2k with per-scene source, native host previews, replay
-evidence and clearly bounded claims. The next v2l–v2n tranche directly tests
-PR #27's exact visibility/depth rejection, signed quotient stepping, and
-interleaved/grouped column scheduling. These prototypes are not in the firmware
-registry, and their host/compile-only results are not physical FPS results.
+now contains v2c–v2n with per-scene source, native host previews, replay
+evidence and clearly bounded claims. The v2l–v2n tranche applies and tests
+techniques from PR #27: visibility/depth rejection, signed quotient stepping
+with fog hoisting, and serial/interleaved/grouped column scheduling. These
+prototypes are not in the firmware registry, and host parity, operation counts
+and compile-only probes are not physical FPS results.
 
 The richer gallery has 114 scenes: 36 new demonstrations, 72 preserved Claude
 HQ scenes and six dramatic derivatives. It starts a twelve-second automatic
