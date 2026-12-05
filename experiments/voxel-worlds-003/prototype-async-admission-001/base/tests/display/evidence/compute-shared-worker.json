@@ -1,0 +1,235 @@
+{
+  "utc": "2026-11-30T17:53:20.009658+00:00",
+  "status": "PASS",
+  "physical": "NOT-RUN",
+  "scope": "NativeRows and actual Esp32Rows source share one persistent worker between independent computation ranges and rendering",
+  "contract": [
+    "No callback for zero rows or a null function",
+    "One complete caller range for unavailable worker or one row",
+    "Caller [0,ceil(rows/2)), worker [ceil(rows/2),rows)",
+    "Synchronous completion before callback/context release",
+    "Sequential non-reentrant calls; immutable inputs and disjoint outputs",
+    "No additional task or stack allocation; existing worker stack remains 4096 bytes on target"
+  ],
+  "checks": [
+    "Zero/one/two/odd/even row counts through 257",
+    "UINT_MAX range-endpoint split without arithmetic overflow",
+    "Direct exact-once row counts and output oracle",
+    "Input immutability and output guards",
+    "Caller/worker thread identity",
+    "Render/compute alternation",
+    "Worker teardown/restart",
+    "Task/semaphore/state/thread creation failures and serial fallback",
+    "200 mixed computation/full-frame cycles with zero C++ heap allocations after initialization"
+  ],
+  "native": {
+    "utc": "2026-11-30T17:48:43.325835+00:00",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "source_sha256": {
+      "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+      "include/visions/scene.h": "fadd57f4d1bea70f2ef516ad45d172550b4fa2c9b660ee73c4176bfcc4ce880b",
+      "include/visions/display/native_rows.h": "fc0769db0a863c03dd07db6a301260fb82712401df07a2662ed1053997480a3c",
+      "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
+      "src/display/native_rows.cpp": "ee3b46b31fede70970f10543970081181932da7911fac231f773bc3e680076f5",
+      "src/display/pipeline.cpp": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb",
+      "src/display/damage.cpp": "6f98e0fa06b1e4c4b6b84880c3bad8e01a30f64942434fc3532e30eb41febe35",
+      "tests/display/compute_checks.h": "51e4f476fb7cb50443279e5f485b19b76ceaab985b515383b8d7a497b11d8fea",
+      "tests/display/test_pipeline.cpp": "15ef55f51d44a6d03cd956bf33cce6f894084199483c0a4f14a5450dae321fba",
+      "tests/display/test_allocations.cpp": "f4229373edd7808251deea52009f6552fbd36966e924ce2de28241f6c3bb6420"
+    },
+    "checks": {
+      "optimized": {
+        "command": [
+          "g++",
+          "-std=c++17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pthread",
+          "-Iinclude",
+          "src/display/pipeline.cpp",
+          "src/display/native_rows.cpp",
+          "src/display/damage.cpp",
+          "tests/display/test_pipeline.cpp",
+          "-o",
+          "/home/agent/visions-display-work/pipeline-compute-optimized"
+        ],
+        "status": "PASS",
+        "stdout": "display pipeline: PASS (serial/parallel exactness, shared compute/render worker, delayed DMA ownership, dirty/damage, clipping, failure recovery, guards, service)"
+      },
+      "asan": {
+        "command": [
+          "g++",
+          "-std=c++17",
+          "-O1",
+          "-g",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-pthread",
+          "-Iinclude",
+          "src/display/pipeline.cpp",
+          "src/display/native_rows.cpp",
+          "src/display/damage.cpp",
+          "tests/display/test_pipeline.cpp",
+          "-o",
+          "/home/agent/visions-display-work/pipeline-compute-asan"
+        ],
+        "status": "PASS",
+        "stdout": "display pipeline: PASS (serial/parallel exactness, shared compute/render worker, delayed DMA ownership, dirty/damage, clipping, failure recovery, guards, service)"
+      },
+      "tsan": {
+        "command": [
+          "g++",
+          "-std=c++17",
+          "-O1",
+          "-g",
+          "-fsanitize=thread",
+          "-fno-omit-frame-pointer",
+          "-pthread",
+          "-Iinclude",
+          "src/display/pipeline.cpp",
+          "src/display/native_rows.cpp",
+          "src/display/damage.cpp",
+          "tests/display/test_pipeline.cpp",
+          "-o",
+          "/home/agent/visions-display-work/pipeline-compute-tsan"
+        ],
+        "status": "PASS",
+        "stdout": "display pipeline: PASS (serial/parallel exactness, shared compute/render worker, delayed DMA ownership, dirty/damage, clipping, failure recovery, guards, service)"
+      },
+      "allocations": {
+        "command": [
+          "g++",
+          "-std=c++17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pthread",
+          "-Iinclude",
+          "src/display/pipeline.cpp",
+          "src/display/native_rows.cpp",
+          "tests/display/test_allocations.cpp",
+          "-o",
+          "/home/agent/visions-display-work/allocations-compute"
+        ],
+        "status": "PASS",
+        "stdout": "display allocations: PASS (state/thread creation failures recover; 200 alternating compute/raster cycles allocate zero C++ heap objects)"
+      }
+    }
+  },
+  "esp32_source_model": {
+    "utc": "2026-11-30T17:48:41.750778+00:00",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "source_sha256": {
+      "src/display/esp32.cpp": "e8e91123d28ccaadc99278f3d0a66936ea855584f83db27aa3e247cbcdf7eba0",
+      "src/display/pipeline.cpp": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb",
+      "include/visions/display/esp32.h": "fd5b22dada00cd0314133c0a3b3a57276af23e0e39f8275195bb5ec01fcc199f",
+      "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
+      "include/visions/scene.h": "fadd57f4d1bea70f2ef516ad45d172550b4fa2c9b660ee73c4176bfcc4ce880b",
+      "tests/display/test_esp32_adapter.cpp": "584cfa203e547651fd6480d6a966b80f10b1e4b727b092a547995b7a3da3eba1",
+      "tests/display/esp32_mock/LovyanGFX.hpp": "2e2973771174989822177bcaf1d0e37faca00907b835a08c0ebc6bdee7f228fa",
+      "tests/display/esp32_mock/esp_timer.h": "f8cdb80a5667a12bfe8a1be27ce97e4c1ff297c1eba4219668150cb2a6c000c6",
+      "tests/display/esp32_mock/freertos/FreeRTOS.h": "8f0fc4eb236577521ac0a65c9789025249f397dc3c7d7ae8c7d9d971e4a321d1",
+      "tests/display/esp32_mock/freertos/semphr.h": "5d61a5d7f726b21092520b86ef1786446e7a0a15a67ea3eec0959728ee787008",
+      "tests/display/esp32_mock/freertos/task.h": "b7c6c0420d7da569ecdb4371f6e2c11e5cd3a923095d28e320b97a95ce67e09c",
+      "tests/display/esp32_mock/freertos_mock.cpp": "81955d1eaed5653e99a6e864c564e4cc16fcc829e95ed2610d8918fa9d2f3818",
+      "tests/display/esp32_mock/mock_control.h": "3fd92fad9ce786fd7b10c56ea5a8c7ec52fbffa9114cb22d6e03ecb1a233836b",
+      "include/visions/display/byte_order.h": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5",
+      "src/display/byte_order.cpp": "bdd712c5c579dbccbec42b26b6bfcd8d7a85684ff60baf2c53ca2d0b20d8e5a9",
+      "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+      "tests/display/byte_order_checks.h": "fb218985957a80a019c1349b2fb33576f0863f7995c3e4aac54707c0034f7a46",
+      "tests/display/compute_checks.h": "51e4f476fb7cb50443279e5f485b19b76ceaab985b515383b8d7a497b11d8fea"
+    },
+    "checks": {
+      "optimized": {
+        "command": [
+          "g++",
+          "-std=c++17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pthread",
+          "-DARDUINO=1",
+          "-DARDUINO_ARCH_ESP32=1",
+          "-Itests/display/esp32_mock",
+          "-Iinclude",
+          "src/display/pipeline.cpp",
+          "src/display/esp32.cpp",
+          "src/display/byte_order.cpp",
+          "tests/display/esp32_mock/freertos_mock.cpp",
+          "tests/display/test_esp32_adapter.cpp",
+          "-o",
+          "/home/agent/visions-display-work/adapter-optimized"
+        ],
+        "status": "PASS",
+        "stdout": "PASS ESP32 adapter source with host RTOS/LCD doubles: all RGB565 swap values, shared compute/render worker, rejected configs, allocation failures, 40 worker lifecycles, 60 exact frames, single-window alternative; hardware NOT-RUN"
+      },
+      "asan": {
+        "command": [
+          "g++",
+          "-std=c++17",
+          "-O1",
+          "-g",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-pthread",
+          "-DARDUINO=1",
+          "-DARDUINO_ARCH_ESP32=1",
+          "-Itests/display/esp32_mock",
+          "-Iinclude",
+          "src/display/pipeline.cpp",
+          "src/display/esp32.cpp",
+          "src/display/byte_order.cpp",
+          "tests/display/esp32_mock/freertos_mock.cpp",
+          "tests/display/test_esp32_adapter.cpp",
+          "-o",
+          "/home/agent/visions-display-work/adapter-asan"
+        ],
+        "status": "PASS",
+        "stdout": "PASS ESP32 adapter source with host RTOS/LCD doubles: all RGB565 swap values, shared compute/render worker, rejected configs, allocation failures, 40 worker lifecycles, 60 exact frames, single-window alternative; hardware NOT-RUN"
+      },
+      "tsan": {
+        "command": [
+          "g++",
+          "-std=c++17",
+          "-O1",
+          "-g",
+          "-fsanitize=thread",
+          "-fno-omit-frame-pointer",
+          "-pthread",
+          "-DARDUINO=1",
+          "-DARDUINO_ARCH_ESP32=1",
+          "-Itests/display/esp32_mock",
+          "-Iinclude",
+          "src/display/pipeline.cpp",
+          "src/display/esp32.cpp",
+          "src/display/byte_order.cpp",
+          "tests/display/esp32_mock/freertos_mock.cpp",
+          "tests/display/test_esp32_adapter.cpp",
+          "-o",
+          "/home/agent/visions-display-work/adapter-tsan"
+        ],
+        "status": "PASS",
+        "stdout": "PASS ESP32 adapter source with host RTOS/LCD doubles: all RGB565 swap values, shared compute/render worker, rejected configs, allocation failures, 40 worker lifecycles, 60 exact frames, single-window alternative; hardware NOT-RUN"
+      }
+    }
+  },
+  "classic_compilation": {
+    "status": "PASS",
+    "receipt": "adapter-target-compile.json",
+    "individual_stack_frame_bytes": {
+      "Esp32Rows::forRows": 96,
+      "Esp32Rows::loop": 48,
+      "Esp32Rows::render": 176
+    }
+  },
+  "limitations": [
+    "Actual FreeRTOS scheduling, ESP32 time, DMA hardware and LCD scanout are NOT-RUN.",
+    "Compiler stack frames exclude callback/library/RTOS call chains and do not establish a worst-case stack bound.",
+    "Native C++ allocation counts do not establish that an operating system or a third-party driver never allocates.",
+    "App-level MORPHOGEN/RETICULUM replay is a separate integration gate."
+  ]
+}

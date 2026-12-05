@@ -68,11 +68,86 @@
     }
   ],
   "pending_physical_candidates": [
-    "experiments/voxel-worlds-003/prototype-amber-kernel-003/README.md",
-    "experiments/voxel-worlds-003/prototype-voxel-double-index-001/README.md"
+    "experiments/voxel-worlds-003/prototype-voxel-double-index-002/README.md",
+    "experiments/voxel-worlds-003/prototype-async-admission-001/README.md"
   ],
   "scope": "Measured firmware timing and software oracles are image/workload specific. Candidate host or compile evidence does not establish a target gain; LCD GRAM, optical motion and longer endurance remain separate.",
   "current_measured_checkpoint": {
+    "source_commit": "d37ada07f373afb637caaf85b8f28df4fee2aa23",
+    "source_tree_sha256": "501db7c670e64a313c1cf9c655aed040c8476057d8e8e08def924d14530c6a48",
+    "app_sha256": "1abe1bbb7624fb444f15a450f81ab1736612aa851fed24d5bbfb34816bdd735b",
+    "app_bytes": 803856,
+    "linked_static_ram_bytes": 42876,
+    "linked_program_flash_bytes": 803493,
+    "installed_slot": "0x190000",
+    "first_frame_self_test": "PASS",
+    "image_state": "VALID",
+    "mode": "reference/cache/math/worker aliases; batch1/prepare1; full same-image ABBA audits PASS",
+    "report": "experiments/voxel-worlds-003/evidence/amber003-physical-001/PHYSICAL-RESULTS-001.md",
+    "rig": "experiments/voxel-worlds-003/evidence/amber003-physical-001/README.md",
+    "cohorts": 48,
+    "timed_frames": 4608,
+    "fixed_cohorts": 24,
+    "ordinary_cohorts": 24,
+    "final_native_state_image_matches": 48,
+    "native_oracle_keys": 13,
+    "all_samples_12fps_pass": 4608,
+    "all_samples_24fps_pass": 0,
+    "all_samples_28fps_pass": 0,
+    "scope": "Preset0 only. Equal N1/4 supplied contexts versus actual ordinary cap0/30; final native software hashes, not every intermediate optical frame.",
+    "fixed_worker_complete_p50_reduction_percent": [
+      20.142667370298252,
+      21.25842287379348
+    ],
+    "ordinary_cap0_average_fps": {
+      "reference": 18.370792048087843,
+      "cache": 18.216899514064206,
+      "math": 19.36575342009796,
+      "worker": 23.07962772079661
+    },
+    "cache_only_result": "negative; complete medians/tails slower",
+    "minimum_timed_candidate_heap_bytes": 127276,
+    "minimum_timed_largest_block_bytes": 86004,
+    "candidate_object_heap_bytes": 308,
+    "candidate_heap_delta_bytes": 252,
+    "compiled_batch_default": false,
+    "remaining_gates": [
+      "worker compute0/1 isolated",
+      "other presets/control extremes",
+      "owner motion/optical cadence",
+      "sustained endurance",
+      "async actual admission and displayed overlap"
+    ]
+  },
+  "baseline_measured_checkpoint": {
+    "source_commit": "9d3ce64d9933048e745a4977de1d61693929fc56",
+    "source_tree_sha256": "5411fd31f6cf15d69abb43a873d3582860169853402e55e70c5b992665f32c45",
+    "app_sha256": "86e07ef403fbd50ff064aaab3f3f4f505afc3040d5f81cd68b05303d9576dc72",
+    "cohorts": 60,
+    "timed_frames": 5760,
+    "report": "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md"
+  },
+  "dma_measured_checkpoint": {
+    "source_commit": "49c83777af2ee73328212418652139e9bf46d509",
+    "source_tree_sha256": "ada9e83001b8318247756673571e0166b9e292f9daa20021c9c70983f5028b86",
+    "app_sha256": "a367498ae8ff9e16342eb119681a10369a0ab78a28bfe078b70d154e6fb08bde",
+    "app_bytes": 778800,
+    "linked_static_ram_bytes": 42820,
+    "mode": "prepare 0/1; same-image ABBA physical audits PASS",
+    "installed_slot": "0x190000",
+    "first_frame_self_test": "PASS",
+    "image_state": "VALID",
+    "report": "experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md",
+    "rig": "experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/README.md",
+    "cohorts": 24,
+    "timed_frames": 2304,
+    "scope": "Preset0, three scenes, two transports, two repeats per mode; fixed-one-step UART timing and final software hashes",
+    "median_interval_reduction_percent_range": [
+      3.5997966018481153,
+      7.268837651533156
+    ]
+  },
+  "batch_measured_checkpoint": {
     "source_commit": "6802b11316588576eb86d6a4c81a35572256b740",
     "source_tree_sha256": "141fe681bd9f6e523c5728072998ceb5fb9de5349d63db30d355851fdf41145b",
     "app_sha256": "ee50fd49109900ae4a37311a1b57811aaf4f702e4519f55538edd73f2ed5845d",
@@ -121,32 +196,5 @@
       "long endurance"
     ]
   },
-  "baseline_measured_checkpoint": {
-    "source_commit": "9d3ce64d9933048e745a4977de1d61693929fc56",
-    "source_tree_sha256": "5411fd31f6cf15d69abb43a873d3582860169853402e55e70c5b992665f32c45",
-    "app_sha256": "86e07ef403fbd50ff064aaab3f3f4f505afc3040d5f81cd68b05303d9576dc72",
-    "cohorts": 60,
-    "timed_frames": 5760,
-    "report": "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md"
-  },
-  "dma_measured_checkpoint": {
-    "source_commit": "49c83777af2ee73328212418652139e9bf46d509",
-    "source_tree_sha256": "ada9e83001b8318247756673571e0166b9e292f9daa20021c9c70983f5028b86",
-    "app_sha256": "a367498ae8ff9e16342eb119681a10369a0ab78a28bfe078b70d154e6fb08bde",
-    "app_bytes": 778800,
-    "linked_static_ram_bytes": 42820,
-    "mode": "prepare 0/1; same-image ABBA physical audits PASS",
-    "installed_slot": "0x190000",
-    "first_frame_self_test": "PASS",
-    "image_state": "VALID",
-    "report": "experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md",
-    "rig": "experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/README.md",
-    "cohorts": 24,
-    "timed_frames": 2304,
-    "scope": "Preset0, three scenes, two transports, two repeats per mode; fixed-one-step UART timing and final software hashes",
-    "median_interval_reduction_percent_range": [
-      3.5997966018481153,
-      7.268837651533156
-    ]
-  }
+  "next_same_image_rig": "experiments/voxel-worlds-003/evidence/amber003-followup-001/README.md"
 }

@@ -5,17 +5,48 @@ handovers and evidence directories describe their own source/image
 checkpoints. A repository merge or a new host build does not change the
 firmware on a physical board.
 
-The next Amber003 comparison is integrated in shared source behind its own
-default-off flag and `cyd-serial-ota-amber003` environment. Its full shared
-native qualification passes16/16; independent overlay and rig reviews pass.
-The actual source telemetry bound is1,470 bytes/status and3,290 bytes/finish
-against1,535/3,401 limits. This source is being frozen for a complete target
-build; it is **not yet installed**. The board identity below remains current.
-See the [Amber rig and admission plan](../experiments/voxel-worlds-003/evidence/amber003-physical-001/README.md).
+## Current Amber003 comparison — installed, timing qualified
+
+The mission CYD now runs clean source
+`d37ada07f373afb637caaf85b8f28df4fee2aa23`, firmware tree
+`501db7c670e64a313c1cf9c655aed040c8476057d8e8e08def924d14530c6a48`,
+app SHA-256 `1abe1bbb7624fb444f15a450f81ab1736612aa851fed24d5bbfb34816bdd735b`.
+BIN803,856 B, linked flash803,493 B, static RAM 42,876 B. The dedicated
+`cyd-serial-ota-amber003` lane retains native 320×240, CPU 240/LCD 40 MHz,
+rows 16, the101,376 B arena and 20,480 B strips. It adds three gated exact
+Amber cache/math/worker aliases for 42 selections; normal/LMN lanes remain32/39.
+
+The [retained installation](../experiments/voxel-worlds-003/evidence/amber003-physical-001/install-candidate-001/receipt.json)
+passes first-frame self-test and selected/running `0x190000` VALID. The
+[four-record preflight](../experiments/voxel-worlds-003/evidence/amber003-physical-001/postinstall-preflight-001/results.json)
+confirms worker capability/compute, seed0x414d4252, App step 2789,
+heap 127,276 B/largest86,004 B and actual scene-object allocation308 B.
+Both final shared native runs pass 16/16; independent overlay and rig reviews
+pass. Status/finish bounds are 1,472/3,292 bytes against 1,535/3,401 limits.
+Eight fresh fixed native keys retain compute 0/1 and cross-alias exact equality.
+
+The [fixed24 and trace24 rig](../experiments/voxel-worlds-003/evidence/amber003-physical-001/README.md)
+separates equal N1/4 work from ordinary cap 0/30 scheduling. Both captures are
+terminal and strict/native-valid:48 cohorts/4,608 measured presents, all final
+pairs exact. Fixed math improves complete medians5.37–5.38%, worker20.14–21.26%;
+cache-only is slightly slower. Ordinary cap-0 averages are 18.371 reference,
+18.217 cache,19.366 math and 23.080 worker. All measured ordinary drops/clamps
+are zero. All 4,608 intervals pass 12 FPS; none 24/28. The
+[combined report](../experiments/voxel-worlds-003/evidence/amber003-physical-001/PHYSICAL-RESULTS-001.md)
+retains both generated reports, raw data, exact software oracles and limits.
+All D37 CI workflows pass. Current audition is worker p0/palette 1, batch 1/
+prepare 1, window 16, cap 30, HUD off after those profiles. The same-image
+follow-up also completed48 cohorts across all presets with strict/native PASS;
+source/image unchanged. Its arithmetic-only complete medians improve5.38–5.58%,
+and same-worker compute0→1 improves15.46–16.69%. Reports are being finalized;
+COM28 is closed.
+Broader presets/control,
+owner motion, optical cadence and endurance remain separate. The older
+batching/DMA images below remain independent immutable checkpoints.
 
 ## Completed update-batching timing qualification — 2026-12-05
 
-The mission CYD now runs clean source
+The previous qualified batching image was clean source
 `6802b11316588576eb86d6a4c81a35572256b740`, firmware tree
 `141fe681bd9f6e523c5728072998ceb5fb9de5349d63db30d355851fdf41145b`,
 application SHA-256
@@ -38,17 +69,17 @@ steps and 1,631,297 µs clamped time per 96-present control cohort; Breakwater
 loses 20 dropped steps; all batched cohorts record zero drop/clamp. This is
 firmware cadence and final software-state evidence, not optical qualification.
 The 12 fresh final-step references pass native
-compute0/1 parity and carry the full matching firmware tree marker.
+compute 0/1 parity and carry the full matching firmware tree marker.
 
 `batch 0/1` defaults off, `benchsteps 1…4` defaults one, and `trace` records the
 ordinary accumulator/cap/clamp/drop path using existing sample storage. Host
 models and actual-shared regressions pass; their software scope is separate
 from the physical campaign. Both captures are terminal. The last non-reset
-status confirms an advancing interleaved Breakwater p0, palette2, window,
-batch1/prepare1, cap30, HUD off; COM28 is closed. All 3,456 batched timed
+status confirms an advancing interleaved Breakwater p0, palette 2, window,
+batch 1/prepare 1, cap 30, HUD off; COM28 is closed. All 3,456 batched timed
 intervals pass 12 FPS across both profiles; none of the 6,912 total samples
 meets 28 FPS. Two later read-only status receipts, about16 minutes apart,
-advance App steps29,922→87,873 with unchanged heap/block/stack and no increase
+advance App steps 29,922→87,873 with unchanged heap/block/stack and no increase
 in cumulative drop/clamp counters. This is sparse liveness evidence, not a
 frame-rate or uninterrupted-endurance measurement. See the
 [completed report](../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/PHYSICAL-RESULTS-001.md).

@@ -20,7 +20,7 @@ unapproved clocks or a reduced-resolution render.
 | Conservative last-depth pruning | Host bound/oracle coverage; physical Lantern reference/visibility/bounded variants | Cuts measured update time about 28% in this scene; displayed-frame improvement is smaller |
 | Signed scanline quotient stepping and fog hoisting | Exact native Amber comparison against direct per-row arithmetic | Preserves pixels and removes repeated expressions; these changes were not isolated in a physical A/B |
 | Serial/interleaved/grouped-four column scheduling | Host ownership/parity tests; physical Breakwater worker matrix | Worker interleaving improves update time about 51.5%; grouped-four is effectively tied |
-| Amber cached sky, shade table and specialized stepper | Frozen-source exact native comparisons and Xtensa object compilation | Ready for matched target integration; no measured physical gain yet |
+| Amber cached sky, shade table and specialized stepper | Exact host/object proof plus48 physical ABBA cohorts/4,608 presents | Cache-only loses; math improves complete fixed medians5.37–5.38%; math+worker20.14–21.26%, with exact output |
 | Amber optional SRAM quotient LUT | Same native oracle and object compilation; explicit larger arena | Exact memory-for-compute alternative, with target heap/cache cost still unmeasured |
 | Skip intermediate projection during fixed-step catch-up | Exact native App/scene checks plus 72 physical ABBA cohorts / 6,912 presents | Four-step complete medians 31.56–53.00% lower; ordinary average FPS 18.74→25.00 / 8.55→18.22 / 14.25→23.40; N=1 no meaningful gain |
 
@@ -258,6 +258,42 @@ The cumulative desktop timings use fixed mode order and are not a randomized
 target benchmark. Prefer a physical sky-only/variant 1 comparison before
 spending 8,736 B on variant 2.
 
+## Amber003: target evidence decides which invariants are worth caching
+
+The [rebased Amber003](../../experiments/voxel-worlds-003/prototype-amber-kernel-003/README.md)
+retains the batch API and adds an optional synchronous320-column job through
+the existing compute executor. Sky rows/sun are rebuilt at init, frame and
+horizon changes; palette expansion stays live. The worker sees immutable job,
+map and cache inputs and writes disjoint columns. It joins before the stack
+job expires. Native observational counters are removed from candidates to
+avoid shared writes; the target reference already compiles them out under
+ARDUINO, so removing host counters is not a target speed explanation.
+
+The [complete physical report](../../experiments/voxel-worlds-003/evidence/amber003-physical-001/PHYSICAL-RESULTS-001.md)
+binds clean source `d37ada0`, tree `501db7c6`, app `1abe1bbb`, 48 ABBA cohorts
+and 4,608 presents, **preset 0 only**. At fixed
+N1, update medians are 20.864 ms reference,21.718 cache,18.584 math and 10.169
+worker. Complete medians are 54.953→43.884 ms for worker; at N4 they are
+54.910→43.237 ms. Cache plus arithmetic gives about5.4% lower complete intervals;
+combined arithmetic/worker gives 20–21%. All final software images/state match.
+
+Cache-only is a useful negative: complete P50 loses 0.09/0.15% at fixed N1/N4
+and 1.56/1.60% in ordinary cap 0/30 traces; tails also worsen. Its sky raster
+gets cheaper, but update gets slower. Reference→cache includes column-range
+refactoring, so this does not isolate cache construction alone. Worker-versus-
+reference includes arithmetic changes; compute 0→1 is the next separate study.
+Do not select an implementation from source division counts or a faster
+raster stage already hidden under DMA.
+
+Ordinary cap-0 average FPS is 18.371→19.366 for math and 18.371→23.080 for
+worker. Actual endpoints differ and each has a native oracle. All measured
+ordinary drops/clamps are zero; all 4,608 intervals pass 12 FPS, none 24/28.
+Candidates add252 B live heap versus reference, not arena bytes; largest
+block remains86,004 B. The308 B direct object holds the row cache and scalars.
+Full source, build, install, resource and phase scopes are in the report.
+Keep worker as an explicit audition mode pending other presets/controls and
+endurance, and preserve the original reference for future comparisons.
+
 ## Retain fixed steps and skip unobserved intermediate projections
 
 The [exact update-batching prototype](../../experiments/voxel-worlds-003/prototype-voxel-update-batch-001/README.md)
@@ -292,7 +328,7 @@ The same [three-test receipt](../../experiments/voxel-worlds-003/prototype-voxel
 also executes the generated **actual ESP32 `main.cpp`** through the existing
 hardware/RTOS doubles, once per batch mode. Each mode passes 864 interactive
 cases: six scene IDs including Gate, all presets, pause off/on, elapsed times
-0…150ms and three initial accumulator values. It asserts all 0…4-step paths,
+0…150 ms and three initial accumulator values. It asserts all 0…4-step paths,
 dropped/clamped time, exact remaining accumulator, final frame/state/native
 pixels and drained DMA. The chosen matrix counts 1,035 update projections with
 batching off versus 315 with it on; this is a work-count comparison, not a
@@ -301,7 +337,7 @@ batching off versus 315 with it on; this is a work-count comparison, not a
 workers, while the API replay exercises compute off/on.
 
 Both scheduler modes also run 30 benchmark warmups plus four measured samples
-with 90ms supplied elapsed time per loop: each still executes one step and one
+with 90 ms supplied elapsed time per loop: each still executes one step and one
 projection, final output equals 34 sequential steps, and dump restores pause.
 `VISIONS_VOXEL_UPDATE_BATCH=1` changes interactive catch-up placement; benchmark
 warmup/collection intentionally keep one `App::step()` per presentation. A
@@ -320,13 +356,13 @@ complete renderer or its memory headroom. It is not an installable application.
 The original [patch and reproduction commands](../../experiments/voxel-worlds-003/prototype-voxel-update-batch-001/README.md)
 remain frozen as the first prototype. Adding a virtual Scene method requires
 rebuilding every scene and application translation unit together. The later
-batch002 image below completes that integration and physical timing campaign;
+batch 002 image below completes that integration and physical timing campaign;
 it does not retroactively turn this first probe into an executed application.
 Faster work changes future wall-time catch-up counts, even when final state is
 exact for the same supplied contexts. Feedback scenes need a separate proof
 before omitting any update/projection.
 
-The subsequent [batch002 candidate](../../experiments/voxel-worlds-003/prototype-voxel-update-batch-002/README.md)
+The subsequent [batch 002 candidate](../../experiments/voxel-worlds-003/prototype-voxel-update-batch-002/README.md)
 is applied to shared source and physically exercised on clean source `6802b113`.
 It adds default-off `batch 0/1`, default-one `benchsteps 1…4` and a
 bounded `trace` recorder using the existing sample array. Fixed-work off/on

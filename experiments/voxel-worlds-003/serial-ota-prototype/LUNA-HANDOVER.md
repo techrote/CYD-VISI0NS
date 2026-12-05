@@ -14,7 +14,45 @@ The Stormglass v2l/m/n integration uses the explicit
 16-row default strips. Snapshots are under `src/population/stormglass_lmn/`
 so the firmware fingerprint covers them. The ordinary roster is unchanged.
 
-The current board now runs batch002, clean source `6802b11316588576eb86d6a4c81a35572256b740`,
+CURRENT: Amber003 is installed, clean source
+`d37ada07f373afb637caaf85b8f28df4fee2aa23`, full tree
+`501db7c670e64a313c1cf9c655aed040c8476057d8e8e08def924d14530c6a48`,
+app803,856 B SHA256 `1abe1bbb7624fb444f15a450f81ab1736612aa851fed24d5bbfb34816bdd735b`,
+linked flash803,493 B/static42,876 B. Resident install in
+`evidence/amber003-physical-001/install-candidate-001/receipt.json` PASS captures
+first-frame self-test and selected/running0x190000 VALID. Four-row preflight
+confirms worker/compute ready, heap127276/largest86004, object308 and step2789.
+Final shared native16/16 PASS, target build PASS, fresh eight-key native
+compute0/1/cross-alias equality PASS. Fixed24 and trace24 are TERMINAL0,
+handles25143/63531 closed. Both strict analyses PASS:48 cohorts/4,608 timed
+presents,48 exact final native pairs. Five actual-step trace keys add to the
+eight fixed keys. Fixed math medians improve5.37/5.38%, worker20.14/21.26%;
+cache-only loses. Ordinary cap0 averages18.371 reference/18.217 cache/19.366
+math/23.080 worker. Every ordinary measured drop/clamp delta is0. All4,608
+intervals pass12FPS; none24/28. Full reports and raw evidence are in
+`evidence/amber003-physical-001/PHYSICAL-RESULTS-001.md` plus fixed-report001
+and trace-report001. D37 complete CI is SUCCESS. Selected-runtime001 confirms
+worker p0/palette1, batch1/prepare1/window16/cap30/HUDoff, same VALID slot;
+COM28 was closed after those profiles. Source inputs remain clean/stable at501db7c.
+
+FOLLOW-UP: same-image48-cohort capture3613 is TERMINAL0 and strict/native PASS
+48/4608. Root COM28 owner closed. Arithmetic-only cache→math complete medians
+improve5.38–5.58%; same worker compute0→1 improves15.46–16.69% across all three
+presets,N1/4. Independent arithmetic/report generation is underway. Data is in
+`evidence/amber003-followup-001`:48 cohorts, cache→math compute0 and worker
+compute0→1, all presets0/1/2,N1/4. Its24 fresh native keys already pass on the
+unchanged D37 evaluator. Finish/review/push the earlier48-cohort Amber evidence
+and this closed follow-up. Offline signed-zero capacity proof is now1472/3292
+(margin109); see CAPACITY-CORRECTION-002.md, no firmware change. No BOOT/RESET or new
+firmware was required. Preserve
+current source while generating image-bound references. The separate
+`prototype-async-admission-001` overlay is compiled/model-tested but NOT
+physically admitted; integrate/install only after its independent review and
+new full source/host/target/OTA gates. Do not confuse its ET_REL/frozen002 or
+shadow build evidence with a running displayed async renderer.
+
+The following paragraphs preserve prior checkpoints. The batching image was
+clean source `6802b11316588576eb86d6a4c81a35572256b740`,
 firmware tree `141fe681bd9f6e523c5728072998ceb5fb9de5349d63db30d355851fdf41145b`,
 BIN 791,568 B SHA-256 `ee50fd49109900ae4a37311a1b57811aaf4f702e4519f55538edd73f2ed5845d`,
 static RAM 42,876 B, selected/running `0x10000` VALID; retained first-frame
@@ -38,12 +76,8 @@ the overbroad003 run and legacy window-marker refusal, explained in
 NATIVE-VALIDATION-003.md.
 Batch compiled default remains off; benchsteps defaults1. Owner visual/endurance
 qualification remains separate. The completed PHYSICAL-RESULTS-001.md and both
-plots were published in bb529746. The reviewed a869 Amber003 overlay is now
-applied to shared source, with full native16/16 PASS and capacity3290/3401.
-The next action is freeze/commit source, build `cyd-serial-ota-amber003`, package
-fresh, retained-session install, then run the fixed24/trace24 comparison in
-`evidence/amber003-physical-001`. **No Amber image is installed yet.** Existing
-6802 remains VALID. New `install.py` requires explicit --physical --commit,
+plots were published in bb529746. The reviewed a869 Amber003 overlay was later
+integrated and installed as identified above. New `install.py` requires explicit --physical --commit,
 checks the actual running baseline before selection and preserves first-frame
 PASS/VALID. Its four-row postinstall preflight checks actual worker capability.
 Async double-index002 remains isolated pending independent review and target

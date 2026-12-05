@@ -1,9 +1,10 @@
 # Exact Amber003 physical comparison
 
-**Rig prepared and synthetic guard tests PASS; target comparison NOT-RUN.**
-The resident CYD still runs the earlier batching image until a new complete
-Amber build passes source, host, target and installation gates. This folder
-does not relabel the earlier firmware's timing as an Amber003 result.
+**Completed:48 physical ABBA cohorts/4,608 measured presents, full raw/native
+audits PASS.** The [combined report](PHYSICAL-RESULTS-001.md) binds exactD37
+source/tree/app, retained first-frame/VALID installation, gains, negative
+cache result, budgets and remaining optical/endurance gates. The earlier
+batching image remains separate; these results belong to the new Amber image.
 
 The comparison preserves current Amber and adds three separately selectable
 exact implementations from [Amber003](../../prototype-amber-kernel-003/README.md):

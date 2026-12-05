@@ -32,10 +32,10 @@ software frame/state hash matches the exact native oracle.
 |---|---|---|
 | Lantern conservative depth bound plus visibility/reciprocal traversal | Same-image update 15.557→11.262 ms on one core, 8.069→5.802 ms with worker; complete-frame medians 52.014→48.000 and 44.998→42.829 ms | Measured; retain bounded traversal |
 | Lantern visibility-only path | One-core update 15.838 ms versus direct 15.557 ms; no benefit with worker in complete-frame timing | Negative evidence; do not select from operation counts alone |
-| Breakwater interleaved update worker | Update 18.737→9.088 ms; complete frame 55.115→45.786 ms | Measured; current audition uses interleaved |
+| Breakwater interleaved update worker | Update 18.737→9.088 ms; complete frame 55.115→45.786 ms | Measured; historical Breakwater audition used interleaved |
 | Breakwater grouped-four | Update 9.099 ms / frame 45.791 ms with worker | Effectively tied; no demonstrated extra gain |
 | Free-peer byte-order preparation before prior DMA wait | Same-image 24-cohort / 2,304-frame ABBA: complete interval P50 improves 2.053–3.058 ms (3.60–7.27%); P95/max improve in all six groups; final native output unchanged | Measured on `a367498a…08bde`; keep live off/on control |
-| Amber sky/shade/quotient caches | Original741 full frames/variant and 2,609,376 arithmetic cases; rebased Amber003 adds 4,800 full frames and an exact column worker | Host/object-qualified candidates; physical gain pending |
+| Amber sky/shade/specialized arithmetic + worker | Exact host/object proof and 48 physical ABBA cohorts/4,608 presents | Cache-only loses; math fixed intervals5.37–5.38% lower; combined math/worker20.14–21.26% lower, ordinary18.37→23.08 FPS |
 | Batched voxel updates | 72 physical ABBA cohorts / 6,912 presents; N=4 complete medians31.56/53.00/38.65% lower; ordinary average FPS18.74→25.00 /8.55→18.22 /14.25→23.40 | Measured on `ee50fd49…5845d`; live default-off control, all supplied contexts retained; N=1 no meaningful gain |
 
 The newer DMA comparison image is clean source `49c83777…`, tree
@@ -47,16 +47,25 @@ passed 24 cohorts / 2,304 timed frames with separate image-bound native referenc
 The [results record](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md)
 records all six comparisons, tails, phase costs, memory/stack observations, source provenance and remaining qualification.
 
-The current batching image is clean source `6802b113…`, full tree
+The preceding batching image is clean source `6802b113…`, full tree
 `141fe681bd9f6e523c5728072998ceb5fb9de5349d63db30d355851fdf41145b`, app
 `ee50fd49109900ae4a37311a1b57811aaf4f702e4519f55538edd73f2ed5845d`,
-791,568 B, static RAM42,876 B. It is selected/running VALID at `0x10000`,
+791,568 B, static RAM 42,876 B. Its historical installation was selected/running VALID at `0x10000`,
 first-frame self-test PASS. Its [complete report](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/PHYSICAL-RESULTS-001.md)
 separates equal supplied contexts from ordinary scheduling. Every final pair
-matches native. All3,456 batch-on intervals pass12FPS; no sample reaches28FPS.
+matches native. All 3,456 batch-on intervals pass 12 FPS; no sample reaches28 FPS.
 Ordinary batched cases have zero measured simulation drops/clamp, with
 different actual camera endpoints from the slower controls. Keep optical
 cadence, owner motion acceptance and long endurance as separate gates.
+
+The current Amber image is cleanD37, tree 501, app 1abe1bbb (full hashes in the
+[complete report](../../experiments/voxel-worlds-003/evidence/amber003-physical-001/PHYSICAL-RESULTS-001.md)),
+803,856 B BIN and 42,876 B static RAM, selected/running 0x190000 VALID after
+retained first-frame PASS. Fixed24 plus ordinary24 cohorts retain4,608
+measured intervals and 48 native-verified final software pairs. Ordinary cap-0 averages are 18.371 reference,
+18.217 cache,19.366 math and 23.080 worker; all ordinary drops/clamps are zero.
+All intervals pass 12 FPS; none 24/28. New worker/preset comparisons and optional
+async allocation/overlap experiments remain separate next gates.
 
 ## Budgets that shape the design
 
@@ -97,8 +106,8 @@ ICE; a successful compile is not runtime or memory qualification.
   retention and hardware execution are three different evidence levels.
 - An early telemetry-capacity calculation omitted 65 bytes of OTA identity.
   The corrected live-control bound is 1,421 bytes/status and 2,819 bytes/finish
-  batch, within 1,535/3,001 byte limits. The later batch002 full-identity bound
-  is1,469 bytes/status and3,289 bytes/trace finish within1,535/3,401. Preserve
+  batch, within 1,535/3,001 byte limits. The later batch 002 full-identity bound
+  is 1,469 bytes/status and 3,289 bytes/trace finish within1,535/3,401. Preserve
   each image's own receipt and the superseded calculation.
 
 ## Reuse and qualification recipe

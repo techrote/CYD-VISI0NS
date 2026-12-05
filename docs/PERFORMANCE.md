@@ -41,6 +41,10 @@ records its distinct image, live mode, ABBA plan and admission evidence.
 | Batching comparison static linked RAM | 42,876 / 327,680 bytes |
 | Batching comparison linked program flash / application file | 791,197 / 791,568 bytes |
 | Batching comparison minimum timed heap / largest block | 127,496 / 86,004 bytes |
+| Amber003 linked program / application BIN | 803,493 /803,856 bytes |
+| Amber003 linked static RAM | 42,876 bytes |
+| Amber003 candidate/reference minimum timed heap | 127,276 /127,528 bytes |
+| Amber003 minimum timed largest block | 86,004 bytes |
 | Current l/m/n scene arena / application reservation | 101,376 bytes |
 | Historical Stormglass v2 minimum free heap / largest block | 126,956 / 86,004 bytes |
 | Previous four-family image minimum free heap / largest block | 128,152 / 86,004 bytes |
@@ -133,7 +137,8 @@ now; grouped mapping has no demonstrated extra benefit. Serial Breakwater
 ignores the compute-worker setting, confirmed by identical measured timings.
 
 The [Amber kernels](../experiments/voxel-worlds-003/prototype-amber-kernel-003/README.md)
-have exact host evidence and cross-review but no physical speedup claim yet.
+now have their own complete physical comparison below, separate from their
+earlier host/object evidence and this older kernel matrix.
 Exact update batching now has its own completed physical campaign below;
 the original fixed-one-step kernel matrix did not evaluate that scheduler change.
 See the [physical tables and raw audits](../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md).
@@ -145,8 +150,8 @@ binds clean source `6802b113`, tree `141fe681…1145b`, app `ee50fd49…5845d`,
 the retained first-frame/VALID installation, 48 fixed-work ABBA cohorts and
 24 ordinary-playback ABBA cohorts. All 72 final software image/state pairs
 match full-tree native references. The 6,912 measured presents retain both
-improvements and valid misses. Settings remain native 320×240, CPU240/LCD40 MHz,
-rows16/window, preset0, prepare1, common workers, palette/parameters/horizon.
+improvements and valid misses. Settings remain native 320×240, CPU 240/LCD 40 MHz,
+rows 16/window, preset 0, prepare 1, common workers, palette/parameters/horizon.
 
 The l/m/n static maps and camera evolution do not read intermediate projected
 images. `updateBatch` preserves every supplied simulation context and projects
@@ -176,6 +181,37 @@ endurance remain separate. Compiled batching stays off; select `batch 1`
 explicitly for continued measured-world auditions. The [kernel guide](voxel-techniques/KERNELS.md)
 records exactness/preconditions, while the [pipeline guide](voxel-techniques/PIPELINE.md)
 explains the catch-up feedback model, buffers and measurement boundaries.
+
+## Same-image Amber arithmetic and worker — 2026-12-05
+
+Clean sourceD37/tree 501/app 1abe1bbb completes48 ABBA cohorts /4,608 presents
+in the [Amber report](../experiments/voxel-worlds-003/evidence/amber003-physical-001/PHYSICAL-RESULTS-001.md).
+All final native image/state pairs match; no quality/clock/resolution cut is
+used. Reference, cache, math and worker remain independently selectable.
+Preset0, seed0x414d4252, palette 1, params(.5,.5), horizonauto, window 16,
+batch 1/prepare 1 and raster/compute requests1 stay fixed. Only worker supports
+parallel update; other aliases ignore that request and report it truthfully.
+
+| Candidate | Fixed N1/N4 complete P50 reduction | Ordinary cap 0 average FPS ref→candidate | Practical conclusion |
+|---|---:|---:|---|
+| Cache | −0.09 /−0.15% | 18.371→18.217 | Slower; preserve negative result |
+| Cache + math | +5.37 /+5.38% | 18.371→19.366 | Exact arithmetic creates measured headroom |
+| Cache + math + worker | +20.14 /+21.26% | 18.371→23.080 | Strongest measured preset 0 mode |
+
+At fixed N1, reference/cache/math/worker update medians are 20.864/21.718/
+18.584/10.169 ms. Worker complete P50 is 43.884 ms N1 and 43.237 ms N4;
+ordinary cap 0/30 P50 is 43.080 ms, P95 about44.12 ms and max44.152 ms.
+Both repeats agree on direction and math/worker improve every complete tail.
+Cache-only makes raster cheaper but update slower; its column refactoring is
+also part of the comparison, so this is not an isolated cache-construction test.
+
+Ordinary endpoints are 407 reference,410 cache,386/387 math and 324 worker.
+Every measured ordinary cohort has zero drops/clamped simulation time, but
+different windows contain different actual work. All 4,608 samples pass 12 FPS;
+none 24/28. Worker alone has not been isolated from math yet; compute 0/1 and
+other-preset comparisons are separate next studies. Min candidate heap is
+127,276 B,252 B below reference; largest block 86,004 B and stack high-water
+loop/worker4,028/3,452 B remaining. New multi-hour/optical/owner review is pending.
 
 ## Same-image DMA preparation gains — 2026-12-05
 

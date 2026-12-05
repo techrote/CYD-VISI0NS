@@ -1,0 +1,16 @@
+{
+  "scope": "Classic ESP32 LX6 noninstallable ET_REL retention/resource probe",
+  "target": "esp32",
+  "framework_package": "framework-arduinoespressif32",
+  "toolchain_package": "toolchain-xtensa-esp32",
+  "sdk_config": "qio_qspi/include/sdkconfig.h",
+  "optimization": "O3",
+  "cxx": "gnu++17",
+  "producer_core": 0,
+  "display_owner_core": 1,
+  "producer_stack_request_bytes": 8192,
+  "producer_priority": 1,
+  "idle_service_ticks_per_job": 1,
+  "waiter_slots": 4,
+  "forbidden": ["setup", "Arduino main", "firmware.bin", "partition table", "bootloader", "uploader", "COM port"]
+}

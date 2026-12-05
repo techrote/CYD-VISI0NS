@@ -1,0 +1,12 @@
+{
+  "outcome": "PASS",
+  "scope": "synthetic new-event formatter/ring and frozen private input gate; not live UART or target resource evidence",
+  "worst_case_new_event_bytes_including_LF": {
+    "async_probe_begin": 708,
+    "async_probe_resource": 268,
+    "async_probe_end": 1115
+  },
+  "formatter_bytes": 1536,
+  "usable_ring_bytes": 4095,
+  "closure_policy": "drain each event, then end drain, then unchanged correlated status quartet"
+}

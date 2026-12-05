@@ -37,6 +37,7 @@ leave the complete interval unchanged.
 | Historical retro candidate #18, 40 MHz, stream/16 rows/PIPE1 | Full 140-scene run: worst scene P95 30.774 ms; repeated 36-scene 32 FPS group: 30.776 ms | Different laboratory firmware with prepared wire-order tiles and cross-frame overlap. Three LCD GRAM readbacks match their host references. |
 | Integrated Renaissance O3 image `93bab76b…594342` | Present P50 34.556 ms, P95 35.457 ms; complete interval P50 48.220 ms | 48 cohorts / 4,608 timed frames, four voxel families. Update, raster and display phases have separate costs. |
 | Stormglass l/m/n O3 image `86e07ef4…6dc72` | Primary-scene present medians 34.941 / 34.700 / 34.849 ms; complete rates 23.71 / 17.53 / 18.11 median FPS | 36 primary cohorts / 3,456 timed frames. Same-image kernel comparison adds 24 cohorts / 2,304 frames. |
+| Amber003 image `1abe1bbb…d735b` | Ordinary worker update/raster/present P50 9.912/4.417/31.898 ms; complete43.080 ms, average23.080 FPS | Fixed24 plus ordinary24 cohorts/4,608 presents, preset0 only. Cache-only loses; math+worker fixed medians20.14–21.26% lower, all final native pairs exact. |
 
 The original [l/m/n baseline report](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md)
 binds the 60 cohorts / 5,760 frames to source
@@ -271,8 +272,10 @@ twelve mode/configuration groups. The sampler compares the running task with
 the core's idle task at the FreeRTOS tick. Busy polling and driver waits count
 as non-idle, so these percentages are not useful arithmetic occupancy, CPU
 cycles, power or a promise of spare concurrent capacity. Preserve that limit
-when using the result to choose worker experiments. Amber's current update
-does not dispatch the compute worker; core 0 chiefly handles its raster jobs.
+when using the result to choose worker experiments. Amber's historical DMA
+reference update did not dispatch the compute worker; core 0 chiefly handled
+its raster jobs. The newer Amber003 worker measurement below is a different
+image and explicitly dispatches a joined projection job.
 
 The current 101,376-byte scene arena contains 16,384 bytes of heights, 8,192
 packed-material bytes and a 76,800-byte indexed image. Two 16-row strips add
@@ -291,7 +294,7 @@ scrolling is not part of the qualified Foundation paths described here.
 
 ## 8. Catch-up scheduling can obscure the result
 
-The completed batch002 experiment now demonstrates the catch-up cost on the
+The completed batch 002 experiment now demonstrates the catch-up cost on the
 device. Ordinary cap-0 average FPS is 18.74→25.00 for Lantern, 8.55→18.22 for
 Amber and 14.25→23.40 for interleaved Breakwater. In each 96-present Amber
 control cohort, 192 simulation steps were dropped and 1,631,297 µs of elapsed
@@ -329,7 +332,7 @@ batch for these static-map scenes. It passes 3,072 full-image/state native
 comparisons, preserving 7,680 steps; update projection calls fall from 6,720
 to 2,688 for its chosen 1/2/3/4-step mixture. Feedback scenes retain the
 default sequential fallback. That first prototype is preserved independently;
-the later batch002 [complete physical report](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/PHYSICAL-RESULTS-001.md)
+the later batch 002 [complete physical report](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/PHYSICAL-RESULTS-001.md)
 records the shared-source integration, exact fixed-N and ordinary traces,
 observed target stack/heap and remaining motion/endurance gates. Single-step
 timing still cannot prove a repeated-projection saving.
@@ -390,7 +393,7 @@ horizon, strip height, raster/compute workers, HUD, cap and damage fixed. Select
 the mode between cohorts, confirm both status and `bench_begin`, and use
 repeated ABBA ordering to expose drift. Begin with the three primary scenes,
 both transports, preset 0 and two repeats per mode: 24 cohorts / 2,304 timed
-frames at96 samples each. This matrix is complete in the DMA report; its
+frames at 96 samples each. This matrix is complete in the DMA report; its
 strict rig explicitly groups the prepare mode. Keep any repeat captures in
 fresh directories and preserve invalid/missed runs rather than mixing modes.
 

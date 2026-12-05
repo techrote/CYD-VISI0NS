@@ -12,6 +12,11 @@ LITERAL = r'"(?:\\.|[^"\\])*"'
 CALL = re.compile(r'telemetry\.(?:tryLine|line)\(\s*((?:' + LITERAL + r'\s*)+)')
 SPECIFIER = re.compile(r'%(?:\.\d+)?(?:0?\d+)?(?:llu|llx|u|s|f|d)')
 
+def unit_float_bound(token):
+    """Finite unit controls include signed zero preserved by App std::clamp."""
+    assert token in ('%.5f','%.6f'), 'Unreviewed control precision'
+    return '-0.' + '0' * int(token[2])
+
 
 def formats(source):
     for match in CALL.finditer(source):
@@ -70,7 +75,7 @@ def main():
             if token == "%016llx":
                 return "f" * 16
             if token in ("%.5f", "%.6f") and field in ("x", "y"):
-                return "1." + "0" * int(token[2])  # App clamps parameters to [0,1].
+                return unit_float_bound(token)
             raise AssertionError(f"Unbounded format field: {field} {token}")
         text = SPECIFIER.sub(substitute, fmt)
         assert "%" not in text, "Unrecognized conversion"
