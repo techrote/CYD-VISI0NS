@@ -445,7 +445,8 @@ int main(int argc, char** argv) {
       "morphogen", "excitable", "organism", "feedback", "voxel", "reticulum",
       "fluid", "voxelworld", "tidelock", "squallglass", "canopy", "riftvoxel",
       "solarflux", "saltglass", "stormglass", "verdantsink", "citadelpass",
-      "stormglass-v2a", "stormglass-v2b", "renaissance", "expedition"
+      "stormglass-v2a", "stormglass-v2b", "renaissance", "expedition",
+      "atlas-celestial", "atlas-biomes", "atlas-voyager"
     };
     require(count == population::SceneCount &&
             count == sizeof(expected) / sizeof(expected[0]),
