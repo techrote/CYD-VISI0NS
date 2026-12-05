@@ -20,7 +20,19 @@ constexpr Theme themes[]={
  {{6,9,30},{19,26,54},{125,133,255},{255,107,202}},
  {{4,12,28},{18,32,48},{72,229,255},{255,195,97}},
  {{13,6,26},{42,17,45},{255,115,71},{179,101,255}},
- {{20,6,16},{58,19,32},{255,172,45},{72,211,242}}
+ {{20,6,16},{58,19,32},{255,172,45},{72,211,242}},
+ {{4,6,21},{12,25,43},{49,218,255},{255,121,58}},
+ {{12,4,28},{27,15,48},{231,66,255},{58,245,207}},
+ {{4,10,23},{17,26,44},{123,199,255},{255,220,113}},
+ {{5,8,22},{24,21,38},{255,171,58},{55,152,255}},
+ {{4,15,19},{17,33,32},{77,249,170},{255,128,212}},
+ {{9,5,24},{23,15,45},{103,140,255},{255,214,97}},
+ {{2,11,24},{6,30,46},{36,214,246},{103,255,170}},
+ {{12,5,24},{35,19,40},{255,100,126},{167,146,255}},
+ {{6,6,22},{21,18,37},{249,180,72},{100,225,255}},
+ {{6,7,22},{23,19,45},{66,240,214},{180,85,255}},
+ {{7,8,27},{25,20,41},{255,102,203},{96,173,255}},
+ {{17,6,21},{46,18,34},{255,140,51},{128,111,255}}
 };
 int clamp(int n,int a,int b){return std::max(a,std::min(b,n));}
 int osc(uint32_t p,int a){return sine(p)*a/32768;}
@@ -54,7 +66,7 @@ class Prism final:public Scene {
  Segment* segments_=nullptr;uint8_t *image_=nullptr,*glow_=nullptr,*scratch_=nullptr;
  uint16_t colors_[256]{},sky_[kHeight]{};
  const Theme& theme()const{return themes[world_];}
- int route(unsigned q)const{const unsigned x=(q%Loop)/256;return world_==8?(x<=384?72-int(x*64u/384u):8+int((x-384u)*64u/128u)):0;}
+ int route(unsigned q)const{const unsigned x=(q%Loop)/256;return world_==8?(x<=384?72-int(x*64u/384u):8+int((x-384u)*64u/128u)):world_==20?(x<=384?88-int(x*80u/384u):8+int((x-384u)*80u/128u)):0;}
  int horizon()const{return horizon_>=32?horizon_:kHeight/2;}
  void colors(){const auto& t=theme();for(unsigned a=0;a<16;++a)for(unsigned b=0;b<16;++b){
   const unsigned x=a*a+8*a,y=b*b+8*b;
@@ -64,7 +76,8 @@ class Prism final:public Scene {
  void emit(Vec a,Vec b,unsigned channel,unsigned energy){
   a.x-=camX_;b.x-=camX_;a.y-=camY_;b.y-=camY_;
   if(!depthClip(a,b))return;
-  const int z=(a.z+b.z)/512,e=clamp((int(energy)*(320-z)+159)/320,0,15);
+  const int z=(a.z+b.z)/512;int e=clamp((int(energy)*(320-z)+159)/320,0,15);
+  if((world_==9||world_==11||world_==14||world_==15||world_==17)&&z>84)e=(e*(320-z)+118)/236;
   if(!e)return;
   int ax=160+a.x*155/a.z,ay=horizon()-a.y*155/a.z,bx=160+b.x*155/b.z,by=horizon()-b.y*155/b.z;
   if(!screenClip(ax,ay,bx,by))return;
@@ -77,6 +90,87 @@ class Prism final:public Scene {
   for(unsigned j=0;j<sides;++j){const uint32_t a=phase+j*65536u/sides,b=phase+(j+1)*65536u/sides;
    const int ra=star&&j%2?3:5,rb=star&&(j+1)%2?3:5;
    emit(rp(z,base,a,rx*ra/5,ry*ra/5,lean),rp(z,base,b,rx*rb/5,ry*rb/5,lean),channel,e);}
+ }
+ void wireBox(int z,int base,int cx,int cy,int rx,int ry,int rz,unsigned e){
+  std::array<Vec,8> v{};for(unsigned i=0;i<8;++i)v[i]=point(z+((i&4u)?rz:-rz)*256,base,cx+((i&1u)?rx:-rx),cy+((i&2u)?ry:-ry));
+  for(unsigned i=0;i<8;++i)for(unsigned bit:{1u,2u,4u})if(!(i&bit))emit(v[i],v[i|bit],bit==4?1u:0u,e);
+ }
+ Vec rotate(int z,int base,int x,int y,int depth,uint32_t p)const{
+  const int u=osc(p+16384u,x)-osc(p,depth),v=osc(p,x)+osc(p+16384u,depth);
+  return point(z+v*256,base,u,y);
+ }
+ void extended(unsigned id,int z,int base,int next,uint32_t p,uint32_t key){
+  switch(world_){
+   case 9:{ // Torus Nexus: closed major/minor loops, rotating in three dimensions.
+    if(id&1u)break;
+    auto vertex=[&](unsigned a,unsigned b){const uint32_t u=a*65536u/12u,v=b*65536u/6u;const int r=25+osc(v+16384u,9),x=osc(u,r),y=osc(u+16384u,r),depth=osc(v,12);return rotate(z,base,x,y,depth,p/2u);};
+    std::array<Vec,72> v{};for(unsigned a=0;a<12;++a)for(unsigned b=0;b<6;++b)v[a*6+b]=vertex(a,b);
+    for(unsigned a=0;a<12;++a)for(unsigned b=0;b<6;++b){emit(v[a*6+b],v[((a+1)%12)*6+b],0,13);emit(v[a*6+b],v[a*6+(b+1)%6],1,11);}break;
+   }
+   case 10:{ // Moebius Ribbon: the final strip cross-section reverses its edges.
+    if(id&1u)break;
+    auto vertex=[&](unsigned j,int side){const uint32_t a=j*65536u/24u,t=j*32768u/24u+p;const int r=27+side*osc(t+16384u,8);return rotate(z,base,osc(a,r),osc(a+16384u,r),side*osc(t,14),p/2u);};
+    for(unsigned j=0;j<24;++j){emit(vertex(j,-1),vertex(j+1,-1),0,15);emit(vertex(j,1),vertex(j+1,1),1,14);if(j%2==0)emit(vertex(j,-1),vertex(j,1),2,8);}break;
+   }
+   case 11:{ // Icosahedral Constellation: twelve vertices and thirty approximately equal edges.
+    if(id&1u)break;
+    for(int sign:{-1,1}){std::array<Vec,12> v{};std::array<std::array<int,3>,12> xyz{};unsigned n=0;
+     for(int a:{-1,1})for(int b:{-1,1}){xyz[n++]={0,a*8,b*13};xyz[n++]={a*8,b*13,0};xyz[n++]={b*13,0,a*8};}
+     for(unsigned i=0;i<12;++i){const auto& a=xyz[i];const int u=osc(p+16384u,a[0])-osc(p,a[2]),w=osc(p,a[0])+osc(p+16384u,a[2]);v[i]=point(z+w*256,base,sign*27+u,osc(p/2u,6)+a[1]);}
+     for(unsigned a=0;a<12;++a)for(unsigned b=a+1;b<12;++b){const int x=xyz[a][0]-xyz[b][0],y=xyz[a][1]-xyz[b][1],d=xyz[a][2]-xyz[b][2];const int q=x*x+y*y+d*d;if(q>=240&&q<=270)emit(v[a],v[b],(a+b)&1u,13);}
+    }break;
+   }
+   case 12:{ // Neon Metropolis: asymmetric towers, setbacks and elevated transit lines.
+    for(int sign:{-1,1}){const int h=18+int((key>>(sign>0?9:0))&15u),cx=sign*(32+int(key&3u));wireBox(z,base,cx,h-23,9,h,10,12);wireBox(z,base,cx,2*h-21,5,3,6,10);
+     emit(point(z,base,sign*18,-21),point(z+Spacing,next,sign*18,-21),1,15);emit(point(z,base,sign*25,17),point(z+Spacing,next,sign*25,17),0,10);}
+    for(int x=-16;x<=16;x+=8)emit(point(z,base,x,-25),point(z+Spacing,next,x,-25),1,7);
+    emit(point(z,base,-18,-25),point(z,base,18,-25),0,9);break;
+   }
+   case 13:{ // Lotus Vault: radial petal ribs with axial connectors.
+    for(unsigned j=0;j<8;++j){const uint32_t a=p/3u+j*8192u;Vec prev=rp(z-8*256,base,a,16,13);
+     for(unsigned k=1;k<=5;++k){const int radius=16+osc(k*65536u/10u,21),zz=z+int(k)*Spacing/5-8*256;const Vec v=rp(zz,lerp(base,next,int(k),5),a+k*700u,radius,radius*4/5);emit(prev,v,j&1u,14);prev=v;}}
+    ring(z,base,p/3u,17,14,8,1,12);break;
+   }
+   case 14:{ // Hypercube Procession: rotate four-dimensional vertices, then project 4D->3D.
+    if(id&1u)break;
+    std::array<Vec,16> v{};
+    for(unsigned i=0;i<16;++i){const int a=i&1u?16:-16,b=i&2u?16:-16,c=i&4u?16:-16,d=i&8u?16:-16;
+     const int x=osc(p+16384u,a)-osc(p,d),w=osc(p,a)+osc(p+16384u,d),y=osc(p/2u+16384u,b)-osc(p/2u,c),depth=osc(p/2u,b)+osc(p/2u+16384u,c),den=56-w;
+     v[i]=point(z+depth*56*256/den,base,x*56/den,y*56/den);}
+    for(unsigned i=0;i<16;++i)for(unsigned bit:{1u,2u,4u,8u})if(!(i&bit))emit(v[i],v[i|bit],bit==8u?1u:0u,15);
+    ring(z,base,p/3u,37,31,6,1,7);break;
+   }
+   case 15:{ // Wavefront Ocean: continuous oscillating wire surface below the camera.
+    auto wave=[&](int x,int k){const int zz=z+k*Spacing/4,worldZ=int(id)*32+k*8;const int h=-21+osc(phase_+unsigned(x)*1024u+unsigned(worldZ)*512u,7)+osc(phase_*2u-unsigned(worldZ)*1024u+unsigned(x)*512u,3);return point(zz,lerp(base,next,k,4),x,h);};
+    for(int k=0;k<4;++k)for(int x=-40;x<=40;x+=10){emit(wave(x,k),wave(x,k+1),1,12);if(x<40)emit(wave(x,k),wave(x+10,k),0,14);}
+    for(int sign:{-1,1})emit(point(z,base,sign*40,8),point(z+Spacing,next,sign*40,8),0,7);break;
+   }
+   case 16:{ // Harmonic Organ: linked Fourier ribbons and vertical harmonics.
+    for(int sign:{-1,1})for(unsigned strand=0;strand<3;++strand){auto vertex=[&](unsigned k){const uint32_t a=p+k*512u+strand*16384u;return point(z+int(k)*Spacing/8,lerp(base,next,int(k),8),sign*(21+int(strand)*6)+osc(a*2u,6),osc(a,18)+osc(a*3u,5));};
+     for(unsigned k=0;k<8;++k)emit(vertex(k),vertex(k+1),strand&1u,14);if(strand==1){emit(vertex(0),point(z,base,sign*27,-25),1,8);emit(vertex(4),point(z+Spacing/2,base,sign*27,-25),0,8);}}
+    break;
+   }
+   case 17:{ // Lissajous Bloom: closed three-axis harmonic curves.
+    if(id&1u)break;
+    for(unsigned strand=0;strand<2;++strand){auto vertex=[&](unsigned k){const uint32_t t=k*65536u/40u;return rotate(z,base,osc(t*3u+p+strand*8192u,32),osc(t*2u+strand*16384u,24),osc(t*5u+p/2u,14),p/3u);};
+     for(unsigned k=0;k<40;++k)emit(vertex(k),vertex(k+1),strand,12);}
+    break;
+   }
+   case 18:{ // Wormhole Weave: curved axial guide rails and offset octagonal ribs.
+    auto vertex=[&](unsigned k,unsigned j){const unsigned t=id*32u+k*8u;const uint32_t a=phase_+t*128u+j*8192u;const int cx=osc(t*256u,10),cy=osc(t*128u,7),r=28+osc(t*512u+phase_,5);return point(z+int(k)*Spacing/4,lerp(base,next,int(k),4),cx+osc(a,r),cy+osc(a+16384u,r*4/5));};
+    for(unsigned j=0;j<8;++j){emit(vertex(0,j),vertex(0,(j+1)%8),0,14);for(unsigned k=0;k<4;++k)emit(vertex(k,j),vertex(k+1,j),1,12);}break;
+   }
+   case 19:{ // Spiral Stairway: paired helical stair rails with repeated treads.
+    for(unsigned strand=0;strand<2;++strand){auto vertex=[&](unsigned k,int r){const uint32_t a=phase_/2u+id*8192u+k*1024u+strand*32768u;return rp(z+int(k)*Spacing/8,lerp(base,next,int(k),8),a,r,r*3/4);};
+     for(unsigned k=0;k<8;++k){emit(vertex(k,20),vertex(k,36),strand,13);emit(vertex(k,20),vertex(k+1,20),1,10);emit(vertex(k,36),vertex(k+1,36),0,15);}}
+    break;
+   }
+   case 20:{ // Singularity Descent: nested offset funnel rings and long falling ribs.
+    const int r=24+osc(id*4096u+phase_/2u,9),nr=24+osc(((id+1)&15u)*4096u+phase_/2u,9);
+    ring(z,base,p, r+12,r+4,12,0,14,7);ring(z,base,0u-p,r,r*3/4,10,1,12,4);
+    for(unsigned j=0;j<6;++j){const uint32_t a=p+j*65536u/6u;emit(rp(z,base,a,r+12,r+4,7),rp(z+Spacing,next,a+4096u,nr+12,nr+4,7),j&1u,14);}break;
+   }
+  }
  }
  void geometry(){count_=dropped_=0;const unsigned group=travel_/Spacing;const int offset=int(travel_%Spacing);
   for(int j=-1;j<=11;++j){const unsigned id=(group+unsigned(j))&15u;const int z=j*Spacing-offset,base=route(id*Spacing),next=route(((id+1)&15u)*Spacing);
@@ -111,9 +205,10 @@ class Prism final:public Scene {
       for(unsigned k=0;k<3;++k){emit(a[k],a[(k+1)%3],0,15);emit(b[k],b[(k+1)%3],1,13);emit(a[k],b[k],k&1u,12);}emit(point(z,base,sign*18,-22),point(z+Spacing,next,sign*18,-22),0,12);}break;
     case 7:
      ring(z,base,p,34,28,20,0,15,12);ring(z,base,0u-p,26,32,20,1,15,15);ring(z,base,p*2u,40,37,12,1,8,4);break;
-    default:
+    case 8:
      ring(z,base,p/3u,33,27,8,0,15,3);ring(z,base,p/3u+4096u,26,21,8,1,11);
      for(int sign:{-1,1}){emit(point(z,base,sign*23,-24),point(z+Spacing,next,sign*23,-24),1,14);emit(point(z,base,sign*32,0),point(z+Spacing,next,sign*32,0),0,10);}break;
+    default:extended(id,z,base,next,p,key);break;
    }
   }
  }
@@ -151,6 +246,10 @@ static_assert(sizeof(Prism)<1152,"bounded object");
 Scene* makePrismGates(){return new(std::nothrow)Prism(0);}
 Scene* makePrismLife(){return new(std::nothrow)Prism(1);}
 Scene* makePrismExpeditions(){return new(std::nothrow)Prism(2);}
+Scene* makePrismTopology(){return new(std::nothrow)Prism(3);}
+Scene* makePrismArchitecture(){return new(std::nothrow)Prism(4);}
+Scene* makePrismHarmonics(){return new(std::nothrow)Prism(5);}
+Scene* makePrismVoyages(){return new(std::nothrow)Prism(6);}
 #if !defined(ARDUINO)
 bool prismOracle(){
  for(unsigned a=0;a<256;++a)for(unsigned b=0;b<256;++b){const unsigned hi=std::min(15u,a/16+b/16),lo=std::min(15u,a%16+b%16);if(add(uint8_t(a),uint8_t(b))!=hi*16+lo)return false;}
@@ -159,6 +258,6 @@ bool prismOracle(){
   int x=coord(),y=coord(),u=coord(),v=coord();if(screenClip(x,y,u,v)&&(outcode(x,y)||outcode(u,v)))return false;}
  return true;
 }
-bool inspectPrism(const Scene& s,PrismAudit& a){if(&s.info()!=&kInfo[PrismGatesIndex]&& &s.info()!=&kInfo[PrismLifeIndex]&& &s.info()!=&kInfo[PrismExpeditionsIndex])return false;static_cast<const Prism&>(s).audit(a);return true;}
+bool inspectPrism(const Scene& s,PrismAudit& a){bool admitted=false;for(unsigned i=PrismGatesIndex;i<=PrismVoyagesIndex;++i)admitted=admitted||&s.info()==&kInfo[i];if(!admitted)return false;static_cast<const Prism&>(s).audit(a);return true;}
 #endif
 }}

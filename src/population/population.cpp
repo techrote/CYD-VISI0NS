@@ -67,7 +67,11 @@ const SceneInfo kInfo[SceneCount] = {
   {"radiance-expeditions", "RADIANT EXPEDITIONS", "Emissive voxel landscapes", "Continuous descents through auroral, electrical and amber light fields", "Travel speed", "Eye height", {"Aurora Chasm", "Ionfall Run", "Amberlight Descent"}, 99328, 0x52414445u},
   {"prism-gates", "PRISM GATES", "Optical geometry", "Native glowing polygonal gateways and sweeping vaulted passages", "Travel speed", "Optical twist", {"Chromatic Gate", "Prism Basilica", "Kaleidoscope Drive"}, 98400, 0x50524947u},
   {"prism-life", "PHOTON ECOLOGIES", "Optical geometry", "Animated light helices, connected filaments and luminous bell structures", "Travel speed", "Optical twist", {"Helical Reef", "Luminous Web", "Photon Jellyfield"}, 98400, 0x5052494cu},
-  {"prism-expeditions", "SPECTRAL VOYAGES", "Optical geometry", "Continuous flights through prisms, gyroscopic rings and a descending light sculpture", "Travel speed", "Optical twist", {"Quantum Causeway", "Eclipse Engine", "Spectral Abyss"}, 98400, 0x50524945u}
+  {"prism-expeditions", "SPECTRAL VOYAGES", "Optical geometry", "Continuous flights through prisms, gyroscopic rings and a descending light sculpture", "Travel speed", "Optical twist", {"Quantum Causeway", "Eclipse Engine", "Spectral Abyss"}, 98400, 0x50524945u},
+  {"prism-topology", "PRISM TOPOLOGIES", "Optical geometry", "Closed mathematical surfaces and rotating polyhedra", "Travel speed", "Optical twist", {"Torus Nexus", "Moebius Ribbon", "Icosahedral Constellation"}, 98400, 0x5052544fu},
+  {"prism-architecture", "NEON ARCHITECTURE", "Optical geometry", "Luminous towers, petal vaults and projected four-dimensional cages", "Travel speed", "Optical twist", {"Neon Metropolis", "Lotus Vault", "Hypercube Procession"}, 98400, 0x50524152u},
+  {"prism-harmonics", "HARMONIC SCULPTURES", "Optical geometry", "Oscillating wire surfaces, Fourier ribbons and harmonic curves", "Travel speed", "Optical twist", {"Wavefront Ocean", "Harmonic Organ", "Lissajous Bloom"}, 98400, 0x50524841u},
+  {"prism-voyages", "OPTICAL VOYAGES", "Optical geometry", "Curved wire tunnels, helical stairways and a continuous falling route", "Travel speed", "Optical twist", {"Wormhole Weave", "Spiral Stairway", "Singularity Descent"}, 98400, 0x5052564fu}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -101,6 +105,7 @@ Scene* createPopulationScene(size_t index) {
     case NimbusSkiesIndex: return makeNimbusSkies(); case NimbusClimesIndex: return makeNimbusClimes(); case NimbusExpeditionsIndex: return makeNimbusExpeditions();
     case RadiancePolarIndex: return makeRadiancePolar(); case RadianceNebulaIndex: return makeRadianceNebula(); case RadianceExpeditionsIndex: return makeRadianceExpeditions();
     case PrismGatesIndex: return makePrismGates(); case PrismLifeIndex: return makePrismLife(); case PrismExpeditionsIndex: return makePrismExpeditions();
+    case PrismTopologyIndex: return makePrismTopology(); case PrismArchitectureIndex: return makePrismArchitecture(); case PrismHarmonicsIndex: return makePrismHarmonics(); case PrismVoyagesIndex: return makePrismVoyages();
     default: return nullptr;
   }
 }
