@@ -83,7 +83,7 @@ static void cohort(std::ofstream& raw,std::ofstream& summary,
   add("candidate-interleave",true,candidate());
   add("candidate-grouped4",true,family==1?makeTidelockGrouped():makeWorldsGrouped(family==0?0:family-1));
   const auto& info=modes.back()->scene->info();
-  static constexpr unsigned palettes[4][3]={{2,1,0},{2,6,4},{2,6,7},{4,0,5}};
+  static constexpr unsigned palettes[4][3]={{2,1,0},{2,1,0},{2,6,7},{4,0,5}};
   Palette palette{}; makePalette(palettes[family][preset],palette);
   for(auto& m:modes) {
     require(m->scene->init(m->arena,info.default_seed,preset),"scene init");

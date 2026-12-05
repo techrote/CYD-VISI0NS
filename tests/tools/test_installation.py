@@ -48,9 +48,13 @@ class InstallationTests(unittest.TestCase):
             root=Path(tmp);candidate=root/"package";package(candidate)
             args=SimpleNamespace(package=candidate,backup=root/"backup",expected_mac=MAC,port="FAKE-PORT",allow_system_images=allow)
             calls=[];identities=0
-            def fake(port,*commands):
+            def fake(port,*commands,before="default_reset"):
                 nonlocal identities
-                self.assertEqual(port,"FAKE-PORT");calls.append(commands)
+                self.assertEqual(port,"FAKE-PORT")
+                # First identity probe may enter the ROM loader. All later
+                # calls must keep it there, including the second identity.
+                self.assertEqual(before,"default_reset" if not calls else "no_reset")
+                calls.append(commands)
                 operation=commands[0]
                 if operation=="read_mac":
                     identities+=1
