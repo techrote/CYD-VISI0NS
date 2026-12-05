@@ -46,7 +46,10 @@ const SceneInfo kInfo[SceneCount] = {
   {"atlas-voyager", "VOYAGER ATLAS", "Voxel landscapes", "Continuous travel through terraced watersheds, megaliths and glacial descents", "Travel speed", "Eye height", {"Terraced Eden", "Megalith Causeway", "Shardfall Pass"}, 101376, 0x41544c56u},
   {"strata-depths", "SUBTERRANEAN ATLAS", "Dual-surface voxel worlds", "Flooded crystal grottos, fiery chambers and luminous caverns", "Travel speed", "Eye height", {"Lapis Grotto", "Ember Vault", "Spore Cathedral"}, 101376, 0x53545244u},
   {"strata-skyworks", "SKYWORKS", "Dual-surface voxel worlds", "Vaulted aqueducts, layered canopy and covered megalithic passages", "Travel speed", "Eye height", {"Celestial Aqueduct", "Glasswood Sanctuary", "Hanging Monastery"}, 101376, 0x53545253u},
-  {"strata-frontier", "FRONTIER ATLAS", "Voxel landscapes", "Open eclipse dunes, mineral shoals and a continuous sandstone descent", "Travel speed", "Eye height", {"Eclipse Expanse", "Prismatic Shoals", "Saffron Escarpment"}, 101376, 0x53545246u}
+  {"strata-frontier", "FRONTIER ATLAS", "Voxel landscapes", "Open eclipse dunes, mineral shoals and a continuous sandstone descent", "Travel speed", "Eye height", {"Eclipse Expanse", "Prismatic Shoals", "Saffron Escarpment"}, 101376, 0x53545246u},
+  {"volume-relics", "SKYBOUND RELICS", "Packed voxel volumes", "Finite arches, suspended islands and luminous gates with open voids", "Travel speed", "Eye height", {"Aether Arches", "Floating Citadel", "Halo Gate"}, 101376, 0x564f4c52u},
+  {"volume-life", "LIVING VOLUMES", "Packed voxel volumes", "Lantern crowns, porous coral and floating mineral masses", "Travel speed", "Eye height", {"Lantern Forest", "Coral Vaults", "Bioluminescent Drift"}, 101376, 0x564f4c4cu},
+  {"volume-horizons", "DEEP HORIZONS", "Packed voxel volumes", "Finite viaducts, hollow mountains and a volcanic descent", "Travel speed", "Eye height", {"Cobalt Viaduct", "Hollow Mountain", "Ember Descent"}, 101376, 0x564f4c48u}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -73,6 +76,7 @@ Scene* createPopulationScene(size_t index) {
     case RenaissanceIndex: return makeRenaissance(); case ExpeditionIndex: return makeExpedition();
     case AtlasCelestialIndex: return makeAtlasCelestial(); case AtlasBiomesIndex: return makeAtlasBiomes(); case AtlasVoyagerIndex: return makeAtlasVoyager();
     case StrataDepthsIndex: return makeStrataDepths(); case StrataSkyworksIndex: return makeStrataSkyworks(); case StrataFrontierIndex: return makeStrataFrontier();
+    case VolumeRelicsIndex: return makeVolumeRelics(); case VolumeLifeIndex: return makeVolumeLife(); case VolumeHorizonsIndex: return makeVolumeHorizons();
     default: return nullptr;
   }
 }
