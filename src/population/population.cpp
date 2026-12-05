@@ -75,7 +75,11 @@ const SceneInfo kInfo[SceneCount] = {
   {"prism-manifolds", "PRISM MANIFOLDS", "Optical geometry", "Closed knots, immersed bottle meshes and stellated polyhedra", "Travel speed", "Optical twist", {"Knotted Infinity", "Klein Passage", "Geodesic Star"}, 98400, 0x50524d4eu},
   {"prism-monuments", "LIGHT MONUMENTS", "Optical geometry", "Connected aqueducts, Gothic vaults and animated toothed rotors", "Travel speed", "Optical twist", {"Neon Aqueduct", "Cathedral of Glass", "Orbital Foundry"}, 98400, 0x50524d4fu},
   {"prism-resonance", "RESONANT SCULPTURES", "Optical geometry", "Standing-wave lattices, resonant strings and golden-angle crowns", "Travel speed", "Optical twist", {"Chladni Garden", "Resonant Harp", "Phyllotaxis Crown"}, 98400, 0x50525245u},
-  {"prism-gravity", "GRAVITATIONAL VOYAGES", "Optical geometry", "Modulated funnels, meandering roads and continuous optical descent", "Travel speed", "Optical twist", {"Gravity Well", "Serpentine Causeway", "Event Horizon Descent"}, 98400, 0x50524752u}
+  {"prism-gravity", "GRAVITATIONAL VOYAGES", "Optical geometry", "Modulated funnels, meandering roads and continuous optical descent", "Travel speed", "Optical twist", {"Gravity Well", "Serpentine Causeway", "Event Horizon Descent"}, 98400, 0x50524752u},
+  {"prism-polyhedra", "PRISM POLYHEDRA", "Optical geometry", "Rotating polyhedral cages, linked rings and sampled polynomial surfaces", "Travel speed", "Optical twist", {"Dodecahedral Choir", "Hopf Cascade", "Enneper Bloom"}, 98400, 0x5052504fu},
+  {"prism-arcades", "NEON ARCADES", "Optical geometry", "Stepped towers, suspended crossings and articulated gimbals", "Travel speed", "Optical twist", {"Neon Ziggurat", "Suspension Crossing", "Astral Articulator"}, 98400, 0x50524143u},
+  {"prism-fields", "RESONANT FIELDS", "Optical geometry", "Interference grids, braided helices and lobed spherical lattices", "Travel speed", "Optical twist", {"Interference Lattice", "Braided Flux", "Harmonic Sphere"}, 98400, 0x50524649u},
+  {"prism-infinity", "INFINITY VOYAGES", "Optical geometry", "Triangular tunnels, corkscrew rails and a continuous falling route", "Travel speed", "Optical twist", {"Tessellated Passage", "Chronospiral", "Zenith Fall"}, 98400, 0x5052494eu}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -111,6 +115,7 @@ Scene* createPopulationScene(size_t index) {
     case PrismGatesIndex: return makePrismGates(); case PrismLifeIndex: return makePrismLife(); case PrismExpeditionsIndex: return makePrismExpeditions();
     case PrismTopologyIndex: return makePrismTopology(); case PrismArchitectureIndex: return makePrismArchitecture(); case PrismHarmonicsIndex: return makePrismHarmonics(); case PrismVoyagesIndex: return makePrismVoyages();
     case PrismManifoldsIndex: return makePrismManifolds(); case PrismMonumentsIndex: return makePrismMonuments(); case PrismResonanceIndex: return makePrismResonance(); case PrismGravityIndex: return makePrismGravity();
+    case PrismPolyhedraIndex: return makePrismPolyhedra(); case PrismArcadesIndex: return makePrismArcades(); case PrismFieldsIndex: return makePrismFields(); case PrismInfinityIndex: return makePrismInfinity();
     default: return nullptr;
   }
 }
