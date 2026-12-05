@@ -68,7 +68,8 @@ enum SceneIndex : size_t { GateIndex, AshfireIndex, KaleidoIndex, GlyphfallIndex
   FeedbackIndex, VoxelIndex, ReticulumIndex, FluidIndex, WorldsIndex, TidelockIndex,
   OceanIndex, CanopyVoxelIndex, RiftVoxelIndex, SolarFluxVoxelIndex,
   SaltglassDunesVoxelIndex, StormglassVoxelIndex, VerdantSinkVoxelIndex,
-  CitadelVoxelIndex, StormglassV2AIndex, StormglassV2BIndex, SceneCount };
+  CitadelVoxelIndex, StormglassV2AIndex, StormglassV2BIndex,
+  RenaissanceIndex, ExpeditionIndex, SceneCount };
 extern const SceneInfo kInfo[SceneCount];
 Scene* makeGate(); Scene* makeAshfire(); Scene* makeKaleido(); Scene* makeGlyphfall();
 Scene* makeAttractor(); Scene* makeFlowfield(); Scene* makeMorphogen(); Scene* makeExcitable();
@@ -85,4 +86,5 @@ Scene* makeVerdantSinkVoxel();
 Scene* makeCitadelVoxel();
 Scene* makeStormglassV2A();
 Scene* makeStormglassV2b();
+Scene* makeRenaissance(); Scene* makeExpedition();
 }} // namespace visions::population

@@ -438,9 +438,21 @@ int main(int argc, char** argv) {
     else if (argc != 1) throw std::runtime_error("Usage: population_tests [--gallery EXISTING_DIRECTORY]");
     testChemistry(); testHighPrecisionChemistry(); testRollingFloatChemistry(); testMorphogenRaster(); testMorphogenSeedPrecision(); testComputePartitions(); testRawRowKernels(); testPackedCellular(); testSineApproximation(); testTrailDiffusion(); testSignedQuotientStepper(); testVoxelDepthReciprocal(); testOceanRayProjection();
     size_t count = 0; const SceneInfo* info = populationSceneInfo(count);
-    require(count == population::SceneCount, "Population metadata count disagrees with factory enum");
+    // Append-only registry: keep every original index stable and ensure the
+    // full metadata registry matches the factory enum, not just a larger count.
+    static constexpr const char* expected[] = {
+      "gate", "ashfire", "kaleido", "glyphfall", "attractor", "flowfield",
+      "morphogen", "excitable", "organism", "feedback", "voxel", "reticulum",
+      "fluid", "voxelworld", "tidelock", "squallglass", "canopy", "riftvoxel",
+      "solarflux", "saltglass", "stormglass", "verdantsink", "citadelpass",
+      "stormglass-v2a", "stormglass-v2b", "renaissance", "expedition"
+    };
+    require(count == population::SceneCount &&
+            count == sizeof(expected) / sizeof(expected[0]),
+            "Population metadata count/order disagrees with factory enum");
     std::set<std::string> ids;
     for (size_t i = 0; i < count; ++i) {
+      require(std::string(info[i].id) == expected[i], "Population registry identity/order changed");
       require(ids.insert(info[i].id).second, "Duplicate scene ID");
       for (unsigned preset = 0; preset < 3; ++preset) testScene(i, preset, gallery);
     }

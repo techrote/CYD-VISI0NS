@@ -1,6 +1,7 @@
 #include "visions/population/common.h"
 #include "visions/population/signed_quotient_stepper.h"
 #include <array>
+#include "visions/population/voxel_projection.h"
 
 namespace visions { namespace population {
 namespace {
@@ -18,12 +19,7 @@ constexpr std::array<uint16_t, kMaxDepth + 1> makeDepthReciprocals() {
 constexpr auto kDepthReciprocal = makeDepthReciprocals();
 
 int divideByDepth(int numerator, unsigned depth) {
-  const bool negative = numerator < 0;
-  const unsigned magnitude = unsigned(negative ? -numerator : numerator);
-  unsigned quotient = (magnitude * kDepthReciprocal[depth]) >> 16;
-  while (quotient * depth > magnitude) --quotient;
-  while ((quotient + 1u) * depth <= magnitude) ++quotient;
-  return negative ? -int(quotient) : int(quotient);
+  return voxelDivideByDepth(numerator, depth, kDepthReciprocal[depth]);
 }
 
 unsigned terrainNoise(uint32_t seed, int x, int y, unsigned cell) {
@@ -97,6 +93,9 @@ class Tidelock final : public Scene {
   int camera_x_ = 64 * 256, camera_y_ = 11 * 256;
   unsigned preset_ = 0;
   int horizon_override_ = -1;
+#if !defined(ARDUINO)
+  const bool grouped_columns_;
+#endif
 
   void storeMaterial(unsigned index, unsigned material) {
     uint8_t& packed = material_[index >> 1];
@@ -175,9 +174,13 @@ class Tidelock final : public Scene {
     const int horizon = horizon_override_ >= 0
       ? horizon_override_ : 66 + sine(angle_ * 2u) / 18000;
     for (unsigned work = work_begin; work < work_end; ++work) {
-      const int x = int(interleave
-        ? (work < unsigned(kWidth / 2) ? work * 2u : (work - unsigned(kWidth / 2)) * 2u + 1u)
-        : work);
+      const int x = int(voxelColumn(work, interleave,
+#if !defined(ARDUINO)
+                                    grouped_columns_
+#else
+                                    false
+#endif
+                                    ));
       const int ray_x = (dir_x - dir_y * (x - kWidth / 2) / kFocal) / 128;
       const int ray_y = (dir_y + dir_x * (x - kWidth / 2) / kFocal) / 128;
       int sample_x = camera_x_ + ray_x * 2;
@@ -189,11 +192,12 @@ class Tidelock final : public Scene {
         sample_x += ray_x;
         sample_y += ray_y;
         const unsigned map_index = unsigned(wy * int(kMapSide) + wx);
+        const int height = height_[map_index];
+        const int numerator = (eye - height) * kFocal;
+        if (!voxelVisible(numerator, int(z), ceiling - horizon)) continue;
         const unsigned material = loadMaterial(map_index);
         if (material == Air) continue;
-        const int height = height_[map_index];
-        const int top = std::max(0, horizon + divideByDepth((eye - height) * kFocal, z));
-        if (top >= ceiling) continue;
+        const int top = std::max(0, horizon + divideByDepth(numerator, z));
 
         const int fog_mix = std::min(224, std::max(0, int(z) - 32) * 2);
         const int fog_target = preset_ == 1 ? 45 : preset_ == 2 ? 69 : 49;
@@ -205,27 +209,36 @@ class Tidelock final : public Scene {
           : 0;
         const int base = materialBase(material, preset_);
 
-        // Preserve the original signed, truncating division exactly while
-        // advancing the elevation one output row at a time. The old expression
-        // multiplied and divided for every filled pixel.
-        int y = ceiling - 1;
-        detail::SignedQuotientStepper elevation(y - horizon, z, kFocal);
-        for (; y >= top; --y) {
-          const int row_elevation = elevation.atEye(eye);
-          int body = base + light + ripple;
-          if (material == Strata || material == Basalt) {
+        int body = base + light + ripple;
+        if (material == Crystal && ((wx * 7 + wy * 3 + int(frame_ >> 3)) & 7) < 2)
+          body += 24;
+        const int plain = voxelFog(body, fog_target, fog_mix);
+        const auto put = [&](int y, int color) {
+          image_[y * kWidth + x] = uint8_t(std::max(1, std::min(255, color + (y == top ? 13 : 0))));
+        };
+        if (material == Strata || material == Basalt) {
+          const int dark = voxelFog(body - (material == Basalt ? 12 : 19), fog_target, fog_mix);
+          const int bright = voxelFog(body + 9, fog_target, fog_mix);
+          int y = ceiling - 1;
+          detail::SignedQuotientStepper elevation(y - horizon, z, kFocal);
+          for (; y >= top; --y) {
+            const int row_elevation = elevation.atEye(eye);
             const int band = (row_elevation + wx * 3 + wy * 2) & 31;
-            if (band < 3) body -= material == Basalt ? 12 : 19;
-            else if (band >= 14 && band < 17) body += 9;
-          } else if (material == Crystal && ((wx * 7 + wy * 3 + int(frame_ >> 3)) & 7) < 2) {
-            body += 24;
-          } else if (material == Sand && ((row_elevation + wx + wy) & 15) < 2) {
-            body -= 7;
+            put(y, band < 3 ? dark : (band >= 14 && band < 17 ? bright : plain));
+            elevation.descend();
           }
-          if (fog_mix) body += (fog_target - body) * fog_mix / 256;
-          if (y == top) body += 13;
-          image_[y * kWidth + x] = uint8_t(std::max(1, std::min(255, body)));
-          elevation.descend();
+        } else if (material == Sand) {
+          const int dark = voxelFog(body - 7, fog_target, fog_mix);
+          int y = ceiling - 1;
+          detail::SignedQuotientStepper elevation(y - horizon, z, kFocal);
+          for (; y >= top; --y) {
+            const int row_elevation = elevation.atEye(eye);
+            put(y, ((row_elevation + wx + wy) & 15) < 2 ? dark : plain);
+            elevation.descend();
+          }
+        } else {
+          for (int y = ceiling - 1; y > top; --y) put(y, plain);
+          put(top, plain);
         }
         ceiling = top;
       }
@@ -255,6 +268,11 @@ class Tidelock final : public Scene {
   }
 
  public:
+  explicit Tidelock(bool grouped_columns = false)
+#if !defined(ARDUINO)
+      : grouped_columns_(grouped_columns)
+#endif
+  { (void)grouped_columns; }
   const SceneInfo& info() const override { return kInfo[TidelockIndex]; }
   bool supportsParallelUpdate() const override { return true; }
 
@@ -332,4 +350,7 @@ class Tidelock final : public Scene {
 } // namespace
 
 Scene* makeTidelock() { return new(std::nothrow) Tidelock; }
+#if !defined(ARDUINO)
+Scene* makeTidelockGrouped() { return new(std::nothrow) Tidelock(true); }
+#endif
 }} // namespace visions::population

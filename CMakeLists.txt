@@ -66,6 +66,18 @@ if(VISIONS_BUILD_TESTS)
   add_executable(population_tests tests/population/test_population.cpp)
   target_link_libraries(population_tests PRIVATE visions_core)
   add_test(NAME population_qualification COMMAND population_tests)
+  add_executable(voxel_renaissance_tests tests/population/test_voxel_renaissance.cpp
+    tests/population/reference/worlds_renaissance_reference.cpp
+    tests/population/reference/tidelock_renaissance_reference.cpp)
+  target_link_libraries(voxel_renaissance_tests PRIVATE visions_core)
+  add_executable(voxel_renaissance_benchmark tests/population/benchmark_voxel_renaissance.cpp
+    tests/population/reference/worlds_renaissance_reference.cpp
+    tests/population/reference/tidelock_renaissance_reference.cpp)
+  target_link_libraries(voxel_renaissance_benchmark PRIVATE visions_core)
+  add_test(NAME voxel_renaissance_exact COMMAND voxel_renaissance_tests)
+  set_tests_properties(voxel_renaissance_exact PROPERTIES TIMEOUT 180)
+  add_test(NAME voxel_renaissance_routes COMMAND voxel_renaissance_tests --routes)
+  set_tests_properties(voxel_renaissance_routes PROPERTIES TIMEOUT 180)
   add_executable(population_morphology tests/population/compare_morphology.cpp)
   target_link_libraries(population_morphology PRIVATE visions_core)
   add_executable(population_raster_benchmark tests/population/benchmark_raster.cpp)

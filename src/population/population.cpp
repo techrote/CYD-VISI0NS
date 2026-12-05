@@ -38,7 +38,9 @@ const SceneInfo kInfo[SceneCount] = {
   {"verdantsink", "VERDANT SINK", "Low-camera voxel jungle", "Native-resolution creek flyover beneath layered voxel canopies.", "ROUTE PACE", "CAMERA HEIGHT", {"Mosslight Gorge", "Amberbreak Hollow", "Deep Cyan Basin"}, 101376, 0x4a554e47u},
   {"citadelpass", "CITADEL PASS", "Voxel megastructure", "Low-camera forward flight through a stepped citadel canyon with a clear transit lane.", "Route pace", "Camera height", {"Brass Sepulchre", "Cyan Ossuary", "Verdigris Garden"}, 93184, 0x43495459u},
   {"stormglass-v2a", "COBALT RUNNEL", "Voxel storm-ocean flight", "Low flight through a breached basalt sea wall above a rough cobalt channel.", "FLIGHT PACE", "EYE HEIGHT", {"COBALT BREAK", "EMBER BREACH", "GREEN TEMPEST"}, 101376, 0x53544732u},
-  {"stormglass-v2b", "LOW SQUALL RUN", "Low-camera storm ocean", "A low flight follows a dark trough between close cross-swells and wind-torn foam.", "FLIGHT PACE", "WAVE CLEARANCE", {"BLACK SQUALL", "CROSS SWELL", "BLUE HOUR"}, 101376, 0x53515632u}
+  {"stormglass-v2b", "LOW SQUALL RUN", "Low-camera storm ocean", "A low flight follows a dark trough between close cross-swells and wind-torn foam.", "FLIGHT PACE", "WAVE CLEARANCE", {"BLACK SQUALL", "CROSS SWELL", "BLUE HOUR"}, 101376, 0x53515632u},
+  {"renaissance", "RENAISSANCE", "Voxel landscapes", "Native procedural crystal, basalt and organic landscapes", "Travel speed", "Eye height", {"Crystal Floodlands", "Basalt Cathedral", "Mycelial Expanse"}, 101376, 0x52454e41u},
+  {"expedition", "EXPEDITION", "Voxel landscapes", "Continuous native canyon, city and dune routes", "Travel speed", "Eye height", {"Cloudfall Gorge", "Obsidian Metropolis", "Spectral Dunes"}, 101376, 0x45585045u}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -62,6 +64,7 @@ Scene* createPopulationScene(size_t index) {
     case CitadelVoxelIndex: return makeCitadelVoxel();
     case StormglassV2AIndex: return makeStormglassV2A();
     case StormglassV2BIndex: return makeStormglassV2b();
+    case RenaissanceIndex: return makeRenaissance(); case ExpeditionIndex: return makeExpedition();
     default: return nullptr;
   }
 }

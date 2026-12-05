@@ -21,6 +21,10 @@ FPS_TARGET = 28
 INTERVAL_LIMIT_US = 35_714  # floor(1,000,000 / 28): every sample must be faster than 28 FPS.
 REPEATS = 6
 MAX_COHORT_ATTEMPTS = 3
+GALLERY_PALETTES = {
+    "voxelworld": (2, 1, 0), "tidelock": (2, 1, 0),
+    "renaissance": (2, 6, 7), "expedition": (4, 0, 5),
+}
 
 
 class CohortIntegrityError(RuntimeError):
@@ -145,7 +149,7 @@ class Link:
                 f"bench_end arrived with {len(samples)}/{SAMPLES} valid samples; "
                 f"malformed_lines={len(result['malformed_lines'])}")
         expected = {
-            "scene": case["scene"], "preset": case["preset"], "palette": 0,
+            "scene": case["scene"], "preset": case["preset"], "palette": case["palette"],
             "seed": case["seed"], "model": "default", "hud": False,
             "cap_fps": 0, "strip_rows": case["pipeline"],
             "parallel": bool(case["parallel"]), "compute": bool(case["compute"]),
@@ -169,10 +173,16 @@ class Link:
                 f"benchmark isolation/loss failure: baseline_drops={telemetry_drops_baseline}, end={end}")
         intervals = [int(row["interval_us"]) for row in samples]
         ordered = sorted(intervals)
+        limit_us = case["max_interval_limit_us"]
         result["summary"] = {
             "median_interval_us": int(statistics.median(intervals)),
             "p95_interval_us": ordered[math.ceil(0.95 * len(ordered)) - 1],
             "max_interval_us": max(intervals),
+            "samples_over_target_limit": sum(value > limit_us for value in intervals),
+            "max_interval_limit_us": limit_us,
+            "fps_target_strictly_over": case["fps_target"],
+            "meets_target_all_samples": max(intervals) <= limit_us,
+            # Retain these historical keys for readers of older reports.
             "samples_over_28fps_limit": sum(value > INTERVAL_LIMIT_US for value in intervals),
             "meets_over_28fps_all_samples": max(intervals) <= INTERVAL_LIMIT_US,
             "median_update_us": int(statistics.median(int(row["sim_us"]) for row in samples)),
@@ -226,6 +236,10 @@ def args_parse() -> argparse.Namespace:
                         help="96-frame cohorts per configuration (default: 6)")
     parser.add_argument("--leave-scene", help="scene id to leave animated on the display; defaults to first tested scene")
     parser.add_argument("--samples", type=int, default=SAMPLES, choices=(96,))
+    parser.add_argument("--fps-target", type=int, choices=(12, 16, 20, 24, 28, 30), default=FPS_TARGET,
+                        help="strict per-sample interval ceiling; default: historical 28 fps stretch target")
+    parser.add_argument("--gallery-palettes", action="store_true",
+                        help="use the native gallery palette for each supported scene/preset (otherwise palette 0)")
     parser.add_argument("--output", type=Path, default=HERE / "campaign-001")
     args = parser.parse_args()
     args.package = args.package.resolve() if args.package.is_absolute() else (ROOT / args.package).resolve()
@@ -238,6 +252,7 @@ def args_parse() -> argparse.Namespace:
     args.param_pairs = [[round(x, 6), round(y, 6)] for x, y in
                         (args.params or [[0.5, 0.5]])]
     args.horizon_rows = args.horizon_row or [-1]
+    args.max_interval_limit_us = 1_000_000 // args.fps_target
     if any(not math.isfinite(value) or value < 0.0 or value > 1.0
            for pair in args.param_pairs for value in pair):
         raise ValueError("scene parameters must be finite values in [0,1]")
@@ -265,8 +280,8 @@ def main() -> int:
         "samples_per_cohort": SAMPLES,
         "repetitions_per_configuration": args.repeats,
         "max_cohort_attempts": MAX_COHORT_ATTEMPTS,
-        "fps_target_strictly_over": FPS_TARGET,
-        "max_interval_limit_us": INTERVAL_LIMIT_US,
+        "fps_target_strictly_over": args.fps_target,
+        "max_interval_limit_us": args.max_interval_limit_us,
         "horizon_rows": args.horizon_rows,
         "physical_scope": "UART benchmark timing; no LCD GRAM readback",
         "cohorts": [],
@@ -297,10 +312,14 @@ def main() -> int:
                             for pipeline in args.pipelines:
                                 for parallel in args.parallels:
                                     for compute in args.computes:
+                                        palettes = GALLERY_PALETTES.get(scene, (0, 0, 0))
+                                        palette = palettes[preset] if args.gallery_palettes else 0
                                         cases.append({"scene": scene, "preset": preset, "transport": transport,
                                                       "pipeline": pipeline, "parallel": parallel,
                                                       "compute": compute, "param_x": param_x,
                                                       "param_y": param_y, "horizon_row": horizon_row,
+                                                      "palette": palette, "fps_target": args.fps_target,
+                                                      "max_interval_limit_us": args.max_interval_limit_us,
                                                       "damage": False})
         total_cohorts = len(cases) * args.repeats
         completed_cohorts = 0
@@ -310,7 +329,7 @@ def main() -> int:
                 f"pipeline {case['pipeline']}", f"parallel {case['parallel']}",
                 f"compute {case['compute']}", "pause 0",
                 "horizon auto" if case["horizon_row"] < 0 else f"horizon {case['horizon_row']}",
-                "palette 0",
+                f"palette {case['palette']}",
                 f"scene {case['scene']}", f"preset {case['preset']}",
                 f"params {case['param_x']:.6f} {case['param_y']:.6f}",
             )
@@ -323,7 +342,7 @@ def main() -> int:
             verify_identity(configured, expected_tree)
             status = configured["status"]
             for key, expected in (("scene", case["scene"]), ("preset", case["preset"]),
-                                  ("palette", 0), ("model", "default"),
+                                  ("palette", case["palette"]), ("model", "default"),
                                   ("horizon_override_row", case["horizon_row"]), ("hud", False),
                                   ("cap_fps", 0), ("parallel", bool(case["parallel"])),
                                   ("compute", bool(case["compute"])),
@@ -366,9 +385,11 @@ def main() -> int:
                       f"median={summary['median_interval_us']}us "
                       f"p95={summary['p95_interval_us']}us "
                       f"max={summary['max_interval_us']}us "
-                      f"pass28={summary['meets_over_28fps_all_samples']}", flush=True)
+                      f"pass{case['fps_target']}={summary['meets_target_all_samples']}", flush=True)
 
         # The capture is valid even if the FPS target fails; report performance separately.
+        result["all_cohorts_meet_target_all_samples"] = all(
+            cohort["summary"]["meets_target_all_samples"] for cohort in result["cohorts"])
         result["all_cohorts_meet_over_28fps"] = all(
             cohort["summary"]["meets_over_28fps_all_samples"] for cohort in result["cohorts"])
         result["outcome"] = "MEASURED"
@@ -410,11 +431,15 @@ def main() -> int:
                 "parallel": row["case"]["parallel"], "compute": row["case"]["compute"],
                 "transport": row["case"]["transport"], "median_us": row["summary"]["median_interval_us"],
                 "p95_us": row["summary"]["p95_interval_us"], "max_us": row["summary"]["max_interval_us"],
+                "palette": row["case"]["palette"],
+                "passes_target": row["summary"]["meets_target_all_samples"],
                 "passes_28fps": row["summary"]["meets_over_28fps_all_samples"],
                 "telemetry_drops_delta": row["summary"]["telemetry_drops_delta"]}
                for row in result["cohorts"]]
     (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"outcome": result["outcome"],
+                      "fps_target_strictly_over": args.fps_target,
+                      "all_cohorts_meet_target_all_samples": result.get("all_cohorts_meet_target_all_samples"),
                       "all_cohorts_meet_over_28fps": result.get("all_cohorts_meet_over_28fps"),
                       "summary": summary,
                       "final_scene": result.get("final_status", {}).get("status", {}).get("scene")}, indent=2))

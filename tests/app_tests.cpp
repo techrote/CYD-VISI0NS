@@ -114,10 +114,12 @@ void horizonControls() {
           findScene("squallglass")>=0&&findScene("canopy")>=0&&findScene("riftvoxel")>=0&&
           findScene("solarflux")>=0&&findScene("saltglass")>=0&&findScene("stormglass")>=0&&
           findScene("verdantsink")>=0&&findScene("citadelpass")>=0&&
-          findScene("stormglass-v2a")>=0&&findScene("stormglass-v2b")>=0,
+          findScene("stormglass-v2a")>=0&&findScene("stormglass-v2b")>=0&&
+          findScene("renaissance")>=0&&findScene("expedition")>=0,
           "all camera scenes registered");
   const char* const camera_scenes[]={"voxel","voxelworld","tidelock","squallglass","canopy","riftvoxel",
-      "solarflux","saltglass","stormglass","verdantsink","citadelpass","stormglass-v2a","stormglass-v2b"};
+      "solarflux","saltglass","stormglass","verdantsink","citadelpass","stormglass-v2a","stormglass-v2b",
+      "renaissance","expedition"};
   for(const char* id:camera_scenes) {
     std::vector<uint8_t> memory_a(kSceneArenaCapacity),memory_b(kSceneArenaCapacity);
     App low(memory_a.data(),memory_a.size()),high(memory_b.data(),memory_b.size());
