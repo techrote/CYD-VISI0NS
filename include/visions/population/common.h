@@ -69,7 +69,13 @@ enum SceneIndex : size_t { GateIndex, AshfireIndex, KaleidoIndex, GlyphfallIndex
   OceanIndex, CanopyVoxelIndex, RiftVoxelIndex, SolarFluxVoxelIndex,
   SaltglassDunesVoxelIndex, StormglassVoxelIndex, VerdantSinkVoxelIndex,
   CitadelVoxelIndex, StormglassV2AIndex, StormglassV2BIndex,
-  RenaissanceIndex, ExpeditionIndex, SceneCount };
+  RenaissanceIndex, ExpeditionIndex,
+#if defined(VISIONS_STORMGLASS_LMN_EXPERIMENT)
+  StormglassV2LIndex, StormglassV2MIndex, StormglassV2NIndex,
+  StormglassV2NInterleavedIndex, StormglassV2NGrouped4Index,
+  StormglassV2LReferenceIndex, StormglassV2LVisibilityIndex,
+#endif
+  SceneCount };
 extern const SceneInfo kInfo[SceneCount];
 Scene* makeGate(); Scene* makeAshfire(); Scene* makeKaleido(); Scene* makeGlyphfall();
 Scene* makeAttractor(); Scene* makeFlowfield(); Scene* makeMorphogen(); Scene* makeExcitable();

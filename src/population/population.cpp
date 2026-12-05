@@ -11,6 +11,9 @@
 #include "citadel_voxel.h"
 #include "stormglass_v2a.h"
 #include "stormglass_v2b.h"
+#if defined(VISIONS_STORMGLASS_LMN_EXPERIMENT)
+#include "stormglass_lmn.h"
+#endif
 
 namespace visions { namespace population {
 const SceneInfo kInfo[SceneCount] = {
@@ -41,6 +44,15 @@ const SceneInfo kInfo[SceneCount] = {
   {"stormglass-v2b", "LOW SQUALL RUN", "Low-camera storm ocean", "A low flight follows a dark trough between close cross-swells and wind-torn foam.", "FLIGHT PACE", "WAVE CLEARANCE", {"BLACK SQUALL", "CROSS SWELL", "BLUE HOUR"}, 101376, 0x53515632u},
   {"renaissance", "RENAISSANCE", "Voxel landscapes", "Native procedural crystal, basalt and organic landscapes", "Travel speed", "Eye height", {"Crystal Floodlands", "Basalt Cathedral", "Mycelial Expanse"}, 101376, 0x52454e41u},
   {"expedition", "EXPEDITION", "Voxel landscapes", "Continuous native canyon, city and dune routes", "Travel speed", "Eye height", {"Cloudfall Gorge", "Obsidian Metropolis", "Spectral Dunes"}, 101376, 0x45585045u}
+#if defined(VISIONS_STORMGLASS_LMN_EXPERIMENT)
+  ,{"stormglass-v2l", "LANTERN GORGE", "Stratified canyon voxel flight", "Low river flight with luminous seep cascades; PR27 visibility/depth experiment", "FLIGHT PACE", "EYE HEIGHT", {"BLUE HOUR", "SEEP LANTERNS", "EMBER STRATA"}, 101376, 0x4c414e54u}
+  ,{"stormglass-v2m", "AMBER SHEAR", "Voxel river gorge", "Amber strata and fractured shelves; exact scanline quotient and fog experiment", "FLIGHT PACE", "EYE HEIGHT", {"Saffron Divide", "Copper Haze", "Obsidian Glass"}, 101376, 0x414d4252u}
+  ,{"stormglass-v2n", "BREAKWATER SWITCHBACK", "Native voxel coast", "Low coastal inlet flight with serial column projection", "FLIGHT PACE", "EYE HEIGHT", {"Blue Current", "Low Sun", "Viridian Squall"}, 101376, 0x5354474eu}
+  ,{"stormglass-v2n-interleaved", "BREAKWATER INTERLEAVED", "Native voxel coast", "Breakwater Switchback with interleaved column ownership", "FLIGHT PACE", "EYE HEIGHT", {"Blue Current", "Low Sun", "Viridian Squall"}, 101376, 0x5354474eu}
+  ,{"stormglass-v2n-grouped4", "BREAKWATER GROUPED FOUR", "Native voxel coast", "Breakwater Switchback with grouped-four column ownership", "FLIGHT PACE", "EYE HEIGHT", {"Blue Current", "Low Sun", "Viridian Squall"}, 101376, 0x5354474eu}
+  ,{"stormglass-v2l-reference", "LANTERN REFERENCE", "Stratified canyon voxel flight", "Lantern Gorge with direct division and full depth traversal", "FLIGHT PACE", "EYE HEIGHT", {"BLUE HOUR", "SEEP LANTERNS", "EMBER STRATA"}, 101376, 0x4c414e54u}
+  ,{"stormglass-v2l-visibility", "LANTERN VISIBILITY", "Stratified canyon voxel flight", "Lantern Gorge with early visibility and reciprocal division only", "FLIGHT PACE", "EYE HEIGHT", {"BLUE HOUR", "SEEP LANTERNS", "EMBER STRATA"}, 101376, 0x4c414e54u}
+#endif
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -65,6 +77,15 @@ Scene* createPopulationScene(size_t index) {
     case StormglassV2AIndex: return makeStormglassV2A();
     case StormglassV2BIndex: return makeStormglassV2b();
     case RenaissanceIndex: return makeRenaissance(); case ExpeditionIndex: return makeExpedition();
+#if defined(VISIONS_STORMGLASS_LMN_EXPERIMENT)
+    case StormglassV2LIndex: return makeStormglassV2lProduction();
+    case StormglassV2MIndex: return makeStormglassV2m();
+    case StormglassV2NIndex: return makeStormglassV2nSerialProduction();
+    case StormglassV2NInterleavedIndex: return makeStormglassV2nInterleaved();
+    case StormglassV2NGrouped4Index: return makeStormglassV2nGrouped4();
+    case StormglassV2LReferenceIndex: return makeStormglassV2lReferenceProduction();
+    case StormglassV2LVisibilityIndex: return makeStormglassV2lVisibilityProduction();
+#endif
     default: return nullptr;
   }
 }

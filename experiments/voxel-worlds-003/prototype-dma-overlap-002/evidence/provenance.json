@@ -1,0 +1,48 @@
+{
+  "scope": "Isolated patch and host/target compile probe; no hardware or serial access",
+  "worktree_head": "4170740d6404c91b021eaa885e065954ab29157c",
+  "toolchains": {
+    "host": "MSVC 2022 C++17 /O2 /W4, host RTOS/LCD doubles",
+    "target": "Xtensa ESP32 GCC 8.4.0+2021r2-patch5, Arduino 2.0.17, LovyanGFX 1.2.32; app -O3, libraries/framework -O2"
+  },
+  "tree_fingerprint_sha256": "6f17fb4513dfd2b5c1bcefc3eb0f51787192c6dce0bfc1a55f730b3b11f93fcb",
+  "tree_rule": "SHA256 sorted repository POSIX path + TAB + exact working-copy file SHA256 + LF; provenance JSON and ignored build/candidate trees excluded",
+  "files_sha256": {
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/.gitattributes": "89117795a49fb2a9c3c56195ef9ae6aa8c06ddbf4aa8b720fb8991b5270e24eb",
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/.gitignore": "1183cc40a3d608fd61e16ceed812e744c0f0a3bd3d2829e47f3c8a27469c19b0",
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/evidence/candidate-inputs.json": "96a9ff236a3876560f7fb9b702a7fa6b63de472b1f4d24a0b1ec6f07da962fbd",
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/evidence/host-build-001.log": "4b2bb7a1deea8147ddc7291b3677e125c9c49d772236fcb45749b0e9e91c62ac",
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/evidence/target-build-001.log": "6ff1a13cb61f95311578193616f6509ac6e0bc71cb1276427e0c4cd0730e7179",
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/evidence/target-build-o3-global-FAILED.log": "03eb3e175a4dfefb66198d6891063f86b6b999074b2bc89aa704ab0f4e60a93d",
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/platformio.probe.ini": "a440650fc7513faf1ec7647372c630c71ccd4e465a97f6e6dda01293fdb5e3a0",
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/prepare-before-wait.patch": "adee5f7cdb33cf02c8ea815a1fb519c55b1d3d39ce3808f2cc6b784e9c7db6ab",
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/README.md": "e9bc779a0b5b25acd0a2825bf378e98fde337c72ffdbdcf1419a69ae5d4f8711",
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/target_src/probe.cpp": "70659b98097d1b482fd356f6d0210677fe9511bde043b7a50d627726cbf699ff",
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/tests/test_prepare.cpp": "bdb922064f00ccd7e94dcff41c2781e73376095c69e2cb6a70ccb3213599f40a",
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/tools/build-host.cmd": "6657916a9db2bd43c5605367ab578eeb06c45969cff07260aee55afb1b9fff43",
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/tools/make_candidate.py": "11ed46fccb823cc2f9b19b290413f47c1e0b11199ef595f8339b3b4a01217f60",
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/tools/provenance.py": "5a57832f255697a249cf0686f3b031c5b189d87ad445ad8bef8b95dfa7dc7cc2"
+  },
+  "local_build_artifacts": {
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/build/prepare-tests.exe": {
+      "bytes": 188928,
+      "sha256": "99b8aa75c045650c4a4d38c61d24ff3f1651ca875c336657a5d15633c5cb7c0f"
+    },
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/build/existing-adapter-tests.exe": {
+      "bytes": 201728,
+      "sha256": "6b671627ddb65860fc52a5716a128af6716cfa909a2162cdbf4297082bd5bf36"
+    },
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/target-build/dma-overlap-probe/src/probe.cpp.o": {
+      "bytes": 831796,
+      "sha256": "242576e72b3fa646885f3e30111061bb2f16867c8839eaf7beac99256c17e251"
+    },
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/target-build/dma-overlap-probe/firmware.elf": {
+      "bytes": 11123112,
+      "sha256": "fbad4c6d2f5d48f11cbbfe1600780dd7da03b2eea164b65546f94eb164ba6377"
+    },
+    "experiments/voxel-worlds-003/prototype-dma-overlap-002/target-build/dma-overlap-probe/firmware.bin": {
+      "bytes": 302096,
+      "sha256": "2ee9624d0614fe9795d1ada58293b50b3d919c46d871d4fcedcd82cba7c8cc5a"
+    }
+  }
+}

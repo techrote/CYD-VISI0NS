@@ -1,5 +1,35 @@
 # Luna handover: resume the voxel graphics and physical testing epic
 
+## Current resumption pointer — 2026-12-05
+
+Read [the canonical current board record](../../../../docs/CURRENT-STATE.md)
+before the historical tables below. Worktree remains
+`C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001`, now on
+`lab/stormglass-v2ijk-001` (Draft PR #29). Older branch and dirty-source
+descriptions below refer to historical milestones.
+
+The Stormglass v2l/m/n integration uses the explicit
+`VISIONS_STORMGLASS_LMN_EXPERIMENT` gate and resident-OTA environment
+`cyd-serial-ota-stormglass-lmn`: O3 application sources, O2 framework/libraries,
+16-row default strips. Snapshots are under `src/population/stormglass_lmn/`
+so the firmware fingerprint covers them. The ordinary roster is unchanged.
+
+New physical work is in
+[`../evidence/stormglass-lmn-physical-001/`](../evidence/stormglass-lmn-physical-001/).
+Preflight and four repeated Renaissance/Tidelock preset-0 cohorts confirmed the
+previous clean O3 image, source tree `722deee8…7bae`, VALID in slot `0x190000`.
+New candidate install and scene timings are pending their own receipts.
+
+The next pipeline candidate is
+[`../prototype-dma-overlap-002/README.md`](../prototype-dma-overlap-002/README.md).
+It prepares the free peer's byte order ahead of the preceding DMA wait. Host
+parity/lifetime tests and a target probe pass. It is outside the first l/m/n
+image and has no physical speedup result.
+
+After each update record exact package, image/tree hashes, first-frame self-test
+and final VALID slot here and in `docs/CURRENT-STATE.md`. Existing authorization
+covers resident COM28 updates. Subagents never open serial ports.
+
 This is the durable resumption document. Read it after compaction or restart,
 then read the linked evidence. Keep its current-state and next-action sections
 up to date after each milestone. Preserve historical packages and receipts.
