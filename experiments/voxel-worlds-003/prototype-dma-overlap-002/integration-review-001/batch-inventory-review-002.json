@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "scope": "Read-only provenance, applicability and linked-method audit; no hardware",
+  "base_head": "49c83777af2ee73328212418652139e9bf46d509",
+  "base_tree": "ada9e83001b8318247756673571e0166b9e292f9daa20021c9c70983f5028b86",
+  "inventoried_counts": {
+    "files_sha256": 48,
+    "generated_candidate_sha256": 14,
+    "shared_source_inventory_sha256": 137
+  },
+  "built_artifacts_verified": 5,
+  "normalized_base_files": 14,
+  "normalized_modified_candidate_files": 8,
+  "retained_methods": {
+    "visions::App::stepBatch(unsigned int)": [
+      "400d3d30 T visions::App::stepBatch(unsigned int)"
+    ],
+    "visions::Scene::updateBatch(visions::FrameContext const*, unsigned int)": [
+      "400f617c W visions::Scene::updateBatch(visions::FrameContext const*, unsigned int)"
+    ],
+    "visions::population::lmn_detail::NamedScene::updateBatch(visions::FrameContext const*, unsigned int)": [
+      "400f61f4 W visions::population::lmn_detail::NamedScene::updateBatch(visions::FrameContext const*, unsigned int)"
+    ],
+    "visions::population::(anonymous namespace)::StormglassV2l::updateBatch(visions::FrameContext const*, unsigned int)": [
+      "400d8170 t visions::population::(anonymous namespace)::StormglassV2l::updateBatch(visions::FrameContext const*, unsigned int)"
+    ],
+    "visions::population::(anonymous namespace)::AmberShear::updateBatch(visions::FrameContext const*, unsigned int)": [
+      "400d1690 t visions::population::(anonymous namespace)::AmberShear::updateBatch(visions::FrameContext const*, unsigned int)"
+    ],
+    "visions::population::(anonymous namespace)::StormglassV2n::updateBatch(visions::FrameContext const*, unsigned int)": [
+      "400d70dc t visions::population::(anonymous namespace)::StormglassV2n::updateBatch(visions::FrameContext const*, unsigned int)"
+    ]
+  },
+  "provenance_sha256": "7f7b97af21d79f4d80dd096296b20bfb37fb1dbc142739928eda916b15ef6dc6",
+  "patch_sha256": "685f71fdb6ba5bc84ff2675d592067c97b45cb94f1aabefdf1d3208cb7e5c0d8",
+  "elf_sha256": "a1aa0053da15a82075abdb5f44c418309c0e2f871c3e04b3d3360790930bf8fe",
+  "tree_fingerprint": "9a1343d7c4ecfbde25845c31a2031f80563982899df6f1214f60e0a71390d785"
+}

@@ -281,23 +281,50 @@ buffer, scene-arena bytes or per-frame heap allocation is needed.
 | 3 | 3 | 1 | 66.7% |
 | 4 | 4 | 1 | 75% |
 
-The [native replay](../../experiments/voxel-worlds-003/prototype-voxel-update-batch-001/evidence/host-replay-001.log)
+The [current native replay](../../experiments/voxel-worlds-003/prototype-voxel-update-batch-001/evidence/scheduler-execution-004.log)
 passed 3,072 full RGB565/state comparisons over seven voxel IDs + Gate fallback,
 three presets, compute off/on, 64 batches cycling 1/2/3/4. It preserves 7,680 fixed
 steps; voxel update projection calls fall 6,720→2,688, a 60% reduction for that
 chosen batch mixture. Context probes include supplied uint32 frame wrap;
 guarded arenas, pause/no-op calls and pure rendering also pass.
 
-This is host-only evidence. The optional ESP32 scheduler branch still needs
-target build/execution, stack and interactive smoothness qualification.
+The same [three-test receipt](../../experiments/voxel-worlds-003/prototype-voxel-update-batch-001/evidence/scheduler-tests-004.log)
+also executes the generated **actual ESP32 `main.cpp`** through the existing
+hardware/RTOS doubles, once per batch mode. Each mode passes 864 interactive
+cases: six scene IDs including Gate, all presets, pause off/on, elapsed times
+0…150ms and three initial accumulator values. It asserts all 0…4-step paths,
+dropped/clamped time, exact remaining accumulator, final frame/state/native
+pixels and drained DMA. The chosen matrix counts 1,035 update projections with
+batching off versus 315 with it on; this is a work-count comparison, not a
+69.6% time/FPS gain. Cases reselect the scene before one loop; the separate
+160-step replay covers state evolution. Scheduler tests disable compute/display
+workers, while the API replay exercises compute off/on.
+
+Both scheduler modes also run 30 benchmark warmups plus four measured samples
+with 90ms supplied elapsed time per loop: each still executes one step and one
+projection, final output equals 34 sequential steps, and dump restores pause.
 `VISIONS_VOXEL_UPDATE_BATCH=1` changes interactive catch-up placement; benchmark
 warmup/collection intentionally keep one `App::step()` per presentation. A
-96-frame fixed-step benchmark therefore bypasses this optimization and cannot
-prove its benefit. Measure supplied 2/3/4-step playback and real catch-up with
-step counts, dropped/clamped time, service gaps and frame tails. Faster work
-changes future wall-time catch-up counts, even when final state is exact for
-the same supplied contexts. Feedback scenes need a separate proof before any
-projection/update can be omitted.
+96-frame fixed-step benchmark therefore bypasses this optimization.
+
+A [classic ESP32 target probe](../../experiments/voxel-worlds-003/prototype-voxel-update-batch-001/evidence/target-build-004.log)
+links with app O3/framework O2. Its [retention audit](../../experiments/voxel-worlds-003/prototype-voxel-update-batch-001/evidence/target-symbols-004.json)
+requires six exact linked methods: App, default Scene fallback, NamedScene and
+l/m/n overrides. The target ABI confirms 28-byte contexts, a 112-byte four-context
+array and a 160-byte static Xtensa entry frame for `App::stepBatch` (excluding
+callees/worker stacks). Zero-count calls return before constructing the array.
+The probe's 279,201-byte flash/21,048-byte static RAM totals include framework;
+it allocates no scene arena and never runs the scenes. They do not describe the
+complete renderer or its memory headroom. It is not an installable application.
+
+The [patch and reproduction commands](../../experiments/voxel-worlds-003/prototype-voxel-update-batch-001/README.md)
+remain isolated. Adding a virtual Scene method requires rebuilding every scene
+and application translation unit together. Complete-app target integration,
+physical execution, actual stack high-water and interactive smoothness remain
+**NOT-RUN**. Measure real 2/3/4-step catch-up with step counts, dropped/clamped
+time, service gaps and frame tails. Faster work changes future wall-time
+catch-up counts, even when final state is exact for the same supplied contexts.
+Feedback scenes need a separate proof before omitting any update/projection.
 
 ## Older exact recipes worth preserving
 
@@ -330,6 +357,14 @@ own narrower numerator contract; check that helper before extending its domain.
 
 Run from the repository root, using a fresh build/output directory. Inspect
 the linked contract before extending a helper's domain.
+
+Candidate generators write generated inputs and receipts beneath their own
+experiment directory. Reproduce a frozen checkpoint in a separate worktree at
+its recorded source commit, copying the experiment tools there if they were
+recorded in a later documentation commit. Keep those files outside the firmware
+fingerprint inputs. Do not rerun generators over the canonical archived
+receipts. Running against a later source tree creates a new checkpoint; it
+does not reproduce the old input hashes or physical image.
 
 ```powershell
 cmake -S . -B out/voxel-kernels-repro-001 -G "Visual Studio 17 2022" -A x64 -DVISIONS_STORMGLASS_LMN_EXPERIMENT=ON

@@ -5,7 +5,48 @@ handovers and evidence directories describe their own source/image
 checkpoints. A repository merge or a new host build does not change the
 firmware on a physical board.
 
-## Active Stormglass l/m/n experiment — 2026-12-05
+## Active DMA-preparation comparison — 2026-12-05
+
+The mission board is now running the default-off live `prepare 0/1` comparison
+image in the same resident-OTA l/m/n lane. The complete target build and fresh
+native evaluator passed. All 21 scene/preset references retain the earlier
+frame/state output and compute/alias parity. The same-image ABBA campaign and
+its [results record](../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md)
+are separate from the completed baseline below.
+
+| Installed identity | Value |
+|---|---|
+| Source commit, clean | `49c83777af2ee73328212418652139e9bf46d509` |
+| Source-tree SHA-256 | `ada9e83001b8318247756673571e0166b9e292f9daa20021c9c70983f5028b86` |
+| Application SHA-256 | `a367498ae8ff9e16342eb119681a10369a0ab78a28bfe078b70d154e6fb08bde` |
+| Application bytes / slot | 778,800 / 1,572,864 |
+| Linked static RAM / linked program flash | 42,820 / 778,429 bytes |
+| Running / selected slot | `0x190000`, VALID; first-frame self-test PASS |
+| Exact package / installation | [App-only package](../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/installed-image-001/ota-app-only/manifest.json), [retained-session receipt](../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/install-candidate-001/receipt.json) |
+
+The same-image ABBA matrix completed 24 cohorts / 2,304 frames. All raw/mode/
+order/final native audits pass. Preparation reduces complete medians by
+2.053–3.058 ms (3.60–7.27%) across all six scene/transport groups, with P95 and
+maxima improving too. All intervals pass 12 FPS; none reaches 28 FPS. Minimum
+sampled free heap/largest block: 127,552/86,004 B. The separate
+[normal-playback smoke](../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/playback-smoke-002/results.json)
+passes all nine scene/preset transitions and final advancement (steps 57→209).
+It records 336 dropped steps and 2,266,897 µs clamped time over the run; this is
+liveness evidence, not a smoothness/FPS pass. No input/telemetry drops occur.
+The failed first smoke is preserved: Windows rejected a receipt write;
+post-failure identity/VALID status passed and the atomic-write fix was tested.
+
+Selected continuing runtime: interleaved Breakwater, preset 0, palette 2,
+stream, `prepare 1`, cap 30, HUD/damage off, both workers on, automatic horizon.
+The sole COM28 connection was closed after the recorded advancing status.
+
+CPU/LCD, native dimensions, scene arena and two 16-row strips remain as below.
+The new mode prepares a free peer's wire byte order while the preceding DMA
+transfer is pending. It adds no pixel buffer. The source also corrects serial
+Breakwater's capability metadata: that variant does not dispatch update work;
+interleaved and grouped-four variants do. Output is unchanged.
+
+## Completed Stormglass l/m/n baseline — 2026-12-05
 
 COM28 was updated through the resident serial loader to the explicit
 `cyd-serial-ota-stormglass-lmn` lane. Its 39-scene roster includes seven gated
@@ -33,8 +74,8 @@ frame medians 45.786 versus 55.115 ms. Lantern bounded/direct update medians
 are 5.802/8.069 ms with the worker; visibility-only is no improvement. See
 [the l/m/n campaign](../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/README.md).
 See [the physical report](../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md)
-for scene-specific timing and scope. The independent DMA-preparation
-candidate remains outside this image. Earlier image-specific results below
+for scene-specific timing and scope. DMA preparation is absent from this
+preserved baseline image. Earlier image-specific results below
 remain historical evidence; they do not characterize this new image.
 
 ## Previous four-family mission image

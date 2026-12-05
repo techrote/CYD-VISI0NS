@@ -2,10 +2,15 @@
 from pathlib import Path
 import difflib
 import hashlib
+import importlib.util
 import json
+import subprocess
 LAB = Path(__file__).resolve().parents[1]
 ROOT = LAB.parents[2]
 OUT = LAB / "candidate"
+spec = importlib.util.spec_from_file_location("source_tree_fingerprint", ROOT / "tools/source_tree_fingerprint.py")
+fingerprint = importlib.util.module_from_spec(spec); spec.loader.exec_module(fingerprint)
+base_fingerprint = fingerprint.source_tree_sha256(ROOT)
 base, changed = {}, {}
 def read(path):
     text = (ROOT / path).read_text(encoding="utf8")
@@ -31,7 +36,7 @@ path = "include/visions/app.h"
 write(path, replace(read(path), "  void step();", "  void step();\n  unsigned stepBatch(unsigned count); // 0..4 fixed steps; invalid counts do not advance."))
 path = "src/app/app.cpp"
 write(path, replace(read(path), "void App::setParameters(float x,float y) {", """unsigned App::stepBatch(unsigned count) {
-  if(!scene_ || paused_ || count>4u) return 0;
+  if(!scene_ || paused_ || !count || count>4u) return 0;
   FrameContext frames[4];
   for(unsigned i=0;i<count;++i) {
     const uint32_t step=frame_+i;
@@ -84,6 +89,9 @@ patch = "".join("".join(difflib.unified_diff(base[p].splitlines(True), t.splitli
 (LAB / "update-batch.patch").write_text(patch, encoding="utf8", newline="\n")
 hash_text = lambda value: hashlib.sha256(value.encode()).hexdigest()
 (LAB / "evidence/candidate-inputs.json").write_text(json.dumps({
+    "base_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+    "base_firmware_source_tree_sha256": base_fingerprint,
+    "base_firmware_source_dirty": fingerprint.source_tree_dirty(ROOT),
     "base_normalized_lf_sha256": {p: hash_text(t) for p,t in base.items()},
     "candidate_normalized_lf_sha256": {p: hash_text(t) for p,t in changed.items()}}, indent=2) + "\n", encoding="utf8")
 print(f"generated {len(changed)} modified inputs and patch; shared source unchanged")

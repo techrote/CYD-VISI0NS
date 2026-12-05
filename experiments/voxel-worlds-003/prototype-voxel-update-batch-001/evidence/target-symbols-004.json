@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "scope": "Linked retention probe only; no complete application or target execution",
+  "elf_sha256": "a1aa0053da15a82075abdb5f44c418309c0e2f871c3e04b3d3360790930bf8fe",
+  "symbols": {
+    "visions::App::stepBatch(unsigned int)": [
+      "400d3d30 T visions::App::stepBatch(unsigned int)"
+    ],
+    "visions::Scene::updateBatch(visions::FrameContext const*, unsigned int)": [
+      "400f617c W visions::Scene::updateBatch(visions::FrameContext const*, unsigned int)"
+    ],
+    "visions::population::lmn_detail::NamedScene::updateBatch(visions::FrameContext const*, unsigned int)": [
+      "400f61f4 W visions::population::lmn_detail::NamedScene::updateBatch(visions::FrameContext const*, unsigned int)"
+    ],
+    "visions::population::(anonymous namespace)::StormglassV2l::updateBatch(visions::FrameContext const*, unsigned int)": [
+      "400d8170 t visions::population::(anonymous namespace)::StormglassV2l::updateBatch(visions::FrameContext const*, unsigned int)"
+    ],
+    "visions::population::(anonymous namespace)::AmberShear::updateBatch(visions::FrameContext const*, unsigned int)": [
+      "400d1690 t visions::population::(anonymous namespace)::AmberShear::updateBatch(visions::FrameContext const*, unsigned int)"
+    ],
+    "visions::population::(anonymous namespace)::StormglassV2n::updateBatch(visions::FrameContext const*, unsigned int)": [
+      "400d70dc t visions::population::(anonymous namespace)::StormglassV2n::updateBatch(visions::FrameContext const*, unsigned int)"
+    ]
+  },
+  "frame_context_bytes": 28,
+  "four_context_array_bytes": 112,
+  "step_batch_static_xtensa_entry_bytes": 160,
+  "stack_scope": "Compiler entry frame only; excludes callees, worker task and hardware stack high-water"
+}

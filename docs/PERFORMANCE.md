@@ -11,8 +11,10 @@ firmware and retains misses as useful evidence.
 The [voxel rendering and optimisation guide](voxel-techniques/README.md)
 consolidates implementation recipes, measured gains, negative results, memory
 contracts, pending candidates and reproducible qualification commands.
-The latest [Stormglass l/m/n report](../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md)
+The completed [Stormglass l/m/n baseline report](../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md)
 contains 60 cohorts / 5,760 timed frames with exact native software oracles.
+The subsequent [same-image DMA comparison](../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md)
+records its distinct image, live mode, ABBA plan and admission evidence.
 
 | Resource | Budget / observation |
 |---|---:|
@@ -28,16 +30,18 @@ contains 60 cohorts / 5,760 timed frames with exact native software oracles.
 | Candidate 004 linked program flash | 601,105 / 3,145,728 bytes |
 | Candidate 004 application file | 601,472 bytes |
 | Historical Stormglass v2 O2 OTA image | 669,504 bytes |
-| Current O3 target static linked RAM | 42,244 / 327,680 bytes |
+| Baseline l/m/n static linked RAM | 42,244 / 327,680 bytes |
 | Previous four-family O3 linked program flash | 692,581 / 1,572,864 bytes |
 | Previous four-family O3 application image | 692,944 bytes |
-| Current l/m/n linked program flash | 777,105 / 1,572,864 bytes |
-| Current l/m/n application image | 777,472 bytes |
-| Current integrated O3 source static linked RAM | 42,244 / 327,680 bytes |
+| Baseline l/m/n linked program flash | 777,105 / 1,572,864 bytes |
+| Baseline l/m/n application image | 777,472 bytes |
+| DMA comparison static linked RAM | 42,820 / 327,680 bytes |
+| DMA comparison linked program flash | 778,429 / 1,572,864 bytes |
+| DMA comparison application image | 778,800 bytes |
 | Current l/m/n scene arena / application reservation | 101,376 bytes |
 | Historical Stormglass v2 minimum free heap / largest block | 126,956 / 86,004 bytes |
 | Previous four-family image minimum free heap / largest block | 128,152 / 86,004 bytes |
-| Current l/m/n minimum free heap / largest block | 128,128 / 86,004 bytes |
+| Baseline l/m/n minimum free heap / largest block | 128,128 / 86,004 bytes |
 | Historical Saltglass max-depth-72 O2 image | 622,736 bytes |
 
 Byte count, linked flash usage, static RAM, live heap and largest free block
@@ -125,13 +129,40 @@ is effectively tied (9.099 /45.791 ms). Prefer the simpler interleaved path for
 now; grouped mapping has no demonstrated extra benefit. Serial Breakwater
 ignores the compute-worker setting, confirmed by identical measured timings.
 
-The independent [DMA preparation candidate](../experiments/voxel-worlds-003/prototype-dma-overlap-002/README.md),
-[Amber kernels](../experiments/voxel-worlds-003/prototype-amber-kernel-002/README.md)
+The [Amber kernels](../experiments/voxel-worlds-003/prototype-amber-kernel-002/README.md)
 and [exact update batching](../experiments/voxel-worlds-003/prototype-voxel-update-batch-001/README.md)
 have host evidence and cross-review but no physical speedup claim. Batching
 addresses the normal interactive loop's repeated full projections during
 catch-up; the fixed one-step benchmark cannot evaluate that scheduler change.
 See the [physical tables and raw audits](../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md).
+
+## Same-image DMA preparation gains — 2026-12-05
+
+The subsequent clean `49c8377` image (`a367498a…08bde`) implements default-off
+`prepare 0/1`. It swaps the free peer's RGB565 byte order before waiting for
+the prior DMA transfer. Native composition and cache comparison still precede
+the swap; pending DMA memory stays immutable and the final drain remains.
+
+The [completed ABBA comparison](../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md)
+covers 24 cohorts / 2,304 frames. All six scene/transport groups improve
+complete interval P50 by 2.053–3.058 ms (3.60–7.27%). P95 and maximum improve
+in each group and both repeated comparisons have the same direction. All
+24 final frame/state pairs match their native oracles. There is no detail,
+precision, native resolution, palette, clock or update-count reduction.
+
+| Preset-0 stream case | P50 off → on | Median FPS off → on | Interval reduction |
+|---|---:|---:|---:|
+| Lantern Gorge | 42.070 → 39.012 ms | 23.77 → 25.63 | 7.27% |
+| Amber Shear | 56.977 → 54.861 ms | 17.55 → 18.23 | 3.71% |
+| Breakwater interleaved | 45.046 → 42.923 ms | 22.20 → 23.30 | 4.71% |
+
+Stream presentation medians with preparation on are 32.070–32.375 ms, above
+the ideal 30.720 ms payload floor. Amber still needs about 20.94 ms for update;
+the display change does not eliminate scene-generation cost. Every sample
+passes 12 FPS; none reaches 28 FPS. Minimum sampled free heap/largest block:
+127,552/86,004 B. The complete BIN adds 1,328 B and static RAM adds 576 B.
+Normal catch-up timing, optical scanout, touch and longer endurance are separate
+qualification tasks. Keep the live mode for further comparisons.
 
 ## Saltglass display-path investigation
 
@@ -148,11 +179,12 @@ strip before waiting for the previous DMA, then submit it already prepared.
 The current display pipeline renders the next block while transfer is active,
 but drains DMA before doing conversion in `submit()`. The integrated review
 estimates that about 2.6–2.8 ms of conversion may move into roughly 2.25 ms of
-strip transfer overlap. This is now implemented as the isolated
+strip transfer overlap. This was implemented as the isolated
 [DMA preparation candidate](../experiments/voxel-worlds-003/prototype-dma-overlap-002/README.md)
 with live control, exact host/lifetime tests and a retained-method Xtensa probe.
-It remains outside the installed image and has not been physically timed;
-shared SRAM contention and scheduling may reduce or erase the gain.
+It is now integrated and physically measured on l/m/n as reported above.
+Saltglass itself has not been requalified with the new mode; its earlier
+measurements remain tied to its older image.
 The detailed [optimization review](../experiments/voxel-worlds-003/prototype-skyreef-performance-001/cross-review/saltglass-integrated-optimization-review-001.md)
 and [Saltglass campaign evidence](../experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/README.md)
 keep measurements, estimates and open tests separate. The startup OTA

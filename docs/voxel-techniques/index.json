@@ -2,35 +2,102 @@
   "schema": 1,
   "title": "CYD voxel rendering and performance reference",
   "entry": "docs/voxel-techniques/README.md",
-  "measured_checkpoint": {
+  "guides": [
+    {
+      "path": "docs/voxel-techniques/RENDERING.md",
+      "tags": [
+        "heightfield",
+        "voxel-space",
+        "packed-material",
+        "indexed-colour",
+        "camera-route",
+        "horizon",
+        "forest",
+        "sprite",
+        "sun",
+        "filament",
+        "ocean",
+        "aurora"
+      ],
+      "questions": [
+        "How are native voxel worlds composed?",
+        "How do terrain and sprites share a coherent camera?",
+        "Which framing changes preserve spatial coherence?"
+      ]
+    },
+    {
+      "path": "docs/voxel-techniques/KERNELS.md",
+      "tags": [
+        "LX6",
+        "reciprocal",
+        "visibility",
+        "depth-bound",
+        "signed-quotient",
+        "fog",
+        "SRAM-LUT",
+        "batch-update",
+        "column-interleave",
+        "negative-result"
+      ],
+      "questions": [
+        "Which arithmetic changes actually improved target time?",
+        "What are the exact integer domains?",
+        "How can intermediate projection be skipped without dropping simulation steps?"
+      ]
+    },
+    {
+      "path": "docs/voxel-techniques/PIPELINE.md",
+      "tags": [
+        "SPI",
+        "ILI9341",
+        "RGB565",
+        "DMA",
+        "ping-pong",
+        "byte-order",
+        "strip",
+        "worker",
+        "telemetry",
+        "compiler",
+        "ownership"
+      ],
+      "questions": [
+        "Why do 40 MHz full frames approach a 30.72 ms floor?",
+        "Which preparation work can overlap DMA?",
+        "How are buffers and live test modes qualified?"
+      ]
+    }
+  ],
+  "pending_physical_candidates": [
+    "experiments/voxel-worlds-003/prototype-amber-kernel-002/README.md",
+    "experiments/voxel-worlds-003/prototype-voxel-update-batch-001/README.md"
+  ],
+  "scope": "Measured firmware timing and software oracles are image/workload specific. Candidate host or compile evidence does not establish a target gain; LCD GRAM, optical motion and longer endurance remain separate.",
+  "current_measured_checkpoint": {
+    "source_commit": "49c83777af2ee73328212418652139e9bf46d509",
+    "source_tree_sha256": "ada9e83001b8318247756673571e0166b9e292f9daa20021c9c70983f5028b86",
+    "app_sha256": "a367498ae8ff9e16342eb119681a10369a0ab78a28bfe078b70d154e6fb08bde",
+    "app_bytes": 778800,
+    "linked_static_ram_bytes": 42820,
+    "mode": "prepare 0/1; same-image ABBA physical audits PASS",
+    "installed_slot": "0x190000",
+    "first_frame_self_test": "PASS",
+    "image_state": "VALID",
+    "report": "experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md",
+    "rig": "experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/README.md",
+    "cohorts": 24,
+    "timed_frames": 2304,
+    "scope": "Preset0, three scenes, two transports, two repeats per mode; fixed-one-step UART timing and final software hashes",
+    "median_interval_reduction_percent_range": [
+      3.5997966018481153,
+      7.268837651533156
+    ]
+  },
+  "baseline_measured_checkpoint": {
     "source_commit": "9d3ce64d9933048e745a4977de1d61693929fc56",
     "source_tree_sha256": "5411fd31f6cf15d69abb43a873d3582860169853402e55e70c5b992665f32c45",
     "app_sha256": "86e07ef403fbd50ff064aaab3f3f4f505afc3040d5f81cd68b05303d9576dc72",
     "cohorts": 60,
     "timed_frames": 5760,
     "report": "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md"
-  },
-  "guides": [
-    {
-      "path": "docs/voxel-techniques/RENDERING.md",
-      "tags": ["heightfield", "voxel-space", "packed-material", "indexed-colour", "camera-route", "horizon", "forest", "sprite", "sun", "filament", "ocean", "aurora"],
-      "questions": ["How are native voxel worlds composed?", "How do terrain and sprites share a coherent camera?", "Which framing changes preserve spatial coherence?"]
-    },
-    {
-      "path": "docs/voxel-techniques/KERNELS.md",
-      "tags": ["LX6", "reciprocal", "visibility", "depth-bound", "signed-quotient", "fog", "SRAM-LUT", "batch-update", "column-interleave", "negative-result"],
-      "questions": ["Which arithmetic changes actually improved target time?", "What are the exact integer domains?", "How can intermediate projection be skipped without dropping simulation steps?"]
-    },
-    {
-      "path": "docs/voxel-techniques/PIPELINE.md",
-      "tags": ["SPI", "ILI9341", "RGB565", "DMA", "ping-pong", "byte-order", "strip", "worker", "telemetry", "compiler", "ownership"],
-      "questions": ["Why do 40 MHz full frames approach a 30.72 ms floor?", "Which preparation work can overlap DMA?", "How are buffers and live test modes qualified?"]
-    }
-  ],
-  "pending_physical_candidates": [
-    "experiments/voxel-worlds-003/prototype-dma-overlap-002/RUNTIME-CONTROL.md",
-    "experiments/voxel-worlds-003/prototype-amber-kernel-002/README.md",
-    "experiments/voxel-worlds-003/prototype-voxel-update-batch-001/README.md"
-  ],
-  "scope": "Measured firmware timing and software oracles are image/workload specific. Candidate host or compile evidence does not establish a target gain; LCD GRAM, optical motion and longer endurance remain separate."
+  }
 }

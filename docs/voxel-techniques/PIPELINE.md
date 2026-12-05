@@ -152,10 +152,11 @@ The earlier Renaissance image showed small or negligible complete-rate
 differences in several matched groups. Keep both transports available and
 measure the current image; address-window savings are not a frame-rate multiplier.
 
-## 6. Free-peer byte-order preparation: implemented candidate, not a physical gain
+## 6. Free-peer byte-order preparation: measured same-image gain
 
-The isolated [DMA candidate](../../experiments/voxel-worlds-003/prototype-dma-overlap-002/README.md)
-moves the same scalar swap before the preceding wait:
+The [DMA candidate](../../experiments/voxel-worlds-003/prototype-dma-overlap-002/README.md)
+is now integrated in the complete experimental target build. It moves the same
+scalar swap before the preceding wait:
 
 ```text
 DMA reads A
@@ -170,20 +171,25 @@ overlapping borrowed ranges reject; error cleanup cancels prepared state.
 The default `Sink::prepare()` hook is a no-op for other sink implementations.
 Final drain and first-frame OTA confirmation remain required.
 
-The [live-control combined patch](../../experiments/voxel-worlds-003/prototype-dma-overlap-002/RUNTIME-CONTROL.md)
-adds default-off `prepare 0/1` so both modes can be measured on one installed
-image. Effective mode is reported by status and `bench_begin`, survives strip,
-damage, transport and scene changes, and is blocked during active benchmark
-phases. The original preparation-only patch is preserved; apply one combined
-candidate, not both. Existing capture profiles do not yet vary/group the new
-mode, so extend their strict plan and grouping before a physical comparison.
+The [live-control design](../../experiments/voxel-worlds-003/prototype-dma-overlap-002/RUNTIME-CONTROL.md)
+is implemented as default-off `prepare 0/1`, allowing both modes to run on the
+same image. Effective mode is reported by status and `bench_begin`, survives
+strip, damage, transport and scene changes, and cannot change during an active
+benchmark. The [pipeline](../../src/display/pipeline.cpp),
+[ESP32 sinks](../../src/display/esp32.cpp) and
+[runtime command/telemetry](../../src/platform/esp32/main.cpp) are the integrated
+sources. The isolated preparation-only and combined patches remain provenance
+artifacts; do not reapply them to this already integrated source.
 
 `prepare_us` records conversion CPU work explicitly; `submit_us` measures
 legacy conversion plus submission when disabled, and direct submission when
 enabled. The new sample field costs **512 bytes** for 128 stored samples, plus
 adapter metadata and one eight-byte `FrameStats` counter. It allocates no new
-pixel buffer and performs no per-frame heap allocation. Measure the actual
-complete-app static/runtime delta after integration.
+pixel buffer and performs no per-frame heap allocation. The complete target
+build has 42,820 B linked static RAM, an increase of 576 B over the prior l/m/n
+image; its BIN is 778,800 B, an increase of 1,328 B. These aggregate deltas include
+metadata/alignment and are not runtime heap measurements. The scene arena stays
+101,376 B and two 16-row strips use 20,480 B. The completed matrix observes minimum sampled free heap 127,552 B and largest block 86,004 B; these are not future allocation guarantees.
 
 Host validation covers 120 exact frames across both adapters, preparation
 off/on, rows 1/4/7/8/16/32, composition, dirty-cache/skips, damage and failure
@@ -192,12 +198,42 @@ firmware-source model passes five cases and retains a 720-record synthetic
 transcript, including exact off/on image/state hashes and rejection during
 warmup/collection/dump. These establish software behavior, not device timing.
 
+The [installed candidate report](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md)
+records clean source `49c8377`, source tree `ada9e830…5028b86`, app
+`a367498a…b08bde`, the full O3-application/O2-dependency build log and archived
+package. Retained installation, first-frame self-test, normal running/selected
+VALID slot `0x190000`, source-matched 21-record native oracle set and live
+preparation-off preflight have passed. The separate completed ABBA audit establishes the timing improvement below.
+
+The [strict same-image ABBA rig](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/README.md)
+now varies and groups preparation explicitly. It runs Lantern, Amber and
+interleaved Breakwater at preset 0 with window/stream transports: six fixed
+configurations, each ordered off/on/on/off, with two cohorts per mode. Thirty
+warmups precede 96 measured fixed steps per cohort, giving **24 cohorts / 2,304
+timed frames**. Native 320×240 output, 16-row strips, worker settings, palettes,
+parameters, horizon, HUD/damage/cap and 240/40 MHz clocks are held fixed.
+
+Package/retained-install/live MAC/source/VALID-slot gates precede configuration.
+The analyzer audits effective modes, all raw begin/sample/end bodies, actual
+raw temporal ABBA order, no intervening timed commands, native final hashes and
+complete pixel/submission counts. Eight offline test groups pass, including
+raw-order mutations with unchanged IDs/bodies. The completed
+[physical report](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md)
+records **2.053–3.058 ms (3.60–7.27%) lower complete interval medians** across
+all six groups. P95 and maximum improve in every group and both repetitions
+have the same direction. All 24 final software frame/state pairs match exact
+native references. Preparation-on stream present medians are 32.070–32.375 ms;
+complete frames still take 39.012 / 54.861 / 42.923 ms for Lantern / Amber /
+interleaved Breakwater. Every sample passes 12 FPS; none reaches 28 FPS. This
+short timing matrix does not replace motion review, LCD readback, touch checks
+or endurance.
+
 Its deterministic model uses fifteen strips, 270 µs rendering, 200 µs scalar
 swap, 10 µs submission and 2,048 µs transfer per strip. Moving preparation
 reduces **simulated** presentation from 34.140 to 31.340 ms while retaining
 3.000 ms conversion work. The 2.800 ms saving is not a forecast: SRAM
 contention, library waits, scene cost and scheduling must be measured on target.
-There is currently **no physical DMA-preparation speedup result**.
+This model remains separate from the completed physical measurements above.
 
 The existing [aligned pair-swap implementation](../../src/display/byte_order.cpp)
 is another exact alternative. It transforms two RGB565 pixels per 32-bit

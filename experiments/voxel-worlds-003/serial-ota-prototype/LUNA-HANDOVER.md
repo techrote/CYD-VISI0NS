@@ -14,11 +14,30 @@ The Stormglass v2l/m/n integration uses the explicit
 16-row default strips. Snapshots are under `src/population/stormglass_lmn/`
 so the firmware fingerprint covers them. The ordinary roster is unchanged.
 
-New physical work is in
+The current image is now the DMA live-control comparison: clean source
+`49c83777af2ee73328212418652139e9bf46d509`, tree
+`ada9e83001b8318247756673571e0166b9e292f9daa20021c9c70983f5028b86`,
+app SHA-256 `a367498ae8ff9e16342eb119681a10369a0ab78a28bfe078b70d154e6fb08bde`,
+778,800 bytes, linked static RAM 42,820 B, running/selected `0x190000` VALID.
+Retained-session install captured first-frame self-test PASS. See
+[`../evidence/dma-prepare-physical-001/`](../evidence/dma-prepare-physical-001/README.md)
+for the exact package, receipt, fresh native references and off/on/on/off rig.
+`prepare 0/1` defaults off and is asserted in status and bench_begin. Its strict
+analysis rejects raw UART cohort reordering as well as saved-plan changes.
+The physical campaign completed 24 cohorts / 2,304 frames, all raw/mode/order/native audits PASS. Complete interval medians improve 2.053–3.058 ms (3.60–7.27%); all six P95/maxima improve. All pass 12 FPS, none 28 FPS. Sampled free heap/largest block 127,552/86,004 B. Keep compiled defaultoff and live `prepare 1` for qualified continued auditions; normal-playback smoke is a separate record. `playback-smoke-002` passes all
+nine scene/preset transitions and final steps 57→209, with no input/telemetry
+loss. Observed dropped steps 336 and clamped time 2,266,897 µs prevent any
+smoothness/FPS conclusion. First smoke001 host receipt-write failure is
+preserved; atomic host-write fix and fresh source/VALID preflight preceded
+smoke002. Final continuing runtime is interleaved Breakwater p0/palette2,
+stream, prepare1, cap30, HUD/damageoff, workers on, horizon auto. Port closed.
+
+The following paragraph records the previous preserved l/m/n baseline, not the
+currently installed image. New baseline physical work is in
 [`../evidence/stormglass-lmn-physical-001/`](../evidence/stormglass-lmn-physical-001/).
 Preflight and four repeated Renaissance/Tidelock preset-0 cohorts confirmed the
 previous clean O3 image, source tree `722deee8…7bae`, VALID in slot `0x190000`.
-The new clean l/m/n app is now installed: source commit
+The preserved clean l/m/n baseline app was installed: source commit
 `9d3ce64d9933048e745a4977de1d61693929fc56`, tree
 `5411fd31f6cf15d69abb43a873d3582860169853402e55e70c5b992665f32c45`,
 app SHA-256 `86e07ef403fbd50ff064aaab3f3f4f505afc3040d5f81cd68b05303d9576dc72`,
@@ -35,20 +54,13 @@ serial 18.737 ms, total45.786 ms vs55.115 ms. Current audition: interleaved Brea
 preset 0, palette2, HUDoff, cap30, compute/rasterworkers on, advancing/VALID.
 There is no active COM28 owner after selected-runtime-001 was recorded.
 
-Next concrete action: integrate the independently reviewed combined DMA
-`prototype-dma-overlap-002/prepare-live-control.patch` into a fresh candidate,
-keep defaultoff, build/package/update through resident loader, and run matched
-prepare0/1 cohorts with mode asserted in status/bench_begin and grouping keys.
-Use corrected runtime-capacity-002;001 is superseded. Preserve this baseline.
-Then evaluate `prototype-amber-kernel-002` (variants0/1 first, optional8736 B LUT),
-and `prototype-voxel-update-batch-001` for interactive multiple-step projection
-cost. Both have exact host evidence and cross-review, but no physical gain yet.
-
-The next pipeline candidate is
-[`../prototype-dma-overlap-002/README.md`](../prototype-dma-overlap-002/README.md).
-It prepares the free peer's byte order ahead of the preceding DMA wait. Host
-parity/lifetime tests and a target probe pass. It is outside the first l/m/n
-image and has no physical speedup result.
+Next concrete action: integrate and physically evaluate the reviewed
+`prototype-voxel-update-batch-001` for normal-loop catch-up cost and
+`prototype-amber-kernel-002` (variants 0/1 first, optional 8,736 B LUT). The batch
+candidate now has actual-main-loop scheduler tests and a retained-method LX6
+link, but no complete-app/physical result. Preserve both earlier images and
+all negative evidence. The rendering reference is
+[docs/voxel-techniques](../../../../docs/voxel-techniques/README.md).
 
 After each update record exact package, image/tree hashes, first-frame self-test
 and final VALID slot here and in `docs/CURRENT-STATE.md`. Existing authorization

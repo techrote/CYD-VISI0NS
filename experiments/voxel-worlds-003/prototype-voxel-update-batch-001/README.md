@@ -2,8 +2,17 @@
 
 This isolated candidate addresses repeated full reprojection during interactive
 catch-up. It supplies a reviewable patch, generated shared-code copies and an
-executed native comparison. Shared firmware inputs remain unchanged. It is not
-integrated, target-built, flashed or physically measured.
+executed native comparison, actual firmware-loop software model and a classic
+ESP32 linked-method probe. Shared firmware inputs remain unchanged. It is not
+integrated into an application image, flashed or physically measured.
+
+The current patch is rebased onto clean source commit
+`49c83777af2ee73328212418652139e9bf46d509`, source tree
+`ada9e83001b8318247756673571e0166b9e292f9daa20021c9c70983f5028b86`.
+It retains the DMA preparation controls and the corrected v2n serial schedule
+capability metadata. Initial receipts ending `001` used the previous generated
+source; their normalized input hashes and patch are preserved separately.
+The current acceptance receipts are scheduler/build/symbol audit `004` below.
 
 ## Why it matters
 
@@ -31,7 +40,8 @@ aliases use the same path.
 
 `App::stepBatch(count)` accepts 0–4 steps and builds their exact frame numbers,
 integer time values, dt, parameters, horizon and compute context on the stack.
-Paused/unselected apps and invalid counts do not advance. No pixel buffers,
+Paused/unselected apps and invalid counts do not advance. A zero count returns
+before creating the context array. No pixel buffers,
 scene-arena bytes or per-frame heap allocations are added. The synchronous API
 does not permit rendering, input mutation or state observations inside a batch.
 
@@ -72,11 +82,75 @@ create cross-core races. Instrumentation is gated by
 The default Scene fallback also passes a context probe covering exact frame,
 time, dt, parameter and horizon values, including supplied uint32 frame wrap.
 
-The [raw replay](evidence/host-replay-001.log) is host evidence only. There is
-no target compile, stack high-water, complete firmware-memory, wall-time
-speedup, display cadence, smoothness or endurance result. The benchmark's
-one-step path is intentionally unchanged, so this is primarily an interactive
-performance hypothesis rather than a benchmark-score optimization.
+The original [raw replay](evidence/host-replay-001.log) is retained. The current
+[three-test receipt](evidence/scheduler-tests-004.log) and
+[full execution log](evidence/scheduler-execution-004.log) repeat these exact
+comparisons on the updated source base and add the scheduler tests below.
+
+### Actual firmware-loop model
+
+The test includes the generated **actual ESP32 `main.cpp`** and executes its
+`setup()`, `loop()`, `startBench()` and dump path, compiling separately with
+`VISIONS_VOXEL_UPDATE_BATCH=0` and `=1`. Hardware, DMA, clocks and FreeRTOS use
+the repository's existing narrow firmware doubles. Each execution compares the
+resulting LCD image and scene state against an independent App advanced by the
+same supplied number of sequential fixed steps.
+
+Each mode passes **864 interactive cases**, covering l/m/n, both n worker
+schedule aliases, Gate's default fallback, all three presets, pause on/off,
+elapsed time of 0/16666/16667/33334/50001/66668/100000/150000 microseconds and
+initial accumulator values of 0/16666/100000 microseconds. Assertions require
+all 0–4-step paths, elapsed-time clamping, excess-step dropping, exact remaining
+accumulator, final App frame/state/pixels and drained DMA. Compute and parallel
+display are disabled in this scheduler model; compute off/on is covered by the
+separate 3,072-comparison API test.
+
+| Actual loop mode | Interactive cases | Voxel update projections | Matched sequential reference |
+|---|---:|---:|---:|
+| Batch disabled | 864 | 1,035 | 1,035 |
+| Batch enabled | 864 | 315 | 1,035 |
+
+The 69.6% reduction in the second row is a projection-count result for this
+particular supplied-time matrix, not a time or FPS measurement. Each case
+reselects its scene and tests one loop; the separate API replay covers evolving
+state over 160 fixed steps per case. These are complementary tests, not a model
+of real execution-time feedback.
+
+Both modes additionally execute 30 benchmark warmup steps and four measured
+steps with 90ms supplied elapsed time per loop. Every warmup/measurement still
+advances **one** step and projects once. Final pixels/state match 34 sequential
+steps; dump completion restores the prior paused state. The batch switch has
+no benchmark-score effect in this test.
+
+### Classic ESP32 compilation and retained methods
+
+The [dedicated probe configuration](platformio.probe.ini) pins ESP32/LX6,
+240MHz CPU, 40MHz flash, Arduino 2.0.17 and Xtensa GCC 8.4. Application sources
+compile with `-O3`; framework dependencies retain `-O2`. The
+[target build](evidence/target-build-004.log) passes. Volatile factory/member
+dispatch retains the code under optimization and linker garbage collection;
+the [symbol audit](evidence/target-symbols-004.json) requires the exact linked
+`App::stepBatch`, default Scene fallback, NamedScene forwarding and all three
+voxel override entry points. It rejects a constructor-only/object-only success.
+
+The incomplete probe reports **279,201 bytes flash and 21,048 bytes static
+RAM**. These are framework-inclusive probe totals, not the complete renderer's
+size, memory headroom or the cost of this optimization. The probe has no scene
+arena and never initializes/renders a scene. Its execution gate remains false;
+it is **not an installable CYD application**.
+
+The target ABI assertion verifies 28 bytes per `FrameContext`, so four contexts
+occupy 112 bytes. The retained
+[App::stepBatch disassembly](evidence/target-stepbatch-004.disassembly.txt)
+has a 160-byte Xtensa entry frame; this includes ABI/compiler storage and
+excludes all callees and worker stacks. The scene arena remains 101,376 bytes,
+and the code adds no pixel buffer or per-update heap allocation. Complete
+application flash cost and actual stack high-water remain unmeasured.
+
+There is no target execution, wall-time speedup, display cadence, smoothness or
+endurance result. The benchmark's one-step path is intentionally unchanged, so
+this is primarily an interactive performance candidate rather than a
+benchmark-score optimization.
 
 ## Reproduction and integration
 
@@ -88,7 +162,21 @@ cmake -S experiments/voxel-worlds-003/prototype-voxel-update-batch-001 -B experi
 cmake --build experiments/voxel-worlds-003/prototype-voxel-update-batch-001/build --config Release --parallel 4
 ctest --test-dir experiments/voxel-worlds-003/prototype-voxel-update-batch-001/build -C Release --output-on-failure
 git apply --check experiments/voxel-worlds-003/prototype-voxel-update-batch-001/update-batch.patch
+python -m platformio run -d . -c experiments/voxel-worlds-003/prototype-voxel-update-batch-001/platformio.probe.ini -e voxel-batch-probe
+python experiments/voxel-worlds-003/prototype-voxel-update-batch-001/tools/check_target_symbols.py
+python experiments/voxel-worlds-003/prototype-voxel-update-batch-001/tools/provenance.py
 ```
+
+`tools/check_native.ps1` combines candidate generation, native build, all three
+tests and patch applicability checks. Supply `-CMake`/`-CTest` absolute tool
+paths when they are not on PATH. The retained provenance inventories generated
+inputs, shared source/model input hashes, all three native executables and the
+target ELF/bin. Regenerating updates the patch's base; retain original receipts
+before doing so and rebuild/retest before treating the new source as qualified.
+Adding a virtual Scene method changes its vtable layout: rebuild all application
+and scene translation units together. The patch is a source change, not a
+loadable binary scene plug-in or a compatible replacement object for an older
+firmware image.
 
 The generator asserts expected source patterns and writes only this experiment.
 Its [patch](update-batch.patch) can be applied to a disposable matched worktree.

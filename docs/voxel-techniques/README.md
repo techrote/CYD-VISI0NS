@@ -13,16 +13,16 @@ before moving a result to another image, scene, camera or workload.
 | Reimplement the worlds, camera, materials and composition | [Rendering recipes](RENDERING.md) |
 | Choose exact arithmetic and per-pixel kernels | [Kernel recipes and domains](KERNELS.md) |
 | Budget SPI, strips, DMA, workers and byte order | [Pipeline recipes](PIPELINE.md) |
-| Inspect measured samples and current comparisons | [Physical report](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md) |
-| Reproduce capture and strict analysis | [Qualification rig](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/README.md) |
+| Inspect measured samples and current comparisons | [Kernel baseline](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md), [DMA ABBA report](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md) |
+| Reproduce capture and strict analysis | [Kernel rig](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/README.md), [DMA rig](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/README.md) |
 | Resume installation and hardware work | [Current board record](../CURRENT-STATE.md), [durable loader handover](../../experiments/voxel-worlds-003/serial-ota-prototype/LUNA-HANDOVER.md) |
 | Select the next experiment | [Concrete run plan](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/NEXT-EXPERIMENTS.md) |
 | Browse source and native visuals | [Prototype index](../../experiments/voxel-worlds-003/prototype-stormglass-v2x/INDEX.md), [exact oracle gallery](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/README.md) |
 
 ## What has actually improved
 
-The installed comparison image is clean source `9d3ce64â€¦`, tree `5411fd31â€¦f32c45`,
-app `86e07ef4â€¦6dc72`, 777,472 bytes. It runs at 240 MHz CPU / 40 MHz LCD without
+The first measured comparison image is clean source `9d3ce64…`, tree `5411fd31…f32c45`,
+app `86e07ef4…6dc72`, 777,472 bytes. It runs at 240 MHz CPU / 40 MHz LCD without
 PSRAM. The resident installation captured first-frame self-test PASS and VALID
 selection. Two matrices cover **60 cohorts / 5,760 timed frames**. Every
 interval passes the 12 FPS floor; no sample reaches 28 FPS. Every final
@@ -30,13 +30,22 @@ software frame/state hash matches the exact native oracle.
 
 | Approach | Result and scope | Adoption status |
 |---|---|---|
-| Lantern conservative depth bound plus visibility/reciprocal traversal | Same-image update 15.557â†’11.262 ms on one core, 8.069â†’5.802 ms with worker; complete-frame medians 52.014â†’48.000 and 44.998â†’42.829 ms | Measured; retain bounded traversal |
+| Lantern conservative depth bound plus visibility/reciprocal traversal | Same-image update 15.557→11.262 ms on one core, 8.069→5.802 ms with worker; complete-frame medians 52.014→48.000 and 44.998→42.829 ms | Measured; retain bounded traversal |
 | Lantern visibility-only path | One-core update 15.838 ms versus direct 15.557 ms; no benefit with worker in complete-frame timing | Negative evidence; do not select from operation counts alone |
-| Breakwater interleaved update worker | Update 18.737â†’9.088 ms; complete frame 55.115â†’45.786 ms | Measured; current audition uses interleaved |
+| Breakwater interleaved update worker | Update 18.737→9.088 ms; complete frame 55.115→45.786 ms | Measured; current audition uses interleaved |
 | Breakwater grouped-four | Update 9.099 ms / frame 45.791 ms with worker | Effectively tied; no demonstrated extra gain |
-| Free-peer byte-order preparation before prior DMA wait | 120 new exact host frames + 60 adapter frames, retained-method target probe, live-control source-model tests | Implemented candidate; physical gain pending |
+| Free-peer byte-order preparation before prior DMA wait | Same-image 24-cohort / 2,304-frame ABBA: complete interval P50 improves 2.053–3.058 ms (3.60–7.27%); P95/max improve in all six groups; final native output unchanged | Measured on `a367498a…08bde`; keep live off/on control |
 | Amber sky/shade/quotient caches | 741 full frames per variant, 17,307 state checks, 2,609,376 arithmetic cases; Xtensa objects | Implemented candidates; physical gain pending |
-| Batched voxel updates | 7,680 fixed steps retained, 3,072 final frame/state checks; update projections 6,720â†’2,688 for tested 1/2/3/4 mixtures | Implemented candidate; target/scheduler/physical checks pending |
+| Batched voxel updates | 7,680 fixed steps retained, 3,072 final frame/state checks; update projections 6,720→2,688 for tested 1/2/3/4 mixtures | Implemented candidate; target/scheduler checks pass, physical gain pending |
+
+The newer DMA comparison image is clean source `49c83777…`, tree
+`ada9e830…028b86`, application `a367498a…08bde`, 778,800 bytes and 42,820 bytes
+of linked static RAM. Its resident installation captured first-frame self-test
+PASS and selected/running VALID at `0x190000`. It includes default-off
+`prepare 0/1`; this image's [same-image ABBA campaign](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/README.md)
+passed 24 cohorts / 2,304 timed frames with separate image-bound native references and preserves the earlier baseline.
+The [results record](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md)
+records all six comparisons, tails, phase costs, memory/stack observations, source provenance and remaining qualification.
 
 ## Budgets that shape the design
 
@@ -44,13 +53,13 @@ software frame/state hash matches the exact native oracle.
 |---|---:|---|
 | Native RGB565 output | 153,600 B/frame | Packed/indexed state does not reduce full-screen SPI payload |
 | Ideal 40 MHz payload | 30.720 ms/frame | Excludes commands, conversions, waits and scheduling |
-| Current measured presentation phase | About 34â€“35 ms | Includes overlapping raster/composition/DMA work; not optical scanout |
-| Height map | 16,384 B | 128Ã—128 unsigned byte heights |
+| Current measured presentation phase | Off: about 34–35 ms; on/stream: 32.070–32.375 ms | Includes overlapping raster/composition/DMA work; not optical scanout |
+| Height map | 16,384 B | 128×128 unsigned byte heights |
 | Packed material map | 8,192 B | Two four-bit material indices per byte |
-| Native indexed cached image | 76,800 B | 320Ã—240; no output scaling |
+| Native indexed cached image | 76,800 B | 320×240; no output scaling |
 | Baseline scene arena | 101,376 B | Maps plus cached image; excludes object, stack, driver and framework |
 | Two 16-row RGB565 strips | 20,480 B | DMA-capable buffers, released only after transfer completion |
-| Current linked static RAM | 42,244 B | Separate from dynamic arena, buffers and RTOS/library overhead |
+| Baseline / DMA candidate linked static RAM | 42,244 / 42,820 B | +576 B in complete linked image; separate from arena, buffers and RTOS/library overhead |
 | Lowest measured free heap / largest block | 128,128 / 86,004 B | Observations during these matrices, not future allocation guarantees |
 | Optional Amber quotient LUT | +8,736 B | Exact extra SRAM candidate, arena 110,112 B; not installed |
 
@@ -119,6 +128,12 @@ saved samples, incomplete plans and timed-window traffic; the native auditor
 independently compares completed final states. A matching software hash is not
 an LCD GRAM readback or an optical photograph.
 
+The newer [DMA report](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md)
+records a different exact image and 24 same-image off/on cohorts. It retains
+raw temporal ABBA order, per-mode tails/phases, unchanged final software output,
+the installation/self-test/VALID receipt and memory observations. Keep the two
+reports' image identities and sample counts separate.
+
 Exact source snapshots and [lineage](../../src/population/stormglass_lmn/lineage.json)
 live under `src/` so the firmware fingerprint includes them. Original
 prototypes remain separate. Archive attributes preserve Windows log/manifest
@@ -132,7 +147,7 @@ stated in its original isolated README. The [kernel guide](KERNELS.md) records
 the actual caller domains; preserve historical receipts rather than relabeling
 them as new measurements.
 
-For earlier plasma, packed colour/alpha, Boolean mask/bitplane, MoirÃ©mapping,
+For earlier plasma, packed colour/alpha, Boolean mask/bitplane, Moirémapping,
 material and shader approaches, use the [shader reference index](../../experiments/physical-envelope-001/research/shader-reference/INDEX.md),
 [kernel reference](../KERNELS.md), [performance ledger](../PERFORMANCE.md) and
 [FX atlas](../fx-atlas/README.md). Those independent renderer results retain

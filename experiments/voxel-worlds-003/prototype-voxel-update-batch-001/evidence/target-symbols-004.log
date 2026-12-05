@@ -1,0 +1,7 @@
+400d3d30 T visions::App::stepBatch(unsigned int)
+400f617c W visions::Scene::updateBatch(visions::FrameContext const*, unsigned int)
+400f61f4 W visions::population::lmn_detail::NamedScene::updateBatch(visions::FrameContext const*, unsigned int)
+400d8170 t visions::population::(anonymous namespace)::StormglassV2l::updateBatch(visions::FrameContext const*, unsigned int)
+400d1690 t visions::population::(anonymous namespace)::AmberShear::updateBatch(visions::FrameContext const*, unsigned int)
+400d70dc t visions::population::(anonymous namespace)::StormglassV2n::updateBatch(visions::FrameContext const*, unsigned int)
+PASS six exact batching entry points retained in classic ESP32 ELF; hardware NOT-RUN

@@ -30,7 +30,7 @@
  }
  void App::setPalette(unsigned index) { palette_index_=index%kPaletteCount; makePalette(palette_index_,palette_); }
 +unsigned App::stepBatch(unsigned count) {
-+  if(!scene_ || paused_ || count>4u) return 0;
++  if(!scene_ || paused_ || !count || count>4u) return 0;
 +  FrameContext frames[4];
 +  for(unsigned i=0;i<count;++i) {
 +    const uint32_t step=frame_+i;
@@ -209,7 +209,7 @@
  
 --- a/src/platform/esp32/main.cpp
 +++ b/src/platform/esp32/main.cpp
-@@ -513,7 +513,12 @@
+@@ -522,7 +522,12 @@
    const uint64_t sim_start=esp_timer_get_time();unsigned steps=0;
    if(bench!=BenchState::Idle){app->step();steps=1;}
    else {
