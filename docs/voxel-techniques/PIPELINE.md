@@ -274,8 +274,7 @@ as non-idle, so these percentages are not useful arithmetic occupancy, CPU
 cycles, power or a promise of spare concurrent capacity. Preserve that limit
 when using the result to choose worker experiments. Amber's historical DMA
 reference update did not dispatch the compute worker; core 0 chiefly handled
-its raster jobs. The newer Amber003 worker measurement below is a different
-image and explicitly dispatches a joined projection job.
+its raster jobs. The newer Amber003 worker measurement is a different image and explicitly dispatches a joined projection job. Its [same-image follow-up](../../experiments/voxel-worlds-003/evidence/amber003-followup-001/README.md) changes only compute 0→1 on the same alias across three presets and N1/N4: complete P50 is 15.46–16.69% lower, with all matched repeats improving complete tails. That joined update still finishes before presentation; it does not overlap projection of the next image with SPI.
 
 The current 101,376-byte scene arena contains 16,384 bytes of heights, 8,192
 packed-material bytes and a 76,800-byte indexed image. Two 16-row strips add
@@ -291,6 +290,18 @@ largest block, and is not implicitly admitted by the target. The current voxel
 camera frames generate/transmit every pixel; partial updates need genuinely
 unchanged screen regions or a different explicit storage plan. Controller
 scrolling is not part of the qualified Foundation paths described here.
+
+## Experimental producer/front split: overlap requires another ownership proof
+
+The current joined worker accelerates one projection and returns before presentation. The [double-index002 specimen](../../experiments/voxel-worlds-003/prototype-voxel-double-index-002/README.md) instead prepares a future indexed image on a persistent core0 producer while core1 owns the displayed front. Its existing maps/front occupy 101,376 B; a separate native back image requests **76,800 B**, excluding task/control resources. Split storage avoids demanding one contiguous 178,176-byte block. It does not create free SRAM or guarantee allocation from the observed 86,004-byte largest block.
+
+The producer receives copied contexts and palette, writes only back, publishes readiness, and never calls LCD APIs. Front image, palette and camera/horizon/frame metadata must remain one immutable snapshot. The explanatory serial `U+P` versus overlapped `max(U,P)` model excludes contention, startup, publication and drain; it is not a timing forecast. Re-presenting the same front is not a newly generated frame. Record displayed generation/sequence separately from producer simulation steps and control latency; diagnostic image/state hashes stay outside timed publication. Owner promotion is allowed only when the previous front lease and final DMA drain have ended. One prepared frame of latency, job acceptance/backpressure and input/control sampling must be explicit. The ordinary synchronous compute executor cannot be nested inside this dedicated producer. No published target FPS improvement is claimed.
+
+The FreeRTOS adapter keeps control/synchronization storage alive through the producer's final release-store completion acknowledgement. Its subsequent `vTaskDelete(nullptr)` may defer RTOS stack/TCB reclamation to idle tasks. Owner-memory quiescence and allocator recovery are distinct. Stop/synchronization failure quarantines borrowed storage rather than freeing it. Host lifecycle/DMA models and real SDK compilation pass, but cannot establish physical contention or task cleanup.
+
+The separately gated [admission probe](../../experiments/voxel-worlds-003/prototype-async-admission-001/README.md) tests the prerequisite before any display integration. It drains existing work, saves bounded scalar controls, releases only Scene, allocates back first, reuses the existing arena, completes one copied three-context job, stops/destroys control, frees back, then restores a **fresh frame0** synchronous scene. Restoration explicitly reprojects with saved parameters/horizon; setting an unchanged App horizon alone can return early and leave default-parameter pixels. Camera/time continuity is not promised by this probe.
+
+Its classic target accounting requests 76,800 B back + 2,272 B aligned control + 8,192 B stack + 344 B API TCB type = **87,608 nominal extra dynamic bytes**, before allocator overhead, fragmentation and deferred cleanup. The actual dynamic TCB request is not proved by the API type size. Complete target link/model/native restore checks pass; installation, repeated real allocation, resource recovery and async display remain pending. The probe never displays its prepared image or reports a speedup. These contracts and failure paths are reusable even if the eventual pipeline proves slower.
 
 ## 8. Catch-up scheduling can obscure the result
 
@@ -361,6 +372,8 @@ bytes below its 1,535-byte formatting limit; the finish batch is 2,819 bytes
 within its 3,001-byte reservation, leaving 182 bytes. The older 001 receipt
 and original embedded script output are retained as superseded evidence.
 New fields must pass the actual format/ring bound, not just an average live row.
+
+A later [signed-zero correction](../../experiments/voxel-worlds-003/evidence/amber003-physical-001/CAPACITY-CORRECTION-002.md) also preserves `-0.00000` in the current D37 main formatter bound: status 1,472 B and finish 3,292 B, leaving 109 B of its reservation. The admission event proof separately retains actual `%.6f` trailing zeros and signed zero, bounding begin/resource/end at 708/268/1,125 B including LF. Earlier undercounts remain archived as superseded calculations. These are host proof corrections; firmware and completed samples did not change.
 
 ## 10. Reproduce, integrate and compare without changing the experiment
 

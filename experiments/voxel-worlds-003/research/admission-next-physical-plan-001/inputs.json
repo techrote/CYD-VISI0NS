@@ -1,0 +1,22 @@
+{
+  "scope": "Read-only recommended physical plan; no hardware execution",
+  "base_commit": "d37ada07f373afb637caaf85b8f28df4fee2aa23",
+  "inputs_sha256": {
+    "experiments/voxel-worlds-003/prototype-async-admission-001/README.md": "f0177ad326deadc7bb305c14e69030651db0f2288d554b3d163d0ab684bcda5a",
+    "experiments/voxel-worlds-003/prototype-async-admission-001/async-admission.patch": "9ac9cea1a0e5e8f0957b3957b0c5c98a2e6811ed46a3b0b2cc79a63869949f65",
+    "experiments/voxel-worlds-003/prototype-async-admission-001/main-adapter.inc": "1fb85aced7e60d88cfd7782f9b22df101347781016798e2e51c9ae49ed4bf770",
+    "experiments/voxel-worlds-003/prototype-async-admission-001/overlay/src/platform/esp32/async_admission/probe.h": "4a7389cdaaaaf9db864f82314524b6717006ee572bd4a0068f5f84ca3c7fbca4",
+    "experiments/voxel-worlds-003/prototype-async-admission-001/overlay/src/platform/esp32/async_admission/probe.cpp": "ae30e6c87e1657881e77ebe5e5494c4377619b96ebd408a533cb6fd0552fc516",
+    "experiments/voxel-worlds-003/prototype-async-admission-001/overlay/src/platform/esp32/async_admission/driver.cpp": "995cf249812c6a0a5139c95e914397aabd38a82e435da43e5cec72fd179a034c",
+    "experiments/voxel-worlds-003/prototype-async-admission-001/overlay/src/platform/esp32/async_admission/private/double_index.h": "5ef64f31262f234edffbf5701f920ac70675d23b700aac0e81a8235dc5eb7727",
+    "experiments/voxel-worlds-003/prototype-async-admission-001/overlay/src/platform/esp32/async_admission/private/double_index.inc": "908d2aabd3a899d2b9fbda7413ea55199e53a1fd3b12442989819615ec1f0b0d",
+    "experiments/voxel-worlds-003/prototype-async-admission-001/overlay/src/platform/esp32/async_admission/private/platform_freertos.h": "d1d78e6ae36cbaf10acd45f46a35ad40d24ff184864d3113f2ff744bc90ac8b7",
+    "experiments/voxel-worlds-003/prototype-async-admission-001/evidence/host-007/results.json": "65c26b55e4956d94fd1eff7345253b1bafd0410e4f44615f86b935f353ef0d7b",
+    "experiments/voxel-worlds-003/prototype-async-admission-001/evidence/target-003/results.json": "a529764f3285864062bb9b6d133b493573e4b7a10e5b2b364e9844463dc28676",
+    "experiments/voxel-worlds-003/prototype-async-admission-001/evidence/resources-001/results.json": "8f223cf664abd6dbf805d241656ea42eb55bffc1bfb7e5bb476d81396023149b",
+    "experiments/voxel-worlds-003/prototype-async-admission-001/evidence/bounds-004.json": "dce651432185aa3f62c555729a4ea374f599e99e48421cef0a4f19029a9a85ff",
+    "experiments/voxel-worlds-003/prototype-async-admission-001/evidence/qualification-check-003.json": "a0f353b5364b717c83dfbb07bdb8a00862e2bec8c411b8499ecf29a86bfd2533",
+    "src/platform/esp32/main.cpp": "2ab724565cbbd259fc3df9d6db1ae91c73cc704bb2a9d6fc8b0e587a319d3f89"
+  },
+  "plan_sha256": "3cf64251b8e839e929e90b1723b9c9cf8cf3e00bd46e9346bed6a0735d2e5892"
+}

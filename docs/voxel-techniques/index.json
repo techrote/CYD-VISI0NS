@@ -37,7 +37,11 @@
         "SRAM-LUT",
         "batch-update",
         "column-interleave",
-        "negative-result"
+        "negative-result",
+        "periodic-grain",
+        "Boolean-mask",
+        "local-LUT",
+        "signed-zero"
       ],
       "questions": [
         "Which arithmetic changes actually improved target time?",
@@ -58,18 +62,28 @@
         "worker",
         "telemetry",
         "compiler",
-        "ownership"
+        "ownership",
+        "double-index",
+        "front-lease",
+        "producer",
+        "FreeRTOS",
+        "admission",
+        "fragmentation",
+        "deferred-task-cleanup"
       ],
       "questions": [
         "Why do 40 MHz full frames approach a 30.72 ms floor?",
         "Which preparation work can overlap DMA?",
-        "How are buffers and live test modes qualified?"
+        "How are buffers and live test modes qualified?",
+        "Why does async projection need another indexed buffer and a final front lease?",
+        "Which allocation and cleanup gates must precede a physical overlap claim?"
       ]
     }
   ],
   "pending_physical_candidates": [
     "experiments/voxel-worlds-003/prototype-voxel-double-index-002/README.md",
-    "experiments/voxel-worlds-003/prototype-async-admission-001/README.md"
+    "experiments/voxel-worlds-003/prototype-async-admission-001/README.md",
+    "experiments/voxel-worlds-003/prototype-amber-grain-lut-001/README.md"
   ],
   "scope": "Measured firmware timing and software oracles are image/workload specific. Candidate host or compile evidence does not establish a target gain; LCD GRAM, optical motion and longer endurance remain separate.",
   "current_measured_checkpoint": {
@@ -112,12 +126,42 @@
     "candidate_heap_delta_bytes": 252,
     "compiled_batch_default": false,
     "remaining_gates": [
-      "worker compute0/1 isolated",
-      "other presets/control extremes",
+      "broader control extremes/routes",
       "owner motion/optical cadence",
       "sustained endurance",
       "async actual admission and displayed overlap"
-    ]
+    ],
+    "followup": {
+      "report": "experiments/voxel-worlds-003/evidence/amber003-followup-001/README.md",
+      "cohorts": 48,
+      "timed_intervals": 4608,
+      "final_native_state_image_matches": 48,
+      "native_oracle_keys": 24,
+      "presets": [
+        0,
+        1,
+        2
+      ],
+      "supplied_contexts_per_present": [
+        1,
+        4
+      ],
+      "math_complete_p50_reduction_percent": [
+        5.378919860627174,
+        5.5811245929672015
+      ],
+      "worker_complete_p50_reduction_percent": [
+        15.456503345896467,
+        16.686554524808493
+      ],
+      "worker_average_fps_range": [
+        22.868707889418364,
+        23.002361695604716
+      ],
+      "all_samples_12fps_pass": 4608,
+      "all_samples_28fps_pass": 0,
+      "scope": "Fixed-work attribution: cache→math compute0, same worker alias compute0→1. All final software pairs exact; both repeats improve every complete tail. Not ordinary scheduler or optical qualification."
+    }
   },
   "baseline_measured_checkpoint": {
     "source_commit": "9d3ce64d9933048e745a4977de1d61693929fc56",
@@ -195,6 +239,5 @@
       "LCD GRAM and optical cadence",
       "long endurance"
     ]
-  },
-  "next_same_image_rig": "experiments/voxel-worlds-003/evidence/amber003-followup-001/README.md"
+  }
 }

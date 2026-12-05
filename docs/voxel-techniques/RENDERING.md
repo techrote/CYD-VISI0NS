@@ -35,6 +35,16 @@ pixel. `renderSpan()` expands indices into the caller's RGB565 strip. Some
 scenes use the shared live palette; Canopy, Rift Causeway and Solar Flux also
 have authored color tables. Preserve the particular scene's color path.
 
+A catalog exception is the older [`voxel`](../../src/population/voxel.cpp),
+registered separately from native `voxelworld`: its 35,584 B arena contains a
+16,384 B height map and 160×120 indexed projection (19,200 B).
+[`sample2`](../../include/visions/population/common.h) expands that cache with
+half-step index interpolation into 320×240 RGB565 output. It is a preserved
+lower-resolution reference, not the native projection contract of the current
+Worlds/Tidelock/l/m/n trials. Do not reuse its smaller arena or timing as a
+native scene budget. The map's authored cell size is also distinct from
+scaling a projected frame; the current native showcases retain that distinction.
+
 A full frame remains 153,600 RGB565 bytes. At 40 MHz SPI, raw data time is
 30.72 ms before commands and gaps. Lower material/palette depth does not itself
 reduce transmitted bytes. Computation, conversion and transfer overlap govern
@@ -101,9 +111,7 @@ Span elevation adds fine vertical bands to a coarse world map. The exact
 replaces repeated per-row division while preserving truncation through sign
 crossings. Amber Shear uses it with four fog shades prepared per span. The
 [Amber alternatives](../../experiments/voxel-worlds-003/prototype-amber-kernel-002/README.md)
-add exact sky-row caching and specialized span/LUT variants. Native oracles and
-Xtensa object checks pass; physical speedup remains unmeasured. The optional
-LUT spends another 8,736 arena bytes and requires separate target admission.
+add exact sky-row caching and specialized span/LUT variants. Their later [Amber003 integration and physical comparisons](KERNELS.md#amber003-target-evidence-decides-which-invariants-are-worth-caching) establish cache-only regression and math/worker gains; do not apply those results to every original variant. The optional quotient LUT spends another 8,736 arena bytes and still requires separate target admission and timing.
 
 Color variety can come from existing geometry. Lantern's Seep Lantern preset
 lifts an existing seep highlight index; Ember Strata uses a warm palette.
@@ -318,8 +326,10 @@ software hashes do not read LCD GRAM or optical scanout.
 6. Preserve simulation steps while removing unused work. The separate
    [update-batch prototype](../../experiments/voxel-worlds-003/prototype-voxel-update-batch-001/README.md)
    retains every supplied fixed step but projects only the final l/m/n state.
-   Its native equality/work-count tests pass; target and interactive timing
-   remain unmeasured. Feedback-dependent images need their own proof.
+   That first specimen has native/compile evidence; the later shared batch002
+   [fixed/ordinary physical campaign](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/PHYSICAL-RESULTS-001.md)
+   is complete on its own image. Preserve both scopes. Feedback-dependent images
+   need their own proof.
 7. Finish with the complete RGB565 display path on the identified CYD and exact
    image/source provenance. Report interval tails, update/raster/presentation
    phases, memory and visible motion. Operation counts, desktop timing,

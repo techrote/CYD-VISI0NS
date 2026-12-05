@@ -1,6 +1,24 @@
 # Same-image Amber follow-up: arithmetic and worker attribution
 
-**Rig prepared; seven synthetic test groups PASS. Physical follow-up NOT-RUN.**
+**PASS:48 physical ABBA cohorts /4,608 timed intervals,48 exact native final
+image/state pairs.** The [completed report](report-001/REPORT.md) separates
+12 study/preset/N comparisons and24 mode groups with both repeats and full tails.
+Cache→math at compute0 lowers complete P50 by5.38–5.58%; the identical worker
+implementation at compute0→1 lowers it by15.46–16.69%. All sampled intervals
+pass12 FPS; none reaches24/28. Scope is fixed work at the stated controls;
+ordinary all-preset cadence, optical scanout and endurance remain separate.
+
+The [closed capture](fixed-abba-001/results.json) and
+[strict/native analysis](fixed-abba-001/analysis.json) retain actual UART order
+and source/image bindings. Source remains D37
+`d37ada07f373afb637caaf85b8f28df4fee2aa23`, tree
+`501db7c670e64a313c1cf9c655aed040c8476057d8e8e08def924d14530c6a48`,
+app SHA256 `1abe1bbb7624fb444f15a450f81ab1736612aa851fed24d5bbfb34816bdd735b`.
+The same installed image remains selected/running0x190000 VALID.
+The original64-file preparation checkpoint was published in `74ad1ef`;
+`provenance-001.json` preserves that preparation inventory and is not rewritten
+to claim it contained the later physical capture or report.
+
 The same installed Amber003 image already contains all required implementations;
 no firmware change, new flash or BOOT/RESET is required for this plan. Root alone
 owns COM28 and decides when to begin after the preceding captures close.

@@ -16,6 +16,7 @@ before moving a result to another image, scene, camera or workload.
 | Inspect measured samples and current comparisons | [Kernel baseline](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md), [DMA ABBA report](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md), [batching report](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/PHYSICAL-RESULTS-001.md) |
 | Reproduce capture and strict analysis | [Kernel rig](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/README.md), [DMA rig](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/README.md), [fixed/ordinary batching rig](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/README.md) |
 | Resume installation and hardware work | [Current board record](../CURRENT-STATE.md), [durable loader handover](../../experiments/voxel-worlds-003/serial-ota-prototype/LUNA-HANDOVER.md) |
+| Inspect uninstalled overlap and grain candidates | [Producer/front ownership and admission](PIPELINE.md#experimental-producerfront-split-overlap-requires-another-ownership-proof), [periodic grain selectors](KERNELS.md#periodic-grain-selectors-short-local-luts-and-boolean-masks) |
 | Select the next experiment | [Concrete run plan](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/NEXT-EXPERIMENTS.md) |
 | Browse source and native visuals | [Prototype index](../../experiments/voxel-worlds-003/prototype-stormglass-v2x/INDEX.md), [exact oracle gallery](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/README.md) |
 
@@ -64,8 +65,7 @@ The current Amber image is cleanD37, tree 501, app 1abe1bbb (full hashes in the
 retained first-frame PASS. Fixed24 plus ordinary24 cohorts retain4,608
 measured intervals and 48 native-verified final software pairs. Ordinary cap-0 averages are 18.371 reference,
 18.217 cache,19.366 math and 23.080 worker; all ordinary drops/clamps are zero.
-All intervals pass 12 FPS; none 24/28. New worker/preset comparisons and optional
-async allocation/overlap experiments remain separate next gates.
+All initial intervals pass 12 FPS; none 24/28. The [completed follow-up](../../experiments/voxel-worlds-003/evidence/amber003-followup-001/README.md) adds 48 cohorts / 4,608 intervals across all three presets at N1/N4: isolated cache→math improves complete P50 5.38–5.58%, and same-alias compute 0→1 improves 15.46–16.69%. Every repeat pair improves P50/P95/P99/maximum, with all 48 final native pairs exact. These figures use different controlled baselines; do not multiply them into the earlier combined percentages. Async allocation/overlap remains an independent pending gate.
 
 ## Budgets that shape the design
 
@@ -183,3 +183,5 @@ overlays, with costs that depend on visible area, packing and layer count.
 The [SRAM polar-table option](../../experiments/physical-envelope-001/research/RICHER-POLAR-LUT-001.md)
 is another exact memory/cache tradeoff; its measured gains belong to the
 separate richer renderer, not automatically to voxel lookups.
+
+The [independent completeness audit](../../experiments/voxel-worlds-003/research/documentation-completeness-001/AUDIT.md) and [root resolution](../../experiments/voxel-worlds-003/research/documentation-completeness-001/RESOLUTION-001.md) record the coverage review, corrected handover links and distinctions between current and historical instructions.

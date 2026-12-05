@@ -208,10 +208,24 @@ also part of the comparison, so this is not an isolated cache-construction test.
 Ordinary endpoints are 407 reference,410 cache,386/387 math and 324 worker.
 Every measured ordinary cohort has zero drops/clamped simulation time, but
 different windows contain different actual work. All 4,608 samples pass 12 FPS;
-none 24/28. Worker alone has not been isolated from math yet; compute 0/1 and
-other-preset comparisons are separate next studies. Min candidate heap is
+none 24/28. The completed follow-up below now isolates worker compute 0/1 across all three presets. Min candidate heap is
 127,276 B,252 B below reference; largest block 86,004 B and stack high-water
 loop/worker4,028/3,452 B remaining. New multi-hour/optical/owner review is pending.
+
+## Amber follow-up: isolated arithmetic and worker — 2026-12-05
+
+The [same-image follow-up](../experiments/voxel-worlds-003/evidence/amber003-followup-001/README.md) retains **48 ABBA cohorts / 4,608 timed intervals**, 30 warmups and 96 samples per cohort. Source D37/tree 501/app 1abe1bbb is unchanged. Presets 0/1/2, N1/N4, palette 1, seed 0x414d4252, parameters (.5,.5), automatic horizon, window 16, raster 1, batch 1/prepare 1 and cap 0 are explicit. The arithmetic study compares cache and math with compute 0. The worker study changes compute 0→1 on the same worker alias. Each arm has two repetitions.
+
+| Isolated comparison | Preset | N1 complete P50 reduction | N4 complete P50 reduction |
+|---|---:|---:|---:|
+| Cache→math, compute 0 | 0 | 5.46% | 5.52% |
+| Cache→math, compute 0 | 1 | 5.38% | 5.44% |
+| Cache→math, compute 0 | 2 | 5.42% | 5.58% |
+| Worker alias compute 0→1 | 0 | 15.53% | 16.69% |
+| Worker alias compute 0→1 | 1 | 15.64% | 15.79% |
+| Worker alias compute 0→1 | 2 | 15.46% | 15.80% |
+
+All 24 repeat pairs improve P50/P95/P99/maximum. All 48 final software state/image pairs match 24 fresh native keys; those keys also prove compute 0/1 and cross-alias equality. The timed work retains 11,520 supplied contexts. Worker-enabled averages are 22.87–23.00 FPS; peaks 23.35–23.69 FPS. Every interval passes 12 FPS and none reaches 28 FPS. Timed free heap/largest block stay at least 127,276/86,004 B; loop/worker stack high-water minima are 4,028/3,452 B remaining. This is fixed-work attribution, not another ordinary accumulator study or optical cadence claim. Keep the original cache-only regression and original ordinary trace results separate.
 
 ## Same-image DMA preparation gains — 2026-12-05
 

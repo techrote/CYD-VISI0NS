@@ -281,7 +281,7 @@ Cache-only is a useful negative: complete P50 loses 0.09/0.15% at fixed N1/N4
 and 1.56/1.60% in ordinary cap 0/30 traces; tails also worsen. Its sky raster
 gets cheaper, but update gets slower. Reference→cache includes column-range
 refactoring, so this does not isolate cache construction alone. Worker-versus-
-reference includes arithmetic changes; compute 0→1 is the next separate study.
+reference includes arithmetic changes; the completed follow-up below isolates compute 0→1.
 Do not select an implementation from source division counts or a faster
 raster stage already hidden under DMA.
 
@@ -291,8 +291,9 @@ ordinary drops/clamps are zero; all 4,608 intervals pass 12 FPS, none 24/28.
 Candidates add252 B live heap versus reference, not arena bytes; largest
 block remains86,004 B. The308 B direct object holds the row cache and scalars.
 Full source, build, install, resource and phase scopes are in the report.
-Keep worker as an explicit audition mode pending other presets/controls and
-endurance, and preserve the original reference for future comparisons.
+Keep worker as an explicit audition mode pending broader controls and endurance, and preserve the original reference for future comparisons.
+
+The [same-image follow-up](../../experiments/voxel-worlds-003/evidence/amber003-followup-001/README.md) isolates two changes over presets 0/1/2 and equal N1/N4 work: cache→math with compute off lowers complete P50 5.38–5.58%; compute 0→1 on the same worker alias lowers it 15.46–16.69%. It retains another 48 cohorts / 4,608 intervals / 48 exact final native pairs. Every repeat pair improves P50/P95/P99/maximum. This supports attribution to the exact math kernel and joined column partition, while the earlier reference comparison remains the combined gain. Worker averages 22.87–23.00 FPS; no observed sample reaches 28 FPS. The fixed-work study does not extend the earlier ordinary-playback trace to other presets.
 
 ## Retain fixed steps and skip unobserved intermediate projections
 
@@ -400,6 +401,14 @@ are 127,496/86,004 B; observed loop/worker stack high-water minima are
 4,028/3,500 B remaining. These observations do not prove long endurance,
 optical cadence or owner motion acceptance. Keep `batch 1` explicit for continued
 auditions until broader scene/preset/transition qualification is complete.
+
+## Periodic grain selectors: short local LUTs and Boolean masks
+
+The isolated [grain specimen](../../experiments/voxel-worlds-003/prototype-amber-grain-lut-001/README.md) takes another route to the four-shade span selector. Its two predicates depend on `(a-q) mod 16` and `(b-q) mod 32`; therefore the combined ordinary shade repeats every 32 quotient values. Build a 32-byte table once for a sufficiently long span and index it by `uint32_t(q)&31`, or rotate two 32-bit masks and read bit `(-q)&31`. Keep the original quotient recurrence and separately clamp the raw rim shade plus its highlight. A LUT of already clamped ordinary colors cannot replace that rim expression.
+
+Five competing implementations retain direct dispatch as a control, LUT thresholds 16/32/64, and packed masks. Threshold32 removes the most counted predicates in the retained workload (15.45%), but setup, stores, loads and branches remain. LUT16 can build more table entries than the span has pixels. These counts are hypotheses for target timing, not a cycle or FPS gain. A physical comparison must first measure candidate Direct against the unchanged reference to reveal strategy dispatch and changed compiler inlining before assigning a benefit to LUT or masks.
+
+Host qualification covers 1,054,392 selector/rotation cases, 1,560 complete RGB565 images and 8,220 state checks. Actual classic Xtensa O3 object compilation keeps the arena at 101,376 B, changes the object 308→312 B and column callback static stack 176→208 B. The five-mode object adds 8,590 B text; this is not a complete linked-image delta. Scratch is local to each joined callback, with no shared LUT or per-frame heap allocation. Physical gain and independent peer review remain pending. The specimen retains source generator, exact frozen D37 reference, target disassembly/stack files and negative retention-probe findings.
 
 ## Older exact recipes worth preserving
 

@@ -36,12 +36,11 @@ are zero. All 4,608 intervals pass 12 FPS; none 24/28. The
 retains both generated reports, raw data, exact software oracles and limits.
 All D37 CI workflows pass. Current audition is worker p0/palette 1, batch 1/
 prepare 1, window 16, cap 30, HUD off after those profiles. The same-image
-follow-up also completed48 cohorts across all presets with strict/native PASS;
-source/image unchanged. Its arithmetic-only complete medians improve5.38–5.58%,
-and same-worker compute0→1 improves15.46–16.69%. Reports are being finalized;
-COM28 is closed.
-Broader presets/control,
-owner motion, optical cadence and endurance remain separate. The older
+[follow-up](../experiments/voxel-worlds-003/evidence/amber003-followup-001/README.md) also completed 48 cohorts / 4,608 intervals across presets 0/1/2 and N1/N4, with strict replay and all 48 final native pairs exact. Source/image are unchanged. Cache→math with compute off improves complete medians 5.38–5.58%; same-worker compute 0→1 improves 15.46–16.69%. Both repeats improve P50/P95/P99/maximum in all twelve comparisons. Worker averages 22.87–23.00 FPS, with observed peaks 23.35–23.69 FPS. All follow-up intervals pass 12 FPS; none reaches 28 FPS. COM28 is closed.
+
+The [latest non-reset status](../experiments/voxel-worlds-003/evidence/amber003-physical-001/selected-runtime-002/results.json) at 09:27:59 UTC confirms worker p0, App step 54,266, unchanged 127,276 B free heap/86,004 B largest block, zero input/telemetry losses, and the same normal VALID slot. This is an endpoint/liveness check; intervening fixed-work cohorts prevent deriving an uninterrupted playback rate from earlier status steps.
+
+Initial plus follow-up evidence contains 96 cohorts / 9,216 timed intervals and 96 exact cohort-final native pairs. This is not a native check of every displayed frame. Broader control extremes/routes, owner motion, optical cadence and endurance remain separate. The older
 batching/DMA images below remain independent immutable checkpoints.
 
 ## Completed update-batching timing qualification — 2026-12-05

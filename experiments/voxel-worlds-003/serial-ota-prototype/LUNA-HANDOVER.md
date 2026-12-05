@@ -2,7 +2,7 @@
 
 ## Current resumption pointer — 2026-12-05
 
-Read [the canonical current board record](../../../../docs/CURRENT-STATE.md)
+Read [the canonical current board record](../../../docs/CURRENT-STATE.md)
 before the historical tables below. Worktree remains
 `C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001`, now on
 `lab/stormglass-v2ijk-001` (Draft PR #29). Older branch and dirty-source
@@ -33,16 +33,15 @@ intervals pass12FPS; none24/28. Full reports and raw evidence are in
 `evidence/amber003-physical-001/PHYSICAL-RESULTS-001.md` plus fixed-report001
 and trace-report001. D37 complete CI is SUCCESS. Selected-runtime001 confirms
 worker p0/palette1, batch1/prepare1/window16/cap30/HUDoff, same VALID slot;
-COM28 was closed after those profiles. Source inputs remain clean/stable at501db7c.
+COM28 was closed after those profiles. Later selected-runtime002 at09:27:59UTC reconfirms same VALID/ready worker state, step54266, heap127276/largest86004 and zero input/telemetry drops; it also closed COM28. This is a sparse endpoint after intervening cohorts, not an endurance/FPS calculation. Source inputs remain clean/stable at501db7c.
 
 FOLLOW-UP: same-image48-cohort capture3613 is TERMINAL0 and strict/native PASS
 48/4608. Root COM28 owner closed. Arithmetic-only cache→math complete medians
 improve5.38–5.58%; same worker compute0→1 improves15.46–16.69% across all three
-presets,N1/4. Independent arithmetic/report generation is underway. Data is in
+presets,N1/4. Independent replay/arithmetic PASS; generated report is linked from its README. Data is in
 `evidence/amber003-followup-001`:48 cohorts, cache→math compute0 and worker
 compute0→1, all presets0/1/2,N1/4. Its24 fresh native keys already pass on the
-unchanged D37 evaluator. Finish/review/push the earlier48-cohort Amber evidence
-and this closed follow-up. Offline signed-zero capacity proof is now1472/3292
+unchanged D37 evaluator. Earlier Amber evidence/prototypes/docs are committed at74ad1ef; preserve that original follow-up64-file provenance checkpoint. Publish this closed follow-up with its independent review and update Draft/HOLD PR29. Next integrate the independently reviewed admission overlay, repeat full source/native/target/OTA gates, then measure actual allocator/task admission before any async display experiment. Offline signed-zero capacity proof is now1472/3292
 (margin109); see CAPACITY-CORRECTION-002.md, no firmware change. No BOOT/RESET or new
 firmware was required. Preserve
 current source while generating image-bound references. The separate
@@ -50,6 +49,15 @@ current source while generating image-bound references. The separate
 physically admitted; integrate/install only after its independent review and
 new full source/host/target/OTA gates. Do not confuse its ET_REL/frozen002 or
 shadow build evidence with a running displayed async renderer.
+
+## Historical checkpoint archive — superseded operational pointers
+
+Only the current resumption pointer above and its linked canonical board record
+identify the present image and next action. The archive below retains each
+older checkpoint's then-current observations and instructions. Its words
+"current", "installed", "now" and "next" refer to that named historical image;
+they do not select firmware, runtime controls, serial ownership or new work.
+Use the current operator guide before hardware actions. Preserve old receipts.
 
 The following paragraphs preserve prior checkpoints. The batching image was
 clean source `6802b11316588576eb86d6a4c81a35572256b740`,
@@ -146,7 +154,7 @@ Amber003 rebases the earlier Amber002 caches/math onto the current batch API
 and adds an exact optional column worker; no quotient LUT is selected. The
 batch001 prototype's earlier retained-method probe is not a complete-app or
 physical result. The rendering reference is
-[docs/voxel-techniques](../../../../docs/voxel-techniques/README.md).
+[docs/voxel-techniques](../../../docs/voxel-techniques/README.md).
 
 After each update record exact package, image/tree hashes, first-frame self-test
 and final VALID slot here and in `docs/CURRENT-STATE.md`. Existing authorization
@@ -179,7 +187,7 @@ Use three subagents for useful independent scene development, performance
 experiments and cross-review. Luna remains the sole COM28 owner: other agents
 must not open serial ports or flash hardware. Serialize all board operations.
 
-## Current physically verified state: 2026-12-04 — Stormglass v2 O2
+## Historical physical checkpoint: 2026-12-04 — Stormglass v2 O2
 
 | Item | Value |
 |---|---|
@@ -677,7 +685,7 @@ highest Amber Rift case reached about 55 ms median, still within the 12 FPS
 limit. The physical framing report contains raw UART, hashes, manifests and
 analyzers; there is no LCD GRAM readback.
 
-## Current next action
+## Historical next action — Stormglass v2 O2 (superseded)
 
 At this earlier checkpoint, the three original 12 FPS-floor candidates were
 integrated and physically measured. The corrected scene fix aligns tree sprites
