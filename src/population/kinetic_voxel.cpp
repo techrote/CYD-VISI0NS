@@ -221,8 +221,12 @@ class Kinetic final:public Scene {
   bool init(Arena& a,uint32_t seed,unsigned preset)override{voxels_=a.array<uint32_t>(Cells);ground_=a.array<uint8_t>(Cells);tags_=a.array<uint8_t>(Cells);image_=a.array<uint8_t>(Pixels);if(!voxels_||!ground_||!tags_||!image_)return false;
     world_=family_*3+preset%3;seed_=seed?seed:info().default_seed;frame_=0;horizon_=-1;x_=9*256;y_=center(x_);eye_=desiredEye(x_,0.5f);yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);
     terrain();buildColors();dynamic();project(nullptr);return !a.failed()&&safe(x_,y_,eye_);}
-  void update(const FrameContext& f)override{++frame_;dynamic();const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
-    if(safe(nx,ny,ne)){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;project(f.compute);}
+  // Occupancy is simulation input for safe(); rebuild it for every context.
+  // Only the final native-resolution image projection is unobserved in-batch.
+  void advanceFrame(const FrameContext& f){++frame_;dynamic();const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
+    if(safe(nx,ny,ne)){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;}
+  void update(const FrameContext& f)override{advanceFrame(f);project(f.compute);}
+  void updateBatch(const FrameContext* frames,unsigned count)override{if(!count)return;for(unsigned i=0;i<count;++i)advanceFrame(frames[i]);project(frames[count-1].compute);}
   void setHorizonRow(int16_t row,const Parameters&)override{horizon_=row>=32?clamp(row,32,144):-1;project(nullptr);}
   void renderSpan(int x,int y,int count,uint16_t* dst,const RenderContext& r)const override{
     const int sunx=world_==0||world_==1?224:251,suny=36,rad=world_==0?20:world_==8?18:12;const uint16_t sun=colors_[124];
