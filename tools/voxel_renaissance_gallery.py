@@ -20,7 +20,8 @@ FAMILIES = {"voxelworld": (2, 1, 0), "tidelock": (2, 6, 4),
             "nimbus-skies": (2, 1, 6), "nimbus-climes": (2, 5, 7), "nimbus-expeditions": (2, 5, 1),
             "radiance-polar": (7, 3, 2), "radiance-nebula": (1, 5, 2), "radiance-expeditions": (7, 5, 1),
             "prism-gates": (2, 3, 5), "prism-life": (7, 4, 3), "prism-expeditions": (2, 5, 1),
-            "prism-topology": (2, 3, 5), "prism-architecture": (1, 7, 3), "prism-harmonics": (2, 5, 7), "prism-voyages": (5, 3, 1)}
+            "prism-topology": (2, 3, 5), "prism-architecture": (1, 7, 3), "prism-harmonics": (2, 5, 7), "prism-voyages": (5, 3, 1),
+            "prism-manifolds": (2, 3, 5), "prism-monuments": (1, 6, 4), "prism-resonance": (7, 2, 5), "prism-gravity": (2, 3, 1)}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -83,7 +84,7 @@ def main():
                     raise RuntimeError(f"matched benchmark frame mismatch: {stem}")
                 clip = None
                 if ident in ("renaissance", "expedition") or ident.startswith(("atlas-", "strata-", "volume-", "kinetic-", "aether-", "hydro-", "nimbus-", "radiance-", "prism-")):
-                    is_descent = (ident, preset) in (("renaissance", 1), ("expedition", 0), ("atlas-voyager", 0), ("atlas-voyager", 2), ("strata-frontier", 2), ("volume-horizons", 2), ("kinetic-machina", 2), ("aether-cosmos", 2), ("hydro-rivers", 0), ("hydro-rivers", 1), ("hydro-rivers", 2), ("nimbus-expeditions", 0), ("nimbus-expeditions", 1), ("nimbus-expeditions", 2), ("radiance-expeditions", 0), ("radiance-expeditions", 1), ("radiance-expeditions", 2), ("prism-expeditions", 2), ("prism-voyages", 2))
+                    is_descent = (ident, preset) in (("renaissance", 1), ("expedition", 0), ("atlas-voyager", 0), ("atlas-voyager", 2), ("strata-frontier", 2), ("volume-horizons", 2), ("kinetic-machina", 2), ("aether-cosmos", 2), ("hydro-rivers", 0), ("hydro-rivers", 1), ("hydro-rivers", 2), ("nimbus-expeditions", 0), ("nimbus-expeditions", 1), ("nimbus-expeditions", 2), ("radiance-expeditions", 0), ("radiance-expeditions", 1), ("radiance-expeditions", 2), ("prism-expeditions", 2), ("prism-voyages", 2), ("prism-gravity", 2))
                     count, stride = (120, 16) if is_descent else (48, 6)
                     folder = tmp / "frames"
                     seq = invoke("sequence", *common, "--compute", 1, "--frames", count,

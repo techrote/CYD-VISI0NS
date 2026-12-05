@@ -455,7 +455,8 @@ int main(int argc, char** argv) {
       "nimbus-skies", "nimbus-climes", "nimbus-expeditions",
       "radiance-polar", "radiance-nebula", "radiance-expeditions",
       "prism-gates", "prism-life", "prism-expeditions",
-      "prism-topology", "prism-architecture", "prism-harmonics", "prism-voyages"
+      "prism-topology", "prism-architecture", "prism-harmonics", "prism-voyages",
+      "prism-manifolds", "prism-monuments", "prism-resonance", "prism-gravity"
     };
     require(count == population::SceneCount &&
             count == sizeof(expected) / sizeof(expected[0]),

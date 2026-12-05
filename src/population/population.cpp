@@ -71,7 +71,11 @@ const SceneInfo kInfo[SceneCount] = {
   {"prism-topology", "PRISM TOPOLOGIES", "Optical geometry", "Closed mathematical surfaces and rotating polyhedra", "Travel speed", "Optical twist", {"Torus Nexus", "Moebius Ribbon", "Icosahedral Constellation"}, 98400, 0x5052544fu},
   {"prism-architecture", "NEON ARCHITECTURE", "Optical geometry", "Luminous towers, petal vaults and projected four-dimensional cages", "Travel speed", "Optical twist", {"Neon Metropolis", "Lotus Vault", "Hypercube Procession"}, 98400, 0x50524152u},
   {"prism-harmonics", "HARMONIC SCULPTURES", "Optical geometry", "Oscillating wire surfaces, Fourier ribbons and harmonic curves", "Travel speed", "Optical twist", {"Wavefront Ocean", "Harmonic Organ", "Lissajous Bloom"}, 98400, 0x50524841u},
-  {"prism-voyages", "OPTICAL VOYAGES", "Optical geometry", "Curved wire tunnels, helical stairways and a continuous falling route", "Travel speed", "Optical twist", {"Wormhole Weave", "Spiral Stairway", "Singularity Descent"}, 98400, 0x5052564fu}
+  {"prism-voyages", "OPTICAL VOYAGES", "Optical geometry", "Curved wire tunnels, helical stairways and a continuous falling route", "Travel speed", "Optical twist", {"Wormhole Weave", "Spiral Stairway", "Singularity Descent"}, 98400, 0x5052564fu},
+  {"prism-manifolds", "PRISM MANIFOLDS", "Optical geometry", "Closed knots, immersed bottle meshes and stellated polyhedra", "Travel speed", "Optical twist", {"Knotted Infinity", "Klein Passage", "Geodesic Star"}, 98400, 0x50524d4eu},
+  {"prism-monuments", "LIGHT MONUMENTS", "Optical geometry", "Connected aqueducts, Gothic vaults and animated toothed rotors", "Travel speed", "Optical twist", {"Neon Aqueduct", "Cathedral of Glass", "Orbital Foundry"}, 98400, 0x50524d4fu},
+  {"prism-resonance", "RESONANT SCULPTURES", "Optical geometry", "Standing-wave lattices, resonant strings and golden-angle crowns", "Travel speed", "Optical twist", {"Chladni Garden", "Resonant Harp", "Phyllotaxis Crown"}, 98400, 0x50525245u},
+  {"prism-gravity", "GRAVITATIONAL VOYAGES", "Optical geometry", "Modulated funnels, meandering roads and continuous optical descent", "Travel speed", "Optical twist", {"Gravity Well", "Serpentine Causeway", "Event Horizon Descent"}, 98400, 0x50524752u}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -106,6 +110,7 @@ Scene* createPopulationScene(size_t index) {
     case RadiancePolarIndex: return makeRadiancePolar(); case RadianceNebulaIndex: return makeRadianceNebula(); case RadianceExpeditionsIndex: return makeRadianceExpeditions();
     case PrismGatesIndex: return makePrismGates(); case PrismLifeIndex: return makePrismLife(); case PrismExpeditionsIndex: return makePrismExpeditions();
     case PrismTopologyIndex: return makePrismTopology(); case PrismArchitectureIndex: return makePrismArchitecture(); case PrismHarmonicsIndex: return makePrismHarmonics(); case PrismVoyagesIndex: return makePrismVoyages();
+    case PrismManifoldsIndex: return makePrismManifolds(); case PrismMonumentsIndex: return makePrismMonuments(); case PrismResonanceIndex: return makePrismResonance(); case PrismGravityIndex: return makePrismGravity();
     default: return nullptr;
   }
 }

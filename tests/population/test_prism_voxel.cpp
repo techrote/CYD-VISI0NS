@@ -38,10 +38,10 @@ void cohort(unsigned id,unsigned p){
    const auto state=a.scene->stateHash();RenderContext r{palette,{0.5f,0.5f}};for(int y:{0,17,119,239})for(int x=0;x<kWidth;x+=13){const int len=std::min(13,kWidth-x);uint16_t buf[15]={};buf[0]=buf[len+1]=0x55aa;a.scene->renderSpan(x,y,len,buf+1,r);require(buf[0]==0x55aa&&buf[len+1]==0x55aa,"span guards");for(int j=0;j<len;++j)require(buf[j+1]==pa[y*kWidth+x+j],"span partition parity");}require(state==a.scene->stateHash(),"render purity");}
   require(a.arena.used()==Bytes,"arena stable");prev=now;
  }
- require(seams>=1&&frames.size()>=56&&cores.size()>=56,"temporal diversity and seamless loop");if((id==PrismExpeditionsIndex||id==PrismVoyagesIndex)&&p==2)require(down>=64&&up>=64,"descent and recovery");
+ require(seams>=1&&frames.size()>=56&&cores.size()>=56,"temporal diversity and seamless loop");if((id==PrismExpeditionsIndex||id==PrismVoyagesIndex||id==PrismGravityIndex)&&p==2)require(down>=64&&up>=64,"descent and recovery");
  a.scene->setHorizonRow(32,{0.5f,0.5f});PrismAudit after{};require(inspectPrism(*a.scene,after)&&after.travel==prev.travel&&after.frame==prev.frame&&after.eye==prev.eye,"view-only horizon");
  require(std::all_of(a.storage.begin()+Bytes/4,a.storage.end(),[](uint32_t x){return x==0xa5a5a5a5u;}),"arena guards");
  std::printf("%s %u: 4096 steps, %u seams, %zu unique RGB565 samples, %zu distinct cores, max %u segments, max %u core pixels, min %u glow cells, descent/ascent %u/%u, 192 exact parallel frames\n",meta.id,p,seams,frames.size(),cores.size(),peakSegments,peak,minGlow,down,up);
 }
 }
-int main(int argc,char** argv){const unsigned n=argc==2?unsigned(std::strtoul(argv[1],nullptr,10)):99;require(n<21,"preset selector");cohort(PrismGatesIndex+n/3,n%3);return 0;}
+int main(int argc,char** argv){const unsigned n=argc==2?unsigned(std::strtoul(argv[1],nullptr,10)):99;require(n<33,"preset selector");cohort(PrismGatesIndex+n/3,n%3);return 0;}

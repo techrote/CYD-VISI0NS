@@ -69,7 +69,7 @@ enum SceneIndex : size_t { GateIndex, AshfireIndex, KaleidoIndex, GlyphfallIndex
   OceanIndex, CanopyVoxelIndex, RiftVoxelIndex, SolarFluxVoxelIndex,
   SaltglassDunesVoxelIndex, StormglassVoxelIndex, VerdantSinkVoxelIndex,
   CitadelVoxelIndex, StormglassV2AIndex, StormglassV2BIndex,
-  RenaissanceIndex, ExpeditionIndex, AtlasCelestialIndex, AtlasBiomesIndex, AtlasVoyagerIndex, StrataDepthsIndex, StrataSkyworksIndex, StrataFrontierIndex, VolumeRelicsIndex, VolumeLifeIndex, VolumeHorizonsIndex, KineticCosmosIndex, KineticLifeIndex, KineticMachinaIndex, AetherStormIndex, AetherEcologyIndex, AetherCosmosIndex, HydroMirrorIndex, HydroShoalsIndex, HydroRiversIndex, NimbusSkiesIndex, NimbusClimesIndex, NimbusExpeditionsIndex, RadiancePolarIndex, RadianceNebulaIndex, RadianceExpeditionsIndex, PrismGatesIndex, PrismLifeIndex, PrismExpeditionsIndex, PrismTopologyIndex, PrismArchitectureIndex, PrismHarmonicsIndex, PrismVoyagesIndex, SceneCount };
+  RenaissanceIndex, ExpeditionIndex, AtlasCelestialIndex, AtlasBiomesIndex, AtlasVoyagerIndex, StrataDepthsIndex, StrataSkyworksIndex, StrataFrontierIndex, VolumeRelicsIndex, VolumeLifeIndex, VolumeHorizonsIndex, KineticCosmosIndex, KineticLifeIndex, KineticMachinaIndex, AetherStormIndex, AetherEcologyIndex, AetherCosmosIndex, HydroMirrorIndex, HydroShoalsIndex, HydroRiversIndex, NimbusSkiesIndex, NimbusClimesIndex, NimbusExpeditionsIndex, RadiancePolarIndex, RadianceNebulaIndex, RadianceExpeditionsIndex, PrismGatesIndex, PrismLifeIndex, PrismExpeditionsIndex, PrismTopologyIndex, PrismArchitectureIndex, PrismHarmonicsIndex, PrismVoyagesIndex, PrismManifoldsIndex, PrismMonumentsIndex, PrismResonanceIndex, PrismGravityIndex, SceneCount };
 extern const SceneInfo kInfo[SceneCount];
 Scene* makeGate(); Scene* makeAshfire(); Scene* makeKaleido(); Scene* makeGlyphfall();
 Scene* makeAttractor(); Scene* makeFlowfield(); Scene* makeMorphogen(); Scene* makeExcitable();
@@ -97,4 +97,5 @@ Scene* makeNimbusSkies(); Scene* makeNimbusClimes(); Scene* makeNimbusExpedition
 Scene* makeRadiancePolar(); Scene* makeRadianceNebula(); Scene* makeRadianceExpeditions();
 Scene* makePrismGates(); Scene* makePrismLife(); Scene* makePrismExpeditions();
 Scene* makePrismTopology(); Scene* makePrismArchitecture(); Scene* makePrismHarmonics(); Scene* makePrismVoyages();
+Scene* makePrismManifolds(); Scene* makePrismMonuments(); Scene* makePrismResonance(); Scene* makePrismGravity();
 }} // namespace visions::population
