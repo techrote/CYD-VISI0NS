@@ -23,6 +23,12 @@ def palette_for(scene: str, preset: int = 0) -> int:
         return (2, 6, 7)[preset % 3]
     if scene == "expedition":
         return (4, 0, 5)[preset % 3]
+    if scene == "atlas-celestial":
+        return (2, 1, 3)[preset % 3]
+    if scene == "atlas-biomes":
+        return (3, 7, 2)[preset % 3]
+    if scene == "atlas-voyager":
+        return (7, 4, 2)[preset % 3]
     return PALETTES.get(scene, 0)
 
 def invoke(exe: Path, *args: object) -> dict:
@@ -152,7 +158,7 @@ def main() -> None:
                   f'data-still="{ident}-0.png" alt="{ident} motion preview"><figcaption>'
                   f'{html.escape(s["presets"][0])} · {motion_label}</figcaption></figure>') if animation else ""
         palette_label = ("/".join(str(palette_for(s["id"], preset)) for preset in range(3))
-                         if s["id"] in ("voxelworld", "renaissance", "expedition") else str(palette_for(s["id"])))
+                         if s["id"] in ("voxelworld", "renaissance", "expedition", "atlas-celestial", "atlas-biomes", "atlas-voyager") else str(palette_for(s["id"])))
         cards.append(f'<section id="{ident}"><h2>{html.escape(s["name"])}</h2><p>{html.escape(s["family"])} · {s["arena_budget"]:,} byte arena budget · seed {s["seed"]} · palette(s) {palette_label}</p><p>{html.escape(s.get("description", ""))}</p><div class="variants">{variants}{moving}</div><p>Controls: {html.escape(s["param_x"])} / {html.escape(s["param_y"])}</p></section>')
     navigation = ''.join(f'<a href="#{html.escape(s["id"])}">{html.escape(s["name"])}</a>' for s in scenes)
     identity = f'Source {html.escape(catalog["source"])} · ' + ('working tree' if catalog['source_dirty'] else 'committed build')

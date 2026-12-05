@@ -1,0 +1,12 @@
+# Atlas Expansion 001 — nine native worlds
+Draft/HOLD successor of accepted main `8a5cab55e814993361ba0aa3724746eacaa110a4` (tree a62b742774930d1bab8452b8bf31e7031a1d53cd, identical to qualified PR #27 head 67c1aa1503be06db2ad32af1e926a64a63bef644).
+
+Three append-only scene families: Celestial Atlas (Aurora Fjords, Cinder Caldera, Pale Ring Basin); Alien Biomes (Coral Labyrinth, Titan Garden, Electric Badlands); Voyager Atlas (Terraced Eden, Megalith Causeway, Shardfall Pass). These are new executable 320x240 heightfield specimens, not images or replacements for previous scenes. Terrain themes, material colors, fog, animated illumination, rippling color highlights, aurora/planet/haze sky treatments, deterministic periodic paths and horizon control are native C++.
+
+Memory: 16384 height bytes + 8192 packed material bytes + 76800 indexed frame bytes = 101376. The scene object has a bounded 512-byte RGB565 color table and 320-byte sky wave table; compile-time size limit <1024 bytes. No extra arena, full RGB565 framebuffer, PSRAM or per-frame allocation. The palette UI tints energy materials rather than globally remapping the material-specific palette. Terrain is static; water/lava animation is shading, not fluid simulation. The 128-cell map is periodic; Terraced Eden and Shardfall Pass descend over 96 cells and recover over 32, no teleport.
+
+Projection: integer depth stepping, exact visibility rejection and reciprocal correction, conservative maximum-height termination, independent columns under the existing synchronous worker. Existing scene sources and LCD settings unchanged. No measured physical speed claims.
+
+Qualification: native CTest covers 9x4096 route steps, 192 full RGB565 serial/parallel comparisons per preset, clearance, seam, fixed seed and extreme controls, horizon view-only change, guard and short-arena refusal. Existing portfolio tests cover every scene and spans. Dedicated native gallery extends the existing voxel lab with nine PNGs, nine WebP sequences, 96 matched host windows and source receipts. The owner-only atlas plan contains 18 windows (two repeats, 16 rows, stream, parallel projection/spans), default 96 samples and no clock changes. The evaluator's full portfolio now matches the actual 35-scene registry, including the ten earlier mainline additions that were missing from its old list.
+
+All newly implemented gates are pending actual execution. No hardware, serial, flash, merge, Ready promotion, physical 24 FPS or owner acceptance claim. Keep Draft/HOLD.

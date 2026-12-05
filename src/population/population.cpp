@@ -40,7 +40,10 @@ const SceneInfo kInfo[SceneCount] = {
   {"stormglass-v2a", "COBALT RUNNEL", "Voxel storm-ocean flight", "Low flight through a breached basalt sea wall above a rough cobalt channel.", "FLIGHT PACE", "EYE HEIGHT", {"COBALT BREAK", "EMBER BREACH", "GREEN TEMPEST"}, 101376, 0x53544732u},
   {"stormglass-v2b", "LOW SQUALL RUN", "Low-camera storm ocean", "A low flight follows a dark trough between close cross-swells and wind-torn foam.", "FLIGHT PACE", "WAVE CLEARANCE", {"BLACK SQUALL", "CROSS SWELL", "BLUE HOUR"}, 101376, 0x53515632u},
   {"renaissance", "RENAISSANCE", "Voxel landscapes", "Native procedural crystal, basalt and organic landscapes", "Travel speed", "Eye height", {"Crystal Floodlands", "Basalt Cathedral", "Mycelial Expanse"}, 101376, 0x52454e41u},
-  {"expedition", "EXPEDITION", "Voxel landscapes", "Continuous native canyon, city and dune routes", "Travel speed", "Eye height", {"Cloudfall Gorge", "Obsidian Metropolis", "Spectral Dunes"}, 101376, 0x45585045u}
+  {"expedition", "EXPEDITION", "Voxel landscapes", "Continuous native canyon, city and dune routes", "Travel speed", "Eye height", {"Cloudfall Gorge", "Obsidian Metropolis", "Spectral Dunes"}, 101376, 0x45585045u},
+  {"atlas-celestial", "CELESTIAL ATLAS", "Voxel landscapes", "Native glacial fjords, volcanic calderas and planetary impact basins", "Travel speed", "Eye height", {"Aurora Fjords", "Cinder Caldera", "Pale Ring Basin"}, 101376, 0x41544c43u},
+  {"atlas-biomes", "ALIEN BIOMES", "Voxel landscapes", "Native coral atolls, fungal hills and luminous faultlands", "Travel speed", "Eye height", {"Coral Labyrinth", "Titan Garden", "Electric Badlands"}, 101376, 0x41544c42u},
+  {"atlas-voyager", "VOYAGER ATLAS", "Voxel landscapes", "Continuous travel through terraced watersheds, megaliths and glacial descents", "Travel speed", "Eye height", {"Terraced Eden", "Megalith Causeway", "Shardfall Pass"}, 101376, 0x41544c56u}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -65,6 +68,7 @@ Scene* createPopulationScene(size_t index) {
     case StormglassV2AIndex: return makeStormglassV2A();
     case StormglassV2BIndex: return makeStormglassV2b();
     case RenaissanceIndex: return makeRenaissance(); case ExpeditionIndex: return makeExpedition();
+    case AtlasCelestialIndex: return makeAtlasCelestial(); case AtlasBiomesIndex: return makeAtlasBiomes(); case AtlasVoyagerIndex: return makeAtlasVoyager();
     default: return nullptr;
   }
 }
