@@ -1,0 +1,205 @@
+{
+  "scope": "scene-only baseline adoption; no physical claim",
+  "donor_tip": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+  "feature_gate": "VISIONS_PR_SCENES_028_036",
+  "files": [
+    {
+      "path": "include/visions/population/atlas_voxel.h",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "57a1a906b506045bdc0e239e559508f87dba2ecea77e25ff1a1778ad5d5a16c0",
+      "adopted_sha256": "57a1a906b506045bdc0e239e559508f87dba2ecea77e25ff1a1778ad5d5a16c0",
+      "change": "unchanged"
+    },
+    {
+      "path": "src/population/atlas_voxel.cpp",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "30166d7a7f6f0dc0236ea682fc1becb51d4eb3ff0a2e05ac9483860f2bae09b4",
+      "adopted_sha256": "0ef99f1165b21faf97307015fd64152ba651b8f363a4561cfae54c4056735dd6",
+      "change": "compile gate only"
+    },
+    {
+      "path": "tests/population/test_atlas_voxel.cpp",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "3e8aac0b095c4d40c0d06f9d81335d58fa3a4e4d491c76d28f16c341faa5790c",
+      "adopted_sha256": "3e8aac0b095c4d40c0d06f9d81335d58fa3a4e4d491c76d28f16c341faa5790c",
+      "change": "unchanged"
+    },
+    {
+      "path": "include/visions/population/strata_voxel.h",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "c7ad4cca133cf04f211464997a4b08fe710f471f9fa1d271748a368a42e7d66a",
+      "adopted_sha256": "c7ad4cca133cf04f211464997a4b08fe710f471f9fa1d271748a368a42e7d66a",
+      "change": "unchanged"
+    },
+    {
+      "path": "src/population/strata_voxel.cpp",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "762bb673f615440495526e58f49c9c2451687f511bce52a39ce7ed1a6e915f77",
+      "adopted_sha256": "0b309fdfabd83054c24994210467035bf0d4134c4f9275647ca44b41c54eb357",
+      "change": "compile gate only"
+    },
+    {
+      "path": "tests/population/test_strata_voxel.cpp",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "56905e19fd897a57cd8d246437e0db5b242838e1bc6f7c489fbd5629c4b9a4b4",
+      "adopted_sha256": "56905e19fd897a57cd8d246437e0db5b242838e1bc6f7c489fbd5629c4b9a4b4",
+      "change": "unchanged"
+    },
+    {
+      "path": "include/visions/population/volume_voxel.h",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "783bddc39a9efb6d9fc1789855327501e7a8fcb44ff73741b636c584c0aa87c9",
+      "adopted_sha256": "783bddc39a9efb6d9fc1789855327501e7a8fcb44ff73741b636c584c0aa87c9",
+      "change": "unchanged"
+    },
+    {
+      "path": "src/population/volume_voxel.cpp",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "cc8335db06c49e66e36146730cd8b2b661c5d10d9429ed7071e4767556ff95d4",
+      "adopted_sha256": "a900b94c13943e1ff98ab542ca6c9f7df08da84483e34521c98da0c9f0766dc1",
+      "change": "compile gate only"
+    },
+    {
+      "path": "tests/population/test_volume_voxel.cpp",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "0f7c9ad0c413e2c0353cd2679198c253ba8346a5e4dca7777cd5225bb186097a",
+      "adopted_sha256": "0f7c9ad0c413e2c0353cd2679198c253ba8346a5e4dca7777cd5225bb186097a",
+      "change": "unchanged"
+    },
+    {
+      "path": "include/visions/population/kinetic_voxel.h",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "e7f54a8a7964c20e16b120357eb4f844430b76989b7cd5bcc991320942bca976",
+      "adopted_sha256": "e7f54a8a7964c20e16b120357eb4f844430b76989b7cd5bcc991320942bca976",
+      "change": "unchanged"
+    },
+    {
+      "path": "src/population/kinetic_voxel.cpp",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "6f62656d50496e0df94e20b8cbf1c618a375c025db8f54419deedb64b402e137",
+      "adopted_sha256": "04b9712390ceeb09b64960875233b546c4a72cd0513ea121eeee589c3787d7cd",
+      "change": "compile gate only"
+    },
+    {
+      "path": "tests/population/test_kinetic_voxel.cpp",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "f180e6e02b87e75c241d5cc534c272d427f4ea4348c63c9c04e233c9c9747934",
+      "adopted_sha256": "f180e6e02b87e75c241d5cc534c272d427f4ea4348c63c9c04e233c9c9747934",
+      "change": "unchanged"
+    },
+    {
+      "path": "include/visions/population/aether_voxel.h",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "14693f6381dbd40e3a47dcef9cc8de9f96aa006d5ffb6100c045003c8bca0423",
+      "adopted_sha256": "14693f6381dbd40e3a47dcef9cc8de9f96aa006d5ffb6100c045003c8bca0423",
+      "change": "unchanged"
+    },
+    {
+      "path": "src/population/aether_voxel.cpp",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "f674adb0dcc658503059a9da5d5dd58ff39ba0b470b7c2bcf9730dbb3f9dcec0",
+      "adopted_sha256": "ac50859838600bb5ad92b1a6054691bd1c21e0d2b378564bcf3cc8039acdfecf",
+      "change": "compile gate only"
+    },
+    {
+      "path": "tests/population/test_aether_voxel.cpp",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "41984bbe46baa1145bcc3659b31b434cde65e71e08d3114dd75b99e1df688612",
+      "adopted_sha256": "41984bbe46baa1145bcc3659b31b434cde65e71e08d3114dd75b99e1df688612",
+      "change": "unchanged"
+    },
+    {
+      "path": "include/visions/population/hydro_voxel.h",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "a8be30bfb9ae26d4e66e4491ec1675a038581917aa87f4d924d090bee505d99f",
+      "adopted_sha256": "a8be30bfb9ae26d4e66e4491ec1675a038581917aa87f4d924d090bee505d99f",
+      "change": "unchanged"
+    },
+    {
+      "path": "src/population/hydro_voxel.cpp",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "b825cd83c5748f4e7ba895258fb856e3c973e342c569ece43c86bf29c24e1618",
+      "adopted_sha256": "2f94f16f6fdd5e8334d2f18a176119e1518f7b9807a524fb1758d52bd0b54ac3",
+      "change": "compile gate only"
+    },
+    {
+      "path": "tests/population/test_hydro_voxel.cpp",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "9b98181b3f36f4a2e3e49a54cf2fadb68b38cf191b7cc25635d9239d630dffd3",
+      "adopted_sha256": "9b98181b3f36f4a2e3e49a54cf2fadb68b38cf191b7cc25635d9239d630dffd3",
+      "change": "unchanged"
+    },
+    {
+      "path": "include/visions/population/nimbus_voxel.h",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "7a5f313c81d688e2143a8dce4f6e58fc7ac356fb6cc575b1015ad94cf4c0e627",
+      "adopted_sha256": "7a5f313c81d688e2143a8dce4f6e58fc7ac356fb6cc575b1015ad94cf4c0e627",
+      "change": "unchanged"
+    },
+    {
+      "path": "src/population/nimbus_voxel.cpp",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "3cf32937d2a17735fc9966270f18e46fdcf0e98aafbc8184e6846fa2e737fbbf",
+      "adopted_sha256": "e0b333f504254b44e74d9bcd7b3a7e89ad74c07e335fb0e6313c825d0e1cfcb3",
+      "change": "compile gate only"
+    },
+    {
+      "path": "tests/population/test_nimbus_voxel.cpp",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "77a223b4de6c02ad21d645e91711cd8e67b0536e8f1c6f3c862d96a825800392",
+      "adopted_sha256": "77a223b4de6c02ad21d645e91711cd8e67b0536e8f1c6f3c862d96a825800392",
+      "change": "unchanged"
+    },
+    {
+      "path": "include/visions/population/radiance_voxel.h",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "27d3c3b5bddec67982a01a7229f09b7b14acde9155e09795a55c87a0a1f9aaa7",
+      "adopted_sha256": "27d3c3b5bddec67982a01a7229f09b7b14acde9155e09795a55c87a0a1f9aaa7",
+      "change": "unchanged"
+    },
+    {
+      "path": "src/population/radiance_voxel.cpp",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "ffa6823358f2254732aa5f6b0b18897e0f7ab046e800b3fd72b6736e95b2646d",
+      "adopted_sha256": "c456d7868209344ae947e28f61a0ca20d210055b848f825485120dec9d80145e",
+      "change": "compile gate only"
+    },
+    {
+      "path": "tests/population/test_radiance_voxel.cpp",
+      "donor_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+      "donor_sha256": "01091b9c6d354719233c9b10e5c6f05a314db500cadd05d30b3ceb7806b990d0",
+      "adopted_sha256": "01091b9c6d354719233c9b10e5c6f05a314db500cadd05d30b3ceb7806b990d0",
+      "change": "unchanged"
+    }
+  ],
+  "scene_ids": [
+    "atlas-celestial",
+    "atlas-biomes",
+    "atlas-voyager",
+    "strata-depths",
+    "strata-skyworks",
+    "strata-frontier",
+    "volume-relics",
+    "volume-life",
+    "volume-horizons",
+    "kinetic-cosmos",
+    "kinetic-life",
+    "kinetic-machina",
+    "aether-storm",
+    "aether-ecology",
+    "aether-cosmos",
+    "hydro-mirror",
+    "hydro-shoals",
+    "hydro-rivers",
+    "nimbus-skies",
+    "nimbus-climes",
+    "nimbus-expeditions",
+    "radiance-polar",
+    "radiance-nebula",
+    "radiance-expeditions"
+  ],
+  "shared_adaptations": [
+    "append-only gated enum/metadata/factories",
+    "dedicated native tests and resident OTA build environment"
+  ]
+}
