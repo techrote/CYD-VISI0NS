@@ -264,12 +264,23 @@ overhead. Record main/worker render time, join time, update time and complete
 interval rather than inferring useful work from task-busy counters. Do not
 nest row and compute jobs on the one worker.
 
+The [tick-sampled observations](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/cpu-occupancy-001/README.md)
+re-audit the completed DMA capture and pool each pair of cohorts by tick
+counts. Core 1 is non-idle at 95.02–97.14%; core 0 at 10.04–32.82% across these
+twelve mode/configuration groups. The sampler compares the running task with
+the core's idle task at the FreeRTOS tick. Busy polling and driver waits count
+as non-idle, so these percentages are not useful arithmetic occupancy, CPU
+cycles, power or a promise of spare concurrent capacity. Preserve that limit
+when using the result to choose worker experiments. Amber's current update
+does not dispatch the compute worker; core 0 chiefly handles its raster jobs.
+
 The current 101,376-byte scene arena contains 16,384 bytes of heights, 8,192
 packed-material bytes and a 76,800-byte indexed image. Two 16-row strips add
 20,480 bytes: **121,856 bytes** for that scene-plus-strip storage, before
-objects, palettes, RTOS, telemetry, driver state and stacks. Current l/m/n
+objects, palettes, RTOS, telemetry, driver state and stacks. Baseline l/m/n
 sample minima are 128,128 bytes free internal heap and an 86,004-byte largest
-block. Neither figure is interchangeable with nominal 327,680-byte DRAM.
+block. The later DMA image observes 127,552/86,004 B. Neither figure is
+interchangeable with nominal 327,680-byte DRAM.
 
 Generic exact dirty-tile comparison additionally needs a full RGB565 cache,
 153,600 bytes. That cache alone exceeds the current measured free heap and

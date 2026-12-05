@@ -54,12 +54,25 @@ serial 18.737 ms, total45.786 ms vs55.115 ms. Current audition: interleaved Brea
 preset 0, palette2, HUDoff, cap30, compute/rasterworkers on, advancing/VALID.
 There is no active COM28 owner after selected-runtime-001 was recorded.
 
-Next concrete action: integrate and physically evaluate the reviewed
-`prototype-voxel-update-batch-001` for normal-loop catch-up cost and
+Shared source now includes reviewed batch002 and the opt-in native full-tree
+identity feature; **the installed CYD is still the DMA image above**. Batch002
+adds default-off `batch`, default-one `benchsteps` and a bounded ordinary-loop
+`trace` using the existing sample buffer. Complete shared native tests pass
+12/12; the permanent actual-source regression passes 3/3. No new physical
+batching speedup is claimed. The new campaign directory is
+[`../evidence/voxel-update-batch-physical-001/`](../evidence/voxel-update-batch-physical-001/README.md).
+Its baseline preflight identifies the old image, not the pending new candidate.
+The operator contract, strict rig and separate fixed/trace plans are there.
+
+Next concrete action: build/package a clean complete resident-OTA batch002
+image, install through COM28 with first-frame self-test/VALID receipt, then run
+48 fixed-work ABBA cohorts and 24 ordinary-playback trace cohorts. Generate
+fresh exact native references with `VISIONS_NATIVE_SOURCE_FINGERPRINT=ON`;
+trace references use the actual final App step after capture. Preserve all
+older images and failures. Then evaluate
 `prototype-amber-kernel-002` (variants 0/1 first, optional 8,736 B LUT). The batch
-candidate now has actual-main-loop scheduler tests and a retained-method LX6
-link, but no complete-app/physical result. Preserve both earlier images and
-all negative evidence. The rendering reference is
+prototype's earlier retained-method probe is not a complete-app or physical
+result. The rendering reference is
 [docs/voxel-techniques](../../../../docs/voxel-techniques/README.md).
 
 After each update record exact package, image/tree hashes, first-frame self-test

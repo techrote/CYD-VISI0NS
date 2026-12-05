@@ -6,6 +6,9 @@
 #include <new>
 
 namespace visions { namespace population {
+#if defined(VISIONS_BATCH_INSTRUMENT)
+extern uint64_t gBatchProjectionCallsN;
+#endif
 namespace {
 
 constexpr unsigned kSide = 128u;
@@ -294,6 +297,9 @@ class StormglassV2n final : public Scene {
   }
 
   void project(float altitude, int16_t horizon_row, ComputeExecutor* compute) {
+#if defined(VISIONS_BATCH_INSTRUMENT)
+    ++gBatchProjectionCallsN;
+#endif
     std::fill(image_, image_ + kImageBytes, uint8_t(0));
     horizon_ = horizonForFrame(horizon_row);
     const int eye = cameraEye(altitude);
@@ -346,6 +352,27 @@ class StormglassV2n final : public Scene {
                       mainChannelQ8(uint32_t(camera_y_q8_ - 256));
     angle_ = uint32_t(16384 - slope * 3);
     ++frame_;
+    project(frame.params.y, frame.horizon_row, frame.compute);
+  }
+
+  void updateBatch(const FrameContext* frames,unsigned count) override {
+    if(!count)return;
+    for(unsigned i=0;i<count;++i) {
+      const auto& frame=frames[i];
+      horizon_override_ = frame.horizon_row;
+      const float pace = unit(frame.params.x);
+      const int speed = 96 + int(pace * 144.0f + 0.5f);
+      camera_y_q8_ = (camera_y_q8_ + speed) & int(kMapMaskQ8);
+      const int center = mainChannelQ8(uint32_t(camera_y_q8_));
+      camera_x_q8_ = center & int(kMapMaskQ8);
+      const int slope = mainChannelQ8(uint32_t(camera_y_q8_ + 256)) -
+                        mainChannelQ8(uint32_t(camera_y_q8_ - 256));
+      angle_ = uint32_t(16384 - slope * 3);
+      ++frame_;
+
+
+    }
+    const auto& frame=frames[count-1];
     project(frame.params.y, frame.horizon_row, frame.compute);
   }
 

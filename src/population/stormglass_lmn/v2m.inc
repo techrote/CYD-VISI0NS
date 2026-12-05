@@ -9,6 +9,9 @@
 #include <cstring>
 
 namespace visions { namespace population {
+#if defined(VISIONS_BATCH_INSTRUMENT)
+extern uint64_t gBatchProjectionCallsM;
+#endif
 namespace {
 
 constexpr unsigned kMapSide = 128u;
@@ -120,6 +123,27 @@ class AmberShear final : public Scene {
     cameraXQ8_ = centerlineQ8(int(cameraYQ8_)) & int(kWorldMaskQ8);
     angle_ = computeYaw(cameraYQ8_);
     ++frame_;
+    project(f.params.y);
+  }
+
+  void updateBatch(const FrameContext* frames,unsigned count) override {
+    if(!count)return;
+    for(unsigned i=0;i<count;++i) {
+      const auto& f=frames[i];
+  #if !defined(ARDUINO)
+      counts_ = {};
+  #endif
+      horizonOverride_ = f.horizon_row;
+      const unsigned pace = unsigned(unit(f.params.x) * 255.0f + 0.5f);
+      const int stepQ8 = 84 + int(pace * 74u / 255u);
+      cameraYQ8_ = (cameraYQ8_ + uint32_t(stepQ8)) & kWorldMaskQ8;
+      cameraXQ8_ = centerlineQ8(int(cameraYQ8_)) & int(kWorldMaskQ8);
+      angle_ = computeYaw(cameraYQ8_);
+      ++frame_;
+
+
+    }
+    const auto& f=frames[count-1];
     project(f.params.y);
   }
 
@@ -315,6 +339,9 @@ class AmberShear final : public Scene {
   }
 
   void project(float altitude) {
+#if defined(VISIONS_BATCH_INSTRUMENT)
+    ++gBatchProjectionCallsM;
+#endif
     std::fill(image_, image_ + kImageBytes, uint8_t(0));
     horizon_ = horizonForFrame();
     cameraEye_ = eyeForParameter(altitude);

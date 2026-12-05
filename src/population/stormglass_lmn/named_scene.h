@@ -10,6 +10,7 @@ class NamedScene final : public Scene {
   const SceneInfo& info() const override { return info_; }
   bool init(Arena& arena, uint32_t seed, unsigned preset) override { return inner_->init(arena, seed, preset); }
   void update(const FrameContext& frame) override { inner_->update(frame); }
+  void updateBatch(const FrameContext* frames,unsigned count) override { inner_->updateBatch(frames,count); }
   void setHorizonRow(int16_t row, const Parameters& p) override { inner_->setHorizonRow(row, p); }
   void renderSpan(int x, int y, int count, uint16_t* dst, const RenderContext& context) const override {
     inner_->renderSpan(x, y, count, dst, context);

@@ -1,0 +1,51 @@
+{
+  "outcome": "PASS",
+  "error": null,
+  "scope": "ISOLATED ACTUAL NATIVE CMAKE/HEADER/EXE PROBE; no CYD or physical performance result",
+  "checks": [
+    {
+      "target": "identity_probe",
+      "build": "out-off",
+      "identity": "VISIONS_BUILD:52121a3061ed:dirty",
+      "header": "#pragma once\n#define VISIONS_SOURCE_SHA \"52121a3061ed\"\n#define VISIONS_SOURCE_DIRTY 1\n#define VISIONS_SOURCE_STATE \"dirty\"\n",
+      "exe_sha256": "4079139043ba4ccd97ce0d08410e527345f73b7fe759b1aa13a14aafdf3fb959",
+      "firmware_tree": "af1facf89f964a2cbbad7155bff19b92f0f08a86d5db9da6f79613f64420fe13"
+    },
+    {
+      "target": "ota_probe",
+      "build": "out-off",
+      "identity": "VISIONS_BUILD:52121a3061ed:dirty:af1facf89f964a2cbbad7155bff19b92f0f08a86d5db9da6f79613f64420fe13",
+      "header": "#pragma once\n#define VISIONS_SOURCE_SHA \"52121a3061ed\"\n#define VISIONS_SOURCE_DIRTY 1\n#define VISIONS_SOURCE_STATE \"dirty\"\n",
+      "exe_sha256": "8acac9cedeb9cf293db95f9d275d279d9322ce7cb6f86617fed23a13615904ad",
+      "firmware_tree": "af1facf89f964a2cbbad7155bff19b92f0f08a86d5db9da6f79613f64420fe13"
+    },
+    {
+      "target": "identity_probe",
+      "build": "out-on",
+      "identity": "VISIONS_BUILD:52121a3061ed:dirty:af1facf89f964a2cbbad7155bff19b92f0f08a86d5db9da6f79613f64420fe13",
+      "header": "#pragma once\n#define VISIONS_SOURCE_SHA \"52121a3061ed\"\n#define VISIONS_SOURCE_DIRTY 1\n#define VISIONS_SOURCE_STATE \"dirty\"\n#define VISIONS_SOURCE_TREE_SHA256 \"af1facf89f964a2cbbad7155bff19b92f0f08a86d5db9da6f79613f64420fe13\"\n#define VISIONS_BUILD_HAS_SOURCE_TREE 1\n",
+      "exe_sha256": "f5e4ca8d3d505376eb98c3a48735dac99832c69b78bb6c1b24a4f2a7f59cafea",
+      "firmware_tree": "af1facf89f964a2cbbad7155bff19b92f0f08a86d5db9da6f79613f64420fe13"
+    },
+    {
+      "target": "identity_probe",
+      "build": "out-on",
+      "identity": "VISIONS_BUILD:52121a3061ed:dirty:af1facf89f964a2cbbad7155bff19b92f0f08a86d5db9da6f79613f64420fe13",
+      "header": "#pragma once\n#define VISIONS_SOURCE_SHA \"52121a3061ed\"\n#define VISIONS_SOURCE_DIRTY 1\n#define VISIONS_SOURCE_STATE \"dirty\"\n#define VISIONS_SOURCE_TREE_SHA256 \"af1facf89f964a2cbbad7155bff19b92f0f08a86d5db9da6f79613f64420fe13\"\n#define VISIONS_BUILD_HAS_SOURCE_TREE 1\n",
+      "exe_sha256": "f5e4ca8d3d505376eb98c3a48735dac99832c69b78bb6c1b24a4f2a7f59cafea",
+      "firmware_tree": "af1facf89f964a2cbbad7155bff19b92f0f08a86d5db9da6f79613f64420fe13"
+    },
+    {
+      "target": "identity_probe",
+      "build": "out-on",
+      "identity": "VISIONS_BUILD:52121a3061ed:dirty:299503e43473bc22de2233740ec42f51f8135c6903997947ac832ef40da62f1c",
+      "header": "#pragma once\n#define VISIONS_SOURCE_SHA \"52121a3061ed\"\n#define VISIONS_SOURCE_DIRTY 1\n#define VISIONS_SOURCE_STATE \"dirty\"\n#define VISIONS_SOURCE_TREE_SHA256 \"299503e43473bc22de2233740ec42f51f8135c6903997947ac832ef40da62f1c\"\n#define VISIONS_BUILD_HAS_SOURCE_TREE 1\n",
+      "exe_sha256": "a8c206ad36a14f1f0e2c13c20d6e30c93e73bc644c4b77b71304c25bce2067c2",
+      "firmware_tree": "299503e43473bc22de2233740ec42f51f8135c6903997947ac832ef40da62f1c"
+    },
+    {
+      "check": "invalid derived fingerprint fails closed",
+      "pass_": true
+    }
+  ]
+}

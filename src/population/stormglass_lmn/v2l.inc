@@ -10,6 +10,9 @@
 #include <new>
 
 namespace visions { namespace population {
+#if defined(VISIONS_BATCH_INSTRUMENT)
+extern uint64_t gBatchProjectionCallsL;
+#endif
 namespace {
 
 constexpr unsigned kMapSide = 128u;
@@ -118,6 +121,28 @@ class StormglassV2l final : public Scene {
     updateYaw();
     frame_ = f.frame;
     if (frame_ == 0u) frame_ = 1u;
+    resetStats();
+    buildSky();
+    project(f.compute);
+  }
+
+  void updateBatch(const FrameContext* frames,unsigned count) override {
+    if(!count)return;
+    for(unsigned i=0;i<count;++i) {
+      const auto& f=frames[i];
+      horizon_override_ = f.horizon_row;
+      horizon_ = effectiveHorizon(f.horizon_row);
+      const unsigned speed = unsigned(unit(f.params.x) * 255.0f + 0.5f);
+      camera_y_q8_ = (camera_y_q8_ + 30u + speed * 76u / 255u) & kWorldMaskQ8;
+      camera_x_q8_ = uint32_t(centerlineQ8(camera_y_q8_)) & kWorldMaskQ8;
+      eye_ = 40 + int(unit(f.params.y) * 42.0f + 0.5f);
+      updateYaw();
+      frame_ = f.frame;
+      if (frame_ == 0u) frame_ = 1u;
+
+
+    }
+    const auto& f=frames[count-1];
     resetStats();
     buildSky();
     project(f.compute);
@@ -372,6 +397,9 @@ class StormglassV2l final : public Scene {
   }
 
   void project(ComputeExecutor* compute) {
+#if defined(VISIONS_BATCH_INSTRUMENT)
+    ++gBatchProjectionCallsL;
+#endif
     std::fill(image_, image_ + kImageBytes, uint8_t(0));
     if (!compute) {
       projectColumns(0, unsigned(kWidth));

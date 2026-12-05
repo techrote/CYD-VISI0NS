@@ -78,6 +78,20 @@ bool App::action(Action a) {
   return false;
 }
 void App::setPalette(unsigned index) { palette_index_=index%kPaletteCount; makePalette(palette_index_,palette_); }
+unsigned App::stepBatch(unsigned count) {
+  if(!scene_ || paused_ || !count || count>4u) return 0;
+  FrameContext frames[4];
+  for(unsigned i=0;i<count;++i) {
+    const uint32_t step=frame_+i;
+    frames[i].frame=step;
+    frames[i].time_ms=static_cast<uint32_t>((static_cast<uint64_t>(step)*1000u)/60u);
+    frames[i].dt=1.0f/60.0f;frames[i].params=params_;
+    frames[i].horizon_row=horizon_row_;frames[i].compute=compute_;
+  }
+  if(count)scene_->updateBatch(frames,count);
+  frame_+=count;
+  return count;
+}
 void App::setParameters(float x,float y) {
   if(std::isfinite(x) && std::isfinite(y)) params_={std::clamp(x,0.0f,1.0f),std::clamp(y,0.0f,1.0f)};
 }

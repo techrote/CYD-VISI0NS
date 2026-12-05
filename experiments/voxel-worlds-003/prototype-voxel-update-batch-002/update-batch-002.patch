@@ -1,0 +1,448 @@
+--- a/include/visions/scene.h
++++ b/include/visions/scene.h
+@@ -76,6 +76,12 @@
+   virtual const SceneInfo& info() const = 0;
+   virtual bool init(Arena& arena, uint32_t seed, unsigned preset) = 0;
+   virtual void update(const FrameContext& frame) = 0;
++  // Synchronous fixed-step group: preserve every supplied simulation context.
++  // Overrides may skip intermediate cache reprojection when simulation never
++  // reads it. No render/state/input observation may occur inside the group.
++  virtual void updateBatch(const FrameContext* frames,unsigned count) {
++    for(unsigned i=0;i<count;++i) update(frames[i]);
++  }
+   // A view-only control change. Camera scenes may rebuild their cached
+   // projection here without advancing simulation; other scenes ignore it.
+   virtual void setHorizonRow(int16_t, const Parameters&) {}
+--- a/include/visions/app.h
++++ b/include/visions/app.h
+@@ -34,6 +34,7 @@
+   void release();
+   bool action(Action action);
+   void step();
++  unsigned stepBatch(unsigned count); // 0..4 fixed steps; invalid counts do not advance.
+   void input(const InputSample& sample);
+   void cancelInput() { touch_down_=false; touch_drag_=false; }
+   void setParameters(float x, float y);
+--- a/include/visions/command.h
++++ b/include/visions/command.h
+@@ -8,7 +8,8 @@
+ // UART framing is deliberately separate so the same parser is host-qualified.
+ enum class CommandKind : uint8_t {
+   Status, Stop, Scene, Preset, Palette, Parameters, Cap, Pipeline, Parallel,
+-  Bench, Kernels, Hud, Pause, Reset, Next, Previous, Help, Damage, Transport, Compute, Model, Horizon, Prepare
++  Bench, Kernels, Hud, Pause, Reset, Next, Previous, Help, Damage, Transport, Compute, Model, Horizon, Prepare,
++  Batch, BenchSteps, Trace
+ };
+ struct Command {
+   CommandKind kind = CommandKind::Status;
+--- a/src/app/app.cpp
++++ b/src/app/app.cpp
+@@ -78,6 +78,20 @@
+   return false;
+ }
+ void App::setPalette(unsigned index) { palette_index_=index%kPaletteCount; makePalette(palette_index_,palette_); }
++unsigned App::stepBatch(unsigned count) {
++  if(!scene_ || paused_ || !count || count>4u) return 0;
++  FrameContext frames[4];
++  for(unsigned i=0;i<count;++i) {
++    const uint32_t step=frame_+i;
++    frames[i].frame=step;
++    frames[i].time_ms=static_cast<uint32_t>((static_cast<uint64_t>(step)*1000u)/60u);
++    frames[i].dt=1.0f/60.0f;frames[i].params=params_;
++    frames[i].horizon_row=horizon_row_;frames[i].compute=compute_;
++  }
++  if(count)scene_->updateBatch(frames,count);
++  frame_+=count;
++  return count;
++}
+ void App::setParameters(float x,float y) {
+   if(std::isfinite(x) && std::isfinite(y)) params_={std::clamp(x,0.0f,1.0f),std::clamp(y,0.0f,1.0f)};
+ }
+--- a/src/app/command.cpp
++++ b/src/app/command.cpp
+@@ -50,7 +50,9 @@
+   {"parallel",CommandKind::Parallel,0,1},{"compute",CommandKind::Compute,0,1},{"bench",CommandKind::Bench,1,128},
+   {"kernels",CommandKind::Kernels,3,101},{"hud",CommandKind::Hud,0,1},
+   {"pause",CommandKind::Pause,0,1},{"damage",CommandKind::Damage,0,1},
+-  {"prepare",CommandKind::Prepare,0,1}
++  {"prepare",CommandKind::Prepare,0,1},
++  {"batch",CommandKind::Batch,0,1},{"benchsteps",CommandKind::BenchSteps,1,4},
++  {"trace",CommandKind::Trace,1,128}
+ };
+ struct Simple {const char* name;CommandKind kind;};
+ constexpr Simple simple[]={
+--- a/src/platform/esp32/main.cpp
++++ b/src/platform/esp32/main.cpp
+@@ -52,6 +52,7 @@
+ const char* failure_reason="";
+ bool stream_transport=false,damage_enabled=false,compute_enabled=false;
+ unsigned cap_fps=30;
++bool batch_updates=false;unsigned bench_steps=1;
+ uint64_t previous_loop_us=0,accumulator_us=0,last_present_us=0,last_touch_us=0;
+ uint32_t dropped_steps=0,transition_us=0,input_drops=0;
+ uint32_t touch_gap_us_max=0,touch_acquire_us_max=0,touch_event_delay_ms_max=0,touch_queue_high_water=0;
+@@ -84,6 +85,9 @@
+ uint32_t bench_external_commands=0;
+ uint64_t bench_previous_us=0;
+ bool bench_previous_pause=false;
++bool bench_trace=false;
++uint32_t trace_app_step_collect_begin=0,trace_dropped_begin=0,trace_dropped_collect_begin=0;
++uint64_t trace_clamped_begin=0,trace_clamped_collect_begin=0,trace_accumulator_collect_begin=0;
+ bool bench_hash_ready=false;
+ uint64_t bench_frame_hash=0;
+ board::CpuTicks bench_cpu_begin{},bench_cpu_end{};
+@@ -162,7 +166,7 @@
+     "\"seed\":%u,\"step\":%u,\"x\":%.5f,\"y\":%.5f,\"horizon_override_row\":%d,\"paused\":%s,\"hud\":%s,"
+     "\"arena_capacity\":%u,\"arena_used\":%u,\"strip_bytes\":%u,\"heap_free\":%u,\"heap_min\":%u,"
+     "\"largest_block\":%u,\"loop_stack_hwm_bytes\":%u,\"worker_stack_hwm_bytes\":%u,"
+-    "\"parallel\":%s,\"compute\":%s,\"strip_rows\":%u,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u,\"prepare_before_wait\":%s,\"touch_ready\":%s,"
++    "\"parallel\":%s,\"compute\":%s,\"strip_rows\":%u,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u,\"prepare_before_wait\":%s,\"batch_updates\":%s,\"bench_steps\":%u,\"touch_ready\":%s,"
+     "\"dropped_steps\":%u,\"clamped_simulation_us\":%llu,\"input_drops\":%u,\"telemetry_drops\":%u,"
+     "\"transition_us\":%u,\"cpu_sampler\":%s,\"cpu_ticks\":[%u,%u,%u,%u]}",
+     request_id,VISIONS_SOURCE_SHA,VISIONS_SOURCE_DIRTY?"true":"false",kBuildIdentity,ready&&app&&app->scene()?"true":"false",failure_reason,ESP.getChipModel(),mac,static_cast<unsigned>(ESP.getChipCores()),ESP.getCpuFreqMHz(),ESP.getFlashChipSpeed(),ESP.getFlashChipSize(),ESP.getPsramSize(),VISIONS_LCD_HZ,
+@@ -170,7 +174,7 @@
+     params.x,params.y,app?app->horizonRow():-1,app&&app->paused()?"true":"false",app&&app->hud()?"true":"false",
+     static_cast<unsigned>(arena_capacity),app?static_cast<unsigned>(app->arenaUsed()):0,static_cast<unsigned>(2*kWidth*kMaxRows*sizeof(uint16_t)),heapFree(),
+     heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT),heapLargest(),static_cast<unsigned>(uxTaskGetStackHighWaterMark(nullptr)),
+-    parallel_rows.stackHighWaterBytes(),parallel?"true":"false",compute_enabled?"true":"false",pipeline.config().strip_rows,stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps,pipeline.config().prepare_before_wait?"true":"false",touch_ready?"true":"false",
++    parallel_rows.stackHighWaterBytes(),parallel?"true":"false",compute_enabled?"true":"false",pipeline.config().strip_rows,stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps,pipeline.config().prepare_before_wait?"true":"false",batch_updates?"true":"false",bench_steps,touch_ready?"true":"false",
+     dropped_steps,static_cast<unsigned long long>(clamped_simulation_us),input_drops,telemetry.dropped(),transition_us,
+     cpu_sampler?"true":"false",cpu.total[0],cpu.busy[0],cpu.total[1],cpu.busy[1]);
+   telemetry.line("{\"type\":\"touch_status\",\"request_id\":%u,\"poll_gap_us_max\":%u,\"acquisition_us_max\":%u,\"event_dispatch_ms_max\":%u,\"queue_high_water\":%u,\"input_drops\":%u,\"scope\":\"software-interactive-lifetime; physical-contact-latency-NOT-RUN\"}",
+@@ -214,7 +218,11 @@
+   input_queue[input_head]=s;input_head=next;last_input=s;
+   touch_queue_high_water=std::max(touch_queue_high_water,(input_head+24-input_tail)%24);
+ }
+-void service(void*) {pollTouch();telemetry.service();}
++void service(void*) {
++  pollTouch();
++  // Trace collection is silent even if an external command queues a response.
++  if(!(bench_trace&&bench==BenchState::Collect))telemetry.service();
++}
+ void cancelGestures() {
+   input_head=input_tail=0;touch_needs_release=true;
+   last_touch_us=esp_timer_get_time();
+@@ -234,19 +242,32 @@
+   if(!ok)telemetry.line("{\"type\":\"error\",\"message\":\"%s\"}",app->error());
+   return ok;
+ }
+-void startBench(unsigned count) {
++void startBench(unsigned count,bool trace_mode=false) {
+   if(count<1||count>kBenchMax){telemetry.line("{\"type\":\"error\",\"message\":\"bench count must be 1..128\"}");return;}
+   if(telemetry.free()<1600){telemetry.line("{\"type\":\"busy\",\"message\":\"wait for queued telemetry to drain\"}");return;}
+   const auto params=app->parameters();bench_previous_pause=app->paused();
+   if(!select(app->index(),app->preset(),app->seed(),app->model()))return;
+   app->setParameters(params.x,params.y);app->setPaused(false);
+   bench_requested=count;bench_count=0;bench_warmup=30;bench_dump=0;bench_previous_us=0;bench_hash_ready=false;
++  bench_trace=trace_mode;
++  trace_dropped_begin=dropped_steps;trace_clamped_begin=clamped_simulation_us;
++  trace_app_step_collect_begin=0;trace_dropped_collect_begin=0;
++  trace_clamped_collect_begin=0;trace_accumulator_collect_begin=0;
+   bench_request_id=request_id;
+   bench_external_commands=0;
+   bench=BenchState::Warmup;
+   cancelGestures();
+-  telemetry.line("{\"type\":\"bench_begin\",\"request_id\":%u,\"source\":\"%s\",\"scene\":\"%s\",\"preset\":%u,\"model\":\"%s\",\"palette\":%u,\"seed\":%u,\"x\":%.6f,\"y\":%.6f,\"horizon_override_row\":%d,\"hud\":%s,\"samples\":%u,\"warmup\":30,\"simulation\":\"one-fixed-step-per-present\",\"dt\":0.016666667,\"strip_rows\":%u,\"parallel\":%s,\"compute\":%s,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u,\"prepare_before_wait\":%s}",
+-    bench_request_id,VISIONS_SOURCE_SHA,app->scene()->info().id,app->preset(),app->modelName(),app->paletteIndex(),app->seed(),params.x,params.y,app->horizonRow(),app->hud()?"true":"false",count,pipeline.config().strip_rows,parallel?"true":"false",compute_enabled?"true":"false",stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps,pipeline.config().prepare_before_wait?"true":"false");
++  if(bench_trace) {
++    telemetry.line("{\"type\":\"trace_begin\",\"request_id\":%u,\"source\":\"%s\",\"scene\":\"%s\",\"preset\":%u,\"model\":\"%s\",\"palette\":%u,\"seed\":%u,\"x\":%.6f,\"y\":%.6f,\"horizon_override_row\":%d,\"hud\":%s,\"samples\":%u,\"warmup\":30,\"simulation\":\"interactive-accumulator\",\"dt\":0.016666667,\"strip_rows\":%u,\"parallel\":%s,\"compute\":%s,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u,\"prepare_before_wait\":%s,\"batch_updates\":%s,\"bench_steps\":%u,\"app_step_begin\":%u,\"dropped_steps_begin\":%u,\"clamped_simulation_us_begin\":%llu,\"accumulator_us_begin\":%llu}",
++      bench_request_id,VISIONS_SOURCE_SHA,app->scene()->info().id,app->preset(),app->modelName(),app->paletteIndex(),app->seed(),params.x,params.y,app->horizonRow(),app->hud()?"true":"false",count,pipeline.config().strip_rows,parallel?"true":"false",compute_enabled?"true":"false",stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps,pipeline.config().prepare_before_wait?"true":"false",batch_updates?"true":"false",bench_steps,app->frame(),trace_dropped_begin,static_cast<unsigned long long>(trace_clamped_begin),static_cast<unsigned long long>(accumulator_us));
++    // Header transmission is outside the initial ordinary elapsed context.
++    // Collection later excludes only its own UART pause duration.
++    if(!drainTelemetry()){bench=BenchState::Idle;app->setPaused(bench_previous_pause);fail("Trace header UART completion barrier failed");return;}
++    previous_loop_us=esp_timer_get_time();last_present_us=0;
++    return;
++  }
++  telemetry.line("{\"type\":\"bench_begin\",\"request_id\":%u,\"source\":\"%s\",\"scene\":\"%s\",\"preset\":%u,\"model\":\"%s\",\"palette\":%u,\"seed\":%u,\"x\":%.6f,\"y\":%.6f,\"horizon_override_row\":%d,\"hud\":%s,\"samples\":%u,\"warmup\":30,\"simulation\":\"%s\",\"dt\":0.016666667,\"strip_rows\":%u,\"parallel\":%s,\"compute\":%s,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u,\"prepare_before_wait\":%s,\"batch_updates\":%s,\"bench_steps\":%u,\"steps_per_present\":%u}",
++    bench_request_id,VISIONS_SOURCE_SHA,app->scene()->info().id,app->preset(),app->modelName(),app->paletteIndex(),app->seed(),params.x,params.y,app->horizonRow(),app->hud()?"true":"false",count,bench_steps==1?"one-fixed-step-per-present":"fixed-steps-per-present",pipeline.config().strip_rows,parallel?"true":"false",compute_enabled?"true":"false",stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps,pipeline.config().prepare_before_wait?"true":"false",batch_updates?"true":"false",bench_steps,bench_steps);
+ }
+ bool drainTelemetry() {
+   // Serial has no software TX buffer. Fitting service writes enter the FIFO;
+@@ -311,9 +332,9 @@
+   if(parsed.kind==CommandKind::Status){status();return;}
+   if(parsed.kind==CommandKind::Help){
+ #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+-    telemetry.line("{\"type\":\"help\",\"request_id\":%u,\"commands\":\"status | scene ID | preset 0..2 | palette 0..7 | params X Y | horizon auto|32..144 | pause 0/1 | hud 0/1 | reset | next | previous | cap 0..60 | pipeline 1/4/8/16 | prepare 0/1 | parallel 0/1 | compute 0/1 | model default/q15/float/maccormack/first-order | transport window/stream | damage 0/1 | bench 1..128 | kernels 3..101 | stop | upload 1 | reboot 1\"}",request_id);return;
++    telemetry.line("{\"type\":\"help\",\"request_id\":%u,\"commands\":\"status | scene ID | preset 0..2 | palette 0..7 | params X Y | horizon auto|32..144 | pause 0/1 | hud 0/1 | reset | next | previous | cap 0..60 | pipeline 1/4/8/16 | prepare 0/1 | parallel 0/1 | compute 0/1 | model default/q15/float/maccormack/first-order | transport window/stream | damage 0/1 | batch 0/1 | benchsteps 1..4 | bench 1..128 | trace 1..128 | kernels 3..101 | stop | upload 1 | reboot 1\"}",request_id);return;
+ #else
+-    telemetry.line("{\"type\":\"help\",\"request_id\":%u,\"commands\":\"status | scene ID | preset 0..2 | palette 0..7 | params X Y | horizon auto|32..144 | pause 0/1 | hud 0/1 | reset | next | previous | cap 0..60 | pipeline 1/4/8/16 | prepare 0/1 | parallel 0/1 | compute 0/1 | model default/q15/float/maccormack/first-order | transport window/stream | damage 0/1 | bench 1..128 | kernels 3..101 | stop\"}",request_id);return;
++    telemetry.line("{\"type\":\"help\",\"request_id\":%u,\"commands\":\"status | scene ID | preset 0..2 | palette 0..7 | params X Y | horizon auto|32..144 | pause 0/1 | hud 0/1 | reset | next | previous | cap 0..60 | pipeline 1/4/8/16 | prepare 0/1 | parallel 0/1 | compute 0/1 | model default/q15/float/maccormack/first-order | transport window/stream | damage 0/1 | batch 0/1 | benchsteps 1..4 | bench 1..128 | trace 1..128 | kernels 3..101 | stop\"}",request_id);return;
+ #endif
+   }
+   if(parsed.kind==CommandKind::Stop){
+@@ -340,6 +361,8 @@
+       invalidateDisplay();
+       break;
+     case CommandKind::Cap:cap_fps=value;break;
++    case CommandKind::Batch:batch_updates=value!=0;break;
++    case CommandKind::BenchSteps:bench_steps=value;break;
+     case CommandKind::Prepare: {
+       // The benchmark gate above rejects this command while a cohort is active.
+       // Configuration changes occur between fully drained frames.
+@@ -376,6 +399,7 @@
+       if(value&&(stream_transport||pipeline.config().strip_rows==1)){telemetry.line("{\"type\":\"error\",\"message\":\"damage requires window transport and strip rows 4, 8 or 16\"}");return;}
+       if(!configurePipeline(pipeline.config().strip_rows,value!=0))return;damage_enabled=value!=0;break;
+     case CommandKind::Bench:startBench(value);return;
++    case CommandKind::Trace:startBench(value,true);return;
+     case CommandKind::Kernels:runKernels(value);return;
+     case CommandKind::Hud:app->setHud(value!=0);break;
+     case CommandKind::Pause:app->setPaused(value!=0);break;
+@@ -428,11 +452,25 @@
+       s.service,s.compare,s.transfer_ownership,s.completion_observed,s.generated_pixels,s.transmitted_pixels,s.submissions,s.skipped_tiles,s.prepare))++bench_dump;
+   }
+   if(bench==BenchState::Dump&&bench_dump==bench_count)bench=BenchState::Finish;
+-  if(bench==BenchState::Finish&&telemetry.free()>3000) {
+-    telemetry.line("{\"type\":\"bench_end\",\"request_id\":%u,\"samples\":%u,\"state_hash\":\"%016llx\",\"frame_hash\":\"%016llx\",\"frame_hash_scope\":\"post-window-software-raster\",\"telemetry_drops\":%u,\"external_commands\":%u,\"cpu_sampler\":%s,\"cpu_begin\":[%u,%u,%u,%u],\"cpu_end\":[%u,%u,%u,%u]}",
+-      bench_request_id,bench_count,static_cast<unsigned long long>(app->scene()->stateHash()),static_cast<unsigned long long>(bench_frame_hash),telemetry.dropped(),bench_external_commands,cpu_sampler?"true":"false",
+-      bench_cpu_begin.total[0],bench_cpu_begin.busy[0],bench_cpu_begin.total[1],bench_cpu_begin.busy[1],
+-      bench_cpu_end.total[0],bench_cpu_end.busy[0],bench_cpu_end.total[1],bench_cpu_end.busy[1]);
++  if(bench==BenchState::Finish&&telemetry.free()>3400) {
++      bool queued=false;
++      if(bench_trace) {
++        queued=telemetry.tryLine("{\"type\":\"trace_end\",\"request_id\":%u,\"samples\":%u,\"state_hash\":\"%016llx\",\"frame_hash\":\"%016llx\",\"frame_hash_scope\":\"post-window-software-raster\",\"telemetry_drops\":%u,\"external_commands\":%u,\"cpu_sampler\":%s,\"cpu_begin\":[%u,%u,%u,%u],\"cpu_end\":[%u,%u,%u,%u],\"simulation\":\"interactive-accumulator\",\"batch_updates\":%s,\"bench_steps\":%u,\"app_step_collect_begin\":%u,\"app_step_end\":%u,\"dropped_steps_collect_begin\":%u,\"dropped_steps_end\":%u,\"clamped_simulation_us_collect_begin\":%llu,\"clamped_simulation_us_end\":%llu,\"accumulator_us_collect_begin\":%llu,\"accumulator_us_end\":%llu}",
++          bench_request_id,bench_count,static_cast<unsigned long long>(app->scene()->stateHash()),static_cast<unsigned long long>(bench_frame_hash),telemetry.dropped(),bench_external_commands,cpu_sampler?"true":"false",
++          bench_cpu_begin.total[0],bench_cpu_begin.busy[0],bench_cpu_begin.total[1],bench_cpu_begin.busy[1],
++          bench_cpu_end.total[0],bench_cpu_end.busy[0],bench_cpu_end.total[1],bench_cpu_end.busy[1],batch_updates?"true":"false",bench_steps,
++          trace_app_step_collect_begin,app->frame(),trace_dropped_collect_begin,dropped_steps,
++          static_cast<unsigned long long>(trace_clamped_collect_begin),static_cast<unsigned long long>(clamped_simulation_us),
++          static_cast<unsigned long long>(trace_accumulator_collect_begin),static_cast<unsigned long long>(accumulator_us));
++      } else {
++        queued=telemetry.tryLine("{\"type\":\"bench_end\",\"request_id\":%u,\"samples\":%u,\"state_hash\":\"%016llx\",\"frame_hash\":\"%016llx\",\"frame_hash_scope\":\"post-window-software-raster\",\"telemetry_drops\":%u,\"external_commands\":%u,\"cpu_sampler\":%s,\"cpu_begin\":[%u,%u,%u,%u],\"cpu_end\":[%u,%u,%u,%u],\"batch_updates\":%s,\"bench_steps\":%u,\"steps_per_present\":%u,\"app_step_end\":%u}",
++          bench_request_id,bench_count,static_cast<unsigned long long>(app->scene()->stateHash()),static_cast<unsigned long long>(bench_frame_hash),telemetry.dropped(),bench_external_commands,cpu_sampler?"true":"false",
++          bench_cpu_begin.total[0],bench_cpu_begin.busy[0],bench_cpu_begin.total[1],bench_cpu_begin.busy[1],
++          bench_cpu_end.total[0],bench_cpu_end.busy[0],bench_cpu_end.total[1],bench_cpu_end.busy[1],batch_updates?"true":"false",bench_steps,bench_steps,app->frame());
++      }
++    if(!queued)return;
++    // Bound the complete end+status burst before admitting it. Idle is restored
++    // before service can transmit bench_end, preserving legacy host readiness.
+     bench=BenchState::Idle;app->setPaused(bench_previous_pause);cancelGestures();accumulator_us=0;previous_loop_us=esp_timer_get_time();request_id=bench_request_id;status();
+   }
+ }
+@@ -473,7 +511,7 @@
+   status();
+ }
+ void loop() {
+-  telemetry.service();
++  if(!(bench_trace&&bench==BenchState::Collect))telemetry.service();
+ #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+   if(serial_ota_mode){
+     const auto result=serial_ota.poll();
+@@ -517,12 +555,19 @@
+   if(boot_stable!=boot_raw&&millis()-boot_changed_ms>=30){boot_stable=boot_raw;if(boot_stable&&bench==BenchState::Idle)app->action(Action::Hud);}
+   const uint64_t now=esp_timer_get_time();
+   const uint64_t elapsed=now-previous_loop_us;previous_loop_us=now;
+-  if(bench==BenchState::Idle){accumulator_us+=std::min<uint64_t>(elapsed,100000);if(elapsed>100000)clamped_simulation_us+=elapsed-100000;}
++  const bool ordinary_updates=bench==BenchState::Idle||bench_trace;
++  if(ordinary_updates){accumulator_us+=std::min<uint64_t>(elapsed,100000);if(elapsed>100000)clamped_simulation_us+=elapsed-100000;}
+   if(cap_fps&&now-last_present_us<1000000u/cap_fps){delay(1);return;}
+   const uint64_t sim_start=esp_timer_get_time();unsigned steps=0;
+-  if(bench!=BenchState::Idle){app->step();steps=1;}
++  if(!ordinary_updates){
++    steps=bench_steps;
++    if(batch_updates)app->stepBatch(steps);
++    else for(unsigned i=0;i<steps;++i)app->step();
++  }
+   else {
+-    while(accumulator_us>=16667&&steps<4){app->step();accumulator_us-=16667;++steps;}
++    while(accumulator_us>=16667&&steps<4){accumulator_us-=16667;++steps;}
++    if(batch_updates)app->stepBatch(steps);
++    else for(unsigned i=0;i<steps;++i)app->step();
+     if(accumulator_us>=16667){dropped_steps+=static_cast<uint32_t>(accumulator_us/16667);accumulator_us%=16667;}
+   }
+   const uint32_t sim_us=static_cast<uint32_t>(esp_timer_get_time()-sim_start);
+@@ -537,10 +582,24 @@
+ #endif
+   if(damage_enabled)presentation_damage.commit();
+   const uint64_t completed=esp_timer_get_time();
++  uint64_t excluded_uart_pause_us=0;
+   if(bench==BenchState::Warmup) {
+     if(--bench_warmup==0){
+-      if(!drainTelemetry()){bench=BenchState::Idle;fail("Benchmark UART completion barrier failed");return;}
+-      bench=BenchState::Collect;bench_previous_us=esp_timer_get_time();bench_cpu_begin=board::cpuTicks();
++      const uint64_t barrier_start=esp_timer_get_time();
++      if(!drainTelemetry()){bench=BenchState::Idle;app->setPaused(bench_previous_pause);fail("Benchmark UART completion barrier failed");return;}
++      const uint64_t barrier_end=esp_timer_get_time();
++      if(bench_trace) {
++        // Preserve the last warmup's work in normal elapsed time. Shifting
++        // anchors by only the UART pause avoids deleting that work or counting
++        // header transmission as simulated time. The remainder is untouched.
++        excluded_uart_pause_us=barrier_end-barrier_start;
++        previous_loop_us+=excluded_uart_pause_us;
++        trace_app_step_collect_begin=app->frame();
++        trace_dropped_collect_begin=dropped_steps;
++        trace_clamped_collect_begin=clamped_simulation_us;
++        trace_accumulator_collect_begin=accumulator_us;
++      }
++      bench=BenchState::Collect;bench_previous_us=barrier_end;bench_cpu_begin=board::cpuTicks();
+     }
+   } else if(bench==BenchState::Collect) {
+     auto& s=samples[bench_count++];
+@@ -552,6 +611,6 @@
+       last_stats.generated_pixels,last_stats.transmitted_pixels,last_stats.submissions,last_stats.skipped_tiles,static_cast<uint32_t>(last_stats.prepare_us)};
+     bench_previous_us=completed;if(bench_count==bench_requested){bench_cpu_end=board::cpuTicks();bench=BenchState::Dump;}
+   }
+-  last_present_us=now;
++  last_present_us=now+excluded_uart_pause_us;
+   delay(1); // Give idle/watchdog and input tasks explicit scheduling opportunities.
+ }
+--- a/src/population/stormglass_lmn/named_scene.h
++++ b/src/population/stormglass_lmn/named_scene.h
+@@ -10,6 +10,7 @@
+   const SceneInfo& info() const override { return info_; }
+   bool init(Arena& arena, uint32_t seed, unsigned preset) override { return inner_->init(arena, seed, preset); }
+   void update(const FrameContext& frame) override { inner_->update(frame); }
++  void updateBatch(const FrameContext* frames,unsigned count) override { inner_->updateBatch(frames,count); }
+   void setHorizonRow(int16_t row, const Parameters& p) override { inner_->setHorizonRow(row, p); }
+   void renderSpan(int x, int y, int count, uint16_t* dst, const RenderContext& context) const override {
+     inner_->renderSpan(x, y, count, dst, context);
+--- a/src/population/stormglass_lmn/v2l.inc
++++ b/src/population/stormglass_lmn/v2l.inc
+@@ -10,6 +10,9 @@
+ #include <new>
+ 
+ namespace visions { namespace population {
++#if defined(VISIONS_BATCH_INSTRUMENT)
++extern uint64_t gBatchProjectionCallsL;
++#endif
+ namespace {
+ 
+ constexpr unsigned kMapSide = 128u;
+@@ -118,6 +121,28 @@
+     updateYaw();
+     frame_ = f.frame;
+     if (frame_ == 0u) frame_ = 1u;
++    resetStats();
++    buildSky();
++    project(f.compute);
++  }
++
++  void updateBatch(const FrameContext* frames,unsigned count) override {
++    if(!count)return;
++    for(unsigned i=0;i<count;++i) {
++      const auto& f=frames[i];
++      horizon_override_ = f.horizon_row;
++      horizon_ = effectiveHorizon(f.horizon_row);
++      const unsigned speed = unsigned(unit(f.params.x) * 255.0f + 0.5f);
++      camera_y_q8_ = (camera_y_q8_ + 30u + speed * 76u / 255u) & kWorldMaskQ8;
++      camera_x_q8_ = uint32_t(centerlineQ8(camera_y_q8_)) & kWorldMaskQ8;
++      eye_ = 40 + int(unit(f.params.y) * 42.0f + 0.5f);
++      updateYaw();
++      frame_ = f.frame;
++      if (frame_ == 0u) frame_ = 1u;
++  
++    
++    }
++    const auto& f=frames[count-1];
+     resetStats();
+     buildSky();
+     project(f.compute);
+@@ -372,6 +397,9 @@
+   }
+ 
+   void project(ComputeExecutor* compute) {
++#if defined(VISIONS_BATCH_INSTRUMENT)
++    ++gBatchProjectionCallsL;
++#endif
+     std::fill(image_, image_ + kImageBytes, uint8_t(0));
+     if (!compute) {
+       projectColumns(0, unsigned(kWidth));
+--- a/src/population/stormglass_lmn/v2m.inc
++++ b/src/population/stormglass_lmn/v2m.inc
+@@ -9,6 +9,9 @@
+ #include <cstring>
+ 
+ namespace visions { namespace population {
++#if defined(VISIONS_BATCH_INSTRUMENT)
++extern uint64_t gBatchProjectionCallsM;
++#endif
+ namespace {
+ 
+ constexpr unsigned kMapSide = 128u;
+@@ -120,6 +123,27 @@
+     cameraXQ8_ = centerlineQ8(int(cameraYQ8_)) & int(kWorldMaskQ8);
+     angle_ = computeYaw(cameraYQ8_);
+     ++frame_;
++    project(f.params.y);
++  }
++
++  void updateBatch(const FrameContext* frames,unsigned count) override {
++    if(!count)return;
++    for(unsigned i=0;i<count;++i) {
++      const auto& f=frames[i];
++  #if !defined(ARDUINO)
++      counts_ = {};
++  #endif
++      horizonOverride_ = f.horizon_row;
++      const unsigned pace = unsigned(unit(f.params.x) * 255.0f + 0.5f);
++      const int stepQ8 = 84 + int(pace * 74u / 255u);
++      cameraYQ8_ = (cameraYQ8_ + uint32_t(stepQ8)) & kWorldMaskQ8;
++      cameraXQ8_ = centerlineQ8(int(cameraYQ8_)) & int(kWorldMaskQ8);
++      angle_ = computeYaw(cameraYQ8_);
++      ++frame_;
++  
++    
++    }
++    const auto& f=frames[count-1];
+     project(f.params.y);
+   }
+ 
+@@ -315,6 +339,9 @@
+   }
+ 
+   void project(float altitude) {
++#if defined(VISIONS_BATCH_INSTRUMENT)
++    ++gBatchProjectionCallsM;
++#endif
+     std::fill(image_, image_ + kImageBytes, uint8_t(0));
+     horizon_ = horizonForFrame();
+     cameraEye_ = eyeForParameter(altitude);
+--- a/src/population/stormglass_lmn/v2n.inc
++++ b/src/population/stormglass_lmn/v2n.inc
+@@ -6,6 +6,9 @@
+ #include <new>
+ 
+ namespace visions { namespace population {
++#if defined(VISIONS_BATCH_INSTRUMENT)
++extern uint64_t gBatchProjectionCallsN;
++#endif
+ namespace {
+ 
+ constexpr unsigned kSide = 128u;
+@@ -294,6 +297,9 @@
+   }
+ 
+   void project(float altitude, int16_t horizon_row, ComputeExecutor* compute) {
++#if defined(VISIONS_BATCH_INSTRUMENT)
++    ++gBatchProjectionCallsN;
++#endif
+     std::fill(image_, image_ + kImageBytes, uint8_t(0));
+     horizon_ = horizonForFrame(horizon_row);
+     const int eye = cameraEye(altitude);
+@@ -346,6 +352,27 @@
+                       mainChannelQ8(uint32_t(camera_y_q8_ - 256));
+     angle_ = uint32_t(16384 - slope * 3);
+     ++frame_;
++    project(frame.params.y, frame.horizon_row, frame.compute);
++  }
++
++  void updateBatch(const FrameContext* frames,unsigned count) override {
++    if(!count)return;
++    for(unsigned i=0;i<count;++i) {
++      const auto& frame=frames[i];
++      horizon_override_ = frame.horizon_row;
++      const float pace = unit(frame.params.x);
++      const int speed = 96 + int(pace * 144.0f + 0.5f);
++      camera_y_q8_ = (camera_y_q8_ + speed) & int(kMapMaskQ8);
++      const int center = mainChannelQ8(uint32_t(camera_y_q8_));
++      camera_x_q8_ = center & int(kMapMaskQ8);
++      const int slope = mainChannelQ8(uint32_t(camera_y_q8_ + 256)) -
++                        mainChannelQ8(uint32_t(camera_y_q8_ - 256));
++      angle_ = uint32_t(16384 - slope * 3);
++      ++frame_;
++  
++    
++    }
++    const auto& frame=frames[count-1];
+     project(frame.params.y, frame.horizon_row, frame.compute);
+   }
+ 

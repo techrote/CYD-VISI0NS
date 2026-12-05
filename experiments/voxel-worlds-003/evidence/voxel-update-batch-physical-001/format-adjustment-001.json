@@ -1,0 +1,24 @@
+{
+  "scope": "Post-applied frozen-candidate formatting adjustment only; original patch/receipts unchanged",
+  "rule": "Remove spaces/tabs only from otherwise blank lines, preserving line endings and every nonblank byte",
+  "files": [
+    {
+      "path": "src/population/stormglass_lmn/v2l.inc",
+      "before_sha256": "d86afefa5abc1ba7464da3b98f4dd6eb5de464155c8efc2cbeb57e8872ce512c",
+      "after_sha256": "271b2b51b409f9c93d32c16b6074e75d5337ac9627a95569a40cc4ebeba2c84f",
+      "blank_lines_cleaned": 2
+    },
+    {
+      "path": "src/population/stormglass_lmn/v2m.inc",
+      "before_sha256": "be0951ee184b1fac2ed88bea327221a124e41dd629f5816593333ce49e1fc0bf",
+      "after_sha256": "4a858fa024e537338273f467e1a479043bd06be4d8ce4983e0bee8b3fb2910f8",
+      "blank_lines_cleaned": 2
+    },
+    {
+      "path": "src/population/stormglass_lmn/v2n.inc",
+      "before_sha256": "84166ab8fbd3bf5ad09543ab9ffa419b225ebbec52bb820a62d29eac67db7deb",
+      "after_sha256": "c23d1a937861f851ed4f142d76e76ecdeea6157e8af459d1fc3c3bc0cf86396f",
+      "blank_lines_cleaned": 2
+    }
+  ]
+}

@@ -6,6 +6,10 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 option(VISIONS_SANITIZERS "Enable native ASan/UBSan" OFF)
 option(VISIONS_BUILD_TESTS "Build qualification tests" ON)
 option(VISIONS_STORMGLASS_LMN_EXPERIMENT "Register isolated Stormglass v2l/m/n kernel experiments" OFF)
+option(VISIONS_NATIVE_SOURCE_FINGERPRINT "Embed full firmware source-tree identity in native builds" OFF)
+if(VISIONS_NATIVE_SOURCE_FINGERPRINT)
+  find_package(Python3 3.10 COMPONENTS Interpreter REQUIRED)
+endif()
 find_package(Threads REQUIRED)
 file(GLOB_RECURSE VISIONS_CORE CONFIGURE_DEPENDS
   src/app/*.cpp src/kernels/*.cpp src/kernel_scenes/*.cpp src/population/*.cpp src/display/*.cpp)
@@ -24,6 +28,8 @@ if(VISIONS_SANITIZERS AND NOT MSVC)
 endif()
 add_custom_target(source_identity
   COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_SOURCE_DIR} -DOUTPUT_DIR=${CMAKE_BINARY_DIR}/generated
+    -DVISIONS_NATIVE_SOURCE_FINGERPRINT=${VISIONS_NATIVE_SOURCE_FINGERPRINT}
+    -DVISIONS_NATIVE_PYTHON_EXECUTABLE=${Python3_EXECUTABLE}
     -P ${CMAKE_SOURCE_DIR}/cmake/SourceIdentity.cmake
   BYPRODUCTS ${CMAKE_BINARY_DIR}/generated/visions_generated_build.h VERBATIM)
 add_dependencies(visions_core source_identity)

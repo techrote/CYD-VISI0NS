@@ -326,6 +326,27 @@ time, service gaps and frame tails. Faster work changes future wall-time
 catch-up counts, even when final state is exact for the same supplied contexts.
 Feedback scenes need a separate proof before omitting any update/projection.
 
+The subsequent [batch002 candidate](../../experiments/voxel-worlds-003/prototype-voxel-update-batch-002/README.md)
+has now been applied to shared source, with physical qualification still
+pending. It adds default-off `batch 0/1`, default-one `benchsteps 1…4` and a
+bounded `trace` recorder using the existing sample array. Fixed-work off/on
+pairs supply identical contexts; ordinary traces use the actual accumulator,
+cap, clamp and drop paths. The collection boundary removes only UART barrier
+time from clock anchors, preserving the last warmup frame's work and remainder.
+The finish record/status burst restores Idle before the host can observe the
+end line. Its maximum 3,289 bytes fits the 3,401-byte admission with 112 bytes
+reserved, using the existing ring and formatter.
+
+The [permanent regression project](../../tests/batch_trace/README.md) compiles
+actual shared source against narrow hardware doubles. It passes 3,072 API
+image/state comparisons, 192 fixed-work cases, 16 traces over 856 ordinary
+loops, and the unchanged legacy six-group protocol model. Separate review
+adds all-39-scene fallback checks, nonzero-cost clock tests and immediate
+host-command closure tests. These are software qualification, not physical
+speedup. The [new physical rig](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/README.md)
+keeps fixed-work and ordinary-playback cohorts distinct and requires final
+native references at the actual supplied/recorded simulation frame.
+
 ## Older exact recipes worth preserving
 
 Rift's [`buildFrameCenterline()`](../../src/population/rift_voxel.cpp) computes

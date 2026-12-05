@@ -21,11 +21,14 @@ flight pace and `params.y` is eye height; `horizon auto` or rows 32–144 remain
 available. The v2m specimen is serial; the l/n specimens accept the existing
 compute executor. Without an executor, every schedule falls back to serial.
 
-The `.inc` and specimen headers preserve the isolated source, with one explicit
-metadata correction: serial v2n now reports no parallel-update support, matching
-its dispatch behavior. Interleaved/grouped-four retain support. Rendering and
-state evolution are unchanged. [lineage.json](lineage.json) records original and
-integrated byte hashes and the deviation. They live under `src/` because the OTA tree fingerprint includes
+The specimen headers and original isolated implementations are preserved.
+The three `.inc` integrations add exact `updateBatch` overrides: every supplied
+camera/state context is retained and the final projection is built once.
+Test-only projection counters compile only with `VISIONS_BATCH_INSTRUMENT`.
+Serial v2n also reports no parallel-update support, matching its dispatch;
+interleaved/grouped-four retain support. Final rendering/state output is
+unchanged for the same supplied contexts. [lineage.json](lineage.json) records
+original and integrated byte hashes and each deviation. They live under `src/` because the OTA tree fingerprint includes
 that tree and would otherwise omit code imported from experiment directories.
 The originals and their evidence are preserved independently. Update the
 snapshots and lineage together when a specimen changes.

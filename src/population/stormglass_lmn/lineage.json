@@ -1,11 +1,15 @@
 {
-  "scope": "Prototype source snapshots; explicit metadata-only integration deviations recorded per file.",
+  "scope": "Prototype snapshots with explicit integration deviations; original implementations and receipts preserved.",
   "files": [
     {
       "origin": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2l/src/stormglass_v2l.cpp",
       "snapshot": "src/population/stormglass_lmn/v2l.inc",
-      "sha256": "73cc0a4b2d006155501a2a4dc49896a42f997cda281b31b5a20c3f6164b1b2e6",
-      "byte_identical": true
+      "sha256": "271b2b51b409f9c93d32c16b6074e75d5337ac9627a95569a40cc4ebeba2c84f",
+      "byte_identical": false,
+      "origin_sha256": "73cc0a4b2d006155501a2a4dc49896a42f997cda281b31b5a20c3f6164b1b2e6",
+      "deviations": [
+        "Exact updateBatch retains every supplied camera/state context and projects once at the final context; optional test-only projection counters are gated by VISIONS_BATCH_INSTRUMENT. Six blank trailing-indent lines across l/m/n were normalized after applying the frozen patch."
+      ]
     },
     {
       "origin": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2l/include/stormglass_v2l.h",
@@ -16,8 +20,12 @@
     {
       "origin": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2m/src/stormglass_v2m.cpp",
       "snapshot": "src/population/stormglass_lmn/v2m.inc",
-      "sha256": "65aec2b89e1419bdc95fe40b74718ecb684c6e2648039b14ae39b105ee9c1779",
-      "byte_identical": true
+      "sha256": "4a858fa024e537338273f467e1a479043bd06be4d8ce4983e0bee8b3fb2910f8",
+      "byte_identical": false,
+      "origin_sha256": "65aec2b89e1419bdc95fe40b74718ecb684c6e2648039b14ae39b105ee9c1779",
+      "deviations": [
+        "Exact updateBatch retains every supplied camera/state context and projects once at the final context; optional test-only projection counters are gated by VISIONS_BATCH_INSTRUMENT. Six blank trailing-indent lines across l/m/n were normalized after applying the frozen patch."
+      ]
     },
     {
       "origin": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2m/src/stormglass_v2m.h",
@@ -28,11 +36,12 @@
     {
       "origin": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/src/stormglass_v2n.cpp",
       "snapshot": "src/population/stormglass_lmn/v2n.inc",
-      "sha256": "4dcba9dc3e854570f60c77dd1f21bff91fdd9e374e08c410e5390b359e32f3de",
+      "sha256": "c23d1a937861f851ed4f142d76e76ecdeea6157e8af459d1fc3c3bc0cf86396f",
       "byte_identical": false,
       "origin_sha256": "bfe8cd7e1148c0032de508b163cb0a35d0c48f58bc1b2db1a1a6d60629305ed5",
       "deviations": [
-        "supportsParallelUpdate reports false for SerialOrder; rendering, state evolution and schedule dispatch unchanged."
+        "supportsParallelUpdate reports false for SerialOrder; rendering, state evolution and schedule dispatch unchanged.",
+        "Exact updateBatch retains every supplied camera/state context and projects once at the final context; optional test-only projection counters are gated by VISIONS_BATCH_INSTRUMENT. Six blank trailing-indent lines across l/m/n were normalized after applying the frozen patch."
       ]
     }
   ]
