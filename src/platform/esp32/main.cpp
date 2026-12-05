@@ -502,9 +502,26 @@ void setup() {
   if(!app){fail("Application allocation failed");return;}
   display::Config cfg;cfg.strip_rows=VISIONS_DEFAULT_STRIP_ROWS;
   if(!pipeline.configure(cfg,strips[0],strips[1],kWidth*kMaxRows)){fail("Pipeline initialization failed");return;}
+#if defined(VISIONS_AMBER003_BOOT_SELF_TEST)
+#if !defined(VISIONS_AMBER003_EXPERIMENT)
+#error "Amber003 boot smoke requires the experimental aliases"
+#endif
+  const int initial=findScene("amber003-worker");
+#else
   const int initial=findScene("gate");
+#endif
   if(!select(initial>=0?static_cast<size_t>(initial):0,0)){fail("Initial scene failed");return;}
-  app->setHud(true);ready=true;previous_loop_us=esp_timer_get_time();
+#if defined(VISIONS_AMBER003_BOOT_SELF_TEST)
+  if(initial<0||!app->scene()->supportsParallelUpdate()||!parallel_rows.begin()){
+    fail("Amber003 compute smoke initialization failed");return;
+  }
+  compute_enabled=true;app->setComputeExecutor(&parallel_rows);app->setHud(false);
+  app->step(); // Synchronous compute path finishes before ready/first LCD frame.
+  if(!app->healthy()||app->frame()!=1){fail("Amber003 compute smoke update failed");return;}
+#else
+  app->setHud(true);
+#endif
+  ready=true;previous_loop_us=esp_timer_get_time();
 #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
   telemetry.line("{\"type\":\"build_marker\",\"value\":\"%s\"}",kFirmwareBuildMarker);
 #endif

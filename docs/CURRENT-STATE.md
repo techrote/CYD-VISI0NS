@@ -5,6 +5,14 @@ handovers and evidence directories describe their own source/image
 checkpoints. A repository merge or a new host build does not change the
 firmware on a physical board.
 
+The next Amber003 comparison is integrated in shared source behind its own
+default-off flag and `cyd-serial-ota-amber003` environment. Its full shared
+native qualification passes16/16; independent overlay and rig reviews pass.
+The actual source telemetry bound is1,470 bytes/status and3,290 bytes/finish
+against1,535/3,401 limits. This source is being frozen for a complete target
+build; it is **not yet installed**. The board identity below remains current.
+See the [Amber rig and admission plan](../experiments/voxel-worlds-003/evidence/amber003-physical-001/README.md).
+
 ## Completed update-batching timing qualification — 2026-12-05
 
 The mission CYD now runs clean source

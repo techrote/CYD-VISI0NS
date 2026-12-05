@@ -37,7 +37,17 @@ liveness only. Focused final native12/12 PASS in native-tests-004.log; preserve
 the overbroad003 run and legacy window-marker refusal, explained in
 NATIVE-VALIDATION-003.md.
 Batch compiled default remains off; benchsteps defaults1. Owner visual/endurance
-qualification remains separate. The completed PHYSICAL-RESULTS-001.md and both plots are retained in that evidence folder. Next: publish this milestone, then integrate the separately reviewed Amber003 cache/math/worker aliases for matched same-image target testing. The async double-index target backend remains isolated and unqualified.
+qualification remains separate. The completed PHYSICAL-RESULTS-001.md and both
+plots were published in bb529746. The reviewed a869 Amber003 overlay is now
+applied to shared source, with full native16/16 PASS and capacity3290/3401.
+The next action is freeze/commit source, build `cyd-serial-ota-amber003`, package
+fresh, retained-session install, then run the fixed24/trace24 comparison in
+`evidence/amber003-physical-001`. **No Amber image is installed yet.** Existing
+6802 remains VALID. New `install.py` requires explicit --physical --commit,
+checks the actual running baseline before selection and preserves first-frame
+PASS/VALID. Its four-row postinstall preflight checks actual worker capability.
+Async double-index002 remains isolated pending independent review and target
+admission; it contributes no performance claim to these images.
 
 The following paragraphs preserve the previous completed DMA baseline.
 The previous image was the DMA live-control comparison: clean source

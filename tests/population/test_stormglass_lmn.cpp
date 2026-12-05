@@ -133,7 +133,11 @@ void exactKernels(display::NativeRows& worker) {
 }
 int main() {
 #if defined(VISIONS_STORMGLASS_LMN_EXPERIMENT)
+#if defined(VISIONS_AMBER003_EXPERIMENT)
+  require(sceneCount() == 42u, "LMN baseline plus three gated Amber aliases");
+#else
   require(sceneCount() == 39u, "experimental roster is baseline32 plus seven IDs");
+#endif
   registryLifecycle();
   display::NativeRows worker;
   require(worker.begin() && worker.ready(), "native two-range executor ready");

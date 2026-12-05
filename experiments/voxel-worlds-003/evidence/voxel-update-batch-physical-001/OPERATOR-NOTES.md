@@ -1,5 +1,9 @@
 # Update batching: physical experiment boundary
 
+This is the preserved **pre-install plan checkpoint**. The later
+[completed report](PHYSICAL-RESULTS-001.md) records actual image-bound results;
+the pending-work wording below is historical and is not current board state.
+
 This is the operator's run contract, not a physical result. The mission CYD's
 baseline preflight in this directory identifies the previously qualified
 `49c8377` DMA image. It does not contain update batching or the new recorder.

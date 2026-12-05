@@ -1,0 +1,17 @@
+{
+  "scope": "Initial tool derivation, no UART or physical measurement",
+  "base": "experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001",
+  "base_commit": "bb529746c993360b18d0c8721614df86a8acaa01",
+  "base_tool_sha256": {
+    "batch_rig.py": "7ca182e9680928fd7a64829fc56e6a0f32961a90dcd8f9490cbcdb08868bb578",
+    "capture.py": "5f45674e5ff43b02ce983faeac2373fb4d931c5cbefc1de4a2d7f482c8bd6858",
+    "analyze.py": "a67400fae0c1e135b9c701695f2cd2c77bc63181df354a63423fdc49bc42046b",
+    "generate_oracles.py": "933ab063afbe36452a8081fa7e410a456f4ab7037dc1c3ded5ba14779d4b0eee"
+  },
+  "changes": [
+    "Same-image reference/candidate scene ABBA with batching held on",
+    "Four Amber aliases, fixed N1/4; truthful worker capability admission",
+    "Reference/candidate grouping and exact fixed-native cross-alias equality",
+    "Cleanup selects Amber worker, palette1; all prior source/raw/VALID/timing guards retained"
+  ]
+}

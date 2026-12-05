@@ -14,6 +14,9 @@
 #if defined(VISIONS_STORMGLASS_LMN_EXPERIMENT)
 #include "stormglass_lmn.h"
 #endif
+#if defined(VISIONS_AMBER003_EXPERIMENT)
+#include "amber003/amber003.h"
+#endif
 
 namespace visions { namespace population {
 const SceneInfo kInfo[SceneCount] = {
@@ -53,6 +56,26 @@ const SceneInfo kInfo[SceneCount] = {
   ,{"stormglass-v2l-reference", "LANTERN REFERENCE", "Stratified canyon voxel flight", "Lantern Gorge with direct division and full depth traversal", "FLIGHT PACE", "EYE HEIGHT", {"BLUE HOUR", "SEEP LANTERNS", "EMBER STRATA"}, 101376, 0x4c414e54u}
   ,{"stormglass-v2l-visibility", "LANTERN VISIBILITY", "Stratified canyon voxel flight", "Lantern Gorge with early visibility and reciprocal division only", "FLIGHT PACE", "EYE HEIGHT", {"BLUE HOUR", "SEEP LANTERNS", "EMBER STRATA"}, 101376, 0x4c414e54u}
 #endif
+#if defined(VISIONS_AMBER003_EXPERIMENT)
+  ,{"amber003-cache", "AMBER SHEAR CACHE", "Voxel canyon",
+  "Low flight through fractured ochre shelves and glowing shear seams",
+  "Route pace", "Camera eye height",
+  {"Saffron Divide", "Copper Haze", "Obsidian Glass"},
+  101376u, 0x414d4252u
+}
+  ,{"amber003-math", "AMBER SHEAR MATH", "Voxel canyon",
+  "Low flight through fractured ochre shelves and glowing shear seams",
+  "Route pace", "Camera eye height",
+  {"Saffron Divide", "Copper Haze", "Obsidian Glass"},
+  101376u, 0x414d4252u
+}
+  ,{"amber003-worker", "AMBER SHEAR WORKER", "Voxel canyon",
+  "Low flight through fractured ochre shelves and glowing shear seams",
+  "Route pace", "Camera eye height",
+  {"Saffron Divide", "Copper Haze", "Obsidian Glass"},
+  101376u, 0x414d4252u
+}
+#endif
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -85,6 +108,11 @@ Scene* createPopulationScene(size_t index) {
     case StormglassV2NGrouped4Index: return makeStormglassV2nGrouped4();
     case StormglassV2LReferenceIndex: return makeStormglassV2lReferenceProduction();
     case StormglassV2LVisibilityIndex: return makeStormglassV2lVisibilityProduction();
+#endif
+#if defined(VISIONS_AMBER003_EXPERIMENT)
+    case Amber003CacheIndex: return makeAmber003Cache();
+    case Amber003MathIndex: return makeAmber003Math();
+    case Amber003WorkerIndex: return makeAmber003Worker();
 #endif
     default: return nullptr;
   }

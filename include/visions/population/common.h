@@ -75,6 +75,9 @@ enum SceneIndex : size_t { GateIndex, AshfireIndex, KaleidoIndex, GlyphfallIndex
   StormglassV2NInterleavedIndex, StormglassV2NGrouped4Index,
   StormglassV2LReferenceIndex, StormglassV2LVisibilityIndex,
 #endif
+#if defined(VISIONS_AMBER003_EXPERIMENT)
+  Amber003CacheIndex, Amber003MathIndex, Amber003WorkerIndex,
+#endif
   SceneCount };
 extern const SceneInfo kInfo[SceneCount];
 Scene* makeGate(); Scene* makeAshfire(); Scene* makeKaleido(); Scene* makeGlyphfall();

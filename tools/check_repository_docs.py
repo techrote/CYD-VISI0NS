@@ -13,6 +13,7 @@ FILES+=list((ROOT/'docs/voxel-techniques').glob('*.md'))
 FILES+=list((ROOT/'experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001').rglob('*.md'))
 FILES+=list((ROOT/'experiments/voxel-worlds-003/evidence/dma-prepare-physical-001').rglob('*.md'))
 FILES+=list((ROOT/'experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001').rglob('*.md'))
+FILES+=list((ROOT/'experiments/voxel-worlds-003/evidence/amber003-physical-001').rglob('*.md'))
 errors=[];checked=0
 for file in FILES:
  text=file.read_text(encoding='utf-8')
