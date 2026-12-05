@@ -1,5 +1,5 @@
 {
-  "scope": "Exact copies of final isolated prototype inputs; wrappers add explicit registry and schedule aliases.",
+  "scope": "Prototype source snapshots; explicit metadata-only integration deviations recorded per file.",
   "files": [
     {
       "origin": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2l/src/stormglass_v2l.cpp",
@@ -28,8 +28,12 @@
     {
       "origin": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/src/stormglass_v2n.cpp",
       "snapshot": "src/population/stormglass_lmn/v2n.inc",
-      "sha256": "bfe8cd7e1148c0032de508b163cb0a35d0c48f58bc1b2db1a1a6d60629305ed5",
-      "byte_identical": true
+      "sha256": "4dcba9dc3e854570f60c77dd1f21bff91fdd9e374e08c410e5390b359e32f3de",
+      "byte_identical": false,
+      "origin_sha256": "bfe8cd7e1148c0032de508b163cb0a35d0c48f58bc1b2db1a1a6d60629305ed5",
+      "deviations": [
+        "supportsParallelUpdate reports false for SerialOrder; rendering, state evolution and schedule dispatch unchanged."
+      ]
     }
   ]
 }

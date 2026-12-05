@@ -8,7 +8,7 @@ namespace visions {
 // UART framing is deliberately separate so the same parser is host-qualified.
 enum class CommandKind : uint8_t {
   Status, Stop, Scene, Preset, Palette, Parameters, Cap, Pipeline, Parallel,
-  Bench, Kernels, Hud, Pause, Reset, Next, Previous, Help, Damage, Transport, Compute, Model, Horizon
+  Bench, Kernels, Hud, Pause, Reset, Next, Previous, Help, Damage, Transport, Compute, Model, Horizon, Prepare
 };
 struct Command {
   CommandKind kind = CommandKind::Status;

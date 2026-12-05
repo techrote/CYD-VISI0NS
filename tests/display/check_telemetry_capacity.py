@@ -24,7 +24,7 @@ def formats(source):
 def main():
     source, telemetry = MAIN.read_text(), TELEMETRY.read_text()
     registries = [ROOT / "src/population/population.cpp", ROOT / "src/kernel_scenes/registry.cpp"]
-    scene_ids = [name for path in registries for name in re.findall(r'^\s*\{"([a-z][a-z0-9-]*)",', path.read_text(), re.M)]
+    scene_ids = [name for path in registries for name in re.findall(r'^\s*,?\{"([a-z][a-z0-9-]*)",', path.read_text(), re.M)]
     assert scene_ids
     fatal_formats = re.findall(r'\bfail\(\s*((?:' + LITERAL + r'\s*)+)\)', source)
     assert len(fatal_formats) == len(re.findall(r'\bfail\(', source)) - 1, "A dynamic fatal reason needs an explicit bound"
@@ -34,7 +34,7 @@ def main():
     strings = {
         "source": "a" * 40, "source_commit": "a" * 40,
         "source_tree_sha256": "b" * 64, "source_dirty": "false",
-        "build_identity": "VISIONS_BUILD:" + "a" * 40 + ":clean",
+        "build_identity": "VISIONS_BUILD:" + "a" * 40 + ":clean:" + "b" * 64,
         # Maximum classic model name in pinned Arduino Esp.cpp; S2/S3 are not
         # part of this board contract. Unknown future strings fail the check.
         "chip": "ESP32-PICO-V3-02", "mac": "ff:ff:ff:ff:ff:ff",
@@ -44,7 +44,7 @@ def main():
         # horizon_override_row is -1 or in the validated row range 32..144.
         "horizon_override_row": "144", "image_state": "-2147483648",
         "state_result": "-2147483648", "qualification_reject": "false",
-        **{key: "false" for key in ("paused", "hud", "parallel", "compute", "damage", "touch_ready", "cpu_sampler", "compute_supported")},
+        **{key: "false" for key in ("paused", "hud", "parallel", "compute", "damage", "prepare_before_wait", "touch_ready", "cpu_sampler", "compute_supported")},
     }
     status_source = source[source.index("void status()"):source.index("void pollTouch()")]
     selected = list(formats(status_source))

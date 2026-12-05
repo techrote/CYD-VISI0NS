@@ -310,7 +310,7 @@ class StormglassV2n final : public Scene {
       schedule_(schedule <= GroupedFourOrder ? schedule : SerialOrder) {}
 
   const SceneInfo& info() const override { return kV2nInfo; }
-  bool supportsParallelUpdate() const override { return true; }
+  bool supportsParallelUpdate() const override { return schedule_ != SerialOrder; }
 
   bool init(Arena& arena, uint32_t seed, unsigned preset) override {
     height_ = arena.array<uint8_t>(kHeightBytes);
