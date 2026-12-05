@@ -1,0 +1,27 @@
+         U operator delete(void*, unsigned int)
+0000040c 0000086b t visions::population::(anonymous namespace)::LumenMarsh::updateBatch(visions::FrameContext const*, unsigned int)
+00000c78 0000072b t visions::population::(anonymous namespace)::LumenMarsh::setHorizonRow(short, visions::Parameters const&)
+000013a4 00000d6c t visions::population::(anonymous namespace)::LumenMarsh::init(visions::Arena&, unsigned int, unsigned int)
+00002610 0000081f t visions::population::(anonymous namespace)::LumenMarsh::update(visions::FrameContext const&)
+000003fc 0000000e t visions::population::(anonymous namespace)::LumenMarsh::~LumenMarsh()
+000003f4 00000005 t visions::population::(anonymous namespace)::LumenMarsh::~LumenMarsh()
+000003f4 00000005 t visions::population::(anonymous namespace)::LumenMarsh::~LumenMarsh()
+000002a0 000000da r visions::population::(anonymous namespace)::kReciprocal
+00000274 0000002c r visions::population::(anonymous namespace)::kInfo
+00002e90 00000079 T visions::population::lumenMarshView(visions::Scene const*, visions::population::LumenView&)
+00002e30 0000005d T visions::population::makeLumenMarsh(bool, visions::population::LumenWork*)
+00002f0c 000000f4 T visions::population::lumenMarshPalette(unsigned int)
+         U visions::population::kSine
+00000010 00000038 t visions::population::(anonymous namespace)::LumenMarsh::renderSpan(int, int, int, unsigned short*, visions::RenderContext const&) const
+00000008 00000007 t visions::population::(anonymous namespace)::LumenMarsh::supportsParallelUpdate() const
+00000000 00000008 t visions::population::(anonymous namespace)::LumenMarsh::info() const
+00000048 000003ab t visions::population::(anonymous namespace)::LumenMarsh::stateHash() const
+00000000 00000007 W visions::Scene::contentBounds(visions::ContentBounds&) const
+         U operator new(unsigned int, std::nothrow_t const&)
+         U std::nothrow
+00000000 00000034 r vtable for visions::population::(anonymous namespace)::LumenMarsh
+00002110 000004ff t visions::population::(anonymous namespace)::LumenMarsh::project(visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)
+00000154 00000120 r visions::population::lumenMarshPalette(unsigned int)::low
+00000034 00000120 r visions::population::lumenMarshPalette(unsigned int)::high
+         U memset
+         U strcmp

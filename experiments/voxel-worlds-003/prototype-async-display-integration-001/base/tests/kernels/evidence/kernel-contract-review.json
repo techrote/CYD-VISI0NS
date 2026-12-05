@@ -1,0 +1,34 @@
+{
+  "scope": "INDEPENDENT_SOURCE_AND_SYNTHETIC_TRANSCRIPT_REVIEW",
+  "physical": "NOT-RUN",
+  "pass": true,
+  "exact_workload_tuples": 23,
+  "exact_gate_limits": 14,
+  "equivalent_representation_hash_groups": 7,
+  "excluded_hash_comparisons": [
+    "packed versus byte Life",
+    "AoS versus SoA particle layouts",
+    "bounded float/rotation oscillators",
+    "bounded direct versus separable fields"
+  ],
+  "firmware_replay": {
+    "schema": 1,
+    "evidence": "native-target-source-to-evaluator-contract",
+    "pass": true,
+    "kernel_cohorts_validated": 2,
+    "failed_cohorts_retained": 0,
+    "restorations": 2,
+    "cases_per_cohort": 23,
+    "gates_per_cohort": 14,
+    "physical_cyd": "NOT-RUN",
+    "clock": "synthetic; no performance interpretation"
+  },
+  "firmware_transcript_sha256": "9b9f8ea5ebbe0ab44a46163ceea23975619707c0497e415e6056bce5ec7d831a",
+  "source_sha256": {
+    "tools/evaluate.py": "4dd82179d2c9fad2924a3eefd2d5c9af5d86058bd1715ad7411145af8e31b26b",
+    "tools/verify_firmware_model.py": "3fcecd685a292dec2926faebbf51aa37c70c0228a26f6a0b957ed9b86954501b",
+    "src/kernels/benchmark.cpp": "d534d1cb26a50b2a8a40071c254f71fad19d8e0c54055fcaca9dc0998a1e6842",
+    "include/visions/kernels/benchmark.h": "52d29c3e2e14ead94aeca8852b3de49c6866585ded0966f0d2073bb033916bdb"
+  },
+  "firmware_transcript_file": "tests/firmware/evidence/source-model-normal.json"
+}

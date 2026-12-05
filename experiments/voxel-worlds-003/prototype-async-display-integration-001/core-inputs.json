@@ -1,0 +1,138 @@
+{
+  "source_core_provenance_sha256": "38848a2a13ba767df65952738c26fe43ac259eb5075b225dff54ca97eaf353f2",
+  "source_core_publication_note": "metadata-only attributes correction; source core unchanged",
+  "files": {
+    "include/session.h": {
+      "sha256": "e91af2a54c163e45a285746e89dc27fa1f20b440cd529a5af97858f7b966a536",
+      "overlay": "src/platform/esp32/async_display/session.h",
+      "overlay_sha256": "e91af2a54c163e45a285746e89dc27fa1f20b440cd529a5af97858f7b966a536",
+      "change": "outer macro guard only when needed"
+    },
+    "src/session.cpp": {
+      "sha256": "0fcbaa5cd4c4021752d4cf9f61bda661761d38d79ca85a450f9a294159a179b2",
+      "overlay": "src/platform/esp32/async_display/session.cpp",
+      "overlay_sha256": "a31c6fba6bca03b9deaedc66e6b2678233066db3b217a0f22cf4237aa1b4f218",
+      "change": "outer macro guard only when needed"
+    },
+    "src/engine.cpp": {
+      "sha256": "15062b75d47575650a656fe1d5e7ea5eb441d6d8224fa6de40d072104581c631",
+      "overlay": "src/platform/esp32/async_display/engine.cpp",
+      "overlay_sha256": "06f986fe8170491310083c9e9c816336dac2237bf72dcdad39c74b27b01945b4",
+      "change": "outer macro guard only when needed"
+    },
+    "private/candidate/amber_kernel.inc": {
+      "sha256": "c807eecdbe3095d4d0f347bedb14a946000a1c4f2771f52cdca780055bbf9141",
+      "overlay": "src/platform/esp32/async_display/private/candidate/amber_kernel.inc",
+      "overlay_sha256": "c807eecdbe3095d4d0f347bedb14a946000a1c4f2771f52cdca780055bbf9141",
+      "change": "outer macro guard only when needed"
+    },
+    "private/double_index.h": {
+      "sha256": "394d2bb5294daa4d287a5ccbacae5015c46087a09483beeab8be86af44dfddaa",
+      "overlay": "src/platform/esp32/async_display/private/double_index.h",
+      "overlay_sha256": "394d2bb5294daa4d287a5ccbacae5015c46087a09483beeab8be86af44dfddaa",
+      "change": "outer macro guard only when needed"
+    },
+    "private/double_index.inc": {
+      "sha256": "f4ce91867356efb6cabab08eb118f130ba6ff3801c66e43ab1b87669be8541b6",
+      "overlay": "src/platform/esp32/async_display/private/double_index.inc",
+      "overlay_sha256": "f4ce91867356efb6cabab08eb118f130ba6ff3801c66e43ab1b87669be8541b6",
+      "change": "outer macro guard only when needed"
+    },
+    "private/frozen/amber.cpp": {
+      "sha256": "99e736a78510658e6be00ad4f2db108b2f0bd555a6407b34354f0c99b4286ec4",
+      "overlay": "src/platform/esp32/async_display/private/frozen/amber.cpp",
+      "overlay_sha256": "99e736a78510658e6be00ad4f2db108b2f0bd555a6407b34354f0c99b4286ec4",
+      "change": "outer macro guard only when needed"
+    },
+    "private/frozen/include/async_display_kernel/app.h": {
+      "sha256": "eb0de7db3199b5fd91749ec932567cc54e1da7ca411783b9bbde68d402200e42",
+      "overlay": "src/platform/esp32/async_display/private/frozen/include/async_display_kernel/app.h",
+      "overlay_sha256": "eb0de7db3199b5fd91749ec932567cc54e1da7ca411783b9bbde68d402200e42",
+      "change": "outer macro guard only when needed"
+    },
+    "private/frozen/include/async_display_kernel/build.h": {
+      "sha256": "050bb22a3766ed07e11b84419dbdee4fbabbc5eac779a5fa941501a923bf9e7d",
+      "overlay": "src/platform/esp32/async_display/private/frozen/include/async_display_kernel/build.h",
+      "overlay_sha256": "050bb22a3766ed07e11b84419dbdee4fbabbc5eac779a5fa941501a923bf9e7d",
+      "change": "outer macro guard only when needed"
+    },
+    "private/frozen/include/async_display_kernel/compute.h": {
+      "sha256": "e8a6e874c004fe1329b27c69d2a1c4deb1ebc12feb7386d83f6de65663fddcf6",
+      "overlay": "src/platform/esp32/async_display/private/frozen/include/async_display_kernel/compute.h",
+      "overlay_sha256": "e8a6e874c004fe1329b27c69d2a1c4deb1ebc12feb7386d83f6de65663fddcf6",
+      "change": "outer macro guard only when needed"
+    },
+    "private/frozen/include/async_display_kernel/display/pipeline.h": {
+      "sha256": "05cd57ddcf830ea4f7e4affa005da3be1bedea906fea8fd9eb7881ae28f61b5e",
+      "overlay": "src/platform/esp32/async_display/private/frozen/include/async_display_kernel/display/pipeline.h",
+      "overlay_sha256": "05cd57ddcf830ea4f7e4affa005da3be1bedea906fea8fd9eb7881ae28f61b5e",
+      "change": "outer macro guard only when needed"
+    },
+    "private/frozen/include/async_display_kernel/population/common.h": {
+      "sha256": "7df05b000db327b8eb68668664abc2763919a53e76231ab9fdab2c72d3c29848",
+      "overlay": "src/platform/esp32/async_display/private/frozen/include/async_display_kernel/population/common.h",
+      "overlay_sha256": "7df05b000db327b8eb68668664abc2763919a53e76231ab9fdab2c72d3c29848",
+      "change": "outer macro guard only when needed"
+    },
+    "private/frozen/include/async_display_kernel/population/signed_quotient_stepper.h": {
+      "sha256": "eca2091927302dad75ed7864ee99086077f4fcfbce3889f9d8a86f2fc5d9fa85",
+      "overlay": "src/platform/esp32/async_display/private/frozen/include/async_display_kernel/population/signed_quotient_stepper.h",
+      "overlay_sha256": "eca2091927302dad75ed7864ee99086077f4fcfbce3889f9d8a86f2fc5d9fa85",
+      "change": "outer macro guard only when needed"
+    },
+    "private/frozen/include/async_display_kernel/population/voxel_projection.h": {
+      "sha256": "778102a1c5150d693a93ab896bf27458b34bae8ac14e059477e6d1996af8fe4d",
+      "overlay": "src/platform/esp32/async_display/private/frozen/include/async_display_kernel/population/voxel_projection.h",
+      "overlay_sha256": "778102a1c5150d693a93ab896bf27458b34bae8ac14e059477e6d1996af8fe4d",
+      "change": "outer macro guard only when needed"
+    },
+    "private/frozen/include/async_display_kernel/scene.h": {
+      "sha256": "490e71b20fbb619131ce47831e6b12a099bf712e5b91fc8dbb9192f62a588fe8",
+      "overlay": "src/platform/esp32/async_display/private/frozen/include/async_display_kernel/scene.h",
+      "overlay_sha256": "490e71b20fbb619131ce47831e6b12a099bf712e5b91fc8dbb9192f62a588fe8",
+      "change": "outer macro guard only when needed"
+    },
+    "private/frozen/palette.cpp": {
+      "sha256": "7eb082719fde103707f5ab599a86b0f9f3e87f927d8ddcaae8439eb16fb2c1fe",
+      "overlay": "src/platform/esp32/async_display/private/frozen/palette.cpp",
+      "overlay_sha256": "7eb082719fde103707f5ab599a86b0f9f3e87f927d8ddcaae8439eb16fb2c1fe",
+      "change": "outer macro guard only when needed"
+    },
+    "private/frozen/pipeline.cpp": {
+      "sha256": "d5c016ae6f7b73ad942a2e437c45e6b18a9b313904a51f14a25cb034bafded8a",
+      "overlay": "src/platform/esp32/async_display/private/frozen/pipeline.cpp",
+      "overlay_sha256": "d5c016ae6f7b73ad942a2e437c45e6b18a9b313904a51f14a25cb034bafded8a",
+      "change": "outer macro guard only when needed"
+    },
+    "private/frozen/sine.cpp": {
+      "sha256": "61c8a11986b02f503ddb71ee3fd76de79fd82d3dc6fd8d253d0fb60f778571f2",
+      "overlay": "src/platform/esp32/async_display/private/frozen/sine.cpp",
+      "overlay_sha256": "61c8a11986b02f503ddb71ee3fd76de79fd82d3dc6fd8d253d0fb60f778571f2",
+      "change": "outer macro guard only when needed"
+    },
+    "private/frozen/stormglass_v2m.h": {
+      "sha256": "bd7b380e31f0b66904d99d5aa4f58bfa5940727133732ef5b7ae068955b83d55",
+      "overlay": "src/platform/esp32/async_display/private/frozen/stormglass_v2m.h",
+      "overlay_sha256": "bd7b380e31f0b66904d99d5aa4f58bfa5940727133732ef5b7ae068955b83d55",
+      "change": "outer macro guard only when needed"
+    },
+    "private/platform.h": {
+      "sha256": "6f0dbb76790c66fe5ae3c3355cc153ae46dbc188dd64bcc186fa359b5b651c13",
+      "overlay": "src/platform/esp32/async_display/private/platform.h",
+      "overlay_sha256": "6f0dbb76790c66fe5ae3c3355cc153ae46dbc188dd64bcc186fa359b5b651c13",
+      "change": "outer macro guard only when needed"
+    },
+    "private/platform_freertos.h": {
+      "sha256": "b24b794eb0411b27f26aba4605bcd8924cbd94f10eed31d7ca717b95136f01b8",
+      "overlay": "src/platform/esp32/async_display/private/platform_freertos.h",
+      "overlay_sha256": "b24b794eb0411b27f26aba4605bcd8924cbd94f10eed31d7ca717b95136f01b8",
+      "change": "outer macro guard only when needed"
+    },
+    "private/platform_host.h": {
+      "sha256": "533631733a1411688a85bb46cd4cce1cefb635f7db096cb4b4c5b8f5301f4392",
+      "overlay": "src/platform/esp32/async_display/private/platform_host.h",
+      "overlay_sha256": "533631733a1411688a85bb46cd4cce1cefb635f7db096cb4b4c5b8f5301f4392",
+      "change": "outer macro guard only when needed"
+    }
+  }
+}

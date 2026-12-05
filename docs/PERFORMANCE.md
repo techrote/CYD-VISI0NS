@@ -184,7 +184,7 @@ explains the catch-up feedback model, buffers and measurement boundaries.
 
 ## Same-image Amber arithmetic and worker — 2026-12-05
 
-Clean sourceD37/tree 501/app 1abe1bbb completes48 ABBA cohorts /4,608 presents
+Clean source D37/tree 501/app 1abe1bbb completes48 ABBA cohorts /4,608 presents
 in the [Amber report](../experiments/voxel-worlds-003/evidence/amber003-physical-001/PHYSICAL-RESULTS-001.md).
 All final native image/state pairs match; no quality/clock/resolution cut is
 used. Reference, cache, math and worker remain independently selectable.
@@ -226,6 +226,21 @@ The [same-image follow-up](../experiments/voxel-worlds-003/evidence/amber003-fol
 | Worker alias compute 0→1 | 2 | 15.46% | 15.80% |
 
 All 24 repeat pairs improve P50/P95/P99/maximum. All 48 final software state/image pairs match 24 fresh native keys; those keys also prove compute 0/1 and cross-alias equality. The timed work retains 11,520 supplied contexts. Worker-enabled averages are 22.87–23.00 FPS; peaks 23.35–23.69 FPS. Every interval passes 12 FPS and none reaches 28 FPS. Timed free heap/largest block stay at least 127,276/86,004 B; loop/worker stack high-water minima are 4,028/3,452 B remaining. This is fixed-work attribution, not another ordinary accumulator study or optical cadence claim. Keep the original cache-only regression and original ordinary trace results separate.
+
+## Split-cache physical admission — 2026-12-05
+
+The [current3c campaign](../experiments/voxel-worlds-003/evidence/async-admission-results001/report-003/REPORT.md) qualifies allocation, one copied job, cleanup and public control/frame 0 restoration across1→3→10 closed stages. All14jobs/42contexts/126phase records pass strict raw audits. This is a prerequisite for future overlap, not an FPS comparison; the prepared cache is never displayed.
+
+| Phase or bound | Observed bytes | Scope |
+|---|---:|---|
+| Scene released |127,320 free|Existing arena/strips retained; Scene allocation recovers324 B|
+| Extra back allocated |50,504 free|Observed76,816 B charge for76,800 B request|
+| Actor active |39,648 free /14,324 largest|Further10,856 B observed control/task charge; sparse snapshot|
+| Back and actor retired, scene restored |126,996 free /86,004 largest|Identical restored and one-second-settled observations in all 14cycles|
+| Nominal back/control/stack/API-TCB sum |87,608|Actual observed released→active change87,672 B; allocator charges additional|
+| Producer/owner remaining-stack minimum |7,416 /3,836|Remaining bytes, not used-stack totals or cross-image guarantees|
+
+The first configured127,196 B baseline differs by200 B before the first resource phase; no cause is assigned and no pre-boot heap recovery is claimed. The 33,816 B reported historical minimum sums per-region minima that may occur at different times; it is not simultaneous peak usage. All sync/RX/input/telemetry losses are 0. Retained first-frame PASS/selected-running0x10000 VALID and exact source/tree/app are bound in the report. The normal fast audition is resumed; displayed overlap, optical behavior, restored physical pixels and longer endurance remain separate.
 
 ## Same-image DMA preparation gains — 2026-12-05
 

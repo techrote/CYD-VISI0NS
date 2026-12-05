@@ -5,22 +5,30 @@ handovers and evidence directories describe their own source/image
 checkpoints. A repository merge or a new host build does not change the
 firmware on a physical board.
 
-## Current Amber003 comparison — installed, timing qualified
+## Current allocation-probe image — installed, repeated admission PASS
+
+Clean source `3c8744f8eab50fea86a4654105c34ef2fd539aea`, full tree `5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52`, app SHA256 `7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e`, BIN 847,040 B/program 846,677 B/static 42,956 B. [Resident install](../experiments/voxel-worlds-003/evidence/async-admission-integration-001/install-candidate-001/receipt.json) captured first-frame PASS and selected/running `0x10000` VALID. Full quartet preflight matches mission MAC/source/tree and normal readiness.
+
+The [final phase report](../experiments/voxel-worlds-003/evidence/async-admission-results001/report-003/REPORT.md) retains closed1→3→10 runs: all 14 jobs/42 contexts/126 phase rows pass strict raw/progression/public-scalar/frame 0 audits. Every active snapshot has 39,648 B free/largest 14,324 B; every restored/one-second-settled snapshot has 126,996/largest 86,004 B. The first200 B pre-entry gap is unassigned. Observed released→active allocation change87,672 B includes allocator charges; nominal requests/type sizes total87,608 B. Owner/producer remaining-stack minima3,836/7,416 B. Sync/RX/input/telemetry losses 0. Regional historical minimum 33,816 B is not a simultaneous peak. Prepared cache is not displayed; no new FPS, restored-pixel or RTOS-reclamation proof is claimed.
+
+[Selected runtime](../experiments/voxel-worlds-003/evidence/async-admission-integration-001/selected-runtime-001/results.json) confirms animation resumed: worker p0/palette 1, compute1/parallel1, batch1/prepare1, window 16/cap 30/HUDoff/damageoff, params(.5,.5)/horizonauto, pausedfalse and advancingstep146. COM28closed. Next is finite displayed overlap after its own reviewed integration/build/install/resource gates. The D37 timing/installation records below are historical checkpoints.
+
+## Previous Amber003 comparison — timing qualified
 
 The mission CYD now runs clean source
 `d37ada07f373afb637caaf85b8f28df4fee2aa23`, firmware tree
 `501db7c670e64a313c1cf9c655aed040c8476057d8e8e08def924d14530c6a48`,
 app SHA-256 `1abe1bbb7624fb444f15a450f81ab1736612aa851fed24d5bbfb34816bdd735b`.
-BIN803,856 B, linked flash803,493 B, static RAM 42,876 B. The dedicated
+BIN 803,856 B, linked flash803,493 B, static RAM 42,876 B. The dedicated
 `cyd-serial-ota-amber003` lane retains native 320×240, CPU 240/LCD 40 MHz,
-rows 16, the101,376 B arena and 20,480 B strips. It adds three gated exact
+rows 16, the 101,376 B arena and 20,480 B strips. It adds three gated exact
 Amber cache/math/worker aliases for 42 selections; normal/LMN lanes remain32/39.
 
 The [retained installation](../experiments/voxel-worlds-003/evidence/amber003-physical-001/install-candidate-001/receipt.json)
 passes first-frame self-test and selected/running `0x190000` VALID. The
 [four-record preflight](../experiments/voxel-worlds-003/evidence/amber003-physical-001/postinstall-preflight-001/results.json)
 confirms worker capability/compute, seed0x414d4252, App step 2789,
-heap 127,276 B/largest86,004 B and actual scene-object allocation308 B.
+heap 127,276 B/largest 86,004 B and actual scene-object allocation308 B.
 Both final shared native runs pass 16/16; independent overlay and rig reviews
 pass. Status/finish bounds are 1,472/3,292 bytes against 1,535/3,401 limits.
 Eight fresh fixed native keys retain compute 0/1 and cross-alias exact equality.
@@ -43,9 +51,9 @@ The [latest non-reset status](../experiments/voxel-worlds-003/evidence/amber003-
 Initial plus follow-up evidence contains 96 cohorts / 9,216 timed intervals and 96 exact cohort-final native pairs. This is not a native check of every displayed frame. Broader control extremes/routes, owner motion, optical cadence and endurance remain separate. The older
 batching/DMA images below remain independent immutable checkpoints.
 
-## Next image: allocation probe compiled, not installed
+## Admission build checkpoint — subsequently installed above
 
-The [admission integration](../experiments/voxel-worlds-003/evidence/async-admission-integration-001/README.md) is clean source3c8744f8, tree5360b368 (full values in its report), app SHA256 `7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e`. Full dedicated target/post-freeze native16/16 pass. BIN847,040 B/static42,956 B. All168 input bytes match HEAD; methods/compiler hash/ELF-map provenance pass. Model67 restores/11faults and nine offline installer guards pass. It completes an opt-in copied job then restores frame0; no prepared image is displayed or FPS claimed. Rig/review, resident install, actual allocation/task admission and repeated cleanup remain next gates. D37 is still installed, COM28 closed.
+The [admission integration](../experiments/voxel-worlds-003/evidence/async-admission-integration-001/README.md) is clean source 3c8744f8, tree 5360b368 (full values in its report), app SHA256 `7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e`. Full dedicated target/post-freeze native 16/16 pass. BIN 847,040 B/static 42,956 B. All168 input bytes match HEAD; methods/compiler hash/ELF-map provenance pass. Model67 restores/11faults and nine offline installer guards pass. It completes an opt-in copied job then restores frame 0; no prepared image is displayed or FPS claimed. That build checkpoint preceded the installation and 14-cycle campaign recorded above; retain its build/provenance scope separately.
 
 ## Completed update-batching timing qualification — 2026-12-05
 

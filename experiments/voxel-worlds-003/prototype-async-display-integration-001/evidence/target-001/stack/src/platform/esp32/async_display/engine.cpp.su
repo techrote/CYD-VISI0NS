@@ -1,0 +1,46 @@
+scene.h:82:16:virtual void async_display_kernel::Scene::updateBatch(const async_display_kernel::FrameContext*, unsigned int)	32	static
+scene.h:87:16:virtual void async_display_kernel::Scene::setHorizonRow(int16_t, const async_display_kernel::Parameters&)	32	static
+scene.h:97:16:virtual bool async_display_kernel::Scene::contentBounds(async_display_kernel::ContentBounds&) const	32	static
+scene.h:98:16:virtual bool async_display_kernel::Scene::supportsParallelUpdate() const	32	static
+amber_kernel.inc:96:20:virtual const async_display_kernel::SceneInfo& async_display_kernel::population::{anonymous}::AmberShear::info() const	32	static
+amber_kernel.inc:164:12:virtual uint64_t async_display_kernel::population::{anonymous}::AmberShear::stateHash() const	32	static
+amber_kernel.inc:156:8:virtual void async_display_kernel::population::{anonymous}::AmberShear::renderSpan(int, int, int, uint16_t*, const async_display_kernel::RenderContext&) const	48	static
+double_index.inc:24:6:bool async_display_kernel::double_index::{anonymous}::span(async_display_kernel::double_index::StorageSpan, size_t)	48	static
+double_index.inc:41:10:uint64_t async_display_kernel::double_index::{anonymous}::snapshotHash(const uint8_t*, const async_display_kernel::double_index::{anonymous}::Slot&)	32	static
+double_index.inc:51:20:virtual const async_display_kernel::SceneInfo& async_display_kernel::double_index::{anonymous}::FrontScene::info() const	32	static
+double_index.inc:54:8:virtual bool async_display_kernel::double_index::{anonymous}::FrontScene::init(async_display_kernel::Arena&, uint32_t, unsigned int)	32	static
+double_index.inc:55:8:virtual void async_display_kernel::double_index::{anonymous}::FrontScene::update(const async_display_kernel::FrameContext&)	32	static
+double_index.inc:56:12:virtual uint64_t async_display_kernel::double_index::{anonymous}::FrontScene::stateHash() const	32	static
+double_index.inc:57:8:virtual void async_display_kernel::double_index::{anonymous}::FrontScene::renderSpan(int, int, int, uint16_t*, const async_display_kernel::RenderContext&) const	48	static
+amber_kernel.inc:82:7:async_display_kernel::population::{anonymous}::AmberShear::~AmberShear()	32	static
+double_index.inc:48:7:async_display_kernel::double_index::{anonymous}::FrontScene::~FrontScene()	32	static
+amber_kernel.inc:82:7:virtual async_display_kernel::population::{anonymous}::AmberShear::~AmberShear()	32	static
+double_index.inc:48:7:virtual async_display_kernel::double_index::{anonymous}::FrontScene::~FrontScene()	32	static
+platform_freertos.h:58:15:static void async_display_kernel::double_index::platform::Worker::trampoline(void*)	32	static
+platform_freertos.h:24:83:void async_display_kernel::double_index::platform::Mutex::unlock()	32	static
+double_index.inc:160:39:static void async_display_kernel::double_index::Engine::beginSplit(async_display_kernel::double_index::StorageSpan, async_display_kernel::double_index::StorageSpan, uint32_t, unsigned int, const async_display_kernel::Palette&, async_display_kernel::Parameters, int16_t, async_display_kernel::double_index::Hook, async_display_kernel::double_index::ProducerStrategy, bool)::<lambda(void*)>::_FUN(void*)	256	static
+amber_kernel.inc:116:8:virtual void async_display_kernel::population::{anonymous}::AmberShear::setHorizonRow(int16_t, const async_display_kernel::Parameters&)	160	static
+amber_kernel.inc:121:8:virtual void async_display_kernel::population::{anonymous}::AmberShear::update(const async_display_kernel::FrameContext&)	160	static
+amber_kernel.inc:97:8:virtual bool async_display_kernel::population::{anonymous}::AmberShear::init(async_display_kernel::Arena&, uint32_t, unsigned int)	160	static
+amber_kernel.inc:135:8:virtual void async_display_kernel::population::{anonymous}::AmberShear::updateBatch(const async_display_kernel::FrameContext*, unsigned int)	176	static
+platform_freertos.h:45:8:void async_display_kernel::double_index::platform::Condition::notify_all()	32	static
+platform_freertos.h:54:8:void async_display_kernel::double_index::platform::Worker::join()	32	static
+amber_kernel.inc:413:8:async_display_kernel::Scene* async_display_kernel::population::makeDoubleIndexKernelUnused()	32	static
+double_index.inc:94:8:bool async_display_kernel::double_index::Engine::Impl::world(uint32_t, unsigned int, const async_display_kernel::Palette&, async_display_kernel::Parameters, int16_t)	192	static
+double_index.inc:144:8:static size_t async_display_kernel::double_index::Engine::objectBytes()	32	static
+double_index.inc:170:6:bool async_display_kernel::double_index::Engine::submit(const async_display_kernel::FrameContext*, unsigned int, const async_display_kernel::Palette&)	64	static
+double_index.inc:184:6:bool async_display_kernel::double_index::Engine::waitReady()	48	static
+double_index.inc:188:6:bool async_display_kernel::double_index::Engine::promote()	32	static
+double_index.inc:193:6:bool async_display_kernel::double_index::Engine::present(async_display_kernel::display::Pipeline&, async_display_kernel::display::Sink&, async_display_kernel::display::SerialRows&, async_display_kernel::display::FrameStats&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)	128	static
+double_index.inc:209:6:bool async_display_kernel::double_index::Engine::drain()	48	static
+double_index.inc:214:6:bool async_display_kernel::double_index::Engine::cancel()	48	static
+double_index.inc:222:6:bool async_display_kernel::double_index::Engine::reset(uint32_t, unsigned int, const async_display_kernel::Palette&, async_display_kernel::Parameters, int16_t)	96	static
+double_index.inc:231:6:bool async_display_kernel::double_index::Engine::stop()	48	static
+double_index.inc:143:1:async_display_kernel::double_index::Engine::~Engine()	32	static
+double_index.inc:239:11:async_display_kernel::double_index::FrontInfo async_display_kernel::double_index::Engine::frontInfo(bool) const	128	static
+double_index.inc:243:11:async_display_kernel::double_index::FrontInfo async_display_kernel::double_index::Engine::producerInfo(bool) const	112	static
+double_index.inc:247:7:async_display_kernel::double_index::Stats async_display_kernel::double_index::Engine::stats() const	112	static
+double_index.inc:74:16:async_display_kernel::double_index::Engine::Impl::~Impl()	32	static
+platform_freertos.h:72:21:T* async_display_kernel::double_index::platform::create() [with T = async_display_kernel::double_index::Engine::Impl]	32	static
+double_index.inc:151:6:bool async_display_kernel::double_index::Engine::beginSplit(async_display_kernel::double_index::StorageSpan, async_display_kernel::double_index::StorageSpan, uint32_t, unsigned int, const async_display_kernel::Palette&, async_display_kernel::Parameters, int16_t, async_display_kernel::double_index::Hook, async_display_kernel::double_index::ProducerStrategy, bool)	112	static
+double_index.inc:145:6:bool async_display_kernel::double_index::Engine::begin(void*, size_t, uint32_t, unsigned int, const async_display_kernel::Palette&, async_display_kernel::Parameters, int16_t, async_display_kernel::double_index::Hook, async_display_kernel::double_index::ProducerStrategy, bool)	144	static

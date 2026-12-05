@@ -1,0 +1,18 @@
+{
+  "outcome": "PASS",
+  "scope": "post-replay frozen bytes, retained roots and real target object format checks only; no target execution",
+  "target_objects_sha256": {
+    "session.o": "3f20148581a369bf64cb1c780ea13a2c0f914adcfa0613da2028419a9e4c0e6e",
+    "finite.o": "cc94bac97249ccc3b1db51c37715785c186e8895f96f01f2306fffa62d04d514",
+    "engine.o": "1769ab51419c0fbc9adb74d2da472023c2bd0a1ab83b161caf54044a8f3563c5",
+    "pipeline.o": "8eacc470358e51ff4c08a207b5466b9c64d19256c1456ff4cc1f4d43d7aff99c",
+    "resource.o": "ffcfc923c93096fbc6a73447f3c8880db53bf326d88c2a45461ba8e11dbac0d0"
+  },
+  "original_124_file_inventory_reconstructs": true,
+  "unchanged_other_files": 123,
+  "original_attribute_archived": true,
+  "host_results_sha256": "403fc8140c3843e2e40dcf8f00a7663b017eac9def3979ff9adfa9e858f92489",
+  "input_checks_sha256": "b4a0c74d92c3e55324c89d23f1a8fe8213b71f48a580b0f3d9272b54651a280a",
+  "extra_finite_failure_commands_sha256": "b6c03b01d042017f069549c59c171c0c476efda294a8fa46fa891519316dd8de",
+  "extra_finite_failure_source_sha256": "5d8b33a6f497a3656c0e83008f10b266907f6739459df22079befa769c337987"
+}

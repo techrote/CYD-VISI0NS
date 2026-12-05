@@ -82,7 +82,6 @@
   ],
   "pending_physical_candidates": [
     "experiments/voxel-worlds-003/prototype-voxel-double-index-002/README.md",
-    "experiments/voxel-worlds-003/prototype-async-admission-001/README.md",
     "experiments/voxel-worlds-003/prototype-amber-grain-lut-001/README.md",
     "experiments/voxel-worlds-003/prototype-async-display-001/README.md"
   ],
@@ -109,7 +108,7 @@
     "all_samples_12fps_pass": 4608,
     "all_samples_24fps_pass": 0,
     "all_samples_28fps_pass": 0,
-    "scope": "Preset0 only. Equal N1/4 supplied contexts versus actual ordinary cap0/30; final native software hashes, not every intermediate optical frame.",
+    "scope": "Latest full renderer timing, historicalD37 installation. Preset0 only. Equal N1/4 supplied contexts versus actual ordinary cap0/30; final native software hashes, not every intermediate optical frame.",
     "fixed_worker_complete_p50_reduction_percent": [
       20.142667370298252,
       21.25842287379348
@@ -241,14 +240,34 @@
       "long endurance"
     ]
   },
-  "next_integrated_checkpoint": {
+  "installed_checkpoint": {
     "source_commit": "3c8744f8eab50fea86a4654105c34ef2fd539aea",
     "source_tree_sha256": "5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52",
     "app_sha256": "7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e",
     "app_bytes": 847040,
     "linked_program_bytes": 846677,
     "linked_static_ram_bytes": 42956,
-    "status": "Clean full target/native and package pass; NOT installed or physically admitted",
-    "report": "experiments/voxel-worlds-003/evidence/async-admission-integration-001/README.md"
+    "status": "Installed first-frame PASS/selected-running0x10000 VALID;14/14 physical admission cycles PASS; no displayed async timing",
+    "report": "experiments/voxel-worlds-003/evidence/async-admission-integration-001/README.md",
+    "installed_slot": "0x10000",
+    "admission_report": "experiments/voxel-worlds-003/evidence/async-admission-results001/report-003/REPORT.md",
+    "admission_jobs": 14,
+    "admission_contexts": 42,
+    "phase_rows": 126,
+    "active_sampled_free_heap_bytes": 39648,
+    "active_sampled_largest_block_bytes": 14324,
+    "restored_settled_free_heap_bytes": 126996,
+    "restored_settled_largest_block_bytes": 86004,
+    "qualifications": [
+      "retained first-frame self-test PASS",
+      "selected/running VALID",
+      "14 finite allocation/job/cleanup/public scalar-frame0 passes"
+    ],
+    "not_qualified": [
+      "displayed async overlap/FPS",
+      "restored physical pixels/LCD GRAM",
+      "precise RTOS reclamation timing",
+      "long endurance"
+    ]
   }
 }

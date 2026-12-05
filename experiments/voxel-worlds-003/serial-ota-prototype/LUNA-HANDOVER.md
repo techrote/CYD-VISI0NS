@@ -1,12 +1,37 @@
-# Luna handover: resume the voxel graphics and physical testing epic
+# Luna handover: voxel graphics and physical testing
 
 ## Current resumption pointer — 2026-12-05
+
+Read [canonical board state](../../../docs/CURRENT-STATE.md) and this pointer after each compaction/restart. Worktree `C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001`, branch `lab/stormglass-v2ijk-001`, Draft/HOLD PR29. Preserve uncommitted in-flight agent work. Root alone owns COM28/MAC `b8:bb:11:82:b2:24`; subagents never open ports. DTR=RTS=false before opening, one owner, no retry/reset into uncertain closure. Ordinary resident updates need no BOOT/RESET; owner authorization persists. Enter software COMMIT yourself after identity/verification.
+
+**Installed now:** clean `3c8744f8eab50fea86a4654105c34ef2fd539aea`, tree `5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52`, app847,040 B SHA256 `7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e`, linked program846,677/static42,956 B. Selected/running `0x10000` VALID with retained first-frame PASS. Classic ESP32-D0WD-V3, CPU240/LCD40 MHz, native320×240/no PSRAM. D37 is historical installation, still the latest full timing checkpoint.
+
+Package/install/build evidence: `evidence/async-admission-integration-001` contains nested `candidate-image-001/ota-app-only`, `install-candidate-001/receipt.json`, source168-byte freeze, full target PASS185.11s, postfreeze native16/16 PASS28.09s, ELF/map/compiler hash and retained-symbol proof. Current environment `cyd-serial-ota-async-admission` is appO3/dependenciesO2/defaultrows16. Full quartet preflight is `evidence/async-admission-physical001/preflight-001`.
+
+**Physical admission complete:** closed1→3→10 captures under `evidence/async-admission-physical001/{probe-001,repeats-003,repeats-010}`, matching `{probe-analysis-001,repeats-analysis-003,repeats-analysis-010}`. All14jobs/42contexts/126phase rows PASS strict raw/progression/scalar/frame0 audits. No prepared image is displayed; no FPS/restored-pixel/optical claim. Final phase report is `evidence/async-admission-results001/report-003/REPORT.md`, earlier reports preserved.
+
+Every active snapshot:39,648 B free/largest14,324 B. Every restored/settled snapshot:126,996/largest86,004 B. Observed released→active charges87,672 B include allocator costs, versus87,608 nominal requests/type sizes; Scene release recovers324 B. Separate first-entry200 B gap is unexplained. Producer remaining-stack minimum7,416 B; owner3,836 B; sync/RX/input/telemetry losses0. Reported33,816 B lifetime minimum sums per-region historical lows, not simultaneous peak. RTOS cleanup timing is not proven by ACK/idle snapshots.
+
+**Animation resumed:** `evidence/async-admission-integration-001/selected-runtime-001` confirms worker p0/palette1, compute1/parallel1, batch1/prepare1, window16/cap30/HUDoff/damageoff/benchsteps1, params(.5,.5)/horizonauto, pausedfalse/advancingstep146, heap126,996/largest86,004. COM28closed. This is control/liveness, not new timing qualification.
+
+**Next:** peer-review/publish final phase report and closed evidence; review isolated finite target wrapper `prototype-async-display-integration-001` being authored on source3c. Core `prototype-async-display-001` has240 native images/600contexts/8,400 lease checks/real SDK object proof and independent review PASS; publication-only attributes correction preserves original124-file provenance. Wrapper still needs full source/native/target/package/OTA and own memory gates before physical displayed overlap. It uses older Amber002/current-M projection; keep displayed/prepared sequences, one-frame control latency and fixed-context versus ordinary timing explicit.
+
+Preserve image-bound evaluators: D37 `out/amber003-native-001`; source3c `out/async-admission-native-001`. Do not reconfigure at later docs-only HEAD before matching references finish. D37 timing remains96cohorts/9,216intervals/96final native pairs, isolated math5.38–5.58%/worker15.46–16.69%; older DMA/batch results stay separate. [Technique guide](../../../docs/voxel-techniques/README.md) and index retain recipes/gains/losses. Three agents cover wrapper, independent review and closed evidence; no agent ports.
+
+## Historical checkpoint archive — superseded operational pointers
+
+Only the pointer above is operational. Everything below is historical, including present-tense installation/serial instructions.
+
+
+### Archived pre-admission resumption pointer
 
 Read [the canonical current board record](../../../docs/CURRENT-STATE.md)
 before the historical tables below. Worktree remains
 `C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001`, now on
 `lab/stormglass-v2ijk-001` (Draft PR #29). Older branch and dirty-source
 descriptions below refer to historical milestones.
+
+LATEST PHYSICAL MILESTONE: 3c8744f8eab50fea86a4654105c34ef2fd539aea admission image IS NOW INSTALLED, tree5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52, app847040 SHA7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e. Captured first-frame PASS and selected/running0x10000 VALID in `evidence/async-admission-integration-001/install-candidate-001/receipt.json`. Full quartet preflight PASS. One quiet probe and then3 repeats are CLOSED/strictPASS in `evidence/async-admission-physical001/{probe-001,repeats-003}` with analyses. Allallocate/job/stop/restoreframe0 pass; actor-activefree39648/largest14324, restoredfree126996/largest86004, producerHWM7416/owner3868. First lazy entry had a200B earlierheapdelta, do notclaimallprebootheapreclaimed. Current Apppausedframe0; COM28closed. Nextrootaction: gated10repeats using repeats-003 prior, then report/publish/resume audition. No asyncpreparedimage isdisplayed andnoFPSgainclaimed. Earlier D37/current/next-image wording below is now historical forinstallation; its measuredtimingresults remainvalidonlyforD37.
 
 The Stormglass v2l/m/n integration uses the explicit
 `VISIONS_STORMGLASS_LMN_EXPERIMENT` gate and resident-OTA environment
@@ -52,7 +77,8 @@ shadow build evidence with a running displayed async renderer.
 
 NEXT SOURCE INTEGRATION (not installed): admission overlay001 is applied under `cyd-serial-ota-async-admission`. Root evidence `evidence/async-admission-integration-001/README.md` records shared native16/16, controller67 restores/11 faults, main bounds1476/3296 (margin105), event bounds708/268/1125 PASS. Full target/package nowPASS: clean3c8744f8eab50fea86a4654105c34ef2fd539aea/tree5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52, BIN847040 SHA7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e, static42956/program846677. All168sourcebytes==HEAD; ELF/map/compiler hash retained; postfreeze native16/16 and nine installer guards PASS. Wait for frozen rig/peer-review handoff from `evidence/async-admission-physical001` before use. Nested package and installer are in `evidence/async-admission-integration-001`. OTA/real admission remain pending. D37 stays installed. Preserve its evaluator; new native output is `out/async-admission-native-001`. Root owns source freeze/hardware; separate agent rig/display work needs review.
 
-## Historical checkpoint archive — superseded operational pointers
+
+
 
 Only the current resumption pointer above and its linked canonical board record
 identify the present image and next action. The archive below retains each

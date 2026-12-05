@@ -1,0 +1,20 @@
+{
+  "outcome": "PASS",
+  "scope": "frozen input/private transformation and actual target compiler/253 dependency checks only; no target execution",
+  "original_inventory_tree_sha256": "2cf4e7c87f461ec3e4711955ce47f47db1ef86ae585eb7644a5098ad2f75e3e1",
+  "original_inventory_files": 124,
+  "unchanged_listed_files": 123,
+  "publication_only_changed_files": [
+    ".gitattributes"
+  ],
+  "archived_original_attribute_sha256": "123119b132f7f89494f6fa16fb66838deee03cc09f8a57e78e77746ead7543fa",
+  "published_attribute_sha256": "058565f3e6aacd6a4c4130c13d860532c66dd3d8f822a61563c934fcfc633669",
+  "private_files_replayed": 19,
+  "target_dependency_hashes_checked": 253,
+  "target_compiler_hash_checked": "adaee963c4ff7607c44a30edf2e906bef99e9be6e204f1da5d0608aebe098c14",
+  "input_receipts_sha256": {
+    "evidence/provenance-001.json": "38848a2a13ba767df65952738c26fe43ac259eb5075b225dff54ca97eaf353f2",
+    "source-inputs.json": "9f2d8e42babd1ef545a8da589d540939214857246d6d7f1f4eb692d4a7a86761",
+    "evidence/target-002/results.json": "1ae624aef71868f07727abe8fee3d2d1b36ed07a716c664c5907252d592c5b02"
+  }
+}
