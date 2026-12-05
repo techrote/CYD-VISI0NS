@@ -103,16 +103,20 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(nearest_rank([1],99),1)
         with self.assertRaises(ValueError):nearest_rank([],99)
     def test_plans(self):
-        self.assertEqual(len(SCENES),41)
+        self.assertEqual(len(SCENES),44)
         self.assertEqual(len(plan("portfolio")),len(SCENES)*3)
         portfolio = plan("portfolio")
         expected = ["plasma", "interference", "warp", "spectral", "fractal", "gate", "ashfire", "kaleido",
                     "glyphfall", "attractor", "flowfield", "morphogen", "excitable", "organism", "feedback",
                     "voxel", "reticulum", "fluid", "voxelworld", "tidelock",
-                    "squallglass", "canopy", "riftvoxel", "solarflux", "saltglass", "stormglass", "verdantsink", "citadelpass", "stormglass-v2a", "stormglass-v2b", "renaissance", "expedition", "atlas-celestial", "atlas-biomes", "atlas-voyager", "strata-depths", "strata-skyworks", "strata-frontier", "volume-relics", "volume-life", "volume-horizons"]
+                    "squallglass", "canopy", "riftvoxel", "solarflux", "saltglass", "stormglass", "verdantsink", "citadelpass", "stormglass-v2a", "stormglass-v2b", "renaissance", "expedition", "atlas-celestial", "atlas-biomes", "atlas-voyager", "strata-depths", "strata-skyworks", "strata-frontier", "volume-relics", "volume-life", "volume-horizons", "kinetic-cosmos", "kinetic-life", "kinetic-machina"]
         self.assertEqual([(c["scene"], c["preset"]) for c in portfolio],
                          [(scene, preset) for scene in expected for preset in range(3)])
-        self.assertEqual(len(portfolio), 123)
+        self.assertEqual(len(portfolio), 132)
+        kinetic = plan("kinetic")
+        self.assertEqual(len(kinetic), 18)
+        self.assertEqual([(c["cycle"], c["scene"], c["preset"]) for c in kinetic], [(r,s,p) for r in range(2) for s in ("kinetic-cosmos", "kinetic-life", "kinetic-machina") for p in range(3)])
+        self.assertTrue(all((c["rows"],c["parallel"],c["compute"],c["transport"])==(16,1,1,"stream") for c in kinetic))
         volume = plan("volume")
         self.assertEqual(len(volume), 18)
         self.assertEqual([(c["cycle"], c["scene"], c["preset"]) for c in volume], [(r,s,p) for r in range(2) for s in ("volume-relics", "volume-life", "volume-horizons") for p in range(3)])
