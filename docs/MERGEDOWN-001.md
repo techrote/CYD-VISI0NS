@@ -40,24 +40,51 @@ A merge commit retaining a candidate as an independent alternative records its
 history; it does not mean its kernel was selected for the active richer image.
 The archived source and original commits remain available for precise A/B work.
 
-## Qualification boundaries
+## Voxel completion, 2026-12-05
 
-The Foundation candidate has host, embedded build and desktop evaluation
-receipts; its physical CYD evaluation remains pending. Renaissance and material
-optimisation candidates have their own native/build evidence and unmeasured
-hardware hypotheses. The richer derivative cohort has valid target misses;
-those misses are preserved. Touch gesture validation and exact-image full-lineup
-qualification remain pending. See [current state](CURRENT-STATE.md) and
-[performance](PERFORMANCE.md).
+The two outstanding early voxel PRs have now been completed:
 
-New integration checks validate the combined source and documentation. They do
-not rebind old firmware measurements to the integrated source commit. Original
-evidence packages are not rewritten to make historical absolute paths appear
-portable: replay tools resolve retained images by path suffix and SHA-256.
+| PR | Head | Merge commit | Result |
+| --- | --- | --- | --- |
+| [#26](https://github.com/techrote/CYD-VISI0NS/pull/26) | `6fc454517860a9b30fc790c6f72fbf786a1b347d` | `0e5089d50afd1b4b19475010c2a2a2ac91fa9222` | Merged after its Foundation qualification and Documentation/FX atlas workflows passed. |
+| [#27](https://github.com/techrote/CYD-VISI0NS/pull/27) | `67c1aa1503be06db2ad32af1e926a64a63bef644` | `8a5cab55e814993361ba0aa3724746eacaa110a4` | Merged after its Foundation qualification and Documentation/FX atlas workflows passed. |
+
+GitHub showed no open pull requests when this report was refreshed. The latest
+exact-image physical campaign is the clean O3 application recorded in
+[current state](CURRENT-STATE.md), with its detailed matrix in
+[performance findings](PERFORMANCE.md) and raw data in
+`experiments/voxel-worlds-001/evidence/native-rendering-renaissance-001/`.
+It covered Voxelworld, Tidelock, Renaissance and Expedition: 48 cohorts and
+4,608 measured frames. All frames passed the 12 FPS floor; pooled median was
+20.74 FPS, the worst interval was 55.169 ms, and none met the 28 FPS stretch.
+Window and stream hashes matched in all paired comparisons.
+
+These timings are bound to the recorded image SHA and workload. They measure
+rendering, submission and transfer, not LCD GRAM, panel scanout or optical
+refresh. They do not qualify every registered scene or any later prototype.
+The exact image and installation receipts remain preserved at their evidence
+paths; the merge commits do not rewrite firmware provenance.
+
+## Earlier qualification boundaries
+
+The original mergedown ledger above predates the voxel qualification. Its
+Foundation physical-pending and renderer-hypothesis statements describe that
+earlier checkpoint, not the current four-family O3 campaign. Older richer
+derivative misses and pending touch validation remain in force for their own
+images. See [current state](CURRENT-STATE.md) for the live board record and
+[performance](PERFORMANCE.md) for image-scoped results.
+
+New integration checks validate combined source and documentation; they do not
+rebind old firmware measurements to a newer source commit. Original evidence
+packages are not rewritten to make historical absolute paths appear portable:
+replay tools resolve retained images by path suffix and SHA-256.
 
 ## Completion validation
 
-The final check record is [integration validation](INTEGRATION-VALIDATION-001.md).
-The [FX atlas](fx-atlas/README.md) includes individual images, family coverage,
-image hashes and provenance, with generated host previews labelled explicitly.
-No board, serial-port, release or clock operation is part of this mergedown.
+The original integration check record is
+[integration validation](INTEGRATION-VALIDATION-001.md). The [FX atlas](fx-atlas/README.md)
+includes individual images, family coverage, image hashes and provenance, with
+generated host previews labelled explicitly. The current O3 firmware evidence
+and its limitations are summarized above. New standalone Stormglass prototypes
+remain isolated from the registered application until reviewed and physically
+qualified; host or compile-only evidence does not imply FPS performance.

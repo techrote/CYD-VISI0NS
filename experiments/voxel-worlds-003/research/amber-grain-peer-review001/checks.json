@@ -1,0 +1,44 @@
+{
+  "outcome": "PASS",
+  "scope": "read-only frozen candidate review, fresh host build and deterministic source-work/generator replay; no target execution/performance/admission claim",
+  "source_work_rows": 15,
+  "work_summary_exact_match": true,
+  "generator_copy_only": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\amber-grain-peer-review001\\generator-replay",
+  "generator_command": [
+    "python",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\amber-grain-peer-review001\\generator-replay\\tools\\make_candidate.py"
+  ],
+  "generator_stdout": "Generated exact-source reference and five independently selectable grain strategies\n",
+  "generator_replay_sha256": {
+    "candidate/grain.cpp": "d52bcf4e7b946408e5449efd3c622dc66ccd1d1e42502b88df5b3752c15e8a17",
+    "reference/math.cpp": "e9271af5c93dca7d894a7a7fe63b56321d25c7ade7a2b3bd9d8ff4f6ef202ec5",
+    "generation.json": "991301128563f27d41a5e92586ef5e079b3c2f94463549fd9eb2c67b71582bcc"
+  },
+  "target_objects": {
+    "candidate.o": {
+      "elf_type": "ET_REL",
+      "machine": 94,
+      "entry": 0,
+      "sha256": "247cfe2c2cb7e638692dd0962667d67377d9f57838e3ba87c97cb59ed42b2628"
+    },
+    "reference.o": {
+      "elf_type": "ET_REL",
+      "machine": 94,
+      "entry": 0,
+      "sha256": "e27353f7076b93f78036d103390114d55d4d8de08d565c6bfb89ade0bc885357"
+    }
+  },
+  "retained_optimized_roots": [
+    "updateBatch",
+    "renderSpan",
+    "projectColumns (projectRange inlined)",
+    "grain::make"
+  ],
+  "frozen_files_unchanged_after_review": 108,
+  "frozen_inventory_tree_sha256": "aaaafa7de5d62530cc403ca7ed160c05fd3ab740f0de5fbdb9b88e9ade92d876",
+  "original_manifest_sha256": "a46970552eea344846132965b230cabf9bd0ae96d2fe2573dde441dcc79d0aeb",
+  "fresh_host_result_sha256": "34a4f0e18f1c1ef435817b0ec6bb3d9ae31632ed38d41a38297e8702c6505048",
+  "fresh_commands_sha256": "73d55683dbef07f385c837deb05211f262a0f36cbc18b029d55828d3cfc0dac1",
+  "reviewer_harness_note": "Initial comparison accidentally iterated historical CSV text characters rather than lines; corrected with StringIO, all15 rows and recomputed totals match. No candidate failure.",
+  "nonblocking_provenance_limit": "-MMD dependency set contains13local/non-systemfiles; targettoolcomment claimingfulltoolchainheaders istoo broad. No selectorblocker or existingreceiptchange."
+}

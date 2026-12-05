@@ -1,0 +1,213 @@
+{
+  "metadata": [
+    {
+      "pr": 28,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "url": "https://github.com/techrote/CYD-VISI0NS/pull/28",
+          "number": 28,
+          "state": "open",
+          "merged": false,
+          "mergeable": true,
+          "draft": true,
+          "body": "Nine new executable 320×240 effects across Celestial Atlas, Alien Biomes and Voyager Atlas. Appended registry entries; no replacement of the merged Renaissance or existing ocean/jungle/solar effects.\n\nAurora Fjords, Cinder Caldera, Pale Ring Basin, Coral Labyrinth, Titan Garden, Electric Badlands, Terraced Eden, Megalith Causeway and Shardfall Pass. Separate material color ramps, atmospheric treatments, animated lighting, periodic continuous routes and two downhill expeditions. The established 101,376-byte arena is retained, with a bounded <1024-byte scene object. Existing worker and 40 MHz LCD path unchanged.\n\nAdds exact serial/parallel and route qualification, native PNG/WebP/benchmark expansion, explicit owner-only Atlas plan and full registry reconciliation. Actual CI, visual inspection and physical qualification pending. No flash, serial or hardware access; no merge or Ready promotion. See experiments/atlas-expansion-001/README.md.",
+          "title": "[DRAFT/HOLD] ATLAS-EXPANSION-001 — nine new native voxel worlds",
+          "base": "main",
+          "base_sha": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+          "head": "renaissance/atlas-expansion-001",
+          "head_sha": "63206301349cf8a177858f4bbf87ba3475f703fa",
+          "head_repo_id": 1478036491,
+          "head_repo_full_name": "techrote/CYD-VISI0NS",
+          "merge_commit_sha": "cb3cb47fa9aec440cbaa6acca072092033ea6083",
+          "user": {
+            "login": "techrote",
+            "name": "techrote",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+            "id": 261801702
+          },
+          "requested_reviewers": null,
+          "requested_team_reviewers": null,
+          "diff": null,
+          "comments": null,
+          "created_at": "2026-12-05T03:58:33Z",
+          "updated_at": "2026-12-05T04:24:38Z",
+          "closed_at": null,
+          "merged_at": null,
+          "commits": 2,
+          "changed_files": 12,
+          "additions": 513,
+          "deletions": 13,
+          "display_url": "https://github.com/techrote/CYD-VISI0NS/pull/28",
+          "display_title": "[DRAFT/HOLD] ATLAS-EXPANSION-001 — nine new native voxel worlds"
+        },
+        "isError": false
+      }
+    },
+    {
+      "pr": 30,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "url": "https://github.com/techrote/CYD-VISI0NS/pull/30",
+          "number": 30,
+          "state": "open",
+          "merged": false,
+          "mergeable": true,
+          "draft": true,
+          "body": "Stacked experimental successor to PR #28 at exact parent `63206301349cf8a177858f4bbf87ba3475f703fa`. Nine additional native 320×240 effects across Subterranean Atlas, Skyworks and Frontier Atlas. The dual-envelope renderer introduces overhead geometry within the existing 101,376-byte arena, with no changes to earlier scene sources or LCD settings. Local Release route, arena, ceiling topology/coverage and exact serial/parallel tests passed (36,864 steps, 1,728 frame comparisons, 1,536,066 signed visibility comparisons); locally tested code/test blobs verified before publication. Hosted full qualification pending. No physical hardware access, flashing, promotion or merge. See experiments/strata-expansion-001/README.md.",
+          "title": "[DRAFT/HOLD] STRATA-EXPANSION-001 — nine native cavern, skywork and frontier worlds",
+          "base": "renaissance/atlas-expansion-001",
+          "base_sha": "63206301349cf8a177858f4bbf87ba3475f703fa",
+          "head": "renaissance/strata-expansion-001",
+          "head_sha": "1d16bd7cd9af8682eb2338d37fbd5afc1f67e002",
+          "head_repo_id": 1478036491,
+          "head_repo_full_name": "techrote/CYD-VISI0NS",
+          "merge_commit_sha": "c33a454214f57524563163a01b4681d3aed5b473",
+          "user": {
+            "login": "techrote",
+            "name": "techrote",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+            "id": 261801702
+          },
+          "requested_reviewers": null,
+          "requested_team_reviewers": null,
+          "diff": null,
+          "comments": null,
+          "created_at": "2026-12-05T04:38:17Z",
+          "updated_at": "2026-12-05T04:38:17Z",
+          "closed_at": null,
+          "merged_at": null,
+          "commits": 1,
+          "changed_files": 12,
+          "additions": 383,
+          "deletions": 12,
+          "display_url": "https://github.com/techrote/CYD-VISI0NS/pull/30",
+          "display_title": "[DRAFT/HOLD] STRATA-EXPANSION-001 — nine native cavern, skywork and frontier worlds"
+        },
+        "isError": false
+      }
+    },
+    {
+      "pr": 31,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "url": "https://github.com/techrote/CYD-VISI0NS/pull/31",
+          "number": 31,
+          "state": "open",
+          "merged": false,
+          "mergeable": true,
+          "draft": true,
+          "body": "Stacked experimental successor to #30 at `1d16bd7cd9af8682eb2338d37fbd5afc1f67e002`. Nine new native 320x240 effects: Aether Arches, Floating Citadel, Halo Gate, Lantern Forest, Coral Vaults, Bioluminescent Drift, Cobalt Viaduct, Hollow Mountain, Ember Descent. Introduces compact 64x64x32 opaque occupancy with disjoint projected spans and per-column nearest-pixel visibility. Full established 101,376-byte arena, no PSRAM or clock change. Geometry supports finite suspended masses, arches and open cavities. Sampled depth projection, coarse material bands; not a general exact ray tracer. Local route and numerical qualification passed, including 36,864 steps, 1,728 exact serial/parallel full-frame comparisons, 100,000 run reconstruction cases and 16,384 scalar coverage spans. Local renderer/header/test/registry blobs matched at publication. Hosted Linux, Windows, ESP32 build/reconstruction and gallery pending. No hardware/serial access, flash, merge or promotion. See experiments/volume-expansion-001/README.md.",
+          "title": "[DRAFT/HOLD] VOLUME-EXPANSION-001 — nine finite packed 3D voxel worlds",
+          "base": "renaissance/strata-expansion-001",
+          "base_sha": "1d16bd7cd9af8682eb2338d37fbd5afc1f67e002",
+          "head": "renaissance/volume-expansion-001",
+          "head_sha": "6f49998d3d5bd9b43ebc9aca3939ca1e71e9710d",
+          "head_repo_id": 1478036491,
+          "head_repo_full_name": "techrote/CYD-VISI0NS",
+          "merge_commit_sha": "4b29f71c90fe1ecc2f7873b7fa86c89a6ddb1728",
+          "user": {
+            "login": "techrote",
+            "name": "techrote",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+            "id": 261801702
+          },
+          "requested_reviewers": null,
+          "requested_team_reviewers": null,
+          "diff": null,
+          "comments": null,
+          "created_at": "2026-12-05T04:54:47Z",
+          "updated_at": "2026-12-05T04:54:47Z",
+          "closed_at": null,
+          "merged_at": null,
+          "commits": 1,
+          "changed_files": 12,
+          "additions": 424,
+          "deletions": 12,
+          "display_url": "https://github.com/techrote/CYD-VISI0NS/pull/31",
+          "display_title": "[DRAFT/HOLD] VOLUME-EXPANSION-001 — nine finite packed 3D voxel worlds"
+        },
+        "isError": false
+      }
+    }
+  ],
+  "readmes": [
+    {
+      "pr": 28,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "# Atlas Expansion 001 — nine native worlds\nDraft/HOLD successor of accepted main `8a5cab55e814993361ba0aa3724746eacaa110a4` (tree a62b742774930d1bab8452b8bf31e7031a1d53cd, identical to qualified PR #27 head 67c1aa1503be06db2ad32af1e926a64a63bef644).\n\nThree append-only scene families: Celestial Atlas (Aurora Fjords, Cinder Caldera, Pale Ring Basin); Alien Biomes (Coral Labyrinth, Titan Garden, Electric Badlands); Voyager Atlas (Terraced Eden, Megalith Causeway, Shardfall Pass). These are new executable 320x240 heightfield specimens, not images or replacements for previous scenes. Terrain themes, material colors, fog, animated illumination, rippling color highlights, aurora/planet/haze sky treatments, deterministic periodic paths and horizon control are native C++.\n\nMemory: 16384 height bytes + 8192 packed material bytes + 76800 indexed frame bytes = 101376. The scene object has a bounded 512-byte RGB565 color table and 320-byte sky wave table; compile-time size limit <1024 bytes. No extra arena, full RGB565 framebuffer, PSRAM or per-frame allocation. The palette UI tints energy materials rather than globally remapping the material-specific palette. Terrain is static; water/lava animation is shading, not fluid simulation. The 128-cell map is periodic; Terraced Eden and Shardfall Pass descend over 96 cells and recover over 32, no teleport.\n\nProjection: integer depth stepping, exact visibility rejection and reciprocal correction, conservative maximum-height termination, independent columns under the existing synchronous worker. Existing scene sources and LCD settings unchanged. No measured physical speed claims.\n\nQualification: native CTest covers 9x4096 route steps, 192 full RGB565 serial/parallel comparisons per preset, clearance, seam, fixed seed and extreme controls, horizon view-only change, guard and short-arena refusal. Existing portfolio tests cover every scene and spans. Dedicated native gallery extends the existing voxel lab with nine PNGs, nine WebP sequences, 96 matched host windows and source receipts. The owner-only atlas plan contains 18 windows (two repeats, 16 rows, stream, parallel projection/spans), default 96 samples and no clock changes. The evaluator's full portfolio now matches the actual 35-scene registry, including the ten earlier mainline additions that were missing from its old list.\n\nAll newly implemented gates are pending actual execution. No hardware, serial, flash, merge, Ready promotion, physical 24 FPS or owner acceptance claim. Keep Draft/HOLD.\n\n\n## Native visual refinement and exact raster experiment\n\nThe initial source `a28bab9b68bc1823bc50bd18f496bea50f51acac` passed hosted Linux correctness/sanitizers, Windows, classic ESP32 reconstruction and gallery jobs in [47476125209](https://github.com/techrote/CYD-VISI0NS/actions/runs/47476125209). The initial 9-preset actual native gallery was visually inspected: overly repetitive corridor compositions, flat ring geometry, stark colour transitions and excessive foreground ice walls. This revision broadens volcanic terrain with variable-offset cones and natural lava seams, opens the electrical mesa landscape, varies garden crowns and monuments, softens fjord relief, adds irregular impact craters, and widens Shardfall while preserving downhill progression. Colour ramps blend through a fogged shadow into highlights; water has crossing world-anchored ripple shading. Sky treatments now include a shaded planetary disk, inclined elliptical ring with disk occlusion, a second aurora band, sparse stars and atmospheric haze.\n\nThe existing source archive was recovered from the exact initial Windows evaluator and independently hashed against its package manifest: SHA-256 ad513fb492a6b155ded452b276af6449b2e09cfe3443b25cffaa295a592b7fa3. The local extracted buildable source subset was compiled with GCC 14.2 Release; it is not a clean source-identity package. Published atlas_voxel.cpp blob d84cd225a22ddcb96a7734ab8558be5d6c241d0c matches the final local tested bytes.\n\nA first exact experiment hoisted material-specific patterned spans and added a per-span energy cache. All 10,368 matched frame hashes were equal but timings were mixed; discarded. Selected exact alternative dispatches to a compile-time theme-specific renderSpan implementation once per span, avoiding runtime world branches inside the pixel loop. All 10,368 matched frame hashes equal again versus the same visually refined unspecialized reference. Three alternating repetitions per preset, 30 warmup, 384 measured frames, serial native Release. Median of three p50 raster durations (microseconds, reference -> specialized):\n| Scene | Raster before | Raster after | Update before | Update after |\n|---|---:|---:|---:|---:|\n| Aurora Fjords | 176 | 146 | 463 | 467 |\n| Cinder Caldera | 131 | 113 | 301 | 319 |\n| Pale Ring Basin | 143 | 105 | 357 | 361 |\n| Coral Labyrinth | 135 | 105 | 452 | 458 |\n| Titan Garden | 145 | 131 | 366 | 375 |\n| Electric Badlands | 196 | 162 | 441 | 456 |\n| Terraced Eden | 113 | 108 | 373 | 376 |\n| Megalith Causeway | 123 | 85 | 342 | 351 |\n| Shardfall Pass | 157 | 152 | 382 | 386 |\n\nRaster medians improve 3.2–30.9%; update medians are slightly slower (0.8–6.0%), so no universal overall speedup is claimed. Host-only measurements, no LCD transfer. The full scene arena and state object remain unchanged. Specialization increases host executable file size by 4224 bytes; target flash must be remeasured. No target default, worker, or display changes. The final route executable passed nine cohorts / 36864 steps / 1728 exact parallel frame comparisons; minimum terrain clearance by preset 29/44/35/25/39/42/24/37/27, one seam and 64 distinct sampled frames each. Eden 36 descent and 30 ascent steps; Shardfall 64/54. The refined native contact sheet was inspected at the default 240-step camera position. Actual physical board cadence and owner visual acceptance NOT RUN. Exact-head hosted requalification required. Draft/HOLD.\n",
+          "encoding": "utf-8",
+          "sha": "5035bfebbb344d468330fc6e94a38c6bcc71474a",
+          "display_url": "https://github.com/techrote/CYD-VISI0NS/blob/63206301349cf8a177858f4bbf87ba3475f703fa/experiments/atlas-expansion-001/README.md",
+          "display_title": "README.md"
+        },
+        "isError": false
+      }
+    },
+    {
+      "pr": 30,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "# Strata Expansion 001 — dual-surface voxel landscapes\n\nExperimental stacked successor to Atlas PR #28, exact refined parent `63206301349cf8a177858f4bbf87ba3475f703fa`. No Atlas or older renderer source changes. Nine new native presets in three append-only families: Subterranean Atlas (Lapis Grotto, Ember Vault, Spore Cathedral), Skyworks (Celestial Aqueduct, Glasswood Sanctuary, Hanging Monastery), Frontier Atlas (Eclipse Expanse, Prismatic Shoals, Saffron Escarpment).\n\nTwo visibility envelopes per column share a shrinking uncovered interval. Terrain occludes bottom-up; overhead solid half-spaces occlude top-down, with zero roof samples denoting open sky. This is not a general triangle-mesh renderer, transparency, or a volumetric fluid simulation. Separate 128x128 byte-height floor, 64x64 byte-height underside, 2-bit packed floor material map and 320x240 indexed image: 16384 + 4096 + 4096 + 76800 = 101376 bytes. A bounded scene object contains color/sky tables. Existing 40 MHz display path, dual-core worker and historical scenes unchanged. Open-air projection compiles out roof processing. Mirrored exact visibility predicate rejects invisible roof samples ahead of reciprocal division. Native material-specific colors and lighting, moving water/lava shading, geological layers, sky eclipse and atmosphere. Saffron descends 54 height units over 96 cells then recovers over 32; periodic map, continuous movement, not infinite streaming.\n\nLocal GCC Release build of the extracted qualified parent source subset and Strata modifications passed dedicated route tests: 1,536,066 mirrored visibility comparisons; 36,864 steps; 1,728 exact serial/parallel RGB565 comparisons; one seam per preset; 64/64 sampled frames distinct per preset; minimum floor clearance 28 units, minimum roof clearance 19 units; all six overhead scenes yielded visible ceiling in all 64 sampled frames, all three open scenes yielded zero ceiling pixels. Saffron 64 descending/54 ascending eye steps. Exact arena, guard, refusal, map separation, and view-only horizon tests passed. Local source lacks a clean checkout identity, so this is local evidence, not target packaging. Published code/test blobs must match local hashes. Initial native stills inspected, with cavern profile refinement subsequently compiled and route tested. Full final gallery, Linux/Windows sanitizer/build, ESP32 reconstruction and owner bundle gated by hosted CI. Host evidence not physical FPS, display or owner acceptance.\n\nOwner-only `strata` plan: 18 repeated native workload windows with default 96 samples, 16 rows, streaming, parallel raster and projection. No physical operation in this mission. Preserve parent/previous candidate, no flash, hardware access, mainline merge or release. Draft/HOLD.\n",
+          "encoding": "utf-8",
+          "sha": "9390f10b34268d055646cbb167b2bdb427f21f2c",
+          "display_url": "https://github.com/techrote/CYD-VISI0NS/blob/1d16bd7cd9af8682eb2338d37fbd5afc1f67e002/experiments/strata-expansion-001/README.md",
+          "display_title": "README.md"
+        },
+        "isError": false
+      }
+    },
+    {
+      "pr": 31,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "# Volume Expansion 001 — finite packed 3D structures\n\nExperimental stacked successor to Strata PR #30, parent `1d16bd7cd9af8682eb2338d37fbd5afc1f67e002`. New families Skybound Relics (Aether Arches, Floating Citadel, Halo Gate), Living Volumes (Lantern Forest, Coral Vaults, Bioluminescent Drift), Deep Horizons (Cobalt Viaduct, Hollow Mountain, Ember Descent). No prior scene renderer modifications.\n\nEach 64x64 map column contains 32 independently occupied 8-unit-height voxels, with eight 2-bit material bands (32 height units per material band). Total 131072 occupancy cells; 16384 bytes occupancy + 8192 bytes materials + 76800 bytes indexed native frame = 101376-byte arena. Bounded scene object below 1152 bytes and per-column eight-word visibility mask. No PSRAM, extra RGB565 frame, clock changes, or ordinary-frame allocations. Material colors and atmospheric backgrounds remain procedural. Moving water/light is shading, not fluid simulation. Finite occupied runs can leave arbitrary gaps, and the front-to-back coverage writer keeps the first claimed pixel even for disjoint intervals. This is sampled horizontal-ray span projection of genuine packed occupancy, not exact per-pixel DDA or general triangle rasterization; quantization, repeated depth samples and coarse material bands are intentional trade-offs. All nine worlds wrap periodically; Ember Descent drops 48 height units over 96 cells and recovers over 32 without teleportation.\n\nLocal GCC Release build from extracted parent subset (unversioned, not clean target package). Actual 320x240 frames visually reviewed; refinement reduced overly broad suspended masses and split contiguous runs into same-material spans to distinguish e.g. trunk and crown. Tests passed 561 valid band masks, 100000 independent run reconstructions, 16384 actual coverage span comparisons against scalar nearest-span writer, nine 4096-step routes, 1728 full RGB565 serial/parallel comparisons. Minimum vertical voxel clearance by preset 35/22/35/34/17/42/22/22/21; one seam and 64/64 distinct sampled frames each. All 576 sampled frames contain pixels from finite separated runs; map counts 343/1290/221/1059/662/681/514/1304/279 multi-run columns. Ember 58 descending/48 ascending steps. Short arena refusal, memory guards, indexed output bounds, and view-only horizon verified. Published renderer, header, tests and registry blobs are checked against the local version. The host CTest timeout is extended to 300 seconds for sanitizer/runner variability.\n\nGallery pipeline extends the prior native campaign with nine stills, nine lossless native animations, 96 matched benchmark samples for each serial and parallel path, and source receipts. Owner-only `volume` plan has 18 windows, 96 samples by default, two repeats, 16-row stream and parallel projection/raster. Exact-head Linux/Windows and target build, reconstruction, gallery and owner bundle pending. No physical FPS claim; no hardware or serial access, flash, merge, Ready promotion or release. Draft/HOLD.\n",
+          "encoding": "utf-8",
+          "sha": "ef2cfd8450eb2db383eaf982ce5a0dfe8d168901",
+          "display_url": "https://github.com/techrote/CYD-VISI0NS/blob/6f49998d3d5bd9b43ebc9aca3939ca1e71e9710d/experiments/volume-expansion-001/README.md",
+          "display_title": "README.md"
+        },
+        "isError": false
+      }
+    }
+  ]
+}

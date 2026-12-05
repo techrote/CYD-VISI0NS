@@ -1,0 +1,234 @@
+Start testing: Dec 05 11:10 GMT Standard Time
+----------------------------------------------------------
+1/27 Testing: app_qualification
+1/27 Test: app_qualification
+Command: "C:/cyd-diviner/CYD-VISI0NS-pr-review-a/build-pr-31-001/Release/visions_tests.exe"
+Directory: C:/cyd-diviner/CYD-VISI0NS-pr-review-a/build-pr-31-001
+"app_qualification" start time: Dec 05 11:10 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS plasma presets=3 arena_budget=39528
+PASS interference presets=3 arena_budget=54360
+PASS warp presets=3 arena_budget=1128
+PASS spectral presets=3 arena_budget=6728
+PASS fractal presets=3 arena_budget=57608
+PASS gate presets=3 arena_budget=76800
+PASS ashfire presets=3 arena_budget=19360
+PASS kaleido presets=3 arena_budget=2304
+PASS glyphfall presets=3 arena_budget=640
+PASS attractor presets=3 arena_budget=57600
+PASS flowfield presets=3 arena_budget=25440
+PASS morphogen presets=3 arena_budget=84672
+PASS excitable presets=3 arena_budget=28800
+PASS organism presets=3 arena_budget=23400
+PASS feedback presets=3 arena_budget=76800
+PASS voxel presets=3 arena_budget=35584
+PASS reticulum presets=3 arena_budget=53088
+PASS fluid presets=3 arena_budget=79872
+PASS voxelworld presets=3 arena_budget=101376
+PASS tidelock presets=3 arena_budget=101376
+PASS squallglass presets=3 arena_budget=93184
+PASS canopy presets=3 arena_budget=101376
+PASS riftvoxel presets=3 arena_budget=101376
+PASS solarflux presets=3 arena_budget=5248
+PASS saltglass presets=3 arena_budget=101376
+PASS stormglass presets=3 arena_budget=101376
+PASS verdantsink presets=3 arena_budget=101376
+PASS citadelpass presets=3 arena_budget=93184
+PASS stormglass-v2a presets=3 arena_budget=101376
+PASS stormglass-v2b presets=3 arena_budget=101376
+PASS renaissance presets=3 arena_budget=101376
+PASS expedition presets=3 arena_budget=101376
+PASS atlas-celestial presets=3 arena_budget=101376
+PASS atlas-biomes presets=3 arena_budget=101376
+PASS atlas-voyager presets=3 arena_budget=101376
+PASS strata-depths presets=3 arena_budget=101376
+PASS strata-skyworks presets=3 arena_budget=101376
+PASS strata-frontier presets=3 arena_budget=101376
+PASS volume-relics presets=3 arena_budget=101376
+PASS volume-life presets=3 arena_budget=101376
+PASS volume-horizons presets=3 arena_budget=101376
+PASS app qualification checks=137773
+<end of output>
+Test time =  11.12 sec
+----------------------------------------------------------
+Test Passed.
+"app_qualification" end time: Dec 05 11:10 GMT Standard Time
+"app_qualification" time elapsed: 00:00:11
+----------------------------------------------------------
+
+2/27 Testing: command_protocol
+2/27 Test: command_protocol
+Command: "C:/cyd-diviner/CYD-VISI0NS-pr-review-a/build-pr-31-001/Release/command_tests.exe"
+Directory: C:/cyd-diviner/CYD-VISI0NS-pr-review-a/build-pr-31-001
+"command_protocol" start time: Dec 05 11:10 GMT Standard Time
+Output:
+----------------------------------------------------------
+command qualification: 20750 checks
+<end of output>
+Test time =   0.17 sec
+----------------------------------------------------------
+Test Passed.
+"command_protocol" end time: Dec 05 11:10 GMT Standard Time
+"command_protocol" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/27 Testing: population_qualification
+7/27 Test: population_qualification
+Command: "C:/cyd-diviner/CYD-VISI0NS-pr-review-a/build-pr-31-001/Release/population_tests.exe"
+Directory: C:/cyd-diviner/CYD-VISI0NS-pr-review-a/build-pr-31-001
+"population_qualification" start time: Dec 05 11:10 GMT Standard Time
+Output:
+----------------------------------------------------------
+Rolling FP32 one-step maximum concentration error=1.47574e-07
+Morphology rolling raster: 4392096 exact partitioned/boundary pixels
+Population sine: exhaustive 65536 phases, maximum absolute Q15 error=3.64609
+Voxel depth reciprocal: 2671833 exact signed quotient cases
+Ocean ray projection: 1877182 split-exact/Q12-bound cases
+{"scene":"gate","variant":"default","preset":0,"arena_bytes":76800,"frame_hash":"b4cf828e73c6f984","state_hash":"28af1fe939f5bc65","status":"PASS"}
+{"scene":"gate","variant":"default","preset":1,"arena_bytes":76800,"frame_hash":"398f6c2a837d7db5","state_hash":"9b458e02f067244","status":"PASS"}
+{"scene":"gate","variant":"default","preset":2,"arena_bytes":76800,"frame_hash":"5cee41feed60e49c","state_hash":"66a4adfb4fd450a7","status":"PASS"}
+{"scene":"ashfire","variant":"default","preset":0,"arena_bytes":19360,"frame_hash":"516732ceec91c604","state_hash":"c08012e5ad28a981","status":"PASS"}
+{"scene":"ashfire","variant":"default","preset":1,"arena_bytes":19360,"frame_hash":"9f1e255169863d5d","state_hash":"c37c5fcbff7de4c7","status":"PASS"}
+{"scene":"ashfire","variant":"default","preset":2,"arena_bytes":19360,"frame_hash":"ecba225693cac36c","state_hash":"d6ef9aaa6492a20d","status":"PASS"}
+{"scene":"kaleido","variant":"default","preset":0,"arena_bytes":2304,"frame_hash":"8ffee75ccd4fd49f","state_hash":"c8aaf0ec6cabb7bb","status":"PASS"}
+{"scene":"kaleido","variant":"default","preset":1,"arena_bytes":2304,"frame_hash":"125ae021f303304a","state_hash":"42216c6e5e610373","status":"PASS"}
+{"scene":"kaleido","variant":"default","preset":2,"arena_bytes":2304,"frame_hash":"e234faca267792cc","state_hash":"3170784d1aaa04fe","status":"PASS"}
+{"scene":"glyphfall","variant":"default","preset":0,"arena_bytes":640,"frame_hash":"92b277ba707182a2","state_hash":"6df3cae037fb5991","status":"PASS"}
+{"scene":"glyphfall","variant":"default","preset":1,"arena_bytes":640,"frame_hash":"bb8272d72aea0c5c","state_hash":"d105955c773f19bd","status":"PASS"}
+{"scene":"glyphfall","variant":"default","preset":2,"arena_bytes":640,"frame_hash":"f8b30a7666e32e21","state_hash":"2b9e81914ea2f645","status":"PASS"}
+{"scene":"attractor","variant":"default","preset":0,"arena_bytes":57600,"frame_hash":"6237ea1fc50ac0ee","state_hash":"4fa9812395401aa","status":"PASS"}
+{"scene":"attractor","variant":"default","preset":1,"arena_bytes":57600,"frame_hash":"174274c3a699ab7d","state_hash":"8b8471580e33e65e","status":"PASS"}
+{"scene":"attractor","variant":"default","preset":2,"arena_bytes":57600,"frame_hash":"3b17b7f9d1ea6cea","state_hash":"1ee83bbcec3909f0","status":"PASS"}
+{"scene":"flowfield","variant":"default","preset":0,"arena_bytes":25440,"frame_hash":"e48db90cfb2bd295","state_hash":"6a2aae4a8640aa9","status":"PASS"}
+{"scene":"flowfield","variant":"default","preset":1,"arena_bytes":25440,"frame_hash":"6ed76433d042c2b9","state_hash":"df39924328ca5db0","status":"PASS"}
+{"scene":"flowfield","variant":"default","preset":2,"arena_bytes":25440,"frame_hash":"573e77f12db2319c","state_hash":"13db51a1e7ff24a6","status":"PASS"}
+{"scene":"morphogen","variant":"default","preset":0,"arena_bytes":84672,"frame_hash":"4b941b3adbc834a0","state_hash":"37b3b0ce1d9785c","status":"PASS"}
+{"scene":"morphogen","variant":"default","preset":1,"arena_bytes":84672,"frame_hash":"80eda2c826bbb255","state_hash":"7a4d5cc0efb49319","status":"PASS"}
+{"scene":"morphogen","variant":"default","preset":2,"arena_bytes":84672,"frame_hash":"2961422f579ee296","state_hash":"ded4c6141abfff8b","status":"PASS"}
+{"scene":"excitable","variant":"default","preset":0,"arena_bytes":28800,"frame_hash":"816c044286d290b9","state_hash":"30aa440c3525a22e","status":"PASS"}
+{"scene":"excitable","variant":"default","preset":1,"arena_bytes":28800,"frame_hash":"b1e042b3469c6d6c","state_hash":"77deb2ef50a9a904","status":"PASS"}
+{"scene":"excitable","variant":"default","preset":2,"arena_bytes":28800,"frame_hash":"7ee4caa2e4e1d314","state_hash":"3ebcfd712c894694","status":"PASS"}
+{"scene":"organism","variant":"default","preset":0,"arena_bytes":23400,"frame_hash":"507dd4271b27bf75","state_hash":"4ffb5ab16ea63f40","status":"PASS"}
+{"scene":"organism","variant":"default","preset":1,"arena_bytes":23400,"frame_hash":"a07be7c56eda6b75","state_hash":"d3fe561cafb9e4ff","status":"PASS"}
+{"scene":"organism","variant":"default","preset":2,"arena_bytes":23400,"frame_hash":"6f9a03caeff9f5b5","state_hash":"8a6f5c7586435869","status":"PASS"}
+{"scene":"feedback","variant":"default","preset":0,"arena_bytes":76800,"frame_hash":"4fdca4c4aab2a17","state_hash":"18d44bc61bd5b526","status":"PASS"}
+{"scene":"feedback","variant":"default","preset":1,"arena_bytes":76800,"frame_hash":"cfbe6ae36fb9c2a6","state_hash":"f23372c00878b0b7","status":"PASS"}
+{"scene":"feedback","variant":"default","preset":2,"arena_bytes":76800,"frame_hash":"700bb98e01e8747d","state_hash":"ff484517c9deacca","status":"PASS"}
+{"scene":"voxel","variant":"default","preset":0,"arena_bytes":35584,"frame_hash":"f4da11b16e5a0d05","state_hash":"995b9b49f5b03368","status":"PASS"}
+{"scene":"voxel","variant":"default","preset":1,"arena_bytes":35584,"frame_hash":"c2e979ea6377004e","state_hash":"4532cd0116415b07","status":"PASS"}
+{"scene":"voxel","variant":"default","preset":2,"arena_bytes":35584,"frame_hash":"7fab5d7e0d57a0f2","state_hash":"45036b9e51e2b554","status":"PASS"}
+{"scene":"reticulum","variant":"default","preset":0,"arena_bytes":53088,"frame_hash":"7e8922bf86c42cf4","state_hash":"b00799ff53f53ab","status":"PASS"}
+{"scene":"reticulum","variant":"default","preset":1,"arena_bytes":53088,"frame_hash":"6f523f5c5f9149b8","state_hash":"2ee5d2367cb400b9","status":"PASS"}
+{"scene":"reticulum","variant":"default","preset":2,"arena_bytes":53088,"frame_hash":"cbfb13907fd95a09","state_hash":"6294689f1d28fa1d","status":"PASS"}
+{"scene":"fluid","variant":"default","preset":0,"arena_bytes":79872,"frame_hash":"e6b1fc1fa55deb2","state_hash":"c20cbe4081a417","status":"PASS"}
+{"scene":"fluid","variant":"default","preset":1,"arena_bytes":79872,"frame_hash":"fd7a745171bca251","state_hash":"5aa5acf5a17946e","status":"PASS"}
+{"scene":"fluid","variant":"default","preset":2,"arena_bytes":79872,"frame_hash":"57accba855d64741","state_hash":"e6f448a9707b8","status":"PASS"}
+{"scene":"voxelworld","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"e4a10bfe9977f59","state_hash":"d5801c7986fa307f","status":"PASS"}
+{"scene":"voxelworld","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"b9c7210df0afbfe7","state_hash":"ebea29b2e769487e","status":"PASS"}
+{"scene":"voxelworld","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"a280c8057554a4f6","state_hash":"524a42bca31e57d","status":"PASS"}
+{"scene":"tidelock","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"32dad1624a8753cb","state_hash":"3c95dd92c567acae","status":"PASS"}
+{"scene":"tidelock","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"cbcdf9c070a3fd41","state_hash":"bb566ee516a2b980","status":"PASS"}
+{"scene":"tidelock","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"f1eef2eaa848ffdd","state_hash":"7539f1e0a1056b12","status":"PASS"}
+{"scene":"squallglass","variant":"default","preset":0,"arena_bytes":93184,"frame_hash":"5d4e30581af0655e","state_hash":"69849317d8918c18","status":"PASS"}
+{"scene":"squallglass","variant":"default","preset":1,"arena_bytes":93184,"frame_hash":"60e50f148b8e2acb","state_hash":"5cba967e3e330139","status":"PASS"}
+{"scene":"squallglass","variant":"default","preset":2,"arena_bytes":93184,"frame_hash":"e316cb3b020f423f","state_hash":"2d1aa787b5821be","status":"PASS"}
+{"scene":"canopy","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"acdd2c1a27d93969","state_hash":"594e6a79404961d4","status":"PASS"}
+{"scene":"canopy","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"84ffa949310f30b3","state_hash":"1b816eacccdcc225","status":"PASS"}
+{"scene":"canopy","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"2ba90689af87ec3f","state_hash":"46b86e0cae04c432","status":"PASS"}
+{"scene":"riftvoxel","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"8267c24b957ff7d8","state_hash":"527ed7150069d18","status":"PASS"}
+{"scene":"riftvoxel","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"d2352c87147fef81","state_hash":"f6ecf8de0a3ec5bf","status":"PASS"}
+{"scene":"riftvoxel","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"f18e0ba17daf93ae","state_hash":"786690ff1a92ff3e","status":"PASS"}
+{"scene":"solarflux","variant":"default","preset":0,"arena_bytes":5248,"frame_hash":"1db00e7c0d909632","state_hash":"382485369389e7b9","status":"PASS"}
+{"scene":"solarflux","variant":"default","preset":1,"arena_bytes":5248,"frame_hash":"e5d3f1da08eb5e77","state_hash":"e8a126b2ae87977a","status":"PASS"}
+{"scene":"solarflux","variant":"default","preset":2,"arena_bytes":5248,"frame_hash":"2fc957e23f990ba9","state_hash":"d77465ffe67581e0","status":"PASS"}
+{"scene":"saltglass","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"6bbf557c319d3b0a","state_hash":"18f1e7fd2aaf72f","status":"PASS"}
+{"scene":"saltglass","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"4b181ad1eccb9580","state_hash":"c81f293db52e0b6","status":"PASS"}
+{"scene":"saltglass","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"cb222e2deaaaa602","state_hash":"82cfc9d4a29106a1","status":"PASS"}
+{"scene":"stormglass","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"1d5a34dfab73e94e","state_hash":"9584e7e4173d3bf7","status":"PASS"}
+{"scene":"stormglass","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"5ba25c6bc9970ae9","state_hash":"3c4753cea6763d75","status":"PASS"}
+{"scene":"stormglass","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"810cd0578b4b232e","state_hash":"e07041da05142574","status":"PASS"}
+{"scene":"verdantsink","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"7687910bd4778ed3","state_hash":"b76b64268839a5ce","status":"PASS"}
+{"scene":"verdantsink","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"130937f2dd204bfc","state_hash":"5766102ede6f625f","status":"PASS"}
+{"scene":"verdantsink","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"1bae0ab4ed79d4cb","state_hash":"77760c15dbce2cac","status":"PASS"}
+{"scene":"citadelpass","variant":"default","preset":0,"arena_bytes":93184,"frame_hash":"c094a2c6bd1d602","state_hash":"e89f6a91e719fd17","status":"PASS"}
+{"scene":"citadelpass","variant":"default","preset":1,"arena_bytes":93184,"frame_hash":"9442e2fd01c43abe","state_hash":"48573d940ca9ad2e","status":"PASS"}
+{"scene":"citadelpass","variant":"default","preset":2,"arena_bytes":93184,"frame_hash":"fa4b439113365195","state_hash":"c99871a7a26d806d","status":"PASS"}
+{"scene":"stormglass-v2a","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"d7d383b05e6f5eb6","state_hash":"d1bf14ed528973f7","status":"PASS"}
+{"scene":"stormglass-v2a","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"71e569f289914ceb","state_hash":"e49bdaa88605634a","status":"PASS"}
+{"scene":"stormglass-v2a","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"dfcdbcf4750d77f6","state_hash":"d2b39ceaba4fc9fb","status":"PASS"}
+{"scene":"stormglass-v2b","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"a83032ed771d4eef","state_hash":"6957dd73e7d0289f","status":"PASS"}
+{"scene":"stormglass-v2b","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"a41de824a3e0bbbd","state_hash":"f67d403892782a5f","status":"PASS"}
+{"scene":"stormglass-v2b","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"6ce981add5d42d8c","state_hash":"d9bbf32807c38f68","status":"PASS"}
+{"scene":"renaissance","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"79a224d41dd3226a","state_hash":"a8180fc916e30b4e","status":"PASS"}
+{"scene":"renaissance","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"512ed28b50f18312","state_hash":"1c206c7132d8d6f8","status":"PASS"}
+{"scene":"renaissance","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"f79e0460ce95e74b","state_hash":"373f5185775b6056","status":"PASS"}
+{"scene":"expedition","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"979dddc8d6dc9f2c","state_hash":"6d4315b2494c1ea7","status":"PASS"}
+{"scene":"expedition","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"1456cd0b75a6e2df","state_hash":"ec8afa0219914fd4","status":"PASS"}
+{"scene":"expedition","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"c020fe7b60ee8e3f","state_hash":"727998c8b967ce72","status":"PASS"}
+{"scene":"atlas-celestial","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"1b7c2cc7f9051ca1","state_hash":"5e9f6d435950bf40","status":"PASS"}
+{"scene":"atlas-celestial","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"2639a28239a8ebfd","state_hash":"fed3e016ffd96778","status":"PASS"}
+{"scene":"atlas-celestial","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"4d211e040e72564b","state_hash":"a2b6f7ebdaa26822","status":"PASS"}
+{"scene":"atlas-biomes","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"3fd4b01816f4cbb5","state_hash":"21d8181d6c67553e","status":"PASS"}
+{"scene":"atlas-biomes","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"bc8806e969db4e25","state_hash":"46a82eb0eb038232","status":"PASS"}
+{"scene":"atlas-biomes","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"198fd17957c48c39","state_hash":"9f2e24ea5c0ecb3e","status":"PASS"}
+{"scene":"atlas-voyager","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"495584673f01347c","state_hash":"1b3a09105e8cf4b3","status":"PASS"}
+{"scene":"atlas-voyager","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"6dde9981042c7853","state_hash":"b8b71b4a051c65b8","status":"PASS"}
+{"scene":"atlas-voyager","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"26f1d3f25f876dcf","state_hash":"153be78546ad384b","status":"PASS"}
+{"scene":"strata-depths","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"3705cbe4e8bae757","state_hash":"9d61305f3f455ed7","status":"PASS"}
+{"scene":"strata-depths","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"cc69108d4365ced2","state_hash":"19587f229806ab11","status":"PASS"}
+{"scene":"strata-depths","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"e700fcdec4744235","state_hash":"698db6bf7a9f824f","status":"PASS"}
+{"scene":"strata-skyworks","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"f93836d89ff53675","state_hash":"421c6f59dffb19b9","status":"PASS"}
+{"scene":"strata-skyworks","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"8bd4f1f3b11dcdcd","state_hash":"e721f956cb11aebc","status":"PASS"}
+{"scene":"strata-skyworks","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"5ed7040a0552250d","state_hash":"2d82293d585490bc","status":"PASS"}
+{"scene":"strata-frontier","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"d379755d9a1f1ebc","state_hash":"38e3d6664c7f6b2b","status":"PASS"}
+{"scene":"strata-frontier","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"9f681858c0676a86","state_hash":"198b496fbf575a7c","status":"PASS"}
+{"scene":"strata-frontier","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"931176937d080884","state_hash":"f7d1a33c4ec5e35a","status":"PASS"}
+{"scene":"volume-relics","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"543a1666be9ae80e","state_hash":"5a0443b94854894e","status":"PASS"}
+{"scene":"volume-relics","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"acb2510a3a6e6d58","state_hash":"45f94e80167e884f","status":"PASS"}
+{"scene":"volume-relics","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"b53b8f49de82c6b3","state_hash":"60b9ff7fbcc661d4","status":"PASS"}
+{"scene":"volume-life","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"bb8425357ba615a8","state_hash":"a0c5781b7a680add","status":"PASS"}
+{"scene":"volume-life","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"a8908007e82d364","state_hash":"437ae7da2ae0d536","status":"PASS"}
+{"scene":"volume-life","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"8f6f15ba4daa2caa","state_hash":"5ff84eb6ab734d94","status":"PASS"}
+{"scene":"volume-horizons","variant":"default","preset":0,"arena_bytes":101376,"frame_hash":"847e64e733d5dd44","state_hash":"17459ad5d276b379","status":"PASS"}
+{"scene":"volume-horizons","variant":"default","preset":1,"arena_bytes":101376,"frame_hash":"d0be313a406f3b44","state_hash":"d7980f7bb85fd498","status":"PASS"}
+{"scene":"volume-horizons","variant":"default","preset":2,"arena_bytes":101376,"frame_hash":"e58cdf439c02b0e8","state_hash":"dbe16ca27d65d47a","status":"PASS"}
+{"scene":"morphogen","variant":"fp32-rolling","preset":0,"arena_bytes":84672,"frame_hash":"77d2e0f0a9dab1f4","state_hash":"99083a1765e3e4a","status":"PASS"}
+{"scene":"morphogen","variant":"fp32-rolling","preset":1,"arena_bytes":84672,"frame_hash":"398a9a1d4ae8c5f5","state_hash":"1b968046432cea74","status":"PASS"}
+{"scene":"morphogen","variant":"fp32-rolling","preset":2,"arena_bytes":84672,"frame_hash":"9b27ad6d51bf8740","state_hash":"254994a91e84486b","status":"PASS"}
+Population qualification: PASS (108 presets plus 3 FP32 variants, replay, bounds, spans, admission, parameter corners, Q12 bounds, packed-byte oracle, trail-diffusion oracle, sine tolerance, exact signed quotient recurrences, ocean ray projection)
+<end of output>
+Test time =  18.00 sec
+----------------------------------------------------------
+Test Passed.
+"population_qualification" end time: Dec 05 11:11 GMT Standard Time
+"population_qualification" time elapsed: 00:00:18
+----------------------------------------------------------
+
+12/27 Testing: volume_voxel_qualification
+12/27 Test: volume_voxel_qualification
+Command: "C:/cyd-diviner/CYD-VISI0NS-pr-review-a/build-pr-31-001/Release/volume_voxel_tests.exe"
+Directory: C:/cyd-diviner/CYD-VISI0NS-pr-review-a/build-pr-31-001
+"volume_voxel_qualification" start time: Dec 05 11:11 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS 561 masks, 100000 run reconstructions, 16384 scalar coverage spans
+volume-relics preset 0: 4096 steps, 1 seams, min clearance 35, 343 multi-run columns, 64 distinct frames, suspended frames 64 max pixels 23450, descent/ascent 0/0, 192 exact parallel frames
+volume-relics preset 1: 4096 steps, 1 seams, min clearance 22, 1290 multi-run columns, 64 distinct frames, suspended frames 64 max pixels 35691, descent/ascent 0/0, 192 exact parallel frames
+volume-relics preset 2: 4096 steps, 1 seams, min clearance 35, 221 multi-run columns, 64 distinct frames, suspended frames 64 max pixels 26974, descent/ascent 0/0, 192 exact parallel frames
+volume-life preset 0: 4096 steps, 1 seams, min clearance 34, 1059 multi-run columns, 64 distinct frames, suspended frames 64 max pixels 20578, descent/ascent 0/0, 192 exact parallel frames
+volume-life preset 1: 4096 steps, 1 seams, min clearance 17, 662 multi-run columns, 64 distinct frames, suspended frames 64 max pixels 46978, descent/ascent 0/0, 192 exact parallel frames
+volume-life preset 2: 4096 steps, 1 seams, min clearance 42, 681 multi-run columns, 64 distinct frames, suspended frames 64 max pixels 29365, descent/ascent 0/0, 192 exact parallel frames
+volume-horizons preset 0: 4096 steps, 1 seams, min clearance 22, 514 multi-run columns, 64 distinct frames, suspended frames 64 max pixels 54783, descent/ascent 0/0, 192 exact parallel frames
+volume-horizons preset 1: 4096 steps, 1 seams, min clearance 22, 1304 multi-run columns, 64 distinct frames, suspended frames 64 max pixels 49411, descent/ascent 0/0, 192 exact parallel frames
+volume-horizons preset 2: 4096 steps, 1 seams, min clearance 21, 279 multi-run columns, 64 distinct frames, suspended frames 64 max pixels 16048, descent/ascent 58/48, 192 exact parallel frames
+PASS: nine Volume effects, 36864 route steps, 1728 exact parallel frames
+<end of output>
+Test time =  41.28 sec
+----------------------------------------------------------
+Test Passed.
+"volume_voxel_qualification" end time: Dec 05 11:11 GMT Standard Time
+"volume_voxel_qualification" time elapsed: 00:00:41
+----------------------------------------------------------
+
+End testing: Dec 05 11:11 GMT Standard Time

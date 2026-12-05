@@ -1,0 +1,16 @@
+{
+  "repo": "techrote/CYD-VISI0NS",
+  "number": 33,
+  "url": "https://github.com/techrote/CYD-VISI0NS/pull/33",
+  "title": "[DRAFT/HOLD] AETHER-EXPANSION-001 — nine native world-space particle environments",
+  "body": "Stacked experimental successor to #32 at `60cf14aea9d004315f367162cea8a3aaa0145b9f`. Adds Rainlit Coast, Blizzard Basin, Sirocco Dunes, Firefly Fen, Spore Bloom, Pelagic Drift, Meteor Dusk, Ion Vortex and Ashfall Descent. 512 persistent independent 3D particles, tiled sprite admission and per-column depth-tested terrain/particle visibility. Full 320×240 output, 98,560-byte arena (2,816 bytes below inherited ceiling), no PSRAM or clock changes. Local Release 9/9 dedicated CTests PASS, 36,864 steps, 1,728 exact serial/parallel frame comparisons, 576 visible distinct sampled particle states, and an independent nearest-hit oracle. Local native gallery and matched host benchmark frames produced; published code/test/registry/build blobs verified. Exact-head hosted Linux/Windows/ESP32 and owner bundle pending; physical FPS and panel acceptance not run. Stylized particles with quantized depth, dithered coverage and periodic terrain, not a physical weather simulator. No hardware/serial access, flashing, merge or promotion. See experiments/aether-expansion-001/README.md.",
+  "head": "renaissance/aether-expansion-001",
+  "head_sha": "da539f625b7120abe6fd1323ebb758536d8bdb67",
+  "base": "renaissance/kinetic-expansion-001",
+  "base_sha": "60cf14aea9d004315f367162cea8a3aaa0145b9f",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "mergeable": true,
+  "local_ref": "refs/remotes/origin/pr-review-33"
+}

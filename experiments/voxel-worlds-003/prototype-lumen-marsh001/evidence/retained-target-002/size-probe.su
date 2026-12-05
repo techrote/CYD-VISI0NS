@@ -1,0 +1,15 @@
+scene.h:97:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const	32	static
+lumen_marsh.cpp:45:20:virtual const visions::SceneInfo& visions::population::{anonymous}::LumenMarsh::info() const	32	static
+lumen_marsh.cpp:46:8:virtual bool visions::population::{anonymous}::LumenMarsh::supportsParallelUpdate() const	32	static
+lumen_marsh.cpp:66:8:virtual void visions::population::{anonymous}::LumenMarsh::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const	32	static
+lumen_marsh.cpp:69:12:virtual uint64_t visions::population::{anonymous}::LumenMarsh::stateHash() const	80	static
+lumen_marsh.cpp:38:7:visions::population::{anonymous}::LumenMarsh::~LumenMarsh()	32	static
+lumen_marsh.cpp:38:7:virtual visions::population::{anonymous}::LumenMarsh::~LumenMarsh()	32	static
+lumen_marsh.cpp:61:8:virtual void visions::population::{anonymous}::LumenMarsh::updateBatch(const visions::FrameContext*, unsigned int)	144	static
+lumen_marsh.cpp:59:8:virtual void visions::population::{anonymous}::LumenMarsh::setHorizonRow(int16_t, const visions::Parameters&)	160	static
+lumen_marsh.cpp:53:8:virtual bool visions::population::{anonymous}::LumenMarsh::init(visions::Arena&, uint32_t, unsigned int)	144	static
+lumen_marsh.cpp:203:141:static void visions::population::{anonymous}::LumenMarsh::project(visions::ComputeExecutor*)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)	128	static
+lumen_marsh.cpp:60:8:virtual void visions::population::{anonymous}::LumenMarsh::update(const visions::FrameContext&)	160	static
+lumen_marsh.cpp:207:8:visions::Scene* visions::population::makeLumenMarsh(bool, visions::population::LumenWork*)	32	static
+lumen_marsh.cpp:208:6:bool visions::population::lumenMarshView(const visions::Scene*, visions::population::LumenView&)	32	static
+lumen_marsh.cpp:209:9:visions::Palette visions::population::lumenMarshPalette(unsigned int)	64	static

@@ -1,0 +1,15 @@
+SYNTHETIC temporary guard/controller fixtures only; actual package validation; NO ports or new physical measurements.
+test_all72_fixed_trace_and_repeat_structure (__main__.Tests.test_all72_fixed_trace_and_repeat_structure) ... ok
+test_configuration_input_loss_stops_before_further_uart (__main__.Tests.test_configuration_input_loss_stops_before_further_uart) ... ok
+test_packet_identity_counter_preset_and_native_mutations (__main__.Tests.test_packet_identity_counter_preset_and_native_mutations) ... ok
+test_plan_summary_order_and_old_packages_reject (__main__.Tests.test_plan_summary_order_and_old_packages_reject) ... ok
+test_raw_roundtrip_noise_tx_and_missing_quartet (__main__.Tests.test_raw_roundtrip_noise_tx_and_missing_quartet) ... ok
+[1/1] atlas-celestial p0 r0 smoke batch=0 N=1 cap=0 final_App_steps=126
+test_real_controller_smoke_and_uncertainty_no_more_uart (__main__.Tests.test_real_controller_smoke_and_uncertainty_no_more_uart) ... ok
+test_saved_configuration_canonical_bound (__main__.Tests.test_saved_configuration_canonical_bound) ... ok
+test_short_write_is_not_retried (__main__.Tests.test_short_write_is_not_retried) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.864s
+
+OK

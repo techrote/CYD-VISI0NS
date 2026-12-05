@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "evidence": "source format/capacity bound; no UART execution",
+  "physical": "NOT-RUN",
+  "integer_bounds": "full uint32/uint64 decimal widths",
+  "string_bounds": {
+    "source": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source_tree_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "source_dirty": "false",
+    "build_identity": "VISIONS_BUILD:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:clean:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "chip": "ESP32-PICO-V3-02",
+    "mac": "ff:ff:ff:ff:ff:ff",
+    "scene": "stormglass-v2n-interleaved",
+    "transport": "window",
+    "model": "first-order",
+    "failure": "Async probe synchronous scene restoration failed",
+    "ready": "false",
+    "horizon_override_row": "144",
+    "image_state": "-2147483648",
+    "state_result": "-2147483648",
+    "qualification_reject": "false",
+    "simulation": "one-fixed-step-per-present",
+    "paused": "false",
+    "hud": "false",
+    "parallel": "false",
+    "compute": "false",
+    "damage": "false",
+    "prepare_before_wait": "false",
+    "batch_updates": "false",
+    "touch_ready": "false",
+    "cpu_sampler": "false",
+    "compute_supported": "false"
+  },
+  "records": {
+    "status": {
+      "payload_bytes": 1476,
+      "ring_bytes": 1477,
+      "format_sha256": "61c28aeac3f655f5256d4c04cd62c2029fec456e3a9fecd7edcbaa713df2e2f1"
+    },
+    "touch_status": {
+      "payload_bytes": 272,
+      "ring_bytes": 273,
+      "format_sha256": "fef08efd658a50eb9d557ad7bf131d50f1a09a1f907fb003ed07c474e9d535d2"
+    },
+    "resource_status": {
+      "payload_bytes": 389,
+      "ring_bytes": 390,
+      "format_sha256": "4ab763e41a94680b162c9235b35436271e19238f9518cf2fb7903d2bcf936fb9"
+    },
+    "ota_status": {
+      "payload_bytes": 360,
+      "ring_bytes": 361,
+      "format_sha256": "b475f5f3fdba083291bc70dcb45cb041026d8faa90b2738cbcd1a216ab2a9b2c"
+    },
+    "trace_begin": {
+      "payload_bytes": 717,
+      "ring_bytes": 718,
+      "format_sha256": "55dc6cbba77f7f8c395382380abf0e99577e1e5f8b57aee26e333820f18b524f"
+    },
+    "bench_begin": {
+      "payload_bytes": 595,
+      "ring_bytes": 596,
+      "format_sha256": "0495fdec347fd961d625def6c7889462a3525add1994786ea37c1880dea82a19"
+    },
+    "sample": {
+      "payload_bytes": 649,
+      "ring_bytes": 650,
+      "format_sha256": "77d5df0b4461c93a07caffe2068497ec4947640f99986b2ed6c76f883dd251c6"
+    },
+    "trace_end": {
+      "payload_bytes": 794,
+      "ring_bytes": 795,
+      "format_sha256": "ef3b65ddf9210ece767c085d16489739357f5f948aeec999c801a3fbf6cdd5fd"
+    },
+    "bench_end": {
+      "payload_bytes": 476,
+      "ring_bytes": 477,
+      "format_sha256": "86693d1093df95dc5414160261fb76cff9890e9bb76125a579250beb1dd5b8e4"
+    }
+  },
+  "format_buffer_bytes": 1536,
+  "ring_usable_bytes": 4095,
+  "finish_free_greater_than": 3400,
+  "finish_batch_bytes": 3296,
+  "minimum_remaining_ring_bytes": 105,
+  "status_burst_bytes": 2501,
+  "finish_case_bytes": {
+    "bench_end": 2978,
+    "trace_end": 3296
+  },
+  "source_sha256": {
+    "src\\platform\\esp32\\main.cpp": "ea74acf4b7bec5a9a9c25c0d56ff30270deccdc643a612397e5601cc7cf35f8e",
+    "src\\platform\\esp32\\telemetry.h": "17b2f5d56903dcaa1a2d06a334d252961cc89849c58137efe42723a73a9a7bec",
+    "include\\visions\\build.h": "f0a06cdeb6b01832979b45da1ba531a201128e91eab29db80150ccd96c56997e",
+    "src\\population\\population.cpp": "b0fdbd07529c24c33746795b6c557a2b87a37f060c6321e83a84ef2a7353d86e",
+    "src\\kernel_scenes\\registry.cpp": "c1ecd5ee30120a8c085dca02bdb3d1cf3eb5306eb1f0fb1a3a6b186e7231514d"
+  }
+}

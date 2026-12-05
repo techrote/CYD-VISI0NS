@@ -1,0 +1,146 @@
+{
+  "outcome": "FAILED_NO_RETRY",
+  "scope": "Prelaunch exact host-source snapshot and post-child stability; the child owns physical identity/capture gates",
+  "started_utc": "2026-12-05T13:40:42.187627+00:00",
+  "command": [
+    "C:\\Users\\_\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-batch-comparison001\\capture.py",
+    "capture",
+    "--profile",
+    "smoke",
+    "--package",
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-integration001/candidate-image-001/ota-app-only",
+    "--install-receipt",
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-integration001/install-candidate-001/receipt.json",
+    "--oracle-manifest",
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/smoke-oracles-002/manifest.json",
+    "--output",
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/smoke-run-001",
+    "--tool-freeze-receipt",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-batch-comparison001\\smoke-tools-001\\receipt.json"
+  ],
+  "forwarded_capture_arguments": [
+    "capture",
+    "--profile",
+    "smoke",
+    "--package",
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-integration001/candidate-image-001/ota-app-only",
+    "--install-receipt",
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-integration001/install-candidate-001/receipt.json",
+    "--oracle-manifest",
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/smoke-oracles-002/manifest.json",
+    "--output",
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/smoke-run-001"
+  ],
+  "capture_profile": "smoke",
+  "capture_repeats": 1,
+  "capture_output_path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-batch-comparison001\\smoke-run-001",
+  "candidate_package_path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-batch-integration001\\candidate-image-001\\ota-app-only",
+  "install_receipt_path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-batch-integration001\\install-candidate-001\\receipt.json",
+  "python_executable": "C:\\Users\\_\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "python_version": "3.13.16 (tags/v3.13.16:cbc944f, Sep 30 2026, 19:17:50) [MSC v.1944 64 bit (AMD64)]",
+  "python_executable_sha256": "31fe10b4ed82a2f960af0ef9931f46a4b84ff286f8b6ffd9dee098cf4f10f17f",
+  "firmware_fingerprint_before": [
+    "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+    false
+  ],
+  "files": {
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/catalog.json": {
+      "sha256": "f18ddc1e3a92b04696c4ef0a4ed0d09761d1beb51666a7d4f1adb39e3973c225",
+      "bytes": 14003,
+      "mtime_ns": 1796469776623583000
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/pr_rig.py": {
+      "sha256": "fc5d9175e4f5653f4f7d610f7d1c36bba68cd7716cde356eb6a1e9bb52739ac4",
+      "bytes": 10798,
+      "mtime_ns": 1796470534410897400
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/analyze.py": {
+      "sha256": "9148cca362004164aea84ca840cebddc46a79679148f866daf705de0a020f539",
+      "bytes": 23269,
+      "mtime_ns": 1796475645894463800
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/batch_compare_rig.py": {
+      "sha256": "8657bcb00e7f11e959e1fe184f20976e1cd4425444489126e948a1928a1c09ac",
+      "bytes": 40124,
+      "mtime_ns": 1796477728692996900
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/capture.py": {
+      "sha256": "bb185e0e7132724c4808d2e17de2703458d56f6f604369448e5b0989401b9c37",
+      "bytes": 18587,
+      "mtime_ns": 1796475708311780600
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/generate_oracles.py": {
+      "sha256": "479aeadd9f5498eea498b50f0051915acca5529509b96d3df2edf8d63f3e8356",
+      "bytes": 9933,
+      "mtime_ns": 1796477749133136200
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/representatives.json": {
+      "sha256": "f00c5df9bcc50aeebda731c3171e37a65bc86b5606a2ada6ac359cd9bbaf0338",
+      "bytes": 3155,
+      "mtime_ns": 1796473519206443200
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/run_frozen_capture.py": {
+      "sha256": "443d5f4143efaa29515bccb7c64f99c5e3fb2c2249eff7fba8b36d29d86c0b28",
+      "bytes": 8488,
+      "mtime_ns": 1796475388110394900
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/SOURCE-LINEAGE.json": {
+      "sha256": "8e58d9223a8cb3b6d7f446f852196a51b8ad49220289d884da3a86950756aca1",
+      "bytes": 3660,
+      "mtime_ns": 1796475635493260200
+    },
+    "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/campaign.py": {
+      "sha256": "8d82c27405ff1868d0850603c10264cd60ddcdc4fc32a4db87f5fbd7dede3b55",
+      "bytes": 12524,
+      "mtime_ns": 1796446580033811200
+    },
+    "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/generate.py": {
+      "sha256": "ca947d481efe99ac65a8a69247360d98ca63091a824496bde2bc89115a170520",
+      "bytes": 7077,
+      "mtime_ns": 1796447229833447900
+    },
+    "experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/capture_scene_matrix.py": {
+      "sha256": "638a74c81ffbd32c6a725df80a2334e038b8b813f0f53af33b0775fa47d7d666",
+      "bytes": 24560,
+      "mtime_ns": 1796434226476428600
+    },
+    "experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/batch_rig.py": {
+      "sha256": "7ca182e9680928fd7a64829fc56e6a0f32961a90dcd8f9490cbcdb08868bb578",
+      "bytes": 16192,
+      "mtime_ns": 1796452830237261500
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/tip36-exact-batch.patch": {
+      "sha256": "0e47efd98304dd9c07efa2abc99f82719ce2a722862adbef40e03e41d68dad80",
+      "bytes": 4735,
+      "mtime_ns": 1796469604977199300
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/dynamic-batch.patch": {
+      "sha256": "7c94c7718ef93963b7f021f80b6ce881db7c83ff00a397db956767ac7ad866e2",
+      "bytes": 12539,
+      "mtime_ns": 1796472225192124700
+    },
+    "tools/source_tree_fingerprint.py": {
+      "sha256": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f",
+      "bytes": 2903,
+      "mtime_ns": 1796398950859266200
+    }
+  },
+  "child_exit_code": 1,
+  "changed_sources": [],
+  "firmware_fingerprint_after": [
+    "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+    false
+  ],
+  "child_output_sha256": "17fb1242769056d419ef6d7d4b21ff11cc7d79e1f9d07a2c191e957dabc66f99",
+  "error": "ValueError: capture child failed; no retry or restoration was sent",
+  "child_cleanup": {
+    "pid": 36448,
+    "actions": [],
+    "exit_code": 1,
+    "still_running": false
+  },
+  "protocol_closure_uncertain": false,
+  "recovery": "No retry/restoration command was sent. Confirm child exit and obtain a fresh non-reset identity/status before another physical action.",
+  "finished_utc": "2026-12-05T13:40:49.659327+00:00"
+}

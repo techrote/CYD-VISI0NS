@@ -1,0 +1,92 @@
+{
+  "scope": "Same new Scene hook/header and O3/noexception/nortti compiler flags; actual original versus candidate translation-unit text. Not linked app flash cost or cycles.",
+  "rows": [
+    {
+      "family": "atlas",
+      "reference_source_sha256": "30166d7a7f6f0dc0236ea682fc1becb51d4eb3ff0a2e05ac9483860f2bae09b4",
+      "reference_object_sha256": "c0b5d3538cd3ddc013fd9b1e7d3ea147a76a18d380f267f0d78a2223b7eb5b15",
+      "candidate_object_sha256": "5581b9c85961219bc0ee445dae3d5841b3b3d94fa3c1d27f2dde23d90422cf12",
+      "reference_text": 23691,
+      "candidate_text": 23767,
+      "text_delta": 76,
+      "reference_literal": 492,
+      "candidate_literal": 580,
+      "reference_data": 0,
+      "reference_bss": 0,
+      "argv": [
+        "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+        "-std=gnu++17",
+        "-O3",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-fstack-usage",
+        "-MD",
+        "-DARDUINO=10819",
+        "-I",
+        "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\batch-candidate-001\\include",
+        "-c",
+        "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-28-head\\src\\population\\atlas_voxel.cpp",
+        "-o",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\evidence\\target-001\\atlas-same-abi-reference.o"
+      ]
+    },
+    {
+      "family": "strata",
+      "reference_source_sha256": "762bb673f615440495526e58f49c9c2451687f511bce52a39ce7ed1a6e915f77",
+      "reference_object_sha256": "fe5f9f6c78b976282d311fef1413d113223f2bf4f83b47329a94d5f084f99f5b",
+      "candidate_object_sha256": "34dbb8102b523375f4d853fb3344c314ce5cc05fdbdd1fcda5276395d8ea2106",
+      "reference_text": 16657,
+      "candidate_text": 16711,
+      "text_delta": 54,
+      "reference_literal": 392,
+      "candidate_literal": 452,
+      "reference_data": 0,
+      "reference_bss": 0,
+      "argv": [
+        "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+        "-std=gnu++17",
+        "-O3",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-fstack-usage",
+        "-MD",
+        "-DARDUINO=10819",
+        "-I",
+        "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\batch-candidate-001\\include",
+        "-c",
+        "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-30-head\\src\\population\\strata_voxel.cpp",
+        "-o",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\evidence\\target-001\\strata-same-abi-reference.o"
+      ]
+    },
+    {
+      "family": "volume",
+      "reference_source_sha256": "cc8335db06c49e66e36146730cd8b2b661c5d10d9429ed7071e4767556ff95d4",
+      "reference_object_sha256": "22c8840843d24812f8fdb4af17f104d8542dc2983d98c60cbda813be0f13f255",
+      "candidate_object_sha256": "2d9895a15d83ad224707f7002bea8470f0b7860a7e51b58a94b5c0698f796c87",
+      "reference_text": 24917,
+      "candidate_text": 24943,
+      "text_delta": 26,
+      "reference_literal": 440,
+      "candidate_literal": 520,
+      "reference_data": 0,
+      "reference_bss": 0,
+      "argv": [
+        "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+        "-std=gnu++17",
+        "-O3",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-fstack-usage",
+        "-MD",
+        "-DARDUINO=10819",
+        "-I",
+        "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\batch-candidate-001\\include",
+        "-c",
+        "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-31-head\\src\\population\\volume_voxel.cpp",
+        "-o",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\evidence\\target-001\\volume-same-abi-reference.o"
+      ]
+    }
+  ]
+}

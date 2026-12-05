@@ -1,0 +1,19 @@
+{
+  "outcome": "FAIL",
+  "scope": "NONINSTALLABLE CLASSIC-LX6 RELOCATABLE RETENTION/RESOURCE PROBE; no RTOS execution, heap admission or physical performance result",
+  "resources": {},
+  "inputs_sha256": {
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-voxel-double-index-002\\target-probe\\config.json": "9bf8678a053d2151857813e3235b47e3ea9dadb6aa2b3cef767f63c801f3e075",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-voxel-double-index-002\\target-probe\\probe.cpp": "d95a8820e0d93f3a9098bd0d6e837c2086689a85e262bc4f007ff8ff6abe2b4a",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-voxel-double-index-002\\double_index.cpp": "c1957a2a448f88fee70dc4ce8c919343136687620954bc848c541ab044366dde",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-voxel-double-index-002\\double_index.h": "c0db7d71a0a99fda0687e1569ea293d41d457691f21fa0cffd1bced4549dff1f",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-voxel-double-index-002\\platform_freertos.h": "5ffa3527bb853e9a2daf3bfd5360b83a2644243cb494217d247f0cd21450dfa1",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-voxel-double-index-002\\platform.h": "d572deaaabb65b5a498e09a3026f588b4dcf32c16ee5ed5ac57c4e5250238579",
+    "C:\\Users\\_\\.platformio\\packages\\framework-arduinoespressif32\\tools\\sdk\\esp32\\qio_qspi\\include\\sdkconfig.h": "93480847ddf04cf0bb3c1e2aba1b0707eca15ec4d5acdba93a0b3dce32be2241"
+  },
+  "nominal_extra_heap_bytes": null,
+  "allocation_note": "Nominal arithmetic excludes allocator overhead/fragmentation. StaticTask_t is API control storage size; RTOS-owned task reclamation may be deferred. No allocation was exercised.",
+  "artifact_sha256": {
+    "commands.jsonl": "46217a90704ee0d0625ced2160c9506ba6144a4c5ffa7d1184bbb16552a4591b"
+  }
+}

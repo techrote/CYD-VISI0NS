@@ -1,0 +1,33 @@
+{
+  "scope": "OFFLINE; no UART",
+  "environment": "cyd-serial-ota-async-admission",
+  "port": "COM28",
+  "mac": "b8:bb:11:82:b2:24",
+  "repeats": 1,
+  "commands": [
+    "status",
+    "pause 1",
+    "hud 0",
+    "cap 30",
+    "asyncprobe 1",
+    "idle at least1 second",
+    "status"
+  ],
+  "phases": [
+    "before-release",
+    "released",
+    "back-allocated",
+    "engine-started",
+    "job-promoted",
+    "engine-stopped",
+    "back-freed",
+    "idle-grace",
+    "restored"
+  ],
+  "unknowns": [
+    "restored first pixels",
+    "optical cadence",
+    "RTOS deferred reclamation",
+    "FPS/endurance"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "outcome": "PASS",
+  "scope": "NONINSTALLABLE CLASSIC-LX6 RELOCATABLE RETENTION/RESOURCE PROBE; no RTOS execution, heap admission or physical performance result",
+  "resources": {
+    "engine_object_bytes": 4,
+    "impl_control_bytes": 2272,
+    "slot_snapshot_job_bytes": 720,
+    "frame_context_bytes": 28,
+    "copied_four_context_bytes": 112,
+    "palette_bytes": 512,
+    "mutex_bytes": 88,
+    "condition_bytes": 368,
+    "worker_bytes": 20,
+    "map_front_span_bytes": 101376,
+    "back_span_bytes": 76800,
+    "producer_stack_request_bytes": 8192,
+    "static_tcb_api_bytes": 344,
+    "waiter_slots": 4,
+    "producer_core": 0,
+    "display_owner_core": 1,
+    "producer_priority": 1,
+    "tick_hz": 1000,
+    "static_allocation_enabled": 1,
+    "static_semaphore_bytes": 84,
+    "semaphore_handle_bytes": 4,
+    "stats_bytes": 80
+  },
+  "inputs_sha256": {
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-voxel-double-index-002\\target-probe\\config.json": "9bf8678a053d2151857813e3235b47e3ea9dadb6aa2b3cef767f63c801f3e075",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-voxel-double-index-002\\target-probe\\probe.cpp": "d95a8820e0d93f3a9098bd0d6e837c2086689a85e262bc4f007ff8ff6abe2b4a",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-voxel-double-index-002\\double_index.cpp": "c1957a2a448f88fee70dc4ce8c919343136687620954bc848c541ab044366dde",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-voxel-double-index-002\\double_index.h": "c0db7d71a0a99fda0687e1569ea293d41d457691f21fa0cffd1bced4549dff1f",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-voxel-double-index-002\\platform_freertos.h": "5ffa3527bb853e9a2daf3bfd5360b83a2644243cb494217d247f0cd21450dfa1",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-voxel-double-index-002\\platform.h": "d572deaaabb65b5a498e09a3026f588b4dcf32c16ee5ed5ac57c4e5250238579",
+    "C:\\Users\\_\\.platformio\\packages\\framework-arduinoespressif32\\tools\\sdk\\esp32\\qio_qspi\\include\\sdkconfig.h": "93480847ddf04cf0bb3c1e2aba1b0707eca15ec4d5acdba93a0b3dce32be2241"
+  },
+  "nominal_extra_heap_bytes": 87608,
+  "allocation_note": "Nominal arithmetic excludes allocator overhead/fragmentation. StaticTask_t is API control storage size; RTOS-owned task reclamation may be deferred. No allocation was exercised.",
+  "artifact_sha256": {
+    "combined-probe.o": "2f545e26c1f08ba4dd8fbac63455cded33dd3a7b99ff1489ce743b82d7c64838",
+    "commands.jsonl": "31e07cd37dc8988cca732f254e48a05231b4d1985c86f0f94cedc2228b2dcb6a",
+    "disassembly.txt": "b8ca6abc1fa3d14aaf9ec7842fb90e225f6a42d1f5e7dc0a62c397d291501bee",
+    "pipeline.o": "4644bb21ddb7ed908358264a21e3bd0f7eaf42ba06a686f04d4b96759555c40f",
+    "probe.o": "73153a6676448e0b2f5c3b492366f399cd33751064e5d5cdacdcc478d7832022",
+    "sine.o": "01ea0d3be645a90735d1fed99816c9c9b8b35d23f427a4498109a99633641809",
+    "sizes.dat": "8c7a9520584e4a4a642767b71a45dfb2361e542113bfbf33c8322bd90d58e8fa",
+    "sizes.txt": "118e239dc1a8e8cbe35c91969a44b226336a9512f20cb194cb726a67f8e780fc",
+    "symbols.txt": "6ae45649dd59bacb64a0172e6a9f343396db58d6f98387fe0b443414ad131a3b",
+    "undefined.txt": "345e15beab3dc0bd9e8a00ce6aa5dac3f3cb34b3fa4fe919c938e9b568ccb38c"
+  }
+}

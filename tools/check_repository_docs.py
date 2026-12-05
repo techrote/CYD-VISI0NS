@@ -8,6 +8,12 @@ FILES=[ROOT/'README.md',*(ROOT/'docs').glob('*.md'),ROOT/'experiments/alternativ
 # intentionally built separately. Check the new navigation and atlas surfaces.
 NEW={'BUILD-AND-RUN.md','CURRENT-STATE.md','PERFORMANCE.md','MERGEDOWN-001.md','INTEGRATION-VALIDATION-001.md'}
 FILES=[p for p in FILES if p.name=='README.md' or p.name in NEW or 'fx-atlas' in p.parts]
+# Include the reusable voxel guide and its completed experiment navigation.
+FILES+=list((ROOT/'docs/voxel-techniques').glob('*.md'))
+FILES+=list((ROOT/'experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001').rglob('*.md'))
+FILES+=list((ROOT/'experiments/voxel-worlds-003/evidence/dma-prepare-physical-001').rglob('*.md'))
+FILES+=list((ROOT/'experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001').rglob('*.md'))
+FILES+=list((ROOT/'experiments/voxel-worlds-003/evidence/amber003-physical-001').rglob('*.md'))
 errors=[];checked=0
 for file in FILES:
  text=file.read_text(encoding='utf-8')

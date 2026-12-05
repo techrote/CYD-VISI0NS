@@ -1,0 +1,149 @@
+{
+  "outcome": "PASS",
+  "scope": "Independent offline replay of the closed trace source snapshot, postexit host-file stability, child transcript and firmware-input fingerprint; no serial access.",
+  "capture_profile": "trace",
+  "wrapper_outcome": "CAPTURE_AND_SOURCE_FREEZE_PASS",
+  "wrapper_started_utc": "2026-12-05T11:59:59.377134+00:00",
+  "wrapper_finished_utc": "2026-12-05T12:36:30.990381+00:00",
+  "source_files": 11,
+  "snapshot_file_set_matches": true,
+  "all_snapshot_and_mtime_checks_pass": true,
+  "file_checks": [
+    {
+      "path": "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/SOURCE-LINEAGE.json",
+      "bytes_recorded": 563,
+      "bytes_current": 563,
+      "sha256_recorded": "b2003acdbf31549e8a0df55af6928a9656d8100c580d813295ea04e0b0038391",
+      "sha256_current": "b2003acdbf31549e8a0df55af6928a9656d8100c580d813295ea04e0b0038391",
+      "sha256_snapshot": "b2003acdbf31549e8a0df55af6928a9656d8100c580d813295ea04e0b0038391",
+      "mtime_ns_recorded": 1796469776625089000,
+      "mtime_ns_current": 1796469776625089000,
+      "matches_snapshot_and_receipt": true
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/analyze.py",
+      "bytes_recorded": 7353,
+      "bytes_current": 7353,
+      "sha256_recorded": "e0bb83249b41d5fb9cd05c662bec994c8eb26ebf959fe2be838942beb41a4153",
+      "sha256_current": "e0bb83249b41d5fb9cd05c662bec994c8eb26ebf959fe2be838942beb41a4153",
+      "sha256_snapshot": "e0bb83249b41d5fb9cd05c662bec994c8eb26ebf959fe2be838942beb41a4153",
+      "mtime_ns_recorded": 1796470005604310700,
+      "mtime_ns_current": 1796470005604310700,
+      "matches_snapshot_and_receipt": true
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/capture.py",
+      "bytes_recorded": 9871,
+      "bytes_current": 9871,
+      "sha256_recorded": "f6d315fbfcb159fcf193b7de8e247da9f3aa8bfc3ed3ee1c6da8442611a98c15",
+      "sha256_current": "f6d315fbfcb159fcf193b7de8e247da9f3aa8bfc3ed3ee1c6da8442611a98c15",
+      "sha256_snapshot": "f6d315fbfcb159fcf193b7de8e247da9f3aa8bfc3ed3ee1c6da8442611a98c15",
+      "mtime_ns_recorded": 1796470534413409000,
+      "mtime_ns_current": 1796470534413409000,
+      "matches_snapshot_and_receipt": true
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/catalog.json",
+      "bytes_recorded": 14003,
+      "bytes_current": 14003,
+      "sha256_recorded": "f18ddc1e3a92b04696c4ef0a4ed0d09761d1beb51666a7d4f1adb39e3973c225",
+      "sha256_current": "f18ddc1e3a92b04696c4ef0a4ed0d09761d1beb51666a7d4f1adb39e3973c225",
+      "sha256_snapshot": "f18ddc1e3a92b04696c4ef0a4ed0d09761d1beb51666a7d4f1adb39e3973c225",
+      "mtime_ns_recorded": 1796469776623583000,
+      "mtime_ns_current": 1796469776623583000,
+      "matches_snapshot_and_receipt": true
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/pr_rig.py",
+      "bytes_recorded": 10798,
+      "bytes_current": 10798,
+      "sha256_recorded": "fc5d9175e4f5653f4f7d610f7d1c36bba68cd7716cde356eb6a1e9bb52739ac4",
+      "sha256_current": "fc5d9175e4f5653f4f7d610f7d1c36bba68cd7716cde356eb6a1e9bb52739ac4",
+      "sha256_snapshot": "fc5d9175e4f5653f4f7d610f7d1c36bba68cd7716cde356eb6a1e9bb52739ac4",
+      "mtime_ns_recorded": 1796470534410897400,
+      "mtime_ns_current": 1796470534410897400,
+      "matches_snapshot_and_receipt": true
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/run_frozen_capture.py",
+      "bytes_recorded": 5913,
+      "bytes_current": 5913,
+      "sha256_recorded": "41be99afbff62b3e1e452c8aebc9b5a90910360f6da633081ce020edefa7b6c6",
+      "sha256_current": "41be99afbff62b3e1e452c8aebc9b5a90910360f6da633081ce020edefa7b6c6",
+      "sha256_snapshot": "41be99afbff62b3e1e452c8aebc9b5a90910360f6da633081ce020edefa7b6c6",
+      "mtime_ns_recorded": 1796471483278790900,
+      "mtime_ns_current": 1796471483278790900,
+      "matches_snapshot_and_receipt": true
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/campaign.py",
+      "bytes_recorded": 12524,
+      "bytes_current": 12524,
+      "sha256_recorded": "8d82c27405ff1868d0850603c10264cd60ddcdc4fc32a4db87f5fbd7dede3b55",
+      "sha256_current": "8d82c27405ff1868d0850603c10264cd60ddcdc4fc32a4db87f5fbd7dede3b55",
+      "sha256_snapshot": "8d82c27405ff1868d0850603c10264cd60ddcdc4fc32a4db87f5fbd7dede3b55",
+      "mtime_ns_recorded": 1796446580033811200,
+      "mtime_ns_current": 1796446580033811200,
+      "matches_snapshot_and_receipt": true
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/generate.py",
+      "bytes_recorded": 7077,
+      "bytes_current": 7077,
+      "sha256_recorded": "ca947d481efe99ac65a8a69247360d98ca63091a824496bde2bc89115a170520",
+      "sha256_current": "ca947d481efe99ac65a8a69247360d98ca63091a824496bde2bc89115a170520",
+      "sha256_snapshot": "ca947d481efe99ac65a8a69247360d98ca63091a824496bde2bc89115a170520",
+      "mtime_ns_recorded": 1796447229833447900,
+      "mtime_ns_current": 1796447229833447900,
+      "matches_snapshot_and_receipt": true
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/capture_scene_matrix.py",
+      "bytes_recorded": 24560,
+      "bytes_current": 24560,
+      "sha256_recorded": "638a74c81ffbd32c6a725df80a2334e038b8b813f0f53af33b0775fa47d7d666",
+      "sha256_current": "638a74c81ffbd32c6a725df80a2334e038b8b813f0f53af33b0775fa47d7d666",
+      "sha256_snapshot": "638a74c81ffbd32c6a725df80a2334e038b8b813f0f53af33b0775fa47d7d666",
+      "mtime_ns_recorded": 1796434226476428600,
+      "mtime_ns_current": 1796434226476428600,
+      "matches_snapshot_and_receipt": true
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/batch_rig.py",
+      "bytes_recorded": 16192,
+      "bytes_current": 16192,
+      "sha256_recorded": "7ca182e9680928fd7a64829fc56e6a0f32961a90dcd8f9490cbcdb08868bb578",
+      "sha256_current": "7ca182e9680928fd7a64829fc56e6a0f32961a90dcd8f9490cbcdb08868bb578",
+      "sha256_snapshot": "7ca182e9680928fd7a64829fc56e6a0f32961a90dcd8f9490cbcdb08868bb578",
+      "mtime_ns_recorded": 1796452830237261500,
+      "mtime_ns_current": 1796452830237261500,
+      "matches_snapshot_and_receipt": true
+    },
+    {
+      "path": "tools/source_tree_fingerprint.py",
+      "bytes_recorded": 2903,
+      "bytes_current": 2903,
+      "sha256_recorded": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f",
+      "sha256_current": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f",
+      "sha256_snapshot": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f",
+      "mtime_ns_recorded": 1796398950859266200,
+      "mtime_ns_current": 1796398950859266200,
+      "matches_snapshot_and_receipt": true
+    }
+  ],
+  "child_exit_code": 0,
+  "child_output_sha256": "b5fec26183925b9d47116be51850052c4b4f69ddc10a736937448797cc1df4da",
+  "child_cases_reported": 72,
+  "child_last_case": "[72/72] radiance-expeditions p2 r0 trace batch=0 N=1 cap=30 final_App_steps=498",
+  "changed_sources": [],
+  "firmware_fingerprint_recorded": [
+    "718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410",
+    false
+  ],
+  "firmware_fingerprint_independent_current": [
+    "718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410",
+    false
+  ],
+  "firmware_fingerprint_matches": true,
+  "snapshot_source_identity_scope": "The wrapper snapshots 11 exact Python/metadata inputs before child startup and verifies their bytes and mtimes after child exit. This receipt supports host-source freeze/stability; it is not a hardware optical or LCD GRAM measurement."
+}

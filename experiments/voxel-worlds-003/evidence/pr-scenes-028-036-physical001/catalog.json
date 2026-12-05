@@ -1,0 +1,654 @@
+{
+  "scope": "Reviewed source catalog, not physical results",
+  "source_catalog_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+  "presets": [
+    {
+      "scene": "atlas-celestial",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1096043587,
+      "arena_bytes": 101376,
+      "name": "Aurora Fjords",
+      "donor_pr": 28
+    },
+    {
+      "scene": "atlas-celestial",
+      "preset": 1,
+      "palette": 1,
+      "seed": 1096043587,
+      "arena_bytes": 101376,
+      "name": "Cinder Caldera",
+      "donor_pr": 28
+    },
+    {
+      "scene": "atlas-celestial",
+      "preset": 2,
+      "palette": 3,
+      "seed": 1096043587,
+      "arena_bytes": 101376,
+      "name": "Pale Ring Basin",
+      "donor_pr": 28
+    },
+    {
+      "scene": "atlas-biomes",
+      "preset": 0,
+      "palette": 3,
+      "seed": 1096043586,
+      "arena_bytes": 101376,
+      "name": "Coral Labyrinth",
+      "donor_pr": 28
+    },
+    {
+      "scene": "atlas-biomes",
+      "preset": 1,
+      "palette": 7,
+      "seed": 1096043586,
+      "arena_bytes": 101376,
+      "name": "Titan Garden",
+      "donor_pr": 28
+    },
+    {
+      "scene": "atlas-biomes",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1096043586,
+      "arena_bytes": 101376,
+      "name": "Electric Badlands",
+      "donor_pr": 28
+    },
+    {
+      "scene": "atlas-voyager",
+      "preset": 0,
+      "palette": 7,
+      "seed": 1096043606,
+      "arena_bytes": 101376,
+      "name": "Terraced Eden",
+      "donor_pr": 28
+    },
+    {
+      "scene": "atlas-voyager",
+      "preset": 1,
+      "palette": 4,
+      "seed": 1096043606,
+      "arena_bytes": 101376,
+      "name": "Megalith Causeway",
+      "donor_pr": 28
+    },
+    {
+      "scene": "atlas-voyager",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1096043606,
+      "arena_bytes": 101376,
+      "name": "Shardfall Pass",
+      "donor_pr": 28
+    },
+    {
+      "scene": "strata-depths",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1398035012,
+      "arena_bytes": 101376,
+      "name": "Lapis Grotto",
+      "donor_pr": 30
+    },
+    {
+      "scene": "strata-depths",
+      "preset": 1,
+      "palette": 1,
+      "seed": 1398035012,
+      "arena_bytes": 101376,
+      "name": "Ember Vault",
+      "donor_pr": 30
+    },
+    {
+      "scene": "strata-depths",
+      "preset": 2,
+      "palette": 7,
+      "seed": 1398035012,
+      "arena_bytes": 101376,
+      "name": "Spore Cathedral",
+      "donor_pr": 30
+    },
+    {
+      "scene": "strata-skyworks",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1398035027,
+      "arena_bytes": 101376,
+      "name": "Celestial Aqueduct",
+      "donor_pr": 30
+    },
+    {
+      "scene": "strata-skyworks",
+      "preset": 1,
+      "palette": 7,
+      "seed": 1398035027,
+      "arena_bytes": 101376,
+      "name": "Glasswood Sanctuary",
+      "donor_pr": 30
+    },
+    {
+      "scene": "strata-skyworks",
+      "preset": 2,
+      "palette": 4,
+      "seed": 1398035027,
+      "arena_bytes": 101376,
+      "name": "Hanging Monastery",
+      "donor_pr": 30
+    },
+    {
+      "scene": "strata-frontier",
+      "preset": 0,
+      "palette": 3,
+      "seed": 1398035014,
+      "arena_bytes": 101376,
+      "name": "Eclipse Expanse",
+      "donor_pr": 30
+    },
+    {
+      "scene": "strata-frontier",
+      "preset": 1,
+      "palette": 2,
+      "seed": 1398035014,
+      "arena_bytes": 101376,
+      "name": "Prismatic Shoals",
+      "donor_pr": 30
+    },
+    {
+      "scene": "strata-frontier",
+      "preset": 2,
+      "palette": 1,
+      "seed": 1398035014,
+      "arena_bytes": 101376,
+      "name": "Saffron Escarpment",
+      "donor_pr": 30
+    },
+    {
+      "scene": "volume-relics",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1448037458,
+      "arena_bytes": 101376,
+      "name": "Aether Arches",
+      "donor_pr": 31
+    },
+    {
+      "scene": "volume-relics",
+      "preset": 1,
+      "palette": 3,
+      "seed": 1448037458,
+      "arena_bytes": 101376,
+      "name": "Floating Citadel",
+      "donor_pr": 31
+    },
+    {
+      "scene": "volume-relics",
+      "preset": 2,
+      "palette": 5,
+      "seed": 1448037458,
+      "arena_bytes": 101376,
+      "name": "Halo Gate",
+      "donor_pr": 31
+    },
+    {
+      "scene": "volume-life",
+      "preset": 0,
+      "palette": 7,
+      "seed": 1448037452,
+      "arena_bytes": 101376,
+      "name": "Lantern Forest",
+      "donor_pr": 31
+    },
+    {
+      "scene": "volume-life",
+      "preset": 1,
+      "palette": 2,
+      "seed": 1448037452,
+      "arena_bytes": 101376,
+      "name": "Coral Vaults",
+      "donor_pr": 31
+    },
+    {
+      "scene": "volume-life",
+      "preset": 2,
+      "palette": 3,
+      "seed": 1448037452,
+      "arena_bytes": 101376,
+      "name": "Bioluminescent Drift",
+      "donor_pr": 31
+    },
+    {
+      "scene": "volume-horizons",
+      "preset": 0,
+      "palette": 4,
+      "seed": 1448037448,
+      "arena_bytes": 101376,
+      "name": "Cobalt Viaduct",
+      "donor_pr": 31
+    },
+    {
+      "scene": "volume-horizons",
+      "preset": 1,
+      "palette": 1,
+      "seed": 1448037448,
+      "arena_bytes": 101376,
+      "name": "Hollow Mountain",
+      "donor_pr": 31
+    },
+    {
+      "scene": "volume-horizons",
+      "preset": 2,
+      "palette": 1,
+      "seed": 1448037448,
+      "arena_bytes": 101376,
+      "name": "Ember Descent",
+      "donor_pr": 31
+    },
+    {
+      "scene": "kinetic-cosmos",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1263095363,
+      "arena_bytes": 101376,
+      "name": "Astral Orrery",
+      "donor_pr": 32
+    },
+    {
+      "scene": "kinetic-cosmos",
+      "preset": 1,
+      "palette": 3,
+      "seed": 1263095363,
+      "arena_bytes": 101376,
+      "name": "Tesseract Garden",
+      "donor_pr": 32
+    },
+    {
+      "scene": "kinetic-cosmos",
+      "preset": 2,
+      "palette": 5,
+      "seed": 1263095363,
+      "arena_bytes": 101376,
+      "name": "Gyre Cathedral",
+      "donor_pr": 32
+    },
+    {
+      "scene": "kinetic-life",
+      "preset": 0,
+      "palette": 3,
+      "seed": 1263095372,
+      "arena_bytes": 101376,
+      "name": "Medusa Sea",
+      "donor_pr": 32
+    },
+    {
+      "scene": "kinetic-life",
+      "preset": 1,
+      "palette": 7,
+      "seed": 1263095372,
+      "arena_bytes": 101376,
+      "name": "Helix Gardens",
+      "donor_pr": 32
+    },
+    {
+      "scene": "kinetic-life",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1263095372,
+      "arena_bytes": 101376,
+      "name": "Manta Drift",
+      "donor_pr": 32
+    },
+    {
+      "scene": "kinetic-machina",
+      "preset": 0,
+      "palette": 4,
+      "seed": 1263095373,
+      "arena_bytes": 101376,
+      "name": "Clockwork Viaduct",
+      "donor_pr": 32
+    },
+    {
+      "scene": "kinetic-machina",
+      "preset": 1,
+      "palette": 3,
+      "seed": 1263095373,
+      "arena_bytes": 101376,
+      "name": "Monsoon Lanterns",
+      "donor_pr": 32
+    },
+    {
+      "scene": "kinetic-machina",
+      "preset": 2,
+      "palette": 1,
+      "seed": 1263095373,
+      "arena_bytes": 101376,
+      "name": "Furnace Run",
+      "donor_pr": 32
+    },
+    {
+      "scene": "aether-storm",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1095062611,
+      "arena_bytes": 98560,
+      "name": "Rainlit Coast",
+      "donor_pr": 33
+    },
+    {
+      "scene": "aether-storm",
+      "preset": 1,
+      "palette": 6,
+      "seed": 1095062611,
+      "arena_bytes": 98560,
+      "name": "Blizzard Basin",
+      "donor_pr": 33
+    },
+    {
+      "scene": "aether-storm",
+      "preset": 2,
+      "palette": 1,
+      "seed": 1095062611,
+      "arena_bytes": 98560,
+      "name": "Sirocco Dunes",
+      "donor_pr": 33
+    },
+    {
+      "scene": "aether-ecology",
+      "preset": 0,
+      "palette": 7,
+      "seed": 1095062597,
+      "arena_bytes": 98560,
+      "name": "Firefly Fen",
+      "donor_pr": 33
+    },
+    {
+      "scene": "aether-ecology",
+      "preset": 1,
+      "palette": 4,
+      "seed": 1095062597,
+      "arena_bytes": 98560,
+      "name": "Spore Bloom",
+      "donor_pr": 33
+    },
+    {
+      "scene": "aether-ecology",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1095062597,
+      "arena_bytes": 98560,
+      "name": "Pelagic Drift",
+      "donor_pr": 33
+    },
+    {
+      "scene": "aether-cosmos",
+      "preset": 0,
+      "palette": 1,
+      "seed": 1095062595,
+      "arena_bytes": 98560,
+      "name": "Meteor Dusk",
+      "donor_pr": 33
+    },
+    {
+      "scene": "aether-cosmos",
+      "preset": 1,
+      "palette": 5,
+      "seed": 1095062595,
+      "arena_bytes": 98560,
+      "name": "Ion Vortex",
+      "donor_pr": 33
+    },
+    {
+      "scene": "aether-cosmos",
+      "preset": 2,
+      "palette": 1,
+      "seed": 1095062595,
+      "arena_bytes": 98560,
+      "name": "Ashfall Descent",
+      "donor_pr": 33
+    },
+    {
+      "scene": "hydro-mirror",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1213809741,
+      "arena_bytes": 93184,
+      "name": "Mirror Fjords",
+      "donor_pr": 34
+    },
+    {
+      "scene": "hydro-mirror",
+      "preset": 1,
+      "palette": 1,
+      "seed": 1213809741,
+      "arena_bytes": 93184,
+      "name": "Sunfire Lagoon",
+      "donor_pr": 34
+    },
+    {
+      "scene": "hydro-mirror",
+      "preset": 2,
+      "palette": 6,
+      "seed": 1213809741,
+      "arena_bytes": 93184,
+      "name": "Moonlit Tides",
+      "donor_pr": 34
+    },
+    {
+      "scene": "hydro-shoals",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1213809747,
+      "arena_bytes": 93184,
+      "name": "Glass Reef",
+      "donor_pr": 34
+    },
+    {
+      "scene": "hydro-shoals",
+      "preset": 1,
+      "palette": 7,
+      "seed": 1213809747,
+      "arena_bytes": 93184,
+      "name": "Kelp Estuary",
+      "donor_pr": 34
+    },
+    {
+      "scene": "hydro-shoals",
+      "preset": 2,
+      "palette": 5,
+      "seed": 1213809747,
+      "arena_bytes": 93184,
+      "name": "Bioluminescent Bay",
+      "donor_pr": 34
+    },
+    {
+      "scene": "hydro-rivers",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1213809746,
+      "arena_bytes": 93184,
+      "name": "Torrent Gorge",
+      "donor_pr": 34
+    },
+    {
+      "scene": "hydro-rivers",
+      "preset": 1,
+      "palette": 1,
+      "seed": 1213809746,
+      "arena_bytes": 93184,
+      "name": "Obsidian Rapids",
+      "donor_pr": 34
+    },
+    {
+      "scene": "hydro-rivers",
+      "preset": 2,
+      "palette": 4,
+      "seed": 1213809746,
+      "arena_bytes": 93184,
+      "name": "Celestial Delta",
+      "donor_pr": 34
+    },
+    {
+      "scene": "nimbus-skies",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1313426771,
+      "arena_bytes": 100864,
+      "name": "Silver Cloudsea",
+      "donor_pr": 35
+    },
+    {
+      "scene": "nimbus-skies",
+      "preset": 1,
+      "palette": 1,
+      "seed": 1313426771,
+      "arena_bytes": 100864,
+      "name": "Sunset Anvil",
+      "donor_pr": 35
+    },
+    {
+      "scene": "nimbus-skies",
+      "preset": 2,
+      "palette": 6,
+      "seed": 1313426771,
+      "arena_bytes": 100864,
+      "name": "Boreal Cirrus",
+      "donor_pr": 35
+    },
+    {
+      "scene": "nimbus-climes",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1313426755,
+      "arena_bytes": 100864,
+      "name": "Skyglass Archipelago",
+      "donor_pr": 35
+    },
+    {
+      "scene": "nimbus-climes",
+      "preset": 1,
+      "palette": 5,
+      "seed": 1313426755,
+      "arena_bytes": 100864,
+      "name": "Thunderhead Basin",
+      "donor_pr": 35
+    },
+    {
+      "scene": "nimbus-climes",
+      "preset": 2,
+      "palette": 7,
+      "seed": 1313426755,
+      "arena_bytes": 100864,
+      "name": "Emerald Stratus",
+      "donor_pr": 35
+    },
+    {
+      "scene": "nimbus-expeditions",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1313426757,
+      "arena_bytes": 100864,
+      "name": "Veilfall Gorge",
+      "donor_pr": 35
+    },
+    {
+      "scene": "nimbus-expeditions",
+      "preset": 1,
+      "palette": 5,
+      "seed": 1313426757,
+      "arena_bytes": 100864,
+      "name": "Tempest Run",
+      "donor_pr": 35
+    },
+    {
+      "scene": "nimbus-expeditions",
+      "preset": 2,
+      "palette": 1,
+      "seed": 1313426757,
+      "arena_bytes": 100864,
+      "name": "Sunlit Cloudpass",
+      "donor_pr": 35
+    },
+    {
+      "scene": "radiance-polar",
+      "preset": 0,
+      "palette": 7,
+      "seed": 1380009040,
+      "arena_bytes": 99328,
+      "name": "Verdigris Aurora",
+      "donor_pr": 36
+    },
+    {
+      "scene": "radiance-polar",
+      "preset": 1,
+      "palette": 3,
+      "seed": 1380009040,
+      "arena_bytes": 99328,
+      "name": "Magenta Veil",
+      "donor_pr": 36
+    },
+    {
+      "scene": "radiance-polar",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1380009040,
+      "arena_bytes": 99328,
+      "name": "Polar Crown",
+      "donor_pr": 36
+    },
+    {
+      "scene": "radiance-nebula",
+      "preset": 0,
+      "palette": 1,
+      "seed": 1380009038,
+      "arena_bytes": 99328,
+      "name": "Helium Gardens",
+      "donor_pr": 36
+    },
+    {
+      "scene": "radiance-nebula",
+      "preset": 1,
+      "palette": 5,
+      "seed": 1380009038,
+      "arena_bytes": 99328,
+      "name": "Violet Nebula",
+      "donor_pr": 36
+    },
+    {
+      "scene": "radiance-nebula",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1380009038,
+      "arena_bytes": 99328,
+      "name": "Stellar Estuary",
+      "donor_pr": 36
+    },
+    {
+      "scene": "radiance-expeditions",
+      "preset": 0,
+      "palette": 7,
+      "seed": 1380009029,
+      "arena_bytes": 99328,
+      "name": "Aurora Chasm",
+      "donor_pr": 36
+    },
+    {
+      "scene": "radiance-expeditions",
+      "preset": 1,
+      "palette": 5,
+      "seed": 1380009029,
+      "arena_bytes": 99328,
+      "name": "Ionfall Run",
+      "donor_pr": 36
+    },
+    {
+      "scene": "radiance-expeditions",
+      "preset": 2,
+      "palette": 1,
+      "seed": 1380009029,
+      "arena_bytes": 99328,
+      "name": "Amberlight Descent",
+      "donor_pr": 36
+    }
+  ]
+}

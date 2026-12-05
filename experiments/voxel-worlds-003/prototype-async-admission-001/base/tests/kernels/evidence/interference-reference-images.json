@@ -1,0 +1,100 @@
+{
+  "scope": "HOST_NATIVE_VISUAL_REFERENCE",
+  "target_visual_acceptance": "NOT-RUN",
+  "dimensions": [
+    320,
+    240
+  ],
+  "logical_updates": 180,
+  "seed": "0x57415645",
+  "default_parameters": [
+    0.5,
+    0.5
+  ],
+  "stress_parameters": [
+    1.0,
+    1.0
+  ],
+  "error_display_multiplier": 8,
+  "error_display_saturation_codes": 32,
+  "rows": [
+    {
+      "preset": 0,
+      "cohort": "default",
+      "rms_intensity": 1.9120812450050337,
+      "maximum_intensity": 34,
+      "bias_intensity": 0.22904947916666665,
+      "first_maximum_xy": [
+        163,
+        62
+      ],
+      "reference_pgm_sha256": "5187ea8ad62c9bb275da1aae5d167370203973543b7b3ab7e89e34a5b80e4614",
+      "selected_pgm_sha256": "0d4d5b7589c989646d8d59a6410468a9c71cc99564943c2f3a5a3a3a5bb00ec5"
+    },
+    {
+      "preset": 0,
+      "cohort": "stress",
+      "rms_intensity": 4.366189044330689,
+      "maximum_intensity": 29,
+      "bias_intensity": 0.19110677083333333,
+      "first_maximum_xy": [
+        164,
+        170
+      ],
+      "reference_pgm_sha256": "66508dbdb914261ab80233ab1f7cd0448870fc0ee653765b14abc4e1e89f20ab",
+      "selected_pgm_sha256": "627e190e37e4feb9317502df73c453696c15e08ff6fb115db1eb7fbe384aa0cb"
+    },
+    {
+      "preset": 1,
+      "cohort": "default",
+      "rms_intensity": 3.5124647833347264,
+      "maximum_intensity": 20,
+      "bias_intensity": -0.6842317708333333,
+      "first_maximum_xy": [
+        210,
+        181
+      ],
+      "reference_pgm_sha256": "5c8131e32ad8ec9b74195d4ea4dc364875cfebcd471481721e38124dc3b5da8a",
+      "selected_pgm_sha256": "4760b67b2418279ef7412989f832d24b89e9a4743784ff77769c5d70734328c4"
+    },
+    {
+      "preset": 1,
+      "cohort": "stress",
+      "rms_intensity": 8.2006883285795,
+      "maximum_intensity": 82,
+      "bias_intensity": -0.7326432291666667,
+      "first_maximum_xy": [
+        163,
+        50
+      ],
+      "reference_pgm_sha256": "e20ddeb9904c04f95944945f1567a1803ee68923e1abca9aa87fffa55400cf6e",
+      "selected_pgm_sha256": "eacb6093be92b87f3d4ec5e2547e8538538e162bd0a9373e7b0bd79e98c38617"
+    },
+    {
+      "preset": 2,
+      "cohort": "default",
+      "rms_intensity": 1.6623433510158683,
+      "maximum_intensity": 12,
+      "bias_intensity": 0.14096354166666666,
+      "first_maximum_xy": [
+        128,
+        150
+      ],
+      "reference_pgm_sha256": "09e339e1c625612b67c8c67c9d214ebee0863bf8842b1776c135766e51ffd335",
+      "selected_pgm_sha256": "78bb7bcb9b927893f81951cb07ab28a1e6a8b4aa6f4ddc4b542021d2a3cdebee"
+    },
+    {
+      "preset": 2,
+      "cohort": "stress",
+      "rms_intensity": 4.111744801480267,
+      "maximum_intensity": 38,
+      "bias_intensity": 0.15298177083333334,
+      "first_maximum_xy": [
+        148,
+        150
+      ],
+      "reference_pgm_sha256": "cdf48d155a19d9f1842182cc2bb4a7f4fb5f28aac21160f15f666700e6f808b0",
+      "selected_pgm_sha256": "5a5ce7a51eeacf10280af90082725aa2dee2f211620787f753fcc23ea4be3fac"
+    }
+  ]
+}

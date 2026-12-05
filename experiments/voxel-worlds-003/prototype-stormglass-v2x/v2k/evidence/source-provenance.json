@@ -1,0 +1,142 @@
+{
+  "scene": "Stormglass v2k / Blackwater Delta",
+  "status": "isolated host prototype; Xtensa syntax-only checked; not target-linked or physically qualified",
+  "git": {
+    "branch": "lab/voxel-worlds-001",
+    "base_commit": "67c1aa1503be06db2ad32af1e926a64a63bef644",
+    "worktree_state": "uncommitted files isolated to experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/"
+  },
+  "host": {
+    "compiler": "MSVC 19.38.33145.0 x64",
+    "standard": "C++17",
+    "flags": "/O2 /W4 /EHsc /fp:precise",
+    "command": "tools/build-host.cmd; tools/run-previews.cmd (rebuilds first)",
+    "python": "3.13.16",
+    "replay": "PASS; 20 deterministic sample renders; exact pixel, state and RGB565 hash repeat checks",
+    "contact_sheet_route_frames": [
+      0,
+      84,
+      240,
+      324
+    ],
+    "palette": "Tidal",
+    "canvas": "320x240 native",
+    "endpoint_checks": "PASS: horizon 32/144, pace 0/1, eye 0/1 each change native RGB565 output"
+  },
+  "target_compile_only": {
+    "compiler": "xtensa-esp32-elf-g++ 8.4.0 (crosstool-NG esp-2021r2-patch5)",
+    "source": "src/stormglass_v2k.cpp",
+    "result": "PASS syntax-only and -Wconversion -Werror=conversion",
+    "linked": false,
+    "physical": false
+  },
+  "bounds": {
+    "arena_bytes": 101376,
+    "max_projection_visits_per_frame": 15360,
+    "fixed_cache_bytes": 1200,
+    "update_time_dynamic_allocation": false
+  },
+  "host_binary": {
+    "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/build/stormglass_v2k_preview.exe",
+    "sha256": "b6126ab95b17e91b003f3e476abb946a3c1d654fa4a419971637b030b8315e2f"
+  },
+  "source_and_evidence_sha256": {
+    "src/stormglass_v2k.cpp": "3a4caddb27dcde479642592f8dd57f2da772202ccad995a30c4a23277a98682a",
+    "tools/render_preview.cpp": "56aea252939213b51de48ebdd05c4c7f20976bdcb8de489d42c145ab160ab513",
+    "tools/preview.py": "646af92248b2f1b0e703888f58ecd60ef1f3c266eafd2fc9c7b3d73b25616016",
+    "tools/build-host.cmd": "650054009f04e4d0cc46aa3df681231e59af35b018ea66e8503d802e0c5d831c",
+    "tools/run-previews.cmd": "3261e7ad1132e804ab12f835f2d885cd454e27ff4ad5cddc919bfa4389ff916e",
+    ".gitignore": "181314065df2f2fdaf920b1a8b5311daa216a2d6489a06ada5b49cc514d89417",
+    "README.md": "05134b895ad2683143c9e1ef528eeee9a3cab9c6b72acc8926558b05926f190a",
+    "evidence/host-build-001.log": "20bca182e323b9c9b2278beb3adf545d8b0fc8f5f11385d52cbecb21e6d3dda4",
+    "evidence/host-replay-001.log": "a0549fac604d2d463f876bede6526250e2dc6e9bc7e87671a44472d17e2e5b3c",
+    "evidence/target-syntax-001.log": "a86094a0cae6fb5b56c27918741d11e4b901692db2a92a6b88d4032d049b7fa9",
+    "evidence/previews/preview-manifest.json": "f599f2cfb19f360a40bd7c5774bab4004367ac899f273db2089053c3c7dfd457"
+  },
+  "previews": [
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/cold-lightning-f000.png",
+      "sha256": "5912001c65ca9827d6ab705835d8d13e7080fd75ebaf0c46f1483a20abdb1877"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/cold-lightning-f084.png",
+      "sha256": "4a977531f677d649bd9393998a050ec451ce609f12c9914e621c34964065032f"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/cold-lightning-f240.png",
+      "sha256": "0da27af01c8921123586a2e40164d0dee50195c2b51045e973a8b23710f8b5ef"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/cold-lightning-f324.png",
+      "sha256": "dd51b0b8744f5b3aaf23938964e4b1a58fa76c0ad15fe7515bf02b72baa4ff5c"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/cold-lightning-f600.png",
+      "sha256": "f930d90d6b3e0f2f71b607bdc0dcd5e0f8e8a75cb282930a2a642a75773b8d02"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/control-eye-000.png",
+      "sha256": "6adb907e84bccea27e9aa74aa8cfd6a2f0a61a0068397a8a7c83165fa0a5360c"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/control-eye-100.png",
+      "sha256": "e19d0f62680ab911e634d08ec2b37530b054089431d15fef309cd5f20c0e7e30"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/control-horizon-032.png",
+      "sha256": "e5d8c27b39485e36cb6942dbb78b3894a56179efdde1a3e1ad6e0fdb700f7112"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/control-horizon-144.png",
+      "sha256": "d3d54548491b3703e5ef57b5c029b3a844cd50726dcca5e9e48a039f9404aeec"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/control-pace-000.png",
+      "sha256": "a43fcb73a7de2ae0f4ce7bf9ab0066085526c241a87a2db44de16067d6d14f50"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/control-pace-100.png",
+      "sha256": "3918ee352c5b30ac7ee195a7e2e9b0e1fece2ecc7d29eed8673043fd14940cbe"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/silt-glow-f000.png",
+      "sha256": "96f08cdc1a8cb8fa52d0d61ba35db84d207484c51dbe72f8f7e7d5befad1cabf"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/silt-glow-f084.png",
+      "sha256": "861ded9ab3dc8f0fe71c6d34620b9bd277cf879a1cce14b7e1ea958106f1cac6"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/silt-glow-f240.png",
+      "sha256": "e5ff9f02967584fc76bce543ab4de3987c1d21b4338b50940fb0a9b2bc6db333"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/silt-glow-f324.png",
+      "sha256": "75478f96fa1b936fad841992e16e8c554927efc792d357da28c253054f72097a"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/slate-deluge-f000.png",
+      "sha256": "3dbc385776180f8a116409065a9db0084b21e862547744a29d98929b70d44fee"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/slate-deluge-f084.png",
+      "sha256": "17d53529b451f249e07d72e209782ee1d0306ee292307c0dc314ac4d9add426b"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/slate-deluge-f240.png",
+      "sha256": "79c60de6957d54b82f9789ba30bba2278cf7f803217f62d9e5b95443963e1363"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/slate-deluge-f324.png",
+      "sha256": "68e7d29e9ac30915c48fe8eec87e639adcc2760c7346982a66723b61f243c9f0"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/slate-deluge-f480.png",
+      "sha256": "96b1d9fb373fc0c7a31436f7ec1b321537de9e944024eef2082b4aa8206c0b9f"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/evidence/previews/stormglass-v2k-contact-sheet.png",
+      "sha256": "107e5e841542633fbd014065e34af4491facf1e8b21f5f06ada862957ac971ad"
+    }
+  ]
+}

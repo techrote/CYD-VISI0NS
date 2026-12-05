@@ -150,6 +150,14 @@ bool Pipeline::present(const Scene& scene, const RenderContext& context, Sink& s
       stats.compare_us += elapsed(c, clock);
     }
     if (changed) {
+      if (config_.prepare_before_wait) {
+        // Cache comparison/copy and composition remain in native byte order.
+        // Only this free peer is converted while DMA owns the other buffer.
+        const uint64_t p = clock.now();
+        const bool prepared = sink.prepare(rect, pixels);
+        stats.prepare_us += elapsed(p, clock);
+        if (!prepared) return false;
+      }
       // Rendering above overlapped the previous DMA. It touched only its peer
       // buffer. The old transfer must drain before a new one is accepted.
       if (!drain()) return false;

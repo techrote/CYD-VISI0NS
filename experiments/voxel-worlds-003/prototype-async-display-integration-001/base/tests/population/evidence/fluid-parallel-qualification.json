@@ -1,0 +1,1304 @@
+{
+  "schema": "visions.population.fluid.parallel.v1",
+  "recorded_utc": "2026-11-30T19:46:34.395459+00:00",
+  "physical": "NOT-RUN",
+  "native_platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "native_compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "reference_commit": "075ae24b4abe50eece9f3182ea1119d2c4ce87cb",
+  "reference_sources": {
+    "src/population/fluid.cpp": {
+      "git_blob": "a0b036f473517ead3d4f95334774c997db916c29",
+      "sha256": "2d9f80f4f2b497fc0d319f279e93f889c291b5c02a52cba7b30dd6d54b99ed8a"
+    },
+    "src/population/fluid_kernels.cpp": {
+      "git_blob": "51fbcf91c0b93c82c4e48c5eb814e9aff0f2f99a",
+      "sha256": "0c4293e652a3118e35307309e378c6fe973c1be238a139eb1575c81b31c41361"
+    }
+  },
+  "source_sha256": {
+    "include/visions/app.h": "c6b530e8fce45ca84fd0fc5fea0eec6ab03b8c87c8f048d928da3e43f729250f",
+    "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+    "include/visions/display/native_rows.h": "fc0769db0a863c03dd07db6a301260fb82712401df07a2662ed1053997480a3c",
+    "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
+    "include/visions/population/cellular.h": "4f55539207ca01fc8ec30ec638cbf64c220414a5751e551d415169443e98e1b9",
+    "include/visions/population/chemotaxis.h": "2dede8fb26ee373c8bb36192338dc00923578f3008202d54091b8d3c445fe82b",
+    "include/visions/population/common.h": "bc7504d3bf04c6217bb23ecbfe018536b5ba655d410c0a300f38ca3e2225f634",
+    "include/visions/population/fluid.h": "0f4ad40a283646ae74504ea81989c896a970f27dddc7092910e8c8763b0c4c29",
+    "include/visions/population/morphogen_raster.h": "04fce674076fe7ac54c6ccce1da79446da96032dd7ee15e144138ec6c453579a",
+    "include/visions/population/reaction_diffusion.h": "b9a3f94b5f7b1f87da4128a3eba861611e2201a9329fa346adcb8216d4921a29",
+    "include/visions/scene.h": "fadd57f4d1bea70f2ef516ad45d172550b4fa2c9b660ee73c4176bfcc4ce880b",
+    "src/app/palette.cpp": "bc55aaf08f07e9af1049ac0cd9c23b49491bc490c607a6ac125f0e4b3047f21b",
+    "src/display/native_rows.cpp": "ee3b46b31fede70970f10543970081181932da7911fac231f773bc3e680076f5",
+    "src/display/pipeline.cpp": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb",
+    "src/population/ashfire.cpp": "02f96ee428459f5d5b44722a265353d220c3eda77ae2bb099a7ab2ad1e16b3dd",
+    "src/population/attractor.cpp": "8f2a395ed69fea67479d85c4ab7835d1b33091f85b9294c69ed67e613495aef1",
+    "src/population/excitable.cpp": "0900c48abd0ea0031470929687afc9c39ab28e28beb0ba46cad9881d5f0b3724",
+    "src/population/feedback.cpp": "5cf5d638ea1574616adab3365018cf9bd259f4292e425020f251d4a8e8619dea",
+    "src/population/flowfield.cpp": "b41de473ea45f32c31946441a1b8164edc3bf890745baeb70f0c4a10f1118568",
+    "src/population/fluid.cpp": "d5a46efcd451a8e2ab3cfaae8a3f8b0ac37e6b9ed95e4663e638ec6cfcbd1ce6",
+    "src/population/fluid_kernels.cpp": "34d476d0a1439f1f4c95a82bbd1ba4d1f80cd612af5a9815a4b43c78239b3952",
+    "src/population/gate.cpp": "c6198ad07913e44af621abecbb610e253ebc59efcf8f42859b54201a3b5bfbaf",
+    "src/population/glyphfall.cpp": "a2879d79c288c45c5bdf30cccfe402958f19052f83ca4817c960fb728e01cc79",
+    "src/population/kaleido.cpp": "1a68d3faac5995e9d84125ac6ca09da60fa2c78bb3562d0cb98ae6241270c7e1",
+    "src/population/morphogen.cpp": "21754f9946a206525c506013ab6dffd987fb2f53215bfc2cf589db3664a2ba3d",
+    "src/population/morphogen_raster.cpp": "d42113dc328643765274715ccfc4db32379c28b7e16de0cbf51c440e66ff34ec",
+    "src/population/organism.cpp": "e1ed27aa01ab0d865934d871b615f7567917451d8ad20daa682aa7454481bccd",
+    "src/population/population.cpp": "8ac333b6b9d4ab8a09403b7ae2e74bc163640b12d3d1912a04a67cd7447cc7fd",
+    "src/population/reticulum.cpp": "4f6af28ff3602446ca4516f046a7c6e31d8b16b0229195651806bede745fc042",
+    "src/population/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+    "src/population/voxel.cpp": "4f338d73aa44eb39db3f8c8b30487d3ea37e568517dee6ea9a2f0427bc4faaaf",
+    "tests/population/reference/fluid_serial.h": "987c120b23327d0a9b0daacae9f268a6b3155f71704ab5fc728d523b34e5382d",
+    "tests/population/reference/fluid_serial_kernels.cpp": "10840a35dc018e928bce260621a0946106a85fdb20f752924f0a5456783913e3",
+    "tests/population/reference/fluid_serial_scene.cpp": "283333f32d9ffd40106a24552eecd11d61e5a0fcc3e9cf5ae3c87a149f7a94de",
+    "tests/population/test_fluid_parallel.cpp": "2b9f14e14988a89590d936887d19bc462f0b6f2a0fa71e79130d128293ec185b"
+  },
+  "arena_bytes": 79872,
+  "default_compute": 0,
+  "rows_per_dispatch": 48,
+  "dispatches_per_update": {
+    "first-order": 24,
+    "maccormack": 25
+  },
+  "normal_flags": [
+    "-std=c++17",
+    "-O2",
+    "-pthread",
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "normal": [
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 0,
+      "mode": "serial-reference",
+      "samples": 320,
+      "host_update_us": {
+        "min": 182.152,
+        "median": 187.151,
+        "p95": 284.783,
+        "max": 464.962
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 0,
+      "mode": "serial-candidate",
+      "samples": 320,
+      "host_update_us": {
+        "min": 192.261,
+        "median": 195.957,
+        "p95": 282.72,
+        "max": 1080.07
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 0,
+      "mode": "reverse-partitions",
+      "samples": 320,
+      "host_update_us": {
+        "min": 198.311,
+        "median": 204.464,
+        "p95": 301.455,
+        "max": 1646.42
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 0,
+      "mode": "shared-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 511.409,
+        "median": 563.546,
+        "p95": 818.494,
+        "max": 1268.63
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 0,
+      "mode": "unavailable-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 192.14,
+        "median": 196.819,
+        "p95": 294.973,
+        "max": 1466.16
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "final_hashes",
+      "model": "first-order",
+      "preset": 0,
+      "state_hash": "9410ba3b42e02934",
+      "frame_hash": "4e275914b3566b99"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 1,
+      "mode": "serial-reference",
+      "samples": 320,
+      "host_update_us": {
+        "min": 189.205,
+        "median": 193.042,
+        "p95": 273.622,
+        "max": 1656.84
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 1,
+      "mode": "serial-candidate",
+      "samples": 320,
+      "host_update_us": {
+        "min": 198.452,
+        "median": 201.999,
+        "p95": 288.902,
+        "max": 4279.43
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 1,
+      "mode": "reverse-partitions",
+      "samples": 320,
+      "host_update_us": {
+        "min": 204.723,
+        "median": 209.914,
+        "p95": 288.531,
+        "max": 759.364
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 1,
+      "mode": "shared-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 522.419,
+        "median": 766.186,
+        "p95": 889.667,
+        "max": 7212.34
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 1,
+      "mode": "unavailable-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 198.573,
+        "median": 204.544,
+        "p95": 276.899,
+        "max": 532.658
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "final_hashes",
+      "model": "first-order",
+      "preset": 1,
+      "state_hash": "86d3a23a9b2b960b",
+      "frame_hash": "f9ddf41eee2f7bde"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 2,
+      "mode": "serial-reference",
+      "samples": 320,
+      "host_update_us": {
+        "min": 184.756,
+        "median": 188.874,
+        "p95": 251.982,
+        "max": 2774.05
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 2,
+      "mode": "serial-candidate",
+      "samples": 320,
+      "host_update_us": {
+        "min": 195.898,
+        "median": 197.75,
+        "p95": 240.982,
+        "max": 352.942
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 2,
+      "mode": "reverse-partitions",
+      "samples": 320,
+      "host_update_us": {
+        "min": 201.578,
+        "median": 206.166,
+        "p95": 241.061,
+        "max": 476.583
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 2,
+      "mode": "shared-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 505.407,
+        "median": 565.419,
+        "p95": 854.231,
+        "max": 3667.88
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 2,
+      "mode": "unavailable-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 195.166,
+        "median": 198.733,
+        "p95": 239.098,
+        "max": 5159.09
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "final_hashes",
+      "model": "first-order",
+      "preset": 2,
+      "state_hash": "36c0e9b667c9bb03",
+      "frame_hash": "15131b7c1d6b3fcb"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 0,
+      "mode": "serial-reference",
+      "samples": 320,
+      "host_update_us": {
+        "min": 222.396,
+        "median": 228.858,
+        "p95": 274.795,
+        "max": 602.008
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 0,
+      "mode": "serial-candidate",
+      "samples": 320,
+      "host_update_us": {
+        "min": 230.653,
+        "median": 235.361,
+        "p95": 282.76,
+        "max": 487.744
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 0,
+      "mode": "reverse-partitions",
+      "samples": 320,
+      "host_update_us": {
+        "min": 235.982,
+        "median": 243.286,
+        "p95": 281.657,
+        "max": 1035.16
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 0,
+      "mode": "shared-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 535.153,
+        "median": 720.03,
+        "p95": 1039.8,
+        "max": 2759.81
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 0,
+      "mode": "unavailable-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 229.801,
+        "median": 235.943,
+        "p95": 286.817,
+        "max": 2194.6
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "final_hashes",
+      "model": "maccormack",
+      "preset": 0,
+      "state_hash": "9d4703a728798ed8",
+      "frame_hash": "64db63d2c9ce0662"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 1,
+      "mode": "serial-reference",
+      "samples": 320,
+      "host_update_us": {
+        "min": 230.172,
+        "median": 235.852,
+        "p95": 305.563,
+        "max": 6334.31
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 1,
+      "mode": "serial-candidate",
+      "samples": 320,
+      "host_update_us": {
+        "min": 238.417,
+        "median": 242.504,
+        "p95": 306.855,
+        "max": 422.091
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 1,
+      "mode": "reverse-partitions",
+      "samples": 320,
+      "host_update_us": {
+        "min": 243.697,
+        "median": 250.139,
+        "p95": 344.465,
+        "max": 2281.35
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 1,
+      "mode": "shared-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 714.799,
+        "median": 792.746,
+        "p95": 974.176,
+        "max": 2477.04
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 1,
+      "mode": "unavailable-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 238.016,
+        "median": 243.527,
+        "p95": 315.331,
+        "max": 563.937
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "final_hashes",
+      "model": "maccormack",
+      "preset": 1,
+      "state_hash": "16da6cead19f2af9",
+      "frame_hash": "9cc446da618f7e83"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 2,
+      "mode": "serial-reference",
+      "samples": 320,
+      "host_update_us": {
+        "min": 225.913,
+        "median": 231.063,
+        "p95": 313.628,
+        "max": 1681.53
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 2,
+      "mode": "serial-candidate",
+      "samples": 320,
+      "host_update_us": {
+        "min": 234.81,
+        "median": 237.776,
+        "p95": 293.801,
+        "max": 682.74
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 2,
+      "mode": "reverse-partitions",
+      "samples": 320,
+      "host_update_us": {
+        "min": 240.761,
+        "median": 246.442,
+        "p95": 314.499,
+        "max": 493.805
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 2,
+      "mode": "shared-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 549.089,
+        "median": 837.14,
+        "p95": 1176.79,
+        "max": 5536.86
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 2,
+      "mode": "unavailable-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 234.149,
+        "median": 243.817,
+        "p95": 307.998,
+        "max": 2682.51
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "final_hashes",
+      "model": "maccormack",
+      "preset": 2,
+      "state_hash": "b56c7f33dadb9f0b",
+      "frame_hash": "ee063fc745170508"
+    },
+    {
+      "check": "parallel_summary",
+      "models": 2,
+      "presets_per_model": 3,
+      "lifecycle_seeds": 2,
+      "updates_per_case": 320,
+      "cohorts": 5,
+      "exact_full_frames": 132,
+      "update_render_new_calls": 0,
+      "status": "PASS"
+    }
+  ],
+  "sanitizer_flags": [
+    "-std=c++17",
+    "-O1",
+    "-g",
+    "-pthread",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fsanitize=address,undefined,float-cast-overflow",
+    "-fno-omit-frame-pointer"
+  ],
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "sanitizer": [
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 0,
+      "mode": "serial-reference",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1319.67,
+        "median": 1368.96,
+        "p95": 1890.09,
+        "max": 4325.72
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 0,
+      "mode": "serial-candidate",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1837.74,
+        "median": 1912.74,
+        "p95": 2596.88,
+        "max": 6233.79
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 0,
+      "mode": "reverse-partitions",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1844.89,
+        "median": 1928.01,
+        "p95": 2358.26,
+        "max": 4047.76
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 0,
+      "mode": "shared-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1479.37,
+        "median": 1949.62,
+        "p95": 2783.55,
+        "max": 4210.87
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 0,
+      "mode": "unavailable-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1838.93,
+        "median": 1931.02,
+        "p95": 2521.16,
+        "max": 3907.26
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "final_hashes",
+      "model": "first-order",
+      "preset": 0,
+      "state_hash": "9410ba3b42e02934",
+      "frame_hash": "4e275914b3566b99"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 1,
+      "mode": "serial-reference",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1348.18,
+        "median": 1381.47,
+        "p95": 2188.26,
+        "max": 3819.84
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 1,
+      "mode": "serial-candidate",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1877.86,
+        "median": 1930.12,
+        "p95": 2682.49,
+        "max": 4568.94
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 1,
+      "mode": "reverse-partitions",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1874.45,
+        "median": 1925.19,
+        "p95": 2948.4,
+        "max": 5050.23
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 1,
+      "mode": "shared-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1508.22,
+        "median": 1742.45,
+        "p95": 2796.97,
+        "max": 7711.69
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 1,
+      "mode": "unavailable-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1871.28,
+        "median": 1921.94,
+        "p95": 2773.77,
+        "max": 5340.27
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "final_hashes",
+      "model": "first-order",
+      "preset": 1,
+      "state_hash": "86d3a23a9b2b960b",
+      "frame_hash": "f9ddf41eee2f7bde"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 2,
+      "mode": "serial-reference",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1330.64,
+        "median": 1358.42,
+        "p95": 1902.82,
+        "max": 3099.81
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 2,
+      "mode": "serial-candidate",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1848.68,
+        "median": 1894.93,
+        "p95": 2691.66,
+        "max": 4562.09
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 2,
+      "mode": "reverse-partitions",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1862.94,
+        "median": 1912.62,
+        "p95": 2576.04,
+        "max": 5104.81
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 2,
+      "mode": "shared-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1473.84,
+        "median": 1998.34,
+        "p95": 3110.64,
+        "max": 7886.73
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "first-order",
+      "preset": 2,
+      "mode": "unavailable-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1850.07,
+        "median": 1910.81,
+        "p95": 2686.01,
+        "max": 4838.41
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "final_hashes",
+      "model": "first-order",
+      "preset": 2,
+      "state_hash": "36c0e9b667c9bb03",
+      "frame_hash": "15131b7c1d6b3fcb"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 0,
+      "mode": "serial-reference",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1500.25,
+        "median": 1547.98,
+        "p95": 1865.46,
+        "max": 3538.49
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 0,
+      "mode": "serial-candidate",
+      "samples": 320,
+      "host_update_us": {
+        "min": 2085.8,
+        "median": 2159.24,
+        "p95": 2482.55,
+        "max": 3961.89
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 0,
+      "mode": "reverse-partitions",
+      "samples": 320,
+      "host_update_us": {
+        "min": 2085.07,
+        "median": 2180.25,
+        "p95": 2635.69,
+        "max": 4156.8
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 0,
+      "mode": "shared-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1606.09,
+        "median": 2251.55,
+        "p95": 2930.89,
+        "max": 11455.3
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 0,
+      "mode": "unavailable-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 2093.14,
+        "median": 2204.15,
+        "p95": 2586.82,
+        "max": 4184.44
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "final_hashes",
+      "model": "maccormack",
+      "preset": 0,
+      "state_hash": "9d4703a728798ed8",
+      "frame_hash": "64db63d2c9ce0662"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 1,
+      "mode": "serial-reference",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1528.09,
+        "median": 1577.85,
+        "p95": 1885.43,
+        "max": 9821.02
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 1,
+      "mode": "serial-candidate",
+      "samples": 320,
+      "host_update_us": {
+        "min": 2114.1,
+        "median": 2220.03,
+        "p95": 2481.31,
+        "max": 4712.11
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 1,
+      "mode": "reverse-partitions",
+      "samples": 320,
+      "host_update_us": {
+        "min": 2119.5,
+        "median": 2226.62,
+        "p95": 2593.65,
+        "max": 4312.09
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 1,
+      "mode": "shared-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1933.22,
+        "median": 2924.39,
+        "p95": 3329.03,
+        "max": 7680.97
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 1,
+      "mode": "unavailable-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 2119.42,
+        "median": 2256.92,
+        "p95": 2642.95,
+        "max": 3816.07
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "final_hashes",
+      "model": "maccormack",
+      "preset": 1,
+      "state_hash": "16da6cead19f2af9",
+      "frame_hash": "9cc446da618f7e83"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 2,
+      "mode": "serial-reference",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1517.77,
+        "median": 1558.33,
+        "p95": 1751.97,
+        "max": 3603.14
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 2,
+      "mode": "serial-candidate",
+      "samples": 320,
+      "host_update_us": {
+        "min": 2093.06,
+        "median": 2146.45,
+        "p95": 2481.4,
+        "max": 4205.88
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 2,
+      "mode": "reverse-partitions",
+      "samples": 320,
+      "host_update_us": {
+        "min": 2105.57,
+        "median": 2147.7,
+        "p95": 2486.74,
+        "max": 3226.2
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 2,
+      "mode": "shared-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 1609.91,
+        "median": 2184.85,
+        "p95": 2879.28,
+        "max": 14506.6
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "scene_replay",
+      "model": "maccormack",
+      "preset": 2,
+      "mode": "unavailable-worker",
+      "samples": 320,
+      "host_update_us": {
+        "min": 2105.2,
+        "median": 2200.14,
+        "p95": 2484.09,
+        "max": 10334.1
+      },
+      "arena_bytes": 79872,
+      "exact_arena_and_state": true,
+      "status": "PASS"
+    },
+    {
+      "check": "final_hashes",
+      "model": "maccormack",
+      "preset": 2,
+      "state_hash": "b56c7f33dadb9f0b",
+      "frame_hash": "ee063fc745170508"
+    },
+    {
+      "check": "parallel_summary",
+      "models": 2,
+      "presets_per_model": 3,
+      "lifecycle_seeds": 2,
+      "updates_per_case": 320,
+      "cohorts": 5,
+      "exact_full_frames": 132,
+      "update_render_new_calls": 0,
+      "status": "PASS"
+    }
+  ],
+  "cross_build_hashes": "EXACT_MATCH_ALL_6_MODEL_PRESET_CASES",
+  "leak_sanitizer": "NOT-RUN locally: LeakSanitizer reports process-tracer incompatibility; update/render C++ allocation counter independently remains zero",
+  "xtensa": {
+    "compiler": "8.4.0+2021r2-patch5",
+    "flags": [
+      "-std=gnu++17",
+      "-O2",
+      "-fstack-usage"
+    ],
+    "status": "COMPILE_ONLY_PASS",
+    "own_frames": [
+      {
+        "symbol": "scene.h:83:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+        "own_frame_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid.cpp:16:10:unsigned int visions::population::{anonymous}::sampleImage(const uint8_t*, int, int)",
+        "own_frame_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid.cpp:61:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Fluid::info() const",
+        "own_frame_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid.cpp:168:8:virtual bool visions::population::{anonymous}::Fluid::supportsParallelUpdate() const",
+        "own_frame_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid.cpp:169:8:virtual void visions::population::{anonymous}::Fluid::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+        "own_frame_bytes": 48,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid.cpp:177:12:virtual uint64_t visions::population::{anonymous}::Fluid::stateHash() const",
+        "own_frame_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid.cpp:23:7:visions::population::{anonymous}::Fluid::~Fluid()",
+        "own_frame_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid.cpp:182:16:virtual visions::population::FluidMetrics visions::population::{anonymous}::Fluid::metrics() const",
+        "own_frame_bytes": 128,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid.cpp:23:7:virtual visions::population::{anonymous}::Fluid::~Fluid()",
+        "own_frame_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid.cpp:62:8:virtual bool visions::population::{anonymous}::Fluid::init(visions::Arena&, uint32_t, unsigned int)",
+        "own_frame_bytes": 96,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid.cpp:114:8:virtual void visions::population::{anonymous}::Fluid::update(const visions::FrameContext&)",
+        "own_frame_bytes": 192,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid.cpp:202:13:visions::population::FluidScene* visions::population::makeFluid(bool)",
+        "own_frame_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid_kernels.cpp:21:25:float visions::population::{anonymous}::sample(const T*, int, int, float, float) [with T = float]",
+        "own_frame_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid_kernels.cpp:21:25:float visions::population::{anonymous}::sample(const T*, int, int, float, float) [with T = unsigned char]",
+        "own_frame_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid_kernels.cpp:11:95:static constexpr void visions::population::{anonymous}::dispatch(visions::ComputeExecutor*, int, Function) [with Function = visions::population::fluidProject(float*, float*, float*, float*, float*, int, int, unsigned int, visions::ComputeExecutor*)::<lambda(unsigned int, unsigned int)>]::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)",
+        "own_frame_bytes": 48,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid_kernels.cpp:11:95:static constexpr void visions::population::{anonymous}::dispatch(visions::ComputeExecutor*, int, Function) [with Function = visions::population::fluidDivergence(const float*, const float*, float*, int, int, visions::ComputeExecutor*)::<lambda(unsigned int, unsigned int)>]::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)",
+        "own_frame_bytes": 48,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid_kernels.cpp:11:95:static void visions::population::{anonymous}::dispatch(visions::ComputeExecutor*, int, Function) [with Function = visions::population::fluidAdvectDyeCorrected(const uint8_t*, const float*, const float*, uint8_t*, float*, int, int, float, float, visions::ComputeExecutor*)::<lambda(unsigned int, unsigned int)>]::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)",
+        "own_frame_bytes": 80,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid_kernels.cpp:11:95:static constexpr void visions::population::{anonymous}::dispatch(visions::ComputeExecutor*, int, Function) [with Function = visions::population::fluidProject(float*, float*, float*, float*, float*, int, int, unsigned int, visions::ComputeExecutor*)::<lambda(unsigned int, unsigned int)>]::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)",
+        "own_frame_bytes": 64,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid_kernels.cpp:11:95:static void visions::population::{anonymous}::dispatch(visions::ComputeExecutor*, int, Function) [with Function = visions::population::fluidAdvectDye(const uint8_t*, const float*, const float*, uint8_t*, int, int, float, float, visions::ComputeExecutor*)::<lambda(unsigned int, unsigned int)>]::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)",
+        "own_frame_bytes": 48,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid_kernels.cpp:11:95:static void visions::population::{anonymous}::dispatch(visions::ComputeExecutor*, int, Function) [with Function = visions::population::fluidAdvectVelocity(const float*, const float*, float*, float*, int, int, float, float, visions::ComputeExecutor*)::<lambda(unsigned int, unsigned int)>]::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)",
+        "own_frame_bytes": 112,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid_kernels.cpp:11:95:static void visions::population::{anonymous}::dispatch(visions::ComputeExecutor*, int, Function) [with Function = visions::population::fluidAdvectDyeCorrected(const uint8_t*, const float*, const float*, uint8_t*, float*, int, int, float, float, visions::ComputeExecutor*)::<lambda(unsigned int, unsigned int)>]::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)",
+        "own_frame_bytes": 80,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid_kernels.cpp:34:6:void visions::population::fluidAdvectVelocity(const float*, const float*, float*, float*, int, int, float, float, visions::ComputeExecutor*)",
+        "own_frame_bytes": 176,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid_kernels.cpp:51:6:void visions::population::fluidAdvectDye(const uint8_t*, const float*, const float*, uint8_t*, int, int, float, float, visions::ComputeExecutor*)",
+        "own_frame_bytes": 96,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid_kernels.cpp:66:6:void visions::population::fluidAdvectDyeCorrected(const uint8_t*, const float*, const float*, uint8_t*, float*, int, int, float, float, visions::ComputeExecutor*)",
+        "own_frame_bytes": 176,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid_kernels.cpp:101:6:void visions::population::fluidDivergence(const float*, const float*, float*, int, int, visions::ComputeExecutor*)",
+        "own_frame_bytes": 96,
+        "kind": "static"
+      },
+      {
+        "symbol": "fluid_kernels.cpp:112:6:void visions::population::fluidProject(float*, float*, float*, float*, float*, int, int, unsigned int, visions::ComputeExecutor*)",
+        "own_frame_bytes": 144,
+        "kind": "static"
+      }
+    ]
+  },
+  "scope": [
+    "Both dye models, all three presets, two seeds and all four parameter corners.",
+    "9600 complete updates across five cohorts; all current and scratch Arena bytes compared on every step.",
+    "132 full-frame serial/shared RGB565 comparisons with one worker alternating compute and rendering.",
+    "Host timing includes worker synchronization and scheduling; it is not a classic ESP32 performance prediction.",
+    "Original serial reference is a preserved implementation; only include paths, namespace and provenance banner differ from the published blobs.",
+    "Static own-frame sizes exclude callees, scheduler frames and task high-water measurements."
+  ]
+}

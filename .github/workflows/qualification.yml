@@ -35,7 +35,33 @@ jobs:
         env:
           ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
           UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+      - name: Build shared batch and trace regression
+        run: |
+          cmake -S tests/batch_trace -B build-batch -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DVISIONS_SANITIZERS=ON
+          cmake --build build-batch --parallel 4
+      - name: Test shared batch and trace regression
+        run: |
+          result=0
+          ctest --test-dir build-batch --output-on-failure || result=$?
+          cp build-batch/Testing/Temporary/LastTest.log build/batch-trace-LastTest.log
+          exit "$result"
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
       - run: python -m unittest discover -s tests/tools -v
+      - name: Build gated Amber comparison regression
+        run: |
+          cmake -S . -B build-amber -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DVISIONS_SANITIZERS=ON -DVISIONS_STORMGLASS_LMN_EXPERIMENT=ON -DVISIONS_AMBER003_EXPERIMENT=ON
+          cmake --build build-amber --parallel 4 --target amber003_integration_tests amber003_boot_tests stormglass_lmn_tests
+      - name: Test gated Amber comparison regression
+        run: |
+          result=0
+          ctest --test-dir build-amber --output-on-failure -R '^(amber003_.*|stormglass_lmn_integration)$' || result=$?
+          cp build-amber/Testing/Temporary/LastTest.log build/amber003-LastTest.log
+          exit "$result"
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
       - run: python tests/kernels/test_motion_report.py -v
       - run: python tools/verify_firmware_model.py build/firmware-normal.json > build/firmware-protocol.json
       - run: build/interference_comparison build/interference-images --no-timing > build/interference-sanitized.jsonl
@@ -54,6 +80,8 @@ jobs:
           name: native-qualification-${{ env.VISIONS_CANDIDATE_SHA }}
           path: |
             build/Testing/Temporary/LastTest.log
+            build/batch-trace-LastTest.log
+            build/amber003-LastTest.log
             build/telemetry-capacity.json
             build/firmware-*.json
             build/interference-sanitized.jsonl

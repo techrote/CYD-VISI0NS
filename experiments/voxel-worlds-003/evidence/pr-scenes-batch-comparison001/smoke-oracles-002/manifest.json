@@ -1,0 +1,63 @@
+{
+  "scope": "NATIVE HOST SOFTWARE ORACLES; no physical FPS/LCD/optical result",
+  "profile": "fixed",
+  "plan_profile": "smoke",
+  "plan_repeats": 1,
+  "package_source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+  "package_source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+  "firmware_inputs_dirty": false,
+  "native_source_dirty": true,
+  "native_build_identity": "VISIONS_BUILD:244194ff7912:dirty:ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+  "package_image_sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da",
+  "native_executable": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\out\\pr-scenes-batch-native001\\Release\\visions.exe",
+  "native_executable_sha256": "cb9e28e3d2c65689ae1af07cddade5f33034692f994e42a66e6a630b73184fd4",
+  "generator_sha256": "479aeadd9f5498eea498b50f0051915acca5529509b96d3df2edf8d63f3e8356",
+  "native_commands_sha256": "4a8e430be3ed3c67711e7e787d5638957d8520dae10e0fbf75bf510471bd444e",
+  "source_lineage_sha256": "8e58d9223a8cb3b6d7f446f852196a51b8ad49220289d884da3a86950756aca1",
+  "optional_batch_patch_inputs": [
+    {
+      "scope": "PR28/30/31 exact batch projection",
+      "path": "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/tip36-exact-batch.patch",
+      "sha256": "0e47efd98304dd9c07efa2abc99f82719ce2a722862adbef40e03e41d68dad80"
+    },
+    {
+      "scope": "PR32/33/34/35/36 dynamic batch projection",
+      "path": "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/dynamic-batch.patch",
+      "sha256": "7c94c7718ef93963b7f021f80b6ce881db7c83ff00a397db956767ac7ad866e2"
+    }
+  ],
+  "helper_sha256": {
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/batch_compare_rig.py": "8657bcb00e7f11e959e1fe184f20976e1cd4425444489126e948a1928a1c09ac",
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/pr_rig.py": "fc5d9175e4f5653f4f7d610f7d1c36bba68cd7716cde356eb6a1e9bb52739ac4",
+    "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/campaign.py": "8d82c27405ff1868d0850603c10264cd60ddcdc4fc32a4db87f5fbd7dede3b55",
+    "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/generate.py": "ca947d481efe99ac65a8a69247360d98ca63091a824496bde2bc89115a170520",
+    "tools/source_tree_fingerprint.py": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f"
+  },
+  "native_dirty_note": "Native executable dirty flag is recorded independently: unrelated host-tree changes may set it; the full native commit/tree marker and clean target firmware fingerprint must still match.",
+  "records": [
+    {
+      "scene": "radiance-nebula",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1380009038,
+      "steps": 504,
+      "arena_bytes": 99328,
+      "frame_hash": "e6f0952af2484723",
+      "state_hash": "1b1e0524bd3913c5",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "radiance-nebula-p2-pal2-s1380009038-f504.png",
+      "rgb565le": "radiance-nebula-p2-pal2-s1380009038-f504.rgb565le",
+      "png_sha256": "7cdf61b222f2ef17019140b2a18b4ebbe059b44a0ce01a6335c37efec55179e2",
+      "rgb565le_sha256": "6014e1f9801e0e1fed1665338f1904e744c27031391d449df85a8a645578569b"
+    }
+  ]
+}

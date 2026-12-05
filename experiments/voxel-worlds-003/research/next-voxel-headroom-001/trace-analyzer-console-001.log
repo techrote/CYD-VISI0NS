@@ -1,0 +1,107 @@
+{
+  "outcome": "TIMING_AND_NATIVE_EVIDENCE_VALID",
+  "profile": "trace",
+  "cohorts": 24,
+  "samples": 2304,
+  "comparisons": [
+    {
+      "scene": "stormglass-v2l",
+      "bench_steps": 1,
+      "cap_fps": 0,
+      "interval_p50_off_us": 52230,
+      "interval_p50_on_us": 40000,
+      "on_minus_off_p50_us": -12230,
+      "off_to_on_reduction_percent": 23.415661497223816,
+      "sim_p50_off_us": 18421,
+      "sim_p50_on_us": 6114,
+      "supplied_steps_off": 614,
+      "supplied_steps_on": 460
+    },
+    {
+      "scene": "stormglass-v2l",
+      "bench_steps": 1,
+      "cap_fps": 30,
+      "interval_p50_off_us": 52230,
+      "interval_p50_on_us": 40000,
+      "on_minus_off_p50_us": -12230,
+      "off_to_on_reduction_percent": 23.415661497223816,
+      "sim_p50_off_us": 18441,
+      "sim_p50_on_us": 6115,
+      "supplied_steps_off": 614,
+      "supplied_steps_on": 460
+    },
+    {
+      "scene": "stormglass-v2m",
+      "bench_steps": 1,
+      "cap_fps": 0,
+      "interval_p50_off_us": 116988,
+      "interval_p50_on_us": 54971,
+      "on_minus_off_p50_us": -62017,
+      "off_to_on_reduction_percent": 53.011419974698256,
+      "sim_p50_off_us": 82874,
+      "sim_p50_on_us": 20784,
+      "supplied_steps_off": 768,
+      "supplied_steps_on": 632
+    },
+    {
+      "scene": "stormglass-v2m",
+      "bench_steps": 1,
+      "cap_fps": 30,
+      "interval_p50_off_us": 116990,
+      "interval_p50_on_us": 54971,
+      "on_minus_off_p50_us": -62019,
+      "off_to_on_reduction_percent": 53.01222326694589,
+      "sim_p50_off_us": 82874,
+      "sim_p50_on_us": 20786,
+      "supplied_steps_off": 768,
+      "supplied_steps_on": 632
+    },
+    {
+      "scene": "stormglass-v2n-interleaved",
+      "bench_steps": 1,
+      "cap_fps": 0,
+      "interval_p50_off_us": 69415,
+      "interval_p50_on_us": 42815,
+      "on_minus_off_p50_us": -26600,
+      "off_to_on_reduction_percent": 38.32024778506087,
+      "sim_p50_off_us": 35904,
+      "sim_p50_on_us": 8948,
+      "supplied_steps_off": 768,
+      "supplied_steps_on": 492
+    },
+    {
+      "scene": "stormglass-v2n-interleaved",
+      "bench_steps": 1,
+      "cap_fps": 30,
+      "interval_p50_off_us": 69391,
+      "interval_p50_on_us": 42808,
+      "on_minus_off_p50_us": -26583,
+      "off_to_on_reduction_percent": 38.309002608407425,
+      "sim_p50_off_us": 35901,
+      "sim_p50_on_us": 8956,
+      "supplied_steps_off": 768,
+      "supplied_steps_on": 492
+    }
+  ],
+  "scope": "UART/software supplied-step and complete presentation intervals; no LCD GRAM/optical cadence. Trace modes may perform different work; compare supplied steps, clamp/drop counters and tails, not interval alone.",
+  "package": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\voxel-update-batch-physical-001\\installed-image-001\\ota-app-only",
+    "source_commit": "6802b11316588576eb86d6a4c81a35572256b740",
+    "source_tree_sha256": "141fe681bd9f6e523c5728072998ceb5fb9de5349d63db30d355851fdf41145b",
+    "source_dirty": false,
+    "image_sha256": "ee50fd49109900ae4a37311a1b57811aaf4f702e4519f55538edd73f2ed5845d",
+    "image_bytes": 791568,
+    "manifest_sha256": "5150bcafbe7b94a5d9937885d0e1dee26df86a036ceec97f0a962c5fe01a5549"
+  },
+  "installation": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\voxel-update-batch-physical-001\\install-candidate-001\\receipt.json",
+    "sha256": "b01e81d1f3b1c7e71abba2189c56c2d4c44470adbd185d29905d1d7cbbb73062",
+    "self_test_pass": true
+  },
+  "native_oracles": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\voxel-update-batch-physical-001\\trace-oracles-001\\manifest.json",
+    "sha256": "d9cc4927153025af5f48b8f00ffaacddf33d3031f8ae7294a7148d56802821b6"
+  },
+  "results_sha256": "a4d2c805c171b2c549ed2190d08a6ad6846331d88428ef6502f7e804d10f6b33",
+  "uart_sha256": "0f538b5ed6e75a25d3731f736be6bded3d0d55761fcd3d5393ec8fcbbc578c8f"
+}

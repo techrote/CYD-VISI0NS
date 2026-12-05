@@ -4,6 +4,13 @@ A source-linked catalogue of native-resolution 320×240 CYD effects. Original ev
 
 ## Coverage
 
+Recent voxel references are in the [Stormglass prototype index](../../experiments/voxel-worlds-003/prototype-stormglass-v2x/INDEX.md).
+The [l/m/n native oracle gallery](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/README.md)
+has individual native PNG/raw frames for seven IDs × three presets. These
+experimental references are outside the historical 1,992-entry inventory below.
+[Physical comparisons](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md)
+state their software-hash and timing scope.
+
 This build contains **1992 effect and variant entries** across **20 families**, with **1991 distinct PNG hashes**.
 
 The 1,536 artist-pack frames are three 512-variant catalogs; their 29/30/31 fps values are design targets only, not measured performance claims. Entry count includes parameter and preset variants, not a count of independent rendering engines.

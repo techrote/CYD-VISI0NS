@@ -264,7 +264,22 @@ class SerialUploaderTests(unittest.TestCase):
         self.run_upload(commit=True, confirmed=True, allow_qualification_fault=True)
         self.assertTrue(self.receiver.boot_selected)
 
-    def test_packager_emits_full_migration_and_ota_only_packages(self):
+    def test_packager_resolves_inherited_optimization_when_platformio_available(self):
+        try:
+            import platformio.project.config
+        except ImportError:
+            self.skipTest("PlatformIO is required only for real build metadata resolution")
+        baseline = package_candidate.configured_build_metadata("cyd-serial-ota-experimental")
+        self.assertEqual(baseline["optimization"], "O2")
+        self.assertIn("-DVISIONS_SERIAL_OTA_EXPERIMENT=1", baseline["resolved_build_flags"])
+        comparison = package_candidate.configured_build_metadata("cyd-serial-ota-stormglass-lmn")
+        self.assertEqual(comparison["optimization"], "O3")
+        self.assertIn("-DVISIONS_SERIAL_OTA_EXPERIMENT=1", comparison["resolved_build_flags"])
+
+    @patch.object(package_candidate, "configured_build_metadata", side_effect=lambda env: {
+        "environment": env, "optimization": "O2", "dependency_optimization": "O2",
+        "resolved_build_flags": ["-O2"], "resolved_build_src_flags": []})
+    def test_packager_emits_full_migration_and_ota_only_packages(self, _metadata):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             tree = package_candidate.source_tree_sha256(package_candidate.ROOT)
@@ -298,6 +313,7 @@ class SerialUploaderTests(unittest.TestCase):
             self.assertEqual(source, commit)
             self.assertEqual(source_tree, tree)
             self.assertEqual(ota_manifest["source_tree_sha256"], full_manifest["source_tree_sha256"])
+            self.assertEqual(ota_manifest["build"], full_manifest["build"])
 
             reject_build = root / "cyd-serial-ota-experimental-reject"
             reject_build.mkdir()

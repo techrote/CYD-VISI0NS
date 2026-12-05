@@ -1,0 +1,14 @@
+HOST ONLY: exact oracle/concurrency prototype; no physical FPS or allocation claim.
+EXACT preset=0 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT preset=0 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT preset=0 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT preset=1 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT preset=1 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT preset=1 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT preset=2 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT preset=2 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT preset=2 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+SEQUENCE PASS full_RGB565=891 supplied_contexts=2160 (host oracle, not hardware FPS)
+HOST_ONLY arena=178176 extra_cache=76800 host_engine_object=2024; no ESP32 allocation/performance claim
+
+EXIT:0

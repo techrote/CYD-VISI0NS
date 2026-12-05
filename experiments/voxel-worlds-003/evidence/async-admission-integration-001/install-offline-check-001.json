@@ -1,0 +1,24 @@
+{
+  "outcome": "PASS",
+  "scope": "Offline guards; no serial instance or upload",
+  "checks": [
+    "missing deliberate flags rejected",
+    "missing deliberate flags rejected",
+    "missing deliberate flags rejected",
+    "explicit flags accepted offline",
+    "real two-row baseline identity accepted",
+    "wrong mac rejected",
+    "wrong build_identity rejected",
+    "old environment rejected before UART",
+    "real new clean package flags and embedded marker accepted"
+  ],
+  "new_package": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\async-admission-integration-001\\candidate-image-001\\ota-app-only",
+    "source_commit": "3c8744f8eab50fea86a4654105c34ef2fd539aea",
+    "source_tree_sha256": "5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52",
+    "source_dirty": false,
+    "image_sha256": "7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e",
+    "image_bytes": 847040,
+    "manifest_sha256": "a88b6a5fc70820cda3bb0b1799a830d985696c7092536d07ab183e622ec70d90"
+  }
+}

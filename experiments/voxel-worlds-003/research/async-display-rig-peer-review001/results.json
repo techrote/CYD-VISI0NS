@@ -1,0 +1,37 @@
+{
+  "result": "PASS",
+  "scope": "Independent offline parser/controller/analysis/CLI review; no ports or physical results",
+  "provenance_sha256": "b09639361f032788c6e79c99a9501cdbd7c1b5feb4195f3ea564dc2d697816de",
+  "inventory_sha256": "3dee200600676c7052ec92247b2e5ea385e438e59d11c220024c82ace16a9566",
+  "files_verified": 28,
+  "offline_groups": 8,
+  "offline_commands": 10,
+  "extra_rejections": [
+    "wrong-mac",
+    "wrong-tree",
+    "not-valid",
+    "selected-mismatch",
+    "wrong-clock",
+    "loss",
+    "missing-end",
+    "duplicate-end",
+    "extra-status",
+    "bool-timing",
+    "nonfinite-parameter",
+    "end-contexts",
+    "cross-transport-prior"
+  ],
+  "nonuniform_distribution_check": {
+    "count": 4,
+    "mean_us": 50250,
+    "minimum_us": 30000,
+    "p50_us": 40500.0,
+    "p95_us": 83999.99999999999,
+    "p99_us": 88800.0,
+    "maximum_us": 90000
+  },
+  "normalized_applied_source_files": 26,
+  "actual_clean_candidate_plan": "PENDING root candidate package; mandatory before physical capture",
+  "nonblocking_bool_sample_index_accepted": true,
+  "nonblocking_note": "sample i bool can compare equal to0/1; actual source emits uint32 and positive sequence/counters remain independently checked; optional strict type hardening"
+}

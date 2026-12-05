@@ -1,0 +1,120 @@
+{
+  "scene": "Stormglass v2n \u2014 Breakwater Switchback",
+  "capture_dimensions": "320x240 RGB565 output expanded for PPM/PNG viewing",
+  "schedule_comparison": "serial vs PR27 interleaved two-lane vs PR27 grouped-four; exact hashes and pixels required",
+  "frames": [
+    0,
+    48,
+    144,
+    288
+  ],
+  "presets": [
+    "blue-current",
+    "low-sun",
+    "viridian-squall"
+  ],
+  "images": [
+    {
+      "path": "evidence/previews/blue-current-f000.png",
+      "preset": "blue-current",
+      "frame": 0,
+      "native_dimensions": "320x240",
+      "sha256": "0231486316c8b9c6885683fadd7a35eeaf26a4a822583a3de1b2c9b586929716",
+      "source": "host-rendered reference; not a panel capture"
+    },
+    {
+      "path": "evidence/previews/blue-current-f048.png",
+      "preset": "blue-current",
+      "frame": 48,
+      "native_dimensions": "320x240",
+      "sha256": "606eb537f2dafa9ba92e8e8435bf2d31bb96ca8e7ac3553ad24055571d86e7e8",
+      "source": "host-rendered reference; not a panel capture"
+    },
+    {
+      "path": "evidence/previews/blue-current-f144.png",
+      "preset": "blue-current",
+      "frame": 144,
+      "native_dimensions": "320x240",
+      "sha256": "cefcc957a583867e2fbe099063f2f006eb4dec651900c69d201371b61dc6ec03",
+      "source": "host-rendered reference; not a panel capture"
+    },
+    {
+      "path": "evidence/previews/blue-current-f288.png",
+      "preset": "blue-current",
+      "frame": 288,
+      "native_dimensions": "320x240",
+      "sha256": "63d455e71dddf828726cbba491cd7ebd6d149d66d7f8c6dd478d6e63443e125b",
+      "source": "host-rendered reference; not a panel capture"
+    },
+    {
+      "path": "evidence/previews/low-sun-f000.png",
+      "preset": "low-sun",
+      "frame": 0,
+      "native_dimensions": "320x240",
+      "sha256": "1803916e2af4cb0b37649c839b9c16cf119cbb7f1f2bb264167d9fa6fe1f8b25",
+      "source": "host-rendered reference; not a panel capture"
+    },
+    {
+      "path": "evidence/previews/low-sun-f048.png",
+      "preset": "low-sun",
+      "frame": 48,
+      "native_dimensions": "320x240",
+      "sha256": "82e31fe24e1d9d75064298a07de6faa6c4ad32e60aa5c399e0520509b83ffe6b",
+      "source": "host-rendered reference; not a panel capture"
+    },
+    {
+      "path": "evidence/previews/low-sun-f144.png",
+      "preset": "low-sun",
+      "frame": 144,
+      "native_dimensions": "320x240",
+      "sha256": "d8a30aa189bd6db02e280428b577846713dcd5193e6944fea2841ad7beae16f3",
+      "source": "host-rendered reference; not a panel capture"
+    },
+    {
+      "path": "evidence/previews/low-sun-f288.png",
+      "preset": "low-sun",
+      "frame": 288,
+      "native_dimensions": "320x240",
+      "sha256": "b9e4c158b5d03082808fa900d419015e95966590b57c17b88a7587f7ef05bbb9",
+      "source": "host-rendered reference; not a panel capture"
+    },
+    {
+      "path": "evidence/previews/viridian-squall-f000.png",
+      "preset": "viridian-squall",
+      "frame": 0,
+      "native_dimensions": "320x240",
+      "sha256": "d3874d0819f7b665b8bc7d967a1de65c0ea2c7dfd9544b912eb7ed04655965aa",
+      "source": "host-rendered reference; not a panel capture"
+    },
+    {
+      "path": "evidence/previews/viridian-squall-f048.png",
+      "preset": "viridian-squall",
+      "frame": 48,
+      "native_dimensions": "320x240",
+      "sha256": "8920ab46e3cca16d925da8ca355aa0dc1d9ad85ef8ed06bbfb5e366d8ed08628",
+      "source": "host-rendered reference; not a panel capture"
+    },
+    {
+      "path": "evidence/previews/viridian-squall-f144.png",
+      "preset": "viridian-squall",
+      "frame": 144,
+      "native_dimensions": "320x240",
+      "sha256": "9f7ffeb1217050d48b535dabdcc221fb8fdf611b301843cf0f1cb1314e6ed31f",
+      "source": "host-rendered reference; not a panel capture"
+    },
+    {
+      "path": "evidence/previews/viridian-squall-f288.png",
+      "preset": "viridian-squall",
+      "frame": 288,
+      "native_dimensions": "320x240",
+      "sha256": "e0bd4ec993ff2b41731ba48d69620900b0d540d6a737a0c65a46472724a25743",
+      "source": "host-rendered reference; not a panel capture"
+    },
+    {
+      "path": "evidence/previews/stormglass-v2n-contact-sheet.png",
+      "native_dimensions": "contact sheet; each source frame is 320x240",
+      "sha256": "74f7795002b5330e0f3653b3d34c61ede9eb9c3b69893b714c038b367409531a",
+      "source": "host-rendered navigation sheet; nearest-neighbour thumbnails"
+    }
+  ]
+}

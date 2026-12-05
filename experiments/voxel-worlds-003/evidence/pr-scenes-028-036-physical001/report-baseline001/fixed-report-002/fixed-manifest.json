@@ -1,0 +1,195 @@
+{
+  "scope": "Closed fixed N1 baseline only; ordinary trace is not included",
+  "profile": "fixed",
+  "source_commit": "7d9446cfb691287efe4ccadb7727d6bf0a9dd15c",
+  "source_tree_sha256": "718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410",
+  "firmware_image_sha256": "0e0c5e7d3d7263d8d329994496f3971fbfe13d6c3ccb7a8b5b1c5d111390fde4",
+  "capture_results_sha256": "a6a81fcc5e2e3cc435040e3432c8c4ab8a32e4873360c0514297cfcbc83fe266",
+  "capture_uart_sha256": "72672f82850290bd2bde926f7905e2cbf3849107929da48e46776807a8206da8",
+  "analysis_sha256": "21e21512e2a33e81f9710916631c44d25f6fc1d07a1e7430a2ccfc0035b08bed",
+  "oracle_manifest_sha256": "8b2502fdc543c2b42651bc71c078f3a0e1beb55971907e25b522c2818045a59f",
+  "known_caveat": "Recovered pre-edit scripts are attributable by process-start timing, a strong inference but not a prelaunch snapshot; completion finally hashes describe later current files. Peer offline replay passed all72; independent supplemental type guard rejects ten float/bool mutations per cohort, while the shared analyzer still has equality-only checks on those fields.",
+  "runtime_recovery_sha256": "2b5020649daad2237e71d259e9c6852339e93203049c84ecd07a90a3ab10f111",
+  "generator": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\report-baseline001\\report.py",
+    "sha256": "74d75b2c02302f0d84057d7b5aa91d309e779e1f7432a7100c6c6244c3d35fc9"
+  },
+  "inputs": [
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\fixed-072-001\\results.json",
+      "sha256": "a6a81fcc5e2e3cc435040e3432c8c4ab8a32e4873360c0514297cfcbc83fe266",
+      "bytes": 7915224
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\fixed-072-001\\uart.jsonl",
+      "sha256": "72672f82850290bd2bde926f7905e2cbf3849107929da48e46776807a8206da8",
+      "bytes": 9598431
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\fixed-analysis001\\analysis.json",
+      "sha256": "21e21512e2a33e81f9710916631c44d25f6fc1d07a1e7430a2ccfc0035b08bed",
+      "bytes": 215119
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\fixed-oracles-001\\manifest.json",
+      "sha256": "8b2502fdc543c2b42651bc71c078f3a0e1beb55971907e25b522c2818045a59f",
+      "bytes": 51741
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\catalog.json",
+      "sha256": "f18ddc1e3a92b04696c4ef0a4ed0d09761d1beb51666a7d4f1adb39e3973c225",
+      "bytes": 14003
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-c\\smoke-runtime-recovery-001\\recovery.json",
+      "sha256": "2b5020649daad2237e71d259e9c6852339e93203049c84ecd07a90a3ab10f111",
+      "bytes": 1751
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\candidate-image-001\\ota-app-only\\manifest.json",
+      "sha256": "ea9ab4cad25727dc4bc17abe1162e3435eb486298479ecaa4921fc8175119d48",
+      "bytes": 1794
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\candidate-image-001\\ota-app-only\\firmware\\firmware.bin",
+      "sha256": "0e0c5e7d3d7263d8d329994496f3971fbfe13d6c3ccb7a8b5b1c5d111390fde4",
+      "bytes": 972032
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\target-build-001.log",
+      "sha256": "bc1067fa2362fa6c223ba923f4f1c75e66d9dc04c584ec0a1b9bbcedee1d8765",
+      "bytes": 16333
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\native-qualification-001.json",
+      "sha256": "34d444919fa9d5e35c60b3c0c80c7211f817a0fff7e0caa15d96e8fcb98beb66",
+      "bytes": 1534
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\rig-peer-review-001\\REVIEW.md",
+      "sha256": "820f8628178a7f92b9b99c5fb721818a1bf91de9bac29269ca5348407c5ba422",
+      "bytes": 5510
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\rig-peer-review-001\\fixed-replay-001.json",
+      "sha256": "fdc3bd229d86a812181a6fa33568ebf89fe5d40c098a58da74967e148e064b62",
+      "bytes": 46103
+    }
+  ],
+  "outputs": [
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\report-baseline001\\fixed-report-002\\fixed-pr-summary.csv",
+      "sha256": "d9428b61af3bdfbc5a8afefca5347ed6e941fc999df52d935dcdd58892cafb0c",
+      "bytes": 1019,
+      "size": null
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\report-baseline001\\fixed-report-002\\fixed-phase-budgets.csv",
+      "sha256": "246a08c4da3ed508fcaf9ba5de723f8b6e1f717069b16d35e5d4d12aeccdf01c",
+      "bytes": 850,
+      "size": null
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\report-baseline001\\fixed-report-002\\fixed-pr-cadence.png",
+      "sha256": "9bc15dd7d41de543fee68899f084ea552bdd2ffdd737c80ba09251e7d7293d59",
+      "bytes": 52518,
+      "size": [
+        1420,
+        470
+      ]
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\report-baseline001\\fixed-report-002\\FIXED-RESULTS.md",
+      "sha256": "bf413453d6eb3f6573e085ffb9136b62beee731f7ff9077e09acc14c9f5227c4",
+      "bytes": 5058,
+      "size": null
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\report-baseline001\\atlas-fixed-n126\\all-72-native.png",
+      "sha256": "724fac9781e7c6175480ad399ae0221b79ad064fc1b43543c4405295cbd064a4",
+      "bytes": 1133337,
+      "size": [
+        2880,
+        2490
+      ]
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\report-baseline001\\atlas-fixed-n126\\pr-28-atlas.png",
+      "sha256": "20423d74e5f29f013439396c60326b8afd23618dbe2e5889f203c3a2b34267a7",
+      "bytes": 191656,
+      "size": [
+        1154,
+        892
+      ]
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\report-baseline001\\atlas-fixed-n126\\pr-30-strata.png",
+      "sha256": "c733fac701d6fd28266aeaa38f37f863f989862dda3d6eed0faa53964f79f7d8",
+      "bytes": 217985,
+      "size": [
+        1154,
+        892
+      ]
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\report-baseline001\\atlas-fixed-n126\\pr-31-volume.png",
+      "sha256": "8dd524519edfd90b73d9dd23839945c23a9996f25b812c26ba2453831f7d4bf9",
+      "bytes": 92188,
+      "size": [
+        1154,
+        892
+      ]
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\report-baseline001\\atlas-fixed-n126\\pr-32-kinetic.png",
+      "sha256": "d3a5f4e0adcddfbdc5b43d183102c885e024b5bf080d0cdb4438aa8e2859cf7b",
+      "bytes": 94873,
+      "size": [
+        1154,
+        892
+      ]
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\report-baseline001\\atlas-fixed-n126\\pr-33-aether.png",
+      "sha256": "a770b0ff9818770e05b08b92fd89b6942b09ae3cdc2dd0f05c4f6f4c2509b29e",
+      "bytes": 151002,
+      "size": [
+        1154,
+        892
+      ]
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\report-baseline001\\atlas-fixed-n126\\pr-34-hydrosphere.png",
+      "sha256": "49afc7316340607b784b283159f97ad7d7956e1dfd046d13ae58c40577ac3f01",
+      "bytes": 132996,
+      "size": [
+        1154,
+        892
+      ]
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\report-baseline001\\atlas-fixed-n126\\pr-35-nimbus.png",
+      "sha256": "aa1477b1910ff8de7d7ac6f0843f8cd19f5d1f86970161eda667aa321bd21254",
+      "bytes": 198698,
+      "size": [
+        1154,
+        892
+      ]
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\report-baseline001\\atlas-fixed-n126\\pr-36-radiance.png",
+      "sha256": "063795ad7e80d388ba8e591d3be870debc40e61cfd9b3bb3f7e7c6a6f33def8b",
+      "bytes": 134810,
+      "size": [
+        1154,
+        892
+      ]
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\report-baseline001\\atlas-fixed-n126\\atlas-manifest.json",
+      "sha256": "cb98bdf31e39595484467f33f3c1cdf9f0c5d935f612f18411f6ff2a426ed1e7",
+      "bytes": 2993,
+      "size": null
+    }
+  ]
+}

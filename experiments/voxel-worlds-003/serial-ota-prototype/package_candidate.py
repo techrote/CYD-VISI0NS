@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import sys
@@ -28,12 +29,38 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def configured_build_metadata(environment: str) -> dict:
+    """Resolve inherited PlatformIO flags from the fingerprinted configuration.
+
+    The image marker below binds this configuration to the package. Store the
+    resolved source flags as evidence; they are not a compiler disassembly.
+    """
+    from platformio.project.config import ProjectConfig
+
+    config = ProjectConfig.get_instance(str(ROOT / "platformio.ini"))
+    flags = config.get("env:" + environment, "build_flags")
+    source_flags = config.get("env:" + environment, "build_src_flags", default=[])
+    def optimization(values):
+        tokens = [token for item in values for token in shlex.split(item)]
+        opts = [token for token in tokens
+                if token in ("-O0", "-O1", "-O2", "-O3", "-Os", "-Og", "-Ofast", "-Oz")]
+        if not opts:
+            raise ValueError("environment has no explicit optimization flag")
+        return opts[-1][1:]
+    return {"environment": environment,
+            "optimization": optimization(flags + source_flags),
+            "dependency_optimization": optimization(flags),
+            "resolved_build_flags": flags,
+            "resolved_build_src_flags": source_flags}
+
+
 def package(build_dir: Path, output_dir: Path) -> dict:
     build_dir = build_dir.resolve()
     output_dir = output_dir.resolve()
     if output_dir.exists():
         raise FileExistsError(f"refusing to overwrite existing package: {output_dir}")
     build_environment = build_dir.name
+    build_metadata = configured_build_metadata(build_environment)
     qualification_fault = build_environment.endswith("-reject")
     tree = source_tree_sha256(ROOT)
     dirty = source_tree_dirty(ROOT)
@@ -91,8 +118,7 @@ def package(build_dir: Path, output_dir: Path) -> dict:
         "hardware": {"board": BOARD, "chip": "ESP32", "flash_bytes": 0x400000,
                      "requires_psram": False},
         "build": {
-            "environment": build_environment,
-            "optimization": "O2",
+            **build_metadata,
             "platform": "espressif32 7.1.3",
             "framework": "Arduino-ESP32 4.20017.260907+sha.dcc1105b",
             "idf": "v4.4.7",
@@ -125,6 +151,7 @@ def package(build_dir: Path, output_dir: Path) -> dict:
         "target_mac": manifest["target_mac"],
         "qualification_fault": qualification_fault,
         "hardware": manifest["hardware"],
+        "build": manifest["build"],
         "ota_slot_bytes": SLOT_BYTES,
         "installation_images": [{"offset": 0x10000, "file": "firmware/firmware.bin"}],
         "files": {"firmware/firmware.bin": files["firmware/firmware.bin"]},
@@ -134,7 +161,7 @@ def package(build_dir: Path, output_dir: Path) -> dict:
 
 This package contains exactly one application image for the already-installed
 resident OTA receiver. It is not a first-migration system image. The full
-system image is the parent `candidate-system-image-003` directory and is
+system image is the parent `{output_dir.name}` directory and is
 intentionally rejected by the serial uploader.
 
 - Package type: `{ota_manifest['package_type']}`
@@ -143,6 +170,7 @@ intentionally rejected by the serial uploader.
 - Source tree SHA-256: `{tree}`
 - App SHA-256: `{files['firmware/firmware.bin']['sha256']}`
 - App bytes: {len(image)} of {SLOT_BYTES}
+- Application/dependency optimization: `{build_metadata['optimization']}` / `{build_metadata['dependency_optimization']}`
 - Installation entries: exactly one app image at `0x10000`
 
 After the separately reviewed full migration is physically qualified, the
@@ -150,14 +178,14 @@ explicit dirty development upload command is:
 
 ```powershell
 python experiments/voxel-worlds-003/serial-ota-prototype/uploader.py `
-  --package experiments/voxel-worlds-003/serial-ota-prototype/{output_dir.name}/ota-app-only `
-  --port COM28 --expected-mac {manifest['target_mac']} --allow-dirty{(" --allow-qualification-fault" if qualification_fault else "")} --commit
+  --package "{ota_dir.as_posix()}" `
+  --port COM28 --expected-mac {manifest['target_mac']}{(" --allow-dirty" if dirty else "")}{(" --allow-qualification-fault" if qualification_fault else "")} --commit
 ```
 
 The uploader checks this app-only manifest and current source fingerprint,
 stages the inactive slot by default, and asks for typed `COMMIT` only after
-image verification. This command has not been run. The source is dirty and the
-package remains HOLD until physical qualification.
+image verification. This command has not been run. The source state is
+`{source_state}` and this newly generated package awaits physical qualification.
 """
     (ota_dir / "README.md").write_text(ota_readme, encoding="utf-8")
     image_rows = []
@@ -177,7 +205,7 @@ serial uploader with this package; it contains a full-system image.
 - Status: `{manifest['status']}`
 - Mission MAC: `{manifest['target_mac']}`
 - Qualification fault image: `{qualification_fault}`
-- Build environment/optimization: `{build_environment}` / `O2`
+- Build environment/optimization: `{build_environment}` / `{build_metadata['optimization']}`
 - Source commit: `{commit}` (`{source_state}`)
 - Source tree SHA-256: `{tree}`
 - App SHA-256: `{files['firmware/firmware.bin']['sha256']}`

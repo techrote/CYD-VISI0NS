@@ -1,0 +1,302 @@
+{
+  "scope": "HOST_NATIVE_VISUAL_REFERENCE",
+  "physical_qualification": "NOT-RUN",
+  "dimensions": [
+    320,
+    240
+  ],
+  "simulation_grid": [
+    81,
+    61
+  ],
+  "logical_updates": 180,
+  "seed": "0x57415645",
+  "default_parameters": [
+    0.5,
+    0.5
+  ],
+  "stress_parameters": [
+    1.0,
+    1.0
+  ],
+  "representation": "8-bit intensity before palette mapping",
+  "negative_result": "Selected compensation reduces RMS in these six cohorts but increases the Prism stress maximum from 68 to 82.",
+  "cohorts": [
+    {
+      "preset": 0,
+      "cohort": "default",
+      "variants": {
+        "reference": {
+          "rms_intensity": 0.0,
+          "maximum_intensity": 0,
+          "bias_intensity": 0.0,
+          "first_maximum_xy": [
+            0,
+            0
+          ],
+          "image_sha256": "5187ea8ad62c9bb275da1aae5d167370203973543b7b3ab7e89e34a5b80e4614"
+        },
+        "nonlinear-before": {
+          "rms_intensity": 5.901400125182159,
+          "maximum_intensity": 38,
+          "bias_intensity": 0.1179296875,
+          "first_maximum_xy": [
+            203,
+            234
+          ],
+          "image_sha256": "c5b7b6bf13b04d72312cbaeef281fd2fe9c70998f79d34436a492fcdf2d23712"
+        },
+        "uncompensated": {
+          "rms_intensity": 3.2805415901951314,
+          "maximum_intensity": 33,
+          "bias_intensity": 0.27752604166666667,
+          "first_maximum_xy": [
+            163,
+            62
+          ],
+          "image_sha256": "299243711db6f7a970c4fce0c5442c92b1d3dedc4d5630702b34c7023bb51ff0"
+        },
+        "selected": {
+          "rms_intensity": 1.9120812450050337,
+          "maximum_intensity": 34,
+          "bias_intensity": 0.22904947916666665,
+          "first_maximum_xy": [
+            163,
+            62
+          ],
+          "image_sha256": "0d4d5b7589c989646d8d59a6410468a9c71cc99564943c2f3a5a3a3a5bb00ec5"
+        }
+      }
+    },
+    {
+      "preset": 0,
+      "cohort": "stress",
+      "variants": {
+        "reference": {
+          "rms_intensity": 0.0,
+          "maximum_intensity": 0,
+          "bias_intensity": 0.0,
+          "first_maximum_xy": [
+            0,
+            0
+          ],
+          "image_sha256": "66508dbdb914261ab80233ab1f7cd0448870fc0ee653765b14abc4e1e89f20ab"
+        },
+        "nonlinear-before": {
+          "rms_intensity": 19.40637345639743,
+          "maximum_intensity": 95,
+          "bias_intensity": -0.024153645833333334,
+          "first_maximum_xy": [
+            170,
+            6
+          ],
+          "image_sha256": "13ee01ebca0fd6fd2fee95ca4307bf874192b17ee8dd9ce36ed3148c3a94b191"
+        },
+        "uncompensated": {
+          "rms_intensity": 6.841400852530131,
+          "maximum_intensity": 34,
+          "bias_intensity": 0.20453125,
+          "first_maximum_xy": [
+            214,
+            150
+          ],
+          "image_sha256": "172975238cc2abe796d3b6aec5e41779c411df886cc842bfd219689ec02d23ab"
+        },
+        "selected": {
+          "rms_intensity": 4.366189044330689,
+          "maximum_intensity": 29,
+          "bias_intensity": 0.19110677083333333,
+          "first_maximum_xy": [
+            164,
+            170
+          ],
+          "image_sha256": "627e190e37e4feb9317502df73c453696c15e08ff6fb115db1eb7fbe384aa0cb"
+        }
+      }
+    },
+    {
+      "preset": 1,
+      "cohort": "default",
+      "variants": {
+        "reference": {
+          "rms_intensity": 0.0,
+          "maximum_intensity": 0,
+          "bias_intensity": 0.0,
+          "first_maximum_xy": [
+            0,
+            0
+          ],
+          "image_sha256": "5c8131e32ad8ec9b74195d4ea4dc364875cfebcd471481721e38124dc3b5da8a"
+        },
+        "nonlinear-before": {
+          "rms_intensity": 17.240035618437684,
+          "maximum_intensity": 146,
+          "bias_intensity": 0.1203125,
+          "first_maximum_xy": [
+            34,
+            137
+          ],
+          "image_sha256": "f99ae8ebd0ca0a780f24b837f2b71594d2df661614ec20870eefa8ff4aa91afb"
+        },
+        "uncompensated": {
+          "rms_intensity": 5.994825242448691,
+          "maximum_intensity": 26,
+          "bias_intensity": -3.7632942708333332,
+          "first_maximum_xy": [
+            82,
+            99
+          ],
+          "image_sha256": "0940ab764b54fbe09721474df9282a3a22007bb8b4d7148f263c577c1655764f"
+        },
+        "selected": {
+          "rms_intensity": 3.5124647833347264,
+          "maximum_intensity": 20,
+          "bias_intensity": -0.6842317708333333,
+          "first_maximum_xy": [
+            210,
+            181
+          ],
+          "image_sha256": "4760b67b2418279ef7412989f832d24b89e9a4743784ff77769c5d70734328c4"
+        }
+      }
+    },
+    {
+      "preset": 1,
+      "cohort": "stress",
+      "variants": {
+        "reference": {
+          "rms_intensity": 0.0,
+          "maximum_intensity": 0,
+          "bias_intensity": 0.0,
+          "first_maximum_xy": [
+            0,
+            0
+          ],
+          "image_sha256": "e20ddeb9904c04f95944945f1567a1803ee68923e1abca9aa87fffa55400cf6e"
+        },
+        "nonlinear-before": {
+          "rms_intensity": 41.32495525809234,
+          "maximum_intensity": 231,
+          "bias_intensity": 0.4897916666666667,
+          "first_maximum_xy": [
+            302,
+            84
+          ],
+          "image_sha256": "d7bec22fc0dbdaced785864499ba17192e056fefb3eeb9e9457adaa8ea0bdcc1"
+        },
+        "uncompensated": {
+          "rms_intensity": 13.14758374505876,
+          "maximum_intensity": 68,
+          "bias_intensity": -7.281640625,
+          "first_maximum_xy": [
+            163,
+            50
+          ],
+          "image_sha256": "dc97baa12b0de3a3da00c2b8d83d5ad373d363d69532cdb8f001e6f0bca576fb"
+        },
+        "selected": {
+          "rms_intensity": 8.2006883285795,
+          "maximum_intensity": 82,
+          "bias_intensity": -0.7326432291666667,
+          "first_maximum_xy": [
+            163,
+            50
+          ],
+          "image_sha256": "eacb6093be92b87f3d4ec5e2547e8538538e162bd0a9373e7b0bd79e98c38617"
+        }
+      }
+    },
+    {
+      "preset": 2,
+      "cohort": "default",
+      "variants": {
+        "reference": {
+          "rms_intensity": 0.0,
+          "maximum_intensity": 0,
+          "bias_intensity": 0.0,
+          "first_maximum_xy": [
+            0,
+            0
+          ],
+          "image_sha256": "09e339e1c625612b67c8c67c9d214ebee0863bf8842b1776c135766e51ffd335"
+        },
+        "nonlinear-before": {
+          "rms_intensity": 9.55983486825653,
+          "maximum_intensity": 51,
+          "bias_intensity": 0.06734375,
+          "first_maximum_xy": [
+            133,
+            174
+          ],
+          "image_sha256": "fdfb25d0254a6e1510a3ad832a18ed7d7a558e45a7a21378c985e5f4cce74c81"
+        },
+        "uncompensated": {
+          "rms_intensity": 2.7653407339783644,
+          "maximum_intensity": 16,
+          "bias_intensity": 0.15817708333333333,
+          "first_maximum_xy": [
+            147,
+            154
+          ],
+          "image_sha256": "86a9654c09ee4121d95e37823c1e96f5873d96e2af77575ca8415d8eadff4012"
+        },
+        "selected": {
+          "rms_intensity": 1.6623433510158683,
+          "maximum_intensity": 12,
+          "bias_intensity": 0.14096354166666666,
+          "first_maximum_xy": [
+            128,
+            150
+          ],
+          "image_sha256": "78bb7bcb9b927893f81951cb07ab28a1e6a8b4aa6f4ddc4b542021d2a3cdebee"
+        }
+      }
+    },
+    {
+      "preset": 2,
+      "cohort": "stress",
+      "variants": {
+        "reference": {
+          "rms_intensity": 0.0,
+          "maximum_intensity": 0,
+          "bias_intensity": 0.0,
+          "first_maximum_xy": [
+            0,
+            0
+          ],
+          "image_sha256": "cdf48d155a19d9f1842182cc2bb4a7f4fb5f28aac21160f15f666700e6f808b0"
+        },
+        "nonlinear-before": {
+          "rms_intensity": 26.144906939099375,
+          "maximum_intensity": 119,
+          "bias_intensity": 0.020403645833333334,
+          "first_maximum_xy": [
+            136,
+            190
+          ],
+          "image_sha256": "355771e1a78b91b5a64a1a24f1394e3f406616d4243f03f91b11849f3ced3487"
+        },
+        "uncompensated": {
+          "rms_intensity": 6.00975985723778,
+          "maximum_intensity": 40,
+          "bias_intensity": 0.1715625,
+          "first_maximum_xy": [
+            132,
+            150
+          ],
+          "image_sha256": "4b12499d3324f6d0d05eb6ec000d637cc9cc65f9b2227b28c7d2ede15ce05adc"
+        },
+        "selected": {
+          "rms_intensity": 4.111744801480267,
+          "maximum_intensity": 38,
+          "bias_intensity": 0.15298177083333334,
+          "first_maximum_xy": [
+            148,
+            150
+          ],
+          "image_sha256": "5a5ce7a51eeacf10280af90082725aa2dee2f211620787f753fcc23ea4be3fac"
+        }
+      }
+    }
+  ]
+}

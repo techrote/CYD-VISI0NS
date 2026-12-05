@@ -1,0 +1,42 @@
+{
+  "scope": "OFFLINE; no UART",
+  "package": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\async-admission-integration-001\\candidate-image-001\\ota-app-only",
+    "source_commit": "3c8744f8eab50fea86a4654105c34ef2fd539aea",
+    "source_tree_sha256": "5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52",
+    "source_dirty": false,
+    "image_sha256": "7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e",
+    "image_bytes": 847040,
+    "manifest_sha256": "a88b6a5fc70820cda3bb0b1799a830d985696c7092536d07ab183e622ec70d90"
+  },
+  "environment": "cyd-serial-ota-async-admission",
+  "port": "COM28",
+  "mac": "b8:bb:11:82:b2:24",
+  "repeats": 1,
+  "commands": [
+    "status",
+    "pause 1",
+    "hud 0",
+    "cap 30",
+    "asyncprobe 1",
+    "idle at least1 second",
+    "status"
+  ],
+  "phases": [
+    "before-release",
+    "released",
+    "back-allocated",
+    "engine-started",
+    "job-promoted",
+    "engine-stopped",
+    "back-freed",
+    "idle-grace",
+    "restored"
+  ],
+  "unknowns": [
+    "restored first pixels",
+    "optical cadence",
+    "RTOS deferred reclamation",
+    "FPS/endurance"
+  ]
+}

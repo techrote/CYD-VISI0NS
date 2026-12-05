@@ -1,0 +1,24 @@
+{
+  "status": "BASELINE_RECORDED_NOT_CANDIDATE_ACCEPTANCE",
+  "head": "91b704f281534e749f904a751cb8faea15bf6657",
+  "firmware_tree_sha256": "954d0e03c2678aebd22be5d7817c43ba99a3656f52dbf80911fe450b1785e393",
+  "firmware_source_dirty": false,
+  "critical_source_sha256": {
+    "include/visions/scene.h": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099",
+    "include/visions/app.h": "b2e67c2cde2e46b8da0d230eda5dc83842c3d6b725d30c20ddd79575a553b2ec",
+    "include/visions/build.h": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7",
+    "include/visions/command.h": "c76cd1abc908a2e75a6a3a8a6dece4b274ed6a5a6bbb2ce7f31caf25754828bc",
+    "src/app/app.cpp": "f2e2e4f401de1c0e54522c53b9558812b3fd4bfdd169fe08d7ef0515d5f69e0c",
+    "src/app/command.cpp": "e791495de79ecc13d3e1a8fcdd7ad4c34c6df455cc47cc7e1f4c423ad9e522bb",
+    "src/platform/esp32/main.cpp": "ce2e7e380ce4e966ac0a845a39e6fd17228399f96831c186130c6393e477b869",
+    "src/platform/esp32/telemetry.h": "17b2f5d56903dcaa1a2d06a334d252961cc89849c58137efe42723a73a9a7bec",
+    "src/platform/esp32/serial_ota.h": "ea16ee4f4c97499bc372380f8327f9a3a20a829653d464fddf7d809085c4833f",
+    "src/platform/esp32/serial_ota.cpp": "d7488e044064c4bbd1b81c2044765d4732ea1785e893138cdd5cc356654975e2",
+    "src/display/pipeline.cpp": "e9cbb33d245fb8f592e432b5e19fbbde6440025860815ac92b2c59d035e9f676",
+    "src/display/esp32.cpp": "3963954fd1d54101104598ac8799a2528b4cfed6fa57da50573f771e6c4bea64",
+    "src/population/stormglass_lmn/named_scene.h": "a84ace8559d380f311fa837a0a03a3b59057e783785e74b2302fabfdbf0ea75b",
+    "src/population/stormglass_lmn/v2l.inc": "73cc0a4b2d006155501a2a4dc49896a42f997cda281b31b5a20c3f6164b1b2e6",
+    "src/population/stormglass_lmn/v2m.inc": "65aec2b89e1419bdc95fe40b74718ecb684c6e2648039b14ae39b105ee9c1779",
+    "src/population/stormglass_lmn/v2n.inc": "4dcba9dc3e854570f60c77dd1f21bff91fdd9e374e08c410e5390b359e32f3de"
+  }
+}

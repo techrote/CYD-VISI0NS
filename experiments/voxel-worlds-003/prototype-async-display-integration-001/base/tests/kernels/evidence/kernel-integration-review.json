@@ -1,0 +1,14 @@
+{
+  "scope": "SOURCE_REVIEW_UART_AND_KERNEL_CAPTURE",
+  "physical_qualification": "NOT-RUN",
+  "source_sha256": {
+    "src/platform/esp32/main.cpp": "524111cd6feb7a198c093bd88b4c2dd0250341e2f7de55a818206b941ce12d08",
+    "src/platform/esp32/telemetry.h": "17b2f5d56903dcaa1a2d06a334d252961cc89849c58137efe42723a73a9a7bec",
+    "tools/evaluate.py": "a170c56ffcf0e0077a12e0c2849171b43c7683713513cb891d55d2184008de09",
+    "docs/PHYSICAL-EVALUATION.md": "0ab4b105bc317f340a16e8a4dedf35b45586a7d53950c0303464d4bd70d4fc59",
+    "src/kernels/benchmark.cpp": "883faba110139f844076cfec3309c377f78d704a1d10eae44c9d42ac39213b31",
+    "include/visions/kernels/benchmark.h": "f8be1bd81dc51618be59f1216669e11f238a9979b078c556fc71cacb6870b9d4"
+  },
+  "cases": 23,
+  "gates": 14
+}

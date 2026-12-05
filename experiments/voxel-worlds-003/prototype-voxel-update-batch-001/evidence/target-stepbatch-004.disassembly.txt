@@ -1,0 +1,149 @@
+
+C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-voxel-update-batch-001\target-build\voxel-batch-probe\firmware.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+Disassembly of section .flash.text:
+
+400d3d30 <_ZN7visions3App9stepBatchEj>:
+400d3d30:	014136        	entry	a1, 160
+400d3d33:	0248      	l32i.n	a4, a2, 0
+400d3d35:	140416        	beqz	a4, 400d3e79 <_ZN7visions3App9stepBatchEj+0x149>
+400d3d38:	02d292        	addmi	a9, a2, 0x200
+400d3d3b:	400962        	l8ui	a6, a9, 64
+400d3d3e:	050c      	movi.n	a5, 0
+400d3d40:	021657        	beq	a6, a5, 400d3d46 <_ZN7visions3App9stepBatchEj+0x16>
+400d3d43:	004b86        	j	400d3e75 <_ZN7visions3App9stepBatchEj+0x145>
+400d3d46:	730b      	addi.n	a7, a3, -1
+400d3d48:	065d      	mov.n	a5, a6
+400d3d4a:	076d      	mov.n	a6, a7
+400d3d4c:	0247b6        	bltui	a7, 4, 400d3d52 <_ZN7visions3App9stepBatchEj+0x22>
+400d3d4f:	004886        	j	400d3e75 <_ZN7visions3App9stepBatchEj+0x145>
+400d3d52:	f0deb1        	l32r	a11, 400d00cc <_stext+0xac>
+400d3d55:	70a0c2        	movi	a12, 112
+400d3d58:	10c1a2        	addi	a10, a1, 16
+400d3d5b:	1199      	s32i.n	a9, a1, 4
+400d3d5d:	b1ff65        	call8	40085d54 <memcpy>
+400d3d60:	8e2252        	l32i	a5, a2, 0x238
+400d3d63:	e8a362        	movi	a6, 0x3e8
+400d3d66:	1198      	l32i.n	a9, a1, 4
+400d3d68:	1288      	l32i.n	a8, a2, 4
+400d3d6a:	a2b560        	muluh	a11, a5, a6
+400d3d6d:	82a560        	mull	a10, a5, a6
+400d3d70:	f0d8c1        	l32r	a12, 400d00d0 <_stext+0xb0>
+400d3d73:	f0b5d1        	l32r	a13, 400d0048 <_stext+0x28>
+400d3d76:	101972        	l16ui	a7, a9, 32
+400d3d79:	3189      	s32i.n	a8, a1, 12
+400d3d7b:	046152        	s32i	a5, a1, 16
+400d3d7e:	f0d781        	l32r	a8, 400d00dc <_stext+0xbc>
+400d3d81:	0008e0        	callx8	a8
+400d3d84:	1198      	l32i.n	a9, a1, 4
+400d3d86:	f0d381        	l32r	a8, 400d00d4 <_stext+0xb4>
+400d3d89:	69e8      	l32i.n	a14, a9, 24
+400d3d8b:	6189      	s32i.n	a8, a1, 24
+400d3d8d:	7998      	l32i.n	a9, a9, 28
+400d3d8f:	3188      	l32i.n	a8, a1, 12
+400d3d91:	51a9      	s32i.n	a10, a1, 20
+400d3d93:	71e9      	s32i.n	a14, a1, 28
+400d3d95:	8199      	s32i.n	a9, a1, 32
+400d3d97:	125172        	s16i	a7, a1, 36
+400d3d9a:	a189      	s32i.n	a8, a1, 40
+400d3d9c:	021366        	bnei	a3, 1, 400d3da2 <_ZN7visions3App9stepBatchEj+0x72>
+400d3d9f:	002686        	j	400d3e3d <_ZN7visions3App9stepBatchEj+0x10d>
+400d3da2:	f51b      	addi.n	a15, a5, 1
+400d3da4:	a2bf60        	muluh	a11, a15, a6
+400d3da7:	82af60        	mull	a10, a15, a6
+400d3daa:	f0c9c1        	l32r	a12, 400d00d0 <_stext+0xb0>
+400d3dad:	f0a6d1        	l32r	a13, 400d0048 <_stext+0x28>
+400d3db0:	1199      	s32i.n	a9, a1, 4
+400d3db2:	21e9      	s32i.n	a14, a1, 8
+400d3db4:	b1f9      	s32i.n	a15, a1, 44
+400d3db6:	f0c981        	l32r	a8, 400d00dc <_stext+0xbc>
+400d3db9:	0008e0        	callx8	a8
+400d3dbc:	f0c681        	l32r	a8, 400d00d4 <_stext+0xb4>
+400d3dbf:	21e8      	l32i.n	a14, a1, 8
+400d3dc1:	d189      	s32i.n	a8, a1, 52
+400d3dc3:	1198      	l32i.n	a9, a1, 4
+400d3dc5:	3188      	l32i.n	a8, a1, 12
+400d3dc7:	c1a9      	s32i.n	a10, a1, 48
+400d3dc9:	e1e9      	s32i.n	a14, a1, 56
+400d3dcb:	f199      	s32i.n	a9, a1, 60
+400d3dcd:	205172        	s16i	a7, a1, 64
+400d3dd0:	116182        	s32i	a8, a1, 68
+400d3dd3:	662326        	beqi	a3, 2, 400d3e3d <_ZN7visions3App9stepBatchEj+0x10d>
+400d3dd6:	f52b      	addi.n	a15, a5, 2
+400d3dd8:	a2bf60        	muluh	a11, a15, a6
+400d3ddb:	82af60        	mull	a10, a15, a6
+400d3dde:	f0bcc1        	l32r	a12, 400d00d0 <_stext+0xb0>
+400d3de1:	f099d1        	l32r	a13, 400d0048 <_stext+0x28>
+400d3de4:	1261f2        	s32i	a15, a1, 72
+400d3de7:	f0bd81        	l32r	a8, 400d00dc <_stext+0xbc>
+400d3dea:	0008e0        	callx8	a8
+400d3ded:	f0b981        	l32r	a8, 400d00d4 <_stext+0xb4>
+400d3df0:	21e8      	l32i.n	a14, a1, 8
+400d3df2:	146182        	s32i	a8, a1, 80
+400d3df5:	1198      	l32i.n	a9, a1, 4
+400d3df7:	3188      	l32i.n	a8, a1, 12
+400d3df9:	1361a2        	s32i	a10, a1, 76
+400d3dfc:	1561e2        	s32i	a14, a1, 84
+400d3dff:	166192        	s32i	a9, a1, 88
+400d3e02:	2e5172        	s16i	a7, a1, 92
+400d3e05:	186182        	s32i	a8, a1, 96
+400d3e08:	313326        	beqi	a3, 3, 400d3e3d <_ZN7visions3App9stepBatchEj+0x10d>
+400d3e0b:	553b      	addi.n	a5, a5, 3
+400d3e0d:	a2b560        	muluh	a11, a5, a6
+400d3e10:	82a560        	mull	a10, a5, a6
+400d3e13:	f0afc1        	l32r	a12, 400d00d0 <_stext+0xb0>
+400d3e16:	f08cd1        	l32r	a13, 400d0048 <_stext+0x28>
+400d3e19:	196152        	s32i	a5, a1, 100
+400d3e1c:	f0b081        	l32r	a8, 400d00dc <_stext+0xbc>
+400d3e1f:	0008e0        	callx8	a8
+400d3e22:	21e8      	l32i.n	a14, a1, 8
+400d3e24:	f0ac51        	l32r	a5, 400d00d4 <_stext+0xb4>
+400d3e27:	1198      	l32i.n	a9, a1, 4
+400d3e29:	3188      	l32i.n	a8, a1, 12
+400d3e2b:	1a61a2        	s32i	a10, a1, 104
+400d3e2e:	1b6152        	s32i	a5, a1, 108
+400d3e31:	1c61e2        	s32i	a14, a1, 112
+400d3e34:	1d6192        	s32i	a9, a1, 116
+400d3e37:	3c5172        	s16i	a7, a1, 120
+400d3e3a:	1f6182        	s32i	a8, a1, 124
+400d3e3d:	0468      	l32i.n	a6, a4, 0
+400d3e3f:	f0a671        	l32r	a7, 400d00d8 <_stext+0xb8>
+400d3e42:	5658      	l32i.n	a5, a6, 20
+400d3e44:	3a9577        	bne	a5, a7, 400d3e82 <_ZN7visions3App9stepBatchEj+0x152>
+400d3e47:	1173d0        	slli	a7, a3, 3
+400d3e4a:	c07730        	sub	a7, a7, a3
+400d3e4d:	10c152        	addi	a5, a1, 16
+400d3e50:	1177e0        	slli	a7, a7, 2
+400d3e53:	757a      	add.n	a7, a5, a7
+400d3e55:	0000c6        	j	400d3e5c <_ZN7visions3App9stepBatchEj+0x12c>
+400d3e58:	00          	.byte 00
+400d3e59:	00          	.byte 00
+400d3e5a:	0468      	l32i.n	a6, a4, 0
+400d3e5c:	4668      	l32i.n	a6, a6, 16
+400d3e5e:	05bd      	mov.n	a11, a5
+400d3e60:	04ad      	mov.n	a10, a4
+400d3e62:	1cc552        	addi	a5, a5, 28
+400d3e65:	0006e0        	callx8	a6
+400d3e68:	ee9577        	bne	a5, a7, 400d3e5a <_ZN7visions3App9stepBatchEj+0x12a>
+400d3e6b:	8e2242        	l32i	a4, a2, 0x238
+400d3e6e:	035d      	mov.n	a5, a3
+400d3e70:	343a      	add.n	a3, a4, a3
+400d3e72:	8e6232        	s32i	a3, a2, 0x238
+400d3e75:	052d      	mov.n	a2, a5
+400d3e77:	f01d      	retw.n
+400d3e79:	045d      	mov.n	a5, a4
+400d3e7b:	052d      	mov.n	a2, a5
+400d3e7d:	f01d      	retw.n
+400d3e7f:	00          	.byte 00
+400d3e80:	00          	.byte 00
+400d3e81:	00          	.byte 00
+400d3e82:	03cd      	mov.n	a12, a3
+400d3e84:	10c1b2        	addi	a11, a1, 16
+400d3e87:	04ad      	mov.n	a10, a4
+400d3e89:	0005e0        	callx8	a5
+400d3e8c:	fff6c6        	j	400d3e6b <_ZN7visions3App9stepBatchEj+0x13b>

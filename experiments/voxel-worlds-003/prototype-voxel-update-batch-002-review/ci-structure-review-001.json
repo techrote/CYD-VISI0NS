@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "Read-only permanent shared-source/sanitizer/workflow structure review; no hosted CI or hardware execution by reviewer",
+  "checks": [
+    "actual shared production source selection",
+    "isolated optional instrumentation and registry",
+    "PUBLIC sanitizer compile/link propagation",
+    "CTest exit result preserved",
+    "existing build artifact root and gallery paths retained"
+  ],
+  "files_sha256": {
+    "tests/batch_trace/CMakeLists.txt": "a371d4f97d091f5ff547611ae722c6dd6fdffa8f1481fd29808640e9baab77b4",
+    ".github/workflows/qualification.yml": "c0aca4b3a6f42c71c6cea670513ec78a48776935f9f85b74497db4a253e4440e",
+    "experiments/voxel-worlds-003/prototype-voxel-update-batch-002-review/POST-APPLY-ADDENDUM.md": "4282635e2b42fe5ef2424dfb77b3aff349382a0f7d09006ba90cc94aef000f03",
+    "experiments/voxel-worlds-003/prototype-voxel-update-batch-002-review/post-apply-addendum-001.json": "656c539cd930b19a4d03e6453c9dfc5b72a6b041d98f0e9088be510f6d882e41",
+    "experiments/voxel-worlds-003/prototype-voxel-update-batch-002-review/shared-capacity-001.json": "05164bca30774ee45df499daec8519480b55c9ecea34f559d43fcbd092e0b2c5",
+    "experiments/voxel-worlds-003/prototype-voxel-update-batch-002-review/capacity-validation-001.json": "4ec92d551037c544c4e9b045e5f35aacb3992c49cb41a462d134d1604158524c"
+  }
+}

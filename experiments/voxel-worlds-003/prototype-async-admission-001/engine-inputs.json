@@ -1,0 +1,101 @@
+{
+  "source_prototype": "../prototype-voxel-double-index-002",
+  "transform": "literal visions -> async_probe_kernel; move include directory; guard independent .cpp files with admission/host-model macro; Engine .cpp becomes included .inc",
+  "files": {
+    "double_index.h": {
+      "source_sha256": "d42d6076fca31f552855b102957d5ea04f1cb8073d6828641150c5db747eb540",
+      "overlay": "src/platform/esp32/async_admission/private/double_index.h",
+      "sha256": "5ef64f31262f234edffbf5701f920ac70675d23b700aac0e81a8235dc5eb7727"
+    },
+    "double_index.cpp": {
+      "source_sha256": "27144bb5a5055bba463fc268f50036bc964bcee57543ebf6ff4f4b1375e6e990",
+      "overlay": "src/platform/esp32/async_admission/private/double_index.inc",
+      "sha256": "908d2aabd3a899d2b9fbda7413ea55199e53a1fd3b12442989819615ec1f0b0d"
+    },
+    "platform.h": {
+      "source_sha256": "d572deaaabb65b5a498e09a3026f588b4dcf32c16ee5ed5ac57c4e5250238579",
+      "overlay": "src/platform/esp32/async_admission/private/platform.h",
+      "sha256": "9d737e4a17216c744c413b74c2f110fc7ad935687d014b4bc3835c1a732509e3"
+    },
+    "platform_host.h": {
+      "source_sha256": "a0b0fc6ca63c68e8a509233eb5eace10d459b21e77cccf73723f38e284be006a",
+      "overlay": "src/platform/esp32/async_admission/private/platform_host.h",
+      "sha256": "8135234114337d1092933d3ed7fb411b458d0be53f71ed468f29caf6314d1d0c"
+    },
+    "platform_freertos.h": {
+      "source_sha256": "26734bac4b1feb5f2e87ad3d3665409a0d2d53b1abc832f70abf9172358e4065",
+      "overlay": "src/platform/esp32/async_admission/private/platform_freertos.h",
+      "sha256": "d1d78e6ae36cbaf10acd45f46a35ad40d24ff184864d3113f2ff744bc90ac8b7"
+    },
+    "candidate/amber_kernel.inc": {
+      "source_sha256": "378a692d494dacc46a82db2a8e39a72dbd17e77e3749d70f67eb64067060b1ac",
+      "overlay": "src/platform/esp32/async_admission/private/candidate/amber_kernel.inc",
+      "sha256": "533af57e3817a65fba3a9c6f49bea811e089bc40b8c75b8516c8f31016bf231b"
+    },
+    "frozen/pipeline.cpp": {
+      "source_sha256": "e9cbb33d245fb8f592e432b5e19fbbde6440025860815ac92b2c59d035e9f676",
+      "overlay": "src/platform/esp32/async_admission/private/frozen/pipeline.cpp",
+      "sha256": "66fa23396c445fb4cdd7c3cf4077f74ba85a47b4d60f54b9801bcb35a02a04be"
+    },
+    "frozen/sine.cpp": {
+      "source_sha256": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+      "overlay": "src/platform/esp32/async_admission/private/frozen/sine.cpp",
+      "sha256": "0e79a05f4f3d9bbe9b45b3b0091096659a03416cf39708cbaef7b47c3a9fbae7"
+    },
+    "frozen/palette.cpp": {
+      "source_sha256": "bc55aaf08f07e9af1049ac0cd9c23b49491bc490c607a6ac125f0e4b3047f21b",
+      "overlay": "src/platform/esp32/async_admission/private/frozen/palette.cpp",
+      "sha256": "c36dbb11cd5b11a3edba56bdec8b1535d8ba79eeb6e1272c38d07c4c9c00d8d4"
+    },
+    "frozen/include/visions/app.h": {
+      "source_sha256": "59d52dba50e27d667c717d29910a22f453310b6eb5e218ef1e254212e159e12b",
+      "overlay": "src/platform/esp32/async_admission/private/frozen/include/async_probe_kernel/app.h",
+      "sha256": "90d28d1b3d999ed151ff75444ac9dd50c6ac88df98779b85837d70c391bb757d"
+    },
+    "frozen/include/visions/build.h": {
+      "source_sha256": "f0a06cdeb6b01832979b45da1ba531a201128e91eab29db80150ccd96c56997e",
+      "overlay": "src/platform/esp32/async_admission/private/frozen/include/async_probe_kernel/build.h",
+      "sha256": "7a075f3e867dbf6c99af56e4c2d6f9e7cef23080f0bbd29c23c181290cff6473"
+    },
+    "frozen/include/visions/compute.h": {
+      "source_sha256": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+      "overlay": "src/platform/esp32/async_admission/private/frozen/include/async_probe_kernel/compute.h",
+      "sha256": "20339f4b867be9ad96722b4b20450cea1cc750c0c99328d55d081728756fef07"
+    },
+    "frozen/include/visions/scene.h": {
+      "source_sha256": "84eb5753f10c362e9380972cc37630265ff5c81a6383d11b6adadc42b5874086",
+      "overlay": "src/platform/esp32/async_admission/private/frozen/include/async_probe_kernel/scene.h",
+      "sha256": "6734247c3af5d7ad4b13c020242dd599e352ea45d2d88ea523adf1a5dd8ad8c4"
+    },
+    "frozen/include/visions/display/pipeline.h": {
+      "source_sha256": "cb2cdc184bcc6bc778d71ee3b2a9d424692032e48fbdec675e1f21b5d2b3b12a",
+      "overlay": "src/platform/esp32/async_admission/private/frozen/include/async_probe_kernel/display/pipeline.h",
+      "sha256": "112125393efc855b2850e4c36f1cf242fc798ced8b8160e6b07c74be0903967f"
+    },
+    "frozen/include/visions/population/common.h": {
+      "source_sha256": "5553a72604cb7e23da47a031905e9b6e36cd39b58aa93223213bce10c735f327",
+      "overlay": "src/platform/esp32/async_admission/private/frozen/include/async_probe_kernel/population/common.h",
+      "sha256": "0ba4076fc14977bf58230569acb934386ea3c82bfad85a30823daaf0c6f561a0"
+    },
+    "frozen/include/visions/population/signed_quotient_stepper.h": {
+      "source_sha256": "a64d9bb0465e9cdaf761373df0379cb673dbe611314403380186998fd1ebddfc",
+      "overlay": "src/platform/esp32/async_admission/private/frozen/include/async_probe_kernel/population/signed_quotient_stepper.h",
+      "sha256": "2595cd99d4b24de5a7efeeea8a5ae51ef08cf70a6de5937429a39f63775e944e"
+    },
+    "frozen/include/visions/population/voxel_projection.h": {
+      "source_sha256": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d",
+      "overlay": "src/platform/esp32/async_admission/private/frozen/include/async_probe_kernel/population/voxel_projection.h",
+      "sha256": "ea17e33ce57e20e0dd8310b24a0eb83e1a65b8af2627733ba0fb7d7fcf3973eb"
+    },
+    "frozen/stormglass_v2m.h": {
+      "source_sha256": "7fa2631dbfeea41a577cb790df094693653cb2eb1f961b6107fe3c37650a9ee9",
+      "overlay": "src/platform/esp32/async_admission/private/frozen/stormglass_v2m.h",
+      "sha256": "9bb2e6df320769588ceeb1a46b2fe461047d61886e7666d28a0f1e18dca04319"
+    },
+    "frozen/amber.cpp": {
+      "source_sha256": "128801a96dc4431419e9c80c029365cd0a2f8b844148cc464de249704b7c8225",
+      "overlay": "src/platform/esp32/async_admission/private/frozen/amber.cpp",
+      "sha256": "483e51762fc97e47ce7bb34454c4940a21d4d41d6ebaebc31f43395b27d456bb"
+    }
+  }
+}

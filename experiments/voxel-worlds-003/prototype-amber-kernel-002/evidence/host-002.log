@@ -1,0 +1,22 @@
+generated private candidate; donor unchanged
+test_amber.cpp
+stormglass_v2m.cpp
+amber002.cpp
+sine.cpp
+palette.cpp
+Generating Code...
+specialized signed stepper exact quotient cases=2609376 PASS
+preset=0 seed=00000000 route=640 state=17968211904492818656 rgb565=15978620598857773735 full_exact=PASS sky_pixels=42536 sky_divides=42536->240 sky_sine_calls=42536->1 shaded_pixels=34264 clamps=34264->14445 spans=2889
+preset=0 seed=414d4252 route=640 state=17968211904492818656 rgb565=15978620598857773735 full_exact=PASS sky_pixels=42536 sky_divides=42536->240 sky_sine_calls=42536->1 shaded_pixels=34264 clamps=34264->14445 spans=2889
+preset=0 seed=11223344 route=640 state=463221056648046517 rgb565=6295397213085149242 full_exact=PASS sky_pixels=41547 sky_divides=41547->240 sky_sine_calls=41547->1 shaded_pixels=35253 clamps=35253->15140 spans=3028
+preset=1 seed=00000000 route=640 state=11694605274044281136 rgb565=9205702456042743692 full_exact=PASS sky_pixels=42673 sky_divides=42673->240 sky_sine_calls=42673->1 shaded_pixels=34127 clamps=34127->14535 spans=2907
+preset=1 seed=414d4252 route=640 state=11694605274044281136 rgb565=9205702456042743692 full_exact=PASS sky_pixels=42673 sky_divides=42673->240 sky_sine_calls=42673->1 shaded_pixels=34127 clamps=34127->14535 spans=2907
+preset=1 seed=11223344 route=640 state=5373878322779198580 rgb565=7728475749034918935 full_exact=PASS sky_pixels=41889 sky_divides=41889->240 sky_sine_calls=41889->1 shaded_pixels=34911 clamps=34911->15155 spans=3031
+preset=2 seed=00000000 route=640 state=8259419967929668663 rgb565=150762243055537729 full_exact=PASS sky_pixels=43505 sky_divides=43505->240 sky_sine_calls=43505->1 shaded_pixels=33295 clamps=33295->13950 spans=2790
+preset=2 seed=414d4252 route=640 state=8259419967929668663 rgb565=150762243055537729 full_exact=PASS sky_pixels=43505 sky_divides=43505->240 sky_sine_calls=43505->1 shaded_pixels=33295 clamps=33295->13950 spans=2790
+preset=2 seed=11223344 route=640 state=12383636577361006342 rgb565=14244073081877087488 full_exact=PASS sky_pixels=42414 sky_divides=42414->240 sky_sine_calls=42414->1 shaded_pixels=34386 clamps=34386->14785 spans=2957
+HOST_ONLY mode=0 cumulative_update_ns=1641888200 cumulative_raster_ns=133475900
+HOST_ONLY mode=1 cumulative_update_ns=1624930600 cumulative_raster_ns=98178300
+HOST_ONLY mode=2 cumulative_update_ns=1282109000 cumulative_raster_ns=96774900
+HOST_ONLY mode=3 cumulative_update_ns=1284466200 cumulative_raster_ns=94514300
+PASS: 738 complete native tiled RGB565 frames x3 candidates; 17307 per-update state comparisons; three presets/seeds, eight palettes, pace/eye endpoints, horizons auto/32/144/80, route640; short arenas refused. hardware NOT-RUN

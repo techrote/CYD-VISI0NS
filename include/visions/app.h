@@ -34,6 +34,7 @@ class App {
   void release();
   bool action(Action action);
   void step();
+  unsigned stepBatch(unsigned count); // 0..4 fixed steps; invalid counts do not advance.
   void input(const InputSample& sample);
   void cancelInput() { touch_down_=false; touch_drag_=false; }
   void setParameters(float x, float y);

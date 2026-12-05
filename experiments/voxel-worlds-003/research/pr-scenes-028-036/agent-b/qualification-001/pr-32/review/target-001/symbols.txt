@@ -1,0 +1,35 @@
+00000060 0000000c r $_55
+00000058 00000008 r $_56
+00000050 00000008 r $_57
+00000048 00000008 r $_58
+         U operator delete(void*, unsigned int)
+000051f4 00000a89 t visions::population::(anonymous namespace)::Kinetic::setHorizonRow(short, visions::Parameters const&)
+000010c4 000001c0 t _ZN7visions10population12_GLOBAL__N_17Kinetic3orbEiiiiij$constprop$21
+00006a9c 00001929 t visions::population::(anonymous namespace)::Kinetic::init(visions::Arena&, unsigned int, unsigned int)
+0000171c 000004ab t visions::population::(anonymous namespace)::Kinetic::line(visions::population::(anonymous namespace)::Vec, visions::population::(anonymous namespace)::Vec, unsigned int, int)
+00001284 00000496 t _ZN7visions10population12_GLOBAL__N_17Kinetic4lineENS1_3VecES3_ji$constprop$24
+00002090 00000a6f t visions::population::(anonymous namespace)::Kinetic::ring(int, int, int, int, int, unsigned int, unsigned int, unsigned int, int)
+00001bc8 000004c6 t _ZN7visions10population12_GLOBAL__N_17Kinetic4ringEiiiiijjji$constprop$23
+00000000 00000138 t visions::population::(anonymous namespace)::Kinetic::stamp(int, int, int, int, unsigned int)
+00005c80 00000e19 t visions::population::(anonymous namespace)::Kinetic::update(visions::FrameContext const&)
+00002b00 000026f3 t visions::population::(anonymous namespace)::Kinetic::dynamic()
+000004d0 0000000e t visions::population::(anonymous namespace)::Kinetic::~Kinetic()
+000004c8 00000005 t visions::population::(anonymous namespace)::Kinetic::~Kinetic()
+000004c8 00000005 t visions::population::(anonymous namespace)::Kinetic::~Kinetic()
+0000009c 00000152 r visions::population::(anonymous namespace)::reciprocal
+000001f0 00000120 r visions::population::(anonymous namespace)::themes
+00008418 00000050 T visions::population::makeKineticLife()
+000083c8 00000050 T visions::population::makeKineticCosmos()
+00008468 00000050 T visions::population::makeKineticMachina()
+         U visions::population::kInfo
+         U visions::population::kSine
+00000df0 000002d4 t visions::population::(anonymous namespace)::Kinetic::renderSpan(int, int, int, unsigned short*, visions::RenderContext const&) const
+00000154 00000007 t visions::population::(anonymous namespace)::Kinetic::supportsParallelUpdate() const
+00000138 0000001c t visions::population::(anonymous namespace)::Kinetic::info() const
+0000015c 0000036c t visions::population::(anonymous namespace)::Kinetic::stateHash() const
+00000000 00000007 W visions::Scene::contentBounds(visions::ContentBounds&) const
+         U operator new(unsigned int, std::nothrow_t const&)
+         U std::nothrow
+0000006c 00000030 r vtable for visions::population::(anonymous namespace)::Kinetic
+000004e0 0000090d t visions::population::(anonymous namespace)::Kinetic::project(visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)
+         U memset
