@@ -12,14 +12,14 @@ struct RGB { uint8_t r,g,b; };
 struct Theme { RGB sky0,sky1,water,soil,plants,rock,energy,masonry,ice; int horizon,focal,margin; };
 constexpr Theme themes[] = {
   {{5,13,36},{93,174,188},{25,93,125},{110,154,171},{37,129,124},{88,129,158},{67,255,197},{106,145,181},{210,242,255},100,76,30},
-  {{19,5,24},{181,76,45},{116,26,15},{104,42,29},{137,84,43},{63,48,65},{255,162,24},{126,82,60},{241,182,123},91,92,31},
+  {{19,5,24},{181,76,45},{116,26,15},{104,42,29},{137,84,43},{63,48,65},{255,162,24},{126,82,60},{241,182,123},102,66,45},
   {{7,8,28},{105,88,136},{48,62,97},{155,129,113},{106,108,139},{101,92,130},{193,145,255},{168,153,178},{224,211,209},112,64,36},
   {{8,28,56},{126,219,202},{17,144,168},{195,169,114},{35,155,113},{57,105,116},{244,101,151},{171,118,141},{220,244,214},105,65,26},
-  {{12,16,40},{149,169,115},{38,97,87},{101,93,68},{91,166,77},{69,103,95},{225,182,99},{135,105,91},{225,220,167},102,72,34},
-  {{8,9,29},{76,68,137},{39,46,100},{82,61,105},{52,124,144},{70,66,96},{51,238,248},{116,104,155},{196,207,246},104,78,30},
+  {{12,16,40},{149,169,115},{38,97,87},{101,93,68},{91,166,77},{69,103,95},{225,182,99},{135,105,91},{225,220,167},110,64,40},
+  {{8,9,29},{76,68,137},{39,46,100},{82,61,105},{52,124,144},{70,66,96},{51,238,248},{116,104,155},{196,207,246},108,64,43},
   {{16,45,63},{174,221,170},{28,143,157},{160,127,67},{86,185,80},{100,120,93},{235,205,90},{165,153,111},{219,239,201},103,80,26},
-  {{23,19,42},{213,167,116},{50,78,114},{157,111,79},{121,139,88},{113,92,104},{255,211,125},{177,144,105},{238,214,176},94,82,29},
-  {{8,16,43},{111,175,216},{33,112,151},{86,109,140},{76,156,146},{77,100,145},{112,242,255},{134,158,190},{216,239,255},89,102,23}
+  {{23,19,42},{213,167,116},{50,78,114},{157,111,79},{121,139,88},{113,92,104},{255,211,125},{177,144,105},{238,214,176},102,72,38},
+  {{8,16,43},{111,175,216},{33,112,151},{86,109,140},{76,156,146},{77,100,145},{112,242,255},{134,158,190},{216,239,255},98,90,29}
 };
 constexpr std::array<uint16_t,MaxDepth+1> reciprocals() {
   std::array<uint16_t,MaxDepth+1> a{};
@@ -77,32 +77,34 @@ class Atlas final : public Scene {
       const int b=int(noise(seed_^0x51ed270bu,unsigned(x),unsigned(y),8));
       const int c=int(noise(seed_^0x9e3779b9u,unsigned(x),unsigned(y),4));
       const int d=distance(y,routeCenter(x*256)/256), floor=routeFloor(unsigned(x));
-      const uint32_t key=mix(seed_^unsigned(x/8)*0x9e3779b9u^unsigned(y/8)*0x85ebca6bu);
       const int ridge=255-std::abs(2*b-255);
       int h=floor; unsigned m=Soil;
       switch(world_) {
         case 0: { // Aurora Fjords: open glacial water, sculpted icy islands.
-          const int land=std::max(0,a-103); h=floor+land*land/210+b/19;
-          m=land<24?Water:land<50?Rock:Ice;
+          const int land=std::max(0,a-103); h=floor+land*land/275+b/24;
+          m=land<24?Water:land<60?Rock:Ice;
           if(m==Water) h=floor;
-          if(land>66&&ridge>220) { h+=20+c/9; m=Ice; }
+          if(land>76&&ridge>220) { h+=12+c/16; m=Ice; }
           break;
         }
         case 1: { // Cinder Caldera: crater cones, volcanic rills and lava.
-          const int lx=(x&31)-16,ly=(y&31)-16;
+          const uint32_t volcano=mix(seed_^unsigned(x/32)*0x165667b1u^unsigned(y/32)*0x9e3779b9u);
+          const int lx=(x&31)-14-int(volcano&3u),ly=(y&31)-14-int((volcano>>3)&3u);
           const int r=std::max(std::abs(lx),std::abs(ly))+std::min(std::abs(lx),std::abs(ly))/2;
-          const int cone=std::max(0,13-std::abs(r-7));
-          h=floor+cone*(4+int(key&1u))+a/18;
-          m=r<4?Energy:ridge<19?Energy:Rock;
-          if(m==Energy) h=floor+std::min(12,cone);
+          const int cone=std::max(0,11-std::abs(r-6));
+          const int vent=std::abs(int(noise(seed_^0x4c415641u,unsigned(x),unsigned(y),16))-128);
+          h=floor+cone*(2+int((volcano>>6)&3u))+a/21;
+          m=r<4||vent<10?Energy:cone>5?Rock:Soil;
+          if(m==Energy) h=floor+std::min(8,cone);
           break;
         }
         case 2: { // Pale Ring Basin: nested impact rims, open crater floors.
-          const int lx=(x&63)-32,ly=(y&63)-32;
-          const int r2=lx*lx+ly*ly;
-          const int rim=std::max(0,90-std::abs(r2-290))/3;
-          h=floor+a/17+rim+(b>210?8:0);
-          m=rim>12?Ice: b>185?Rock:Soil;
+          const uint32_t crater=mix(seed_^unsigned(x/32)*0x27d4eb2du^unsigned(y/32)*0x165667b1u);
+          const int lx=(x&31)-14-int(crater&3u),ly=(y&31)-14-int((crater>>4)&3u);
+          const int r2=lx*lx+ly*ly, radius2=68+int((crater>>8)&63u);
+          const int rim=std::max(0,48-std::abs(r2-radius2))/3;
+          h=floor+a/20+rim+std::max(0, int(b)-175)/12;
+          m=rim>10?Ice:b>172?Rock:Soil;
           break;
         }
         case 3: { // Coral Labyrinth: turquoise flats and rounded coral atolls.
@@ -114,25 +116,29 @@ class Atlas final : public Scene {
           break;
         }
         case 4: { // Titan Garden: rounded fungal crowns in rolling hills.
-          const int lx=(x&15)-8,ly=(y&15)-8;
-          const int cap=std::max(0,49-lx*lx-ly*ly);
           const uint32_t colony=mix(seed_^unsigned(x/16)*0x9e3779b9u^unsigned(y/16)*0x85ebca6bu);
-          h=floor+a/16+b/45+cap*(2+int(colony&3u))/4;
-          m=cap>12?Plants:ridge>229?Energy:Soil;
-          if(cap>34&&(colony&3u)==0) m=Energy;
+          const int lx=(x&15)-7-int(colony&1u),ly=(y&15)-7-int((colony>>1)&1u);
+          const int radius=4+int((colony>>2)&3u);
+          const int cap=std::max(0,radius*radius-lx*lx-ly*ly);
+          h=floor+a/20+b/48+cap*(2+int((colony>>4)&3u))/5;
+          m=cap>10?Plants:ridge>224?Energy:Soil;
+          if(cap>radius*radius/2&&(colony&3u)==0) m=Energy;
           break;
         }
         case 5: { // Electric Badlands: fractured terrain and glowing fault seams.
           const int seam=std::abs(int(noise(seed_^0x31415926u,unsigned(x),unsigned(y),16))-128);
-          h=floor+a/11+std::min(22,seam)*2+b/24;
-          m=seam<7?Energy:ridge>205?Masonry:Rock;
-          if(seam<7) h=floor+4+seam;
+          const int mesa=std::max(0,a-116)/7;
+          h=floor+mesa*3+std::min(14,seam)+b/32;
+          m=seam<8?Energy:ridge>205?Masonry:Rock;
+          if(seam<8) h=floor+3+seam;
+          else if(mesa>13&&(x&7)==3&&(y&7)==4) {h+=22;m=Energy;}
           break;
         }
         case 6: { // Terraced Eden: descending agricultural terraces and irrigation.
-          const int tier=std::min(7,std::max(0,d-7)/4);
-          h=floor+tier*9+a/28;
-          m=tier==0?Water:((b>170||tier%3==0)?Soil:Plants);
+          const int tier=std::min(7,std::max(0,d-7+(a-128)/32)/4);
+          h=floor+tier*8+a/32;
+          m=tier==0?Water:((b>185||tier%3==0)?Soil:Plants);
+          if(tier>0&&(x&15)>11&&c>165)m=Masonry;
           if(tier==0)h=floor;
           break;
         }
@@ -141,26 +147,33 @@ class Atlas final : public Scene {
           const int q=std::max(std::abs(lx),std::abs(ly));
           const uint32_t lot=mix(seed_^unsigned(x/16)*0x9e3779b9u^unsigned(y/16)*0x85ebca6bu);
           h=floor+b/60; m=Soil;
-          if(q<=5 && (lot&7u)!=0) { h+=18+int((lot>>8)&31u)+(6-q)*6; m=Masonry; }
-          if(q<=1 && (lot&3u)==0){h+=34;m=Energy;}
+          if(q<=5 && (lot&7u)!=0) {
+            h+=12+int((lot>>8)&23u)+(6-q)*4; m=Masonry;
+            if((lot&3u)==0&&q<=3)h+=26;
+            if((lot&7u)==1&&q<=1){h+=38;m=Energy;}
+          } else if(q<=6&&b>180) m=Plants;
           break;
         }
         default: { // Shardfall Pass: long descent through glacial terraces and needles.
-          const int tier=std::min(8,std::max(0,d-7)/3);
-          h=floor+tier*13+a/24+b/24;
+          const int tier=std::min(8,std::max(0,d-9)/4);
+          h=floor+tier*11+a/28+b/28;
           m=tier==0?Water:tier<4?Rock:Ice;
           const int q=std::max(std::abs((x&7)-4),std::abs((y&7)-4));
-          if(tier>=2&&q<3&&ridge>145) {h+=(3-q)*16;m=Energy;}
+          if(tier>=2&&q<3&&ridge>180) {h+=(3-q)*13;m=Energy;}
           if(d<7)h=floor;
           break;
         }
       }
       // Blend a protected navigation lane into the relief rather than cutting
       // a vertical trench. The camera samples only the low central lane.
-      const int blend_width=world_==7?12:world_==6||world_==8?8:14;
+      const int blend_width=world_==7?16:world_==6||world_==8?8:world_==1||world_==4||world_==5?10:14;
       const int edge=smooth(clamp((d-4)*256/blend_width,0,256));
       h=lerp(floor+(b>>7),h,edge);
-      if(d<=4) m=(world_==0||world_==3||world_==6||world_==8)?Water:world_==4?Plants:world_==1||world_==5?Energy:Soil;
+      if(d<=4) {
+        if(world_==0||world_==3||world_==6||world_==8)m=Water;
+        else if(world_==7)m=Soil;
+        else if(world_==4&&m!=Energy)m=Plants;
+      }
       const unsigned i=unsigned(y*MapSide+x);
       heights_[i]=uint8_t(clamp(h,0,255)); store(i,m);
       max_height_=std::max(max_height_,int(heights_[i]));
@@ -171,10 +184,11 @@ class Atlas final : public Scene {
     for(int i=0;i<32;++i)colors_[i]=pack(blend(t.sky0,t.sky1,i*255/31));
     const RGB base[]={t.sky1,t.water,t.soil,t.plants,t.rock,t.energy,t.masonry,t.ice};
     for(int m=1;m<8;++m)for(int s=0;s<32;++s) {
-      const RGB dark=blend(t.sky1,base[m],96);
-      const RGB shade=s<8?blend(dark,base[m],s*32):
-        s<20?blend(blend(base[m],RGB{5,8,15},105),base[m],(s-8)*23):
-        blend(base[m],RGB{255,249,230},(s-20)*15);
+      const RGB shadow=blend(base[m],RGB{5,8,15},104);
+      const RGB mist=blend(t.sky1,shadow,80);
+      const RGB shade=s<8?blend(mist,shadow,s*32):
+        s<20?blend(shadow,base[m],(s-8)*23):
+        blend(base[m],RGB{255,249,230},(s-20)*13);
       colors_[m*32+s]=pack(shade);
     }
   }
@@ -207,7 +221,11 @@ class Atlas final : public Scene {
         const int gx=h-int(heights_[wy*MapSide+((wx+1u)&MapMask)]);
         const int gy=h-int(heights_[((wy+1u)&MapMask)*MapSide+wx]);
         int shade=clamp(17+gx*(2+sun/2)-gy,8,25);
-        if(m==Water||m==Energy) shade+=sine(wx*1700u+wy*2200u+frame_*(m==Energy?53u:37u))/4096;
+        if(m==Water) {
+          const int ripple=sine(wx*1700u+wy*2200u+frame_*37u)/8192;
+          const int cross=sine(wx*3900u-wy*1100u+frame_*19u)/8192;
+          shade+=ripple+cross+(std::abs(ripple+cross)>=6?4:0);
+        } else if(m==Energy) shade+=sine(wx*1700u+wy*2200u+frame_*53u)/4096;
         if(m==Ice)shade+=4;
         const int fog=clamp((z-40)*2,0,224);
         shade=clamp(voxelFog(shade,3,fog),0,29);
@@ -260,29 +278,54 @@ class Atlas final : public Scene {
     ++frame_;project(f.compute);
   }
   void setHorizonRow(int16_t row,const Parameters&) override {horizon_=row>=32?clamp(row,32,144):-1;project(nullptr);}
-  void renderSpan(int x,int y,int count,uint16_t* dst,const RenderContext& r) const override {
+  template<unsigned World>
+  void renderThemedSpan(int x,int y,int count,uint16_t* dst,const RenderContext& r) const {
     const int sky=clamp(y*31/std::max(1,horizon()),0,31);
     const uint16_t background=colors_[sky],accent=r.palette[215];
-    const int sun_x=world_==2?220:244,sun_y=world_==2?40:32;
-    const int radius=world_==2?26:world_==1?20:12;
+    const int sun_x=World==2?220:244,sun_y=World==2?40:32;
+    const int radius=World==2?26:World==1?20:12;
     for(int k=0;k<count;++k) {
       const int px=x+k;const unsigned code=image_[y*kWidth+px];
       if(code){dst[k]=(code>>5)==Energy?mix565(colors_[code],accent,48):colors_[code];continue;}
       uint16_t c=background;
       const int a=px-sun_x,b=y-sun_y,d2=a*a+b*b;
-      if(d2<radius*radius)c=colors_[Ice*32+24];
-      else if(d2<(radius+8)*(radius+8))c=mix565(c,colors_[Energy*32+19],72);
-      if(world_==0||world_==5) {
+      if((World==0||World==2||World==5)&&y<65&&(px&3)==1&&(y&3)==1&&
+         (mix(unsigned(px)*71u+unsigned(y)*319u+seed_)&127u)==0u)
+        c=mix565(c,colors_[Ice*32+25],160);
+      if(d2<radius*radius) {
+        const int light=clamp(21-a/5-b/5-d2/(radius*3),9,29);
+        c=colors_[Ice*32+light];
+      } else if(d2<(radius+8)*(radius+8))c=mix565(c,colors_[Energy*32+19],72);
+      if(World==0||World==5) {
         const int d=std::abs(y-int(sky_wave_[px]));
         if(d<12)c=mix565(c,colors_[Energy*32+21],unsigned((12-d)*12));
-      } else if(world_==2) {
-        const int ring=a/3+b;
-        if(std::abs(ring)<3&&std::abs(a)<51&&d2>radius*radius)c=colors_[Ice*32+13];
-      } else if(world_==1||world_==8) {
+        const int d2band=std::abs(y-int(sky_wave_[px])/2-18-int((px>>4)&3));
+        if(d2band<5)c=mix565(c,colors_[Ice*32+17],unsigned((5-d2band)*18));
+      } else if(World==2) {
+        // Rotated elliptical annulus: back half hidden by the planet;
+        // near half passes across its disk. Integer axes, no per-pixel sqrt.
+        const int v=4*b+a, u=4*a-b;
+        const int ring=u*u+v*v*9;
+        if(ring>=22000&&ring<=38000&&(d2>=radius*radius||v>0))
+          c=mix565(c,colors_[Ice*32+20],200);
+      } else if(World==1||World==8||World==4||World==6) {
         const int d=std::abs(y-int(sky_wave_[px])-22);
         if(d<10)c=mix565(c,colors_[Rock*32+16],unsigned((10-d)*8));
       }
       dst[k]=c;
+    }
+  }
+  void renderSpan(int x,int y,int count,uint16_t* dst,const RenderContext& r) const override {
+    switch(world_) {
+      case 0:renderThemedSpan<0>(x,y,count,dst,r);break;
+      case 1:renderThemedSpan<1>(x,y,count,dst,r);break;
+      case 2:renderThemedSpan<2>(x,y,count,dst,r);break;
+      case 3:renderThemedSpan<3>(x,y,count,dst,r);break;
+      case 4:renderThemedSpan<4>(x,y,count,dst,r);break;
+      case 5:renderThemedSpan<5>(x,y,count,dst,r);break;
+      case 6:renderThemedSpan<6>(x,y,count,dst,r);break;
+      case 7:renderThemedSpan<7>(x,y,count,dst,r);break;
+      default:renderThemedSpan<8>(x,y,count,dst,r);break;
     }
   }
   uint64_t stateHash() const override {
