@@ -74,6 +74,8 @@ def main() -> None:
         raise ValueError("mission MAC mismatch")
     if data.get("source_tree_sha256") != SOURCE_TREE or manifest.get("source_tree_sha256") != SOURCE_TREE:
         raise ValueError("source-tree fingerprint mismatch")
+    if manifest.get("source_commit") != SOURCE_COMMIT or manifest.get("source_dirty") is not False:
+        raise ValueError("package source commit/clean-state mismatch")
     if data.get("firmware_sha256") != APP_SHA256:
         raise ValueError("capture firmware SHA does not match expected package")
     image_record = manifest["files"]["firmware/firmware.bin"]
@@ -88,10 +90,21 @@ def main() -> None:
         raise ValueError("retained-session install or first-frame self-test did not pass")
     if final_install.get("ota_status", {}).get("running_offset") != 0x190000:
         raise ValueError("install receipt does not confirm expected running slot")
+    identity_snapshots = [
+        ("install case snapshot", final_install.get("ota_status", {})),
+        ("last-valid install snapshot", install.get("last_valid_snapshot", {}).get("ota_status", {})),
+    ]
 
     initial_status = data["initial_status"]["status"]
     final_status = data["final_status"]["status"]
     final_ota = data["final_status"]["ota_status"]
+    identity_snapshots.extend([
+        ("initial campaign OTA status", data["initial_status"].get("ota_status", {})),
+        ("final campaign OTA status", final_ota),
+    ])
+    for label, ota in identity_snapshots:
+        if ota.get("source_commit") != SOURCE_COMMIT or ota.get("source_tree_sha256") != SOURCE_TREE:
+            raise ValueError(f"{label} source commit/tree mismatch")
     for status in (initial_status, final_status):
         if status.get("mac") != MAC or status.get("cpu_mhz") != 240 or status.get("lcd_hz") != 40_000_000:
             raise ValueError("physical device/operating configuration mismatch")
