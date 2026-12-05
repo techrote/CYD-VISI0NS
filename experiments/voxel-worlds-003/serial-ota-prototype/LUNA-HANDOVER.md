@@ -91,9 +91,11 @@ Its baseline preflight identifies the preserved older image; new-image-preflight
 and selected-runtime receipts identify installed batch002. The operator contract,
 strict rig and completed separate fixed/trace captures are there.
 
-Next concrete action: publish both completed profiles, raw evidence, report,
-plots and current-state documentation. Preserve all older images and failures.
-Then integrate/physically compare the independently qualified Amber003 variants;
+Publication checkpoint: `bb529746c993360b18d0c8721614df86a8acaa01` pushed both
+completed profiles, raw evidence, reports, plots and reusable documentation to
+Draft/HOLD PR29. Installed firmware remains source6802/tree141 above.
+Next concrete action: review the isolated `prototype-amber-integration-001`
+patch, then integrate/physically compare the independently qualified Amber003 variants;
 keep double-index 001/002 separate pending FreeRTOS/storage/resource proof.
 The native reference build requires `VISIONS_NATIVE_SOURCE_FINGERPRINT=ON`.
 Amber003 rebases the earlier Amber002 caches/math onto the current batch API
