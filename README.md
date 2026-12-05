@@ -29,8 +29,8 @@ screenshot for every catalogued test effect, grouped by firmware family, with
 source paths and capture provenance. LCD GRAM readbacks and host renders are
 labelled separately. Scene IDs belong to their named firmware lineup.
 
-The atlas covers **1,953 effect, preset and parameter-variant entries across
-20 families**: 69 retained LCD GRAM captures and 1,884 host frames. This includes
+The atlas covers **1,992 effect, preset and parameter-variant entries across
+20 families**: 69 retained LCD GRAM captures and 1,923 host frames. This includes
 1,536 related artist-pack variants; the count does not mean 1,950 independent
 engines or physically qualified effects. Native frames retain their original
 pixels, while compact scaled contact sheets provide navigation.
@@ -62,7 +62,9 @@ captures as current-image qualification.
 ## Independent firmware lanes
 
 The Foundation instrument provides scene engines, presets, parameters, touch
-interaction and a native desktop evaluator. The physical laboratory retains
+interaction and a native desktop evaluator. Its refreshed native gallery now
+includes five kernel scenes plus all 27 population scenes (96 preset frames).
+The physical laboratory retains
 independent kernels and transport experiments. The lab's oil/material, retro/HQ,
 optical-texture and richer builds are separate executables, allowing competing
 approaches to remain reproducible without forcing a common renderer.

@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "source": "1bb46b1ed432",
+  "scope": "native host computation and RGB565 raster only; no LCD transfer, SPI, or physical CYD measurements",
+  "checks": {
+    "raw_samples": 9216,
+    "cohorts": 96,
+    "summary_rows": 96,
+    "timed_frames_per_cohort": 96,
+    "matched_software_frame_and_state_hashes": true,
+    "summary_quantiles_recomputed": true
+  },
+  "aggregate": {
+    "candidate-grouped4": {
+      "cohorts": 24,
+      "median_of_cohort_update_p50_ns": 176400,
+      "median_of_cohort_update_p95_ns": 223200,
+      "median_of_cohort_raster_p50_ns": 88400,
+      "median_of_cohort_raster_p95_ns": 221300
+    },
+    "candidate-interleave": {
+      "cohorts": 24,
+      "median_of_cohort_update_p50_ns": 181400,
+      "median_of_cohort_update_p95_ns": 221250,
+      "median_of_cohort_raster_p50_ns": 88200,
+      "median_of_cohort_raster_p95_ns": 234500
+    },
+    "candidate-serial": {
+      "cohorts": 24,
+      "median_of_cohort_update_p50_ns": 206550,
+      "median_of_cohort_update_p95_ns": 331200,
+      "median_of_cohort_raster_p50_ns": 92900,
+      "median_of_cohort_raster_p95_ns": 150400
+    },
+    "reference-parallel": {
+      "cohorts": 12,
+      "median_of_cohort_update_p50_ns": 188250,
+      "median_of_cohort_update_p95_ns": 250400,
+      "median_of_cohort_raster_p50_ns": 89100,
+      "median_of_cohort_raster_p95_ns": 214200
+    },
+    "reference-serial": {
+      "cohorts": 12,
+      "median_of_cohort_update_p50_ns": 243800,
+      "median_of_cohort_update_p95_ns": 409650,
+      "median_of_cohort_raster_p50_ns": 94450,
+      "median_of_cohort_raster_p95_ns": 157750
+    }
+  },
+  "paired_reductions": {
+    "candidate-serial_to_candidate-interleave": {
+      "update_p50_ns_reduction_percent": {
+        "median": 14.62,
+        "minimum": 3.25,
+        "maximum": 36.27,
+        "paired_cohorts": 24
+      },
+      "raster_p50_ns_reduction_percent": {
+        "median": 4.52,
+        "minimum": -0.55,
+        "maximum": 34.04,
+        "paired_cohorts": 24
+      }
+    },
+    "candidate-interleave_to_candidate-grouped4": {
+      "update_p50_ns_reduction_percent": {
+        "median": 2.0,
+        "minimum": -3.34,
+        "maximum": 6.82,
+        "paired_cohorts": 24
+      },
+      "raster_p50_ns_reduction_percent": {
+        "median": -0.11,
+        "minimum": -2.5,
+        "maximum": 12.98,
+        "paired_cohorts": 24
+      }
+    }
+  }
+}

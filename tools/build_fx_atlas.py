@@ -1155,7 +1155,7 @@ def write_inventory(families: dict[str, list[dict[str, Any]]], gaps: list[dict[s
                        "optical-examples": 18, "optical-variants": 10, "oil-4": 4,
                        "renaissance-oil-presets-12": 12, "block2-quality-variants": 3,
                        "pfx-presets": 10, "game-world-scenes": 2,
-                       "foundation-57": 57, "artist-pack-29": 512,
+                       "foundation-96": 96, "artist-pack-29": 512,
                        "artist-pack-30": 512, "artist-pack-31": 512, "holocraft-scenes": 2}
     result = {"schema": "cyd-visions-fx-atlas-v1", "built_from": rel(PROJECT),
               "frame_size": {"width": WIDTH, "height": HEIGHT},
@@ -1299,7 +1299,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--no-render", action="store_true", help="do not compile or generate missing host previews")
     parser.add_argument("--visions-exe", type=Path, default=None,
-                        help="optional native Foundation renderer executable; builds the 19 x 3 preset gallery")
+                        help="optional native Foundation renderer executable; builds the 32 x 3 preset gallery")
     parser.add_argument("--artist-limit", type=int, default=None,
                         help="development only: render at most N scenes per artist FPS pack")
     parser.add_argument("--verify-only", action="store_true",
@@ -1385,7 +1385,7 @@ def main() -> int:
         "block2-quality-variants": block2,
         "pfx-presets": pfx,
         "game-world-scenes": games,
-        "foundation-57": foundation,
+        "foundation-96": foundation,
         "artist-pack-29": artist_packs[29],
         "artist-pack-30": artist_packs[30],
         "artist-pack-31": artist_packs[31],
@@ -1396,7 +1396,7 @@ def main() -> int:
                 "materials-26": 26, "lab-core": 4, "compositors-7": 7,
                 "smoke-steam-portrait-variants": 4,
                 "mask-planes-4": 4, "oil-4": 4, "game-world-scenes": 2,
-                "foundation-57": 57, "optical-examples": 18,
+                "foundation-96": 96, "optical-examples": 18,
                 "renaissance-oil-presets-12": 12, "block2-quality-variants": 3,
                 "artist-pack-29": 512, "artist-pack-30": 512,
                 "artist-pack-31": 512, "holocraft-scenes": 2}
@@ -1407,9 +1407,9 @@ def main() -> int:
             gaps.append({"family": family, "expected": count, "found": found,
                          "remedy": "Rerun after required source/evidence merge or restore the missing host frame from its retained renderer/checker."})
     foundation_scene_count = len({item.get("scene_id") for item in foundation if item.get("scene_id")})
-    if foundation_scene_count < 19:
-        gaps.append({"family": "foundation-scenes-19", "expected": 19, "found": foundation_scene_count,
-                     "remedy": "Pass the native foundation renderer using --visions-exe; it renders the official 19-scene registry."})
+    if foundation_scene_count < 32:
+        gaps.append({"family": "foundation-scenes-32", "expected": 32, "found": foundation_scene_count,
+                     "remedy": "Pass the native Foundation renderer using --visions-exe; it renders five kernel scenes and all 27 population scenes."})
     if not optical:
         gaps.append({"family": "optical-examples", "expected": 18, "found": 0,
                      "remedy": "Import the filtered optical-illusion-lab source and physical/host previews, then rerun this builder."})
@@ -1434,7 +1434,7 @@ def main() -> int:
         "oil-4": "Oil and flow variants", "pfx-presets": "PFX parameter presets",
         "renaissance-oil-presets-12": "PR13 oil presets and temporal stills (3 × 4)",
         "block2-quality-variants": "BLOCK2 quality variants (host only)",
-        "game-world-scenes": "DeltaV world and cockpit", "foundation-57": "Foundation scenes and presets (19 × 3)",
+        "game-world-scenes": "DeltaV world and cockpit", "foundation-96": "Foundation scenes and presets (32 × 3)",
         "artist-pack-29": "Retro 29 FPS artist pack (design target only)",
         "artist-pack-30": "Retro 30 FPS artist pack (design target only)",
         "artist-pack-31": "Retro 31 FPS artist pack (design target only)",

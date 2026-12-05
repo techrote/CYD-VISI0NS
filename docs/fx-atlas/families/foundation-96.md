@@ -1,6 +1,6 @@
-# Foundation scenes and presets (19 × 3)
+# Foundation scenes and presets (32 × 3)
 
-**Coverage:** 57 selected frames.
+**Coverage:** 96 selected frames.
 
 Every image below is the original 320×240 RGB565-derived frame. Contact sheets are scaled, lossy WebP quality 90 for browsing.
 
@@ -399,6 +399,279 @@ Every image below is the original 320×240 RGB565-derived frame. Contact sheets 
 ## 056 · VOXEL WORLDS — Lumenopolis
 
 ![VOXEL WORLDS — Lumenopolis — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/voxelworld-2.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 057 · TIDELOCK — Tidelock Chasm
+
+![TIDELOCK — Tidelock Chasm — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/tidelock-0.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 058 · TIDELOCK — Obsidian Fault
+
+![TIDELOCK — Obsidian Fault — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/tidelock-1.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 059 · TIDELOCK — Amber Reach
+
+![TIDELOCK — Amber Reach — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/tidelock-2.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 060 · SQUALLGLASS — Squallglass
+
+![SQUALLGLASS — Squallglass — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/squallglass-0.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 061 · SQUALLGLASS — Bluewater
+
+![SQUALLGLASS — Bluewater — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/squallglass-1.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 062 · SQUALLGLASS — Stormbreak
+
+![SQUALLGLASS — Stormbreak — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/squallglass-2.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 063 · CANOPY VOXEL — Mosslight Creek
+
+![CANOPY VOXEL — Mosslight Creek — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/canopy-0.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 064 · CANOPY VOXEL — Amberbreak Shallows
+
+![CANOPY VOXEL — Amberbreak Shallows — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/canopy-1.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 065 · CANOPY VOXEL — Deep Canopy Basin
+
+![CANOPY VOXEL — Deep Canopy Basin — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/canopy-2.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 066 · RIFT CAUSEWAY — Amber Rift
+
+![RIFT CAUSEWAY — Amber Rift — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/riftvoxel-0.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 067 · RIFT CAUSEWAY — Blue Glass Rift
+
+![RIFT CAUSEWAY — Blue Glass Rift — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/riftvoxel-1.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 068 · RIFT CAUSEWAY — Cinder Crown
+
+![RIFT CAUSEWAY — Cinder Crown — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/riftvoxel-2.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 069 · SOLAR FLUX — Crown Arc
+
+![SOLAR FLUX — Crown Arc — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/solarflux-0.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 070 · SOLAR FLUX — Active Meridian
+
+![SOLAR FLUX — Active Meridian — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/solarflux-1.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 071 · SOLAR FLUX — Flare Braid
+
+![SOLAR FLUX — Flare Braid — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/solarflux-2.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 072 · SALTGLASS DUNES — ROSEGLASS DAWN
+
+![SALTGLASS DUNES — ROSEGLASS DAWN — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/saltglass-0.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 073 · SALTGLASS DUNES — BLUE SALT MOON
+
+![SALTGLASS DUNES — BLUE SALT MOON — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/saltglass-1.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 074 · SALTGLASS DUNES — VERDIGRIS MIRAGE
+
+![SALTGLASS DUNES — VERDIGRIS MIRAGE — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/saltglass-2.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 075 · STORMGLASS REACH — EMBER TIDELANDS
+
+![STORMGLASS REACH — EMBER TIDELANDS — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/stormglass-0.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 076 · STORMGLASS REACH — GLACIAL PASSAGE
+
+![STORMGLASS REACH — GLACIAL PASSAGE — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/stormglass-1.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 077 · STORMGLASS REACH — VERDANT REACH
+
+![STORMGLASS REACH — VERDANT REACH — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/stormglass-2.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 078 · VERDANT SINK — Mosslight Gorge
+
+![VERDANT SINK — Mosslight Gorge — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/verdantsink-0.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 079 · VERDANT SINK — Amberbreak Hollow
+
+![VERDANT SINK — Amberbreak Hollow — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/verdantsink-1.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 080 · VERDANT SINK — Deep Cyan Basin
+
+![VERDANT SINK — Deep Cyan Basin — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/verdantsink-2.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 081 · CITADEL PASS — Brass Sepulchre
+
+![CITADEL PASS — Brass Sepulchre — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/citadelpass-0.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 082 · CITADEL PASS — Cyan Ossuary
+
+![CITADEL PASS — Cyan Ossuary — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/citadelpass-1.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 083 · CITADEL PASS — Verdigris Garden
+
+![CITADEL PASS — Verdigris Garden — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/citadelpass-2.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 084 · COBALT RUNNEL — COBALT BREAK
+
+![COBALT RUNNEL — COBALT BREAK — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/stormglass-v2a-0.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 085 · COBALT RUNNEL — EMBER BREACH
+
+![COBALT RUNNEL — EMBER BREACH — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/stormglass-v2a-1.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 086 · COBALT RUNNEL — GREEN TEMPEST
+
+![COBALT RUNNEL — GREEN TEMPEST — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/stormglass-v2a-2.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 087 · LOW SQUALL RUN — BLACK SQUALL
+
+![LOW SQUALL RUN — BLACK SQUALL — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/stormglass-v2b-0.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 088 · LOW SQUALL RUN — CROSS SWELL
+
+![LOW SQUALL RUN — CROSS SWELL — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/stormglass-v2b-1.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 089 · LOW SQUALL RUN — BLUE HOUR
+
+![LOW SQUALL RUN — BLUE HOUR — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/stormglass-v2b-2.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 090 · RENAISSANCE — Crystal Floodlands
+
+![RENAISSANCE — Crystal Floodlands — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/renaissance-0.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 091 · RENAISSANCE — Basalt Cathedral
+
+![RENAISSANCE — Basalt Cathedral — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/renaissance-1.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 092 · RENAISSANCE — Mycelial Expanse
+
+![RENAISSANCE — Mycelial Expanse — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/renaissance-2.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 093 · EXPEDITION — Cloudfall Gorge
+
+![EXPEDITION — Cloudfall Gorge — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/expedition-0.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 094 · EXPEDITION — Obsidian Metropolis
+
+![EXPEDITION — Obsidian Metropolis — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/expedition-1.png)
+
+- Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
+- Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
+
+## 095 · EXPEDITION — Spectral Dunes
+
+![EXPEDITION — Spectral Dunes — Native-host rendering from the retained foundation renderer; physical qualification pending](../assets/foundation-gallery/expedition-2.png)
 
 - Provenance: Native-host rendering from the retained foundation renderer; physical qualification pending.
 - Evidence/source: [docs/fx-atlas/assets/foundation-gallery/manifest.json](../assets/foundation-gallery/manifest.json).
