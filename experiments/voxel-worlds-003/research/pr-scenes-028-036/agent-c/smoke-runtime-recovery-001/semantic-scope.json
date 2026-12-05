@@ -1,0 +1,22 @@
+{
+  "scope": "Static syntax equivalence only; does not replace exact loaded-source/start-time evidence",
+  "unchanged_checks": {
+    "pr_rig.plan": true,
+    "pr_rig.protocol": true,
+    "pr_rig.identity": true,
+    "pr_rig.configured": true,
+    "pr_rig.load_package": true,
+    "pr_rig._cohort_core": true,
+    "pr_rig.cohort": true,
+    "pr_rig.raw_uart": true,
+    "capture.timed": true,
+    "capture.run_timed_cohort_native_call_sites": true
+  },
+  "changed_scope": [
+    "StrictLink send full-write guard",
+    "configuration input-drop immediate rejection",
+    "progress text/docstring",
+    "post-close audit failure label"
+  ],
+  "fixed_claim_limit": "Root must bind saved started_utc/import timing; finally hashes remain as recorded and need an addendum, never rewriting"
+}

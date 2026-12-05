@@ -1,0 +1,12 @@
+test_already_exited_child_is_reaped (__main__.CleanupTests.test_already_exited_child_is_reaped) ... ok
+test_graceful_interrupt_path (__main__.CleanupTests.test_graceful_interrupt_path) ... ok
+test_kill_fallback_path (__main__.CleanupTests.test_kill_fallback_path) ... ok
+test_signal_error_is_recorded_then_waited (__main__.CleanupTests.test_signal_error_is_recorded_then_waited) ... ok
+test_terminate_fallback_path (__main__.CleanupTests.test_terminate_fallback_path) ... ok
+test_unreaped_child_is_reported (__main__.CleanupTests.test_unreaped_child_is_reported) ... ok
+test_wait_error_is_recorded_then_falls_through (__main__.CleanupTests.test_wait_error_is_recorded_then_falls_through) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK

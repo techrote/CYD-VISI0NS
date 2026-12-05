@@ -1,0 +1,50 @@
+--- smoke-recorded-original/capture.py
++++ published-113534/capture.py
+@@ -1,4 +1,4 @@
+-"""Sole-owner COM28 fixed-N/interactive ABBA capture; plan never opens a port."""
++"""Root-only PR scene fixedN1/ordinary capture; plan never opens a port."""
+ import argparse
+ from datetime import datetime,timezone
+ from pathlib import Path
+@@ -46,7 +46,8 @@
+         rig.identity(bundle,package,mode,n,expected)
+         if previous is not None:
+             rig.demand(bundle['status']['telemetry_drops']==previous['status']['telemetry_drops'],'telemetry dropped between commands')
+-            for f in ('dropped_steps','clamped_simulation_us','input_drops'):
++            rig.demand(bundle['status']['input_drops']==previous['status']['input_drops'],'input dropped between commands')
++            for f in ('dropped_steps','clamped_simulation_us'):
+                 rig.demand(bundle['status'][f]>=previous['status'][f],'lifetime counter regressed')
+         previous=bundle;rid+=1;save();return bundle
+     save()
+@@ -77,7 +78,7 @@
+             steps=rig.cohort(value,package,args.profile)
+             if index is not None:rig.check_native(value,steps,index)
+             value['final_App_steps']=steps;result['cohorts'].append(value);previous=value['post_status'];save()
+-            print(f"[{len(result['cohorts'])}/{len(result['rig_plan'])}] {case['scene']} "
++            print(f"[{len(result['cohorts'])}/{len(result['rig_plan'])}] {case['scene']} p{case['preset']} r{case['repeat']} "
+                 f"{args.profile} batch={int(case['batch_updates'])} N={case['bench_steps']} "
+                 f"cap={case['cap_fps']} final_App_steps={steps}",flush=True)
+         result['final_status']=previous
+@@ -122,6 +123,9 @@
+     if args.command=='capture':
+         import analyze
+         data=json.loads((args.output/'results.json').read_text())
+-        analyze.structure(data,package,rig.raw_uart(args.output/'uart.jsonl',args.profile))
++        try:analyze.structure(data,package,rig.raw_uart(args.output/'uart.jsonl',args.profile))
++        except Exception as error:
++            data.update(outcome='FAILED_OFFLINE_AUDIT',error=f'{type(error).__name__}: {error}')
++            rig.atomic_json(args.output/'results.json',data);raise
+ 
+ if __name__=='__main__':main()
+--- smoke-recorded-original/pr_rig.py
++++ published-113534/pr_rig.py
+@@ -62,6 +62,9 @@
+ def link_class():
+  legacy=core.load_legacy()
+  class StrictLink(legacy.Link):
++  def send(self,rid,command):
++   wire=f'@{rid} {command}\n'.encode('ascii');self.log('tx',wire)
++   demand(self.port.write(wire)==len(wire),'short UART write; no retry');self.port.flush()
+   def pump(self):
+    wire=self.port.read(512)
+    if wire:self.log('rx',wire);self.buffer.extend(wire)

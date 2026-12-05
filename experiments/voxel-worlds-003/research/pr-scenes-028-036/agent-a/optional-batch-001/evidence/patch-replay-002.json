@@ -1,0 +1,101 @@
+{
+  "tip36": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+  "combined_patch_sha256": "0e47efd98304dd9c07efa2abc99f82719ce2a722862adbef40e03e41d68dad80",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "apply",
+        "--check",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\tip36-exact-batch.patch"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "-c",
+        "core.eol=lf",
+        "apply",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\tip36-exact-batch.patch"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "reconstructed": [
+    {
+      "path": "src/population/atlas_voxel.cpp",
+      "sha256": "a62bb92ef965d9a9e75fa35f597af374b53aab564a777c89150142df317357ea"
+    },
+    {
+      "path": "src/population/strata_voxel.cpp",
+      "sha256": "32a827269c7559f312129fd9b2a5f807438d1c7b703750a90992b60e018617fd"
+    },
+    {
+      "path": "src/population/volume_voxel.cpp",
+      "sha256": "ece92ca477ea25e55456c8d07621a2b67f8a09086bafb3e0abc9d4edba2f1fd3"
+    }
+  ],
+  "old_api_compile": [
+    {
+      "argv": [
+        "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+        "-std=gnu++17",
+        "-O3",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-DARDUINO=10819",
+        "-I",
+        "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-28-head\\include",
+        "-c",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\candidate\\src\\population\\atlas_voxel.cpp",
+        "-o",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\evidence\\target-001\\atlas-old-api.o"
+      ],
+      "exit_code": 0,
+      "object_sha256": "18f63e25d1c65052f0a32284fbe6a93a363537c950b6de7e869a91fdfe98d348"
+    },
+    {
+      "argv": [
+        "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+        "-std=gnu++17",
+        "-O3",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-DARDUINO=10819",
+        "-I",
+        "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-30-head\\include",
+        "-c",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\candidate\\src\\population\\strata_voxel.cpp",
+        "-o",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\evidence\\target-001\\strata-old-api.o"
+      ],
+      "exit_code": 0,
+      "object_sha256": "e0e8f2e1252ee35de3466b7b8eb52a6164ee529622289019c9221cd9a09bc0ba"
+    },
+    {
+      "argv": [
+        "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+        "-std=gnu++17",
+        "-O3",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-DARDUINO=10819",
+        "-I",
+        "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-31-head\\include",
+        "-c",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\candidate\\src\\population\\volume_voxel.cpp",
+        "-o",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\evidence\\target-001\\volume-old-api.o"
+      ],
+      "exit_code": 0,
+      "object_sha256": "d6b68c66d8d06ef05a7a2a140c99d23655715664c80f00374ff9df2837e2b5f7"
+    }
+  ]
+}

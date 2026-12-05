@@ -2,9 +2,65 @@
 
 ## Current resumption pointer — 2026-12-05
 
+**Latest owner task:** review, fix, flash and benchmark scenes from PR28,
+30,31,32,33,34,35,36. Newly started subagents must use `gpt-6-luna` with
+`max` reasoning (owner preference). Three existing reviewers are finishing.
+The source-only baseline is committed at `7d9446cfb691287efe4ccadb7727d6bf0a9dd15c`,
+tree `718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410`.
+Its clean app972032 B SHA256
+`0e0c5e7d3d7263d8d329994496f3971fbfe13d6c3ccb7a8b5b1c5d111390fde4`
+is packaged in `evidence/pr-scenes-028-036-physical001/candidate-image-001/ota-app-only`.
+Target build PASS; 64 distinct integrated native checks PASS after a narrowly
+corrected legacy roster assertion (test-only +24; initial negative retained).
+The image IS INSTALLED at selected/running0x190000 VALID, first-frame PASS,
+in `evidence/pr-scenes-028-036-physical001/install-candidate-001/receipt.json`.
+Postinstall step37/heap127276/largest86004/no failure/compute1.
+Root installer has nine offline guards PASS and independent source review PASS.
+**Active hardware owner:** root frozen-launcher session49514, child output
+`evidence/pr-scenes-028-036-physical001/trace-072-001`, complete72 ordinary cap30
+batch0 cohorts requested. Source snapshot is `trace-072-001-tools` (11files).
+Do not open another port until wrapper/child close. Read its atomic results.json
+for progress; poll the existing session rather than retry. Fixed session89350
+is CLOSED terminal0; fixed-072-001 MEASURED72/72 and fixed-analysis001 strict/native
+PASS72cohorts/6912samples/all72 finalimage/state pairs. Peer full replay pending.
+Smoke001 is closed strict/native PASS:96 measured frames, Aurora Fjords p0
+average19.23354FPS/worst52.068ms,126finalsteps. Full72 native references are
+in fixed-oracles-001. Rig six synthetic groupsPASS after missing HEX64 binding
+fix; failure001 retained. A fresh Luna/max independent rig review is active.
+Next: finish ordinary capture, generate actual-final-step native oracles with
+generate_oracles.py --trace-capture plus successful retainedinstall, analyze,
+peer-recompute, report/atlas, resource/transition qualification and publish.
+Do not alter firmware inputs/native evaluator before those references finish.
+Review/import provenance is in
+`research/pr-scenes-028-036`; renderer arithmetic is unchanged in this baseline.
+Host provenance: agentC modified capture/pr_rig at11:35:34 after fixed started
+11:35:12. Loaded original sources are recovered byte-exact in
+`research/pr-scenes-028-036/agent-c/smoke-runtime-recovery-001` (capture SHA
+f79971beb8890ced3da5aa6697c2182b4c57c529b95d7d0afe1abb6bad71bf30;
+rig SHA71eedd6a9d16381e66ade8c9166e0fc3ee181975003926c70a801d2baa4b9967).
+Smoke's recorded hashes match recovered files; peer independently verified.
+Fixed finally hashes read current on-disk scripts; preserve them and attach an
+explicit loaded-vs-recorded addendum using saved start and recovery facts.
+No timing/plan/cohort/native/firmware change occurred. Runtime files are now
+frozen. Subsequent trace MUST use root's separate `run_frozen_capture.py` with a
+fresh `--tool-freeze` directory:11exact sources, pre/post SHA+mtime+firmware
+fingerprint, bounded child interrupt/terminate/kill cleanup. Real offline003
+PASS; independent7fake cleanup branchesPASS. Peer auditor adds strict integer
+checks for pixel/submission fields without modifying the frozen live rig.
+Optional exact batch work for all eight packs is separate/unflashed: A's first
+three pack patch is ready; Luna/max agent `pr_dynamic_batch_optimisation` works
+on other five in isolated `C:/cyd-diviner/CYD-VISI0NS-pr-batch-dynamic-001`.
+Luna/max `pr_scene_results_atlas` owns report-baseline001 only, awaiting CLOSED
+fixed/trace analyses. Luna/max `pr_scene_campaign_review` owns independent
+raw/native/type/provenance checks. No agent ports. All8 remotePR heads were
+rechecked unchanged via connector; `remote-head-check-002.json` retains this.
+Finite async-display integration is preserved at0850ba8 with native/replay PASS,
+unflashed and separately gated. The older "Next" paragraph below is superseded
+by this task. Do not build or flash the private shadow artifact.
+
 Read [canonical board state](../../../docs/CURRENT-STATE.md) and this pointer after each compaction/restart. Worktree `C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001`, branch `lab/stormglass-v2ijk-001`, Draft/HOLD PR29. Preserve uncommitted in-flight agent work. Root alone owns COM28/MAC `b8:bb:11:82:b2:24`; subagents never open ports. DTR=RTS=false before opening, one owner, no retry/reset into uncertain closure. Ordinary resident updates need no BOOT/RESET; owner authorization persists. Enter software COMMIT yourself after identity/verification.
 
-**Installed now:** clean `3c8744f8eab50fea86a4654105c34ef2fd539aea`, tree `5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52`, app847,040 B SHA256 `7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e`, linked program846,677/static42,956 B. Selected/running `0x10000` VALID with retained first-frame PASS. Classic ESP32-D0WD-V3, CPU240/LCD40 MHz, native320×240/no PSRAM. D37 is historical installation, still the latest full timing checkpoint.
+**Prior installed admission checkpoint (superseded by7d above):** clean `3c8744f8eab50fea86a4654105c34ef2fd539aea`, tree `5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52`, app847,040 B SHA256 `7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e`, linked program846,677/static42,956 B. It was selected/running `0x10000` VALID with retained first-frame PASS. Classic ESP32-D0WD-V3, CPU240/LCD40 MHz, native320×240/no PSRAM. D37 is historical installation, still the latest full timing checkpoint.
 
 Package/install/build evidence: `evidence/async-admission-integration-001` contains nested `candidate-image-001/ota-app-only`, `install-candidate-001/receipt.json`, source168-byte freeze, full target PASS185.11s, postfreeze native16/16 PASS28.09s, ELF/map/compiler hash and retained-symbol proof. Current environment `cyd-serial-ota-async-admission` is appO3/dependenciesO2/defaultrows16. Full quartet preflight is `evidence/async-admission-physical001/preflight-001`.
 

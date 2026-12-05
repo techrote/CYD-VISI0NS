@@ -1,0 +1,566 @@
+{
+  "scope": "BASELINE SOURCE-ONLY IMPORT; no donor runtime/app/evaluator merge or physical qualification",
+  "tip36": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+  "scenes": [
+    {
+      "pr": 32,
+      "head": "60cf14aea9d004315f367162cea8a3aaa0145b9f",
+      "source_files": {
+        "src/population/kinetic_voxel.cpp": {
+          "bytes": 18179,
+          "sha256": "6f62656d50496e0df94e20b8cbf1c618a375c025db8f54419deedb64b402e137",
+          "tip36_raw_identical": true
+        },
+        "include/visions/population/kinetic_voxel.h": {
+          "bytes": 270,
+          "sha256": "e7f54a8a7964c20e16b120357eb4f844430b76989b7cd5bcc991320942bca976",
+          "tip36_raw_identical": true
+        }
+      },
+      "ids": [
+        "kinetic-cosmos",
+        "kinetic-life",
+        "kinetic-machina"
+      ],
+      "metadata": [
+        {
+          "id": "kinetic-cosmos",
+          "name": "KINETIC COSMOS",
+          "family": "Animated voxel structures",
+          "description": "Orbiting satellites, rotating lattice cages and turning monumental rings",
+          "models": [
+            "default"
+          ],
+          "arena_budget": 101376,
+          "seed": 1263095363,
+          "param_x": "Travel speed",
+          "param_y": "Eye height",
+          "presets": [
+            "Astral Orrery",
+            "Tesseract Garden",
+            "Gyre Cathedral"
+          ]
+        },
+        {
+          "id": "kinetic-life",
+          "name": "KINETIC LIFE",
+          "family": "Animated voxel structures",
+          "description": "Pulsating medusae, twisting helices and flapping flying mantas",
+          "models": [
+            "default"
+          ],
+          "arena_budget": 101376,
+          "seed": 1263095372,
+          "param_x": "Travel speed",
+          "param_y": "Eye height",
+          "presets": [
+            "Medusa Sea",
+            "Helix Gardens",
+            "Manta Drift"
+          ]
+        },
+        {
+          "id": "kinetic-machina",
+          "name": "KINETIC MACHINA",
+          "family": "Animated voxel structures",
+          "description": "Turning rotors, floating lanterns and a continuous volcanic descent",
+          "models": [
+            "default"
+          ],
+          "arena_budget": 101376,
+          "seed": 1263095373,
+          "param_x": "Travel speed",
+          "param_y": "Eye height",
+          "presets": [
+            "Clockwork Viaduct",
+            "Monsoon Lanterns",
+            "Furnace Run"
+          ]
+        }
+      ],
+      "factories": [
+        "makeKineticCosmos",
+        "makeKineticLife",
+        "makeKineticMachina"
+      ],
+      "required_adjacent_enum_indices": [
+        "KineticCosmosIndex",
+        "KineticLifeIndex",
+        "KineticMachinaIndex"
+      ],
+      "arena_bytes": 101376,
+      "recommended_palettes": [
+        [
+          2,
+          3,
+          5
+        ],
+        [
+          3,
+          7,
+          2
+        ],
+        [
+          4,
+          3,
+          1
+        ]
+      ],
+      "supports_parallel_update": true,
+      "batch": "Inherits resident Scene::updateBatch sequential fallback; correct but reprojects every supplied step",
+      "target": {
+        "scope": "Exact-head classic LX6 O3 ET_REL/ABI/static frames only; no full firmware/physical result",
+        "pr": 32,
+        "head": "60cf14aea9d004315f367162cea8a3aaa0145b9f",
+        "object_bytes": 1048,
+        "size_output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  35319\t      0\t      0\t  35319\t   89f7\tC:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-32\\review\\target-001\\scene.o\n",
+        "static_frames": [
+          "scene.h:91:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const\t32\tstatic",
+          "kinetic_voxel.cpp:83:8:void visions::population::{anonymous}::Kinetic::stamp(int, int, int, int, unsigned int)\t32\tstatic",
+          "kinetic_voxel.cpp:217:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Kinetic::info() const\t32\tstatic",
+          "kinetic_voxel.cpp:218:8:virtual bool visions::population::{anonymous}::Kinetic::supportsParallelUpdate() const\t32\tstatic",
+          "kinetic_voxel.cpp:231:12:virtual uint64_t visions::population::{anonymous}::Kinetic::stateHash() const\t32\tstatic",
+          "kinetic_voxel.cpp:57:7:visions::population::{anonymous}::Kinetic::~Kinetic()\t32\tstatic",
+          "kinetic_voxel.cpp:57:7:virtual visions::population::{anonymous}::Kinetic::~Kinetic()\t32\tstatic",
+          "kinetic_voxel.cpp:213:189:static void visions::population::{anonymous}::Kinetic::project(visions::ComputeExecutor*)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)\t192\tstatic",
+          "kinetic_voxel.cpp:225:8:virtual void visions::population::{anonymous}::Kinetic::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const\t128\tstatic",
+          "kinetic_voxel.cpp:105:8:void visions::population::{anonymous}::Kinetic::orb(int, int, int, int, int, unsigned int)\t80\tstatic",
+          "kinetic_voxel.cpp:93:8:void visions::population::{anonymous}::Kinetic::line(visions::population::{anonymous}::Vec, visions::population::{anonymous}::Vec, unsigned int, int)\t112\tstatic",
+          "kinetic_voxel.cpp:93:8:void visions::population::{anonymous}::Kinetic::line(visions::population::{anonymous}::Vec, visions::population::{anonymous}::Vec, unsigned int, int)\t112\tstatic",
+          "kinetic_voxel.cpp:98:8:void visions::population::{anonymous}::Kinetic::ring(int, int, int, int, int, uint32_t, uint32_t, unsigned int, int)\t128\tstatic",
+          "kinetic_voxel.cpp:98:8:void visions::population::{anonymous}::Kinetic::ring(int, int, int, int, int, uint32_t, uint32_t, unsigned int, int)\t160\tstatic",
+          "kinetic_voxel.cpp:115:8:void visions::population::{anonymous}::Kinetic::dynamic()\t496\tstatic",
+          "kinetic_voxel.cpp:224:8:virtual void visions::population::{anonymous}::Kinetic::setHorizonRow(int16_t, const visions::Parameters&)\t208\tstatic",
+          "kinetic_voxel.cpp:222:8:virtual void visions::population::{anonymous}::Kinetic::update(const visions::FrameContext&)\t192\tstatic",
+          "kinetic_voxel.cpp:219:8:virtual bool visions::population::{anonymous}::Kinetic::init(visions::Arena&, uint32_t, unsigned int)\t256\tstatic",
+          "kinetic_voxel.cpp:239:8:visions::Scene* visions::population::makeKineticCosmos()\t32\tstatic",
+          "kinetic_voxel.cpp:240:8:visions::Scene* visions::population::makeKineticLife()\t32\tstatic",
+          "kinetic_voxel.cpp:241:8:visions::Scene* visions::population::makeKineticMachina()\t32\tstatic"
+        ],
+        "compiler": {
+          "path": "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+          "bytes": 973824,
+          "sha256": "adaee963c4ff7607c44a30edf2e906bef99e9be6e204f1da5d0608aebe098c14"
+        },
+        "source": {
+          "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-32\\src\\population\\kinetic_voxel.cpp",
+          "bytes": 18179,
+          "sha256": "6f62656d50496e0df94e20b8cbf1c618a375c025db8f54419deedb64b402e137"
+        },
+        "files": [
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-32\\review\\target-001\\commands.json",
+            "bytes": 1420,
+            "sha256": "470275de5bb03ca4cff2fac395f21da61f50fe6d25e9080d76509ca800fab2c4"
+          },
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-32\\review\\target-001\\scene.o",
+            "bytes": 86280,
+            "sha256": "ce280063089a54b99b09d685703c69824c4d8e6f6f8bbc80e72fc4fa0f54d68e"
+          },
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-32\\review\\target-001\\scene.su",
+            "bytes": 2726,
+            "sha256": "f4b6ceca0012ba26c6e6a5ab8e1c30f282d3fdd2c1a9d81840888735b28998bd"
+          },
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-32\\review\\target-001\\size_probe.cpp",
+            "bytes": 205,
+            "sha256": "7dc89f64ca8e3fd2f6248e2551349ffc39fde41094d3a545bd7b145f0e694037"
+          },
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-32\\review\\target-001\\size_probe.o",
+            "bytes": 86312,
+            "sha256": "d7423fc0ffe116b3ff01743de62089ef6c5953606fb018141aa12912dbd9b991"
+          },
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-32\\review\\target-001\\size_probe.su",
+            "bytes": 2726,
+            "sha256": "f4b6ceca0012ba26c6e6a5ab8e1c30f282d3fdd2c1a9d81840888735b28998bd"
+          },
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-32\\review\\target-001\\symbols.txt",
+            "bytes": 2915,
+            "sha256": "7e359e0749a05c7b8b005ef4dd063abdd234fb40fb31e9fe795b3a9c254bb801"
+          }
+        ]
+      }
+    },
+    {
+      "pr": 33,
+      "head": "da539f625b7120abe6fd1323ebb758536d8bdb67",
+      "source_files": {
+        "src/population/aether_voxel.cpp": {
+          "bytes": 18831,
+          "sha256": "f674adb0dcc658503059a9da5d5dd58ff39ba0b470b7c2bcf9730dbb3f9dcec0",
+          "tip36_raw_identical": true
+        },
+        "include/visions/population/aether_voxel.h": {
+          "bytes": 296,
+          "sha256": "14693f6381dbd40e3a47dcef9cc8de9f96aa006d5ffb6100c045003c8bca0423",
+          "tip36_raw_identical": true
+        }
+      },
+      "ids": [
+        "aether-storm",
+        "aether-ecology",
+        "aether-cosmos"
+      ],
+      "metadata": [
+        {
+          "id": "aether-storm",
+          "name": "AETHER STORMS",
+          "family": "World-space particle landscapes",
+          "description": "Rain over islands, snowfall over ridges and windborne dust",
+          "models": [
+            "default"
+          ],
+          "arena_budget": 98560,
+          "seed": 1095062611,
+          "param_x": "Travel speed",
+          "param_y": "Eye height",
+          "presets": [
+            "Rainlit Coast",
+            "Blizzard Basin",
+            "Sirocco Dunes"
+          ]
+        },
+        {
+          "id": "aether-ecology",
+          "name": "LUMINOUS ECOLOGIES",
+          "family": "World-space particle landscapes",
+          "description": "Drifting fireflies, spores and rising luminous bubbles",
+          "models": [
+            "default"
+          ],
+          "arena_budget": 98560,
+          "seed": 1095062597,
+          "param_x": "Travel speed",
+          "param_y": "Eye height",
+          "presets": [
+            "Firefly Fen",
+            "Spore Bloom",
+            "Pelagic Drift"
+          ]
+        },
+        {
+          "id": "aether-cosmos",
+          "name": "CELESTIAL TEMPESTS",
+          "family": "World-space particle landscapes",
+          "description": "Meteor streaks, ion vortices and an ashfall descent",
+          "models": [
+            "default"
+          ],
+          "arena_budget": 98560,
+          "seed": 1095062595,
+          "param_x": "Travel speed",
+          "param_y": "Eye height",
+          "presets": [
+            "Meteor Dusk",
+            "Ion Vortex",
+            "Ashfall Descent"
+          ]
+        }
+      ],
+      "factories": [
+        "makeAetherStorm",
+        "makeAetherEcology",
+        "makeAetherCosmos"
+      ],
+      "required_adjacent_enum_indices": [
+        "AetherStormIndex",
+        "AetherEcologyIndex",
+        "AetherCosmosIndex"
+      ],
+      "arena_bytes": 98560,
+      "recommended_palettes": [
+        [
+          2,
+          6,
+          1
+        ],
+        [
+          7,
+          4,
+          2
+        ],
+        [
+          1,
+          5,
+          1
+        ]
+      ],
+      "supports_parallel_update": true,
+      "batch": "Inherits resident Scene::updateBatch sequential fallback; correct but reprojects every supplied step",
+      "target": {
+        "scope": "Exact-head classic LX6 O3 ET_REL/ABI/static frames only; no full firmware/physical result",
+        "pr": 33,
+        "head": "da539f625b7120abe6fd1323ebb758536d8bdb67",
+        "object_bytes": 1380,
+        "size_output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  21005\t      0\t      0\t  21005\t   520d\tC:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\scene.o\n",
+        "static_frames": [
+          "scene.h:91:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const\t32\tstatic",
+          "aether_voxel.cpp:110:7:void visions::population::{anonymous}::Aether::prepare()\t80\tstatic",
+          "aether_voxel.cpp:166:19:virtual const visions::SceneInfo& visions::population::{anonymous}::Aether::info() const\t32\tstatic",
+          "aether_voxel.cpp:167:7:virtual bool visions::population::{anonymous}::Aether::supportsParallelUpdate() const\t32\tstatic",
+          "aether_voxel.cpp:180:11:virtual uint64_t visions::population::{anonymous}::Aether::stateHash() const\t32\tstatic",
+          "aether_voxel.cpp:45:7:visions::population::{anonymous}::Aether::~Aether()\t32\tstatic",
+          "aether_voxel.cpp:45:7:virtual visions::population::{anonymous}::Aether::~Aether()\t32\tstatic",
+          "aether_voxel.cpp:149:7:void visions::population::{anonymous}::Aether::columns(unsigned int, unsigned int, bool)\t368\tstatic",
+          "aether_voxel.cpp:163:149:static void visions::population::{anonymous}::Aether::project(visions::ComputeExecutor*)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)\t32\tstatic",
+          "aether_voxel.cpp:172:7:virtual void visions::population::{anonymous}::Aether::setHorizonRow(int16_t, const visions::Parameters&)\t32\tstatic",
+          "aether_voxel.cpp:173:7:virtual void visions::population::{anonymous}::Aether::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const\t128\tstatic",
+          "aether_voxel.cpp:168:7:virtual bool visions::population::{anonymous}::Aether::init(visions::Arena&, uint32_t, unsigned int)\t208\tstatic",
+          "aether_voxel.cpp:170:7:virtual void visions::population::{anonymous}::Aether::update(const visions::FrameContext&)\t368\tstatic",
+          "aether_voxel.cpp:195:8:visions::Scene* visions::population::makeAetherStorm()\t32\tstatic",
+          "aether_voxel.cpp:196:8:visions::Scene* visions::population::makeAetherEcology()\t32\tstatic",
+          "aether_voxel.cpp:197:8:visions::Scene* visions::population::makeAetherCosmos()\t32\tstatic"
+        ],
+        "compiler": {
+          "path": "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+          "bytes": 973824,
+          "sha256": "adaee963c4ff7607c44a30edf2e906bef99e9be6e204f1da5d0608aebe098c14"
+        },
+        "source": {
+          "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\src\\population\\aether_voxel.cpp",
+          "bytes": 18831,
+          "sha256": "f674adb0dcc658503059a9da5d5dd58ff39ba0b470b7c2bcf9730dbb3f9dcec0"
+        },
+        "files": [
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\commands.json",
+            "bytes": 1419,
+            "sha256": "a7cde18c2cf5c47054042e6df04f704dcba5936dd8a0fcf7c7040967c0c4f114"
+          },
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\scene.o",
+            "bytes": 53124,
+            "sha256": "9e9ef0b9a4ee2cc75ff9529aeca56612e2b12590ef07ac13a7d18379a7ee1086"
+          },
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\scene.su",
+            "bytes": 1896,
+            "sha256": "65c01fa9742d6bfce01eb5b8ea445dd309a7165b027132c7352a896c0fb4601b"
+          },
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\size_probe.cpp",
+            "bytes": 203,
+            "sha256": "c12c92c3fe037af65d72aeda8eab1ec2475192b2d07b97f8e81b21e86e800626"
+          },
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\size_probe.o",
+            "bytes": 53160,
+            "sha256": "aa6e9f8b244b71ecbfe67f8f66e95ab9ad2da7a5226caeba92c84ae0f29b8960"
+          },
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\size_probe.su",
+            "bytes": 1896,
+            "sha256": "65c01fa9742d6bfce01eb5b8ea445dd309a7165b027132c7352a896c0fb4601b"
+          },
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\symbols.txt",
+            "bytes": 2161,
+            "sha256": "a2f588be2ea27efb3de77ea0d09523a66fa6d83ef269f510d2109398648b8798"
+          }
+        ]
+      }
+    },
+    {
+      "pr": 34,
+      "head": "4a9e3046ae5a0edf4e09d3192f1298301ceb6339",
+      "source_files": {
+        "src/population/hydro_voxel.cpp": {
+          "bytes": 15058,
+          "sha256": "b825cd83c5748f4e7ba895258fb856e3c973e342c569ece43c86bf29c24e1618",
+          "tip36_raw_identical": true
+        },
+        "include/visions/population/hydro_voxel.h": {
+          "bytes": 290,
+          "sha256": "a8be30bfb9ae26d4e66e4491ec1675a038581917aa87f4d924d090bee505d99f",
+          "tip36_raw_identical": true
+        }
+      },
+      "ids": [
+        "hydro-mirror",
+        "hydro-shoals",
+        "hydro-rivers"
+      ],
+      "metadata": [
+        {
+          "id": "hydro-mirror",
+          "name": "MIRROR SEAS",
+          "family": "Reflective wave landscapes",
+          "description": "Animated wave geometry and mirrored islands under distinct skies",
+          "models": [
+            "default"
+          ],
+          "arena_budget": 93184,
+          "seed": 1213809741,
+          "param_x": "Travel speed",
+          "param_y": "Eye height",
+          "presets": [
+            "Mirror Fjords",
+            "Sunfire Lagoon",
+            "Moonlit Tides"
+          ]
+        },
+        {
+          "id": "hydro-shoals",
+          "name": "LIVING SHOALS",
+          "family": "Reflective wave landscapes",
+          "description": "Shallow reef and estuary bathymetry, shifting caustic-like light and ripples",
+          "models": [
+            "default"
+          ],
+          "arena_budget": 93184,
+          "seed": 1213809747,
+          "param_x": "Travel speed",
+          "param_y": "Eye height",
+          "presets": [
+            "Glass Reef",
+            "Kelp Estuary",
+            "Bioluminescent Bay"
+          ]
+        },
+        {
+          "id": "hydro-rivers",
+          "name": "RIVER EXPEDITIONS",
+          "family": "Reflective wave landscapes",
+          "description": "Continuous descending river channels, moving rapids and reflective cliffs",
+          "models": [
+            "default"
+          ],
+          "arena_budget": 93184,
+          "seed": 1213809746,
+          "param_x": "Travel speed",
+          "param_y": "Eye height",
+          "presets": [
+            "Torrent Gorge",
+            "Obsidian Rapids",
+            "Celestial Delta"
+          ]
+        }
+      ],
+      "factories": [
+        "makeHydroMirror",
+        "makeHydroShoals",
+        "makeHydroRivers"
+      ],
+      "required_adjacent_enum_indices": [
+        "HydroMirrorIndex",
+        "HydroShoalsIndex",
+        "HydroRiversIndex"
+      ],
+      "arena_bytes": 93184,
+      "recommended_palettes": [
+        [
+          2,
+          1,
+          6
+        ],
+        [
+          2,
+          7,
+          5
+        ],
+        [
+          2,
+          1,
+          4
+        ]
+      ],
+      "supports_parallel_update": true,
+      "batch": "Inherits resident Scene::updateBatch sequential fallback; correct but reprojects every supplied step",
+      "target": {
+        "scope": "Exact-head classic LX6 O3 ET_REL/ABI/static frames only; no full firmware/physical result",
+        "pr": 34,
+        "head": "4a9e3046ae5a0edf4e09d3192f1298301ceb6339",
+        "object_bytes": 1116,
+        "size_output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  15170\t      0\t      0\t  15170\t   3b42\tC:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-34\\review\\target-001\\scene.o\n",
+        "static_frames": [
+          "scene.h:91:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const\t32\tstatic",
+          "hydro_voxel.cpp:140:19:virtual const visions::SceneInfo& visions::population::{anonymous}::Hydro::info() const\t32\tstatic",
+          "hydro_voxel.cpp:141:7:virtual bool visions::population::{anonymous}::Hydro::supportsParallelUpdate() const\t32\tstatic",
+          "hydro_voxel.cpp:152:11:virtual uint64_t visions::population::{anonymous}::Hydro::stateHash() const\t32\tstatic",
+          "hydro_voxel.cpp:43:7:visions::population::{anonymous}::Hydro::~Hydro()\t32\tstatic",
+          "hydro_voxel.cpp:43:7:virtual visions::population::{anonymous}::Hydro::~Hydro()\t32\tstatic",
+          "hydro_voxel.cpp:100:7:void visions::population::{anonymous}::Hydro::columns(unsigned int, unsigned int, bool)\t496\tstatic",
+          "hydro_voxel.cpp:137:253:static void visions::population::{anonymous}::Hydro::project(visions::ComputeExecutor*)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)\t32\tstatic",
+          "hydro_voxel.cpp:147:7:virtual void visions::population::{anonymous}::Hydro::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const\t112\tstatic",
+          "hydro_voxel.cpp:146:7:virtual void visions::population::{anonymous}::Hydro::setHorizonRow(int16_t, const visions::Parameters&)\t48\tstatic",
+          "hydro_voxel.cpp:142:7:virtual bool visions::population::{anonymous}::Hydro::init(visions::Arena&, uint32_t, unsigned int)\t400\tstatic",
+          "hydro_voxel.cpp:144:7:virtual void visions::population::{anonymous}::Hydro::update(const visions::FrameContext&)\t272\tstatic",
+          "hydro_voxel.cpp:160:8:visions::Scene* visions::population::makeHydroMirror()\t32\tstatic",
+          "hydro_voxel.cpp:161:8:visions::Scene* visions::population::makeHydroShoals()\t32\tstatic",
+          "hydro_voxel.cpp:162:8:visions::Scene* visions::population::makeHydroRivers()\t32\tstatic"
+        ],
+        "compiler": {
+          "path": "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+          "bytes": 973824,
+          "sha256": "adaee963c4ff7607c44a30edf2e906bef99e9be6e204f1da5d0608aebe098c14"
+        },
+        "source": {
+          "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-34\\src\\population\\hydro_voxel.cpp",
+          "bytes": 15058,
+          "sha256": "b825cd83c5748f4e7ba895258fb856e3c973e342c569ece43c86bf29c24e1618"
+        },
+        "files": [
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-34\\review\\target-001\\commands.json",
+            "bytes": 1418,
+            "sha256": "48f8a98d311eeb519434a2926bbb6217abf211479c813b13a5fb0d3fa3609757"
+          },
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-34\\review\\target-001\\scene.o",
+            "bytes": 32476,
+            "sha256": "ed892134a62e28901cd70091809f9212abe6e8ade571bc8a37328835a19fc989"
+          },
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-34\\review\\target-001\\scene.su",
+            "bytes": 1775,
+            "sha256": "e98a7d55a66da36743d0f7616d4acb57ef80ffadb5bfe9df8ab7b22a1ba43c61"
+          },
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-34\\review\\target-001\\size_probe.cpp",
+            "bytes": 201,
+            "sha256": "ff5ce2848f46793c8494e10f1808f80bca78886f10ea43b33e4e2f9078ece52e"
+          },
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-34\\review\\target-001\\size_probe.o",
+            "bytes": 32512,
+            "sha256": "684fce939036dca96006edbe8c255463b17e091acfe62bb2ef3aa05a9dd19834"
+          },
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-34\\review\\target-001\\size_probe.su",
+            "bytes": 1775,
+            "sha256": "e98a7d55a66da36743d0f7616d4acb57ef80ffadb5bfe9df8ab7b22a1ba43c61"
+          },
+          {
+            "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-34\\review\\target-001\\symbols.txt",
+            "bytes": 2059,
+            "sha256": "c567c3d9dee6db1aee2264a06f1b914c1e962439f04156c424fef0947dd30425"
+          }
+        ]
+      }
+    }
+  ],
+  "shared_inline_dependency": {
+    "path": "include/visions/population/volume_voxel.h",
+    "bytes": 1072,
+    "sha256": "783bddc39a9efb6d9fc1789855327501e7a8fcb44ff73741b636c584c0aa87c9",
+    "required_by": [
+      32,
+      33
+    ],
+    "role": "volumeBand/volumeFirstBit/volumeRunEnd inline bit helpers; no volume.cpp runtime dependency"
+  },
+  "required_fixes": [],
+  "integration_requirements": [
+    "Keep each three-family enum/metadata group adjacent",
+    "Retain current resident App/Scene/Pipeline/OTA/touch/clock/memory allocation",
+    "Append gated metadata/factory registry entries; preserve exact IDs/seeds/palettes",
+    "Do not import donor144KiB App arena or tools/environment wholesale",
+    "Rebuild against current Scene API; old object ABI is not reusable",
+    "Benchmark real current image; host/object tests are not physical FPS"
+  ]
+}

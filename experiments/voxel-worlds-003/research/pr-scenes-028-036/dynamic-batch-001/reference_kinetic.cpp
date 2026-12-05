@@ -1,0 +1,7 @@
+#define makeKineticCosmos makeKineticCosmosReference
+#define makeKineticLife makeKineticLifeReference
+#define makeKineticMachina makeKineticMachinaReference
+#define inspectKinetic inspectKineticReference
+#define kineticCoverageOracle kineticCoverageOracleReference
+#include "reference/kinetic_voxel.original.cpp"
+

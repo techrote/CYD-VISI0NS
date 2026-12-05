@@ -1,0 +1,30 @@
+[
+  {
+    "argv": [
+      "python",
+      "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\materialize_snapshots.py",
+      "--repo",
+      "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001",
+      "--out",
+      "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\materialize-tool-test-001"
+    ],
+    "exit_code": 0,
+    "seconds": 10.292716026306152,
+    "log": "reproduction-tool-0-001.log",
+    "sha256": "73f6fdf684a52f4f40540d29f4c0c5767b874b1e9a1525afa99d896c989d4734"
+  },
+  {
+    "argv": [
+      "python",
+      "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\replay.py",
+      "--repo",
+      "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001",
+      "--out",
+      "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\batch-replay-tool-test-001"
+    ],
+    "exit_code": 0,
+    "seconds": 0.8492066860198975,
+    "log": "reproduction-tool-1-001.log",
+    "sha256": "10a1d2e4167b50bd26ec5c8a3d2ddab996950ddca51ca33ea2064426f3e30bf6"
+  }
+]

@@ -14,6 +14,11 @@
 #endif
 using namespace visions;
 namespace {
+#if defined(VISIONS_PR_SCENES_028_036)
+constexpr size_t kAdditionalPrScenes=24;
+#else
+constexpr size_t kAdditionalPrScenes=0;
+#endif
 constexpr size_t kArena = 101376u;
 const char* ids[] = {"stormglass-v2l", "stormglass-v2m", "stormglass-v2n",
   "stormglass-v2n-interleaved", "stormglass-v2n-grouped4",
@@ -134,9 +139,9 @@ void exactKernels(display::NativeRows& worker) {
 int main() {
 #if defined(VISIONS_STORMGLASS_LMN_EXPERIMENT)
 #if defined(VISIONS_AMBER003_EXPERIMENT)
-  require(sceneCount() == 42u, "LMN baseline plus three gated Amber aliases");
+  require(sceneCount() == 42u+kAdditionalPrScenes, "LMN/Amber roster plus explicitly gated PR scenes");
 #else
-  require(sceneCount() == 39u, "experimental roster is baseline32 plus seven IDs");
+  require(sceneCount() == 39u+kAdditionalPrScenes, "LMN roster plus explicitly gated PR scenes");
 #endif
   registryLifecycle();
   display::NativeRows worker;
@@ -144,7 +149,7 @@ int main() {
   exactKernels(worker);
   std::printf("PASS experimental registry/lifecycle, exact 101376-byte arena, paused horizon, partial-span guards, per-update kernel/schedule parity and %zu full RGB565/state comparisons\n", comparisons);
 #else
-  require(sceneCount() == 32u, "normal roster unchanged");
+  require(sceneCount() == 32u+kAdditionalPrScenes, "baseline roster plus explicitly gated PR scenes");
   for (const char* id : ids) require(findScene(id) < 0, "experimental ID hidden by default");
   std::puts("PASS default roster unchanged; seven experimental kernel IDs excluded");
 #endif

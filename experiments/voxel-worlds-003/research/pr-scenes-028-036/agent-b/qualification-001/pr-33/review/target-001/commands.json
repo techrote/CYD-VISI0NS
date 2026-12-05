@@ -1,0 +1,50 @@
+[
+  {
+    "command": [
+      "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+      "-std=gnu++17",
+      "-O3",
+      "-fno-rtti",
+      "-fno-exceptions",
+      "-fstack-usage",
+      "-DARDUINO=10819",
+      "-DARDUINO_ARCH_ESP32=1",
+      "-DVISIONS_ESP32=1",
+      "-I",
+      "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\include",
+      "-Wall",
+      "-Wextra",
+      "-c",
+      "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\src\\population\\aether_voxel.cpp",
+      "-o",
+      "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\scene.o"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+      "-std=gnu++17",
+      "-O3",
+      "-fno-rtti",
+      "-fno-exceptions",
+      "-fstack-usage",
+      "-DARDUINO=10819",
+      "-DARDUINO_ARCH_ESP32=1",
+      "-DVISIONS_ESP32=1",
+      "-I",
+      "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\include",
+      "-Wall",
+      "-Wextra",
+      "-c",
+      "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\size_probe.cpp",
+      "-o",
+      "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\size_probe.o"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

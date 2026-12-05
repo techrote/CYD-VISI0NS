@@ -1,0 +1,106 @@
+MSBuild version 17.14.60+43b635718 for .NET Framework
+
+  Checking File Globs
+  1>Checking Build System
+  Building Custom Rule C:/cyd-diviner/CYD-VISI0NS-pr-review-a/batch-candidate-001/CMakeLists.txt
+  Building Custom Rule C:/cyd-diviner/CYD-VISI0NS-pr-review-a/batch-candidate-001/CMakeLists.txt
+  app.cpp
+  command.cpp
+  overlay.cpp
+  palette.cpp
+  presentation.cpp
+  byte_order.cpp
+  damage.cpp
+C:\cyd-diviner\CYD-VISI0NS-pr-review-a\batch-candidate-001\src\display\damage.cpp(8,6): warning C4127: conditional expression is constant [C:\cyd-diviner\CYD-VISI0NS-pr-review-a\build-batch-001\visions_core.vcxproj]
+      C:\cyd-diviner\CYD-VISI0NS-pr-review-a\batch-candidate-001\src\display\damage.cpp(8,6):
+      consider using 'if constexpr' statement instead
+  
+  native_rows.cpp
+  pipeline.cpp
+  interference.cpp
+  plasma.cpp
+  registry.cpp
+  spectral.cpp
+  warp.cpp
+  benchmark.cpp
+  math.cpp
+  sine_table.cpp
+  ashfire.cpp
+  atlas_voxel.cpp
+C:\cyd-diviner\CYD-VISI0NS-pr-review-a\batch-candidate-001\src\population\atlas_voxel.cpp(308,18): warning C4127: conditional expression is constant [C:\cyd-diviner\CYD-VISI0NS-pr-review-a\build-batch-001\visions_core.vcxproj]
+      C:\cyd-diviner\CYD-VISI0NS-pr-review-a\batch-candidate-001\src\population\atlas_voxel.cpp(308,18):
+      consider using 'if constexpr' statement instead
+      C:\cyd-diviner\CYD-VISI0NS-pr-review-a\batch-candidate-001\src\population\atlas_voxel.cpp(308,18):
+      the template instantiation context (the oldest one first) is
+          C:\cyd-diviner\CYD-VISI0NS-pr-review-a\batch-candidate-001\src\population\atlas_voxel.cpp(329,14):
+          see reference to function template instantiation 'void visions::population::`anonymous-namespace'::Atlas::renderThemedSpan<0>(int,int,int,uint16_t *,const visions::RenderContext &) const' being compiled
+  
+C:\cyd-diviner\CYD-VISI0NS-pr-review-a\batch-candidate-001\src\population\atlas_voxel.cpp(313,22): warning C4127: conditional expression is constant [C:\cyd-diviner\CYD-VISI0NS-pr-review-a\build-batch-001\visions_core.vcxproj]
+      C:\cyd-diviner\CYD-VISI0NS-pr-review-a\batch-candidate-001\src\population\atlas_voxel.cpp(313,22):
+      consider using 'if constexpr' statement instead
+  
+C:\cyd-diviner\CYD-VISI0NS-pr-review-a\batch-candidate-001\src\population\atlas_voxel.cpp(320,45): warning C4127: conditional expression is constant [C:\cyd-diviner\CYD-VISI0NS-pr-review-a\build-batch-001\visions_core.vcxproj]
+      C:\cyd-diviner\CYD-VISI0NS-pr-review-a\batch-candidate-001\src\population\atlas_voxel.cpp(320,45):
+      consider using 'if constexpr' statement instead
+  
+C:\cyd-diviner\CYD-VISI0NS-pr-review-a\batch-candidate-001\src\population\atlas_voxel.cpp(301,67): warning C4127: conditional expression is constant [C:\cyd-diviner\CYD-VISI0NS-pr-review-a\build-batch-001\visions_core.vcxproj]
+      C:\cyd-diviner\CYD-VISI0NS-pr-review-a\batch-candidate-001\src\population\atlas_voxel.cpp(301,67):
+      consider using 'if constexpr' statement instead
+      C:\cyd-diviner\CYD-VISI0NS-pr-review-a\batch-candidate-001\src\population\atlas_voxel.cpp(301,67):
+      the template instantiation context (the oldest one first) is
+          C:\cyd-diviner\CYD-VISI0NS-pr-review-a\batch-candidate-001\src\population\atlas_voxel.cpp(330,14):
+          see reference to function template instantiation 'void visions::population::`anonymous-namespace'::Atlas::renderThemedSpan<1>(int,int,int,uint16_t *,const visions::RenderContext &) const' being compiled
+  
+  attractor.cpp
+  Generating Code...
+  Compiling...
+  canopy_voxel.cpp
+  citadel_voxel.cpp
+  excitable.cpp
+  feedback.cpp
+  flowfield.cpp
+  fluid.cpp
+  fluid_kernels.cpp
+  gate.cpp
+  glyphfall.cpp
+  kaleido.cpp
+  morphogen.cpp
+  morphogen_raster.cpp
+  ocean.cpp
+  organism.cpp
+  population.cpp
+  reticulum.cpp
+  rift_voxel.cpp
+  saltglass_dunes_voxel.cpp
+  sine.cpp
+  solar_flux_voxel.cpp
+  Generating Code...
+  Compiling...
+  stormglass_v2a.cpp
+  stormglass_v2b.cpp
+  stormglass_voxel.cpp
+  strata_voxel.cpp
+C:\cyd-diviner\CYD-VISI0NS-pr-review-a\batch-candidate-001\src\population\strata_voxel.cpp(179,20): warning C4127: conditional expression is constant [C:\cyd-diviner\CYD-VISI0NS-pr-review-a\build-batch-001\visions_core.vcxproj]
+      C:\cyd-diviner\CYD-VISI0NS-pr-review-a\batch-candidate-001\src\population\strata_voxel.cpp(179,20):
+      consider using 'if constexpr' statement instead
+      C:\cyd-diviner\CYD-VISI0NS-pr-review-a\batch-candidate-001\src\population\strata_voxel.cpp(179,20):
+      the template instantiation context (the oldest one first) is
+          C:\cyd-diviner\CYD-VISI0NS-pr-review-a\batch-candidate-001\src\population\strata_voxel.cpp(197,50):
+          see reference to function template instantiation 'void visions::population::`anonymous-namespace'::Strata::columns<false>(unsigned int,unsigned int,bool)' being compiled
+  
+  tidelock.cpp
+  verdant_sink_voxel.cpp
+  volume_voxel.cpp
+  voxel.cpp
+  worlds.cpp
+  Generating Code...
+  fractal.cpp
+  fractal.cpp
+  visions_core.vcxproj -> C:\cyd-diviner\CYD-VISI0NS-pr-review-a\build-batch-001\Release\visions_core.lib
+  Building Custom Rule C:/cyd-diviner/CYD-VISI0NS-pr-review-a/batch-candidate-001/CMakeLists.txt
+  test_batch.cpp
+  atlas_reference.cpp
+  strata_reference.cpp
+  volume_reference.cpp
+  Generating Code...
+  review_batch.vcxproj -> C:\cyd-diviner\CYD-VISI0NS-pr-review-a\build-batch-001\Release\review_batch.exe

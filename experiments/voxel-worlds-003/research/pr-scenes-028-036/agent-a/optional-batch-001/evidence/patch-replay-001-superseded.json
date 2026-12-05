@@ -1,0 +1,21 @@
+{
+  "status": "FAILED_BYTE_PARITY_LINE_ENDINGS_ONLY",
+  "reason": "Ambient Windows core.autocrlf converted LF to CRLF during git apply in unversioned replay directory. Candidate source/compiler inputs unchanged. Correct replay explicitly sets core.autocrlf=false/core.eol=lf.",
+  "files": [
+    {
+      "path": "src/population/atlas_voxel.cpp",
+      "transformed_sha256": "429a6a60ec848b8d205ca41139d1780cb609f4d747c849344301f02e06d1148a",
+      "candidate_sha256": "a62bb92ef965d9a9e75fa35f597af374b53aab564a777c89150142df317357ea"
+    },
+    {
+      "path": "src/population/strata_voxel.cpp",
+      "transformed_sha256": "07c53a9db62637e1f4ca6684a2122f788e53ff959e59883602552232e096399d",
+      "candidate_sha256": "32a827269c7559f312129fd9b2a5f807438d1c7b703750a90992b60e018617fd"
+    },
+    {
+      "path": "src/population/volume_voxel.cpp",
+      "transformed_sha256": "441751cfd645259a7e6869d46cbfcaa5030f255fd5f8e1e64446213d836c30ff",
+      "candidate_sha256": "ece92ca477ea25e55456c8d07621a2b67f8a09086bafb3e0abc9d4edba2f1fd3"
+    }
+  ]
+}

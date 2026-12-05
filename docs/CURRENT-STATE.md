@@ -5,7 +5,43 @@ handovers and evidence directories describe their own source/image
 checkpoints. A repository merge or a new host build does not change the
 firmware on a physical board.
 
-## Current allocation-probe image — installed, repeated admission PASS
+## Current PR28/30–36 image — installed, fixed72 PASS
+
+Mission COM28/MAC `b8:bb:11:82:b2:24` runs clean source
+`7d9446cfb691287efe4ccadb7727d6bf0a9dd15c`, firmware-input tree
+`718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410`.
+The972032 B app SHA256 is
+`0e0c5e7d3d7263d8d329994496f3971fbfe13d6c3ccb7a8b5b1c5d111390fde4`;
+linked program/static RAM971673/42876 B; slot headroom600832 B.
+The [retained resident install](../experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/install-candidate-001/receipt.json)
+passes first-frame confirmation and selected/running `0x190000` VALID.
+
+The gated lane adds24 families/72 presets while preserving old indices,
+native320×240, CPU240/LCD40 MHz, no PSRAM, appO3/dependenciesO2,
+primary arena101376 B and two16-row DMA strips20480 B. Renderer arithmetic is
+unchanged. Three [exact-head reviews](../experiments/voxel-worlds-003/research/pr-scenes-028-036/README.md)
+found no required scene correction. Integrated64 distinct native checks pass
+after a test-only correction to legacy roster assertions; negative logs remain.
+
+The closed [fixed72 analysis](../experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-analysis001/analysis.json)
+passes72 cohorts/6912 measured frames and all72 final native software image/state
+pairs (N1,30warmup+96samples,compute1/parallel1/prepare1/window16,batch0,HUDoff).
+Preset averages range10.812–21.740 FPS; overall worst interval93.121 ms.
+Sampled heap/largest block minima126176/86004 B; owner/worker remaining-stack
+minima4028/3084 B. Independent full raw/native/type replay passes.
+
+Ordinary cap30/batch0 playback across all72 presets is running under root
+frozen-launcher session49514 in `trace-072-001`. Do not open another COM28
+connection until wrapper and child close. Actual-final-step native references
+and strict analysis follow closure. Tool snapshot/guard: `trace-072-001-tools`.
+Fixed capture's original host scripts were recovered byte-exact after a live
+host-only revision; the [peer review/addendum](../experiments/voxel-worlds-003/research/pr-scenes-028-036/rig-peer-review-001/REVIEW.md)
+distinguishes loaded-source inference from finally-recorded path hashes.
+Raw data and old receipts remain intact. This is software timing/final-state
+evidence; LCD GRAM, optical cadence and owner visual acceptance are separate.
+Optional exact batching and finite async display remain unflashed experiments.
+
+## Previous allocation-probe image — repeated admission PASS
 
 Clean source `3c8744f8eab50fea86a4654105c34ef2fd539aea`, full tree `5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52`, app SHA256 `7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e`, BIN 847,040 B/program 846,677 B/static 42,956 B. [Resident install](../experiments/voxel-worlds-003/evidence/async-admission-integration-001/install-candidate-001/receipt.json) captured first-frame PASS and selected/running `0x10000` VALID. Full quartet preflight matches mission MAC/source/tree and normal readiness.
 

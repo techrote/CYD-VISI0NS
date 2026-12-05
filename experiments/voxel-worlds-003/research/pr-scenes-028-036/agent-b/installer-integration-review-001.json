@@ -1,0 +1,45 @@
+{
+  "scope": "Read-only code + synthetic offline identity/CLI checks; no install/serial object",
+  "source_commit": "7d9446c",
+  "source_tree": "718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410",
+  "source_imports": [
+    "include/visions/population/atlas_voxel.h",
+    "src/population/atlas_voxel.cpp",
+    "tests/population/test_atlas_voxel.cpp",
+    "include/visions/population/strata_voxel.h",
+    "src/population/strata_voxel.cpp",
+    "tests/population/test_strata_voxel.cpp",
+    "include/visions/population/volume_voxel.h",
+    "src/population/volume_voxel.cpp",
+    "tests/population/test_volume_voxel.cpp",
+    "include/visions/population/kinetic_voxel.h",
+    "src/population/kinetic_voxel.cpp",
+    "tests/population/test_kinetic_voxel.cpp",
+    "include/visions/population/aether_voxel.h",
+    "src/population/aether_voxel.cpp",
+    "tests/population/test_aether_voxel.cpp",
+    "include/visions/population/hydro_voxel.h",
+    "src/population/hydro_voxel.cpp",
+    "tests/population/test_hydro_voxel.cpp",
+    "include/visions/population/nimbus_voxel.h",
+    "src/population/nimbus_voxel.cpp",
+    "tests/population/test_nimbus_voxel.cpp",
+    "include/visions/population/radiance_voxel.h",
+    "src/population/radiance_voxel.cpp",
+    "tests/population/test_radiance_voxel.cpp"
+  ],
+  "unchanged_in_scene_commit": [
+    "include/visions/scene.h",
+    "include/visions/app.h",
+    "src/app/app.cpp",
+    "src/display/pipeline.cpp",
+    "src/platform/esp32/main.cpp"
+  ],
+  "identity_mutations_rejected": 16,
+  "missing_execution_flag_cases": 3,
+  "installer": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\install.py",
+    "sha256": "b562bfaacdc587fd1c5b6b8f9f301571a2c4dcb6d0d3ca5acb69bac881a8e6e5"
+  },
+  "verdict": "PASS no blocker; current-source check remains in q.package_info/uploader.checked_package; baseline remains receipt+live full marker/VALID bound"
+}

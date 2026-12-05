@@ -1,0 +1,77 @@
+{
+  "scope": "Exact-head classic LX6 O3 ET_REL/ABI/static frames only; no full firmware/physical result",
+  "pr": 32,
+  "head": "60cf14aea9d004315f367162cea8a3aaa0145b9f",
+  "object_bytes": 1048,
+  "size_output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  35319\t      0\t      0\t  35319\t   89f7\tC:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-32\\review\\target-001\\scene.o\n",
+  "static_frames": [
+    "scene.h:91:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const\t32\tstatic",
+    "kinetic_voxel.cpp:83:8:void visions::population::{anonymous}::Kinetic::stamp(int, int, int, int, unsigned int)\t32\tstatic",
+    "kinetic_voxel.cpp:217:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Kinetic::info() const\t32\tstatic",
+    "kinetic_voxel.cpp:218:8:virtual bool visions::population::{anonymous}::Kinetic::supportsParallelUpdate() const\t32\tstatic",
+    "kinetic_voxel.cpp:231:12:virtual uint64_t visions::population::{anonymous}::Kinetic::stateHash() const\t32\tstatic",
+    "kinetic_voxel.cpp:57:7:visions::population::{anonymous}::Kinetic::~Kinetic()\t32\tstatic",
+    "kinetic_voxel.cpp:57:7:virtual visions::population::{anonymous}::Kinetic::~Kinetic()\t32\tstatic",
+    "kinetic_voxel.cpp:213:189:static void visions::population::{anonymous}::Kinetic::project(visions::ComputeExecutor*)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)\t192\tstatic",
+    "kinetic_voxel.cpp:225:8:virtual void visions::population::{anonymous}::Kinetic::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const\t128\tstatic",
+    "kinetic_voxel.cpp:105:8:void visions::population::{anonymous}::Kinetic::orb(int, int, int, int, int, unsigned int)\t80\tstatic",
+    "kinetic_voxel.cpp:93:8:void visions::population::{anonymous}::Kinetic::line(visions::population::{anonymous}::Vec, visions::population::{anonymous}::Vec, unsigned int, int)\t112\tstatic",
+    "kinetic_voxel.cpp:93:8:void visions::population::{anonymous}::Kinetic::line(visions::population::{anonymous}::Vec, visions::population::{anonymous}::Vec, unsigned int, int)\t112\tstatic",
+    "kinetic_voxel.cpp:98:8:void visions::population::{anonymous}::Kinetic::ring(int, int, int, int, int, uint32_t, uint32_t, unsigned int, int)\t128\tstatic",
+    "kinetic_voxel.cpp:98:8:void visions::population::{anonymous}::Kinetic::ring(int, int, int, int, int, uint32_t, uint32_t, unsigned int, int)\t160\tstatic",
+    "kinetic_voxel.cpp:115:8:void visions::population::{anonymous}::Kinetic::dynamic()\t496\tstatic",
+    "kinetic_voxel.cpp:224:8:virtual void visions::population::{anonymous}::Kinetic::setHorizonRow(int16_t, const visions::Parameters&)\t208\tstatic",
+    "kinetic_voxel.cpp:222:8:virtual void visions::population::{anonymous}::Kinetic::update(const visions::FrameContext&)\t192\tstatic",
+    "kinetic_voxel.cpp:219:8:virtual bool visions::population::{anonymous}::Kinetic::init(visions::Arena&, uint32_t, unsigned int)\t256\tstatic",
+    "kinetic_voxel.cpp:239:8:visions::Scene* visions::population::makeKineticCosmos()\t32\tstatic",
+    "kinetic_voxel.cpp:240:8:visions::Scene* visions::population::makeKineticLife()\t32\tstatic",
+    "kinetic_voxel.cpp:241:8:visions::Scene* visions::population::makeKineticMachina()\t32\tstatic"
+  ],
+  "compiler": {
+    "path": "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+    "bytes": 973824,
+    "sha256": "adaee963c4ff7607c44a30edf2e906bef99e9be6e204f1da5d0608aebe098c14"
+  },
+  "source": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-32\\src\\population\\kinetic_voxel.cpp",
+    "bytes": 18179,
+    "sha256": "6f62656d50496e0df94e20b8cbf1c618a375c025db8f54419deedb64b402e137"
+  },
+  "files": [
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-32\\review\\target-001\\commands.json",
+      "bytes": 1420,
+      "sha256": "470275de5bb03ca4cff2fac395f21da61f50fe6d25e9080d76509ca800fab2c4"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-32\\review\\target-001\\scene.o",
+      "bytes": 86280,
+      "sha256": "ce280063089a54b99b09d685703c69824c4d8e6f6f8bbc80e72fc4fa0f54d68e"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-32\\review\\target-001\\scene.su",
+      "bytes": 2726,
+      "sha256": "f4b6ceca0012ba26c6e6a5ab8e1c30f282d3fdd2c1a9d81840888735b28998bd"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-32\\review\\target-001\\size_probe.cpp",
+      "bytes": 205,
+      "sha256": "7dc89f64ca8e3fd2f6248e2551349ffc39fde41094d3a545bd7b145f0e694037"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-32\\review\\target-001\\size_probe.o",
+      "bytes": 86312,
+      "sha256": "d7423fc0ffe116b3ff01743de62089ef6c5953606fb018141aa12912dbd9b991"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-32\\review\\target-001\\size_probe.su",
+      "bytes": 2726,
+      "sha256": "f4b6ceca0012ba26c6e6a5ab8e1c30f282d3fdd2c1a9d81840888735b28998bd"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-32\\review\\target-001\\symbols.txt",
+      "bytes": 2915,
+      "sha256": "7e359e0749a05c7b8b005ef4dd063abdd234fb40fb31e9fe795b3a9c254bb801"
+    }
+  ]
+}

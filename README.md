@@ -10,13 +10,38 @@ graphics are the focus; no PSRAM, radio, audio or auxiliary processor is require
 
 ## Current mission CYD
 
-The mission CYD (COM28, MAC b8:bb:11:82:b2:24) now runs clean source `3c8744f8eab50fea86a4654105c34ef2fd539aea`, full tree `5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52`, app SHA256 `7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e`. The 847,040 B app is selected/running VALID at `0x10000`, with retained first-frame self-test PASS. It keeps application O3/dependencies O2, CPU 240/LCD 40 MHz, native 320×240 and no PSRAM. The gated lane retains 42 scene selections and adds an opt-in allocation probe; linked static RAM is 42,956 B.
+The mission CYD (COM28, MAC b8:bb:11:82:b2:24) runs the reviewed PR28/30–36 scene image: clean source `7d9446cfb691287efe4ccadb7727d6bf0a9dd15c`, firmware-input tree `718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410`, app SHA256 `0e0c5e7d3d7263d8d329994496f3971fbfe13d6c3ccb7a8b5b1c5d111390fde4`. The 972,032 B app is selected/running VALID at `0x190000`, with retained first-frame self-test PASS. It keeps application O3 / dependencies O2, CPU 240 / LCD 40 MHz, native 320×240, no PSRAM and no HUD. Static RAM is 42,876 B; each OTA slot retains 600,832 B headroom.
+
+The [eight-PR review](experiments/voxel-worlds-003/research/pr-scenes-028-036/README.md) adds 24 families / 72 presets behind a dedicated build gate, preserving old indices and original renderer arithmetic. All 72 fixed-step cohorts pass: **6,912 measured frames and 72 exact final native software image/state pairs**. Individual preset averages span 10.812–21.740 FPS; the worst observed interval is 93.121 ms. Sampled free heap / largest block minima are 126,176 / 86,004 B. The [physical packet](experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/README.md) retains the exact package, install, raw UART, native references and independent replay. Ordinary accumulator playback across all 72 presets is in progress; it remains separate from these fixed-N1 rates.
+
+| Pack | Fixed-N1 pooled average FPS |
+| --- | ---: |
+| PR28 Atlas | 20.83 |
+| PR30 Strata | 20.81 |
+| PR31 Volume | 14.42 |
+| PR32 Kinetic | 16.37 |
+| PR33 Aether | 20.71 |
+| PR34 Hydrosphere | 15.28 |
+| PR35 Nimbus | 14.94 |
+| PR36 Radiance | 11.26 |
+
+Each row pools 864 measured frames across nine presets at the same clocks,
+window 16 / compute 1 / parallel 1 / prepare 1, batch 0, parameters (.5,.5), horizon auto.
+These are firmware timing observations. The native atlas below preserves each
+320×240 reference cell, matched to the CYD's post-window software hash; it is
+not a panel photograph or LCD GRAM readback.
+
+![All72 native PR scene references](experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/atlas-fixed-n126/all-72-native.png)
+
+### Previous allocation study — source3c
+
+The preceding admission-only image was clean source `3c8744f8eab50fea86a4654105c34ef2fd539aea`, full tree `5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52`, app SHA256 `7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e`. Its 847,040 B app was selected/running VALID at `0x10000`, with retained first-frame self-test PASS. It retained 42 selections and an opt-in allocation probe, with linked static RAM 42,956 B.
 
 The [physical admission campaign](experiments/voxel-worlds-003/evidence/async-admission-results001/report-003/REPORT.md) passes **14/14 cycles in gated 1→3→10 stages**:14 jobs,42 contexts and 126 resource-phase records. A separate native back image and producer fit: active free heap/largest block 39,648/14,324 B; every restored/settled observation returns to 126,996/86,004 B. The observed back+engine allocation change is 87,672 B including allocator costs. A first-entry200 B gap remains unexplained and separately recorded. Producer/owner remaining-stack minima are 7,416/3,836 B; no sync/input/telemetry loss occurs.
 
 ![Physical allocation and cleanup phase observations](experiments/voxel-worlds-003/evidence/async-admission-results001/report-003/phase-memory.png)
 
-The probe does not display its prepared cache or measure FPS. It restores the saved scene at frame 0. The normal worker audition is now animated with palette 1, compute/raster workers, batch1/prepare1, window 16, cap 30 and HUDoff. Actual displayed overlap is the next separate experiment. Exact image/install/raw/report/evaluator provenance is retained; see [current state](docs/CURRENT-STATE.md).
+The probe does not display its prepared cache or measure FPS. It restores the saved scene at frame0. At closure of that study the worker audition was resumed with palette1, compute/raster workers, batch1/prepare1, window16, cap30 and HUDoff. Actual displayed overlap remains a separate experiment. The PR scene image above is the current installation; see [current state](docs/CURRENT-STATE.md).
 
 ### Latest full renderer timing — D37 image
 

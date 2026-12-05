@@ -2,7 +2,46 @@
 
 Owner-requested review, fixes, application-only resident update and physical
 benchmarks of PRs 28, 30, 31, 32, 33, 34, 35 and 36. The stack adds 24 families
-and 72 presets. This packet is in preparation; no physical result is claimed.
+and 72 presets. The clean image is installed with first-frame/VALID proof.
+The fixed-N1 phase is complete; ordinary accumulator playback is in progress.
+
+## Completed fixed-work phase
+
+[Raw capture](fixed-072-001/results.json) and
+[strict analysis](fixed-analysis001/analysis.json) pass **72 cohorts / 6,912
+measured frames / 72 exact final native software image and state pairs**.
+Every case uses 30 warmup frames, 96 measured frames and ends at App step 126.
+Individual preset averages span 10.812–21.740 FPS; worst interval 93.121 ms.
+The [fixed report](report-baseline001/fixed-report-002/FIXED-RESULTS.md) separates
+the eight packs, full tails and nested phase budgets. The
+[native atlas](report-baseline001/atlas-fixed-n126/all-72-native.png) includes
+all 72 references at their original 320×240 cell dimensions.
+
+The [independent peer replay](../../research/pr-scenes-028-036/rig-peer-review-001/REVIEW.md)
+validates raw command order, typed samples, full-frame transfers,
+status quartets and all native endpoints. It preserves an additive host
+source-attribution note: original scripts loaded before a host-only edit
+were recovered byte-exact; finally-recorded hashes describe later path bytes.
+Original results, raw UART and old receipt fields remain intact.
+
+The [retained install](install-candidate-001/receipt.json) binds clean source
+`7d9446cfb691287efe4ccadb7727d6bf0a9dd15c`, input tree
+`718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410`,
+app 972,032 B SHA256
+`0e0c5e7d3d7263d8d329994496f3971fbfe13d6c3ccb7a8b5b1c5d111390fde4`,
+selected/running `0x190000` VALID. [Ready-image audit](ready-image-audit-001.json)
+binds all 209 firmware inputs, compiler and retained ELF/map archive.
+[Native qualification](native-qualification-001.json) records 64 distinct
+checks passing after a test-only legacy roster assertion correction.
+
+Ordinary cap-30 / batch-0 playback runs as `trace-072-001` through root's
+`run_frozen_capture.py`. Its source snapshot and bounded child cleanup
+prevent the earlier host revision ambiguity. Actual-step native oracles
+and combined conclusions follow closure. These are software timing/state
+measurements; panel readback, optical cadence and owner visual acceptance
+are separate evidence categories.
+
+## Source and operating controls
 
 The baseline adopts original renderer arithmetic from cumulative tip
 `594f8a2c6170f828c1e77f1887ea476d6157981c`. Exact heads, import hashes and
@@ -16,7 +55,7 @@ dependencies O2, CPU 240 MHz, LCD 40 MHz, native 320×240, 16-row strips,
 resident dual-slot updater. No async display/admission probe is enabled.
 Only the nested `ota-app-only` package is eligible for installation.
 
-Plan: clean source/native/target/package qualification; retained-session
-COM28 identity and first-frame/VALID install proof; fixed-work timing across
-every preset; ordinary playback/tails, resource checks and repeated transitions.
+Source/native/target/package, retained COM28 identity/first-frame/VALID install
+and fixed-work phases pass. Ordinary playback/tails, resource checks and
+repeated transitions continue.
 Any subsequent batch optimisation is a separately identified source/image.

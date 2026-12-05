@@ -1,0 +1,26 @@
+         U operator delete(void*, unsigned int)
+00000f2c t visions::population::(anonymous namespace)::Atlas::setHorizonRow(short, visions::Parameters const&)
+000015e0 t visions::population::(anonymous namespace)::Atlas::init(visions::Arena&, unsigned int, unsigned int)
+00000494 t visions::population::(anonymous namespace)::Atlas::update(visions::FrameContext const&)
+00000374 t visions::population::(anonymous namespace)::Atlas::~Atlas()
+0000036c t visions::population::(anonymous namespace)::Atlas::~Atlas()
+0000036c t visions::population::(anonymous namespace)::Atlas::~Atlas()
+00000384 t _ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$23
+00000074 r visions::population::(anonymous namespace)::kReciprocal
+000001c8 r visions::population::(anonymous namespace)::themes
+00005104 T visions::population::makeAtlasBiomes()
+00005154 T visions::population::makeAtlasVoyager()
+000050b4 T visions::population::makeAtlasCelestial()
+         U visions::population::kInfo
+         U visions::population::kSine
+00000000 W visions::Scene::updateBatch(visions::FrameContext const*, unsigned int)
+000031a8 t visions::population::(anonymous namespace)::Atlas::renderSpan(int, int, int, unsigned short*, visions::RenderContext const&) const
+0000001c t visions::population::(anonymous namespace)::Atlas::supportsParallelUpdate() const
+00000000 t visions::population::(anonymous namespace)::Atlas::info() const
+00000024 t visions::population::(anonymous namespace)::Atlas::stateHash() const
+00000000 W visions::Scene::contentBounds(visions::ContentBounds&) const
+         U operator new(unsigned int, std::nothrow_t const&)
+         U std::nothrow
+00000040 r vtable for visions::population::(anonymous namespace)::Atlas
+00004ad4 t visions::population::(anonymous namespace)::Atlas::project(visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)
+         U memset

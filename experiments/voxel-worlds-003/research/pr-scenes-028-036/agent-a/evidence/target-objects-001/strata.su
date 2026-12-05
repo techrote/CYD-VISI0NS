@@ -1,0 +1,16 @@
+scene.h:91:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const	32	static
+strata_voxel.cpp:205:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Strata::info() const	32	static
+strata_voxel.cpp:206:8:virtual bool visions::population::{anonymous}::Strata::supportsParallelUpdate() const	32	static
+strata_voxel.cpp:236:12:virtual uint64_t visions::population::{anonymous}::Strata::stateHash() const	32	static
+strata_voxel.cpp:40:7:visions::population::{anonymous}::Strata::~Strata()	32	static
+strata_voxel.cpp:40:7:virtual visions::population::{anonymous}::Strata::~Strata()	32	static
+strata_voxel.cpp:29:5:int visions::population::{anonymous}::noise(uint32_t, unsigned int, unsigned int, unsigned int)	32	static
+strata_voxel.cpp:201:106:static void visions::population::{anonymous}::Strata::project(visions::ComputeExecutor*)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)	112	static
+strata_voxel.cpp:199:8:void visions::population::{anonymous}::Strata::project(visions::ComputeExecutor*)	112	static
+strata_voxel.cpp:220:8:virtual void visions::population::{anonymous}::Strata::setHorizonRow(int16_t, const visions::Parameters&)	32	static
+strata_voxel.cpp:221:8:virtual void visions::population::{anonymous}::Strata::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const	96	static
+strata_voxel.cpp:207:8:virtual bool visions::population::{anonymous}::Strata::init(visions::Arena&, uint32_t, unsigned int)	288	static
+strata_voxel.cpp:214:8:virtual void visions::population::{anonymous}::Strata::update(const visions::FrameContext&)	64	static
+strata_voxel.cpp:247:8:visions::Scene* visions::population::makeStrataDepths()	32	static
+strata_voxel.cpp:248:8:visions::Scene* visions::population::makeStrataSkyworks()	32	static
+strata_voxel.cpp:249:8:visions::Scene* visions::population::makeStrataFrontier()	32	static
