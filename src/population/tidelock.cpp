@@ -98,6 +98,9 @@ class Tidelock final : public Scene {
   int camera_x_ = 64 * 256, camera_y_ = 11 * 256;
   unsigned preset_ = 0;
   int horizon_override_ = -1;
+#if !defined(ARDUINO)
+  const bool grouped_columns_;
+#endif
 
   void storeMaterial(unsigned index, unsigned material) {
     uint8_t& packed = material_[index >> 1];
@@ -176,9 +179,13 @@ class Tidelock final : public Scene {
     const int horizon = horizon_override_ >= 0
       ? horizon_override_ : 66 + sine(angle_ * 2u) / 18000;
     for (unsigned work = work_begin; work < work_end; ++work) {
-      const int x = int(interleave
-        ? (work < unsigned(kWidth / 2) ? work * 2u : (work - unsigned(kWidth / 2)) * 2u + 1u)
-        : work);
+      const int x = int(voxelColumn(work, interleave,
+#if !defined(ARDUINO)
+                                    grouped_columns_
+#else
+                                    false
+#endif
+                                    ));
       const int ray_x = (dir_x - dir_y * (x - kWidth / 2) / kFocal) / 128;
       const int ray_y = (dir_y + dir_x * (x - kWidth / 2) / kFocal) / 128;
       int sample_x = camera_x_ + ray_x * 2;
@@ -266,6 +273,11 @@ class Tidelock final : public Scene {
   }
 
  public:
+  explicit Tidelock(bool grouped_columns = false)
+#if !defined(ARDUINO)
+      : grouped_columns_(grouped_columns)
+#endif
+  { (void)grouped_columns; }
   const SceneInfo& info() const override { return kInfo[TidelockIndex]; }
   bool supportsParallelUpdate() const override { return true; }
 
@@ -343,4 +355,7 @@ class Tidelock final : public Scene {
 } // namespace
 
 Scene* makeTidelock() { return new(std::nothrow) Tidelock; }
+#if !defined(ARDUINO)
+Scene* makeTidelockGrouped() { return new(std::nothrow) Tidelock(true); }
+#endif
 }} // namespace visions::population

@@ -296,6 +296,14 @@ def plan(name: str) -> list[dict]:
         return [dict(scene="tidelock", preset=preset, palette=palettes[preset], rows=16,
                      parallel=1, compute=compute)
                 for preset in range(3) for compute in (0, 1)]
+    if name in ("voxelreference", "voxelrenaissance"):
+        # Explicit finite two-repeat campaign. Reference plan can be run on
+        # candidate 004 and its successor after separate owner authorisation.
+        families = (("voxelworld", (2, 1, 0)), ("tidelock", (2, 1, 0))) if name == "voxelreference" else (
+            ("renaissance", (2, 6, 7)), ("expedition", (4, 0, 5)))
+        return [dict(scene=scene, preset=preset, palette=palettes[preset], rows=16,
+                     parallel=1, compute=1, transport="stream", cycle=cycle)
+                for cycle in range(2) for scene, palettes in families for preset in range(3)]
     if name == "voxelrows":
         # Sweep all DMA strip heights at native fullscreen cost. The device
         # reserves two max-height buffers, so this isolates submission cadence
@@ -713,7 +721,7 @@ def main() -> None:
     cap = sub.add_parser("capture", help="Capture finite benchmarks from already installed VISI0NS firmware")
     cap.add_argument("--port", required=True); cap.add_argument("--expected-mac", required=True)
     cap.add_argument("--expected-source"); cap.add_argument("--out", type=Path, required=True)
-    cap.add_argument("--plan", choices=("quick", "portfolio", "endurance", "display", "transport", "damage", "compute", "models", "voxelworld", "tidelock", "voxelrows", "voxelparallel", "voxeltransport"), default="quick")
+    cap.add_argument("--plan", choices=("quick", "portfolio", "endurance", "display", "transport", "damage", "compute", "models", "voxelworld", "tidelock", "voxelrows", "voxelparallel", "voxeltransport", "voxelreference", "voxelrenaissance"), default="quick")
     cap.add_argument("--samples", type=int, choices=range(1,129), default=96, metavar="1..128")
     cap.add_argument("--timeout", type=float, default=180)
     kernels=sub.add_parser("kernels",help="Capture finite numerical gates and matched target kernel timings")

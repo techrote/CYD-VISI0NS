@@ -105,6 +105,21 @@ class CaptureTests(unittest.TestCase):
     def test_plans(self):
         self.assertEqual(len(SCENES),22)
         self.assertEqual(len(plan("portfolio")),len(SCENES)*3)
+        portfolio = plan("portfolio")
+        expected = ["plasma", "interference", "warp", "spectral", "fractal", "gate", "ashfire", "kaleido",
+                    "glyphfall", "attractor", "flowfield", "morphogen", "excitable", "organism", "feedback",
+                    "voxel", "reticulum", "fluid", "voxelworld", "tidelock", "renaissance", "expedition"]
+        self.assertEqual([(c["scene"], c["preset"]) for c in portfolio],
+                         [(scene, preset) for scene in expected for preset in range(3)])
+        self.assertEqual(len(portfolio), 66)
+        for name, scenes in (("voxelreference", ("voxelworld", "tidelock")),
+                             ("voxelrenaissance", ("renaissance", "expedition"))):
+            cohort = plan(name)
+            self.assertEqual(len(cohort), 12)
+            self.assertEqual([(c["cycle"], c["scene"], c["preset"]) for c in cohort],
+                             [(cycle, scene, preset) for cycle in range(2) for scene in scenes for preset in range(3)])
+            self.assertTrue(all((c["rows"], c["parallel"], c["compute"], c["transport"]) == (16, 1, 1, "stream")
+                                for c in cohort))
         self.assertEqual(len(plan("endurance")),3*len(plan("portfolio")))
         self.assertEqual({c["cycle"] for c in plan("endurance")},{0,1,2})
         self.assertEqual(len(plan("display")),28)

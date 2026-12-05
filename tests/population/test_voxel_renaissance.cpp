@@ -35,6 +35,20 @@ static void arithmetic() {
       }
     }
   std::printf("visibility arithmetic: %llu cases\n", cases);
+  for (bool grouped : {false, true}) {
+    std::array<unsigned,kWidth> seen{};
+    for (unsigned work=0; work<kWidth; ++work) {
+      const unsigned column=voxelColumn(work,true,grouped);
+      require(column<kWidth,"column mapping bounds");
+      ++seen[column];
+      require(voxelColumn(work,false,grouped)==work,"serial column order");
+    }
+    for (unsigned count:seen) require(count==1,"column ownership permutation");
+  }
+  for (unsigned x=0;x<160;++x) {
+    require((voxelColumn(x,true,true)&7u)<4u,"grouped first lane ownership");
+    require((voxelColumn(x+160,true,true)&7u)>=4u,"grouped second lane ownership");
+  }
 }
 struct Instance {
   std::vector<uint8_t> storage;

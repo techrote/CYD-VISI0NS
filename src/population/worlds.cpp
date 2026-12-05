@@ -94,6 +94,9 @@ class Worlds final : public Scene {
   int camera_eye_ = 0;
   unsigned preset_ = 0;
   const unsigned family_;
+#if !defined(ARDUINO)
+  const bool grouped_columns_;
+#endif
 
 
   void storeMaterial(unsigned index, unsigned material) {
@@ -363,9 +366,13 @@ class Worlds final : public Scene {
     const int sun_dx = preset_ >= 3 ? sine(frame_ * 17u) / 8192 : 0;
     const int sun_dy = preset_ >= 3 ? sine(frame_ * 17u + 16384u) / 8192 : 0;
     for (unsigned work = work_begin; work < work_end; ++work) {
-      const int x = static_cast<int>(interleave
-        ? (work < unsigned(kWidth / 2) ? work * 2u : (work - unsigned(kWidth / 2)) * 2u + 1u)
-        : work);
+      const int x = int(voxelColumn(work, interleave,
+#if !defined(ARDUINO)
+                                    grouped_columns_
+#else
+                                    false
+#endif
+                                    ));
       const int ray_x = (dir_x - dir_y * (x - kWidth / 2) / 190) / 128;
       const int ray_y = (dir_y + dir_x * (x - kWidth / 2) / 190) / 128;
       int sample_x = camera_x_ + ray_x * 2;
@@ -583,7 +590,11 @@ class Worlds final : public Scene {
   }
 
  public:
-  explicit Worlds(unsigned family = 0) : family_(family) {}
+  explicit Worlds(unsigned family = 0, bool grouped_columns = false) : family_(family)
+#if !defined(ARDUINO)
+      , grouped_columns_(grouped_columns)
+#endif
+  { (void)grouped_columns; }
 #if !defined(ARDUINO)
   void routeAudit(VoxelRouteAudit& out) const {
     out = {camera_x_, camera_y_, camera_eye_, angle_, frame_};
@@ -724,6 +735,9 @@ Scene* makeWorlds() { return new(std::nothrow) Worlds; }
 Scene* makeRenaissance() { return new(std::nothrow) Worlds(1); }
 Scene* makeExpedition() { return new(std::nothrow) Worlds(2); }
 #if !defined(ARDUINO)
+Scene* makeWorldsGrouped(unsigned family) {
+  return family < 3 ? new(std::nothrow) Worlds(family, true) : nullptr;
+}
 bool inspectExpeditionRoute(const Scene& scene, VoxelRouteAudit& out) {
   if (&scene.info() != &kInfo[RenaissanceIndex] && &scene.info() != &kInfo[ExpeditionIndex]) return false;
   static_cast<const Worlds&>(scene).routeAudit(out);
