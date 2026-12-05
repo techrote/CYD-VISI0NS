@@ -75,6 +75,8 @@ jobs:
           name: native-qualification-${{ env.VISIONS_CANDIDATE_SHA }}
           path: inputs/native
       - run: python tools/gallery.py --exe build/visions --out artifacts/gallery
+      - run: python tools/voxel_renaissance_gallery.py --exe build/visions --out artifacts/voxel-renaissance
+        timeout-minutes: 8
       - run: python tools/temporal_review.py --gallery artifacts/gallery --out artifacts/temporal
       - run: python tools/check_gallery.py --gallery artifacts/gallery --out artifacts/gallery-browser
       - run: python tests/population/render_comparison.py --exe build/population_morphology --out artifacts/morphology

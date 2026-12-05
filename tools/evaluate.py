@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 SCENES = ["plasma", "interference", "warp", "spectral", "fractal", "gate", "ashfire", "kaleido",
-          "glyphfall", "attractor", "flowfield", "morphogen", "excitable", "organism", "feedback", "voxel", "reticulum", "fluid", "voxelworld", "tidelock"]
+          "glyphfall", "attractor", "flowfield", "morphogen", "excitable", "organism", "feedback", "voxel", "reticulum", "fluid", "voxelworld", "tidelock", "renaissance", "expedition"]
 # Exact classic-family model strings returned by the pinned Arduino core's
 # Esp.cpp. An ESP32 prefix alone would also admit S2/C6 and future families.
 CLASSIC_CHIPS = {"ESP32-D0WDQ6-V3", "ESP32-D0WDQ6", "ESP32-D0WD-V3", "ESP32-D0WD",

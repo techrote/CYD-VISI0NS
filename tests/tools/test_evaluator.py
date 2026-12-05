@@ -103,7 +103,7 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(nearest_rank([1],99),1)
         with self.assertRaises(ValueError):nearest_rank([],99)
     def test_plans(self):
-        self.assertEqual(len(SCENES),20)
+        self.assertEqual(len(SCENES),22)
         self.assertEqual(len(plan("portfolio")),len(SCENES)*3)
         self.assertEqual(len(plan("endurance")),3*len(plan("portfolio")))
         self.assertEqual({c["cycle"] for c in plan("endurance")},{0,1,2})
