@@ -1,0 +1,260 @@
+{
+  "mission": "Stormglass v2j \u2014 Icefall Chasm",
+  "recorded_utc": "2026-12-05T03:53:00.768000+00:00",
+  "base_commit": "67c1aa1503be06db2ad32af1e926a64a63bef644",
+  "branch": "lab/voxel-worlds-001",
+  "scope": "Isolated prototype addition; no registry or firmware source changed; no hardware or serial port accessed.",
+  "toolchains": {
+    "host": "MSVC 19.38 / 14.38.33130, C++17, /O2 /W4 /EHsc /fp:precise",
+    "target_probe": "PlatformIO Espressif32 7.1.3, Arduino ESP32 2.0.17, Xtensa GCC 8.4.0, C++17 -O2; CPU 240 MHz, flash 40 MHz"
+  },
+  "input_tree_fingerprint_sha256": "aa38c093cae716a30e9dd83431ece21c6597715973de6b2f0998c3a5a6feb41c",
+  "input_fingerprint_rule": "SHA-256 of sorted repo-relative path + TAB + individual input-file SHA-256 lines, UTF-8, LF terminated.",
+  "inputs": [
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/src/stormglass_v2j.cpp",
+      "bytes": 18996,
+      "sha256": "0fdb45445110b9fb3c7b616bf6dbb7c1c14d88ad1d1ae02a8cca8d2da566b735"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/tools/render_preview.cpp",
+      "bytes": 3410,
+      "sha256": "3ffffb4d529d8b57a1d0de02c862fe86ee1f9697d036e94ed55ed0a4eeb3184b"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/tools/preview.py",
+      "bytes": 5107,
+      "sha256": "dcdbc4af1486f613b737c5714bd98fa83c5913bd65b0488efc7bb487c9b64134"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/tools/build-host.cmd",
+      "bytes": 880,
+      "sha256": "f846d746efaa936e332999a4859d8786d2303106a72c428c64b5c049808d07b1"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/target_src/probe.cpp",
+      "bytes": 349,
+      "sha256": "77ca2caf98bad77104ae5713873ae3bac5434be5d0c3a6db6345dd2ff556f56b"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/platformio.v2j-probe.ini",
+      "bytes": 859,
+      "sha256": "9302afb86d418c1c8a360238e189a7448b850e503f2245499511acc33006b5a6"
+    },
+    {
+      "path": "include/visions/app.h",
+      "bytes": 3135,
+      "sha256": "b2e67c2cde2e46b8da0d230eda5dc83842c3d6b725d30c20ddd79575a553b2ec"
+    },
+    {
+      "path": "include/visions/scene.h",
+      "bytes": 4798,
+      "sha256": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099"
+    },
+    {
+      "path": "include/visions/compute.h",
+      "bytes": 739,
+      "sha256": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711"
+    },
+    {
+      "path": "include/visions/build.h",
+      "bytes": 867,
+      "sha256": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7"
+    },
+    {
+      "path": "include/visions/population/common.h",
+      "bytes": 4290,
+      "sha256": "8a247835d4b50349ccf6ac6f0e546549df26fa49f0abf95bcb86ac8c637bb963"
+    },
+    {
+      "path": "src/population/sine.cpp",
+      "bytes": 2085,
+      "sha256": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10"
+    },
+    {
+      "path": "src/app/palette.cpp",
+      "bytes": 1364,
+      "sha256": "bc55aaf08f07e9af1049ac0cd9c23b49491bc490c607a6ac125f0e4b3047f21b"
+    },
+    {
+      "path": "partitions.csv",
+      "bytes": 174,
+      "sha256": "62a04453202fc9edb9c09672da413abf7e6c813e8725e69746e01a3ff7faabc4"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/build/stormglass_v2j_preview.exe",
+      "bytes": 300032,
+      "sha256": "85d17fdf1f4ee408aececaa483d7707f614aa29f368d5fd27dcf300d9a9977ac",
+      "description": "MSVC host preview program"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/target-build/v2j-probe/firmware.bin",
+      "bytes": 247856,
+      "sha256": "2eca3873d4c688695f38788cf07cc0ad324db2ec2b412d46f696d3fcee5fde74",
+      "description": "compile-only generic ESP32 probe; NOT a production app and NOT flashed"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/README.md",
+      "bytes": 7235,
+      "sha256": "f8f58136db7012da8c2019216ff7442b0dd3f4560f4e4b7f3df73fbdb1265632",
+      "description": "prototype documentation"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/preview-manifest.json",
+      "bytes": 7139,
+      "sha256": "2ed8729a239418f37104affab4839ccaed1481d0b83a40a32ec434763e5bbaef",
+      "description": "19-case deterministic replay receipt"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/host-build-001.log",
+      "bytes": 83,
+      "sha256": "7d40d5bbfe95d4e7f8250d52efc644c609a8265b5021bd2308814d27bb634ee9",
+      "description": "host compiler log"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/host-replay-001.log",
+      "bytes": 5666,
+      "sha256": "a98c902b910ffb0cadc223aa7de673eb91b1ad3488a4ae87e193fde55c31e72e",
+      "description": "host replay log"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/target-build-001.log",
+      "bytes": 1980,
+      "sha256": "0b130b3d3792031ce0d248491b442e416b50d19f17310225fbd1b51e76269479",
+      "description": "Xtensa compile/link-only log"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/control-baseline.png",
+      "bytes": 10911,
+      "sha256": "ee408c05fe7948b0582bc36d07fc1928dd951194b73061ff0656e84788ac701b",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/control-eye-max.png",
+      "bytes": 12860,
+      "sha256": "48b457d0742c9edbdec68a5eb07035244e526671b720dbdf6b324dff5eda09cc",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/control-eye-min.png",
+      "bytes": 8938,
+      "sha256": "8cd0c7eb8f821c6eeda05d0907d22a580bbe6c41e292f8d61244b69e89a4bcef",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/control-h144.png",
+      "bytes": 10824,
+      "sha256": "ff08487d7ed2e4f1d2d13b251cbbc52e5120830b933daa8291e56e7c29a64dce",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/control-h32.png",
+      "bytes": 6934,
+      "sha256": "dd2233e68f36661ba55cf913208e94a35bf14096fd4ebc8e90a570fb049a3898",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/control-pace-max.png",
+      "bytes": 9315,
+      "sha256": "fb4d993e70a24e94c19e79be6c48d17319bce01ce371f7e4b86a866da6276f8a",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/control-pace-min.png",
+      "bytes": 11619,
+      "sha256": "7589d08844790882c083450fc74e6447b398079b7b754b1bd85bc7d7d60d09aa",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/deep-blue-f000.png",
+      "bytes": 11965,
+      "sha256": "eae918fc2812517d85b09a20839b66004661b64657fd677a85f19b4caf8b449d",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/deep-blue-f032.png",
+      "bytes": 11172,
+      "sha256": "65b8518f61fdab71bd8e1902655934f85fc76267cf6fe67c42fa8a269c0c6025",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/deep-blue-f064.png",
+      "bytes": 9515,
+      "sha256": "39c7dfce40d2aecd4f59441c4fbe090fbc4174e4296fb791dcd86ff54f49b523",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/deep-blue-f096.png",
+      "bytes": 8704,
+      "sha256": "d38aee4189f6c737579fe8c4f4703699036bbe9fd87aeca8ba2075721b055d7f",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/meltglass-f000.png",
+      "bytes": 12898,
+      "sha256": "6cf0e216b90c43cb09164927ab614948701811286706a25be5adc078645556ad",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/meltglass-f032.png",
+      "bytes": 11934,
+      "sha256": "71ecca52af605f1bb230edae08bf50cbad770ac956a11076a755d1dbab4e0ea4",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/meltglass-f064.png",
+      "bytes": 9267,
+      "sha256": "45c45ed87f1546c376fdead7cf4137ab1773b88cb33435f10be7c59b8eb9b529",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/meltglass-f096.png",
+      "bytes": 8709,
+      "sha256": "4c9129733d4bb8131aad07c7254a7220e55aa4c016cfa753f695d7344b1b4a4e",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/polar-glow-f000.png",
+      "bytes": 13232,
+      "sha256": "e766ff8e71ab7d4159c43e996b8388f0b0860fac4edea19251941ca14f3edce0",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/polar-glow-f032.png",
+      "bytes": 11189,
+      "sha256": "c0f8fa37c7a7db2e15521ad791df183228eaebf82101526bf92bf78f745751e0",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/polar-glow-f064.png",
+      "bytes": 8948,
+      "sha256": "ca1d8478097aa04143f447a9d6aa017de27018e2d16eb2a4e065294883c30589",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/polar-glow-f096.png",
+      "bytes": 9716,
+      "sha256": "918fb1acb5bb3964a20124257340755bac66dc0185fa7b6a868e336c179c694f",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2j/evidence/previews/stormglass-v2j-contact-sheet.png",
+      "bytes": 57931,
+      "sha256": "07d8895bce56359c7d2d340dacabaebe0b3b279d069434d128afa9d8833bd204",
+      "description": "host-rendered preview PNG; not an LCD capture"
+    }
+  ],
+  "resource_bounds": {
+    "arena_bytes": 101376,
+    "host_scene_object_bytes": 2072,
+    "max_projection_depth_visits_per_update": 15360,
+    "projection_bound": "320 columns x 48 depth samples; slope-neighbour reads are additional."
+  },
+  "qualification": {
+    "host": "PASS \u2014 12 route previews plus 7 independent control cases; every case duplicated with matching state hash, RGB565 hash and pixels; route times and presets produce distinct image hashes; all single-variable pace, eye and horizon endpoints differ from baseline.",
+    "target": "PASS \u2014 generic classic ESP32 Arduino compile/link-only probe. PlatformIO reports 21032 B static RAM and 247485 B flash used, including probe/framework. No runtime allocation, production firmware size or frame rate is established.",
+    "physical": "NOT RUN \u2014 no hardware touched and no FPS claim."
+  }
+}

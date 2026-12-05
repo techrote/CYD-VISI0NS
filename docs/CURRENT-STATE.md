@@ -137,8 +137,12 @@ ledger and reports.
    image after the optimization choice is frozen.
 4. Expand physical timing to the remaining registered scenes before describing
    the whole Foundation lineup as qualified.
-5. Keep Stormglass v2c–v2h prototypes isolated until host cross-review and a
-   matched target image provide useful evidence.
+5. Keep Stormglass v2c–v2n prototypes outside the registered firmware until
+   host cross-review and a matched target image provide useful evidence. v2g
+   retains a visual HOLD; v2i–v2k have host replay and bounded compile evidence
+   only; v2l–v2n are exploring PR #27's visibility/depth, exact scanline-stepper
+   and column-scheduling techniques. None of those prototypes has a physical
+   FPS result.
 
 [Build and run](BUILD-AND-RUN.md) gives reproducible host, build and capture
 commands. [Performance](PERFORMANCE.md) explains the measured transport limits

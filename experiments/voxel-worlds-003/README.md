@@ -27,6 +27,7 @@ are identified separately. A host preview is not a CYD performance result.
 | [Abyssal Archive](prototype-abyssal-archive/README.md) | Low-camera flooded voxel nave with an aisle, piers and broken vault ribs | 101,376 B arena; 15,764 max projection samples; division-free Xtensa check | Strong host scene and three palettes; wrap-adjacent silhouette checks remain open; >28 FPS remains unverified |
 | [Stormglass v2 derivatives](scene-candidates-12fps-001/README.md#stormglass-derivatives) | v2a breached basalt sea wall and v2b crossed-swell open-ocean trough | Three palettes each; bounded 101,376 B scene arenas; serial/parallel native parity | Historical O2 image: window and stream 36 cohorts / 3,456 samples; all meet 12 FPS; maxima 50,220 / 49,306 µs |
 | [Original 12 FPS scene candidates](scene-candidates-12fps-001/README.md) | Stormglass Reach archipelago, corrected Verdant Sink jungle creek and refined Citadel Pass | Native 320×240 previews and bounded work; earlier O2 image ran 27 physical cohorts / 2,592 samples | All three passed 12 FPS on their earlier qualified image; not requalified by the current O3 matrix |
+| [Stormglass v2c–v2k isolated family](prototype-stormglass-v2x/INDEX.md) | Nine standalone worlds, including Thunderhead Cliffs, Icefall Chasm and Blackwater Delta | Native host previews, deterministic replay receipts, bounded arena/projection work and per-scene provenance | Not registered or physically qualified; v2l–v2n are being developed to exercise PR #27's visibility, scanline and column-scheduling techniques |
 
 ## Research notes
 
