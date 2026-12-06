@@ -106,7 +106,11 @@ const SceneInfo kInfo[SceneCount] = {
   {"vault-kinetic-machina", "KINETIC MACHINA", "Procedural moving voxel solids", "Pistons, shutters and lift platforms generated during projection without persistent arena growth", "Travel speed", "Eye height", {"Piston Foundry", "Shutter Reactor", "Liftworks"}, 101376, 0x564c544bu},
   {"vault-transforming", "TRANSFORMING MONUMENTS", "Procedural moving voxel solids", "Iris structures, translating bastions and vertically phased bridge decks", "Travel speed", "Eye height", {"Iris Temple", "Sliding Bastion", "Phase Bridge"}, 101376, 0x564c5454u},
   {"vault-biomechanics", "BIOMECHANICAL VAULTS", "Procedural moving voxel solids", "Pulsing coral engines, breathing mycelial caps and moving root gates", "Travel speed", "Eye height", {"Coral Engine", "Mycelial Breather", "Rootheart Gate"}, 101376, 0x564c544du},
-  {"vault-dynamic-expeditions", "DYNAMIC DESCENTS", "Procedural moving voxel solids", "Descending conveyor, counterweight and forge-elevator environments with moving solid machinery", "Travel speed", "Eye height", {"Conveyor Abyss", "Counterweight Chasm", "Forge Elevator"}, 101376, 0x564c5444u}
+  {"vault-dynamic-expeditions", "DYNAMIC DESCENTS", "Procedural moving voxel solids", "Descending conveyor, counterweight and forge-elevator environments with moving solid machinery", "Travel speed", "Eye height", {"Conveyor Abyss", "Counterweight Chasm", "Forge Elevator"}, 101376, 0x564c5444u},
+  {"vault-velocity-machina", "VELOCITY MACHINA", "Performance-first moving voxel solids", "Sparse globally phased rams, shutters and cascading lifts", "Travel speed", "Eye height", {"Ram Array", "Pulse Shutters", "Lift Cascade"}, 101376, 0x5650464du},
+  {"vault-adaptive-structures", "ADAPTIVE STRUCTURES", "Performance-first moving voxel solids", "Folding bridges, sliding works and integer-phased terraces", "Travel speed", "Eye height", {"Folding Causeway", "Slideworks", "Phase Terraces"}, 101376, 0x56504641u},
+  {"vault-rapid-biosystems", "RAPID BIOSYSTEMS", "Performance-first moving voxel solids", "Globally phased gills, tendrils and breathing spore structures", "Travel speed", "Eye height", {"Gill Engine", "Tendril Mill", "Spore Bellows"}, 101376, 0x56504642u},
+  {"vault-fast-descents", "HIGH-SPEED DESCENTS", "Performance-first moving voxel solids", "Shorter-range descending rail, turbine and cooling-shaft worlds", "Travel speed", "Eye height", {"Rail Drop", "Turbine Chasm", "Cooling Shaft"}, 101376, 0x56504644u}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -150,6 +154,7 @@ Scene* createPopulationScene(size_t index) {
     case VaultBastionsIndex: return makeVaultBastions(); case VaultMachinaIndex: return makeVaultMachina(); case VaultLivingIndex: return makeVaultLiving(); case VaultDeepwaysIndex: return makeVaultDeepways();
     case VaultSkylinesIndex: return makeVaultSkylines(); case VaultGeologyIndex: return makeVaultGeology(); case VaultInfrastructureIndex: return makeVaultInfrastructure(); case VaultXenoIndex: return makeVaultXeno();
     case VaultKineticMachinaIndex: return makeVaultKineticMachina(); case VaultTransformingIndex: return makeVaultTransforming(); case VaultBiomechanicsIndex: return makeVaultBiomechanics(); case VaultDynamicExpeditionsIndex: return makeVaultDynamicExpeditions();
+    case VaultVelocityMachinaIndex: return makeVaultVelocityMachina(); case VaultAdaptiveStructuresIndex: return makeVaultAdaptiveStructures(); case VaultRapidBiosystemsIndex: return makeVaultRapidBiosystems(); case VaultFastDescentsIndex: return makeVaultFastDescents();
     default: return nullptr;
   }
 }
