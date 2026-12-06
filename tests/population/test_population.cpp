@@ -464,7 +464,8 @@ int main(int argc, char** argv) {
       "vault-depths", "vault-relics", "vault-expeditions",
       "vault-bastions", "vault-machina", "vault-living", "vault-deepways",
       "vault-skylines", "vault-geology", "vault-infrastructure", "vault-xeno",
-      "vault-kinetic-machina", "vault-transforming", "vault-biomechanics", "vault-dynamic-expeditions"
+      "vault-kinetic-machina", "vault-transforming", "vault-biomechanics", "vault-dynamic-expeditions",
+      "vault-velocity-machina", "vault-adaptive-structures", "vault-rapid-biosystems", "vault-fast-descents"
     };
     require(count == population::SceneCount &&
             count == sizeof(expected) / sizeof(expected[0]),

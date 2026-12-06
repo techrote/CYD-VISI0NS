@@ -55,7 +55,19 @@ constexpr Theme themes[]={
   {{9,11,31},{103,112,168},{43,77,129},{109,108,154},{165,145,204},{232,197,255},105,80,36},
   {{12,15,29},{112,145,155},{42,94,110},{111,121,127},{169,170,154},{109,242,225},103,84,35},
   {{22,9,19},{161,83,53},{105,48,31},{137,88,70},{198,125,72},{255,190,48},100,88,34},
-  {{7,16,33},{99,150,195},{31,92,142},{106,130,168},{170,195,218},{129,244,255},102,86,35}
+  {{7,16,33},{99,150,195},{31,92,142},{106,130,168},{170,195,218},{129,244,255},102,86,35},
+  {{8,13,25},{106,126,151},{45,73,101},{105,111,126},{178,132,74},{255,185,48},103,84,35},
+  {{4,18,32},{83,144,160},{27,91,116},{91,119,126},{147,178,176},{105,248,234},104,82,34},
+  {{11,9,29},{95,91,143},{44,72,121},{107,101,141},{172,148,194},{223,193,255},105,80,36},
+  {{8,18,35},{115,168,194},{33,98,138},{122,132,158},{185,174,137},{255,223,111},105,82,35},
+  {{18,10,29},{130,101,140},{64,73,117},{121,105,139},{195,152,188},{255,188,225},104,80,36},
+  {{5,20,34},{94,162,182},{27,102,140},{92,142,160},{159,206,203},{117,248,238},104,80,34},
+  {{9,23,22},{106,168,109},{38,92,75},{90,131,81},{136,184,97},{198,253,128},103,82,35},
+  {{17,8,23},{142,89,70},{94,55,43},{126,93,79},{190,134,86},{255,188,62},102,84,34},
+  {{9,11,31},{104,113,169},{44,78,130},{110,109,155},{166,146,205},{233,198,255},104,80,36},
+  {{13,14,28},{113,146,156},{43,95,111},{112,122,128},{170,171,155},{111,243,226},101,86,34},
+  {{22,9,19},{162,84,54},{106,49,32},{138,89,71},{199,126,73},{255,191,49},100,88,34},
+  {{6,17,34},{101,152,197},{32,94,144},{107,132,170},{172,197,220},{131,246,255},99,88,34}
 };
 constexpr std::array<uint16_t,MaxDepth+1> reciprocals(){std::array<uint16_t,MaxDepth+1> a{};for(unsigned z=2;z<=MaxDepth;++z)a[z]=uint16_t(65536u/z);return a;}
 constexpr auto reciprocal=reciprocals();
@@ -102,7 +114,7 @@ struct Coverage {
 };
 class Vault final:public Scene {
   const unsigned family_;unsigned world_=0;uint32_t seed_=0,frame_=0;
-  int x_=0,y_=0,eye_=0,yaw_=0,horizon_=-1;
+  int x_=0,y_=0,eye_=0,yaw_=0,horizon_=-1,dynamicGlobal0_=0,dynamicGlobal1_=0,dirX_=0,dirY_=0,skyHorizon_=-999;
   uint32_t* occupancy_=nullptr;uint16_t* materials_=nullptr;uint8_t* image_=nullptr;
   uint16_t colors_[256]{};uint16_t sky_[kHeight]{};
   const Theme& theme()const{return themes[world_];}
@@ -113,11 +125,13 @@ class Vault final:public Scene {
     const int fall=world_==6?56:world_==7?48:world_==8?64:
       world_==18?72:world_==19?56:world_==20?80:
       world_==23?60:world_==28?68:world_==32?76:
-      world_==42?64:world_==43?72:world_==44?88:0;
+      world_==42?64:world_==43?72:world_==44?88:
+      world_==54?56:world_==55?64:world_==56?72:0;
     if(fall)return x<=96?104-int(x*unsigned(fall)/96u):104-fall+int((x-96u)*unsigned(fall)/32u);
     return world_==1?32:world_==3?24:world_==12?34:world_==16?36:40;
   }
   int desiredEye(int q8,float y)const{const unsigned x=unsigned(q8)&QMask;return lerp(datum(x>>8),datum((x>>8)+1),int(x&255u))+theme().margin+int(unit(y)*24.0f+0.5f);}
+#include "vault_fast.inc"
 #include "vault_advanced.inc"
   static unsigned column(int x,int y){return ((unsigned(y)>>9)&Mask)*Side+((unsigned(x)>>9)&Mask);}
   void build(){
@@ -129,10 +143,10 @@ class Vault final:public Scene {
       const int lx=int(wx&15u)-8,ly=int(wy&15u)-8,q=std::max(std::abs(lx),std::abs(ly));
       const int rib=std::abs(int(wx&31u)-16);
       const bool wet=world_==1||world_==3||world_==4||world_==7||world_==8||
-        world_==9||world_==16||world_==19||world_==21||world_==27||world_==31||world_==39;
+        world_==9||world_==16||world_==19||world_==21||world_==27||world_==31||world_==39||world_==51||world_==53||world_==56;
       int h=base+(dist>8?std::max(0,a-115)/9+b/64:0);
       if(world_==0||world_==2||(world_>=6&&world_<=8)||(world_>=18&&world_<=20)||
-         world_==23||world_==28||world_==32)
+         world_==23||world_==28||world_==32||world_>=54)
         h=base+std::min(7,std::max(0,dist-9)/4)*(world_==7||world_==19?9:10)+b/48;
       // Keep the complete camera-altitude envelope in open space. The base
       // ground remains intact even where finite decks span above the route.
@@ -507,6 +521,7 @@ class Vault final:public Scene {
           break;
         }
 #include "vault_advanced_cases.inc"
+#include "vault_fast_cases.inc"
         default: { // Magma Basilica: descending volcanic nave and luminous lava buttresses.
           if(rib<=4&&dist<=29){
             const int vault=base+61+std::max(0,28-dist)*2;
@@ -533,14 +548,33 @@ class Vault final:public Scene {
   }
   void buildSky(){for(int y=0;y<kHeight;++y)sky_[y]=pack(blend(theme().sky0,theme().sky1,clamp(y*255/std::max(1,horizon()),0,255)));}
   void columns(unsigned begin,unsigned work_end,bool parallel){
-    const int dx=sine(uint32_t(yaw_)+16384u),dy=sine(uint32_t(yaw_)),hor=horizon(),focal=theme().focal;
+    const int dx=dirX_,dy=dirY_,hor=horizon(),focal=theme().focal;
+    struct DynEntry{uint16_t i=UINT16_MAX;uint16_t mats=0;uint32_t bits=0;};
+    std::array<DynEntry,16> dynCache{};
+    std::array<int8_t,Side> centerCache{};centerCache.fill(127);
     for(unsigned work=begin;work<work_end;++work){
       const int x=int(voxelColumn(work,parallel,false)),rx=(dx-dy*(x-kWidth/2)/190)/128,ry=(dy+dx*(x-kWidth/2)/190)/128;
       uint32_t sx=uint32_t(x_+rx*2),sy=uint32_t(y_+ry*2);Coverage visible;
-      for(unsigned z=2;z<=MaxDepth&&visible.remaining;++z){
+      unsigned cachedI=Cells;uint32_t cachedBits=0,cachedWest=0,cachedNorth=0,cachedEast=0,cachedSouth=0;uint16_t cachedMats=0,cachedWestM=0,cachedNorthM=0,cachedEastM=0,cachedSouthM=0;
+      const unsigned farDepth=world_>=45?136u:MaxDepth;
+      for(unsigned z=2;z<=farDepth&&visible.remaining;++z){
         const unsigned wx=(sx>>9)&Mask,wy=(sy>>9)&Mask,i=wy*Side+wx;sx+=uint32_t(rx);sy+=uint32_t(ry);
-        uint32_t bits=occupancy_[i];uint16_t mats=materials_[i];
-        if(world_>=33)dynamicColumn(wx,wy,bits,mats,frame_);
+        uint32_t bits;uint16_t mats;
+        if(i==cachedI){bits=cachedBits;mats=cachedMats;}
+        else{
+          bits=occupancy_[i];mats=materials_[i];
+          if(world_>=33){
+            auto& dc=dynCache[i&15u];
+            if(dc.i==i){bits=dc.bits;mats=dc.mats;}
+            else{int centerY=centerCache[wx];if(centerY==127){centerY=center(int((wx*2u+1u)*256u))/256;centerCache[wx]=int8_t(centerY);}if(world_>=45)fastDynamicColumn(wx,wy,bits,mats,frame_,centerY);else dynamicColumn(wx,wy,bits,mats,frame_,centerY);dc.i=uint16_t(i);dc.bits=bits;dc.mats=mats;}
+          }
+          cachedI=i;cachedBits=bits;cachedMats=mats;
+          const unsigned west=wy*Side+((wx-1u)&Mask),north=((wy-1u)&Mask)*Side+wx,east=wy*Side+((wx+1u)&Mask),south=((wy+1u)&Mask)*Side+wx;
+          cachedWest=occupancy_[west];cachedNorth=occupancy_[north];cachedEast=occupancy_[east];cachedSouth=occupancy_[south];
+          cachedWestM=materials_[west];cachedNorthM=materials_[north];cachedEastM=materials_[east];cachedSouthM=materials_[south];
+        }
+        if(!bits)continue;
+        const int fog=clamp((int(z)-36)*2,0,224);
         while(bits){
           const unsigned lo=volumeFirstBit(bits),hi=volumeRunEnd(bits,lo);bits&=~volumeBand(lo,hi);
           // Group contiguous material bands inside the finite occupied run.
@@ -556,22 +590,20 @@ class Vault final:public Scene {
             const int top=hor+voxelDivideByDepth(nTop,z,reciprocal[z]),bottom=hor+voxelDivideByDepth(nBottom,z,reciprocal[z]);
             if(top>=bottom)continue;
             const uint32_t face=uint32_t(1)<<(end-1u);
-            const int nx=(occupancy_[wy*Side+((wx+1u)&Mask)]&face)?0:1;
-            const int ny=(occupancy_[((wy+1u)&Mask)*Side+wx]&face)?0:1;
+            const int nx=(cachedEast&face)?0:1;
+            const int ny=(cachedSouth&face)?0:1;
             // Local occupancy-derived exposure, contact shading and stylised
             // emissive neighbour contribution; no secondary ray or extra map.
-            const unsigned west=wy*Side+((wx-1u)&Mask),north=((wy-1u)&Mask)*Side+wx;
-            const unsigned east=wy*Side+((wx+1u)&Mask),south=((wy+1u)&Mask)*Side+wx;
-            const int enclosed=int(!nx)+int(!ny)+int(bool(occupancy_[west]&face))+int(bool(occupancy_[north]&face));
+            const int enclosed=int(!nx)+int(!ny)+int(bool(cachedWest&face))+int(bool(cachedNorth&face));
             int shade=20+nx*4-ny*2-enclosed+int((wx*3u+wy*7u+end)&3u);
             if(m==0)shade+=sine(wx*3100u+wy*1900u+frame_*31u)/4096;
             if(m==3)shade=25+sine(wx*3100u+wy*1900u+frame_*53u)/8192;
             else if(z<72){
               const unsigned shift=((end-1u)/4u)*2u;
-              auto emits=[&](unsigned cell){return (occupancy_[cell]&face)&&((materials_[cell]>>shift)&3u)==3u;};
-              shade+=int(emits(east))+int(emits(south))+int(emits(west))+int(emits(north));
+              const auto emits=[&](uint32_t ob,uint16_t mb){return (ob&face)&&((mb>>shift)&3u)==3u;};
+              shade+=int(emits(cachedEast,cachedEastM))+int(emits(cachedSouth,cachedSouthM))+int(emits(cachedWest,cachedWestM))+int(emits(cachedNorth,cachedNorthM));
             }
-            shade=clamp(voxelFog(shade,m==3?8:4,clamp((int(z)-36)*2,0,224)),0,30);
+            shade=clamp(voxelFog(shade,m==3?8:4,fog),0,30);
             const unsigned band=(lo?128u:0u)+1u+m*31u;
             const uint8_t code=uint8_t(band+unsigned(shade));
             const uint8_t edge=uint8_t(band+unsigned(std::min(30,shade+(m==2||m==3?3:1))));
@@ -581,10 +613,10 @@ class Vault final:public Scene {
       }
     }
   }
-  void project(ComputeExecutor* worker){std::fill(image_,image_+Pixels,uint8_t(0));buildSky();if(!worker){columns(0,kWidth,false);return;}worker->forRows(kWidth,[](void* p,unsigned a,unsigned b){static_cast<Vault*>(p)->columns(a,b,true);},this);}
+  void project(ComputeExecutor* worker){prepareDynamic(frame_);dirX_=sine(uint32_t(yaw_)+16384u);dirY_=sine(uint32_t(yaw_));std::fill(image_,image_+Pixels,uint8_t(0));const int h=horizon();if(skyHorizon_!=h){buildSky();skyHorizon_=h;}if(!worker){columns(0,kWidth,false);return;}worker->forRows(kWidth,[](void* p,unsigned a,unsigned b){static_cast<Vault*>(p)->columns(a,b,true);},this);}
   uint32_t occupiedAt(unsigned i,uint32_t atFrame)const{
     uint32_t bits=occupancy_[i];
-    if(world_>=33){uint16_t mats=materials_[i];dynamicColumn(i%Side,i/Side,bits,mats,atFrame);}
+    if(world_>=33){uint16_t mats=materials_[i];if(world_>=45)fastDynamicColumn(i%Side,i/Side,bits,mats,atFrame);else dynamicColumn(i%Side,i/Side,bits,mats,atFrame);}
     return bits;
   }
   bool safe(int x,int y,int eye,uint32_t atFrame)const{
@@ -648,6 +680,10 @@ Scene* makeVaultKineticMachina(){return new(std::nothrow)Vault(11);}
 Scene* makeVaultTransforming(){return new(std::nothrow)Vault(12);}
 Scene* makeVaultBiomechanics(){return new(std::nothrow)Vault(13);}
 Scene* makeVaultDynamicExpeditions(){return new(std::nothrow)Vault(14);}
+Scene* makeVaultVelocityMachina(){return new(std::nothrow)Vault(15);}
+Scene* makeVaultAdaptiveStructures(){return new(std::nothrow)Vault(16);}
+Scene* makeVaultRapidBiosystems(){return new(std::nothrow)Vault(17);}
+Scene* makeVaultFastDescents(){return new(std::nothrow)Vault(18);}
 #if !defined(ARDUINO)
 bool vaultCoverageOracle(){
   // Compare the actual visibility writer against a scalar nearest-span oracle.
@@ -669,7 +705,7 @@ bool vaultCoverageOracle(){
 }
 bool inspectVault(const Scene& s,VaultAudit& a){
   bool admitted=false;
-  for(unsigned i=VaultDepthsIndex;i<=VaultDynamicExpeditionsIndex;++i)admitted=admitted||&s.info()==&kInfo[i];
+  for(unsigned i=VaultDepthsIndex;i<=VaultFastDescentsIndex;++i)admitted=admitted||&s.info()==&kInfo[i];
   if(!admitted)return false;
   static_cast<const Vault&>(s).audit(a);return true;
 }
