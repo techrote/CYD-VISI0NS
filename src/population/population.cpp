@@ -91,7 +91,10 @@ const SceneInfo kInfo[SceneCount] = {
   {"prism-space-battle", "SPACE BATTLE", "Optical geometry", "Original delta-wing craft, comets and asymmetric capital ships", "Travel speed", "Optical twist", {"Vector Dogfight", "Comet Pursuit", "Dreadnought Run"}, 98400, 0x50525342u},
   {"prism-vector-racing", "VECTOR RACING", "Optical geometry", "Curved roads, banked tracks and rolling hovercraft routes", "Travel speed", "Optical twist", {"Vector Grand Prix", "Neon Speedway", "Hover Rally"}, 98400, 0x50525652u},
   {"prism-vector-mazes", "VECTOR MAZES", "Optical geometry", "Branching maze alleys, fortified gateways and luminous brick walls", "Travel speed", "Optical twist", {"Vector Labyrinth", "Polygon Siege", "Brickfield"}, 98400, 0x5052564du},
-  {"prism-planetary", "PLANETARY APPROACHES", "Optical geometry", "Planetary limbs, docking bays and descending canyon slalom", "Travel speed", "Optical twist", {"Planetfall", "Starbase Dock", "Canyon Slalom"}, 98400, 0x50525041u}
+  {"prism-planetary", "PLANETARY APPROACHES", "Optical geometry", "Planetary limbs, docking bays and descending canyon slalom", "Travel speed", "Optical twist", {"Planetfall", "Starbase Dock", "Canyon Slalom"}, 98400, 0x50525041u},
+  {"vault-depths", "SUBTERRANEAN VAULTS", "Packed voxel volumes", "Solid basalt chambers, furnace stacks and porous organic crowns", "Travel speed", "Eye height", {"Basalt Catacombs", "Ember Foundry", "Viridian Rootvault"}, 101376, 0x564c5444u},
+  {"vault-relics", "ANCIENT MEGASTRUCTURES", "Packed voxel volumes", "Flooded temple terraces, elevated channels and ornamented solid gates", "Travel speed", "Eye height", {"Sunken Ziggurats", "Sapphire Aqueduct", "Obsidian Arcade"}, 101376, 0x564c5452u},
+  {"vault-expeditions", "DEEP VOXEL EXPEDITIONS", "Packed voxel volumes", "Continuous mineral, glacial and volcanic canyon descents through finite overpasses", "Travel speed", "Eye height", {"Faultline Descent", "Glacier Maw", "Furnace Deep"}, 101376, 0x564c5445u}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -131,6 +134,7 @@ Scene* createPopulationScene(size_t index) {
     case PrismCurvatureIndex: return makePrismCurvature(); case PrismMegastructuresIndex: return makePrismMegastructures(); case PrismWeavesIndex: return makePrismWeaves(); case PrismDeepflightIndex: return makePrismDeepflight();
     case PrismVectorAssaultIndex: return makePrismVectorAssault(); case PrismTunnelWarsIndex: return makePrismTunnelWars(); case PrismBattlezoneHorizonsIndex: return makePrismBattlezoneHorizons(); case PrismArcadeFluxIndex: return makePrismArcadeFlux();
     case PrismSpaceBattleIndex: return makePrismSpaceBattle(); case PrismVectorRacingIndex: return makePrismVectorRacing(); case PrismVectorMazesIndex: return makePrismVectorMazes(); case PrismPlanetaryIndex: return makePrismPlanetary();
+    case VaultDepthsIndex: return makeVaultDepths(); case VaultRelicsIndex: return makeVaultRelics(); case VaultExpeditionsIndex: return makeVaultExpeditions();
     default: return nullptr;
   }
 }
