@@ -18,7 +18,7 @@ from pathlib import Path
 
 SCENES = ["plasma", "interference", "warp", "spectral", "fractal", "gate", "ashfire", "kaleido",
           "glyphfall", "attractor", "flowfield", "morphogen", "excitable", "organism", "feedback", "voxel", "reticulum", "fluid", "voxelworld", "tidelock",
-          "squallglass", "canopy", "riftvoxel", "solarflux", "saltglass", "stormglass", "verdantsink", "citadelpass", "stormglass-v2a", "stormglass-v2b", "renaissance", "expedition", "atlas-celestial", "atlas-biomes", "atlas-voyager", "strata-depths", "strata-skyworks", "strata-frontier", "volume-relics", "volume-life", "volume-horizons", "kinetic-cosmos", "kinetic-life", "kinetic-machina", "aether-storm", "aether-ecology", "aether-cosmos", "hydro-mirror", "hydro-shoals", "hydro-rivers", "nimbus-skies", "nimbus-climes", "nimbus-expeditions", "radiance-polar", "radiance-nebula", "radiance-expeditions"]
+          "squallglass", "canopy", "riftvoxel", "solarflux", "saltglass", "stormglass", "verdantsink", "citadelpass", "stormglass-v2a", "stormglass-v2b", "renaissance", "expedition", "atlas-celestial", "atlas-biomes", "atlas-voyager", "strata-depths", "strata-skyworks", "strata-frontier", "volume-relics", "volume-life", "volume-horizons", "kinetic-cosmos", "kinetic-life", "kinetic-machina", "aether-storm", "aether-ecology", "aether-cosmos", "hydro-mirror", "hydro-shoals", "hydro-rivers", "nimbus-skies", "nimbus-climes", "nimbus-expeditions", "radiance-polar", "radiance-nebula", "radiance-expeditions", "prism-gates", "prism-life", "prism-expeditions", "prism-topology", "prism-architecture", "prism-harmonics", "prism-voyages", "prism-manifolds", "prism-monuments", "prism-resonance", "prism-gravity", "prism-polyhedra", "prism-arcades", "prism-fields", "prism-infinity", "prism-curvature", "prism-megastructures", "prism-weaves", "prism-deepflight", "prism-vector-assault", "prism-tunnel-wars", "prism-battlezone-horizons", "prism-arcade-flux", "prism-space-battle", "prism-vector-racing", "prism-vector-mazes", "prism-planetary"]
 # Exact classic-family model strings returned by the pinned Arduino core's
 # Esp.cpp. An ESP32 prefix alone would also admit S2/C6 and future families.
 CLASSIC_CHIPS = {"ESP32-D0WDQ6-V3", "ESP32-D0WDQ6", "ESP32-D0WD-V3", "ESP32-D0WD",
@@ -342,6 +342,11 @@ def plan(name: str) -> list[dict]:
                 for cycle in range(2) for scene, palettes in families for p in range(3)]
     if name == "radiance":
         families = (("radiance-polar", (7, 3, 2)), ("radiance-nebula", (1, 5, 2)), ("radiance-expeditions", (7, 5, 1)))
+        return [dict(scene=scene, preset=p, palette=palettes[p], rows=16, parallel=1, compute=1,
+                     transport="stream", cycle=cycle)
+                for cycle in range(2) for scene, palettes in families for p in range(3)]
+    if name == "prism":
+        families = (("prism-gates", (2, 3, 5)), ("prism-life", (7, 4, 3)), ("prism-expeditions", (2, 5, 1)), ("prism-topology", (2, 3, 5)), ("prism-architecture", (1, 7, 3)), ("prism-harmonics", (2, 5, 7)), ("prism-voyages", (5, 3, 1)), ("prism-manifolds", (2, 3, 5)), ("prism-monuments", (1, 6, 4)), ("prism-resonance", (7, 2, 5)), ("prism-gravity", (2, 3, 1)), ("prism-polyhedra", (2, 3, 5)), ("prism-arcades", (1, 6, 4)), ("prism-fields", (7, 2, 5)), ("prism-infinity", (2, 3, 1)), ("prism-curvature", (2, 3, 5)), ("prism-megastructures", (1, 7, 2)), ("prism-weaves", (3, 5, 7)), ("prism-deepflight", (1, 5, 2)), ("prism-vector-assault", (2, 7, 1)), ("prism-tunnel-wars", (5, 7, 3)), ("prism-battlezone-horizons", (7, 1, 3)), ("prism-arcade-flux", (2, 5, 1)), ("prism-space-battle", (2, 1, 5)), ("prism-vector-racing", (7, 3, 2)), ("prism-vector-mazes", (7, 1, 5)), ("prism-planetary", (2, 3, 1)))
         return [dict(scene=scene, preset=p, palette=palettes[p], rows=16, parallel=1, compute=1,
                      transport="stream", cycle=cycle)
                 for cycle in range(2) for scene, palettes in families for p in range(3)]
@@ -762,7 +767,7 @@ def main() -> None:
     cap = sub.add_parser("capture", help="Capture finite benchmarks from already installed VISI0NS firmware")
     cap.add_argument("--port", required=True); cap.add_argument("--expected-mac", required=True)
     cap.add_argument("--expected-source"); cap.add_argument("--out", type=Path, required=True)
-    cap.add_argument("--plan", choices=("quick", "portfolio", "endurance", "display", "transport", "damage", "compute", "models", "voxelworld", "tidelock", "voxelrows", "voxelparallel", "voxeltransport", "voxelreference", "voxelrenaissance", "atlas", "strata", "volume", "kinetic", "aether", "hydrosphere", "nimbus", "radiance"), default="quick")
+    cap.add_argument("--plan", choices=("quick", "portfolio", "endurance", "display", "transport", "damage", "compute", "models", "voxelworld", "tidelock", "voxelrows", "voxelparallel", "voxeltransport", "voxelreference", "voxelrenaissance", "atlas", "strata", "volume", "kinetic", "aether", "hydrosphere", "nimbus", "radiance", "prism"), default="quick")
     cap.add_argument("--samples", type=int, choices=range(1,129), default=96, metavar="1..128")
     cap.add_argument("--timeout", type=float, default=180)
     kernels=sub.add_parser("kernels",help="Capture finite numerical gates and matched target kernel timings")

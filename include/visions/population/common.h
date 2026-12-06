@@ -79,6 +79,7 @@ enum SceneIndex : size_t { GateIndex, AshfireIndex, KaleidoIndex, GlyphfallIndex
   Amber003CacheIndex, Amber003MathIndex, Amber003WorkerIndex,
 #endif
   AtlasCelestialIndex, AtlasBiomesIndex, AtlasVoyagerIndex, StrataDepthsIndex, StrataSkyworksIndex, StrataFrontierIndex, VolumeRelicsIndex, VolumeLifeIndex, VolumeHorizonsIndex, KineticCosmosIndex, KineticLifeIndex, KineticMachinaIndex, AetherStormIndex, AetherEcologyIndex, AetherCosmosIndex, HydroMirrorIndex, HydroShoalsIndex, HydroRiversIndex, NimbusSkiesIndex, NimbusClimesIndex, NimbusExpeditionsIndex, RadiancePolarIndex, RadianceNebulaIndex, RadianceExpeditionsIndex,
+  PrismGatesIndex, PrismLifeIndex, PrismExpeditionsIndex, PrismTopologyIndex, PrismArchitectureIndex, PrismHarmonicsIndex, PrismVoyagesIndex, PrismManifoldsIndex, PrismMonumentsIndex, PrismResonanceIndex, PrismGravityIndex, PrismPolyhedraIndex, PrismArcadesIndex, PrismFieldsIndex, PrismInfinityIndex, PrismCurvatureIndex, PrismMegastructuresIndex, PrismWeavesIndex, PrismDeepflightIndex, PrismVectorAssaultIndex, PrismTunnelWarsIndex, PrismBattlezoneHorizonsIndex, PrismArcadeFluxIndex, PrismSpaceBattleIndex, PrismVectorRacingIndex, PrismVectorMazesIndex, PrismPlanetaryIndex,
   SceneCount };
 extern const SceneInfo kInfo[SceneCount];
 Scene* makeGate(); Scene* makeAshfire(); Scene* makeKaleido(); Scene* makeGlyphfall();
@@ -105,4 +106,11 @@ Scene* makeAetherStorm(); Scene* makeAetherEcology(); Scene* makeAetherCosmos();
 Scene* makeHydroMirror(); Scene* makeHydroShoals(); Scene* makeHydroRivers();
 Scene* makeNimbusSkies(); Scene* makeNimbusClimes(); Scene* makeNimbusExpeditions();
 Scene* makeRadiancePolar(); Scene* makeRadianceNebula(); Scene* makeRadianceExpeditions();
+Scene* makePrismGates(); Scene* makePrismLife(); Scene* makePrismExpeditions();
+Scene* makePrismTopology(); Scene* makePrismArchitecture(); Scene* makePrismHarmonics(); Scene* makePrismVoyages();
+Scene* makePrismManifolds(); Scene* makePrismMonuments(); Scene* makePrismResonance(); Scene* makePrismGravity();
+Scene* makePrismPolyhedra(); Scene* makePrismArcades(); Scene* makePrismFields(); Scene* makePrismInfinity();
+Scene* makePrismCurvature(); Scene* makePrismMegastructures(); Scene* makePrismWeaves(); Scene* makePrismDeepflight();
+Scene* makePrismVectorAssault(); Scene* makePrismTunnelWars(); Scene* makePrismBattlezoneHorizons(); Scene* makePrismArcadeFlux();
+Scene* makePrismSpaceBattle(); Scene* makePrismVectorRacing(); Scene* makePrismVectorMazes(); Scene* makePrismPlanetary();
 }} // namespace visions::population
