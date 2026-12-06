@@ -449,7 +449,8 @@ int main(int argc, char** argv) {
       "atlas-celestial", "atlas-biomes", "atlas-voyager",
       "strata-depths", "strata-skyworks", "strata-frontier",
       "volume-relics", "volume-life", "volume-horizons",
-      "kinetic-cosmos", "kinetic-life", "kinetic-machina"
+      "kinetic-cosmos", "kinetic-life", "kinetic-machina",
+      "aether-storm", "aether-ecology", "aether-cosmos"
     };
     require(count == population::SceneCount &&
             count == sizeof(expected) / sizeof(expected[0]),

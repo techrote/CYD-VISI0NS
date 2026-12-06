@@ -103,16 +103,20 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(nearest_rank([1],99),1)
         with self.assertRaises(ValueError):nearest_rank([],99)
     def test_plans(self):
-        self.assertEqual(len(SCENES),44)
+        self.assertEqual(len(SCENES),47)
         self.assertEqual(len(plan("portfolio")),len(SCENES)*3)
         portfolio = plan("portfolio")
         expected = ["plasma", "interference", "warp", "spectral", "fractal", "gate", "ashfire", "kaleido",
                     "glyphfall", "attractor", "flowfield", "morphogen", "excitable", "organism", "feedback",
                     "voxel", "reticulum", "fluid", "voxelworld", "tidelock",
-                    "squallglass", "canopy", "riftvoxel", "solarflux", "saltglass", "stormglass", "verdantsink", "citadelpass", "stormglass-v2a", "stormglass-v2b", "renaissance", "expedition", "atlas-celestial", "atlas-biomes", "atlas-voyager", "strata-depths", "strata-skyworks", "strata-frontier", "volume-relics", "volume-life", "volume-horizons", "kinetic-cosmos", "kinetic-life", "kinetic-machina"]
+                    "squallglass", "canopy", "riftvoxel", "solarflux", "saltglass", "stormglass", "verdantsink", "citadelpass", "stormglass-v2a", "stormglass-v2b", "renaissance", "expedition", "atlas-celestial", "atlas-biomes", "atlas-voyager", "strata-depths", "strata-skyworks", "strata-frontier", "volume-relics", "volume-life", "volume-horizons", "kinetic-cosmos", "kinetic-life", "kinetic-machina", "aether-storm", "aether-ecology", "aether-cosmos"]
         self.assertEqual([(c["scene"], c["preset"]) for c in portfolio],
                          [(scene, preset) for scene in expected for preset in range(3)])
-        self.assertEqual(len(portfolio), 132)
+        self.assertEqual(len(portfolio), 141)
+        aether = plan("aether")
+        self.assertEqual(len(aether), 18)
+        self.assertEqual([(c["cycle"], c["scene"], c["preset"]) for c in aether], [(r,s,p) for r in range(2) for s in ("aether-storm", "aether-ecology", "aether-cosmos") for p in range(3)])
+        self.assertTrue(all((c["rows"],c["parallel"],c["compute"],c["transport"])==(16,1,1,"stream") for c in aether))
         kinetic = plan("kinetic")
         self.assertEqual(len(kinetic), 18)
         self.assertEqual([(c["cycle"], c["scene"], c["preset"]) for c in kinetic], [(r,s,p) for r in range(2) for s in ("kinetic-cosmos", "kinetic-life", "kinetic-machina") for p in range(3)])

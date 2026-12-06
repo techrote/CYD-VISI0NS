@@ -52,7 +52,10 @@ const SceneInfo kInfo[SceneCount] = {
   {"volume-horizons", "DEEP HORIZONS", "Packed voxel volumes", "Finite viaducts, hollow mountains and a volcanic descent", "Travel speed", "Eye height", {"Cobalt Viaduct", "Hollow Mountain", "Ember Descent"}, 101376, 0x564f4c48u},
   {"kinetic-cosmos", "KINETIC COSMOS", "Animated voxel structures", "Orbiting satellites, rotating lattice cages and turning monumental rings", "Travel speed", "Eye height", {"Astral Orrery", "Tesseract Garden", "Gyre Cathedral"}, 101376, 0x4b494e43u},
   {"kinetic-life", "KINETIC LIFE", "Animated voxel structures", "Pulsating medusae, twisting helices and flapping flying mantas", "Travel speed", "Eye height", {"Medusa Sea", "Helix Gardens", "Manta Drift"}, 101376, 0x4b494e4cu},
-  {"kinetic-machina", "KINETIC MACHINA", "Animated voxel structures", "Turning rotors, floating lanterns and a continuous volcanic descent", "Travel speed", "Eye height", {"Clockwork Viaduct", "Monsoon Lanterns", "Furnace Run"}, 101376, 0x4b494e4du}
+  {"kinetic-machina", "KINETIC MACHINA", "Animated voxel structures", "Turning rotors, floating lanterns and a continuous volcanic descent", "Travel speed", "Eye height", {"Clockwork Viaduct", "Monsoon Lanterns", "Furnace Run"}, 101376, 0x4b494e4du},
+  {"aether-storm", "AETHER STORMS", "World-space particle landscapes", "Rain over islands, snowfall over ridges and windborne dust", "Travel speed", "Eye height", {"Rainlit Coast", "Blizzard Basin", "Sirocco Dunes"}, 98560, 0x41455453u},
+  {"aether-ecology", "LUMINOUS ECOLOGIES", "World-space particle landscapes", "Drifting fireflies, spores and rising luminous bubbles", "Travel speed", "Eye height", {"Firefly Fen", "Spore Bloom", "Pelagic Drift"}, 98560, 0x41455445u},
+  {"aether-cosmos", "CELESTIAL TEMPESTS", "World-space particle landscapes", "Meteor streaks, ion vortices and an ashfall descent", "Travel speed", "Eye height", {"Meteor Dusk", "Ion Vortex", "Ashfall Descent"}, 98560, 0x41455443u}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -81,6 +84,7 @@ Scene* createPopulationScene(size_t index) {
     case StrataDepthsIndex: return makeStrataDepths(); case StrataSkyworksIndex: return makeStrataSkyworks(); case StrataFrontierIndex: return makeStrataFrontier();
     case VolumeRelicsIndex: return makeVolumeRelics(); case VolumeLifeIndex: return makeVolumeLife(); case VolumeHorizonsIndex: return makeVolumeHorizons();
     case KineticCosmosIndex: return makeKineticCosmos(); case KineticLifeIndex: return makeKineticLife(); case KineticMachinaIndex: return makeKineticMachina();
+    case AetherStormIndex: return makeAetherStorm(); case AetherEcologyIndex: return makeAetherEcology(); case AetherCosmosIndex: return makeAetherCosmos();
     default: return nullptr;
   }
 }
