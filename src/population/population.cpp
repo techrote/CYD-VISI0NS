@@ -91,7 +91,22 @@ const SceneInfo kInfo[SceneCount] = {
   {"prism-space-battle", "SPACE BATTLE", "Optical geometry", "Original delta-wing craft, comets and asymmetric capital ships", "Travel speed", "Optical twist", {"Vector Dogfight", "Comet Pursuit", "Dreadnought Run"}, 98400, 0x50525342u},
   {"prism-vector-racing", "VECTOR RACING", "Optical geometry", "Curved roads, banked tracks and rolling hovercraft routes", "Travel speed", "Optical twist", {"Vector Grand Prix", "Neon Speedway", "Hover Rally"}, 98400, 0x50525652u},
   {"prism-vector-mazes", "VECTOR MAZES", "Optical geometry", "Branching maze alleys, fortified gateways and luminous brick walls", "Travel speed", "Optical twist", {"Vector Labyrinth", "Polygon Siege", "Brickfield"}, 98400, 0x5052564du},
-  {"prism-planetary", "PLANETARY APPROACHES", "Optical geometry", "Planetary limbs, docking bays and descending canyon slalom", "Travel speed", "Optical twist", {"Planetfall", "Starbase Dock", "Canyon Slalom"}, 98400, 0x50525041u}
+  {"prism-planetary", "PLANETARY APPROACHES", "Optical geometry", "Planetary limbs, docking bays and descending canyon slalom", "Travel speed", "Optical twist", {"Planetfall", "Starbase Dock", "Canyon Slalom"}, 98400, 0x50525041u},
+  {"vault-depths", "SUBTERRANEAN VAULTS", "Packed voxel volumes", "Solid basalt chambers, furnace stacks and porous organic crowns", "Travel speed", "Eye height", {"Basalt Catacombs", "Ember Foundry", "Viridian Rootvault"}, 101376, 0x564c5444u},
+  {"vault-relics", "ANCIENT MEGASTRUCTURES", "Packed voxel volumes", "Flooded temple terraces, elevated channels and ornamented solid gates", "Travel speed", "Eye height", {"Sunken Ziggurats", "Sapphire Aqueduct", "Obsidian Arcade"}, 101376, 0x564c5452u},
+  {"vault-expeditions", "DEEP VOXEL EXPEDITIONS", "Packed voxel volumes", "Continuous mineral, glacial and volcanic canyon descents through finite overpasses", "Travel speed", "Eye height", {"Faultline Descent", "Glacier Maw", "Furnace Deep"}, 101376, 0x564c5445u},
+  {"vault-bastions", "SKY BASTIONS", "Packed voxel volumes", "High keeps, suspended decks and crystalline bridgework", "Travel speed", "Eye height", {"Sky Bastion", "Copper Citadel", "Crystal Keep"}, 101376, 0x564c5442u},
+  {"vault-machina", "COLOSSAL MACHINA", "Packed voxel volumes", "Reactor spines, industrial pylon arrays and radial machine vaults", "Travel speed", "Eye height", {"Reactor Spine", "Foundry Array", "Gearvault"}, 101376, 0x564c544du},
+  {"vault-living", "LIVING MEGASTRUCTURES", "Packed voxel volumes", "Mycelial palaces, coral monoliths and giant root cathedrals", "Travel speed", "Eye height", {"Mycelial Palace", "Coral Monoliths", "Root Cathedral"}, 101376, 0x564c544cu},
+  {"vault-deepways", "DEEPWAYS", "Packed voxel volumes", "Descending sepulchres, ice ramparts and volcanic basilicas", "Travel speed", "Eye height", {"Sepulchre Steps", "Icefall Ramparts", "Magma Basilica"}, 101376, 0x564c5457u},
+  {"vault-skylines", "SKYLINE COLOSSI", "Packed voxel volumes", "Tower seas, elevated rail citadels and luminous excavation terraces", "Travel speed", "Eye height", {"Tower Sea", "Skyrail Citadel", "Neon Quarry"}, 101376, 0x564c5453u},
+  {"vault-geology", "GEOLOGIC CATHEDRALS", "Packed voxel volumes", "Crystalline basilicas, pale labyrinths and basalt needle forests", "Travel speed", "Eye height", {"Geode Basilica", "Salt Labyrinth", "Basalt Needles"}, 101376, 0x564c5447u},
+  {"vault-infrastructure", "INDUSTRIAL HORIZONS", "Packed voxel volumes", "Pipeline networks, descending conveyors and monumental turbine halls", "Travel speed", "Eye height", {"Pipeline Expanse", "Conveyor Gorge", "Turbine Cathedral"}, 101376, 0x564c5449u},
+  {"vault-xeno", "XENO MEGASTRUCTURES", "Packed voxel volumes", "Skeletal palaces, crystalline forests and descending meteor vaults", "Travel speed", "Eye height", {"Bone Palace", "Glass Forest", "Meteor Vault"}, 101376, 0x564c5458u},
+  {"vault-kinetic-machina", "KINETIC MACHINA", "Procedural moving voxel solids", "Pistons, shutters and lift platforms generated during projection without persistent arena growth", "Travel speed", "Eye height", {"Piston Foundry", "Shutter Reactor", "Liftworks"}, 101376, 0x564c544bu},
+  {"vault-transforming", "TRANSFORMING MONUMENTS", "Procedural moving voxel solids", "Iris structures, translating bastions and vertically phased bridge decks", "Travel speed", "Eye height", {"Iris Temple", "Sliding Bastion", "Phase Bridge"}, 101376, 0x564c5454u},
+  {"vault-biomechanics", "BIOMECHANICAL VAULTS", "Procedural moving voxel solids", "Pulsing coral engines, breathing mycelial caps and moving root gates", "Travel speed", "Eye height", {"Coral Engine", "Mycelial Breather", "Rootheart Gate"}, 101376, 0x564c544du},
+  {"vault-dynamic-expeditions", "DYNAMIC DESCENTS", "Procedural moving voxel solids", "Descending conveyor, counterweight and forge-elevator environments with moving solid machinery", "Travel speed", "Eye height", {"Conveyor Abyss", "Counterweight Chasm", "Forge Elevator"}, 101376, 0x564c5444u}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -131,6 +146,10 @@ Scene* createPopulationScene(size_t index) {
     case PrismCurvatureIndex: return makePrismCurvature(); case PrismMegastructuresIndex: return makePrismMegastructures(); case PrismWeavesIndex: return makePrismWeaves(); case PrismDeepflightIndex: return makePrismDeepflight();
     case PrismVectorAssaultIndex: return makePrismVectorAssault(); case PrismTunnelWarsIndex: return makePrismTunnelWars(); case PrismBattlezoneHorizonsIndex: return makePrismBattlezoneHorizons(); case PrismArcadeFluxIndex: return makePrismArcadeFlux();
     case PrismSpaceBattleIndex: return makePrismSpaceBattle(); case PrismVectorRacingIndex: return makePrismVectorRacing(); case PrismVectorMazesIndex: return makePrismVectorMazes(); case PrismPlanetaryIndex: return makePrismPlanetary();
+    case VaultDepthsIndex: return makeVaultDepths(); case VaultRelicsIndex: return makeVaultRelics(); case VaultExpeditionsIndex: return makeVaultExpeditions();
+    case VaultBastionsIndex: return makeVaultBastions(); case VaultMachinaIndex: return makeVaultMachina(); case VaultLivingIndex: return makeVaultLiving(); case VaultDeepwaysIndex: return makeVaultDeepways();
+    case VaultSkylinesIndex: return makeVaultSkylines(); case VaultGeologyIndex: return makeVaultGeology(); case VaultInfrastructureIndex: return makeVaultInfrastructure(); case VaultXenoIndex: return makeVaultXeno();
+    case VaultKineticMachinaIndex: return makeVaultKineticMachina(); case VaultTransformingIndex: return makeVaultTransforming(); case VaultBiomechanicsIndex: return makeVaultBiomechanics(); case VaultDynamicExpeditionsIndex: return makeVaultDynamicExpeditions();
     default: return nullptr;
   }
 }
