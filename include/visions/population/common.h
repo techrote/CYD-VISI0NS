@@ -69,7 +69,7 @@ enum SceneIndex : size_t { GateIndex, AshfireIndex, KaleidoIndex, GlyphfallIndex
   OceanIndex, CanopyVoxelIndex, RiftVoxelIndex, SolarFluxVoxelIndex,
   SaltglassDunesVoxelIndex, StormglassVoxelIndex, VerdantSinkVoxelIndex,
   CitadelVoxelIndex, StormglassV2AIndex, StormglassV2BIndex,
-  RenaissanceIndex, ExpeditionIndex, AtlasCelestialIndex, AtlasBiomesIndex, AtlasVoyagerIndex, StrataDepthsIndex, StrataSkyworksIndex, StrataFrontierIndex, VolumeRelicsIndex, VolumeLifeIndex, VolumeHorizonsIndex, KineticCosmosIndex, KineticLifeIndex, KineticMachinaIndex, AetherStormIndex, AetherEcologyIndex, AetherCosmosIndex, HydroMirrorIndex, HydroShoalsIndex, HydroRiversIndex, NimbusSkiesIndex, NimbusClimesIndex, NimbusExpeditionsIndex, SceneCount };
+  RenaissanceIndex, ExpeditionIndex, AtlasCelestialIndex, AtlasBiomesIndex, AtlasVoyagerIndex, StrataDepthsIndex, StrataSkyworksIndex, StrataFrontierIndex, VolumeRelicsIndex, VolumeLifeIndex, VolumeHorizonsIndex, KineticCosmosIndex, KineticLifeIndex, KineticMachinaIndex, AetherStormIndex, AetherEcologyIndex, AetherCosmosIndex, HydroMirrorIndex, HydroShoalsIndex, HydroRiversIndex, NimbusSkiesIndex, NimbusClimesIndex, NimbusExpeditionsIndex, RadiancePolarIndex, RadianceNebulaIndex, RadianceExpeditionsIndex, SceneCount };
 extern const SceneInfo kInfo[SceneCount];
 Scene* makeGate(); Scene* makeAshfire(); Scene* makeKaleido(); Scene* makeGlyphfall();
 Scene* makeAttractor(); Scene* makeFlowfield(); Scene* makeMorphogen(); Scene* makeExcitable();
@@ -94,4 +94,5 @@ Scene* makeKineticCosmos(); Scene* makeKineticLife(); Scene* makeKineticMachina(
 Scene* makeAetherStorm(); Scene* makeAetherEcology(); Scene* makeAetherCosmos();
 Scene* makeHydroMirror(); Scene* makeHydroShoals(); Scene* makeHydroRivers();
 Scene* makeNimbusSkies(); Scene* makeNimbusClimes(); Scene* makeNimbusExpeditions();
+Scene* makeRadiancePolar(); Scene* makeRadianceNebula(); Scene* makeRadianceExpeditions();
 }} // namespace visions::population

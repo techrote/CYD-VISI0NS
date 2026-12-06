@@ -61,7 +61,10 @@ const SceneInfo kInfo[SceneCount] = {
   {"hydro-rivers", "RIVER EXPEDITIONS", "Reflective wave landscapes", "Continuous descending river channels, moving rapids and reflective cliffs", "Travel speed", "Eye height", {"Torrent Gorge", "Obsidian Rapids", "Celestial Delta"}, 93184, 0x48594452u},
   {"nimbus-skies", "NIMBUS SKIES", "Layered cloud landscapes", "Animated cloud layers, alpine peaks and atmospheric depth", "Travel speed", "Eye height", {"Silver Cloudsea", "Sunset Anvil", "Boreal Cirrus"}, 100864, 0x4e494d53u},
   {"nimbus-climes", "FLOATING CLIMES", "Layered cloud landscapes", "Cloudbound archipelagos, storm basins and rolling green hills", "Travel speed", "Eye height", {"Skyglass Archipelago", "Thunderhead Basin", "Emerald Stratus"}, 100864, 0x4e494d43u},
-  {"nimbus-expeditions", "CLOUD EXPEDITIONS", "Layered cloud landscapes", "Continuous descents through moving cloud decks and canyon terrain", "Travel speed", "Eye height", {"Veilfall Gorge", "Tempest Run", "Sunlit Cloudpass"}, 100864, 0x4e494d45u}
+  {"nimbus-expeditions", "CLOUD EXPEDITIONS", "Layered cloud landscapes", "Continuous descents through moving cloud decks and canyon terrain", "Travel speed", "Eye height", {"Veilfall Gorge", "Tempest Run", "Sunlit Cloudpass"}, 100864, 0x4e494d45u},
+  {"radiance-polar", "POLAR RADIANCE", "Emissive voxel landscapes", "Folded auroral curtains above islands, dunes and alpine terrain", "Travel speed", "Eye height", {"Verdigris Aurora", "Magenta Veil", "Polar Crown"}, 99328, 0x52414450u},
+  {"radiance-nebula", "NEBULAR REALMS", "Emissive voxel landscapes", "Luminous plumes, nebular bands and glowing estuary mist", "Travel speed", "Eye height", {"Helium Gardens", "Violet Nebula", "Stellar Estuary"}, 99328, 0x5241444eu},
+  {"radiance-expeditions", "RADIANT EXPEDITIONS", "Emissive voxel landscapes", "Continuous descents through auroral, electrical and amber light fields", "Travel speed", "Eye height", {"Aurora Chasm", "Ionfall Run", "Amberlight Descent"}, 99328, 0x52414445u}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -93,6 +96,7 @@ Scene* createPopulationScene(size_t index) {
     case AetherStormIndex: return makeAetherStorm(); case AetherEcologyIndex: return makeAetherEcology(); case AetherCosmosIndex: return makeAetherCosmos();
     case HydroMirrorIndex: return makeHydroMirror(); case HydroShoalsIndex: return makeHydroShoals(); case HydroRiversIndex: return makeHydroRivers();
     case NimbusSkiesIndex: return makeNimbusSkies(); case NimbusClimesIndex: return makeNimbusClimes(); case NimbusExpeditionsIndex: return makeNimbusExpeditions();
+    case RadiancePolarIndex: return makeRadiancePolar(); case RadianceNebulaIndex: return makeRadianceNebula(); case RadianceExpeditionsIndex: return makeRadianceExpeditions();
     default: return nullptr;
   }
 }

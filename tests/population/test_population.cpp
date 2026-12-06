@@ -452,7 +452,8 @@ int main(int argc, char** argv) {
       "kinetic-cosmos", "kinetic-life", "kinetic-machina",
       "aether-storm", "aether-ecology", "aether-cosmos",
       "hydro-mirror", "hydro-shoals", "hydro-rivers",
-      "nimbus-skies", "nimbus-climes", "nimbus-expeditions"
+      "nimbus-skies", "nimbus-climes", "nimbus-expeditions",
+      "radiance-polar", "radiance-nebula", "radiance-expeditions"
     };
     require(count == population::SceneCount &&
             count == sizeof(expected) / sizeof(expected[0]),
