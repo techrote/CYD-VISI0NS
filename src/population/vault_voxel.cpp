@@ -55,7 +55,19 @@ constexpr Theme themes[]={
   {{9,11,31},{103,112,168},{43,77,129},{109,108,154},{165,145,204},{232,197,255},105,80,36},
   {{12,15,29},{112,145,155},{42,94,110},{111,121,127},{169,170,154},{109,242,225},103,84,35},
   {{22,9,19},{161,83,53},{105,48,31},{137,88,70},{198,125,72},{255,190,48},100,88,34},
-  {{7,16,33},{99,150,195},{31,92,142},{106,130,168},{170,195,218},{129,244,255},102,86,35}
+  {{7,16,33},{99,150,195},{31,92,142},{106,130,168},{170,195,218},{129,244,255},102,86,35},
+  {{13,8,24},{111,106,145},{48,74,112},{119,102,92},{189,133,72},{255,190,55},104,82,34},
+  {{5,19,33},{92,158,178},{27,96,136},{92,132,145},{151,181,178},{96,244,232},104,80,34},
+  {{9,10,31},{102,119,170},{42,79,133},{110,113,157},{176,157,205},{221,198,255},105,82,35},
+  {{10,18,34},{132,174,196},{38,101,139},{129,139,159},{191,176,134},{255,219,103},104,82,35},
+  {{22,10,24},{160,101,72},{105,55,37},{139,100,82},{196,139,83},{255,193,61},103,84,34},
+  {{7,12,30},{100,114,165},{40,78,129},{109,108,151},{170,149,201},{230,203,255},105,80,36},
+  {{5,20,27},{94,156,126},{31,92,75},{89,128,82},{140,181,98},{190,250,121},103,82,35},
+  {{5,18,34},{91,157,180},{27,96,139},{94,138,158},{157,204,199},{110,246,234},104,80,34},
+  {{16,9,22},{146,91,69},{91,52,39},{126,91,76},{188,132,80},{255,188,57},103,84,34},
+  {{8,13,31},{110,126,168},{45,82,129},{112,119,157},{177,162,205},{230,205,255},100,86,35},
+  {{15,13,27},{142,119,102},{61,81,105},{126,104,90},{188,151,104},{255,215,132},99,88,34},
+  {{30,7,16},{190,89,47},{137,39,17},{139,80,63},{199,118,69},{255,201,45},99,88,34}
 };
 constexpr std::array<uint16_t,MaxDepth+1> reciprocals(){std::array<uint16_t,MaxDepth+1> a{};for(unsigned z=2;z<=MaxDepth;++z)a[z]=uint16_t(65536u/z);return a;}
 constexpr auto reciprocal=reciprocals();
@@ -100,10 +112,16 @@ struct Coverage {
     if(bottom==lower){while(lower>upper&&!(free[(lower-1)/32]&(uint32_t(1)<<((lower-1)&31))))--lower;}
   }
 };
+struct DynamicPrep {
+  std::array<int16_t,Side> center{}; std::array<uint8_t,Side> datum{};
+  std::array<uint32_t,64> key{}; std::array<int16_t,64> keyWave{};
+  int16_t global0=0,global1=0;
+};
 class Vault final:public Scene {
   const unsigned family_;unsigned world_=0;uint32_t seed_=0,frame_=0;
   int x_=0,y_=0,eye_=0,yaw_=0,horizon_=-1;
   uint32_t* occupancy_=nullptr;uint16_t* materials_=nullptr;uint8_t* image_=nullptr;
+  const DynamicPrep* dynamic_prep_=nullptr;
   uint16_t colors_[256]{};uint16_t sky_[kHeight]{};
   const Theme& theme()const{return themes[world_];}
   int horizon()const{return horizon_<0?theme().horizon:horizon_;}
@@ -113,11 +131,32 @@ class Vault final:public Scene {
     const int fall=world_==6?56:world_==7?48:world_==8?64:
       world_==18?72:world_==19?56:world_==20?80:
       world_==23?60:world_==28?68:world_==32?76:
-      world_==42?64:world_==43?72:world_==44?88:0;
+      world_==42?64:world_==43?72:world_==44?88:
+      world_==54?56:world_==55?64:world_==56?72:0;
     if(fall)return x<=96?104-int(x*unsigned(fall)/96u):104-fall+int((x-96u)*unsigned(fall)/32u);
     return world_==1?32:world_==3?24:world_==12?34:world_==16?36:40;
   }
   int desiredEye(int q8,float y)const{const unsigned x=unsigned(q8)&QMask;return lerp(datum(x>>8),datum((x>>8)+1),int(x&255u))+theme().margin+int(unit(y)*24.0f+0.5f);}
+  unsigned depthLimit()const{return world_>=45?144u:MaxDepth;}
+  void prepareDynamic(DynamicPrep& prep)const{
+    for(unsigned gx=0;gx<Side;++gx){const unsigned wx=gx*2u+1u;prep.center[gx]=int16_t(center(int(wx*256u))/256);prep.datum[gx]=uint8_t(datum(wx));}
+    if(world_<45)for(unsigned by=0;by<8;++by)for(unsigned bx=0;bx<8;++bx){
+      const unsigned i=by*8+bx;const uint32_t key=mix(seed_^(bx*0x9e3779b9u)^(by*0x85ebca6bu));prep.key[i]=key;
+      const uint32_t phase=world_==35?frame_*448u+(key&16383u):world_==40?frame_*352u+(key&32767u):frame_*512u+(key&8191u);
+      prep.keyWave[i]=int16_t(sine(phase));
+    }
+    if(world_==34)prep.global0=int16_t(dynamicOsc(frame_*640u,7));
+    else if(world_==37)prep.global0=int16_t(dynamicOsc(frame_*448u,7));
+    else if(world_==41)prep.global0=int16_t(dynamicOsc(frame_*512u,5));
+    else if(world_==43){prep.global0=int16_t(dynamicOsc(frame_*416u,27));prep.global1=int16_t(dynamicOsc(frame_*416u+32768u,27));}
+    else if(world_==44)prep.global0=int16_t(dynamicOsc(frame_*384u,17));
+    else if(world_==45||world_==47||world_==52||world_==55){prep.global0=int16_t(dynamicOsc(frame_*384u,18));prep.global1=int16_t(dynamicOsc(frame_*384u+32768u,18));}
+    else if(world_==46||world_==50||world_==53||world_==56)prep.global0=int16_t(dynamicOsc(frame_*512u,7));
+    else if(world_==48)prep.global0=int16_t(dynamicOsc(frame_*448u,8));
+    else if(world_==49)prep.global0=int16_t(dynamicOsc(frame_*384u,12));
+    else if(world_==51)prep.global0=int16_t(dynamicOsc(frame_*352u,12));
+    else if(world_==54)prep.global0=int16_t(dynamicOsc(frame_*448u,10));
+  }
 #include "vault_advanced.inc"
   static unsigned column(int x,int y){return ((unsigned(y)>>9)&Mask)*Side+((unsigned(x)>>9)&Mask);}
   void build(){
@@ -507,6 +546,7 @@ class Vault final:public Scene {
           break;
         }
 #include "vault_advanced_cases.inc"
+#include "vault_performance_cases.inc"
         default: { // Magma Basilica: descending volcanic nave and luminous lava buttresses.
           if(rib<=4&&dist<=29){
             const int vault=base+61+std::max(0,28-dist)*2;
@@ -534,13 +574,14 @@ class Vault final:public Scene {
   void buildSky(){for(int y=0;y<kHeight;++y)sky_[y]=pack(blend(theme().sky0,theme().sky1,clamp(y*255/std::max(1,horizon()),0,255)));}
   void columns(unsigned begin,unsigned work_end,bool parallel){
     const int dx=sine(uint32_t(yaw_)+16384u),dy=sine(uint32_t(yaw_)),hor=horizon(),focal=theme().focal;
+    const DynamicPrep* prep=dynamic_prep_;
     for(unsigned work=begin;work<work_end;++work){
-      const int x=int(voxelColumn(work,parallel,false)),rx=(dx-dy*(x-kWidth/2)/190)/128,ry=(dy+dx*(x-kWidth/2)/190)/128;
+      const int x=int(voxelColumn(work,parallel,true)),rx=(dx-dy*(x-kWidth/2)/190)/128,ry=(dy+dx*(x-kWidth/2)/190)/128;
       uint32_t sx=uint32_t(x_+rx*2),sy=uint32_t(y_+ry*2);Coverage visible;
-      for(unsigned z=2;z<=MaxDepth&&visible.remaining;++z){
+      for(unsigned z=2,limit=depthLimit();z<=limit&&visible.remaining;++z){
         const unsigned wx=(sx>>9)&Mask,wy=(sy>>9)&Mask,i=wy*Side+wx;sx+=uint32_t(rx);sy+=uint32_t(ry);
         uint32_t bits=occupancy_[i];uint16_t mats=materials_[i];
-        if(world_>=33)dynamicColumn(wx,wy,bits,mats,frame_);
+        if(world_>=33)dynamicColumn(wx,wy,bits,mats,frame_,prep);
         while(bits){
           const unsigned lo=volumeFirstBit(bits),hi=volumeRunEnd(bits,lo);bits&=~volumeBand(lo,hi);
           // Group contiguous material bands inside the finite occupied run.
@@ -581,7 +622,13 @@ class Vault final:public Scene {
       }
     }
   }
-  void project(ComputeExecutor* worker){std::fill(image_,image_+Pixels,uint8_t(0));buildSky();if(!worker){columns(0,kWidth,false);return;}worker->forRows(kWidth,[](void* p,unsigned a,unsigned b){static_cast<Vault*>(p)->columns(a,b,true);},this);}
+  void project(ComputeExecutor* worker){
+    std::fill(image_,image_+Pixels,uint8_t(0));
+    DynamicPrep prep{};if(world_>=33){prepareDynamic(prep);dynamic_prep_=&prep;}
+    if(!worker)columns(0,kWidth,false);
+    else worker->forRows(kWidth,[](void* p,unsigned a,unsigned b){static_cast<Vault*>(p)->columns(a,b,true);},this);
+    dynamic_prep_=nullptr;
+  }
   uint32_t occupiedAt(unsigned i,uint32_t atFrame)const{
     uint32_t bits=occupancy_[i];
     if(world_>=33){uint16_t mats=materials_[i];dynamicColumn(i%Side,i/Side,bits,mats,atFrame);}
@@ -599,14 +646,14 @@ class Vault final:public Scene {
     occupancy_=a.array<uint32_t>(Cells);materials_=a.array<uint16_t>(Cells);image_=a.array<uint8_t>(Pixels);
     if(!occupancy_||!materials_||!image_)return false;
     world_=family_*3+preset%3;seed_=seed?seed:info().default_seed;frame_=0;horizon_=-1;x_=9*256;y_=center(x_);eye_=desiredEye(x_,0.5f);
-    yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);build();buildColors();project(nullptr);return !a.failed()&&safe(x_,y_,eye_,frame_);
+    yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);build();buildColors();buildSky();project(nullptr);return !a.failed()&&safe(x_,y_,eye_,frame_);
   }
   void update(const FrameContext& f)override{
     const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
     if(safe(nx,ny,ne,frame_+1u)){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);
-    horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;++frame_;project(f.compute);
+    const int nextH=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;if(nextH!=horizon_){horizon_=nextH;buildSky();}++frame_;project(f.compute);
   }
-  void setHorizonRow(int16_t row,const Parameters&)override{horizon_=row>=32?clamp(row,32,144):-1;project(nullptr);}
+  void setHorizonRow(int16_t row,const Parameters&)override{const int nextH=row>=32?clamp(row,32,144):-1;if(nextH!=horizon_){horizon_=nextH;buildSky();}project(nullptr);}
   void renderSpan(int x,int y,int count,uint16_t* dst,const RenderContext& r)const override{
     const int sunx=world_==5?218:246,suny=world_==7?45:29,rad=world_==7?18:12;
     const uint16_t sun=colors_[1+3*31+27];
@@ -648,6 +695,10 @@ Scene* makeVaultKineticMachina(){return new(std::nothrow)Vault(11);}
 Scene* makeVaultTransforming(){return new(std::nothrow)Vault(12);}
 Scene* makeVaultBiomechanics(){return new(std::nothrow)Vault(13);}
 Scene* makeVaultDynamicExpeditions(){return new(std::nothrow)Vault(14);}
+Scene* makeVaultRapidMachina(){return new(std::nothrow)Vault(15);}
+Scene* makeVaultLeanMonuments(){return new(std::nothrow)Vault(16);}
+Scene* makeVaultPulseBiomes(){return new(std::nothrow)Vault(17);}
+Scene* makeVaultVelocityDescents(){return new(std::nothrow)Vault(18);}
 #if !defined(ARDUINO)
 bool vaultCoverageOracle(){
   // Compare the actual visibility writer against a scalar nearest-span oracle.
@@ -669,7 +720,7 @@ bool vaultCoverageOracle(){
 }
 bool inspectVault(const Scene& s,VaultAudit& a){
   bool admitted=false;
-  for(unsigned i=VaultDepthsIndex;i<=VaultDynamicExpeditionsIndex;++i)admitted=admitted||&s.info()==&kInfo[i];
+  for(unsigned i=VaultDepthsIndex;i<=VaultVelocityDescentsIndex;++i)admitted=admitted||&s.info()==&kInfo[i];
   if(!admitted)return false;
   static_cast<const Vault&>(s).audit(a);return true;
 }
