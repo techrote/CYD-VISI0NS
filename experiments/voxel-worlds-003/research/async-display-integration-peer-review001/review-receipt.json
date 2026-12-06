@@ -1,0 +1,102 @@
+{
+  "scope": "Independent final finite-display wrapper source/native/bounds/target/provenance peer review; no ports or shared/candidate edits",
+  "result": "PASS",
+  "nonblocking": "Frozen candidate README formula typography is mojibake; use ASCII when adopting docs",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 21,
+      "sha256": "ef2d3a662976b2c26a55d13b98b4be552bc693a37d446e8f29db5ea5b32a3b90"
+    },
+    {
+      "path": "bounds-replay001/capacity-tree/include/visions/build.h",
+      "bytes": 909,
+      "sha256": "f0a06cdeb6b01832979b45da1ba531a201128e91eab29db80150ccd96c56997e"
+    },
+    {
+      "path": "bounds-replay001/capacity-tree/src/kernel_scenes/registry.cpp",
+      "bytes": 1731,
+      "sha256": "c1ecd5ee30120a8c085dca02bdb3d1cf3eb5306eb1f0fb1a3a6b186e7231514d"
+    },
+    {
+      "path": "bounds-replay001/capacity-tree/src/platform/esp32/main.cpp",
+      "bytes": 59438,
+      "sha256": "ea74acf4b7bec5a9a9c25c0d56ff30270deccdc643a612397e5601cc7cf35f8e"
+    },
+    {
+      "path": "bounds-replay001/capacity-tree/src/platform/esp32/telemetry.h",
+      "bytes": 1772,
+      "sha256": "17b2f5d56903dcaa1a2d06a334d252961cc89849c58137efe42723a73a9a7bec"
+    },
+    {
+      "path": "bounds-replay001/capacity-tree/src/population/population.cpp",
+      "bytes": 11918,
+      "sha256": "b0fdbd07529c24c33746795b6c557a2b87a37f060c6321e83a84ef2a7353d86e"
+    },
+    {
+      "path": "bounds-replay001/capacity-tree/tests/display/check_telemetry_capacity.py",
+      "bytes": 6360,
+      "sha256": "eccb862ebb62c7df51f5efffdaf3edf213a5962e3f1c8f161a897458ee4ea0dd"
+    },
+    {
+      "path": "bounds-replay001/normal-capacity.log",
+      "bytes": 3778,
+      "sha256": "8a6a6c1f81e188432a1b9acacfc7d299fa6bc338154cd47e3fa160a740d16a7b"
+    },
+    {
+      "path": "bounds-replay001/results.json",
+      "bytes": 9410,
+      "sha256": "43538f3d4c2018da2cf1449919a4477c4657a19971ce80851341b2f132454b6d"
+    },
+    {
+      "path": "final-checks.json",
+      "bytes": 1198,
+      "sha256": "0c1157ff67b760b2d96f3a079df35a70d9f2bd05f0c1495df135c1551b54133f"
+    },
+    {
+      "path": "final_audit.py",
+      "bytes": 3886,
+      "sha256": "022fa2f72b0135c66bd2a9bbe894c97f2262de14569e354cdf9f5b05c9a0deca"
+    },
+    {
+      "path": "host-commands.jsonl",
+      "bytes": 18971,
+      "sha256": "9291468e55b7952d62feb82953a7cf83205b253229871cc6e012081b5a43dff9"
+    },
+    {
+      "path": "host-results.json",
+      "bytes": 38410,
+      "sha256": "48c178282f3642bb6a3275ad7b40889090097840a64e9ed4dddc505589879062"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9988,
+      "sha256": "140df68a26f258ef65c48a143b1a8ef005862bceba8ece40dabd06d4b4a8a338"
+    },
+    {
+      "path": "replay_host.py",
+      "bytes": 2463,
+      "sha256": "2f6aff9705f4e02109d927ac484fb730dbe48cd7b67ef2738b9c19f56fe6613a"
+    },
+    {
+      "path": "target-checks.json",
+      "bytes": 75536,
+      "sha256": "6b066a3b5cdb465d83bb2c4bcf3d4832a3637a49be67089fad69e542ce0777ce"
+    },
+    {
+      "path": "target-commands.jsonl",
+      "bytes": 228892,
+      "sha256": "e8007dbab28f0441910304719715add4b47abaa467dff274931a86bb0efb2851"
+    },
+    {
+      "path": "verify_target.py",
+      "bytes": 5979,
+      "sha256": "9166721a06e5710ac214eb2ba9a62a6107a6355a0e8b45cd5af2e8ab9daf36bf"
+    }
+  ]
+}

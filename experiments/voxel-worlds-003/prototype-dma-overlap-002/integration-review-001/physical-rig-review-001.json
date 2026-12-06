@@ -1,0 +1,37 @@
+{
+  "status": "PASS_AFTER_RAW_ORDER_CORRECTION",
+  "scope": "source review and offline tests; no physical execution",
+  "offline_test_groups": 8,
+  "inputs": [
+    {
+      "path": "experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/capture.py",
+      "size": 6039,
+      "sha256": "ea9404ed8d71991377283ac1866e438c66dd92cb93067ba957c791ed2e6c9e9e"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/rig.py",
+      "size": 4139,
+      "sha256": "4cec9e281df13bc4b4a903d866d7b6d4fbca56187b2f929ccb4a6bdbef0fb6da"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/analyze_dma.py",
+      "size": 6153,
+      "sha256": "d606d5caeea195a17cc56070d1e0e43e145c56ca382127ec59e5711a2bda5938"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/test_rig.py",
+      "size": 6210,
+      "sha256": "9343e9133ffb94f578e75760a478a2d0c46bf88e3d3a5b7d79b02b71414cd2db"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/tool-validation-002.log",
+      "size": 879,
+      "sha256": "2b3ba76383f91322d50482c34f436fc27b9ba3e341c5404131af08769dfb4874"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-dma-overlap-002/integration-review-001/PHYSICAL-RIG-REVIEW.md",
+      "size": 2605,
+      "sha256": "4587d4797b239ae90b673e26aa54166f6de57d0f4f974b01d8dfe60d3767ed07"
+    }
+  ]
+}

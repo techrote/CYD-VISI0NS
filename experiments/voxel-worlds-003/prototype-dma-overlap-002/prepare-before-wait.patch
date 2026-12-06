@@ -1,0 +1,248 @@
+--- a/include/visions/display/pipeline.h
++++ b/include/visions/display/pipeline.h
+@@ -21,6 +21,10 @@
+  public:
+   virtual ~Sink() = default;
+   virtual bool beginFrame() = 0;
++  // Optional conversion of a free peer buffer before the preceding DMA drains.
++  // Must not mutate any overlapping outstanding borrow or issue display work.
++  // prepare() does not borrow the buffer; endFrame() discards prepared state.
++  virtual bool prepare(Rect, uint16_t*) { return true; }
+   virtual bool submit(Rect rect, uint16_t* pixels) = 0;
+   virtual bool wait() = 0;
+   virtual void endFrame() = 0;
+@@ -68,6 +72,11 @@
+   unsigned strip_rows = 8;
+   unsigned tile_width = 16;
+   unsigned tile_height = 16;
++#if defined(VISIONS_PREPARE_BEFORE_WAIT) && VISIONS_PREPARE_BEFORE_WAIT
++  bool prepare_before_wait = true;
++#else
++  bool prepare_before_wait = false;
++#endif
+ };
+ 
+ struct FrameStats {
+@@ -77,7 +86,8 @@
+   uint64_t worker_join_us = 0;
+   uint64_t compose_us = 0;
+   uint64_t compare_us = 0;
+-  uint64_t submit_us = 0;      // includes byte-order conversion in target sink.
++  uint64_t prepare_us = 0;     // CPU conversion before prior DMA drain; may overlap it.
++  uint64_t submit_us = 0;      // legacy conversion, or prepared DMA submission.
+   uint64_t wait_us = 0;        // explicit wait call time, not whole DMA duration.
+   uint64_t transfer_ownership_us = 0; // submit entry -> observed release; overlaps raster.
+   uint64_t completion_observed_us = 0; // last wait return, relative to frame start.
+--- a/src/display/pipeline.cpp
++++ b/src/display/pipeline.cpp
+@@ -150,6 +150,14 @@
+       stats.compare_us += elapsed(c, clock);
+     }
+     if (changed) {
++      if (config_.prepare_before_wait) {
++        // Cache comparison/copy and composition remain in native byte order.
++        // Only this free peer is converted while DMA owns the other buffer.
++        const uint64_t p = clock.now();
++        const bool prepared = sink.prepare(rect, pixels);
++        stats.prepare_us += elapsed(p, clock);
++        if (!prepared) return false;
++      }
+       // Rendering above overlapped the previous DMA. It touched only its peer
+       // buffer. The old transfer must drain before a new one is accepted.
+       if (!drain()) return false;
+--- a/include/visions/display/esp32.h
++++ b/include/visions/display/esp32.h
+@@ -17,6 +17,7 @@
+  public:
+   explicit LovyanSink(lgfx::LGFX_Device& lcd) : lcd_(lcd) {}
+   bool beginFrame() override;
++  bool prepare(Rect rect, uint16_t* pixels) override;
+   bool submit(Rect rect, uint16_t* pixels) override;
+   bool wait() override;
+   void endFrame() override;
+@@ -24,6 +25,10 @@
+   lgfx::LGFX_Device& lcd_;
+   bool active_ = false;
+   bool pending_ = false;
++  uint16_t* pending_pixels_ = nullptr;
++  size_t pending_count_ = 0;
++  uint16_t* prepared_pixels_ = nullptr;
++  Rect prepared_rect_;
+ };
+ 
+ // Experimental continuous-address alternative: set a fullscreen RAMWR window
+@@ -36,6 +41,7 @@
+  public:
+   explicit LovyanStreamSink(lgfx::LGFX_Device& lcd) : lcd_(lcd) {}
+   bool beginFrame() override;
++  bool prepare(Rect rect, uint16_t* pixels) override;
+   bool submit(Rect rect, uint16_t* pixels) override;
+   bool wait() override;
+   void endFrame() override;
+@@ -44,6 +50,10 @@
+   int next_y_ = 0;
+   bool active_ = false;
+   bool pending_ = false;
++  uint16_t* pending_pixels_ = nullptr;
++  size_t pending_count_ = 0;
++  uint16_t* prepared_pixels_ = nullptr;
++  Rect prepared_rect_;
+ };
+ 
+ // One persistent worker, fixed stack, one outstanding job, no per-frame task or
+--- a/src/display/esp32.cpp
++++ b/src/display/esp32.cpp
+@@ -4,12 +4,36 @@
+ #include <esp_timer.h>
+ 
+ namespace visions::display {
++namespace {
++bool sameRect(Rect a, Rect b) {
++  return a.x==b.x && a.y==b.y && a.width==b.width && a.height==b.height;
++}
++bool borrowedOverlap(const uint16_t* a, size_t na, const uint16_t* b, size_t nb) {
++  if (!a || !b) return false;
++  const uintptr_t aa=reinterpret_cast<uintptr_t>(a), bb=reinterpret_cast<uintptr_t>(b);
++  return aa<=bb ? bb-aa<na*sizeof(uint16_t) : aa-bb<nb*sizeof(uint16_t);
++}
++}
++
+ uint64_t esp32Micros(void*) { return static_cast<uint64_t>(esp_timer_get_time()); }
+ 
+ bool LovyanSink::beginFrame() {
+   if (active_ || lcd_.width() != kWidth || lcd_.height() != kHeight || lcd_.getColorDepth() != 16) return false;
+   lcd_.startWrite();
+   active_ = true;
++  return true;
++}
++
++
++bool LovyanSink::prepare(Rect rect, uint16_t* pixels) {
++  const Rect valid=clipped(rect);
++  const size_t count=static_cast<size_t>(rect.width>0 ? rect.width : 0)*(rect.height>0 ? rect.height : 0);
++  if (!active_ || prepared_pixels_ || !pixels || (reinterpret_cast<uintptr_t>(pixels)&3u) ||
++      !lgfx::heap_capable_dma(pixels) || !sameRect(valid,rect) || !count ||
++      borrowedOverlap(pixels,count,pending_pixels_,pending_count_)) return false;
++
++  swapRgb565Scalar(pixels,count);
++  prepared_pixels_=pixels; prepared_rect_=rect;
+   return true;
+ }
+ 
+@@ -19,9 +43,10 @@
+       valid.x != rect.x || valid.y != rect.y || valid.width != rect.width || valid.height != rect.height ||
+       rect.width <= 0 || rect.height <= 0) return false;
+   const size_t count = static_cast<size_t>(rect.width) * rect.height;
+-  // Native RGB565 -> SPI byte order. Ownership is already transferred to this
+-  // adapter; the pipeline will render into the other buffer during DMA.
+-  swapRgb565Scalar(pixels,count);
++  if (prepared_pixels_ && (prepared_pixels_!=pixels || !sameRect(prepared_rect_,rect))) return false;
++  if (!prepared_pixels_) swapRgb565Scalar(pixels,count);
++  prepared_pixels_=nullptr;
++  pending_pixels_=pixels; pending_count_=count;
+   lcd_.pushImageDMA(rect.x, rect.y, rect.width, rect.height,
+                    reinterpret_cast<const lgfx::swap565_t*>(pixels));
+   pending_ = true;
+@@ -29,12 +54,13 @@
+ }
+ 
+ bool LovyanSink::wait() {
+-  if (pending_) { lcd_.waitDMA(); pending_ = false; }
++  if (pending_) { lcd_.waitDMA(); pending_ = false; pending_pixels_=nullptr; pending_count_=0; }
+   return true; // LovyanGFX exposes completion but no transfer-error result here.
+ }
+ 
+ void LovyanSink::endFrame() {
+   wait();
++  prepared_pixels_=nullptr;
+   if (active_) { lcd_.endWrite(); active_ = false; }
+ }
+ 
+@@ -47,12 +73,28 @@
+   return true;
+ }
+ 
++
++bool LovyanStreamSink::prepare(Rect rect, uint16_t* pixels) {
++  const Rect valid=clipped(rect);
++  const size_t count=static_cast<size_t>(rect.width>0 ? rect.width : 0)*(rect.height>0 ? rect.height : 0);
++  if (!active_ || prepared_pixels_ || !pixels || (reinterpret_cast<uintptr_t>(pixels)&3u) ||
++      !lgfx::heap_capable_dma(pixels) || !sameRect(valid,rect) || !count ||
++      borrowedOverlap(pixels,count,pending_pixels_,pending_count_)) return false;
++  if (rect.x!=0 || rect.width!=kWidth || rect.y!=next_y_) return false;
++  swapRgb565Scalar(pixels,count);
++  prepared_pixels_=pixels; prepared_rect_=rect;
++  return true;
++}
++
+ bool LovyanStreamSink::submit(Rect rect, uint16_t* pixels) {
+   if (!active_ || pending_ || !pixels || (reinterpret_cast<uintptr_t>(pixels) & 3u) || !lgfx::heap_capable_dma(pixels) ||
+       rect.x != 0 || rect.width != kWidth || rect.y != next_y_ || rect.height <= 0 || rect.height > kHeight - next_y_)
+     return false;
+   const size_t count = static_cast<size_t>(rect.width) * rect.height;
+-  swapRgb565Scalar(pixels,count);
++  if (prepared_pixels_ && (prepared_pixels_!=pixels || !sameRect(prepared_rect_,rect))) return false;
++  if (!prepared_pixels_) swapRgb565Scalar(pixels,count);
++  prepared_pixels_=nullptr;
++  pending_pixels_=pixels; pending_count_=count;
+   lcd_.writePixelsDMA(reinterpret_cast<const lgfx::swap565_t*>(pixels), static_cast<int32_t>(count));
+   next_y_ += rect.height;
+   pending_ = true;
+@@ -60,12 +102,13 @@
+ }
+ 
+ bool LovyanStreamSink::wait() {
+-  if (pending_) { lcd_.waitDMA(); pending_ = false; }
++  if (pending_) { lcd_.waitDMA(); pending_ = false; pending_pixels_=nullptr; pending_count_=0; }
+   return true;
+ }
+ 
+ void LovyanStreamSink::endFrame() {
+   wait();
++  prepared_pixels_=nullptr;
+   if (active_) { lcd_.endWrite(); active_ = false; }
+ }
+ 
+--- a/src/platform/esp32/main.cpp
++++ b/src/platform/esp32/main.cpp
+@@ -74,7 +74,7 @@
+   uint32_t simulation,raster,compose,submit,wait,present,interval;
+   uint32_t main_render,worker_render,join,service_gap,free_heap,largest_block,steps;
+   uint32_t service,compare,transfer_ownership,completion_observed;
+-  uint32_t generated_pixels,transmitted_pixels,submissions,skipped_tiles;
++  uint32_t generated_pixels,transmitted_pixels,submissions,skipped_tiles,prepare;
+ };
+ Sample samples[kBenchMax];
+ enum class BenchState {Idle,Warmup,Collect,Dump,Finish};
+@@ -245,8 +245,8 @@
+   bench_external_commands=0;
+   bench=BenchState::Warmup;
+   cancelGestures();
+-  telemetry.line("{\"type\":\"bench_begin\",\"request_id\":%u,\"source\":\"%s\",\"scene\":\"%s\",\"preset\":%u,\"model\":\"%s\",\"palette\":%u,\"seed\":%u,\"x\":%.6f,\"y\":%.6f,\"horizon_override_row\":%d,\"hud\":%s,\"samples\":%u,\"warmup\":30,\"simulation\":\"one-fixed-step-per-present\",\"dt\":0.016666667,\"strip_rows\":%u,\"parallel\":%s,\"compute\":%s,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u}",
+-    bench_request_id,VISIONS_SOURCE_SHA,app->scene()->info().id,app->preset(),app->modelName(),app->paletteIndex(),app->seed(),params.x,params.y,app->horizonRow(),app->hud()?"true":"false",count,pipeline.config().strip_rows,parallel?"true":"false",compute_enabled?"true":"false",stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps);
++  telemetry.line("{\"type\":\"bench_begin\",\"request_id\":%u,\"source\":\"%s\",\"scene\":\"%s\",\"preset\":%u,\"model\":\"%s\",\"palette\":%u,\"seed\":%u,\"x\":%.6f,\"y\":%.6f,\"horizon_override_row\":%d,\"hud\":%s,\"samples\":%u,\"warmup\":30,\"simulation\":\"one-fixed-step-per-present\",\"dt\":0.016666667,\"strip_rows\":%u,\"parallel\":%s,\"compute\":%s,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u,\"prepare_before_wait\":%s}",
++    bench_request_id,VISIONS_SOURCE_SHA,app->scene()->info().id,app->preset(),app->modelName(),app->paletteIndex(),app->seed(),params.x,params.y,app->horizonRow(),app->hud()?"true":"false",count,pipeline.config().strip_rows,parallel?"true":"false",compute_enabled?"true":"false",stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps,pipeline.config().prepare_before_wait?"true":"false");
+ }
+ bool drainTelemetry() {
+   // Serial has no software TX buffer. Fitting service writes enter the FIFO;
+@@ -414,9 +414,9 @@
+   }
+   if(bench==BenchState::Dump&&bench_dump<bench_count) {
+     const auto& s=samples[bench_dump];
+-    if(telemetry.tryLine("{\"type\":\"sample\",\"request_id\":%u,\"i\":%u,\"sim_us\":%u,\"raster_us\":%u,\"compose_us\":%u,\"submit_us\":%u,\"wait_us\":%u,\"present_us\":%u,\"interval_us\":%u,\"main_render_us\":%u,\"worker_render_us\":%u,\"join_us\":%u,\"service_gap_us\":%u,\"heap_free\":%u,\"largest_block\":%u,\"steps\":%u,\"service_us\":%u,\"compare_us\":%u,\"transfer_ownership_us\":%u,\"completion_observed_us\":%u,\"generated_pixels\":%u,\"transmitted_pixels\":%u,\"submissions\":%u,\"skipped_tiles\":%u}",
++    if(telemetry.tryLine("{\"type\":\"sample\",\"request_id\":%u,\"i\":%u,\"sim_us\":%u,\"raster_us\":%u,\"compose_us\":%u,\"submit_us\":%u,\"wait_us\":%u,\"present_us\":%u,\"interval_us\":%u,\"main_render_us\":%u,\"worker_render_us\":%u,\"join_us\":%u,\"service_gap_us\":%u,\"heap_free\":%u,\"largest_block\":%u,\"steps\":%u,\"service_us\":%u,\"compare_us\":%u,\"transfer_ownership_us\":%u,\"completion_observed_us\":%u,\"generated_pixels\":%u,\"transmitted_pixels\":%u,\"submissions\":%u,\"skipped_tiles\":%u,\"prepare_us\":%u}",
+       bench_request_id,bench_dump,s.simulation,s.raster,s.compose,s.submit,s.wait,s.present,s.interval,s.main_render,s.worker_render,s.join,s.service_gap,s.free_heap,s.largest_block,s.steps,
+-      s.service,s.compare,s.transfer_ownership,s.completion_observed,s.generated_pixels,s.transmitted_pixels,s.submissions,s.skipped_tiles))++bench_dump;
++      s.service,s.compare,s.transfer_ownership,s.completion_observed,s.generated_pixels,s.transmitted_pixels,s.submissions,s.skipped_tiles,s.prepare))++bench_dump;
+   }
+   if(bench==BenchState::Dump&&bench_dump==bench_count)bench=BenchState::Finish;
+   if(bench==BenchState::Finish&&telemetry.free()>3000) {
+@@ -540,7 +540,7 @@
+       static_cast<uint32_t>(last_stats.main_render_us),static_cast<uint32_t>(last_stats.worker_render_us),static_cast<uint32_t>(last_stats.worker_join_us),
+       static_cast<uint32_t>(last_stats.max_service_gap_us),heapFree(),heapLargest(),steps,
+       static_cast<uint32_t>(last_stats.service_us),static_cast<uint32_t>(last_stats.compare_us),static_cast<uint32_t>(last_stats.transfer_ownership_us),static_cast<uint32_t>(last_stats.completion_observed_us),
+-      last_stats.generated_pixels,last_stats.transmitted_pixels,last_stats.submissions,last_stats.skipped_tiles};
++      last_stats.generated_pixels,last_stats.transmitted_pixels,last_stats.submissions,last_stats.skipped_tiles,static_cast<uint32_t>(last_stats.prepare_us)};
+     bench_previous_us=completed;if(bench_count==bench_requested){bench_cpu_end=board::cpuTicks();bench=BenchState::Dump;}
+   }
+   last_present_us=now;

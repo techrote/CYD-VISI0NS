@@ -1,0 +1,21 @@
+preset=0 frame=0 hash=8a8bf71e075014ed image=experiments\voxel-worlds-003\prototype-stormglass-v2x\v2g\build/stormglass-v2g-p0-f000.ppm
+preset=0 frame=180 hash=5da417dc82bfd819 image=experiments\voxel-worlds-003\prototype-stormglass-v2x\v2g\build/stormglass-v2g-p0-f180.ppm
+preset=0 frame=360 hash=82f5d38de9b2ce49 image=experiments\voxel-worlds-003\prototype-stormglass-v2x\v2g\build/stormglass-v2g-p0-f360.ppm
+preset=0 frame=540 hash=d3728c99d6e50c9c image=experiments\voxel-worlds-003\prototype-stormglass-v2x\v2g\build/stormglass-v2g-p0-f540.ppm
+preset=0 arena=101376/101376 object=2232 samples/update avg=15360 max=15360 replay=PASS horizon=PASS final=d3728c99d6e50c9c
+preset=1 frame=0 hash=87d22e852b7825f1 image=experiments\voxel-worlds-003\prototype-stormglass-v2x\v2g\build/stormglass-v2g-p1-f000.ppm
+preset=1 frame=180 hash=4a2139eba5619b96 image=experiments\voxel-worlds-003\prototype-stormglass-v2x\v2g\build/stormglass-v2g-p1-f180.ppm
+preset=1 frame=360 hash=9121a829021d47e4 image=experiments\voxel-worlds-003\prototype-stormglass-v2x\v2g\build/stormglass-v2g-p1-f360.ppm
+preset=1 frame=540 hash=1b29a5fbe4b03aaa image=experiments\voxel-worlds-003\prototype-stormglass-v2x\v2g\build/stormglass-v2g-p1-f540.ppm
+preset=1 arena=101376/101376 object=2232 samples/update avg=15360 max=15360 replay=PASS horizon=PASS final=1b29a5fbe4b03aaa
+preset=2 frame=0 hash=f66ca34ae713513f image=experiments\voxel-worlds-003\prototype-stormglass-v2x\v2g\build/stormglass-v2g-p2-f000.ppm
+preset=2 frame=180 hash=68831ebaa1e566af image=experiments\voxel-worlds-003\prototype-stormglass-v2x\v2g\build/stormglass-v2g-p2-f180.ppm
+preset=2 frame=360 hash=4de5cfbbf8861432 image=experiments\voxel-worlds-003\prototype-stormglass-v2x\v2g\build/stormglass-v2g-p2-f360.ppm
+preset=2 frame=540 hash=50be97fcd924a530 image=experiments\voxel-worlds-003\prototype-stormglass-v2x\v2g\build/stormglass-v2g-p2-f540.ppm
+preset=2 arena=101376/101376 object=2232 samples/update avg=15360 max=15360 replay=PASS horizon=PASS final=50be97fcd924a530
+control pace=0 eye=0 actual_eye=22 phase=32722 samples/update avg=15360 max=15360 state=ec86fbac9c3f8273 image=experiments\voxel-worlds-003\prototype-stormglass-v2x\v2g\build/stormglass-v2g-control-p0-h0-f180.ppm
+control pace=0 eye=1 actual_eye=28 phase=32722 samples/update avg=15360 max=15360 state=f7f97f942f0dd8fb image=experiments\voxel-worlds-003\prototype-stormglass-v2x\v2g\build/stormglass-v2g-control-p0-h1-f180.ppm
+control pace=1 eye=0 actual_eye=22 phase=46042 samples/update avg=15360 max=15360 state=69bc233edd8aa07b image=experiments\voxel-worlds-003\prototype-stormglass-v2x\v2g\build/stormglass-v2g-control-p1-h0-f180.ppm
+control pace=1 eye=1 actual_eye=28 phase=46042 samples/update avg=15360 max=15360 state=1b10597db939aadc image=experiments\voxel-worlds-003\prototype-stormglass-v2x\v2g\build/stormglass-v2g-control-p1-h1-f180.ppm
+control endpoint sweep pace=0/1 eye=22/28 verified; PASS
+Stormglass v2g host audition/replay PASS; no FPS or hardware claim.

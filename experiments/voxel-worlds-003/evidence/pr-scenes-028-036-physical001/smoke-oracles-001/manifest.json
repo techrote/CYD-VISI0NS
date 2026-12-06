@@ -1,0 +1,45 @@
+{
+  "scope": "NATIVE HOST SOFTWARE ORACLES; no physical FPS/LCD/optical result",
+  "profile": "fixed",
+  "package_source_commit": "7d9446cfb691287efe4ccadb7727d6bf0a9dd15c",
+  "package_source_tree_sha256": "718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410",
+  "firmware_inputs_dirty": false,
+  "package_image_sha256": "0e0c5e7d3d7263d8d329994496f3971fbfe13d6c3ccb7a8b5b1c5d111390fde4",
+  "native_executable": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\out\\pr-scenes-028-036-native001\\Release\\visions.exe",
+  "native_executable_sha256": "06862ae81f3873c1ebc16d4fcedb610551a0ae3e5476f8939a561d6ceb21b5e6",
+  "generator_sha256": "51892af8b211fe73a212c5c03b8c7ab8d0d0929456068cbf8d7b44daeebb62e8",
+  "native_commands_sha256": "a489db33993f5d8ce2c4fcdda0b2abfec3894fda26abd2efe3851ebcf733b661",
+  "helper_sha256": {
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/pr_rig.py": "e3718e41605bb2c22b174dcfd01684be2d416fbfbbdbec04599d514e20c2f2df",
+    "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/campaign.py": "8d82c27405ff1868d0850603c10264cd60ddcdc4fc32a4db87f5fbd7dede3b55",
+    "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/generate.py": "ca947d481efe99ac65a8a69247360d98ca63091a824496bde2bc89115a170520",
+    "tools/source_tree_fingerprint.py": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f"
+  },
+  "native_dirty_note": "Native CMake may mark unrelated worktree files dirty; full commit/tree marker must match target.",
+  "records": [
+    {
+      "scene": "atlas-celestial",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1096043587,
+      "steps": 126,
+      "arena_bytes": 101376,
+      "frame_hash": "27e3d5e07cebf691",
+      "state_hash": "a9b075e5e32634dd",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "atlas-celestial-p0-s1096043587-f126.png",
+      "rgb565le": "atlas-celestial-p0-s1096043587-f126.rgb565le",
+      "png_sha256": "6c976cdcd91fa0cf7786f8697a67af3e0cdd1b4b9882b4ace8734f160e498a33",
+      "rgb565le_sha256": "bcd4b732f097e170015cd1ebe4c7a1b3bb35fc6c663711990916b3c084cf82df"
+    }
+  ]
+}

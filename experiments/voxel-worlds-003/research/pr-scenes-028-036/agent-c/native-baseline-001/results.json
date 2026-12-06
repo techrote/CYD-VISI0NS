@@ -1,0 +1,28 @@
+{
+  "outcome": "PASS",
+  "scope": "Detached exactPR36 native MSVC Release; no target FPS/physical claim",
+  "source_commit": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+  "build": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-c\\build-pr-c-001",
+  "inputs_sha256": {
+    "CMakeLists.txt": "2b5ccbad8a992d6eb569d10422672ef277e3c151e8254cad52ac12458290f05e",
+    "include/visions/scene.h": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099",
+    "include/visions/population/common.h": "d934db90c86a265c3c8c24ea28141b3df2158f87d7257616f35b775627938af2",
+    "include/visions/population/voxel_projection.h": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d",
+    "include/visions/population/nimbus_voxel.h": "7a5f313c81d688e2143a8dce4f6e58fc7ac356fb6cc575b1015ad94cf4c0e627",
+    "include/visions/population/radiance_voxel.h": "27d3c3b5bddec67982a01a7229f09b7b14acde9155e09795a55c87a0a1f9aaa7",
+    "src/population/nimbus_voxel.cpp": "3cf32937d2a17735fc9966270f18e46fdcf0e98aafbc8184e6846fa2e737fbbf",
+    "src/population/radiance_voxel.cpp": "ffa6823358f2254732aa5f6b0b18897e0f7ab046e800b3fd72b6736e95b2646d",
+    "src/population/population.cpp": "caa8ea58ba032192cab642f63585c36fec44819ab4dad7ca43edc5141a49593a",
+    "tests/population/test_nimbus_voxel.cpp": "77a223b4de6c02ad21d645e91711cd8e67b0536e8f1c6f3c862d96a825800392",
+    "tests/population/test_radiance_voxel.cpp": "01091b9c6d354719233c9b10e5c6f05a314db500cadd05d30b3ceb7806b990d0",
+    "tools/evaluate.py": "7e2d8034d95f77a8828e9cc47c5fafd32a069df7a3c4feb944992d41bbb7ba17",
+    "tools/gallery.py": "72821ab33be1994e3fd023aa390e1d58d3ce1d4d6e6414ce49382faa274a97ec",
+    "tools/voxel_renaissance_gallery.py": "2a8d7b4124cc1dd5cd92d1050c32ab8889898ff79f3fcb2a139c5d5c5ed5a124"
+  },
+  "artifact_sha256": {
+    "visions.exe": "7ebfb5ba17cd1bbbc6a21c2eaf39c1f421545ef948f085739ac70d188a62ab51",
+    "visions_core.lib": "ee799fcbe4368a1d542196d66e3fade054d5bffa29de288c19871935cb169723",
+    "nimbus_voxel_tests.exe": "6cd623d3d4f5e8c8a08eeae7043882569483d8e1149b7fb4cb25c128aa258bf6",
+    "radiance_voxel_tests.exe": "34573ae69a2d77917db0b9d65c97ef3b44ab601a3ab88c1eea959f90c9e1ff7a"
+  }
+}

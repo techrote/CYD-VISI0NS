@@ -1,0 +1,85 @@
+{
+  "scope": "INDEPENDENT_PROJECTION_OPERATOR_AND_SCRATCH_LIFETIME_REVIEW",
+  "physical": "NOT-RUN",
+  "pass": true,
+  "recorded_utc": "2026-11-30T20:08:33.635623+00:00",
+  "source_sha256": {
+    "tests/population/compare_projection.cpp": "c8a49f675cd6b084d99df7f284f4b399cac989115a28f6d03e751070f76ed5ce",
+    "tests/population/PROJECTION-SPECTRUM.md": "9f9765b860a5fdc4463242e4ad82877d74eedc38727ec8b5a8601bb2efd9d963",
+    "src/population/fluid_kernels.cpp": "34d476d0a1439f1f4c95a82bbd1ba4d1f80cd612af5a9815a4b43c78239b3952",
+    "src/population/fluid.cpp": "d5a46efcd451a8e2ab3cfaae8a3f8b0ac37e6b9ed95e4663e638ec6cfcbd1ce6",
+    "include/visions/population/fluid.h": "0f4ad40a283646ae74504ea81989c896a970f27dddc7092910e8c8763b0c4c29",
+    "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711"
+  },
+  "retained_receipt_sha256": "596e6a506f78e92168ddaf7bd01c7915aa515fb3dd31dc52d5def6fed7a0d21c",
+  "independent_native_replay_cases": 40,
+  "all_retained_measurements_exact": true,
+  "csv_bytes_exact": true,
+  "native_command": "g++ -std=c++17 -O2 -fno-fast-math -ffp-contract=off -Iinclude src/population/fluid_kernels.cpp tests/population/compare_projection.cpp",
+  "operators": {
+    "divergence": "backward face differences",
+    "gradient": "forward cell-pressure differences",
+    "composition": "periodic nearest-neighbor Laplacian",
+    "adjoint": "D=-transpose(G)",
+    "jacobi_error_factor": "q=1-(4-2cos(kx)-2cos(ky))/6",
+    "cold_gradient_response": "q^n",
+    "aligned_warm_response": "0.75*q^n",
+    "pressure_constant_gauge": "unobservable in gradient; preserved by fixture",
+    "uniform_velocity": "zero divergence; retained exactly in all five tested iteration counts",
+    "kinetic_definition": "mean((u*u+v*v)/2); explicitly local to projection study"
+  },
+  "coarse_storage": {
+    "implemented": false,
+    "float_bytes": 4,
+    "available_plane_floats": 3072,
+    "levels": [
+      [
+        32,
+        24
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        8,
+        6
+      ]
+    ],
+    "buffers_per_level": 3,
+    "required_floats": 3024,
+    "required_bytes": 12096,
+    "unused_bytes": 192,
+    "lifetime": "next_v is dead after synchronous velocity-advection swap, unused by projection, then fully overwritten by synchronous dye prediction",
+    "not_established": [
+      "restriction/prolongation correctness",
+      "coarse operator scaling",
+      "warm-start/gauge handling",
+      "speedup",
+      "visual trajectory quality"
+    ]
+  },
+  "analytic_sweeps_to_residual": {
+    "x_50_10_1_percent": [
+      432,
+      1434,
+      2867
+    ],
+    "y_50_10_1_percent": [
+      243,
+      807,
+      1613
+    ],
+    "xy_50_10_1_percent": [
+      156,
+      516,
+      1031
+    ]
+  },
+  "limits": [
+    "finite seeded fixtures, not general floating-point proof",
+    "energy nonincrease assertion covers cold/aligned-warm fixtures, not arbitrary warm starts",
+    "FP32 checkerboard zero is symmetric-fixture cancellation",
+    "native replay confirms numerical records, not target performance"
+  ]
+}

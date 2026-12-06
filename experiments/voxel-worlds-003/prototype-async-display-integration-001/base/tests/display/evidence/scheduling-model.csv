@@ -1,0 +1,17 @@
+evidence,assumed_render_ns_per_pixel,mode,rows,assumed_SPI_MHz,assumed_window_us,frame_wall_us,raster_us,explicit_wait_us,ownership_us,wire_bytes,scratch_bytes
+assumed-scheduling-model,50,scanline,1,40,12,37440,3840,30720,33600,153600,640
+assumed-scheduling-model,50,strips,4,40,12,31504,3840,26944,31440,153600,5120
+assumed-scheduling-model,50,strips,8,40,12,31208,3840,27008,31080,153600,10240
+assumed-scheduling-model,50,strips,16,40,12,31156,3840,27136,30900,153600,20480
+assumed-scheduling-model,100,scanline,1,40,12,41280,7680,30720,33600,153600,640
+assumed-scheduling-model,100,strips,4,40,12,31568,7680,23168,31440,153600,5120
+assumed-scheduling-model,100,strips,8,40,12,31336,7680,23296,31080,153600,10240
+assumed-scheduling-model,100,strips,16,40,12,31412,7680,23552,30900,153600,20480
+assumed-scheduling-model,400,scanline,1,40,12,64320,30720,30720,33600,153600,640
+assumed-scheduling-model,400,strips,4,40,12,31952,30720,512,31440,153600,5120
+assumed-scheduling-model,400,strips,8,40,12,32104,30720,1024,31080,153600,10240
+assumed-scheduling-model,400,strips,16,40,12,32948,30720,2048,30900,153600,20480
+assumed-scheduling-model,800,scanline,1,40,12,95040,61440,30720,33600,153600,640
+assumed-scheduling-model,800,strips,4,40,12,62672,61440,512,61648,153600,5120
+assumed-scheduling-model,800,strips,8,40,12,62824,61440,1024,60776,153600,10240
+assumed-scheduling-model,800,strips,16,40,12,63668,61440,2048,59572,153600,20480

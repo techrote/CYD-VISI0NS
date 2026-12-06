@@ -11,6 +11,12 @@
 #include "citadel_voxel.h"
 #include "stormglass_v2a.h"
 #include "stormglass_v2b.h"
+#if defined(VISIONS_STORMGLASS_LMN_EXPERIMENT)
+#include "stormglass_lmn.h"
+#endif
+#if defined(VISIONS_AMBER003_EXPERIMENT)
+#include "amber003/amber003.h"
+#endif
 
 namespace visions { namespace population {
 const SceneInfo kInfo[SceneCount] = {
@@ -40,58 +46,87 @@ const SceneInfo kInfo[SceneCount] = {
   {"stormglass-v2a", "COBALT RUNNEL", "Voxel storm-ocean flight", "Low flight through a breached basalt sea wall above a rough cobalt channel.", "FLIGHT PACE", "EYE HEIGHT", {"COBALT BREAK", "EMBER BREACH", "GREEN TEMPEST"}, 101376, 0x53544732u},
   {"stormglass-v2b", "LOW SQUALL RUN", "Low-camera storm ocean", "A low flight follows a dark trough between close cross-swells and wind-torn foam.", "FLIGHT PACE", "WAVE CLEARANCE", {"BLACK SQUALL", "CROSS SWELL", "BLUE HOUR"}, 101376, 0x53515632u},
   {"renaissance", "RENAISSANCE", "Voxel landscapes", "Native procedural crystal, basalt and organic landscapes", "Travel speed", "Eye height", {"Crystal Floodlands", "Basalt Cathedral", "Mycelial Expanse"}, 101376, 0x52454e41u},
-  {"expedition", "EXPEDITION", "Voxel landscapes", "Continuous native canyon, city and dune routes", "Travel speed", "Eye height", {"Cloudfall Gorge", "Obsidian Metropolis", "Spectral Dunes"}, 101376, 0x45585045u},
-  {"atlas-celestial", "CELESTIAL ATLAS", "Voxel landscapes", "Native glacial fjords, volcanic calderas and planetary impact basins", "Travel speed", "Eye height", {"Aurora Fjords", "Cinder Caldera", "Pale Ring Basin"}, 101376, 0x41544c43u},
-  {"atlas-biomes", "ALIEN BIOMES", "Voxel landscapes", "Native coral atolls, fungal hills and luminous faultlands", "Travel speed", "Eye height", {"Coral Labyrinth", "Titan Garden", "Electric Badlands"}, 101376, 0x41544c42u},
-  {"atlas-voyager", "VOYAGER ATLAS", "Voxel landscapes", "Continuous travel through terraced watersheds, megaliths and glacial descents", "Travel speed", "Eye height", {"Terraced Eden", "Megalith Causeway", "Shardfall Pass"}, 101376, 0x41544c56u},
-  {"strata-depths", "SUBTERRANEAN ATLAS", "Dual-surface voxel worlds", "Flooded crystal grottos, fiery chambers and luminous caverns", "Travel speed", "Eye height", {"Lapis Grotto", "Ember Vault", "Spore Cathedral"}, 101376, 0x53545244u},
-  {"strata-skyworks", "SKYWORKS", "Dual-surface voxel worlds", "Vaulted aqueducts, layered canopy and covered megalithic passages", "Travel speed", "Eye height", {"Celestial Aqueduct", "Glasswood Sanctuary", "Hanging Monastery"}, 101376, 0x53545253u},
-  {"strata-frontier", "FRONTIER ATLAS", "Voxel landscapes", "Open eclipse dunes, mineral shoals and a continuous sandstone descent", "Travel speed", "Eye height", {"Eclipse Expanse", "Prismatic Shoals", "Saffron Escarpment"}, 101376, 0x53545246u},
-  {"volume-relics", "SKYBOUND RELICS", "Packed voxel volumes", "Finite arches, suspended islands and luminous gates with open voids", "Travel speed", "Eye height", {"Aether Arches", "Floating Citadel", "Halo Gate"}, 101376, 0x564f4c52u},
-  {"volume-life", "LIVING VOLUMES", "Packed voxel volumes", "Lantern crowns, porous coral and floating mineral masses", "Travel speed", "Eye height", {"Lantern Forest", "Coral Vaults", "Bioluminescent Drift"}, 101376, 0x564f4c4cu},
-  {"volume-horizons", "DEEP HORIZONS", "Packed voxel volumes", "Finite viaducts, hollow mountains and a volcanic descent", "Travel speed", "Eye height", {"Cobalt Viaduct", "Hollow Mountain", "Ember Descent"}, 101376, 0x564f4c48u},
-  {"kinetic-cosmos", "KINETIC COSMOS", "Animated voxel structures", "Orbiting satellites, rotating lattice cages and turning monumental rings", "Travel speed", "Eye height", {"Astral Orrery", "Tesseract Garden", "Gyre Cathedral"}, 101376, 0x4b494e43u},
-  {"kinetic-life", "KINETIC LIFE", "Animated voxel structures", "Pulsating medusae, twisting helices and flapping flying mantas", "Travel speed", "Eye height", {"Medusa Sea", "Helix Gardens", "Manta Drift"}, 101376, 0x4b494e4cu},
-  {"kinetic-machina", "KINETIC MACHINA", "Animated voxel structures", "Turning rotors, floating lanterns and a continuous volcanic descent", "Travel speed", "Eye height", {"Clockwork Viaduct", "Monsoon Lanterns", "Furnace Run"}, 101376, 0x4b494e4du},
-  {"aether-storm", "AETHER STORMS", "World-space particle landscapes", "Rain over islands, snowfall over ridges and windborne dust", "Travel speed", "Eye height", {"Rainlit Coast", "Blizzard Basin", "Sirocco Dunes"}, 98560, 0x41455453u},
-  {"aether-ecology", "LUMINOUS ECOLOGIES", "World-space particle landscapes", "Drifting fireflies, spores and rising luminous bubbles", "Travel speed", "Eye height", {"Firefly Fen", "Spore Bloom", "Pelagic Drift"}, 98560, 0x41455445u},
-  {"aether-cosmos", "CELESTIAL TEMPESTS", "World-space particle landscapes", "Meteor streaks, ion vortices and an ashfall descent", "Travel speed", "Eye height", {"Meteor Dusk", "Ion Vortex", "Ashfall Descent"}, 98560, 0x41455443u},
-  {"hydro-mirror", "MIRROR SEAS", "Reflective wave landscapes", "Animated wave geometry and mirrored islands under distinct skies", "Travel speed", "Eye height", {"Mirror Fjords", "Sunfire Lagoon", "Moonlit Tides"}, 93184, 0x4859444du},
-  {"hydro-shoals", "LIVING SHOALS", "Reflective wave landscapes", "Shallow reef and estuary bathymetry, shifting caustic-like light and ripples", "Travel speed", "Eye height", {"Glass Reef", "Kelp Estuary", "Bioluminescent Bay"}, 93184, 0x48594453u},
-  {"hydro-rivers", "RIVER EXPEDITIONS", "Reflective wave landscapes", "Continuous descending river channels, moving rapids and reflective cliffs", "Travel speed", "Eye height", {"Torrent Gorge", "Obsidian Rapids", "Celestial Delta"}, 93184, 0x48594452u},
-  {"nimbus-skies", "NIMBUS SKIES", "Layered cloud landscapes", "Animated cloud layers, alpine peaks and atmospheric depth", "Travel speed", "Eye height", {"Silver Cloudsea", "Sunset Anvil", "Boreal Cirrus"}, 100864, 0x4e494d53u},
-  {"nimbus-climes", "FLOATING CLIMES", "Layered cloud landscapes", "Cloudbound archipelagos, storm basins and rolling green hills", "Travel speed", "Eye height", {"Skyglass Archipelago", "Thunderhead Basin", "Emerald Stratus"}, 100864, 0x4e494d43u},
-  {"nimbus-expeditions", "CLOUD EXPEDITIONS", "Layered cloud landscapes", "Continuous descents through moving cloud decks and canyon terrain", "Travel speed", "Eye height", {"Veilfall Gorge", "Tempest Run", "Sunlit Cloudpass"}, 100864, 0x4e494d45u},
-  {"radiance-polar", "POLAR RADIANCE", "Emissive voxel landscapes", "Folded auroral curtains above islands, dunes and alpine terrain", "Travel speed", "Eye height", {"Verdigris Aurora", "Magenta Veil", "Polar Crown"}, 99328, 0x52414450u},
-  {"radiance-nebula", "NEBULAR REALMS", "Emissive voxel landscapes", "Luminous plumes, nebular bands and glowing estuary mist", "Travel speed", "Eye height", {"Helium Gardens", "Violet Nebula", "Stellar Estuary"}, 99328, 0x5241444eu},
-  {"radiance-expeditions", "RADIANT EXPEDITIONS", "Emissive voxel landscapes", "Continuous descents through auroral, electrical and amber light fields", "Travel speed", "Eye height", {"Aurora Chasm", "Ionfall Run", "Amberlight Descent"}, 99328, 0x52414445u},
-  {"prism-gates", "PRISM GATES", "Optical geometry", "Native glowing polygonal gateways and sweeping vaulted passages", "Travel speed", "Optical twist", {"Chromatic Gate", "Prism Basilica", "Kaleidoscope Drive"}, 98400, 0x50524947u},
-  {"prism-life", "PHOTON ECOLOGIES", "Optical geometry", "Animated light helices, connected filaments and luminous bell structures", "Travel speed", "Optical twist", {"Helical Reef", "Luminous Web", "Photon Jellyfield"}, 98400, 0x5052494cu},
-  {"prism-expeditions", "SPECTRAL VOYAGES", "Optical geometry", "Continuous flights through prisms, gyroscopic rings and a descending light sculpture", "Travel speed", "Optical twist", {"Quantum Causeway", "Eclipse Engine", "Spectral Abyss"}, 98400, 0x50524945u},
-  {"prism-topology", "PRISM TOPOLOGIES", "Optical geometry", "Closed mathematical surfaces and rotating polyhedra", "Travel speed", "Optical twist", {"Torus Nexus", "Moebius Ribbon", "Icosahedral Constellation"}, 98400, 0x5052544fu},
-  {"prism-architecture", "NEON ARCHITECTURE", "Optical geometry", "Luminous towers, petal vaults and projected four-dimensional cages", "Travel speed", "Optical twist", {"Neon Metropolis", "Lotus Vault", "Hypercube Procession"}, 98400, 0x50524152u},
-  {"prism-harmonics", "HARMONIC SCULPTURES", "Optical geometry", "Oscillating wire surfaces, Fourier ribbons and harmonic curves", "Travel speed", "Optical twist", {"Wavefront Ocean", "Harmonic Organ", "Lissajous Bloom"}, 98400, 0x50524841u},
-  {"prism-voyages", "OPTICAL VOYAGES", "Optical geometry", "Curved wire tunnels, helical stairways and a continuous falling route", "Travel speed", "Optical twist", {"Wormhole Weave", "Spiral Stairway", "Singularity Descent"}, 98400, 0x5052564fu},
-  {"prism-manifolds", "PRISM MANIFOLDS", "Optical geometry", "Closed knots, immersed bottle meshes and stellated polyhedra", "Travel speed", "Optical twist", {"Knotted Infinity", "Klein Passage", "Geodesic Star"}, 98400, 0x50524d4eu},
-  {"prism-monuments", "LIGHT MONUMENTS", "Optical geometry", "Connected aqueducts, Gothic vaults and animated toothed rotors", "Travel speed", "Optical twist", {"Neon Aqueduct", "Cathedral of Glass", "Orbital Foundry"}, 98400, 0x50524d4fu},
-  {"prism-resonance", "RESONANT SCULPTURES", "Optical geometry", "Standing-wave lattices, resonant strings and golden-angle crowns", "Travel speed", "Optical twist", {"Chladni Garden", "Resonant Harp", "Phyllotaxis Crown"}, 98400, 0x50525245u},
-  {"prism-gravity", "GRAVITATIONAL VOYAGES", "Optical geometry", "Modulated funnels, meandering roads and continuous optical descent", "Travel speed", "Optical twist", {"Gravity Well", "Serpentine Causeway", "Event Horizon Descent"}, 98400, 0x50524752u},
-  {"prism-polyhedra", "PRISM POLYHEDRA", "Optical geometry", "Rotating polyhedral cages, linked rings and sampled polynomial surfaces", "Travel speed", "Optical twist", {"Dodecahedral Choir", "Hopf Cascade", "Enneper Bloom"}, 98400, 0x5052504fu},
-  {"prism-arcades", "NEON ARCADES", "Optical geometry", "Stepped towers, suspended crossings and articulated gimbals", "Travel speed", "Optical twist", {"Neon Ziggurat", "Suspension Crossing", "Astral Articulator"}, 98400, 0x50524143u},
-  {"prism-fields", "RESONANT FIELDS", "Optical geometry", "Interference grids, braided helices and lobed spherical lattices", "Travel speed", "Optical twist", {"Interference Lattice", "Braided Flux", "Harmonic Sphere"}, 98400, 0x50524649u},
-  {"prism-infinity", "INFINITY VOYAGES", "Optical geometry", "Triangular tunnels, corkscrew rails and a continuous falling route", "Travel speed", "Optical twist", {"Tessellated Passage", "Chronospiral", "Zenith Fall"}, 98400, 0x5052494eu},
-  {"prism-curvature", "CURVED MANIFOLDS", "Optical geometry", "Waisted meshes, twisted transverse ribbons and interwoven orbital cages", "Travel speed", "Optical twist", {"Catenoid Chamber", "Helicoid Sail", "Triadic Orbit"}, 98400, 0x50524355u},
-  {"prism-megastructures", "LIGHT MEGASTRUCTURES", "Optical geometry", "Pointed truss vaults, faceted obelisks and axial turbine cages", "Travel speed", "Optical twist", {"Truss Cathedral", "Crystal Spires", "Dynamo Arcade"}, 98400, 0x50524d47u},
-  {"prism-weaves", "HARMONIC WEAVES", "Optical geometry", "Crossed Fourier ribbons, rotating rose curves and dual wave sheets", "Travel speed", "Optical twist", {"Fourier Loom", "Spherical Rosette", "Phase Garden"}, 98400, 0x50525745u},
-  {"prism-deepflight", "DEEPFLIGHT VOYAGES", "Optical geometry", "Decagonal panels, curved saddle vaults and a continuous 128-unit descent", "Travel speed", "Optical twist", {"Quasicrystal Corridor", "Hyperbolic Vault", "Horizon Cascade"}, 98400, 0x50524446u},
-  {"prism-vector-assault", "VECTOR ASSAULT", "Optical geometry", "Angular space formations, tumbling rocks and radial fortress structures", "Travel speed", "Optical twist", {"Asteroid Drift", "Interceptor Swarm", "Command Citadel"}, 98400, 0x50525641u},
-  {"prism-tunnel-wars", "TUNNEL WARS", "Optical geometry", "Descending web tunnels, trench walls and luminous reactor chambers", "Travel speed", "Optical twist", {"Tempest Well", "Prism Trench", "Lattice Reactor"}, 98400, 0x50525457u},
-  {"prism-battlezone-horizons", "BATTLEZONE HORIZONS", "Optical geometry", "Sparse ridge horizons, angular outposts and desert silhouettes", "Travel speed", "Optical twist", {"Wire Ridge", "Vector Outpost", "Neon Badlands"}, 98400, 0x50524248u},
-  {"prism-arcade-flux", "ARCADE FLUX", "Optical geometry", "Fast vector gates, orbital cages and descending landing-pad approaches", "Travel speed", "Optical twist", {"Star Lance", "Gravitar Orbit", "Lunar Vector"}, 98400, 0x50524146u},
-  {"prism-space-battle", "SPACE BATTLE", "Optical geometry", "Original delta-wing craft, comets and asymmetric capital ships", "Travel speed", "Optical twist", {"Vector Dogfight", "Comet Pursuit", "Dreadnought Run"}, 98400, 0x50525342u},
-  {"prism-vector-racing", "VECTOR RACING", "Optical geometry", "Curved roads, banked tracks and rolling hovercraft routes", "Travel speed", "Optical twist", {"Vector Grand Prix", "Neon Speedway", "Hover Rally"}, 98400, 0x50525652u},
-  {"prism-vector-mazes", "VECTOR MAZES", "Optical geometry", "Branching maze alleys, fortified gateways and luminous brick walls", "Travel speed", "Optical twist", {"Vector Labyrinth", "Polygon Siege", "Brickfield"}, 98400, 0x5052564du},
-  {"prism-planetary", "PLANETARY APPROACHES", "Optical geometry", "Planetary limbs, docking bays and descending canyon slalom", "Travel speed", "Optical twist", {"Planetfall", "Starbase Dock", "Canyon Slalom"}, 98400, 0x50525041u}
+  {"expedition", "EXPEDITION", "Voxel landscapes", "Continuous native canyon, city and dune routes", "Travel speed", "Eye height", {"Cloudfall Gorge", "Obsidian Metropolis", "Spectral Dunes"}, 101376, 0x45585045u}
+#if defined(VISIONS_STORMGLASS_LMN_EXPERIMENT)
+  ,{"stormglass-v2l", "LANTERN GORGE", "Stratified canyon voxel flight", "Low river flight with luminous seep cascades; PR27 visibility/depth experiment", "FLIGHT PACE", "EYE HEIGHT", {"BLUE HOUR", "SEEP LANTERNS", "EMBER STRATA"}, 101376, 0x4c414e54u}
+  ,{"stormglass-v2m", "AMBER SHEAR", "Voxel river gorge", "Amber strata and fractured shelves; exact scanline quotient and fog experiment", "FLIGHT PACE", "EYE HEIGHT", {"Saffron Divide", "Copper Haze", "Obsidian Glass"}, 101376, 0x414d4252u}
+  ,{"stormglass-v2n", "BREAKWATER SWITCHBACK", "Native voxel coast", "Low coastal inlet flight with serial column projection", "FLIGHT PACE", "EYE HEIGHT", {"Blue Current", "Low Sun", "Viridian Squall"}, 101376, 0x5354474eu}
+  ,{"stormglass-v2n-interleaved", "BREAKWATER INTERLEAVED", "Native voxel coast", "Breakwater Switchback with interleaved column ownership", "FLIGHT PACE", "EYE HEIGHT", {"Blue Current", "Low Sun", "Viridian Squall"}, 101376, 0x5354474eu}
+  ,{"stormglass-v2n-grouped4", "BREAKWATER GROUPED FOUR", "Native voxel coast", "Breakwater Switchback with grouped-four column ownership", "FLIGHT PACE", "EYE HEIGHT", {"Blue Current", "Low Sun", "Viridian Squall"}, 101376, 0x5354474eu}
+  ,{"stormglass-v2l-reference", "LANTERN REFERENCE", "Stratified canyon voxel flight", "Lantern Gorge with direct division and full depth traversal", "FLIGHT PACE", "EYE HEIGHT", {"BLUE HOUR", "SEEP LANTERNS", "EMBER STRATA"}, 101376, 0x4c414e54u}
+  ,{"stormglass-v2l-visibility", "LANTERN VISIBILITY", "Stratified canyon voxel flight", "Lantern Gorge with early visibility and reciprocal division only", "FLIGHT PACE", "EYE HEIGHT", {"BLUE HOUR", "SEEP LANTERNS", "EMBER STRATA"}, 101376, 0x4c414e54u}
+#endif
+#if defined(VISIONS_AMBER003_EXPERIMENT)
+  ,{"amber003-cache", "AMBER SHEAR CACHE", "Voxel canyon",
+  "Low flight through fractured ochre shelves and glowing shear seams",
+  "Route pace", "Camera eye height",
+  {"Saffron Divide", "Copper Haze", "Obsidian Glass"},
+  101376u, 0x414d4252u
+}
+  ,{"amber003-math", "AMBER SHEAR MATH", "Voxel canyon",
+  "Low flight through fractured ochre shelves and glowing shear seams",
+  "Route pace", "Camera eye height",
+  {"Saffron Divide", "Copper Haze", "Obsidian Glass"},
+  101376u, 0x414d4252u
+}
+  ,{"amber003-worker", "AMBER SHEAR WORKER", "Voxel canyon",
+  "Low flight through fractured ochre shelves and glowing shear seams",
+  "Route pace", "Camera eye height",
+  {"Saffron Divide", "Copper Haze", "Obsidian Glass"},
+  101376u, 0x414d4252u
+}
+#endif
+  ,{"atlas-celestial", "CELESTIAL ATLAS", "Voxel landscapes", "Native glacial fjords, volcanic calderas and planetary impact basins", "Travel speed", "Eye height", {"Aurora Fjords", "Cinder Caldera", "Pale Ring Basin"}, 101376, 0x41544c43u}
+  ,{"atlas-biomes", "ALIEN BIOMES", "Voxel landscapes", "Native coral atolls, fungal hills and luminous faultlands", "Travel speed", "Eye height", {"Coral Labyrinth", "Titan Garden", "Electric Badlands"}, 101376, 0x41544c42u}
+  ,{"atlas-voyager", "VOYAGER ATLAS", "Voxel landscapes", "Continuous travel through terraced watersheds, megaliths and glacial descents", "Travel speed", "Eye height", {"Terraced Eden", "Megalith Causeway", "Shardfall Pass"}, 101376, 0x41544c56u}
+  ,{"strata-depths", "SUBTERRANEAN ATLAS", "Dual-surface voxel worlds", "Flooded crystal grottos, fiery chambers and luminous caverns", "Travel speed", "Eye height", {"Lapis Grotto", "Ember Vault", "Spore Cathedral"}, 101376, 0x53545244u}
+  ,{"strata-skyworks", "SKYWORKS", "Dual-surface voxel worlds", "Vaulted aqueducts, layered canopy and covered megalithic passages", "Travel speed", "Eye height", {"Celestial Aqueduct", "Glasswood Sanctuary", "Hanging Monastery"}, 101376, 0x53545253u}
+  ,{"strata-frontier", "FRONTIER ATLAS", "Voxel landscapes", "Open eclipse dunes, mineral shoals and a continuous sandstone descent", "Travel speed", "Eye height", {"Eclipse Expanse", "Prismatic Shoals", "Saffron Escarpment"}, 101376, 0x53545246u}
+  ,{"volume-relics", "SKYBOUND RELICS", "Packed voxel volumes", "Finite arches, suspended islands and luminous gates with open voids", "Travel speed", "Eye height", {"Aether Arches", "Floating Citadel", "Halo Gate"}, 101376, 0x564f4c52u}
+  ,{"volume-life", "LIVING VOLUMES", "Packed voxel volumes", "Lantern crowns, porous coral and floating mineral masses", "Travel speed", "Eye height", {"Lantern Forest", "Coral Vaults", "Bioluminescent Drift"}, 101376, 0x564f4c4cu}
+  ,{"volume-horizons", "DEEP HORIZONS", "Packed voxel volumes", "Finite viaducts, hollow mountains and a volcanic descent", "Travel speed", "Eye height", {"Cobalt Viaduct", "Hollow Mountain", "Ember Descent"}, 101376, 0x564f4c48u}
+  ,{"kinetic-cosmos", "KINETIC COSMOS", "Animated voxel structures", "Orbiting satellites, rotating lattice cages and turning monumental rings", "Travel speed", "Eye height", {"Astral Orrery", "Tesseract Garden", "Gyre Cathedral"}, 101376, 0x4b494e43u}
+  ,{"kinetic-life", "KINETIC LIFE", "Animated voxel structures", "Pulsating medusae, twisting helices and flapping flying mantas", "Travel speed", "Eye height", {"Medusa Sea", "Helix Gardens", "Manta Drift"}, 101376, 0x4b494e4cu}
+  ,{"kinetic-machina", "KINETIC MACHINA", "Animated voxel structures", "Turning rotors, floating lanterns and a continuous volcanic descent", "Travel speed", "Eye height", {"Clockwork Viaduct", "Monsoon Lanterns", "Furnace Run"}, 101376, 0x4b494e4du}
+  ,{"aether-storm", "AETHER STORMS", "World-space particle landscapes", "Rain over islands, snowfall over ridges and windborne dust", "Travel speed", "Eye height", {"Rainlit Coast", "Blizzard Basin", "Sirocco Dunes"}, 98560, 0x41455453u}
+  ,{"aether-ecology", "LUMINOUS ECOLOGIES", "World-space particle landscapes", "Drifting fireflies, spores and rising luminous bubbles", "Travel speed", "Eye height", {"Firefly Fen", "Spore Bloom", "Pelagic Drift"}, 98560, 0x41455445u}
+  ,{"aether-cosmos", "CELESTIAL TEMPESTS", "World-space particle landscapes", "Meteor streaks, ion vortices and an ashfall descent", "Travel speed", "Eye height", {"Meteor Dusk", "Ion Vortex", "Ashfall Descent"}, 98560, 0x41455443u}
+  ,{"hydro-mirror", "MIRROR SEAS", "Reflective wave landscapes", "Animated wave geometry and mirrored islands under distinct skies", "Travel speed", "Eye height", {"Mirror Fjords", "Sunfire Lagoon", "Moonlit Tides"}, 93184, 0x4859444du}
+  ,{"hydro-shoals", "LIVING SHOALS", "Reflective wave landscapes", "Shallow reef and estuary bathymetry, shifting caustic-like light and ripples", "Travel speed", "Eye height", {"Glass Reef", "Kelp Estuary", "Bioluminescent Bay"}, 93184, 0x48594453u}
+  ,{"hydro-rivers", "RIVER EXPEDITIONS", "Reflective wave landscapes", "Continuous descending river channels, moving rapids and reflective cliffs", "Travel speed", "Eye height", {"Torrent Gorge", "Obsidian Rapids", "Celestial Delta"}, 93184, 0x48594452u}
+  ,{"nimbus-skies", "NIMBUS SKIES", "Layered cloud landscapes", "Animated cloud layers, alpine peaks and atmospheric depth", "Travel speed", "Eye height", {"Silver Cloudsea", "Sunset Anvil", "Boreal Cirrus"}, 100864, 0x4e494d53u}
+  ,{"nimbus-climes", "FLOATING CLIMES", "Layered cloud landscapes", "Cloudbound archipelagos, storm basins and rolling green hills", "Travel speed", "Eye height", {"Skyglass Archipelago", "Thunderhead Basin", "Emerald Stratus"}, 100864, 0x4e494d43u}
+  ,{"nimbus-expeditions", "CLOUD EXPEDITIONS", "Layered cloud landscapes", "Continuous descents through moving cloud decks and canyon terrain", "Travel speed", "Eye height", {"Veilfall Gorge", "Tempest Run", "Sunlit Cloudpass"}, 100864, 0x4e494d45u}
+  ,{"radiance-polar", "POLAR RADIANCE", "Emissive voxel landscapes", "Folded auroral curtains above islands, dunes and alpine terrain", "Travel speed", "Eye height", {"Verdigris Aurora", "Magenta Veil", "Polar Crown"}, 99328, 0x52414450u}
+  ,{"radiance-nebula", "NEBULAR REALMS", "Emissive voxel landscapes", "Luminous plumes, nebular bands and glowing estuary mist", "Travel speed", "Eye height", {"Helium Gardens", "Violet Nebula", "Stellar Estuary"}, 99328, 0x5241444eu}
+  ,{"radiance-expeditions", "RADIANT EXPEDITIONS", "Emissive voxel landscapes", "Continuous descents through auroral, electrical and amber light fields", "Travel speed", "Eye height", {"Aurora Chasm", "Ionfall Run", "Amberlight Descent"}, 99328, 0x52414445u}
+  ,{"prism-gates", "PRISM GATES", "Optical geometry", "Native glowing polygonal gateways and sweeping vaulted passages", "Travel speed", "Optical twist", {"Chromatic Gate", "Prism Basilica", "Kaleidoscope Drive"}, 98400, 0x50524947u}
+  ,{"prism-life", "PHOTON ECOLOGIES", "Optical geometry", "Animated light helices, connected filaments and luminous bell structures", "Travel speed", "Optical twist", {"Helical Reef", "Luminous Web", "Photon Jellyfield"}, 98400, 0x5052494cu}
+  ,{"prism-expeditions", "SPECTRAL VOYAGES", "Optical geometry", "Continuous flights through prisms, gyroscopic rings and a descending light sculpture", "Travel speed", "Optical twist", {"Quantum Causeway", "Eclipse Engine", "Spectral Abyss"}, 98400, 0x50524945u}
+  ,{"prism-topology", "PRISM TOPOLOGIES", "Optical geometry", "Closed mathematical surfaces and rotating polyhedra", "Travel speed", "Optical twist", {"Torus Nexus", "Moebius Ribbon", "Icosahedral Constellation"}, 98400, 0x5052544fu}
+  ,{"prism-architecture", "NEON ARCHITECTURE", "Optical geometry", "Luminous towers, petal vaults and projected four-dimensional cages", "Travel speed", "Optical twist", {"Neon Metropolis", "Lotus Vault", "Hypercube Procession"}, 98400, 0x50524152u}
+  ,{"prism-harmonics", "HARMONIC SCULPTURES", "Optical geometry", "Oscillating wire surfaces, Fourier ribbons and harmonic curves", "Travel speed", "Optical twist", {"Wavefront Ocean", "Harmonic Organ", "Lissajous Bloom"}, 98400, 0x50524841u}
+  ,{"prism-voyages", "OPTICAL VOYAGES", "Optical geometry", "Curved wire tunnels, helical stairways and a continuous falling route", "Travel speed", "Optical twist", {"Wormhole Weave", "Spiral Stairway", "Singularity Descent"}, 98400, 0x5052564fu}
+  ,{"prism-manifolds", "PRISM MANIFOLDS", "Optical geometry", "Closed knots, immersed bottle meshes and stellated polyhedra", "Travel speed", "Optical twist", {"Knotted Infinity", "Klein Passage", "Geodesic Star"}, 98400, 0x50524d4eu}
+  ,{"prism-monuments", "LIGHT MONUMENTS", "Optical geometry", "Connected aqueducts, Gothic vaults and animated toothed rotors", "Travel speed", "Optical twist", {"Neon Aqueduct", "Cathedral of Glass", "Orbital Foundry"}, 98400, 0x50524d4fu}
+  ,{"prism-resonance", "RESONANT SCULPTURES", "Optical geometry", "Standing-wave lattices, resonant strings and golden-angle crowns", "Travel speed", "Optical twist", {"Chladni Garden", "Resonant Harp", "Phyllotaxis Crown"}, 98400, 0x50525245u}
+  ,{"prism-gravity", "GRAVITATIONAL VOYAGES", "Optical geometry", "Modulated funnels, meandering roads and continuous optical descent", "Travel speed", "Optical twist", {"Gravity Well", "Serpentine Causeway", "Event Horizon Descent"}, 98400, 0x50524752u}
+  ,{"prism-polyhedra", "PRISM POLYHEDRA", "Optical geometry", "Rotating polyhedral cages, linked rings and sampled polynomial surfaces", "Travel speed", "Optical twist", {"Dodecahedral Choir", "Hopf Cascade", "Enneper Bloom"}, 98400, 0x5052504fu}
+  ,{"prism-arcades", "NEON ARCADES", "Optical geometry", "Stepped towers, suspended crossings and articulated gimbals", "Travel speed", "Optical twist", {"Neon Ziggurat", "Suspension Crossing", "Astral Articulator"}, 98400, 0x50524143u}
+  ,{"prism-fields", "RESONANT FIELDS", "Optical geometry", "Interference grids, braided helices and lobed spherical lattices", "Travel speed", "Optical twist", {"Interference Lattice", "Braided Flux", "Harmonic Sphere"}, 98400, 0x50524649u}
+  ,{"prism-infinity", "INFINITY VOYAGES", "Optical geometry", "Triangular tunnels, corkscrew rails and a continuous falling route", "Travel speed", "Optical twist", {"Tessellated Passage", "Chronospiral", "Zenith Fall"}, 98400, 0x5052494eu}
+  ,{"prism-curvature", "CURVED MANIFOLDS", "Optical geometry", "Waisted meshes, twisted transverse ribbons and interwoven orbital cages", "Travel speed", "Optical twist", {"Catenoid Chamber", "Helicoid Sail", "Triadic Orbit"}, 98400, 0x50524355u}
+  ,{"prism-megastructures", "LIGHT MEGASTRUCTURES", "Optical geometry", "Pointed truss vaults, faceted obelisks and axial turbine cages", "Travel speed", "Optical twist", {"Truss Cathedral", "Crystal Spires", "Dynamo Arcade"}, 98400, 0x50524d47u}
+  ,{"prism-weaves", "HARMONIC WEAVES", "Optical geometry", "Crossed Fourier ribbons, rotating rose curves and dual wave sheets", "Travel speed", "Optical twist", {"Fourier Loom", "Spherical Rosette", "Phase Garden"}, 98400, 0x50525745u}
+  ,{"prism-deepflight", "DEEPFLIGHT VOYAGES", "Optical geometry", "Decagonal panels, curved saddle vaults and a continuous 128-unit descent", "Travel speed", "Optical twist", {"Quasicrystal Corridor", "Hyperbolic Vault", "Horizon Cascade"}, 98400, 0x50524446u}
+  ,{"prism-vector-assault", "VECTOR ASSAULT", "Optical geometry", "Angular space formations, tumbling rocks and radial fortress structures", "Travel speed", "Optical twist", {"Asteroid Drift", "Interceptor Swarm", "Command Citadel"}, 98400, 0x50525641u}
+  ,{"prism-tunnel-wars", "TUNNEL WARS", "Optical geometry", "Descending web tunnels, trench walls and luminous reactor chambers", "Travel speed", "Optical twist", {"Tempest Well", "Prism Trench", "Lattice Reactor"}, 98400, 0x50525457u}
+  ,{"prism-battlezone-horizons", "BATTLEZONE HORIZONS", "Optical geometry", "Sparse ridge horizons, angular outposts and desert silhouettes", "Travel speed", "Optical twist", {"Wire Ridge", "Vector Outpost", "Neon Badlands"}, 98400, 0x50524248u}
+  ,{"prism-arcade-flux", "ARCADE FLUX", "Optical geometry", "Fast vector gates, orbital cages and descending landing-pad approaches", "Travel speed", "Optical twist", {"Star Lance", "Gravitar Orbit", "Lunar Vector"}, 98400, 0x50524146u}
+  ,{"prism-space-battle", "SPACE BATTLE", "Optical geometry", "Original delta-wing craft, comets and asymmetric capital ships", "Travel speed", "Optical twist", {"Vector Dogfight", "Comet Pursuit", "Dreadnought Run"}, 98400, 0x50525342u}
+  ,{"prism-vector-racing", "VECTOR RACING", "Optical geometry", "Curved roads, banked tracks and rolling hovercraft routes", "Travel speed", "Optical twist", {"Vector Grand Prix", "Neon Speedway", "Hover Rally"}, 98400, 0x50525652u}
+  ,{"prism-vector-mazes", "VECTOR MAZES", "Optical geometry", "Branching maze alleys, fortified gateways and luminous brick walls", "Travel speed", "Optical twist", {"Vector Labyrinth", "Polygon Siege", "Brickfield"}, 98400, 0x5052564du}
+  ,{"prism-planetary", "PLANETARY APPROACHES", "Optical geometry", "Planetary limbs, docking bays and descending canyon slalom", "Travel speed", "Optical twist", {"Planetfall", "Starbase Dock", "Canyon Slalom"}, 98400, 0x50525041u}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -116,6 +151,20 @@ Scene* createPopulationScene(size_t index) {
     case StormglassV2AIndex: return makeStormglassV2A();
     case StormglassV2BIndex: return makeStormglassV2b();
     case RenaissanceIndex: return makeRenaissance(); case ExpeditionIndex: return makeExpedition();
+#if defined(VISIONS_STORMGLASS_LMN_EXPERIMENT)
+    case StormglassV2LIndex: return makeStormglassV2lProduction();
+    case StormglassV2MIndex: return makeStormglassV2m();
+    case StormglassV2NIndex: return makeStormglassV2nSerialProduction();
+    case StormglassV2NInterleavedIndex: return makeStormglassV2nInterleaved();
+    case StormglassV2NGrouped4Index: return makeStormglassV2nGrouped4();
+    case StormglassV2LReferenceIndex: return makeStormglassV2lReferenceProduction();
+    case StormglassV2LVisibilityIndex: return makeStormglassV2lVisibilityProduction();
+#endif
+#if defined(VISIONS_AMBER003_EXPERIMENT)
+    case Amber003CacheIndex: return makeAmber003Cache();
+    case Amber003MathIndex: return makeAmber003Math();
+    case Amber003WorkerIndex: return makeAmber003Worker();
+#endif
     case AtlasCelestialIndex: return makeAtlasCelestial(); case AtlasBiomesIndex: return makeAtlasBiomes(); case AtlasVoyagerIndex: return makeAtlasVoyager();
     case StrataDepthsIndex: return makeStrataDepths(); case StrataSkyworksIndex: return makeStrataSkyworks(); case StrataFrontierIndex: return makeStrataFrontier();
     case VolumeRelicsIndex: return makeVolumeRelics(); case VolumeLifeIndex: return makeVolumeLife(); case VolumeHorizonsIndex: return makeVolumeHorizons();

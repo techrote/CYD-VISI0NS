@@ -1,0 +1,823 @@
+
+C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-async-display-001\evidence\target-001\session.o:     file format elf32-xtensa-le
+
+
+Disassembly of section .text._ZN7visions7display4Sink7prepareENS0_4RectEPt:
+
+00000000 <visions::display::Sink::prepare(visions::display::Rect, unsigned short*)>:
+   0:	006136        	entry	a1, 48
+   3:	120c      	movi.n	a2, 1
+   5:	f01d      	retw.n
+
+Disassembly of section .text._ZN7visions13async_display10SinkBridge10beginFrameEv:
+
+00000000 <visions::async_display::SinkBridge::beginFrame()>:
+   0:	004136        	entry	a1, 32
+   3:	12a8      	l32i.n	a10, a2, 4
+   5:	0a88      	l32i.n	a8, a10, 0
+   7:	2888      	l32i.n	a8, a8, 8
+   9:	0008e0        	callx8	a8
+   c:	0a2d      	mov.n	a2, a10
+   e:	f01d      	retw.n
+
+Disassembly of section .text._ZN7visions13async_display10SinkBridge6submitEN20async_display_kernel7display4RectEPt:
+
+00000000 <visions::async_display::SinkBridge::submit(async_display_kernel::display::Rect, unsigned short*)>:
+   0:	008136        	entry	a1, 64
+   3:	12a8      	l32i.n	a10, a2, 4
+   5:	07fd      	mov.n	a15, a7
+   7:	0a88      	l32i.n	a8, a10, 0
+   9:	04cd      	mov.n	a12, a4
+   b:	4888      	l32i.n	a8, a8, 16
+   d:	05dd      	mov.n	a13, a5
+   f:	06ed      	mov.n	a14, a6
+  11:	03bd      	mov.n	a11, a3
+  13:	4139      	s32i.n	a3, a1, 16
+  15:	5149      	s32i.n	a4, a1, 20
+  17:	6159      	s32i.n	a5, a1, 24
+  19:	7169      	s32i.n	a6, a1, 28
+  1b:	0139      	s32i.n	a3, a1, 0
+  1d:	1149      	s32i.n	a4, a1, 4
+  1f:	2159      	s32i.n	a5, a1, 8
+  21:	3169      	s32i.n	a6, a1, 12
+  23:	0008e0        	callx8	a8
+  26:	0a2d      	mov.n	a2, a10
+  28:	f01d      	retw.n
+
+Disassembly of section .text._ZN7visions13async_display10SinkBridge4waitEv:
+
+00000000 <visions::async_display::SinkBridge::wait()>:
+   0:	004136        	entry	a1, 32
+   3:	12a8      	l32i.n	a10, a2, 4
+   5:	0a88      	l32i.n	a8, a10, 0
+   7:	5888      	l32i.n	a8, a8, 20
+   9:	0008e0        	callx8	a8
+   c:	0a2d      	mov.n	a2, a10
+   e:	f01d      	retw.n
+
+Disassembly of section .text._ZN7visions13async_display10SinkBridge8endFrameEv:
+
+00000000 <visions::async_display::SinkBridge::endFrame()>:
+   0:	004136        	entry	a1, 32
+   3:	12a8      	l32i.n	a10, a2, 4
+   5:	0a88      	l32i.n	a8, a10, 0
+   7:	6888      	l32i.n	a8, a8, 24
+   9:	0008e0        	callx8	a8
+   c:	f01d      	retw.n
+
+Disassembly of section .text._ZN7visions13async_display10SinkBridgeD2Ev:
+
+00000000 <visions::async_display::SinkBridge::~SinkBridge()>:
+   0:	004136        	entry	a1, 32
+   3:	f01d      	retw.n
+
+Disassembly of section .text._ZN7visions13async_display10SinkBridgeD0Ev:
+
+00000000 <visions::async_display::SinkBridge::~SinkBridge()-0x4>:
+   0:	00 00 00 00 	
+
+00000004 <visions::async_display::SinkBridge::~SinkBridge()>:
+   4:	004136        	entry	a1, 32
+   7:	8b0c      	movi.n	a11, 8
+   9:	02ad      	mov.n	a10, a2
+   b:	fffd81        	l32r	a8, 0 <visions::async_display::SinkBridge::~SinkBridge()-0x4>
+   e:	0008e0        	callx8	a8
+  11:	f01d      	retw.n
+
+Disassembly of section .text._ZN7visions13async_display10SinkBridge7prepareEN20async_display_kernel7display4RectEPt:
+
+00000000 <visions::async_display::SinkBridge::prepare(async_display_kernel::display::Rect, unsigned short*)-0x4>:
+   0:	00 00 00 00 	
+
+00000004 <visions::async_display::SinkBridge::prepare(async_display_kernel::display::Rect, unsigned short*)>:
+   4:	008136        	entry	a1, 64
+   7:	12a8      	l32i.n	a10, a2, 4
+   9:	fffd91        	l32r	a9, 0 <visions::async_display::SinkBridge::prepare(async_display_kernel::display::Rect, unsigned short*)-0x4>
+   c:	0a28      	l32i.n	a2, a10, 0
+   e:	4139      	s32i.n	a3, a1, 16
+  10:	3288      	l32i.n	a8, a2, 12
+  12:	5149      	s32i.n	a4, a1, 20
+  14:	6159      	s32i.n	a5, a1, 24
+  16:	7169      	s32i.n	a6, a1, 28
+  18:	0139      	s32i.n	a3, a1, 0
+  1a:	1149      	s32i.n	a4, a1, 4
+  1c:	2159      	s32i.n	a5, a1, 8
+  1e:	3169      	s32i.n	a6, a1, 12
+  20:	04cd      	mov.n	a12, a4
+  22:	05dd      	mov.n	a13, a5
+  24:	06ed      	mov.n	a14, a6
+  26:	03bd      	mov.n	a11, a3
+  28:	120c      	movi.n	a2, 1
+  2a:	061897        	beq	a8, a9, 34 <visions::async_display::SinkBridge::prepare(async_display_kernel::display::Rect, unsigned short*)+0x30>
+  2d:	07fd      	mov.n	a15, a7
+  2f:	0008e0        	callx8	a8
+  32:	0a2d      	mov.n	a2, a10
+  34:	f01d      	retw.n
+
+Disassembly of section .text._ZN7visions13async_display7Session5beginERKNS0_5StartEN20async_display_kernel12double_index4HookE:
+
+00000000 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)-0x10>:
+	...
+
+00000010 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)>:
+  10:	056136        	entry	a1, 0x2b0
+  13:	30c162        	addi	a6, a1, 48
+  16:	8002d2        	l8ui	a13, a2, 128
+  19:	906642        	s32i	a4, a6, 0x240
+  1c:	916652        	s32i	a5, a6, 0x244
+  1f:	02d682        	addmi	a8, a6, 0x200
+  22:	1d4d56        	bnez	a13, 1fa <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x1ea>
+  25:	820242        	l8ui	a4, a2, 130
+  28:	206456        	bnez	a4, 232 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x222>
+  2b:	8302d2        	l8ui	a13, a2, 131
+  2e:	1c8d56        	bnez	a13, 1fa <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x1ea>
+  31:	b348      	l32i.n	a4, a3, 44
+  33:	1fb416        	beqz	a4, 232 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x222>
+  36:	8348      	l32i.n	a4, a3, 32
+  38:	0234b6        	bltui	a4, 3, 3e <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x2e>
+  3b:	007cc6        	j	232 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x222>
+  3e:	9348      	l32i.n	a4, a3, 36
+  40:	b77c      	movi.n	a7, -5
+  42:	9e6142        	s32i	a4, a1, 0x278
+  45:	9e2192        	l32i	a9, a1, 0x278
+  48:	fcc442        	addi	a4, a4, -4
+  4b:	104470        	and	a4, a4, a7
+  4e:	150c      	movi.n	a5, 1
+  50:	f0c972        	addi	a7, a9, -16
+  53:	0dad      	mov.n	a10, a13
+  55:	0dcd      	mov.n	a12, a13
+  57:	93c570        	movnez	a12, a5, a7
+  5a:	93a540        	movnez	a10, a5, a4
+  5d:	104ac0        	and	a4, a10, a12
+  60:	0c7d      	mov.n	a7, a12
+  62:	1cc456        	bnez	a4, 232 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x222>
+  65:	ffe6a1        	l32r	a10, 0 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)-0x10>
+  68:	824252        	s8i	a5, a2, 130
+  6b:	4a78      	l32i.n	a7, a10, 16
+  6d:	2803b2        	l8ui	a11, a3, 40
+  70:	846672        	s32i	a7, a6, 0x210
+  73:	2a98      	l32i.n	a9, a10, 8
+  75:	0a78      	l32i.n	a7, a10, 0
+  77:	3aa8      	l32i.n	a10, a10, 12
+  79:	1048b2        	s8i	a11, a8, 16
+  7c:	8366a2        	s32i	a10, a6, 0x20c
+  7f:	63c8      	l32i.n	a12, a3, 24
+  81:	53b8      	l32i.n	a11, a3, 20
+  83:	43a8      	l32i.n	a10, a3, 16
+  85:	826692        	s32i	a9, a6, 0x208
+  88:	8426f2        	l32i	a15, a6, 0x210
+  8b:	21c9      	s32i.n	a12, a1, 8
+  8d:	11b9      	s32i.n	a11, a1, 4
+  8f:	01a9      	s32i.n	a10, a1, 0
+  91:	4149      	s32i.n	a4, a1, 16
+  93:	3149      	s32i.n	a4, a1, 12
+  95:	9e21c2        	l32i	a12, a1, 0x278
+  98:	8326e2        	l32i	a14, a6, 0x20c
+  9b:	07bd      	mov.n	a11, a7
+  9d:	09dd      	mov.n	a13, a9
+  9f:	04c2a2        	addi	a10, a2, 4
+  a2:	806672        	s32i	a7, a6, 0x200
+  a5:	8166c2        	s32i	a12, a6, 0x204
+  a8:	ffd781        	l32r	a8, 4 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)-0xc>
+  ab:	0008e0        	callx8	a8
+  ae:	3acc      	bnez.n	a10, b5 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0xa5>
+  b0:	04dd      	mov.n	a13, a4
+  b2:	004f06        	j	1f2 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x1e2>
+  b5:	6388      	l32i.n	a8, a3, 24
+  b7:	13c8      	l32i.n	a12, a3, 4
+  b9:	53b8      	l32i.n	a11, a3, 20
+  bb:	1188f0        	slli	a8, a8, 1
+  be:	4398      	l32i.n	a9, a3, 16
+  c0:	04ad      	mov.n	a10, a4
+  c2:	04dd      	mov.n	a13, a4
+  c4:	93a580        	movnez	a10, a5, a8
+  c7:	93d5c0        	movnez	a13, a5, a12
+  ca:	9861b2        	s32i	a11, a1, 0x260
+  cd:	976192        	s32i	a9, a1, 0x25c
+  d0:	107ad0        	and	a7, a10, a13
+  d3:	03b8      	l32i.n	a11, a3, 0
+  d5:	12f716        	beqz	a7, 208 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x1f8>
+  d8:	08bb97        	bgeu	a11, a9, e4 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0xd4>
+  db:	c059b0        	sub	a5, a9, a11
+  de:	ce35c7        	bltu	a5, a12, b0 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0xa0>
+  e1:	004e46        	j	21e <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x20e>
+  e4:	c05b90        	sub	a5, a11, a9
+  e7:	c53587        	bltu	a5, a8, b0 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0xa0>
+  ea:	004c06        	j	21e <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x20e>
+  ed:	08bd97        	bgeu	a13, a9, f9 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0xe9>
+  f0:	c099d0        	sub	a9, a9, a13
+  f3:	b939e7        	bltu	a9, a14, b0 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0xa0>
+  f6:	004146        	j	1ff <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x1ef>
+  f9:	c09d90        	sub	a9, a13, a9
+  fc:	b03987        	bltu	a9, a8, b0 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0xa0>
+  ff:	003f06        	j	1ff <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x1ef>
+ 102:	00          	.byte 00
+ 103:	00          	.byte 00
+ 104:	083b97        	bltu	a11, a9, 110 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x100>
+ 107:	c07b90        	sub	a7, a11, a9
+ 10a:	a23787        	bltu	a7, a8, b0 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0xa0>
+ 10d:	000146        	j	116 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x106>
+ 110:	c079b0        	sub	a7, a9, a11
+ 113:	9937c7        	bltu	a7, a12, b0 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0xa0>
+ 116:	059c      	beqz.n	a5, 12a <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x11a>
+ 118:	083d97        	bltu	a13, a9, 124 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x114>
+ 11b:	c09d90        	sub	a9, a13, a9
+ 11e:	8e3987        	bltu	a9, a8, b0 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0xa0>
+ 121:	000146        	j	12a <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x11a>
+ 124:	c099d0        	sub	a9, a9, a13
+ 127:	8539e7        	bltu	a9, a14, b0 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0xa0>
+ 12a:	b378      	l32i.n	a7, a3, 44
+ 12c:	150c      	movi.n	a5, 1
+ 12e:	874b      	addi.n	a8, a7, 4
+ 130:	01b687        	bgeu	a6, a8, 135 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x125>
+ 133:	050c      	movi.n	a5, 0
+ 135:	34c192        	addi	a9, a1, 52
+ 138:	01a082        	movi	a8, 1
+ 13b:	02b797        	bgeu	a7, a9, 141 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x131>
+ 13e:	00a082        	movi	a8, 0
+ 141:	205580        	or	a5, a5, a8
+ 144:	068d      	mov.n	a8, a6
+ 146:	166507        	bbci	a5, 0, 160 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x150>
+ 149:	145070        	extui	a5, a7, 0, 2
+ 14c:	05dc      	bnez.n	a5, 160 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x150>
+ 14e:	80a052        	movi	a5, 128
+ 151:	078576        	loop	a5, 15c <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x14c>
+ 154:	0798      	l32i.n	a9, a7, 0
+ 156:	774b      	addi.n	a7, a7, 4
+ 158:	0899      	s32i.n	a9, a8, 0
+ 15a:	884b      	addi.n	a8, a8, 4
+ 15c:	000486        	j	172 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x162>
+ 15f:	00          	.byte 00
+ 160:	00a152        	movi	a5, 0x100
+ 163:	f03d      	nop.n
+ 165:	098576        	loop	a5, 172 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x162>
+ 168:	001792        	l16ui	a9, a7, 0
+ 16b:	772b      	addi.n	a7, a7, 2
+ 16d:	005892        	s16i	a9, a8, 0
+ 170:	882b      	addi.n	a8, a8, 2
+ 172:	8388      	l32i.n	a8, a3, 32
+ 174:	0c0313        	lsi	f1, a3, 48
+ 177:	9e6182        	s32i	a8, a1, 0x278
+ 17a:	1c9382        	l16si	a8, a3, 56
+ 17d:	854613        	ssi	f1, a6, 0x214
+ 180:	0d0303        	lsi	f0, a3, 52
+ 183:	9f6182        	s32i	a8, a1, 0x27c
+ 186:	852682        	l32i	a8, a6, 0x214
+ 189:	9026a2        	l32i	a10, a6, 0x240
+ 18c:	912692        	l32i	a9, a6, 0x244
+ 18f:	864603        	ssi	f0, a6, 0x218
+ 192:	a06182        	s32i	a8, a1, 0x280
+ 195:	73f8      	l32i.n	a15, a3, 28
+ 197:	862682        	l32i	a8, a6, 0x218
+ 19a:	51a9      	s32i.n	a10, a1, 20
+ 19c:	6199      	s32i.n	a9, a1, 24
+ 19e:	a021a2        	l32i	a10, a1, 0x280
+ 1a1:	9f2192        	l32i	a9, a1, 0x27c
+ 1a4:	1169      	s32i.n	a6, a1, 4
+ 1a6:	9e2162        	l32i	a6, a1, 0x278
+ 1a9:	070c      	movi.n	a7, 0
+ 1ab:	150c      	movi.n	a5, 1
+ 1ad:	21a9      	s32i.n	a10, a1, 8
+ 1af:	8179      	s32i.n	a7, a1, 32
+ 1b1:	7159      	s32i.n	a5, a1, 28
+ 1b3:	4199      	s32i.n	a9, a1, 16
+ 1b5:	3189      	s32i.n	a8, a1, 12
+ 1b7:	0169      	s32i.n	a6, a1, 0
+ 1b9:	20a220        	or	a10, a2, a2
+ 1bc:	ff9381        	l32r	a8, 8 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)-0x8>
+ 1bf:	0008e0        	callx8	a8
+ 1c2:	0add      	mov.n	a13, a10
+ 1c4:	029a77        	bne	a10, a7, 1ca <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x1ba>
+ 1c7:	ffb946        	j	b0 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0xa0>
+ 1ca:	405252        	s16i	a5, a2, 128
+ 1cd:	844272        	s8i	a7, a2, 132
+ 1d0:	0c5c      	movi.n	a12, 80
+ 1d2:	07bd      	mov.n	a11, a7
+ 1d4:	30c2a2        	addi	a10, a2, 48
+ 1d7:	a161d2        	s32i	a13, a1, 0x284
+ 1da:	ff8c81        	l32r	a8, c <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)-0x4>
+ 1dd:	0008e0        	callx8	a8
+ 1e0:	102382        	l32i	a8, a3, 64
+ 1e3:	112392        	l32i	a9, a3, 68
+ 1e6:	a121d2        	l32i	a13, a1, 0x284
+ 1e9:	704252        	s8i	a5, a2, 112
+ 1ec:	226282        	s32i	a8, a2, 136
+ 1ef:	236292        	s32i	a9, a2, 140
+ 1f2:	030c      	movi.n	a3, 0
+ 1f4:	824232        	s8i	a3, a2, 130
+ 1f7:	000dc6        	j	232 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x222>
+ 1fa:	0d0c      	movi.n	a13, 0
+ 1fc:	000c86        	j	232 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x222>
+ 1ff:	982192        	l32i	a9, a1, 0x260
+ 202:	efe756        	bnez	a7, 104 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0xf4>
+ 205:	ffc3c6        	j	118 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x108>
+ 208:	33e8      	l32i.n	a14, a3, 12
+ 20a:	23d8      	l32i.n	a13, a3, 8
+ 20c:	8357e0        	moveqz	a5, a7, a14
+ 20f:	105a50        	and	a5, a10, a5
+ 212:	ed7556        	bnez	a5, ed <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0xdd>
+ 215:	ffc446        	j	12a <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x11a>
+ 218:	982192        	l32i	a9, a1, 0x260
+ 21b:	ffb946        	j	104 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0xf4>
+ 21e:	33e8      	l32i.n	a14, a3, 12
+ 220:	0d0c      	movi.n	a13, 0
+ 222:	150c      	movi.n	a5, 1
+ 224:	835de0        	moveqz	a5, a13, a14
+ 227:	105a50        	and	a5, a10, a5
+ 22a:	23d8      	l32i.n	a13, a3, 8
+ 22c:	fe8516        	beqz	a5, 218 <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0x208>
+ 22f:	ffae86        	j	ed <visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)+0xdd>
+ 232:	0d2d      	mov.n	a2, a13
+ 234:	f01d      	retw.n
+
+Disassembly of section .text._ZN7visions13async_display7Session7prepareEPKNS_12FrameContextEjRKNS_7PaletteEy:
+
+00000000 <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)-0x10>:
+   0:	14 00 00 00 	
+	...
+
+00000010 <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)>:
+  10:	054136        	entry	a1, 0x2a0
+  13:	8002a2        	l8ui	a10, a2, 128
+  16:	14ca16        	beqz	a10, 166 <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x156>
+  19:	8102a2        	l8ui	a10, a2, 129
+  1c:	13ea56        	bnez	a10, 15e <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x14e>
+  1f:	820282        	l8ui	a8, a2, 130
+  22:	140856        	bnez	a8, 166 <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x156>
+  25:	8302a2        	l8ui	a10, a2, 131
+  28:	138a56        	bnez	a10, 164 <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x154>
+  2b:	840282        	l8ui	a8, a2, 132
+  2e:	134856        	bnez	a8, 166 <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x156>
+  31:	940b      	addi.n	a9, a4, -1
+  33:	1b0c      	movi.n	a11, 1
+  35:	0149f6        	bgeui	a9, 4, 3a <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x2a>
+  38:	0abd      	mov.n	a11, a10
+  3a:	1c0c      	movi.n	a12, 1
+  3c:	080c      	movi.n	a8, 0
+  3e:	838c30        	moveqz	a8, a12, a3
+  41:	2088b0        	or	a8, a8, a11
+  44:	748080        	extui	a8, a8, 0, 8
+  47:	11b856        	bnez	a8, 166 <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x156>
+  4a:	02d192        	addmi	a9, a1, 0x200
+  4d:	ffecb1        	l32r	a11, 0 <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)-0x10>
+  50:	8242c2        	s8i	a12, a2, 130
+  53:	09ad      	mov.n	a10, a9
+  55:	70a0c2        	movi	a12, 112
+  58:	9d6182        	s32i	a8, a1, 0x274
+  5b:	ffea81        	l32r	a8, 4 <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)-0xc>
+  5e:	0008e0        	callx8	a8
+  61:	0a9d      	mov.n	a9, a10
+  63:	63a8      	l32i.n	a10, a3, 24
+  65:	9d2182        	l32i	a8, a1, 0x274
+  68:	4a8c      	beqz.n	a10, 70 <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x60>
+  6a:	08ad      	mov.n	a10, a8
+  6c:	003986        	j	156 <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x146>
+  6f:	00          	.byte 00
+  70:	13b8      	l32i.n	a11, a3, 4
+  72:	03c8      	l32i.n	a12, a3, 0
+  74:	020323        	lsi	f2, a3, 8
+  77:	040303        	lsi	f0, a3, 16
+  7a:	030313        	lsi	f1, a3, 12
+  7d:	0a13a2        	l16ui	a10, a3, 20
+  80:	8061c2        	s32i	a12, a1, 0x200
+  83:	8161b2        	s32i	a11, a1, 0x204
+  86:	024923        	ssi	f2, a9, 8
+  89:	034913        	ssi	f1, a9, 12
+  8c:	044903        	ssi	f0, a9, 16
+  8f:	0a59a2        	s16i	a10, a9, 20
+  92:	6989      	s32i.n	a8, a9, 24
+  94:	021466        	bnei	a4, 1, 9a <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x8a>
+  97:	002186        	j	121 <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x111>
+  9a:	d3a8      	l32i.n	a10, a3, 52
+  9c:	fcaa56        	bnez	a10, 6a <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x5a>
+  9f:	83b8      	l32i.n	a11, a3, 32
+  a1:	73c8      	l32i.n	a12, a3, 28
+  a3:	090323        	lsi	f2, a3, 36
+  a6:	0b0303        	lsi	f0, a3, 44
+  a9:	0a0313        	lsi	f1, a3, 40
+  ac:	1813a2        	l16ui	a10, a3, 48
+  af:	8761c2        	s32i	a12, a1, 0x21c
+  b2:	8861b2        	s32i	a11, a1, 0x220
+  b5:	094923        	ssi	f2, a9, 36
+  b8:	0a4913        	ssi	f1, a9, 40
+  bb:	0b4903        	ssi	f0, a9, 44
+  be:	1859a2        	s16i	a10, a9, 48
+  c1:	d989      	s32i.n	a8, a9, 52
+  c3:	5a2426        	beqi	a4, 2, 121 <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x111>
+  c6:	1423a2        	l32i	a10, a3, 80
+  c9:	f9da56        	bnez	a10, 6a <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x5a>
+  cc:	f3b8      	l32i.n	a11, a3, 60
+  ce:	e3c8      	l32i.n	a12, a3, 56
+  d0:	100323        	lsi	f2, a3, 64
+  d3:	120303        	lsi	f0, a3, 72
+  d6:	110313        	lsi	f1, a3, 68
+  d9:	2613a2        	l16ui	a10, a3, 76
+  dc:	8e61c2        	s32i	a12, a1, 0x238
+  df:	8f61b2        	s32i	a11, a1, 0x23c
+  e2:	104923        	ssi	f2, a9, 64
+  e5:	114913        	ssi	f1, a9, 68
+  e8:	124903        	ssi	f0, a9, 72
+  eb:	2659a2        	s16i	a10, a9, 76
+  ee:	146982        	s32i	a8, a9, 80
+  f1:	2c3426        	beqi	a4, 3, 121 <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x111>
+  f4:	1b23a2        	l32i	a10, a3, 108
+  f7:	f6fa56        	bnez	a10, 6a <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x5a>
+  fa:	1623a2        	l32i	a10, a3, 88
+  fd:	1523b2        	l32i	a11, a3, 84
+ 100:	170323        	lsi	f2, a3, 92
+ 103:	190303        	lsi	f0, a3, 100
+ 106:	180313        	lsi	f1, a3, 96
+ 109:	341332        	l16ui	a3, a3, 104
+ 10c:	9561b2        	s32i	a11, a1, 0x254
+ 10f:	9661a2        	s32i	a10, a1, 0x258
+ 112:	174923        	ssi	f2, a9, 92
+ 115:	184913        	ssi	f1, a9, 96
+ 118:	194903        	ssi	f0, a9, 100
+ 11b:	345932        	s16i	a3, a9, 104
+ 11e:	1b6982        	s32i	a8, a9, 108
+ 121:	05bd      	mov.n	a11, a5
+ 123:	00a2c2        	movi	a12, 0x200
+ 126:	01ad      	mov.n	a10, a1
+ 128:	9d6182        	s32i	a8, a1, 0x274
+ 12b:	9c6192        	s32i	a9, a1, 0x270
+ 12e:	ffb681        	l32r	a8, 8 <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)-0x8>
+ 131:	0008e0        	callx8	a8
+ 134:	9c2192        	l32i	a9, a1, 0x270
+ 137:	01dd      	mov.n	a13, a1
+ 139:	04cd      	mov.n	a12, a4
+ 13b:	09bd      	mov.n	a11, a9
+ 13d:	02ad      	mov.n	a10, a2
+ 13f:	ffb381        	l32r	a8, c <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)-0x4>
+ 142:	0008e0        	callx8	a8
+ 145:	9d2182        	l32i	a8, a1, 0x274
+ 148:	f1ea16        	beqz	a10, 6a <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x5a>
+ 14b:	130c      	movi.n	a3, 1
+ 14d:	814232        	s8i	a3, a2, 129
+ 150:	246262        	s32i	a6, a2, 144
+ 153:	256272        	s32i	a7, a2, 148
+ 156:	030c      	movi.n	a3, 0
+ 158:	824232        	s8i	a3, a2, 130
+ 15b:	0001c6        	j	166 <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x156>
+ 15e:	0a0c      	movi.n	a10, 0
+ 160:	000086        	j	166 <visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)+0x156>
+ 163:	00          	.byte 00
+ 164:	08ad      	mov.n	a10, a8
+ 166:	0a2d      	mov.n	a2, a10
+ 168:	f01d      	retw.n
+
+Disassembly of section .text._ZN7visions13async_display7Session17presentAndPromoteERNS_7display4SinkERNS0_5FrameEN20async_display_kernel7display5ClockENS8_11ServiceHookE:
+
+00000000 <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x20>:
+	...
+
+00000020 <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)>:
+  20:	018136        	entry	a1, 192
+  23:	800272        	l8ui	a7, a2, 128
+  26:	246152        	s32i	a5, a1, 144
+  29:	256162        	s32i	a6, a1, 148
+  2c:	10c716        	beqz	a7, 13c <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x11c>
+  2f:	810272        	l8ui	a7, a2, 129
+  32:	106716        	beqz	a7, 13c <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x11c>
+  35:	820272        	l8ui	a7, a2, 130
+  38:	0fe756        	bnez	a7, 13a <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x11a>
+  3b:	830252        	l8ui	a5, a2, 131
+  3e:	0fa556        	bnez	a5, 13c <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x11c>
+  41:	840252        	l8ui	a5, a2, 132
+  44:	0f4556        	bnez	a5, 13c <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x11c>
+  47:	160c      	movi.n	a6, 1
+  49:	07bd      	mov.n	a11, a7
+  4b:	b8a0c2        	movi	a12, 184
+  4e:	824262        	s8i	a6, a2, 130
+  51:	04ad      	mov.n	a10, a4
+  53:	ffec81        	l32r	a8, 4 <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x1c>
+  56:	0008e0        	callx8	a8
+  59:	20c770        	or	a12, a7, a7
+  5c:	20b220        	or	a11, a2, a2
+  5f:	48c1a2        	addi	a10, a1, 72
+  62:	ffe981        	l32r	a8, 8 <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x18>
+  65:	0008e0        	callx8	a8
+  68:	222282        	l32i	a8, a2, 136
+  6b:	232292        	l32i	a9, a2, 140
+  6e:	6489      	s32i.n	a8, a4, 24
+  70:	302182        	l32i	a8, a1, 192
+  73:	252172        	l32i	a7, a1, 148
+  76:	1421a2        	l32i	a10, a1, 80
+  79:	2189      	s32i.n	a8, a1, 8
+  7b:	312182        	l32i	a8, a1, 196
+  7e:	2421c2        	l32i	a12, a1, 144
+  81:	1521b2        	l32i	a11, a1, 84
+  84:	24a9      	s32i.n	a10, a4, 8
+  86:	1179      	s32i.n	a7, a1, 4
+  88:	1b21a2        	l32i	a10, a1, 108
+  8b:	ffdd71        	l32r	a7, 0 <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x20>
+  8e:	3189      	s32i.n	a8, a1, 12
+  90:	10c182        	addi	a8, a1, 16
+  93:	34b9      	s32i.n	a11, a4, 12
+  95:	a4a9      	s32i.n	a10, a4, 40
+  97:	01c9      	s32i.n	a12, a1, 0
+  99:	206172        	s32i	a7, a1, 128
+  9c:	7499      	s32i.n	a9, a4, 28
+  9e:	30c4e2        	addi	a14, a4, 48
+  a1:	2cc2d2        	addi	a13, a2, 44
+  a4:	70c8c2        	addi	a12, a8, 112
+  a7:	b24b      	addi.n	a11, a2, 4
+  a9:	02ad      	mov.n	a10, a2
+  ab:	216132        	s32i	a3, a1, 132
+  ae:	ffd781        	l32r	a8, c <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x14>
+  b1:	0008e0        	callx8	a8
+  b4:	0044a2        	s8i	a10, a4, 0
+  b7:	0a7d      	mov.n	a7, a10
+  b9:	011a56        	bnez	a10, ce <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0xae>
+  bc:	844262        	s8i	a6, a2, 132
+  bf:	20a220        	or	a10, a2, a2
+  c2:	ffd381        	l32r	a8, 10 <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x10>
+  c5:	0008e0        	callx8	a8
+  c8:	814272        	s8i	a7, a2, 129
+  cb:	001886        	j	131 <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x111>
+  ce:	02ad      	mov.n	a10, a2
+  d0:	ffd181        	l32r	a8, 14 <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0xc>
+  d3:	0008e0        	callx8	a8
+  d6:	0a7d      	mov.n	a7, a10
+  d8:	9acc      	bnez.n	a10, e5 <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0xc5>
+  da:	230c      	movi.n	a3, 2
+  dc:	844232        	s8i	a3, a2, 132
+  df:	8142a2        	s8i	a10, a2, 129
+  e2:	0012c6        	j	131 <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x111>
+  e5:	02ad      	mov.n	a10, a2
+  e7:	ffcc81        	l32r	a8, 18 <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x8>
+  ea:	0008e0        	callx8	a8
+  ed:	0a7d      	mov.n	a7, a10
+  ef:	9acc      	bnez.n	a10, fc <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0xdc>
+  f1:	330c      	movi.n	a3, 3
+  f3:	844232        	s8i	a3, a2, 132
+  f6:	8142a2        	s8i	a10, a2, 129
+  f9:	000d06        	j	131 <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x111>
+  fc:	242282        	l32i	a8, a2, 144
+  ff:	252292        	l32i	a9, a2, 148
+ 102:	226282        	s32i	a8, a2, 136
+ 105:	236292        	s32i	a9, a2, 140
+ 108:	02bd      	mov.n	a11, a2
+ 10a:	10c1a2        	addi	a10, a1, 16
+ 10d:	814252        	s8i	a5, a2, 129
+ 110:	05cd      	mov.n	a12, a5
+ 112:	ffc281        	l32r	a8, 1c <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x4>
+ 115:	0008e0        	callx8	a8
+ 118:	2222a2        	l32i	a10, a2, 136
+ 11b:	2322b2        	l32i	a11, a2, 140
+ 11e:	6188      	l32i.n	a8, a1, 24
+ 120:	7198      	l32i.n	a9, a1, 28
+ 122:	d138      	l32i.n	a3, a1, 52
+ 124:	014462        	s8i	a6, a4, 1
+ 127:	4489      	s32i.n	a8, a4, 16
+ 129:	5499      	s32i.n	a9, a4, 20
+ 12b:	b439      	s32i.n	a3, a4, 44
+ 12d:	84a9      	s32i.n	a10, a4, 32
+ 12f:	94b9      	s32i.n	a11, a4, 36
+ 131:	030c      	movi.n	a3, 0
+ 133:	824232        	s8i	a3, a2, 130
+ 136:	000086        	j	13c <visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x11c>
+ 139:	00          	.byte 00
+ 13a:	070c      	movi.n	a7, 0
+ 13c:	072d      	mov.n	a2, a7
+ 13e:	f01d      	retw.n
+
+Disassembly of section .text._ZN7visions13async_display7Session4stopEv:
+
+00000000 <visions::async_display::Session::stop()-0x10>:
+	...
+
+00000010 <visions::async_display::Session::stop()>:
+  10:	00e136        	entry	a1, 112
+  13:	023d      	mov.n	a3, a2
+  15:	820222        	l8ui	a2, a2, 130
+  18:	056256        	bnez	a2, 72 <visions::async_display::Session::stop()+0x62>
+  1b:	830342        	l8ui	a4, a3, 131
+  1e:	052456        	bnez	a4, 74 <visions::async_display::Session::stop()+0x64>
+  21:	800382        	l8ui	a8, a3, 128
+  24:	120c      	movi.n	a2, 1
+  26:	04a816        	beqz	a8, 74 <visions::async_display::Session::stop()+0x64>
+  29:	824322        	s8i	a2, a3, 130
+  2c:	03ad      	mov.n	a10, a3
+  2e:	fff481        	l32r	a8, 0 <visions::async_display::Session::stop()-0x10>
+  31:	0008e0        	callx8	a8
+  34:	025d      	mov.n	a5, a2
+  36:	0a2d      	mov.n	a2, a10
+  38:	9acc      	bnez.n	a10, 45 <visions::async_display::Session::stop()+0x35>
+  3a:	440c      	movi.n	a4, 4
+  3c:	834352        	s8i	a5, a3, 131
+  3f:	844342        	s8i	a4, a3, 132
+  42:	000906        	j	6a <visions::async_display::Session::stop()+0x5a>
+  45:	03bd      	mov.n	a11, a3
+  47:	20a110        	or	a10, a1, a1
+  4a:	ffee81        	l32r	a8, 4 <visions::async_display::Session::stop()-0xc>
+  4d:	0008e0        	callx8	a8
+  50:	0c5c      	movi.n	a12, 80
+  52:	01bd      	mov.n	a11, a1
+  54:	30c3a2        	addi	a10, a3, 48
+  57:	ffec81        	l32r	a8, 8 <visions::async_display::Session::stop()-0x8>
+  5a:	0008e0        	callx8	a8
+  5d:	03ad      	mov.n	a10, a3
+  5f:	ffeb81        	l32r	a8, c <visions::async_display::Session::stop()-0x4>
+  62:	0008e0        	callx8	a8
+  65:	0349      	s32i.n	a4, a3, 0
+  67:	405342        	s16i	a4, a3, 128
+  6a:	040c      	movi.n	a4, 0
+  6c:	824342        	s8i	a4, a3, 130
+  6f:	000046        	j	74 <visions::async_display::Session::stop()+0x64>
+  72:	020c      	movi.n	a2, 0
+  74:	f01d      	retw.n
+
+C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-async-display-001\evidence\target-001\finite.o:     file format elf32-xtensa-le
+
+
+Disassembly of section .text._ZN7visions13async_display9runFiniteERNS0_7SessionERNS_7display4SinkEjPFbPvjRNS0_6PacketEES6_N20async_display_kernel7display5ClockENSC_11ServiceHookE:
+
+00000000 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x38>:
+	...
+   8:	89 88 88 3c 	
+   c:	00 00 00 3f 	
+	...
+
+00000038 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)>:
+  38:	072136        	entry	a1, 0x390
+  3b:	d76172        	s32i	a7, a1, 0x35c
+  3e:	80a0c2        	movi	a12, 128
+  41:	037d      	mov.n	a7, a3
+  43:	0b0c      	movi.n	a11, 0
+  45:	02ad      	mov.n	a10, a2
+  47:	d66162        	s32i	a6, a1, 0x358
+  4a:	d86142        	s32i	a4, a1, 0x360
+  4d:	d56152        	s32i	a5, a1, 0x354
+  50:	01a032        	movi	a3, 1
+  53:	ffef81        	l32r	a8, 10 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x28>
+  56:	0008e0        	callx8	a8
+  59:	800762        	l8ui	a6, a7, 128
+  5c:	704232        	s8i	a3, a2, 112
+  5f:	142616        	beqz	a6, 1a5 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x16d>
+  62:	450b      	addi.n	a4, a5, -1
+  64:	7fa052        	movi	a5, 127
+  67:	01b547        	bgeu	a5, a4, 6c <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x34>
+  6a:	030c      	movi.n	a3, 0
+  6c:	d62142        	l32i	a4, a1, 0x358
+  6f:	050c      	movi.n	a5, 0
+  71:	1e0c      	movi.n	a14, 1
+  73:	83e540        	moveqz	a14, a5, a4
+  76:	106e30        	and	a6, a14, a3
+  79:	10c132        	addi	a3, a1, 16
+  7c:	029657        	bne	a6, a5, 82 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x4a>
+  7f:	004186        	j	189 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x151>
+  82:	02d362        	addmi	a6, a3, 0x200
+  85:	80a082        	movi	a8, 128
+  88:	868a      	add.n	a8, a6, a8
+  8a:	ffe041        	l32r	a4, c <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x2c>
+  8d:	d46172        	s32i	a7, a1, 0x350
+  90:	d96182        	s32i	a8, a1, 0x364
+  93:	057d      	mov.n	a7, a5
+  95:	035d      	mov.n	a5, a3
+  97:	023d      	mov.n	a3, a2
+  99:	80a2c2        	movi	a12, 0x280
+  9c:	0b0c      	movi.n	a11, 0
+  9e:	05ad      	mov.n	a10, a5
+  a0:	ffdd81        	l32r	a8, 14 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x24>
+  a3:	0008e0        	callx8	a8
+  a6:	f27c      	movi.n	a2, -1
+  a8:	125122        	s16i	a2, a1, 36
+  ab:	205122        	s16i	a2, a1, 64
+  ae:	2e5122        	s16i	a2, a1, 92
+  b1:	3c5122        	s16i	a2, a1, 120
+  b4:	d921a2        	l32i	a10, a1, 0x364
+  b7:	ffd421        	l32r	a2, 8 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x30>
+  ba:	b8a0c2        	movi	a12, 184
+  bd:	0b0c      	movi.n	a11, 0
+  bf:	6129      	s32i.n	a2, a1, 24
+  c1:	d129      	s32i.n	a2, a1, 52
+  c3:	146122        	s32i	a2, a1, 80
+  c6:	1b6122        	s32i	a2, a1, 108
+  c9:	7149      	s32i.n	a4, a1, 28
+  cb:	8149      	s32i.n	a4, a1, 32
+  cd:	e149      	s32i.n	a4, a1, 56
+  cf:	0f6142        	s32i	a4, a1, 60
+  d2:	156142        	s32i	a4, a1, 84
+  d5:	166142        	s32i	a4, a1, 88
+  d8:	1c6142        	s32i	a4, a1, 112
+  db:	1d6142        	s32i	a4, a1, 116
+  de:	ffce81        	l32r	a8, 18 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x20>
+  e1:	0008e0        	callx8	a8
+  e4:	d721a2        	l32i	a10, a1, 0x35c
+  e7:	d62122        	l32i	a2, a1, 0x358
+  ea:	07bd      	mov.n	a11, a7
+  ec:	05cd      	mov.n	a12, a5
+  ee:	0002e0        	callx8	a2
+  f1:	05bd      	mov.n	a11, a5
+  f3:	74c5d2        	addi	a13, a5, 116
+  f6:	771b      	addi.n	a7, a7, 1
+  f8:	075a16        	beqz	a10, 171 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x139>
+  fb:	2021c2        	l32i	a12, a1, 128
+  fe:	a221e2        	l32i	a14, a1, 0x288
+ 101:	a321f2        	l32i	a15, a1, 0x28c
+ 104:	d421a2        	l32i	a10, a1, 0x350
+ 107:	ffc581        	l32r	a8, 1c <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x1c>
+ 10a:	0008e0        	callx8	a8
+ 10d:	90a2c2        	movi	a12, 0x290
+ 110:	cc1a      	add.n	a12, a12, a1
+ 112:	d821b2        	l32i	a11, a1, 0x360
+ 115:	058a16        	beqz	a10, 171 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x139>
+ 118:	e62122        	l32i	a2, a1, 0x398
+ 11b:	e421d2        	l32i	a13, a1, 0x390
+ 11e:	0129      	s32i.n	a2, a1, 0
+ 120:	e72122        	l32i	a2, a1, 0x39c
+ 123:	e521e2        	l32i	a14, a1, 0x394
+ 126:	d421a2        	l32i	a10, a1, 0x350
+ 129:	1129      	s32i.n	a2, a1, 4
+ 12b:	ffbd81        	l32r	a8, 20 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x18>
+ 12e:	0008e0        	callx8	a8
+ 131:	800622        	l8ui	a2, a6, 128
+ 134:	d29c      	beqz.n	a2, 155 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x11d>
+ 136:	13b8      	l32i.n	a11, a3, 4
+ 138:	2a26c2        	l32i	a12, a6, 168
+ 13b:	222682        	l32i	a8, a6, 136
+ 13e:	232692        	l32i	a9, a6, 140
+ 141:	2626e2        	l32i	a14, a6, 152
+ 144:	2726f2        	l32i	a15, a6, 156
+ 147:	bb1b      	addi.n	a11, a11, 1
+ 149:	13b9      	s32i.n	a11, a3, 4
+ 14b:	23c9      	s32i.n	a12, a3, 8
+ 14d:	4389      	s32i.n	a8, a3, 16
+ 14f:	5399      	s32i.n	a9, a3, 20
+ 151:	63e9      	s32i.n	a14, a3, 24
+ 153:	73f9      	s32i.n	a15, a3, 28
+ 155:	8a9c      	beqz.n	a10, 171 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x139>
+ 157:	d52122        	l32i	a2, a1, 0x354
+ 15a:	02b727        	bgeu	a7, a2, 160 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x128>
+ 15d:	ffce06        	j	99 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x61>
+ 160:	d42172        	l32i	a7, a1, 0x350
+ 163:	032d      	mov.n	a2, a3
+ 165:	0a6d      	mov.n	a6, a10
+ 167:	053d      	mov.n	a3, a5
+ 169:	800752        	l8ui	a5, a7, 128
+ 16c:	000346        	j	17d <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x145>
+ 16f:	00          	.byte 00
+ 170:	00          	.byte 00
+ 171:	d42172        	l32i	a7, a1, 0x350
+ 174:	032d      	mov.n	a2, a3
+ 176:	053d      	mov.n	a3, a5
+ 178:	800752        	l8ui	a5, a7, 128
+ 17b:	060c      	movi.n	a6, 0
+ 17d:	00a042        	movi	a4, 0
+ 180:	ffa081        	l32r	a8, 0 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x38>
+ 183:	ffa091        	l32r	a9, 4 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x34>
+ 186:	261547        	beq	a5, a4, 1b0 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x178>
+ 189:	80a2a2        	movi	a10, 0x280
+ 18c:	0c0c      	movi.n	a12, 0
+ 18e:	07bd      	mov.n	a11, a7
+ 190:	a3aa      	add.n	a10, a3, a10
+ 192:	ffa481        	l32r	a8, 24 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x14>
+ 195:	0008e0        	callx8	a8
+ 198:	a62182        	l32i	a8, a1, 0x298
+ 19b:	a72192        	l32i	a9, a1, 0x29c
+ 19e:	ad2142        	l32i	a4, a1, 0x2b4
+ 1a1:	0002c6        	j	1b0 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x178>
+ 1a4:	00          	.byte 00
+ 1a5:	ff9681        	l32r	a8, 0 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x38>
+ 1a8:	ff9791        	l32r	a9, 4 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x34>
+ 1ab:	064d      	mov.n	a4, a6
+ 1ad:	10c132        	addi	a3, a1, 16
+ 1b0:	840752        	l8ui	a5, a7, 132
+ 1b3:	07ad      	mov.n	a10, a7
+ 1b5:	3249      	s32i.n	a4, a2, 12
+ 1b7:	284252        	s8i	a5, a2, 40
+ 1ba:	8289      	s32i.n	a8, a2, 32
+ 1bc:	9299      	s32i.n	a9, a2, 36
+ 1be:	ff9a81        	l32r	a8, 28 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x10>
+ 1c1:	0008e0        	callx8	a8
+ 1c4:	800752        	l8ui	a5, a7, 128
+ 1c7:	0142a2        	s8i	a10, a2, 1
+ 1ca:	0a4d      	mov.n	a4, a10
+ 1cc:	c58c      	beqz.n	a5, 1dc <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x1a4>
+ 1ce:	07bd      	mov.n	a11, a7
+ 1d0:	03ad      	mov.n	a10, a3
+ 1d2:	ff9681        	l32r	a8, 2c <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0xc>
+ 1d5:	0008e0        	callx8	a8
+ 1d8:	000346        	j	1e9 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x1b1>
+ 1db:	00          	.byte 00
+ 1dc:	0c5c      	movi.n	a12, 80
+ 1de:	30c7b2        	addi	a11, a7, 48
+ 1e1:	03ad      	mov.n	a10, a3
+ 1e3:	ff9381        	l32r	a8, 30 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x8>
+ 1e6:	0008e0        	callx8	a8
+ 1e9:	50a0c2        	movi	a12, 80
+ 1ec:	20b330        	or	a11, a3, a3
+ 1ef:	30c2a2        	addi	a10, a2, 48
+ 1f2:	ff9081        	l32r	a8, 34 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)-0x4>
+ 1f5:	0008e0        	callx8	a8
+ 1f8:	10e460        	and	a14, a4, a6
+ 1fb:	1e9c      	beqz.n	a14, 210 <visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)+0x1d8>
+ 1fd:	1238      	l32i.n	a3, a2, 4
+ 1ff:	d52142        	l32i	a4, a1, 0x354
+ 202:	c0e340        	sub	a14, a3, a4
+ 205:	140c      	movi.n	a4, 1
+ 207:	00a032        	movi	a3, 0
+ 20a:	8334e0        	moveqz	a3, a4, a14
+ 20d:	74e030        	extui	a14, a3, 0, 8
+ 210:	0042e2        	s8i	a14, a2, 0
+ 213:	f01d      	retw.n

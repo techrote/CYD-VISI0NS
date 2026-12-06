@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "scope": "Gated exact Amber cache/math/joined-worker comparison; physical outcome belongs to the named app image",
+  "preserved_reference": "src/population/stormglass_lmn/v2m.inc",
+  "base_commit": "6802b11316588576eb86d6a4c81a35572256b740",
+  "kernel_prototype_commit": "bb529746c993360b18d0c8721614df86a8acaa01",
+  "kernel_prototype": "experiments/voxel-worlds-003/prototype-amber-kernel-003",
+  "integration_overlay": "experiments/voxel-worlds-003/prototype-amber-integration-001/amber003-integration.patch",
+  "integration_overlay_sha256": "a8691e5c1dd8e4c342c8959bd9b128411161c4cbe62d2b48f7ec708c515b1bc0",
+  "snapshots": {
+    "engine.inc": {
+      "origin": "experiments/voxel-worlds-003/prototype-amber-kernel-003/candidate/amber003.cpp",
+      "sha256": "a4e62de0b1f9459b524f5a35f79b369f1c53e8a6d9403bf524c83fc2a7d06a05",
+      "byte_identical": true
+    },
+    "amber003.h": {
+      "origin": "experiments/voxel-worlds-003/prototype-amber-kernel-003/include/amber003.h",
+      "sha256": "ac16106c50876dce30af64dfc4f2592df0c8bde0701582a0ffb43330a5e5fde5",
+      "byte_identical": true
+    }
+  },
+  "aliases": ["amber003-cache", "amber003-math", "amber003-worker"],
+  "default_seed": "0x414d4252",
+  "arena_bytes": 101376,
+  "notes": [
+    "Only worker alias reports parallel-update support; all supplied batch contexts retained",
+    "Default-off comparison gate requires preserved LMN gate; normal roster unchanged",
+    "No new palette/detail/resolution/clock approximation; no quotient LUT",
+    "Native observational counters are disabled in candidates; target reference counters were already compiled out under ARDUINO",
+    "Reference-to-cache also includes column-range refactoring, so isolate later increments with pairwise tests"
+  ]
+}

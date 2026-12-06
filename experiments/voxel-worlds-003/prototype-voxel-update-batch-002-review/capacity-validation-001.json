@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "scope": "Actual-source capacity + three offline source mutations; no UART",
+  "validator_sha256": "dcd028086fe88249a4574e6333dc5ef8af0954e164519021e63876e101b0890c",
+  "receipt_sha256": "05164bca30774ee45df499daec8519480b55c9ecea34f559d43fcbd092e0b2c5",
+  "negative_checks": [
+    {
+      "case": "legacy3000 insufficient for trace",
+      "status": "PASS_REJECTED",
+      "reason": "Finish admission does not reserve every end/status case"
+    },
+    {
+      "case": "trace finish padding exceeds combined reservation",
+      "status": "PASS_REJECTED",
+      "reason": "Finish admission does not reserve every end/status case"
+    },
+    {
+      "case": "status record exceeds formatting buffer",
+      "status": "PASS_REJECTED",
+      "reason": "Formatting buffer can reject a record"
+    }
+  ]
+}

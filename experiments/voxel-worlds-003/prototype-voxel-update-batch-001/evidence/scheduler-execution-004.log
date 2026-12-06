@@ -1,0 +1,101 @@
+Start testing: Dec 05 05:57 GMT Standard Time
+----------------------------------------------------------
+1/3 Testing: batch_exact_output
+1/3 Test: batch_exact_output
+Command: "C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-voxel-update-batch-001/build/Release/batch_tests.exe"
+Directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-voxel-update-batch-001/build
+"batch_exact_output" start time: Dec 05 05:57 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS scene=stormglass-v2l preset=0 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2l preset=0 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2l preset=1 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2l preset=1 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2l preset=2 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2l preset=2 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-reference preset=0 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-reference preset=0 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-reference preset=1 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-reference preset=1 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-reference preset=2 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-reference preset=2 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-visibility preset=0 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-visibility preset=0 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-visibility preset=1 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-visibility preset=1 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-visibility preset=2 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-visibility preset=2 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2m preset=0 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2m preset=0 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2m preset=1 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2m preset=1 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2m preset=2 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2m preset=2 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2n preset=0 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2n preset=0 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2n preset=1 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2n preset=1 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2n preset=2 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2n preset=2 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-interleaved preset=0 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-interleaved preset=0 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-interleaved preset=1 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-interleaved preset=1 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-interleaved preset=2 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-interleaved preset=2 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-grouped4 preset=0 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-grouped4 preset=0 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-grouped4 preset=1 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-grouped4 preset=1 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-grouped4 preset=2 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-grouped4 preset=2 compute=1 steps=160 batch_calls=64
+PASS scene=gate preset=0 compute=0 steps=160 batch_calls=64
+PASS scene=gate preset=0 compute=1 steps=160 batch_calls=64
+PASS scene=gate preset=1 compute=0 steps=160 batch_calls=64
+PASS scene=gate preset=1 compute=1 steps=160 batch_calls=64
+PASS scene=gate preset=2 compute=0 steps=160 batch_calls=64
+PASS scene=gate preset=2 compute=1 steps=160 batch_calls=64
+PASS comparisons=3072 total_fixed_steps=7680 projection_calls_reference=6720 batched=2688; native software only, hardware NOT-RUN
+<end of output>
+Test time =   6.83 sec
+----------------------------------------------------------
+Test Passed.
+"batch_exact_output" end time: Dec 05 05:57 GMT Standard Time
+"batch_exact_output" time elapsed: 00:00:06
+----------------------------------------------------------
+
+2/3 Testing: batch_scheduler_0
+2/3 Test: batch_scheduler_0
+Command: "C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-voxel-update-batch-001/build/Release/batch_scheduler_0.exe"
+Directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-voxel-update-batch-001/build
+"batch_scheduler_0" start time: Dec 05 05:57 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS actual firmware loop mode=0 interactive_cases=864 elapsed=0..150000 accumulator=0/16666/100000 pause0/1 all3presets actual_update_projections=1035 sequential_reference=1035; bench30+4single_steps+dump/pause_restore PASS; software model only, hardware NOT-RUN
+coverage due_steps0..4=108/108/72/72/504 dropped_time_cases=432 clamped_elapsed_cases=108
+<end of output>
+Test time =   2.27 sec
+----------------------------------------------------------
+Test Passed.
+"batch_scheduler_0" end time: Dec 05 05:57 GMT Standard Time
+"batch_scheduler_0" time elapsed: 00:00:02
+----------------------------------------------------------
+
+3/3 Testing: batch_scheduler_1
+3/3 Test: batch_scheduler_1
+Command: "C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-voxel-update-batch-001/build/Release/batch_scheduler_1.exe"
+Directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-voxel-update-batch-001/build
+"batch_scheduler_1" start time: Dec 05 05:57 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS actual firmware loop mode=1 interactive_cases=864 elapsed=0..150000 accumulator=0/16666/100000 pause0/1 all3presets actual_update_projections=315 sequential_reference=1035; bench30+4single_steps+dump/pause_restore PASS; software model only, hardware NOT-RUN
+coverage due_steps0..4=108/108/72/72/504 dropped_time_cases=432 clamped_elapsed_cases=108
+<end of output>
+Test time =   2.05 sec
+----------------------------------------------------------
+Test Passed.
+"batch_scheduler_1" end time: Dec 05 05:57 GMT Standard Time
+"batch_scheduler_1" time elapsed: 00:00:02
+----------------------------------------------------------
+
+End testing: Dec 05 05:57 GMT Standard Time

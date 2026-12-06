@@ -219,10 +219,19 @@ class Volume final:public Scene {
     world_=family_*3+preset%3;seed_=seed?seed:info().default_seed;frame_=0;horizon_=-1;x_=9*256;y_=center(x_);eye_=desiredEye(x_,0.5f);
     yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);build();buildColors();project(nullptr);return !a.failed()&&safe(x_,y_,eye_);
   }
-  void update(const FrameContext& f)override{
+  // Simulation never reads the projected image. Keep every camera/control
+  // context, then rebuild the final cache once. This method also compiles
+  // against pre-batch Scene headers; it overrides the newer virtual hook.
+  void advance(const FrameContext& f) {
     const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
     if(safe(nx,ny,ne)){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);
-    horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;++frame_;project(f.compute);
+    horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;++frame_;
+  }
+  void update(const FrameContext& f) override { advance(f); project(f.compute); }
+  void updateBatch(const FrameContext* frames,unsigned count) {
+    if(!count)return;
+    for(unsigned i=0;i<count;++i)advance(frames[i]);
+    project(frames[count-1].compute);
   }
   void setHorizonRow(int16_t row,const Parameters&)override{horizon_=row>=32?clamp(row,32,144):-1;project(nullptr);}
   void renderSpan(int x,int y,int count,uint16_t* dst,const RenderContext& r)const override{
@@ -271,3 +280,4 @@ bool volumeCoverageOracle(){
 bool inspectVolume(const Scene& s,VolumeAudit& a){if(&s.info()!=&kInfo[VolumeRelicsIndex]&& &s.info()!=&kInfo[VolumeLifeIndex]&& &s.info()!=&kInfo[VolumeHorizonsIndex])return false;static_cast<const Volume&>(s).audit(a);return true;}
 #endif
 }}
+

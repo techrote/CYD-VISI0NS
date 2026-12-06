@@ -1,0 +1,62 @@
+Print.h:80:17:virtual int Print::availableForWrite()	32	static
+Print.h:112:18:virtual void Print::flush()	32	static
+Panel_Device.hpp:143:10:virtual bool lgfx::v1::Panel_Device::isReadable() const	32	static
+Panel_Device.hpp:144:10:virtual bool lgfx::v1::Panel_Device::isBusShared() const	32	static
+Panel_Device.hpp:206:28:virtual lgfx::v1::Panel_Device::fastread_dir_t lgfx::v1::Panel_Device::get_fastread_dir() const	32	static
+LGFXBase.hpp:1011:23:virtual RGBColor* lgfx::v1::LGFXBase::getPalette_impl() const	32	static
+Panel_LCD.hpp:41:10:virtual void lgfx::v1::Panel_LCD::waitDisplay()	32	static
+Panel_LCD.hpp:42:10:virtual bool lgfx::v1::Panel_LCD::displayBusy()	32	static
+Panel_LCD.hpp:85:21:virtual uint8_t lgfx::v1::Panel_LCD::getMadCtl(uint8_t) const	32	static
+Panel_LCD.hpp:137:21:virtual uint8_t lgfx::v1::Panel_LCD::getColMod(uint8_t) const	32	static
+Panel_LCD.hpp:140:18:virtual void lgfx::v1::Panel_LCD::setColorDepth_impl(lgfx::v1::color_depth_t)	32	static
+Panel_ILI9341.hpp:119:20:virtual const uint8_t* lgfx::v1::Panel_ILI9341_2::getInitCommands(uint8_t) const	32	static
+scene.h:98:16:virtual bool visions::Scene::supportsParallelUpdate() const	32	static
+main.cpp:82:8:{anonymous}::Overlay::~Overlay()	32	static
+Panel_ILI9341.hpp:98:10:lgfx::v1::Panel_ILI9341_2::~Panel_ILI9341_2()	32	static
+main.cpp:405:50:static void* {anonymous}::runAsyncDisplay(const visions::async_display::Request&)::<lambda(void*, size_t)>::_FUN(void*, size_t)	32	static
+main.cpp:309:31:static uint64_t {anonymous}::runKernels(unsigned int)::<lambda(void*)>::_FUN(void*)	32	static
+main.cpp:238:6:void {anonymous}::cancelGestures()	32	static
+main.cpp:419:66:static void {anonymous}::runAsyncDisplay(const visions::async_display::Request&)::<lambda(void*)>::_FUN(void*)	32	static
+main.cpp:419:28:static void {anonymous}::runAsyncDisplay(const visions::async_display::Request&)::<lambda(void*)>::_FUN(void*)	32	static
+main.cpp:83:8:virtual void {anonymous}::Overlay::compose(int, int, int, uint16_t*) const	32	static
+Panel_ILI9341.hpp:98:10:virtual lgfx::v1::Panel_ILI9341_2::~Panel_ILI9341_2()	32	static
+main.cpp:82:8:virtual {anonymous}::Overlay::~Overlay()	32	static
+main.cpp:406:39:static void {anonymous}::runAsyncDisplay(const visions::async_display::Request&)::<lambda(void*, void*)>::_FUN(void*, void*)	32	static
+common.hpp:173:13:lgfx::v1::FlipBuffer::~FlipBuffer()	32	static
+common.hpp:173:13:virtual lgfx::v1::FlipBuffer::~FlipBuffer()	32	static
+main.cpp:219:6:void {anonymous}::pollTouch()	64	static
+main.cpp:410:59:static bool {anonymous}::runAsyncDisplay(const visions::async_display::Request&)::<lambda(void*, unsigned int, const visions::async_display::Metric&)>::_FUN(void*, unsigned int, const visions::async_display::Metric&)	224	static
+LGFXBase.hpp:910:12:virtual size_t lgfx::v1::LGFXBase::write(const uint8_t*, size_t)	32	static
+main.cpp:420:27:static void {anonymous}::runAsyncDisplay(const visions::async_display::Request&)::<lambda(void*)>::_FUN(void*)	32	static
+main.cpp:402:21:{anonymous}::runAsyncDisplay(const visions::async_display::Request&)::ClockReset::~ClockReset()	32	static
+lgfx_filesystem_support.hpp:45:9:lgfx::v1::LGFX_FILESYSTEM_Support<lgfx::v1::LGFXBase>::~LGFX_FILESYSTEM_Support()	32	static
+lgfx_filesystem_support.hpp:45:9:virtual lgfx::v1::LGFX_FILESYSTEM_Support<lgfx::v1::LGFXBase>::~LGFX_FILESYSTEM_Support()	32	static
+board.h:11:7:visions::board::Display::~Display()	32	static
+board.h:11:7:virtual visions::board::Display::~Display()	32	static
+LGFXBase.hpp:71:13:lgfx::v1::LGFXBase::~LGFXBase()	32	static
+LGFXBase.hpp:71:13:virtual lgfx::v1::LGFXBase::~LGFXBase()	32	static
+telemetry.h:29:8:bool visions::board::Telemetry::formatted(const char*, va_list, bool)	1600	static
+telemetry.h:15:8:)	80	static
+telemetry.h:12:8:)	80	static
+main.cpp:249:6:bool {anonymous}::select(size_t, unsigned int, uint32_t, visions::SceneModel)	32	static
+main.cpp:169:6:void {anonymous}::status()	432	static
+main.cpp:14:17:bool verifyRollbackLater()	32	static
+Panel.hpp:150:10:void lgfx::v1::IPanel::effect(uint_fast16_t, uint_fast16_t, uint_fast16_t, uint_fast16_t, TFunc&&) [with TFunc = lgfx::v1::effect_fill_alpha]	224	dynamic
+Panel.hpp:144:18:virtual void lgfx::v1::IPanel::writeFillRectAlphaPreclipped(uint_fast16_t, uint_fast16_t, uint_fast16_t, uint_fast16_t, uint32_t)	48	static
+Bus_SPI.hpp:64:9:lgfx::v1::Bus_SPI::~Bus_SPI()	32	static
+board.h:13:3:visions::board::Display::Display()	112	static
+Bus_SPI.hpp:64:9:virtual lgfx::v1::Bus_SPI::~Bus_SPI()	32	static
+main.cpp:767:1:cpp)	32	static
+main.cpp:767:1:cpp)	32	static
+main.cpp:284:6:bool {anonymous}::drainTelemetry()	32	static
+main.cpp:404:22:static bool {anonymous}::runAsyncDisplay(const visions::async_display::Request&)::<lambda(void*)>::_FUN(void*)	32	static
+main.cpp:315:75:static void {anonymous}::runKernels(unsigned int)::<lambda(void*, const visions::kernels::BenchmarkResult&)>::_FUN(void*, const visions::kernels::BenchmarkResult&)	96	static
+main.cpp:310:91:static void {anonymous}::runKernels(unsigned int)::<lambda(void*, const char*, bool, double, double)>::_FUN(void*, const char*, bool, double, double)	96	static
+main.cpp:161:6:void {anonymous}::fail(const char*)	48	static
+main.cpp:244:6:bool {anonymous}::configurePipeline(unsigned int, bool)	96	static
+main.cpp:257:6:void {anonymous}::startBench(unsigned int, bool)	208	static
+main.cpp:613:6:void setup()	96	static
+main.cpp:322:27:static void {anonymous}::runKernels(unsigned int)::<lambda(void*)>::_FUN(void*)	32	static
+main.cpp:233:6:void {anonymous}::service(void*)	32	static
+main.cpp:407:40:static bool {anonymous}::runAsyncDisplay(const visions::async_display::Request&)::<lambda(void*, visions::async_display::Stage)>::_FUN(void*, visions::async_display::Stage)	48	static
+main.cpp:664:6:void loop()	704	static

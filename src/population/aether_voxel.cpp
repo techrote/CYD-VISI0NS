@@ -167,8 +167,12 @@ class Aether final : public Scene {
  bool supportsParallelUpdate()const override{return true;}
  bool init(Arena& a,uint32_t seed,unsigned preset)override{height_=a.array<uint8_t>(Cells);material_=a.array<uint8_t>(Cells);particles_=a.array<Particle>(Count);sprites_=a.array<Sprite>(Count);tiles_=a.array<uint32_t>(Tiles*Words);image_=a.array<uint8_t>(Pixels);if(!height_||!material_||!particles_||!sprites_||!tiles_||!image_)return false;
   world_=family_*3+preset%3;seed_=seed?seed:info().default_seed;frame_=0;horizon_=-1;x_=9*256;y_=center(x_);eye_=desiredEye(x_,0.5f);yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);terrain();colors();for(unsigned i=0;i<Count;++i)spawn(i,true);project(nullptr);return !a.failed();}
- void update(const FrameContext& f)override{++frame_;advance();const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
-  if(ne>int(height_[column(nx,ny)])+8){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;project(f.compute);}
+ // Particle motion and camera clearance advance for every supplied context;
+ // only their final sprite/tile/native-image projection is omitted between them.
+ void advanceFrame(const FrameContext& f){++frame_;advance();const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
+  if(ne>int(height_[column(nx,ny)])+8){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;}
+ void update(const FrameContext& f)override{advanceFrame(f);project(f.compute);}
+ void updateBatch(const FrameContext* frames,unsigned count)override{if(!count)return;for(unsigned i=0;i<count;++i)advanceFrame(frames[i]);project(frames[count-1].compute);}
  void setHorizonRow(int16_t row,const Parameters&)override{horizon_=row>=32?clamp(row,32,144):-1;project(nullptr);}
  void renderSpan(int x,int y,int count,uint16_t* dst,const RenderContext& r)const override{const auto& t=theme();const uint16_t glow=pack(t.highlight),haze=pack(t.sky1);const int sunx=world_==6?212:246,suny=world_==6?37:29,rad=world_==2?19:world_==6?23:12;
   for(int k=0;k<count;++k){const int px=x+k;const unsigned code=image_[y*kWidth+px];if(code){dst[k]=code>=192?mix565(colors_[code],r.palette[220],24):colors_[code];continue;}
@@ -211,3 +215,4 @@ bool aetherDepthOracle(){std::array<uint8_t,Pixels> image{};uint32_t rng=0x41455
 bool inspectAether(const Scene& s,AetherAudit& a){if(&s.info()!=&kInfo[AetherStormIndex]&& &s.info()!=&kInfo[AetherEcologyIndex]&& &s.info()!=&kInfo[AetherCosmosIndex])return false;static_cast<const Aether&>(s).audit(a);return true;}
 #endif
 }}
+

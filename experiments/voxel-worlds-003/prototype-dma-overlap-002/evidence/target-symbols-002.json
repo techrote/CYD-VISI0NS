@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "scope": "Linked symbol retention only; target execution/hardware NOT-RUN",
+  "elf_sha256": "e6725d85f5280eb6ace33933d7c9596f1667c9a8818a139d31d7cfe041cfe491",
+  "symbols": {
+    "visions::display::LovyanSink::prepare(": [
+      "400d580c T visions::display::LovyanSink::prepare(visions::display::Rect, unsigned short*)"
+    ],
+    "visions::display::LovyanSink::submit(": [
+      "400d5c00 T visions::display::LovyanSink::submit(visions::display::Rect, unsigned short*)"
+    ],
+    "visions::display::LovyanStreamSink::prepare(": [
+      "400d59f4 T visions::display::LovyanStreamSink::prepare(visions::display::Rect, unsigned short*)"
+    ],
+    "visions::display::LovyanStreamSink::submit(": [
+      "400d4830 T visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)"
+    ],
+    "visions::display::Pipeline::present(": [
+      "400d5e2c T visions::display::Pipeline::present(visions::Scene const&, visions::RenderContext const&, visions::display::Sink&, visions::display::RowExecutor&, visions::display::FrameStats&, visions::display::Clock, visions::display::SpanCompositor const*, visions::display::ServiceHook, visions::display::Rect const*, unsigned int)"
+    ],
+    "visions::display::swapRgb565Scalar(": [
+      "400f610c T visions::display::swapRgb565Scalar(unsigned short*, unsigned int)"
+    ]
+  }
+}

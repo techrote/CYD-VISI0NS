@@ -1,0 +1,15 @@
+scene.h:91:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const	32	static
+volume_voxel.cpp:214:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Volume::info() const	32	static
+volume_voxel.cpp:215:8:virtual bool visions::population::{anonymous}::Volume::supportsParallelUpdate() const	32	static
+volume_voxel.cpp:240:12:virtual uint64_t visions::population::{anonymous}::Volume::stateHash() const	32	static
+volume_voxel.cpp:65:7:visions::population::{anonymous}::Volume::~Volume()	32	static
+volume_voxel.cpp:65:7:virtual visions::population::{anonymous}::Volume::~Volume()	32	static
+volume_voxel.cpp:228:8:virtual void visions::population::{anonymous}::Volume::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const	128	static
+volume_voxel.cpp:76:8:void visions::population::{anonymous}::Volume::build()	240	static
+volume_voxel.cpp:216:8:virtual bool visions::population::{anonymous}::Volume::init(visions::Arena&, uint32_t, unsigned int)	224	static
+volume_voxel.cpp:207:194:static void visions::population::{anonymous}::Volume::project(visions::ComputeExecutor*)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)	208	static
+volume_voxel.cpp:227:8:virtual void visions::population::{anonymous}::Volume::setHorizonRow(int16_t, const visions::Parameters&)	208	static
+volume_voxel.cpp:222:8:virtual void visions::population::{anonymous}::Volume::update(const visions::FrameContext&)	208	static
+volume_voxel.cpp:249:8:visions::Scene* visions::population::makeVolumeRelics()	32	static
+volume_voxel.cpp:250:8:visions::Scene* visions::population::makeVolumeLife()	32	static
+volume_voxel.cpp:251:8:visions::Scene* visions::population::makeVolumeHorizons()	32	static

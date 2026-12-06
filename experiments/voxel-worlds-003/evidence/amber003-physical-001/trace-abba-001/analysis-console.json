@@ -1,0 +1,119 @@
+{
+  "outcome": "TIMING_AND_NATIVE_EVIDENCE_VALID",
+  "profile": "trace",
+  "cohorts": 24,
+  "samples": 2304,
+  "comparisons": [
+    {
+      "trial_variant": "amber003-cache",
+      "reference_scene": "stormglass-v2m",
+      "candidate_scene": "amber003-cache",
+      "bench_steps": 1,
+      "cap_fps": 0,
+      "interval_p50_reference_us": 54138,
+      "interval_p50_candidate_us": 54981,
+      "candidate_minus_reference_p50_us": 843,
+      "reference_to_candidate_reduction_percent": -1.5571317743544366,
+      "sim_p50_reference_us": 20796,
+      "sim_p50_candidate_us": 21679,
+      "supplied_steps_reference": 626,
+      "supplied_steps_candidate": 632
+    },
+    {
+      "trial_variant": "amber003-cache",
+      "reference_scene": "stormglass-v2m",
+      "candidate_scene": "amber003-cache",
+      "bench_steps": 1,
+      "cap_fps": 30,
+      "interval_p50_reference_us": 54111,
+      "interval_p50_candidate_us": 54976,
+      "candidate_minus_reference_p50_us": 865,
+      "reference_to_candidate_reduction_percent": -1.5985659108129546,
+      "sim_p50_reference_us": 20797,
+      "sim_p50_candidate_us": 21680,
+      "supplied_steps_reference": 626,
+      "supplied_steps_candidate": 632
+    },
+    {
+      "trial_variant": "amber003-math",
+      "reference_scene": "stormglass-v2m",
+      "candidate_scene": "amber003-math",
+      "bench_steps": 1,
+      "cap_fps": 0,
+      "interval_p50_reference_us": 54138,
+      "interval_p50_candidate_us": 51879,
+      "candidate_minus_reference_p50_us": -2259,
+      "reference_to_candidate_reduction_percent": 4.172669843732679,
+      "sim_p50_reference_us": 20796,
+      "sim_p50_candidate_us": 18442,
+      "supplied_steps_reference": 626,
+      "supplied_steps_candidate": 594
+    },
+    {
+      "trial_variant": "amber003-math",
+      "reference_scene": "stormglass-v2m",
+      "candidate_scene": "amber003-math",
+      "bench_steps": 1,
+      "cap_fps": 30,
+      "interval_p50_reference_us": 54111,
+      "interval_p50_candidate_us": 51883,
+      "candidate_minus_reference_p50_us": -2228,
+      "reference_to_candidate_reduction_percent": 4.117462253515924,
+      "sim_p50_reference_us": 20797,
+      "sim_p50_candidate_us": 18442,
+      "supplied_steps_reference": 626,
+      "supplied_steps_candidate": 596
+    },
+    {
+      "trial_variant": "amber003-worker",
+      "reference_scene": "stormglass-v2m",
+      "candidate_scene": "amber003-worker",
+      "bench_steps": 1,
+      "cap_fps": 0,
+      "interval_p50_reference_us": 54138,
+      "interval_p50_candidate_us": 43080,
+      "candidate_minus_reference_p50_us": -11058,
+      "reference_to_candidate_reduction_percent": 20.425579075695445,
+      "sim_p50_reference_us": 20796,
+      "sim_p50_candidate_us": 9912,
+      "supplied_steps_reference": 626,
+      "supplied_steps_candidate": 498
+    },
+    {
+      "trial_variant": "amber003-worker",
+      "reference_scene": "stormglass-v2m",
+      "candidate_scene": "amber003-worker",
+      "bench_steps": 1,
+      "cap_fps": 30,
+      "interval_p50_reference_us": 54111,
+      "interval_p50_candidate_us": 43080,
+      "candidate_minus_reference_p50_us": -11031,
+      "reference_to_candidate_reduction_percent": 20.38587348228641,
+      "sim_p50_reference_us": 20797,
+      "sim_p50_candidate_us": 9912,
+      "supplied_steps_reference": 626,
+      "supplied_steps_candidate": 498
+    }
+  ],
+  "scope": "UART/software supplied-step and complete presentation intervals; no LCD GRAM/optical cadence. Trace modes may perform different work; compare supplied steps, clamp/drop counters and tails, not interval alone.",
+  "package": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\installed-image-001\\ota-app-only",
+    "source_commit": "d37ada07f373afb637caaf85b8f28df4fee2aa23",
+    "source_tree_sha256": "501db7c670e64a313c1cf9c655aed040c8476057d8e8e08def924d14530c6a48",
+    "source_dirty": false,
+    "image_sha256": "1abe1bbb7624fb444f15a450f81ab1736612aa851fed24d5bbfb34816bdd735b",
+    "image_bytes": 803856,
+    "manifest_sha256": "f0bf32e086b109f1d387a42d6f7c3e92eceb9e87410619051c054ee57f58440c"
+  },
+  "installation": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\install-candidate-001\\receipt.json",
+    "sha256": "3f5b62fe3e0a99accf7ec231c53758a815812f49b5567be1890d3ccc01c71c07",
+    "self_test_pass": true
+  },
+  "native_oracles": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-oracles-001\\manifest.json",
+    "sha256": "85f8dfdaf9575891cd6cf603f4b19756f19dbca077d5948a7cf0f3351a285f91"
+  },
+  "results_sha256": "278b043fa0f477401b1b8a757cf3f69c8ad526ff3545e915d1664ea046d0300a",
+  "uart_sha256": "73cf9e737415e3db9b217c5ed463dda85620f3004ff449da471a469252e6af76"
+}

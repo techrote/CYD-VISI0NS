@@ -1,0 +1,99 @@
+Start testing: Dec 05 06:48 GMT Standard Time
+----------------------------------------------------------
+1/3 Testing: batch_api_exact
+1/3 Test: batch_api_exact
+Command: "C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/build-batch-regression-shared-001/Release/batch_api_exact.exe"
+Directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/build-batch-regression-shared-001
+"batch_api_exact" start time: Dec 05 06:48 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS scene=stormglass-v2l preset=0 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2l preset=0 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2l preset=1 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2l preset=1 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2l preset=2 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2l preset=2 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-reference preset=0 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-reference preset=0 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-reference preset=1 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-reference preset=1 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-reference preset=2 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-reference preset=2 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-visibility preset=0 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-visibility preset=0 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-visibility preset=1 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-visibility preset=1 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-visibility preset=2 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2l-visibility preset=2 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2m preset=0 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2m preset=0 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2m preset=1 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2m preset=1 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2m preset=2 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2m preset=2 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2n preset=0 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2n preset=0 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2n preset=1 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2n preset=1 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2n preset=2 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2n preset=2 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-interleaved preset=0 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-interleaved preset=0 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-interleaved preset=1 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-interleaved preset=1 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-interleaved preset=2 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-interleaved preset=2 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-grouped4 preset=0 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-grouped4 preset=0 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-grouped4 preset=1 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-grouped4 preset=1 compute=1 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-grouped4 preset=2 compute=0 steps=160 batch_calls=64
+PASS scene=stormglass-v2n-grouped4 preset=2 compute=1 steps=160 batch_calls=64
+PASS scene=gate preset=0 compute=0 steps=160 batch_calls=64
+PASS scene=gate preset=0 compute=1 steps=160 batch_calls=64
+PASS scene=gate preset=1 compute=0 steps=160 batch_calls=64
+PASS scene=gate preset=1 compute=1 steps=160 batch_calls=64
+PASS scene=gate preset=2 compute=0 steps=160 batch_calls=64
+PASS scene=gate preset=2 compute=1 steps=160 batch_calls=64
+PASS comparisons=3072 total_fixed_steps=7680 projection_calls_reference=6720 batched=2688; native software only, hardware NOT-RUN
+<end of output>
+Test time =   7.04 sec
+----------------------------------------------------------
+Test Passed.
+"batch_api_exact" end time: Dec 05 06:48 GMT Standard Time
+"batch_api_exact" time elapsed: 00:00:07
+----------------------------------------------------------
+
+2/3 Testing: batch_live_protocol
+2/3 Test: batch_live_protocol
+Command: "C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/build-batch-regression-shared-001/Release/batch_live_protocol.exe"
+Directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/build-batch-regression-shared-001
+"batch_live_protocol" start time: Dec 05 06:48 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS actual live main: fixed_cases=192 trace_cases=16 ordinary_loops=856 fixed_projection_calls=8568 reference=12240; default/parser/N1..4/compute/pause/busy/stop/silent-trace/128-buffer-backpressure PASS; hardware NOT-RUN
+<end of output>
+Test time =  12.16 sec
+----------------------------------------------------------
+Test Passed.
+"batch_live_protocol" end time: Dec 05 06:49 GMT Standard Time
+"batch_live_protocol" time elapsed: 00:00:12
+----------------------------------------------------------
+
+3/3 Testing: batch_legacy_main
+3/3 Test: batch_legacy_main
+Command: "C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/build-batch-regression-shared-001/Release/batch_legacy_main.exe" "normal"
+Directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/build-batch-regression-shared-001
+"batch_legacy_main" start time: Dec 05 06:49 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS actual firmware source model: 6 groups, 720 protocol records; physical NOT-RUN
+<end of output>
+Test time =   1.15 sec
+----------------------------------------------------------
+Test Passed.
+"batch_legacy_main" end time: Dec 05 06:49 GMT Standard Time
+"batch_legacy_main" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Dec 05 06:49 GMT Standard Time

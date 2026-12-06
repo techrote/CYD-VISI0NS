@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "scope": "Read-only post-review source addendum; no target build or hardware",
+  "frozen_candidate_files": 16,
+  "declared_formatting": [
+    {
+      "path": "src/population/stormglass_lmn/v2l.inc",
+      "rule": "spaces/tabs removed only on otherwise blank lines; all line endings/nonblank bytes retained",
+      "cleaned_lines": 2,
+      "sha256": "271b2b51b409f9c93d32c16b6074e75d5337ac9627a95569a40cc4ebeba2c84f"
+    },
+    {
+      "path": "src/population/stormglass_lmn/v2m.inc",
+      "rule": "spaces/tabs removed only on otherwise blank lines; all line endings/nonblank bytes retained",
+      "cleaned_lines": 2,
+      "sha256": "4a858fa024e537338273f467e1a479043bd06be4d8ce4983e0bee8b3fb2910f8"
+    },
+    {
+      "path": "src/population/stormglass_lmn/v2n.inc",
+      "rule": "spaces/tabs removed only on otherwise blank lines; all line endings/nonblank bytes retained",
+      "cleaned_lines": 2,
+      "sha256": "c23d1a937861f851ed4f142d76e76ecdeea6157e8af459d1fc3c3bc0cf86396f"
+    }
+  ],
+  "format_record_sha256": "d2ccba7f831af094d1306785be0240b5a3460f98e2fd5fe93d418fa496f56da9",
+  "native_feature_files_sha256": {
+    "CMakeLists.txt": "6a4d06171a892d0f25c8d9bf0fb79e0d32597fed14dd0a8babd640fee6228d21",
+    "cmake/SourceIdentity.cmake": "946fe4557bdadab6743bcf1be34b1ba72752cfe463c5117f5d559767039a0e48",
+    "include/visions/build.h": "f0a06cdeb6b01832979b45da1ba531a201128e91eab29db80150ccd96c56997e",
+    "tools/native_source_fingerprint.py": "1e2ba44445b76b28b2420e23b0e0ed130fef1f3a6b78e42a6b7e8eeeb99ad8be"
+  },
+  "native_feature_post_apply_adjustments": [
+    {
+      "path": "CMakeLists.txt",
+      "rule": "Explicit Python3.10 minimum on the opt-in interpreter lookup; OFF remains unchanged"
+    }
+  ],
+  "native_probe_outcome": "PASS",
+  "shared_capacity_validator_sha256": "dcd028086fe88249a4574e6333dc5ef8af0954e164519021e63876e101b0890c",
+  "shared_capacity_receipt_sha256": "05164bca30774ee45df499daec8519480b55c9ecea34f559d43fcbd092e0b2c5",
+  "original_source_checkpoints": "Preserved unchanged; exact equality receipts predate this explicitly audited addendum"
+}

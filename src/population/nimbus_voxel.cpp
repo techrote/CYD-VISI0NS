@@ -137,8 +137,12 @@ class Nimbus final:public Scene {
  bool supportsParallelUpdate()const override{return true;}
  bool init(Arena& a,uint32_t seed,unsigned preset)override{height_=a.array<uint8_t>(Cells);material_=a.array<uint8_t>(Cells);density_=a.array<uint8_t>(Cells*2);cloud_=a.array<uint8_t>(Cache*2);image_=a.array<uint8_t>(Pixels);if(!height_||!material_||!density_||!cloud_||!image_)return false;
   world_=family_*3+preset%3;seed_=seed?seed:info().default_seed;frame_=0;horizon_=-1;x_=9*256;y_=center(x_);eye_=desiredEye(x_,0.5f);yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);terrain();buildColors();project(nullptr);return !a.failed();}
- void update(const FrameContext& f)override{++frame_;const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
-  if(ne>int(height_[column(nx,ny)])+8){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;project(f.compute);}
+ // Camera and frame state advance for every context; final-only projection
+ // rebuilds the height-tested cloud layers and indexed image before observation.
+ void advanceFrame(const FrameContext& f){++frame_;const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
+  if(ne>int(height_[column(nx,ny)])+8){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;}
+ void update(const FrameContext& f)override{advanceFrame(f);project(f.compute);}
+ void updateBatch(const FrameContext* frames,unsigned count)override{if(!count)return;for(unsigned i=0;i<count;++i)advanceFrame(frames[i]);project(frames[count-1].compute);}
  void setHorizonRow(int16_t row,const Parameters&)override{horizon_=row>=32?clamp(row,32,144):-1;project(nullptr);}
  void renderSpan(int x,int y,int count,uint16_t* dst,const RenderContext& r)const override{const auto& t=theme();const uint16_t glow=pack(t.cloud1),shadow=pack(t.cloud0),sky=sky_[y];const int sunx=world_==1||world_==8?224:248,suny=32,rad=world_==1||world_==8?21:12;
   for(int k=0;k<count;++k){const int px=x+k;const unsigned code=image_[y*kWidth+px];if(code&&code<=192){dst[k]=colors_[code];continue;}
@@ -176,3 +180,4 @@ bool nimbusCloudOracle(){
 bool inspectNimbus(const Scene& s,NimbusAudit& a){if(&s.info()!=&kInfo[NimbusSkiesIndex]&& &s.info()!=&kInfo[NimbusClimesIndex]&& &s.info()!=&kInfo[NimbusExpeditionsIndex])return false;static_cast<const Nimbus&>(s).audit(a);return true;}
 #endif
 }}
+

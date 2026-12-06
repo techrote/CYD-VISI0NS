@@ -141,8 +141,12 @@ class Hydro final:public Scene {
  bool supportsParallelUpdate()const override{return true;}
  bool init(Arena& a,uint32_t seed,unsigned preset)override{bed_=a.array<uint8_t>(Cells);mat_=a.array<uint8_t>(Cells);surface_=a.array<uint8_t>(Cells);light_=a.array<uint8_t>(Cells);image_=a.array<uint8_t>(Pixels);if(!bed_||!mat_||!surface_||!light_||!image_)return false;
   world_=family_*3+preset%3;seed_=seed?seed:info().default_seed;frame_=0;horizon_=-1;x_=9*256;y_=center(x_);eye_=desiredEye(x_,0.5f);yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);terrain();colors();waves();project(nullptr);return !a.failed();}
- void update(const FrameContext& f)override{++frame_;waves();const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
-  if(ne>int(surface_[column(nx,ny)])+8){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;project(f.compute);}
+ // Surface waves feed camera clearance, so rebuild them for each context.
+ // Reproject only after the last context because images are not simulation input.
+ void advanceFrame(const FrameContext& f){++frame_;waves();const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
+  if(ne>int(surface_[column(nx,ny)])+8){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;}
+ void update(const FrameContext& f)override{advanceFrame(f);project(f.compute);}
+ void updateBatch(const FrameContext* frames,unsigned count)override{if(!count)return;for(unsigned i=0;i<count;++i)advanceFrame(frames[i]);project(frames[count-1].compute);}
  void setHorizonRow(int16_t row,const Parameters&)override{horizon_=row>=32?clamp(row,32,144):-1;project(nullptr);}
  void renderSpan(int x,int y,int count,uint16_t* dst,const RenderContext& r)const override{const int sunx=world_==1?235:world_==2?78:247,suny=world_==2?35:29,rad=world_==1?23:world_==2?17:12;const uint16_t glow=pack(theme().foam);
   for(int k=0;k<count;++k){const int px=x+k;const unsigned code=image_[y*kWidth+px];if(code){dst[k]=(world_==5&&code>=128&&code<160)?mix565(colors_[code],r.palette[220],42):colors_[code];continue;}
@@ -168,3 +172,4 @@ bool hydroReflectionOracle(){uint32_t rng=0x48594452u;for(unsigned trial=0;trial
 bool inspectHydro(const Scene& s,HydroAudit& a){if(&s.info()!=&kInfo[HydroMirrorIndex]&& &s.info()!=&kInfo[HydroShoalsIndex]&& &s.info()!=&kInfo[HydroRiversIndex])return false;static_cast<const Hydro&>(s).audit(a);return true;}
 #endif
 }}
+

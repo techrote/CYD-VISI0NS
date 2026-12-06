@@ -1,0 +1,22 @@
+{
+  "outcome": "FAIL",
+  "scope": "isolated target compile only; no physical allocation/admission/display/FPS result",
+  "base_commit": "d37ada07f373afb637caaf85b8f28df4fee2aa23",
+  "source_dirty": true,
+  "source_tree_sha256": null,
+  "base_inputs_sha256": "abd2811f3a56785bf0ebf294d41d9b75cac9d5eab7fbbd837e0226eb87dd3f43",
+  "overlay_inputs_sha256": "fe4016b37cac93cb16610943feb82748503f1ee81b7bf42674b1fb60c6933223",
+  "patch_sha256": "3812e426793bc0ce0a6c943698e75b641767c1173d1af5d665d55ca7382948e0",
+  "artifacts": {
+    ".pio/build/cyd-serial-ota-async-admission/bootloader.bin": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+    ".pio/build/cyd-serial-ota-async-admission/boot_app0.bin": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+    ".pio/build/cyd-serial-ota-async-admission/firmware.bin": "7465fbee0f57b8921162a1d1207ae12118777f9b6db3821e42f545033bde9750",
+    ".pio/build/cyd-serial-ota-async-admission/firmware.elf": "9b23cd615b92cff7665217ee74e4d3e22269b3f065c50200ba0a218333e94f0d",
+    ".pio/build/cyd-serial-ota-async-admission/firmware.map": "920b5b5da32a785d546f2cbea8b4cc0efe3db75e90b6bc15bbc3bf941a881f39",
+    ".pio/build/cyd-serial-ota-async-admission/libFrameworkArduino.a": "479e89dd45551cfc8047df90eb75a6b1fd0100b7f4987ed8968293b6366df5ae",
+    ".pio/build/cyd-serial-ota-async-admission/partitions.bin": "ab7a19ebb0ea19e684687802f2d8f199225a270c6b7dd72d73e8a8876f382e73",
+    ".pio/build/cyd-serial-ota-async-admission/lib463/libXPT2046_Touchscreen.a": "cb3a5818699cc79d5b81fb23dc264658fd1934321f35129efa922a2926934766",
+    ".pio/build/cyd-serial-ota-async-admission/lib700/libSPI.a": "e950fe855f0fd1857594d4d0da1d7532e22f4dca9ae141d1f16d2209d7f558cd",
+    ".pio/build/cyd-serial-ota-async-admission/libcfa/libWire.a": "692305a6612941eb2e71213e78947c4bafd4f02a31415e7a950cbc038b85fcc9"
+  }
+}

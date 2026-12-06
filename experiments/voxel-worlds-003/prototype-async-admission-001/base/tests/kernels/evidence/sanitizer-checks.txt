@@ -1,0 +1,63 @@
+QUALITY sine_q15 max_codes=1.05173031 rmse_codes=0.39278988 nearest_max_codes=201.009139
+QUALITY rotation_320 max_abs=1.37039228e-05 max_norm_error=2.62948169e-05
+QUALITY fractal_loglog max_q8_codes=0.960832853 max_iterations=0.00375325333
+QUALITY julia_float samples=518400 escape_iteration_disagreements=539 interior_classification_disagreements=132 max_iteration_error=46
+QUALITY gray_scott_one_step max_q12_codes=3.03706684 max_concentration_error=0.000741471397
+QUALITY gray_scott_trajectory diffusion_q8=96 steps=1 rms_concentration=6.93031078e-05 max_concentration=0.000455871655 mean_v_q12=0.0352356434 mean_v_double=0.035241871 area_v_above_0_1_q12=292 area_double=292
+QUALITY gray_scott_trajectory diffusion_q8=96 steps=10 rms_concentration=0.000406443541 max_concentration=0.00210945576 mean_v_q12=0.0561635494 mean_v_double=0.056294711 area_v_above_0_1_q12=400 area_double=400
+QUALITY gray_scott_trajectory diffusion_q8=96 steps=100 rms_concentration=0.00345356772 max_concentration=0.0124449023 mean_v_q12=0.0468730927 mean_v_double=0.0478354382 area_v_above_0_1_q12=551 area_double=570
+QUALITY gray_scott_trajectory diffusion_q8=96 steps=1000 rms_concentration=0.0372630288 max_concentration=0.272891878 mean_v_q12=0.0982170105 mean_v_double=0.0998629675 area_v_above_0_1_q12=1088 area_double=1096
+QUALITY gray_scott_trajectory diffusion_q8=96 steps=5000 rms_concentration=0.132742195 max_concentration=0.561210451 mean_v_q12=0.137779156 mean_v_double=0.141894242 area_v_above_0_1_q12=1506 area_double=1537
+QUALITY gray_scott_trajectory diffusion_q8=128 steps=1 rms_concentration=6.05075248e-05 max_concentration=0.000451294018 mean_v_q12=0.035235405 mean_v_double=0.035241871 area_v_above_0_1_q12=292 area_double=292
+QUALITY gray_scott_trajectory diffusion_q8=128 steps=10 rms_concentration=0.000331055904 max_concentration=0.00167755864 mean_v_q12=0.057088534 mean_v_double=0.057207422 area_v_above_0_1_q12=410 area_double=410
+QUALITY gray_scott_trajectory diffusion_q8=128 steps=100 rms_concentration=0.00343738702 max_concentration=0.0117429252 mean_v_q12=0.0542906125 mean_v_double=0.0554176055 area_v_above_0_1_q12=655 area_double=678
+QUALITY gray_scott_trajectory diffusion_q8=128 steps=1000 rms_concentration=0.0276692456 max_concentration=0.174920749 mean_v_q12=0.114218473 mean_v_double=0.115496747 area_v_above_0_1_q12=1243 area_double=1261
+QUALITY gray_scott_trajectory diffusion_q8=128 steps=5000 rms_concentration=0.0995190389 max_concentration=0.456700558 mean_v_q12=0.139737288 mean_v_double=0.142582445 area_v_above_0_1_q12=1531 area_double=1574
+QUALITY gray_scott_trajectory diffusion_q8=256 steps=1 rms_concentration=6.03375073e-05 max_concentration=0.00045306074 mean_v_q12=0.0352356434 mean_v_double=0.035241871 area_v_above_0_1_q12=294 area_double=294
+QUALITY gray_scott_trajectory diffusion_q8=256 steps=10 rms_concentration=0.000342826776 max_concentration=0.00138922243 mean_v_q12=0.0593458811 mean_v_double=0.059485539 area_v_above_0_1_q12=445 area_double=450
+QUALITY gray_scott_trajectory diffusion_q8=256 steps=100 rms_concentration=0.00428101559 max_concentration=0.0141390109 mean_v_q12=0.077311039 mean_v_double=0.0790380859 area_v_above_0_1_q12=946 area_double=971
+QUALITY gray_scott_trajectory diffusion_q8=256 steps=1000 rms_concentration=0.016043308 max_concentration=0.131241243 mean_v_q12=0.132136822 mean_v_double=0.131651868 area_v_above_0_1_q12=1421 area_double=1420
+QUALITY gray_scott_trajectory diffusion_q8=256 steps=5000 rms_concentration=0.085839352 max_concentration=0.39794369 mean_v_q12=0.137105465 mean_v_double=0.138333097 area_v_above_0_1_q12=1470 area_double=1483
+SCENE plasma preset=0 arena_bytes=39520 frame_hash=0ef79eb247392294 state_hash=c25591dacbdc6e28
+SCENE plasma preset=1 arena_bytes=39520 frame_hash=5d43cd88dd2eb4dc state_hash=6c062a4e7766d2dd
+SCENE plasma preset=2 arena_bytes=39520 frame_hash=ab1af6b375b0c94f state_hash=dc245014030a5f76
+SCENE interference preset=0 arena_bytes=54351 frame_hash=fd33eaa334dca56c state_hash=7bb402061ef7bba1
+SCENE interference preset=1 arena_bytes=54351 frame_hash=60dd424814eaebcf state_hash=88e903856ae4f2f0
+SCENE interference preset=2 arena_bytes=54351 frame_hash=05cca482426f1936 state_hash=570d2348429b4f86
+SCENE warp preset=0 arena_bytes=1120 frame_hash=9e4c92cb9dd9780d state_hash=d4f7c01998f6ea0d
+SCENE warp preset=1 arena_bytes=1120 frame_hash=2130424c4a4b997d state_hash=ab73928eeed094ec
+SCENE warp preset=2 arena_bytes=1120 frame_hash=8348bc8b78a4f3e7 state_hash=d10d05aa25c2fc2d
+SCENE spectral preset=0 arena_bytes=6720 frame_hash=ba48e6c6ce6eb20f state_hash=67feb43aff4c9c31
+SCENE spectral preset=1 arena_bytes=6720 frame_hash=4638940252e85428 state_hash=fd1745cd229e0dba
+SCENE spectral preset=2 arena_bytes=6720 frame_hash=15f9b2c4bdda9dd3 state_hash=6b10739834be42f2
+SCENE fractal preset=0 arena_bytes=57600 frame_hash=efa9a84a26bd5b99 state_hash=d000180b7c7423e6
+SCENE fractal preset=1 arena_bytes=57600 frame_hash=f97a6e66d139db30 state_hash=def75d87d467397a
+SCENE fractal preset=2 arena_bytes=57600 frame_hash=b26b1dbc57f57162 state_hash=ec587ec4fdb074fd
+QUALITY phase_wrap scene=plasma preset=0 mean_green_codes=0.0827604167 max_green_codes=1
+QUALITY phase_wrap scene=plasma preset=1 mean_green_codes=0.119179688 max_green_codes=1
+QUALITY phase_wrap scene=plasma preset=2 mean_green_codes=0.118710938 max_green_codes=1
+QUALITY phase_wrap scene=interference preset=0 mean_green_codes=0.412057292 max_green_codes=3
+QUALITY phase_wrap scene=interference preset=1 mean_green_codes=0.917942708 max_green_codes=5
+QUALITY phase_wrap scene=interference preset=2 mean_green_codes=0.357591146 max_green_codes=3
+QUALITY phase_wrap scene=warp preset=0 mean_green_codes=0.363606771 max_green_codes=2
+QUALITY phase_wrap scene=warp preset=1 mean_green_codes=0.226445312 max_green_codes=2
+QUALITY phase_wrap scene=warp preset=2 mean_green_codes=0.125559896 max_green_codes=1
+QUALITY phase_wrap scene=spectral preset=0 mean_green_codes=0.0534505208 max_green_codes=2
+QUALITY phase_wrap scene=spectral preset=1 mean_green_codes=0.0533072917 max_green_codes=2
+QUALITY phase_wrap scene=spectral preset=2 mean_green_codes=0.129153646 max_green_codes=2
+QUALITY phase_wrap scene=fractal preset=0 mean_green_codes=0 max_green_codes=0
+QUALITY phase_wrap scene=fractal preset=1 mean_green_codes=0 max_green_codes=0
+QUALITY phase_wrap scene=fractal preset=2 mean_green_codes=0 max_green_codes=0
+QUALITY interference_reconstruction preset=0 parameter=0.5 grid=81x61 reference=320x240_double rms_intensity=1.91208125 max_intensity=34 bias_intensity=0.229049479 max_x=163 max_y=62 max_nearest_source_px=0
+QUALITY interference_retained preset=0 parameter=0.5 nonlinear_before_rms=5.90140013 nonlinear_before_max=38 uncompensated_rms=3.28054159 uncompensated_max=33
+QUALITY interference_reconstruction preset=0 parameter=1.0 grid=81x61 reference=320x240_double rms_intensity=4.36618904 max_intensity=29 bias_intensity=0.191106771 max_x=164 max_y=170 max_nearest_source_px=54.9230718
+QUALITY interference_retained preset=0 parameter=1.0 nonlinear_before_rms=19.4063735 nonlinear_before_max=95 uncompensated_rms=6.84140085 uncompensated_max=34
+QUALITY interference_reconstruction preset=1 parameter=0.5 grid=81x61 reference=320x240_double rms_intensity=3.51246478 max_intensity=20 bias_intensity=-0.684231771 max_x=210 max_y=181 max_nearest_source_px=0.838756332
+QUALITY interference_retained preset=1 parameter=0.5 nonlinear_before_rms=17.2400356 nonlinear_before_max=146 uncompensated_rms=5.99482524 uncompensated_max=26
+QUALITY interference_reconstruction preset=1 parameter=1.0 grid=81x61 reference=320x240_double rms_intensity=8.20068833 max_intensity=82 bias_intensity=-0.732643229 max_x=163 max_y=50 max_nearest_source_px=0
+QUALITY interference_retained preset=1 parameter=1.0 nonlinear_before_rms=41.3249553 nonlinear_before_max=231 uncompensated_rms=13.1475837 uncompensated_max=68
+QUALITY interference_reconstruction preset=2 parameter=0.5 grid=81x61 reference=320x240_double rms_intensity=1.66234335 max_intensity=12 bias_intensity=0.140963542 max_x=128 max_y=150 max_nearest_source_px=11.1803399
+QUALITY interference_retained preset=2 parameter=0.5 nonlinear_before_rms=9.55983487 nonlinear_before_max=51 uncompensated_rms=2.76534073 uncompensated_max=16
+QUALITY interference_reconstruction preset=2 parameter=1.0 grid=81x61 reference=320x240_double rms_intensity=4.1117448 max_intensity=38 bias_intensity=0.152981771 max_x=148 max_y=150 max_nearest_source_px=9.21954446
+QUALITY interference_retained preset=2 parameter=1.0 nonlinear_before_rms=26.1449069 nonlinear_before_max=119 uncompensated_rms=6.00975986 uncompensated_max=40
+SUMMARY kernel_checks=555 failures=0

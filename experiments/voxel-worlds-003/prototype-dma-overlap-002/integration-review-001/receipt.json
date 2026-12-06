@@ -1,0 +1,67 @@
+{
+  "status": "PASS_NATIVE_INTEGRATION",
+  "scope": "Actual integrated source; target/hardware NOT-RUN",
+  "base_commit": "84077e9",
+  "worktree_head_at_receipt": "49c83777af2ee73328212418652139e9bf46d509",
+  "firmware_tree_sha256": "ada9e83001b8318247756673571e0166b9e292f9daa20021c9c70983f5028b86",
+  "focused_ctest": {
+    "pass": 11,
+    "fail": 0,
+    "first_failure_retained": "ctest-001-FAILED.log"
+  },
+  "dma_exact_frames": 120,
+  "native_generated_identity_header_sha256": "1459214211d2650da79ab9963a1a8e05d53e1b49d6b7ea202f894834f416270b",
+  "native_generated_identity_header": "#pragma once\n#define VISIONS_SOURCE_SHA \"84077e9be6ba\"\n#define VISIONS_SOURCE_DIRTY 1\n#define VISIONS_SOURCE_STATE \"dirty\"\n",
+  "files_sha256": {
+    ".gitattributes": "00982727bf7fadf58391738c657b897e5e8777a1fd79ef2e3644adbc60dcfb33",
+    ".gitignore": "e2d7aeb89ebf21d10fe641d75599f03275722a06dc3583b0373c6929f7723787",
+    "build-dma.cmd": "e5eb9a11d96f733ba7f2ad41665cec6c50756c1a9a606a8f9875afc1374ea980",
+    "build.log": "ebf037c4b142b11ffc564c444f9f6aeed4db4814d6ee5b008231fe85681e38cf",
+    "configure.log": "0c407158f6912828dbd25427068345f84e7b4fe495143a6722b6a83cb61b5ae2",
+    "ctest-001-FAILED.log": "646a0c68c09b05073c83232078331425b0db4c92753b3c2eb7ddb8ad1429e0b5",
+    "ctest.log": "7025bfafdffebbe819d5ede5405fbed7a366549c23bb5c9cabf92a2a3c98e4d2",
+    "dma-120frames.log": "fc7db12e72fe8475ad3e59d223d3f149411b857e65d0bd4ebfa28922d173c01c",
+    "README.md": "082ea976f52c7bcdfd5e00b686e65508d7ac20eb3e5008b9f6ce3e9e0e21a34f",
+    "run-native.ps1": "75f3328e1ce054ab1c1be76e5ccd16db8a2cd462bfaf5145ca058e189b5e03eb",
+    "source-review.json": "767b1b4676d051d13d93515aa4c7b65ba75d11d9390bbf0f2b0ef1228b123ad0",
+    "telemetry-capacity.json": "7544a30d9a205d2735b37b13c443e1ccc33e16bc69ca6d77316c86e08f5a46ae"
+  },
+  "native_artifacts": {
+    "command_tests": {
+      "bytes": 28160,
+      "sha256": "f8ab033762c0e7971d05ea48d4862c1f6ff55d3aa6966b79809a7e70f34e0874"
+    },
+    "display_tests": {
+      "bytes": 60416,
+      "sha256": "17a3b4cfc53865425713fb82c40d6e15ced16787d6e0a54573dbe4ff25664399"
+    },
+    "display_adapter_tests": {
+      "bytes": 45056,
+      "sha256": "1ffe2006170bf88ba5547271ad239e61e6f0cb7f5f55d8c838d76613e67263ad"
+    },
+    "display_allocation_tests": {
+      "bytes": 27136,
+      "sha256": "ea37c2494fbda5edeba77ddb89d62182c56857de5d40e209a354f8b5027c8d69"
+    },
+    "firmware_source_tests": {
+      "bytes": 612864,
+      "sha256": "a67660370e194e37eac76d416c22b3dc9382e025225a065d7598b19f274499a0"
+    },
+    "serial_ota_receiver_tests": {
+      "bytes": 47616,
+      "sha256": "e9a6886956b8db202344e231c0462157083155de161b150091261053deb6b3bd"
+    },
+    "stormglass_lmn_tests": {
+      "bytes": 323072,
+      "sha256": "c1f803939ce3d16acf6baaeaae2fd7b51c9b2f8cd319a14eaf42391e69b528b7"
+    },
+    "compute_integration_tests": {
+      "bytes": 337408,
+      "sha256": "4c75d34e7a5a4d54d54604b653e4b7df398c0d9acb786771c9e529910e2da918"
+    },
+    "actual-prepare-tests": {
+      "bytes": 188928,
+      "sha256": "f14d97d4aa75608285f795c520860719b9f7d6c0dd92ccf191223dcf4dcce25f"
+    }
+  }
+}

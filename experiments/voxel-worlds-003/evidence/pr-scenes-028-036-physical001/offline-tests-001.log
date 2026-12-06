@@ -1,0 +1,114 @@
+SYNTHETIC temporary guard/controller fixtures only; actual package validation; NO ports or new physical measurements.
+test_all72_fixed_trace_and_repeat_structure (__main__.Tests.test_all72_fixed_trace_and_repeat_structure) ... ERROR
+test_packet_identity_counter_preset_and_native_mutations (__main__.Tests.test_packet_identity_counter_preset_and_native_mutations) ... ERROR
+test_plan_summary_order_and_old_packages_reject (__main__.Tests.test_plan_summary_order_and_old_packages_reject) ... ERROR
+test_raw_roundtrip_noise_tx_and_missing_quartet (__main__.Tests.test_raw_roundtrip_noise_tx_and_missing_quartet) ... ERROR
+test_real_controller_smoke_and_uncertainty_no_more_uart (__main__.Tests.test_real_controller_smoke_and_uncertainty_no_more_uart) ... ERROR
+test_saved_configuration_canonical_bound (__main__.Tests.test_saved_configuration_canonical_bound) ... ERROR
+
+======================================================================
+ERROR: test_all72_fixed_trace_and_repeat_structure (__main__.Tests.test_all72_fixed_trace_and_repeat_structure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\test_rig.py", line 90, in test_all72_fixed_trace_and_repeat_structure
+    d,raw,index=fixture(profile);result=analyze.audit(d,PACKAGE,raw,index)
+                                        ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\analyze.py", line 54, in audit
+    pairs=structure(data,p,raw);summaries=[];trace=[]
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\analyze.py", line 42, in structure
+    steps=rig.cohort(c,p,profile);rig.demand(c.get('final_App_steps')==steps,'saved final step differs');rows.append((c,steps))
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\pr_rig.py", line 127, in cohort
+    steps=_cohort_core(c,p,protocol(profile))
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\pr_rig.py", line 92, in _cohort_core
+    for field in ('frame_hash','state_hash'):demand(isinstance(end.get(field),str) and HEX64.fullmatch(end[field]),'missing/bad '+field)
+                                                                                       ^^^^^
+NameError: name 'HEX64' is not defined
+
+======================================================================
+ERROR: test_packet_identity_counter_preset_and_native_mutations (__main__.Tests.test_packet_identity_counter_preset_and_native_mutations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\test_rig.py", line 118, in test_packet_identity_counter_preset_and_native_mutations
+    with self.assertRaises(ValueError,msg=name):analyze.audit(d,PACKAGE,raw,index)
+                                                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\analyze.py", line 54, in audit
+    pairs=structure(data,p,raw);summaries=[];trace=[]
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\analyze.py", line 42, in structure
+    steps=rig.cohort(c,p,profile);rig.demand(c.get('final_App_steps')==steps,'saved final step differs');rows.append((c,steps))
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\pr_rig.py", line 127, in cohort
+    steps=_cohort_core(c,p,protocol(profile))
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\pr_rig.py", line 92, in _cohort_core
+    for field in ('frame_hash','state_hash'):demand(isinstance(end.get(field),str) and HEX64.fullmatch(end[field]),'missing/bad '+field)
+                                                                                       ^^^^^
+NameError: name 'HEX64' is not defined
+
+======================================================================
+ERROR: test_plan_summary_order_and_old_packages_reject (__main__.Tests.test_plan_summary_order_and_old_packages_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\test_rig.py", line 137, in test_plan_summary_order_and_old_packages_reject
+    with self.assertRaises(ValueError):rig.cohort(d['cohorts'][0],PACKAGE,'trace')
+                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\pr_rig.py", line 127, in cohort
+    steps=_cohort_core(c,p,protocol(profile))
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\pr_rig.py", line 92, in _cohort_core
+    for field in ('frame_hash','state_hash'):demand(isinstance(end.get(field),str) and HEX64.fullmatch(end[field]),'missing/bad '+field)
+                                                                                       ^^^^^
+NameError: name 'HEX64' is not defined
+
+======================================================================
+ERROR: test_raw_roundtrip_noise_tx_and_missing_quartet (__main__.Tests.test_raw_roundtrip_noise_tx_and_missing_quartet)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\test_rig.py", line 128, in test_raw_roundtrip_noise_tx_and_missing_quartet
+    if name=='pass':analyze.audit(d,PACKAGE,rig.raw_uart(p,'smoke'),index)
+                    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\analyze.py", line 54, in audit
+    pairs=structure(data,p,raw);summaries=[];trace=[]
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\analyze.py", line 42, in structure
+    steps=rig.cohort(c,p,profile);rig.demand(c.get('final_App_steps')==steps,'saved final step differs');rows.append((c,steps))
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\pr_rig.py", line 127, in cohort
+    steps=_cohort_core(c,p,protocol(profile))
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\pr_rig.py", line 92, in _cohort_core
+    for field in ('frame_hash','state_hash'):demand(isinstance(end.get(field),str) and HEX64.fullmatch(end[field]),'missing/bad '+field)
+                                                                                       ^^^^^
+NameError: name 'HEX64' is not defined
+
+======================================================================
+ERROR: test_real_controller_smoke_and_uncertainty_no_more_uart (__main__.Tests.test_real_controller_smoke_and_uncertainty_no_more_uart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\test_rig.py", line 101, in test_real_controller_smoke_and_uncertainty_no_more_uart
+    else:capture.run(a,PACKAGE,INSTALL,None,None)
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\capture.py", line 77, in run
+    steps=rig.cohort(value,package,args.profile)
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\pr_rig.py", line 127, in cohort
+    steps=_cohort_core(c,p,protocol(profile))
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\pr_rig.py", line 92, in _cohort_core
+    for field in ('frame_hash','state_hash'):demand(isinstance(end.get(field),str) and HEX64.fullmatch(end[field]),'missing/bad '+field)
+                                                                                       ^^^^^
+NameError: name 'HEX64' is not defined
+
+======================================================================
+ERROR: test_saved_configuration_canonical_bound (__main__.Tests.test_saved_configuration_canonical_bound)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\test_rig.py", line 141, in test_saved_configuration_canonical_bound
+    with self.assertRaises(ValueError):analyze.audit(d,PACKAGE,raw,index)
+                                       ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\analyze.py", line 54, in audit
+    pairs=structure(data,p,raw);summaries=[];trace=[]
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\analyze.py", line 42, in structure
+    steps=rig.cohort(c,p,profile);rig.demand(c.get('final_App_steps')==steps,'saved final step differs');rows.append((c,steps))
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\pr_rig.py", line 127, in cohort
+    steps=_cohort_core(c,p,protocol(profile))
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-028-036-physical001\pr_rig.py", line 92, in _cohort_core
+    for field in ('frame_hash','state_hash'):demand(isinstance(end.get(field),str) and HEX64.fullmatch(end[field]),'missing/bad '+field)
+                                                                                       ^^^^^
+NameError: name 'HEX64' is not defined
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.904s
+
+FAILED (errors=6)

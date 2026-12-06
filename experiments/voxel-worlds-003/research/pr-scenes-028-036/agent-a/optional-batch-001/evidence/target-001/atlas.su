@@ -1,0 +1,16 @@
+scene.h:94:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const	32	static
+atlas_voxel.cpp:259:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Atlas::info() const	32	static
+atlas_voxel.cpp:260:8:virtual bool visions::population::{anonymous}::Atlas::supportsParallelUpdate() const	32	static
+atlas_voxel.cpp:340:12:virtual uint64_t visions::population::{anonymous}::Atlas::stateHash() const	32	static
+atlas_voxel.cpp:44:7:visions::population::{anonymous}::Atlas::~Atlas()	32	static
+atlas_voxel.cpp:44:7:virtual visions::population::{anonymous}::Atlas::~Atlas()	32	static
+atlas_voxel.cpp:33:10:unsigned int visions::population::{anonymous}::noise(uint32_t, unsigned int, unsigned int, unsigned int)	32	static
+atlas_voxel.cpp:284:8:virtual void visions::population::{anonymous}::Atlas::updateBatch(const visions::FrameContext*, unsigned int)	144	static
+atlas_voxel.cpp:289:8:virtual void visions::population::{anonymous}::Atlas::setHorizonRow(int16_t, const visions::Parameters&)	128	static
+atlas_voxel.cpp:261:8:virtual bool visions::population::{anonymous}::Atlas::init(visions::Arena&, uint32_t, unsigned int)	272	static
+atlas_voxel.cpp:327:8:virtual void visions::population::{anonymous}::Atlas::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const	112	static
+atlas_voxel.cpp:255:64:static void visions::population::{anonymous}::Atlas::project(visions::ComputeExecutor*)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)	112	static
+atlas_voxel.cpp:283:8:virtual void visions::population::{anonymous}::Atlas::update(const visions::FrameContext&)	144	static
+atlas_voxel.cpp:352:8:visions::Scene* visions::population::makeAtlasCelestial()	32	static
+atlas_voxel.cpp:353:8:visions::Scene* visions::population::makeAtlasBiomes()	32	static
+atlas_voxel.cpp:354:8:visions::Scene* visions::population::makeAtlasVoyager()	32	static

@@ -1,0 +1,247 @@
+diff --git a/docs/voxel-techniques/KERNELS.md b/docs/voxel-techniques/KERNELS.md
+--- a/docs/voxel-techniques/KERNELS.md
++++ b/docs/voxel-techniques/KERNELS.md
+@@ -410,6 +410,37 @@
+ 
+ Host qualification covers 1,054,392 selector/rotation cases, 1,560 complete RGB565 images and 8,220 state checks. Actual classic Xtensa O3 object compilation keeps the arena at 101,376 B, changes the object 308→312 B and column callback static stack 176→208 B. The five-mode object adds 8,590 B text; this is not a complete linked-image delta. Scratch is local to each joined callback, with no shared LUT or per-frame heap allocation. Physical gain and independent peer review remain pending. The specimen retains source generator, exact frozen D37 reference, target disassembly/stack files and negative retention-probe findings.
+ 
++## Pending exact grain LUT/mask candidate: measure setup against span length
++
++The isolated [Amber grain specimen](../../experiments/voxel-worlds-003/prototype-amber-grain-lut-001/README.md)
++is host/target-object qualified, not installed or physically timed. It retains
++D37 math/worker geometry, contexts, signed quotient recurrence and native output.
++Two ordinary shade predicates have periods 16 and 32 in reconstructed elevation
++q, so their joint selection repeats every 32 residues. A stack-local 32-byte
++color table can replace them with one lookup at `uint32_t(q)&31`; a competing
++8-byte pair of rotated masks selects the same four shades. Rotation handles
++shift zero explicitly, and unsigned residues define negative q phases.
++
++Amortize before adopting: a table builds 32 entries with two predicates each,
++then performs L reads for an ordinary span of L pixels, compared with 2L
++original predicates. This counts unlike operations, not cycles: stores, loads,
++setup and strategy branches still cost work. Thresholds 16/32/64 compete with
++Direct and Masks. In the specimen's recorded source-work mixture, LUT32 removes
++15.45% of selector predicates, LUT16 only 4.97%; neither is a kernel/FPS gain.
++Keep the final rim separate: clamp the original raw shade plus rim, never an
++already clamped LUT value plus rim. The top pixel and signed stepper are exact.
++
++Scratch belongs to the executing column callback, not the shared Scene/job.
++The worker joins before its stack job expires. The [retained LX6 probe](../../experiments/voxel-worlds-003/prototype-amber-grain-lut-001/evidence/target-003/receipt.json)
++reports object 308→312 B, callback static stack 176→208 B and object text
++12,327→20,917 B for the five-mode specimen. Static frames are not whole-call
++high-water marks; object text is not a final linked flash increment. The added
++8,590 B and changed compiler inlining are real costs, despite only 32 B LUT
++payload. [Native checks and source counts](../../experiments/voxel-worlds-003/prototype-amber-grain-lut-001/evidence/host-002/receipt.json)
++remain separate from target timing. First compare unchanged reference against
++candidate Direct, then LUT32/Masks with equal contexts and ABBA order. Keep
++physical allocation, complete-frame tails and ordinary traces pending.
++
+ ## Older exact recipes worth preserving
+ 
+ Rift's [`buildFrameCenterline()`](../../src/population/rift_voxel.cpp) computes
+diff --git a/docs/voxel-techniques/PIPELINE.md b/docs/voxel-techniques/PIPELINE.md
+--- a/docs/voxel-techniques/PIPELINE.md
++++ b/docs/voxel-techniques/PIPELINE.md
+@@ -303,6 +303,47 @@
+ 
+ Its classic target accounting requests 76,800 B back + 2,272 B aligned control + 8,192 B stack + 344 B API TCB type = **87,608 nominal extra dynamic bytes**, before allocator overhead, fragmentation and deferred cleanup. The actual dynamic TCB request is not proved by the API type size. Complete target link/model/native restore checks pass; installation, repeated real allocation, resource recovery and async display remain pending. The probe never displays its prepared image or reports a speedup. These contracts and failure paths are reusable even if the eventual pipeline proves slower.
+ 
++### Pending asynchronous split-cache producer: budget ownership and latency
++
++[Engine002](../../experiments/voxel-worlds-003/prototype-voxel-double-index-002/README.md)
++is a working isolated host/FreeRTOS specimen, not the current displayed path.
++It uses one persistent core-0 producer while the core-1 owner rasterizes an
++immutable front through SerialRows and the existing SPI ping-pong pipeline.
++Do not borrow or nest the synchronous ComputeExecutor for asynchronous work.
++The default producer retains final-only batching. Front pixels travel with
++frozen palette/camera/horizon/frame metadata; updating the next camera must
++not change the current front's sky or colors. Promotion waits through the
++front lease's final DMA drain. Overlap intentionally adds one prepared-frame
++control latency, which must be reported rather than hidden in an FPS counter.
++
++An explanatory ideal is serial `U+P` versus overlapped `max(U,P)`, plus startup,
++publication and final drain. It predicts no measured rate: memory contention,
++core-1 raster cost, synchronization and the producer's one-tick idle yield are
++not free. Re-presenting an unchanged front is not a newly generated frame.
++Record displayed generation/sequence separately from producer simulation step,
++unique-frame cadence, service intervals and control latency. Keep full image/
++state hashing out of timed publication; its 101,376-byte scan and 64-bit FNV
++work are diagnostic costs, not required per-frame scheduling work.
++
++The split plan reuses maps/front 101,376 B and adds back 76,800 B: 178,176 B
++for maps/two images, or 198,656 B with the existing 20,480 B RGB565 strips.
++The contiguous 178,176 B API is not admitted by an observed 86,004 B largest
++block. The [admission-only overlay](../../experiments/voxel-worlds-003/prototype-async-admission-001/README.md)
++therefore releases the drained synchronous Scene, reuses its arena and allocates
++back first, then aligned control 2,272 B and requested stack 8,192 B. Including
++nominal StaticTask_t 344 B gives 87,608 B additional dynamic requests, excluding
++allocator/fragmentation/deferred-cleanup costs; Driver64 B is static. These
++are compiled/requested sizes, not successful live allocation or free headroom.
++
++On every normal exit, stop/join and destroy Engine before freeing back or
++reinitializing the saved synchronous scene. Failed stop quarantines the arena.
++Completion ACK proves final owner-memory access, not RTOS stack/TCB reclamation;
++never query a deleted task handle. Restore explicitly restarts frame0 and
++refreshes the horizon projection with saved parameters, including auto mode.
++The overlay has a complete isolated OTA build and native model evidence, but
++neither live admission nor async displayed overlap/FPS has been exercised.
++Retain owner identity/full-tree/self-test/VALID gates before any root-run trial.
++
+ ## 8. Catch-up scheduling can obscure the result
+ 
+ The completed batch 002 experiment now demonstrates the catch-up cost on the
+@@ -374,6 +415,14 @@
+ New fields must pass the actual format/ring bound, not just an average live row.
+ 
+ A later [signed-zero correction](../../experiments/voxel-worlds-003/evidence/amber003-physical-001/CAPACITY-CORRECTION-002.md) also preserves `-0.00000` in the current D37 main formatter bound: status 1,472 B and finish 3,292 B, leaving 109 B of its reservation. The admission event proof separately retains actual `%.6f` trailing zeros and signed zero, bounding begin/resource/end at 708/268/1,125 B including LF. Earlier undercounts remain archived as superseded calculations. These are host proof corrections; firmware and completed samples did not change.
++
++Capacity proofs must measure emitted printf tokens, not lengths after parsing
++and reserializing JSON. `%.5f`/`%.6f` retain trailing zeros, and App parameters
++can retain signed zero: `-0.000000` takes nine bytes. The separate admission
++[bounds004 regression](../../experiments/voxel-worlds-003/prototype-async-admission-001/evidence/bounds-004.json)
++corrects an eight-byte round-trip loss plus two signed-zero bytes, bounding its
++end event to 1,125 B including LF. That proof belongs to its uninstalled overlay;
++it does not replace any earlier image's capacity receipt or runtime status.
+ 
+ ## 10. Reproduce, integrate and compare without changing the experiment
+ 
+diff --git a/docs/voxel-techniques/RENDERING.md b/docs/voxel-techniques/RENDERING.md
+--- a/docs/voxel-techniques/RENDERING.md
++++ b/docs/voxel-techniques/RENDERING.md
+@@ -34,6 +34,16 @@
+ pixel. `renderSpan()` expands indices into the caller's RGB565 strip. Some
+ scenes use the shared live palette; Canopy, Rift Causeway and Solar Flux also
+ have authored color tables. Preserve the particular scene's color path.
++
++A catalog exception is the older [`voxel`](../../src/population/voxel.cpp),
++registered separately from native `voxelworld`: its 35,584 B arena contains a
++16,384 B height map and 160×120 indexed projection (19,200 B).
++[`sample2`](../../include/visions/population/common.h) expands that cache with
++half-step index interpolation into 320×240 RGB565 output. It is a preserved
++lower-resolution reference, not the native projection contract of the current
++Worlds/Tidelock/l/m/n trials. Do not reuse its smaller arena or timing as a
++native scene budget. The map's authored cell size is also distinct from
++scaling a projected frame; the current native showcases retain that distinction.
+ 
+ A full frame remains 153,600 RGB565 bytes. At 40 MHz SPI, raw data time is
+ 30.72 ms before commands and gaps. Lower material/palette depth does not itself
+@@ -316,8 +326,10 @@
+ 6. Preserve simulation steps while removing unused work. The separate
+    [update-batch prototype](../../experiments/voxel-worlds-003/prototype-voxel-update-batch-001/README.md)
+    retains every supplied fixed step but projects only the final l/m/n state.
+-   Its native equality/work-count tests pass; target and interactive timing
+-   remain unmeasured. Feedback-dependent images need their own proof.
++   That first specimen has native/compile evidence; the later shared batch002
++   [fixed/ordinary physical campaign](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/PHYSICAL-RESULTS-001.md)
++   is complete on its own image. Preserve both scopes. Feedback-dependent images
++   need their own proof.
+ 7. Finish with the complete RGB565 display path on the identified CYD and exact
+    image/source provenance. Report interval tails, update/raster/presentation
+    phases, memory and visible motion. Operation counts, desktop timing,
+diff --git a/experiments/voxel-worlds-003/serial-ota-prototype/LUNA-HANDOVER.md b/experiments/voxel-worlds-003/serial-ota-prototype/LUNA-HANDOVER.md
+--- a/experiments/voxel-worlds-003/serial-ota-prototype/LUNA-HANDOVER.md
++++ b/experiments/voxel-worlds-003/serial-ota-prototype/LUNA-HANDOVER.md
+@@ -2,7 +2,7 @@
+ 
+ ## Current resumption pointer — 2026-12-05
+ 
+-Read [the canonical current board record](../../../../docs/CURRENT-STATE.md)
++Read [the canonical current board record](../../../docs/CURRENT-STATE.md)
+ before the historical tables below. Worktree remains
+ `C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001`, now on
+ `lab/stormglass-v2ijk-001` (Draft PR #29). Older branch and dirty-source
+@@ -49,6 +49,15 @@
+ physically admitted; integrate/install only after its independent review and
+ new full source/host/target/OTA gates. Do not confuse its ET_REL/frozen002 or
+ shadow build evidence with a running displayed async renderer.
++
++## Historical checkpoint archive — superseded operational pointers
++
++Only the current resumption pointer above and its linked canonical board record
++identify the present image and next action. The archive below retains each
++older checkpoint's then-current observations and instructions. Its words
++"current", "installed", "now" and "next" refer to that named historical image;
++they do not select firmware, runtime controls, serial ownership or new work.
++Use the current operator guide before hardware actions. Preserve old receipts.
+ 
+ The following paragraphs preserve prior checkpoints. The batching image was
+ clean source `6802b11316588576eb86d6a4c81a35572256b740`,
+@@ -145,7 +154,7 @@
+ and adds an exact optional column worker; no quotient LUT is selected. The
+ batch001 prototype's earlier retained-method probe is not a complete-app or
+ physical result. The rendering reference is
+-[docs/voxel-techniques](../../../../docs/voxel-techniques/README.md).
++[docs/voxel-techniques](../../../docs/voxel-techniques/README.md).
+ 
+ After each update record exact package, image/tree hashes, first-frame self-test
+ and final VALID slot here and in `docs/CURRENT-STATE.md`. Existing authorization
+@@ -178,7 +187,7 @@
+ experiments and cross-review. Luna remains the sole COM28 owner: other agents
+ must not open serial ports or flash hardware. Serialize all board operations.
+ 
+-## Current physically verified state: 2026-12-04 — Stormglass v2 O2
++## Historical physical checkpoint: 2026-12-04 — Stormglass v2 O2
+ 
+ | Item | Value |
+ |---|---|
+@@ -676,7 +685,7 @@
+ limit. The physical framing report contains raw UART, hashes, manifests and
+ analyzers; there is no LCD GRAM readback.
+ 
+-## Current next action
++## Historical next action — Stormglass v2 O2 (superseded)
+ 
+ At this earlier checkpoint, the three original 12 FPS-floor candidates were
+ integrated and physically measured. The corrected scene fix aligns tree sprites
+diff --git a/docs/voxel-techniques/index.json b/docs/voxel-techniques/index.json
+--- a/docs/voxel-techniques/index.json
++++ b/docs/voxel-techniques/index.json
+@@ -41,12 +41,16 @@
+         "periodic-grain",
+         "Boolean-mask",
+         "local-LUT",
+-        "signed-zero"
++        "signed-zero",
++        "periodic-grain",
++        "LUT-amortization",
++        "modifier-mask"
+       ],
+       "questions": [
+         "Which arithmetic changes actually improved target time?",
+         "What are the exact integer domains?",
+-        "How can intermediate projection be skipped without dropping simulation steps?"
++        "How can intermediate projection be skipped without dropping simulation steps?",
++        "When does a 32-entry span LUT repay setup and code-size cost?"
+       ]
+     },
+     {
+@@ -69,6 +73,10 @@
+         "FreeRTOS",
+         "admission",
+         "fragmentation",
++        "deferred-task-cleanup",
++        "async-producer",
++        "split-storage",
++        "prepared-versus-displayed",
+         "deferred-task-cleanup"
+       ],
+       "questions": [
+@@ -76,7 +84,8 @@
+         "Which preparation work can overlap DMA?",
+         "How are buffers and live test modes qualified?",
+         "Why does async projection need another indexed buffer and a final front lease?",
+-        "Which allocation and cleanup gates must precede a physical overlap claim?"
++        "Which allocation and cleanup gates must precede a physical overlap claim?",
++        "What is still unproven in the split-cache producer/admission candidates?"
+       ]
+     }
+   ],
+@@ -160,7 +169,7 @@
+       ],
+       "all_samples_12fps_pass": 4608,
+       "all_samples_28fps_pass": 0,
+-      "scope": "Fixed-work attribution: cache→math compute0, same worker alias compute0→1. All final software pairs exact; both repeats improve every complete tail. Not ordinary scheduler or optical qualification."
++      "scope": "Fixed-work attribution: cache\u2192math compute0, same worker alias compute0\u21921. All final software pairs exact; both repeats improve every complete tail. Not ordinary scheduler or optical qualification."
+     }
+   },
+   "baseline_measured_checkpoint": {

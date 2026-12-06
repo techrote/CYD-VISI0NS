@@ -1,0 +1,15 @@
+scene.h:91:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const	32	static
+hydro_voxel.cpp:140:19:virtual const visions::SceneInfo& visions::population::{anonymous}::Hydro::info() const	32	static
+hydro_voxel.cpp:141:7:virtual bool visions::population::{anonymous}::Hydro::supportsParallelUpdate() const	32	static
+hydro_voxel.cpp:152:11:virtual uint64_t visions::population::{anonymous}::Hydro::stateHash() const	32	static
+hydro_voxel.cpp:43:7:visions::population::{anonymous}::Hydro::~Hydro()	32	static
+hydro_voxel.cpp:43:7:virtual visions::population::{anonymous}::Hydro::~Hydro()	32	static
+hydro_voxel.cpp:100:7:void visions::population::{anonymous}::Hydro::columns(unsigned int, unsigned int, bool)	496	static
+hydro_voxel.cpp:137:253:static void visions::population::{anonymous}::Hydro::project(visions::ComputeExecutor*)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)	32	static
+hydro_voxel.cpp:147:7:virtual void visions::population::{anonymous}::Hydro::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const	112	static
+hydro_voxel.cpp:146:7:virtual void visions::population::{anonymous}::Hydro::setHorizonRow(int16_t, const visions::Parameters&)	48	static
+hydro_voxel.cpp:142:7:virtual bool visions::population::{anonymous}::Hydro::init(visions::Arena&, uint32_t, unsigned int)	400	static
+hydro_voxel.cpp:144:7:virtual void visions::population::{anonymous}::Hydro::update(const visions::FrameContext&)	272	static
+hydro_voxel.cpp:160:8:visions::Scene* visions::population::makeHydroMirror()	32	static
+hydro_voxel.cpp:161:8:visions::Scene* visions::population::makeHydroShoals()	32	static
+hydro_voxel.cpp:162:8:visions::Scene* visions::population::makeHydroRivers()	32	static

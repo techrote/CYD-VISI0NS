@@ -1,0 +1,99 @@
+{
+  "outcome": "PASS",
+  "scope": "Independent frozen Marsh review plus unimplemented matched-control design; no hardware",
+  "specimen_provenance_sha256": "cdeed864cd4a5e4ac84903b55f3207799409179e80b86a884a6562cabd90c83e",
+  "specimen_files": 126,
+  "specimen_tree": "7fe08282c7f02aaf1bf376efb0d560279f5f6e0e315e60300d66856932f1bf48",
+  "all_frozen_files_unchanged": true,
+  "files": {
+    ".gitignore": {
+      "bytes": 21,
+      "sha256": "ef2d3a662976b2c26a55d13b98b4be552bc693a37d446e8f29db5ea5b32a3b90"
+    },
+    "CMakeLists.txt": {
+      "bytes": 516,
+      "sha256": "c8d2eaa84c50aada987edd07f08827485a3a8d1d9d8c0ae3e3efa45c92b89278"
+    },
+    "evidence/commands.jsonl": {
+      "bytes": 23417,
+      "sha256": "55b8beccc5a954982eb97787a5340710aead6105811d6c83bb99af5ce3ab7ad5"
+    },
+    "evidence/geometry.log": {
+      "bytes": 385,
+      "sha256": "92f3cb5bd95793e17bae8a39fbb42ed861dce962c69c7b50586c76b561dce884"
+    },
+    "evidence/native.log": {
+      "bytes": 334,
+      "sha256": "d3abc205fd25a87b855e625affa42f917974f959d8e5bd4ab43adec966254f71"
+    },
+    "evidence/results.json": {
+      "bytes": 47099,
+      "sha256": "a2f4ed68d6febdcd2d3a4b5d59b79d6ad7c7d457cb5045c1ccbf636b3e857c17"
+    },
+    "evidence/target/lumen.d": {
+      "bytes": 17185,
+      "sha256": "b2cf88b0f7d41d2e36cd7ab88bef092f5d5ca83bd771cae5fa7ea78624e5a982"
+    },
+    "evidence/target/lumen.o": {
+      "bytes": 36392,
+      "sha256": "2915e484fc7b8c0074bc758bf353f7dea079e6305f44e38c7c8eee0c43934eea"
+    },
+    "evidence/target/lumen.su": {
+      "bytes": 1948,
+      "sha256": "4373fa3b9f8f3f52d9900aa0fe73f46ae19dd95fa06cb8664cce1ff149c5702e"
+    },
+    "evidence/target/sine.d": {
+      "bytes": 10555,
+      "sha256": "a477b00622f414802450712e6ba29244dccdef6489167bbda2ad0d5023cbe9a9"
+    },
+    "evidence/target/sine.o": {
+      "bytes": 1464,
+      "sha256": "327e36cbf3014acb233d426c46127107612cf20ca3e240cbde75cfcad34ded49"
+    },
+    "evidence/target/sine.su": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/target/size-probe.d": {
+      "bytes": 17314,
+      "sha256": "a772602524a282abe3762f1438675b60a4d423ea161870ba578423896aceec1e"
+    },
+    "evidence/target/size-probe.o": {
+      "bytes": 36580,
+      "sha256": "01cadc00620836273a50f524373035edd0ed3abdef4e1622f93009993bfa6dea"
+    },
+    "evidence/target/size-probe.su": {
+      "bytes": 1948,
+      "sha256": "4373fa3b9f8f3f52d9900aa0fe73f46ae19dd95fa06cb8664cce1ff149c5702e"
+    },
+    "evidence/target-size.txt": {
+      "bytes": 397,
+      "sha256": "4c7377e6e4e2d27d0832b8f3084e756df3d62cdcb433ec0bb0b435c8276e6f22"
+    },
+    "evidence/target-symbols.txt": {
+      "bytes": 2395,
+      "sha256": "7007c31411165b56f2c4cef6dab31d8b91671066995fe034ccddfcf547f19ab4"
+    },
+    "evidence/workload.jsonl": {
+      "bytes": 8990,
+      "sha256": "5ccfa757ce6fbc6b2f9f918c085b1d2c93f5354d86ea148bbbf5e4fd4bf3b92f"
+    },
+    "geometry.cpp": {
+      "bytes": 2740,
+      "sha256": "6aba23a8a5e2bbdec30b3b1f003c659d024a75c9975ee1e0888543c9b754bb55"
+    },
+    "MATCHED-CONTROL-NEXT.md": {
+      "bytes": 3214,
+      "sha256": "d708ffdbbcd29af3f127e42f2b8a2434db17be9010259b6e277a125da771c3db"
+    },
+    "README.md": {
+      "bytes": 6572,
+      "sha256": "389fd96d7ecf189fc229a49080906e56941fce7419cc582229ffa2e92918e084"
+    },
+    "review.py": {
+      "bytes": 5001,
+      "sha256": "c834f66e06a350dccd52e0953678a1ad36fe13783a11e6f96fd86dee05f4d657"
+    }
+  },
+  "review_tree_sha256": "78191ca27a261c8440bde74589652bc6aaabf2ff2107c3e7664a0d7aad07b72e"
+}

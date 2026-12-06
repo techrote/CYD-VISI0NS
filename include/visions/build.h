@@ -17,7 +17,7 @@
 namespace visions {
 // Referenced by each executable's identity receipt, so packaging can reject a
 // stale binary even when its surrounding working tree has since been committed.
-#if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
+#if defined(VISIONS_SERIAL_OTA_EXPERIMENT) || defined(VISIONS_BUILD_HAS_SOURCE_TREE)
 constexpr const char* kBuildIdentity="VISIONS_BUILD:" VISIONS_SOURCE_SHA ":" VISIONS_SOURCE_STATE ":" VISIONS_SOURCE_TREE_SHA256;
 #else
 constexpr const char* kBuildIdentity="VISIONS_BUILD:" VISIONS_SOURCE_SHA ":" VISIONS_SOURCE_STATE;

@@ -5,7 +5,187 @@ handovers and evidence directories describe their own source/image
 checkpoints. A repository merge or a new host build does not change the
 firmware on a physical board.
 
-## Mission CYD
+## Current image and owner-requested pause — 2026-12-05
+
+Physical testing is closed for the computer reboot. COM28 is released. The mission CYD/MAC `b8:bb:11:82:b2:24` runs clean source `244194ff7912dbb7edfe845def887e81677a584f`, input tree `ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b`, app SHA256 `a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da`. The 986,112 B app is selected/running VALID at0x10000, with retained first-frame PASS. Linked program/static RAM985753/42876 B; slot headroom586752 B. CPU 240/LCD 40 MHz, native 320×240, noPSRAM, appO3/dependenciesO2. Native64/64 and target builds pass; all 209 inputs and all8 linked overrides are audited. [Exact integration](../experiments/voxel-worlds-003/evidence/pr-scenes-batch-integration001/README.md).
+
+The installed source 244 image passes **32 ABBA cohorts / 3,072 measured frames** across eight baseline-selected representatives. Equal N4 complete-interval P50 falls **47.87–65.30%**. All modes retain the same 504-step native final image/state endpoint. This is a same-image fixed-work comparison; the new all 72 ordinary playback is deferred.
+
+[Comparison evidence](../experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/PHYSICAL-RESULTS-001.md) includes raw UART and prelaunch/post-run source snapshots; smoke adds192 samples. All 34 final software/native pairs match.
+
+The historical source 7d baseline is fully closed:144 cohorts/13824 samples/all 144 final pairs PASS. FixedN1 preset averages10.812–21.740 FPS; ordinary accumulator averages3.764–12.469 FPS, with12262 measured dropped steps. These are separate workloads, not equal-work A/B. [Canonical baseline/atlases](../experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/report-002/REPORT.md).
+
+Final liveness control leaves Aurora Fjords (`atlas-celestial` P0/palette2), batch1/prepare1/compute1/parallel1, window16, cap30, benchsteps1, HUDoff/damageoff, params(.5,.5), horizonauto, pausedfalse; its App step advances. This is a control observation, not a new FPS result. Runtime choices are volatile; power-on defaults remain Amber003 worker with batchoff. [Final status](../experiments/voxel-worlds-003/evidence/pr-scenes-batch-integration001/selected-runtime-001/results.json).
+
+The [reboot checkpoint](../experiments/voxel-worlds-003/evidence/reboot-checkpoint-2026-12-05-001/README.md) indexes all recent work and negatives. Resume only when the owner requests it, starting with non-reset source/tree/VALID identity; no BOOT/RESET is needed for resident application updates. Finite async display and Lumen Marsh remain unflashed. Optical cadence, broader controls/routes, physical touch and endurance remain separate.
+
+## Previous allocation-probe image — repeated admission PASS
+
+Clean source `3c8744f8eab50fea86a4654105c34ef2fd539aea`, full tree `5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52`, app SHA256 `7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e`, BIN 847,040 B/program 846,677 B/static 42,956 B. [Resident install](../experiments/voxel-worlds-003/evidence/async-admission-integration-001/install-candidate-001/receipt.json) captured first-frame PASS and selected/running `0x10000` VALID. Full quartet preflight matches mission MAC/source/tree and normal readiness.
+
+The [final phase report](../experiments/voxel-worlds-003/evidence/async-admission-results001/report-003/REPORT.md) retains closed1→3→10 runs: all 14 jobs/42 contexts/126 phase rows pass strict raw/progression/public-scalar/frame 0 audits. Every active snapshot has 39,648 B free/largest 14,324 B; every restored/one-second-settled snapshot has 126,996/largest 86,004 B. The first200 B pre-entry gap is unassigned. Observed released→active allocation change87,672 B includes allocator charges; nominal requests/type sizes total87,608 B. Owner/producer remaining-stack minima3,836/7,416 B. Sync/RX/input/telemetry losses 0. Regional historical minimum 33,816 B is not a simultaneous peak. Prepared cache is not displayed; no new FPS, restored-pixel or RTOS-reclamation proof is claimed.
+
+[Selected runtime](../experiments/voxel-worlds-003/evidence/async-admission-integration-001/selected-runtime-001/results.json) confirms animation resumed: worker p0/palette 1, compute1/parallel1, batch1/prepare1, window 16/cap 30/HUDoff/damageoff, params(.5,.5)/horizonauto, pausedfalse and advancingstep146. COM28closed. Next is finite displayed overlap after its own reviewed integration/build/install/resource gates. The D37 timing/installation records below are historical checkpoints.
+
+## Previous Amber003 comparison — timing qualified
+
+The mission CYD now runs clean source
+`d37ada07f373afb637caaf85b8f28df4fee2aa23`, firmware tree
+`501db7c670e64a313c1cf9c655aed040c8476057d8e8e08def924d14530c6a48`,
+app SHA-256 `1abe1bbb7624fb444f15a450f81ab1736612aa851fed24d5bbfb34816bdd735b`.
+BIN 803,856 B, linked flash803,493 B, static RAM 42,876 B. The dedicated
+`cyd-serial-ota-amber003` lane retains native 320×240, CPU 240/LCD 40 MHz,
+rows 16, the 101,376 B arena and 20,480 B strips. It adds three gated exact
+Amber cache/math/worker aliases for 42 selections; normal/LMN lanes remain32/39.
+
+The [retained installation](../experiments/voxel-worlds-003/evidence/amber003-physical-001/install-candidate-001/receipt.json)
+passes first-frame self-test and selected/running `0x190000` VALID. The
+[four-record preflight](../experiments/voxel-worlds-003/evidence/amber003-physical-001/postinstall-preflight-001/results.json)
+confirms worker capability/compute, seed0x414d4252, App step 2789,
+heap 127,276 B/largest 86,004 B and actual scene-object allocation308 B.
+Both final shared native runs pass 16/16; independent overlay and rig reviews
+pass. Status/finish bounds are 1,472/3,292 bytes against 1,535/3,401 limits.
+Eight fresh fixed native keys retain compute 0/1 and cross-alias exact equality.
+
+The [fixed24 and trace24 rig](../experiments/voxel-worlds-003/evidence/amber003-physical-001/README.md)
+separates equal N1/4 work from ordinary cap 0/30 scheduling. Both captures are
+terminal and strict/native-valid:48 cohorts/4,608 measured presents, all final
+pairs exact. Fixed math improves complete medians5.37–5.38%, worker20.14–21.26%;
+cache-only is slightly slower. Ordinary cap-0 averages are 18.371 reference,
+18.217 cache,19.366 math and 23.080 worker. All measured ordinary drops/clamps
+are zero. All 4,608 intervals pass 12 FPS; none 24/28. The
+[combined report](../experiments/voxel-worlds-003/evidence/amber003-physical-001/PHYSICAL-RESULTS-001.md)
+retains both generated reports, raw data, exact software oracles and limits.
+All D37 CI workflows pass. Current audition is worker p0/palette 1, batch 1/
+prepare 1, window 16, cap 30, HUD off after those profiles. The same-image
+[follow-up](../experiments/voxel-worlds-003/evidence/amber003-followup-001/README.md) also completed 48 cohorts / 4,608 intervals across presets 0/1/2 and N1/N4, with strict replay and all 48 final native pairs exact. Source/image are unchanged. Cache→math with compute off improves complete medians 5.38–5.58%; same-worker compute 0→1 improves 15.46–16.69%. Both repeats improve P50/P95/P99/maximum in all twelve comparisons. Worker averages 22.87–23.00 FPS, with observed peaks 23.35–23.69 FPS. All follow-up intervals pass 12 FPS; none reaches 28 FPS. COM28 is closed.
+
+The [latest non-reset status](../experiments/voxel-worlds-003/evidence/amber003-physical-001/selected-runtime-002/results.json) at 09:27:59 UTC confirms worker p0, App step 54,266, unchanged 127,276 B free heap/86,004 B largest block, zero input/telemetry losses, and the same normal VALID slot. This is an endpoint/liveness check; intervening fixed-work cohorts prevent deriving an uninterrupted playback rate from earlier status steps.
+
+Initial plus follow-up evidence contains 96 cohorts / 9,216 timed intervals and 96 exact cohort-final native pairs. This is not a native check of every displayed frame. Broader control extremes/routes, owner motion, optical cadence and endurance remain separate. The older
+batching/DMA images below remain independent immutable checkpoints.
+
+## Admission build checkpoint — subsequently installed above
+
+The [admission integration](../experiments/voxel-worlds-003/evidence/async-admission-integration-001/README.md) is clean source 3c8744f8, tree 5360b368 (full values in its report), app SHA256 `7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e`. Full dedicated target/post-freeze native 16/16 pass. BIN 847,040 B/static 42,956 B. All168 input bytes match HEAD; methods/compiler hash/ELF-map provenance pass. Model67 restores/11faults and nine offline installer guards pass. It completes an opt-in copied job then restores frame 0; no prepared image is displayed or FPS claimed. That build checkpoint preceded the installation and 14-cycle campaign recorded above; retain its build/provenance scope separately.
+
+## Completed update-batching timing qualification — 2026-12-05
+
+The previous qualified batching image was clean source
+`6802b11316588576eb86d6a4c81a35572256b740`, firmware tree
+`141fe681bd9f6e523c5728072998ceb5fb9de5349d63db30d355851fdf41145b`,
+application SHA-256
+`ee50fd49109900ae4a37311a1b57811aaf4f702e4519f55538edd73f2ed5845d`.
+The BIN is 791,568 B, linked flash 791,197 B and static RAM 42,876 B. It retains
+240 MHz CPU / 40 MHz LCD, native 320×240, 16-row strips and the 101,376 B arena.
+[Resident installation](../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/install-candidate-001/receipt.json)
+captured first-frame self-test PASS and selected/running `0x10000` VALID.
+[Exact app package](../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/installed-image-001/ota-app-only/manifest.json)
+and [strict rig](../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/README.md)
+are retained. The fixed-work hardware campaign completed 48 cohorts / 4,608
+frames; raw all-command/cohort/mode and final native audits pass. For four
+supplied steps per present, complete median intervals are Lantern
+58.449→40.001 ms (31.56% lower), Amber 116.989→54.985 ms (53.00% lower), and
+interleaved Breakwater 69.739→42.786 ms (38.65% lower). Single-step medians
+change by at most 1 µs. The ordinary-playback trace matrix also completed: 24 cohorts / 2,304
+intervals, dynamic final native audits PASS. Cap-0 average FPS improves
+18.74→25.00 / 8.55→18.22 / 14.25→23.40 for L/M/N. Amber loses 192 dropped
+steps and 1,631,297 µs clamped time per 96-present control cohort; Breakwater
+loses 20 dropped steps; all batched cohorts record zero drop/clamp. This is
+firmware cadence and final software-state evidence, not optical qualification.
+The 12 fresh final-step references pass native
+compute 0/1 parity and carry the full matching firmware tree marker.
+
+`batch 0/1` defaults off, `benchsteps 1…4` defaults one, and `trace` records the
+ordinary accumulator/cap/clamp/drop path using existing sample storage. Host
+models and actual-shared regressions pass; their software scope is separate
+from the physical campaign. Both captures are terminal. The last non-reset
+status confirms an advancing interleaved Breakwater p0, palette 2, window,
+batch 1/prepare 1, cap 30, HUD off; COM28 is closed. All 3,456 batched timed
+intervals pass 12 FPS across both profiles; none of the 6,912 total samples
+meets 28 FPS. Two later read-only status receipts, about16 minutes apart,
+advance App steps 29,922→87,873 with unchanged heap/block/stack and no increase
+in cumulative drop/clamp counters. This is sparse liveness evidence, not a
+frame-rate or uninterrupted-endurance measurement. See the
+[completed report](../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/PHYSICAL-RESULTS-001.md).
+Remaining owner visual/endurance checks are separate.
+The completed DMA comparison below belongs to the previous image and is
+preserved independently.
+
+## Completed DMA-preparation comparison — 2026-12-05
+
+The preceding mission image ran the default-off live `prepare 0/1` comparison
+image in the same resident-OTA l/m/n lane. The complete target build and fresh
+native evaluator passed. All 21 scene/preset references retain the earlier
+frame/state output and compute/alias parity. The same-image ABBA campaign and
+its [results record](../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md)
+are separate from the completed baseline below.
+
+| Installed identity | Value |
+|---|---|
+| Source commit, clean | `49c83777af2ee73328212418652139e9bf46d509` |
+| Source-tree SHA-256 | `ada9e83001b8318247756673571e0166b9e292f9daa20021c9c70983f5028b86` |
+| Application SHA-256 | `a367498ae8ff9e16342eb119681a10369a0ab78a28bfe078b70d154e6fb08bde` |
+| Application bytes / slot | 778,800 / 1,572,864 |
+| Linked static RAM / linked program flash | 42,820 / 778,429 bytes |
+| Running / selected slot | `0x190000`, VALID; first-frame self-test PASS |
+| Exact package / installation | [App-only package](../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/installed-image-001/ota-app-only/manifest.json), [retained-session receipt](../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/install-candidate-001/receipt.json) |
+
+The same-image ABBA matrix completed 24 cohorts / 2,304 frames. All raw/mode/
+order/final native audits pass. Preparation reduces complete medians by
+2.053–3.058 ms (3.60–7.27%) across all six scene/transport groups, with P95 and
+maxima improving too. All intervals pass 12 FPS; none reaches 28 FPS. Minimum
+sampled free heap/largest block: 127,552/86,004 B. The separate
+[normal-playback smoke](../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/playback-smoke-002/results.json)
+passes all nine scene/preset transitions and final advancement (steps 57→209).
+It records 336 dropped steps and 2,266,897 µs clamped time over the run; this is
+liveness evidence, not a smoothness/FPS pass. No input/telemetry drops occur.
+The failed first smoke is preserved: Windows rejected a receipt write;
+post-failure identity/VALID status passed and the atomic-write fix was tested.
+
+Selected continuing runtime: interleaved Breakwater, preset 0, palette 2,
+stream, `prepare 1`, cap 30, HUD/damage off, both workers on, automatic horizon.
+The sole COM28 connection was closed after the recorded advancing status.
+
+CPU/LCD, native dimensions, scene arena and two 16-row strips remain as below.
+The new mode prepares a free peer's wire byte order while the preceding DMA
+transfer is pending. It adds no pixel buffer. The source also corrects serial
+Breakwater's capability metadata: that variant does not dispatch update work;
+interleaved and grouped-four variants do. Output is unchanged.
+
+## Completed Stormglass l/m/n baseline — 2026-12-05
+
+COM28 was updated through the resident serial loader to the explicit
+`cyd-serial-ota-stormglass-lmn` lane. Its 39-scene roster includes seven gated
+scene/kernel selections; ordinary builds retain the previous 32-scene roster.
+Application sources use O3; framework/libraries use O2. CPU/LCD remain 240 MHz /
+40 MHz, native 320×240, with two 16-row strips and a 101,376-byte scene arena.
+
+| Installed identity | Value |
+|---|---|
+| Source commit, clean | `9d3ce64d9933048e745a4977de1d61693929fc56` |
+| Source-tree SHA-256 | `5411fd31f6cf15d69abb43a873d3582860169853402e55e70c5b992665f32c45` |
+| Application SHA-256 | `86e07ef403fbd50ff064aaab3f3f4f505afc3040d5f81cd68b05303d9576dc72` |
+| Application bytes / slot | 777,472 / 1,572,864 |
+| Running / selected slot | `0x10000`, VALID; first-frame self-test PASS |
+| Exact package / installation | [App-only package](../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/installed-image-001/ota-app-only/manifest.json), [retained-session receipt](../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/install-candidate-001/receipt.json) |
+
+The primary-scene matrix completed 36 cohorts / 3,456 frames, all within the
+12 FPS floor. Pooled P95/P99/worst intervals: 58.050/58.842/59.119 ms; none met
+28 FPS. All nine preset groups matched across transports/repeats, and all 36
+final frame/state pairs matched exact 126-step native oracles. Minimum free
+heap/largest block: 128,128/86,004 B. The exact-output kernel matrix also passed:
+24 cohorts / 2,304 frames, all final software hashes matching native oracles.
+Breakwater interleaved update is 9.088 ms versus serial 18.737 ms, with complete
+frame medians 45.786 versus 55.115 ms. Lantern bounded/direct update medians
+are 5.802/8.069 ms with the worker; visibility-only is no improvement. See
+[the l/m/n campaign](../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/README.md).
+See [the physical report](../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md)
+for scene-specific timing and scope. DMA preparation is absent from this
+preserved baseline image. Earlier image-specific results below
+remain historical evidence; they do not characterize this new image.
+
+## Previous four-family mission image
 
 The mission CYD is COM28, MAC b8:bb:11:82:b2:24, ESP32-D0WD-V3 revision
 3.1 with 4 MiB flash and no PSRAM. CPU is 240 MHz; ILI9341 writes are 40 MHz
@@ -89,7 +269,7 @@ memory content; optical cadence, tearing and animation appeal require their
 own observations. A source merge accepts research and reproducibility; it
 does not convert pending or failed measurements into physical acceptance.
 
-## Current voxel campaign
+## Previous four-family voxel campaign
 
 The exact installed O3 image contains the original native voxel worlds, Tidelock,
 Renaissance and Expedition. The final physical matrix exercised Voxelworld,
@@ -137,8 +317,12 @@ ledger and reports.
    image after the optimization choice is frozen.
 4. Expand physical timing to the remaining registered scenes before describing
    the whole Foundation lineup as qualified.
-5. Keep Stormglass v2c–v2h prototypes isolated until host cross-review and a
-   matched target image provide useful evidence.
+5. Keep Stormglass v2c–v2k prototypes outside the registered firmware until
+   host cross-review and a matched target image provide useful evidence. v2g
+   retains a visual HOLD; v2i–v2k have host replay and bounded compile evidence
+   only. v2l–v2n now have the gated application and physical evidence at the top
+   of this document. Next compare the exact-output DMA, Amber and update-batch
+   candidates, followed by longer endurance and full interactive timing.
 
 [Build and run](BUILD-AND-RUN.md) gives reproducible host, build and capture
 commands. [Performance](PERFORMANCE.md) explains the measured transport limits

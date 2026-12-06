@@ -1,0 +1,156 @@
+Start testing: Dec 05 11:10 GMT Standard Time
+----------------------------------------------------------
+32/54 Testing: hydro_voxel_1
+32/54 Test: hydro_voxel_1
+Command: "C:/cyd-diviner/CYD-VISI0NS-pr-review-b/pr-34/build-native/Release/hydro_voxel_tests.exe" "1"
+Directory: C:/cyd-diviner/CYD-VISI0NS-pr-review-b/pr-34/build-native
+"hydro_voxel_1" start time: Dec 05 11:10 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS: 16384 independently checked reflected spans
+hydro-mirror preset 1: 4096 steps, 1 seams, min clearance 32, 64 unique frames, 64 unique wave samples, 2152 surface changes, water/shallow/mirror frames 64/64/62, peak shallow/mirror pixels 33098/643, descent/ascent 0/0, 192 parallel frames
+<end of output>
+Test time =   5.38 sec
+----------------------------------------------------------
+Test Passed.
+"hydro_voxel_1" end time: Dec 05 11:10 GMT Standard Time
+"hydro_voxel_1" time elapsed: 00:00:05
+----------------------------------------------------------
+
+31/54 Testing: hydro_voxel_0
+31/54 Test: hydro_voxel_0
+Command: "C:/cyd-diviner/CYD-VISI0NS-pr-review-b/pr-34/build-native/Release/hydro_voxel_tests.exe" "0"
+Directory: C:/cyd-diviner/CYD-VISI0NS-pr-review-b/pr-34/build-native
+"hydro_voxel_0" start time: Dec 05 11:10 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS: 16384 independently checked reflected spans
+hydro-mirror preset 0: 4096 steps, 1 seams, min clearance 30, 64 unique frames, 64 unique wave samples, 2272 surface changes, water/shallow/mirror frames 64/64/64, peak shallow/mirror pixels 20730/3272, descent/ascent 0/0, 192 parallel frames
+<end of output>
+Test time =   5.89 sec
+----------------------------------------------------------
+Test Passed.
+"hydro_voxel_0" end time: Dec 05 11:10 GMT Standard Time
+"hydro_voxel_0" time elapsed: 00:00:05
+----------------------------------------------------------
+
+34/54 Testing: hydro_voxel_3
+34/54 Test: hydro_voxel_3
+Command: "C:/cyd-diviner/CYD-VISI0NS-pr-review-b/pr-34/build-native/Release/hydro_voxel_tests.exe" "3"
+Directory: C:/cyd-diviner/CYD-VISI0NS-pr-review-b/pr-34/build-native
+"hydro_voxel_3" start time: Dec 05 11:10 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS: 16384 independently checked reflected spans
+hydro-shoals preset 0: 4096 steps, 1 seams, min clearance 32, 64 unique frames, 64 unique wave samples, 2272 surface changes, water/shallow/mirror frames 64/64/64, peak shallow/mirror pixels 20822/1691, descent/ascent 0/0, 192 parallel frames
+<end of output>
+Test time =   4.93 sec
+----------------------------------------------------------
+Test Passed.
+"hydro_voxel_3" end time: Dec 05 11:10 GMT Standard Time
+"hydro_voxel_3" time elapsed: 00:00:04
+----------------------------------------------------------
+
+33/54 Testing: hydro_voxel_2
+33/54 Test: hydro_voxel_2
+Command: "C:/cyd-diviner/CYD-VISI0NS-pr-review-b/pr-34/build-native/Release/hydro_voxel_tests.exe" "2"
+Directory: C:/cyd-diviner/CYD-VISI0NS-pr-review-b/pr-34/build-native
+"hydro_voxel_2" start time: Dec 05 11:10 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS: 16384 independently checked reflected spans
+hydro-mirror preset 2: 4096 steps, 1 seams, min clearance 27, 64 unique frames, 64 unique wave samples, 3944 surface changes, water/shallow/mirror frames 64/64/64, peak shallow/mirror pixels 10086/3044, descent/ascent 0/0, 192 parallel frames
+<end of output>
+Test time =   5.23 sec
+----------------------------------------------------------
+Test Passed.
+"hydro_voxel_2" end time: Dec 05 11:10 GMT Standard Time
+"hydro_voxel_2" time elapsed: 00:00:05
+----------------------------------------------------------
+
+35/54 Testing: hydro_voxel_4
+35/54 Test: hydro_voxel_4
+Command: "C:/cyd-diviner/CYD-VISI0NS-pr-review-b/pr-34/build-native/Release/hydro_voxel_tests.exe" "4"
+Directory: C:/cyd-diviner/CYD-VISI0NS-pr-review-b/pr-34/build-native
+"hydro_voxel_4" start time: Dec 05 11:10 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS: 16384 independently checked reflected spans
+hydro-shoals preset 1: 4096 steps, 1 seams, min clearance 30, 64 unique frames, 64 unique wave samples, 2152 surface changes, water/shallow/mirror frames 64/64/54, peak shallow/mirror pixels 31940/1026, descent/ascent 0/0, 192 parallel frames
+<end of output>
+Test time =   4.89 sec
+----------------------------------------------------------
+Test Passed.
+"hydro_voxel_4" end time: Dec 05 11:10 GMT Standard Time
+"hydro_voxel_4" time elapsed: 00:00:04
+----------------------------------------------------------
+
+36/54 Testing: hydro_voxel_5
+36/54 Test: hydro_voxel_5
+Command: "C:/cyd-diviner/CYD-VISI0NS-pr-review-b/pr-34/build-native/Release/hydro_voxel_tests.exe" "5"
+Directory: C:/cyd-diviner/CYD-VISI0NS-pr-review-b/pr-34/build-native
+"hydro_voxel_5" start time: Dec 05 11:10 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS: 16384 independently checked reflected spans
+hydro-shoals preset 2: 4096 steps, 1 seams, min clearance 29, 64 unique frames, 64 unique wave samples, 2152 surface changes, water/shallow/mirror frames 64/64/61, peak shallow/mirror pixels 33976/739, descent/ascent 0/0, 192 parallel frames
+<end of output>
+Test time =   5.06 sec
+----------------------------------------------------------
+Test Passed.
+"hydro_voxel_5" end time: Dec 05 11:10 GMT Standard Time
+"hydro_voxel_5" time elapsed: 00:00:05
+----------------------------------------------------------
+
+37/54 Testing: hydro_voxel_6
+37/54 Test: hydro_voxel_6
+Command: "C:/cyd-diviner/CYD-VISI0NS-pr-review-b/pr-34/build-native/Release/hydro_voxel_tests.exe" "6"
+Directory: C:/cyd-diviner/CYD-VISI0NS-pr-review-b/pr-34/build-native
+"hydro_voxel_6" start time: Dec 05 11:10 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS: 16384 independently checked reflected spans
+hydro-rivers preset 0: 4096 steps, 1 seams, min clearance 30, 64 unique frames, 64 unique wave samples, 3944 surface changes, water/shallow/mirror frames 64/64/64, peak shallow/mirror pixels 11723/12493, descent/ascent 58/48, 192 parallel frames
+<end of output>
+Test time =   8.52 sec
+----------------------------------------------------------
+Test Passed.
+"hydro_voxel_6" end time: Dec 05 11:10 GMT Standard Time
+"hydro_voxel_6" time elapsed: 00:00:08
+----------------------------------------------------------
+
+38/54 Testing: hydro_voxel_7
+38/54 Test: hydro_voxel_7
+Command: "C:/cyd-diviner/CYD-VISI0NS-pr-review-b/pr-34/build-native/Release/hydro_voxel_tests.exe" "7"
+Directory: C:/cyd-diviner/CYD-VISI0NS-pr-review-b/pr-34/build-native
+"hydro_voxel_7" start time: Dec 05 11:10 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS: 16384 independently checked reflected spans
+hydro-rivers preset 1: 4096 steps, 1 seams, min clearance 30, 64 unique frames, 64 unique wave samples, 3944 surface changes, water/shallow/mirror frames 64/64/64, peak shallow/mirror pixels 12330/12193, descent/ascent 64/54, 192 parallel frames
+<end of output>
+Test time =   8.74 sec
+----------------------------------------------------------
+Test Passed.
+"hydro_voxel_7" end time: Dec 05 11:10 GMT Standard Time
+"hydro_voxel_7" time elapsed: 00:00:08
+----------------------------------------------------------
+
+39/54 Testing: hydro_voxel_8
+39/54 Test: hydro_voxel_8
+Command: "C:/cyd-diviner/CYD-VISI0NS-pr-review-b/pr-34/build-native/Release/hydro_voxel_tests.exe" "8"
+Directory: C:/cyd-diviner/CYD-VISI0NS-pr-review-b/pr-34/build-native
+"hydro_voxel_8" start time: Dec 05 11:10 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS: 16384 independently checked reflected spans
+hydro-rivers preset 2: 4096 steps, 1 seams, min clearance 30, 64 unique frames, 64 unique wave samples, 2152 surface changes, water/shallow/mirror frames 64/64/64, peak shallow/mirror pixels 8732/5443, descent/ascent 43/36, 192 parallel frames
+<end of output>
+Test time =   5.62 sec
+----------------------------------------------------------
+Test Passed.
+"hydro_voxel_8" end time: Dec 05 11:10 GMT Standard Time
+"hydro_voxel_8" time elapsed: 00:00:05
+----------------------------------------------------------
+
+End testing: Dec 05 11:10 GMT Standard Time

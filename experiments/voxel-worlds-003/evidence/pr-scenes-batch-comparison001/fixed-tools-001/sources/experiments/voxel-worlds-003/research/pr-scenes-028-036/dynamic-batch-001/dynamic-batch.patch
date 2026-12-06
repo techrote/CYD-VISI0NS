@@ -1,0 +1,95 @@
+diff --git a/src/population/aether_voxel.cpp b/src/population/aether_voxel.cpp
+index 15b83b1..dcba717 100644
+--- a/src/population/aether_voxel.cpp
++++ b/src/population/aether_voxel.cpp
+@@ -169,8 +169,12 @@ class Aether final : public Scene {
+  bool supportsParallelUpdate()const override{return true;}
+  bool init(Arena& a,uint32_t seed,unsigned preset)override{height_=a.array<uint8_t>(Cells);material_=a.array<uint8_t>(Cells);particles_=a.array<Particle>(Count);sprites_=a.array<Sprite>(Count);tiles_=a.array<uint32_t>(Tiles*Words);image_=a.array<uint8_t>(Pixels);if(!height_||!material_||!particles_||!sprites_||!tiles_||!image_)return false;
+   world_=family_*3+preset%3;seed_=seed?seed:info().default_seed;frame_=0;horizon_=-1;x_=9*256;y_=center(x_);eye_=desiredEye(x_,0.5f);yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);terrain();colors();for(unsigned i=0;i<Count;++i)spawn(i,true);project(nullptr);return !a.failed();}
+- void update(const FrameContext& f)override{++frame_;advance();const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
+-  if(ne>int(height_[column(nx,ny)])+8){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;project(f.compute);}
++ // Particle motion and camera clearance advance for every supplied context;
++ // only their final sprite/tile/native-image projection is omitted between them.
++ void advanceFrame(const FrameContext& f){++frame_;advance();const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
++  if(ne>int(height_[column(nx,ny)])+8){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;}
++ void update(const FrameContext& f)override{advanceFrame(f);project(f.compute);}
++ void updateBatch(const FrameContext* frames,unsigned count)override{if(!count)return;for(unsigned i=0;i<count;++i)advanceFrame(frames[i]);project(frames[count-1].compute);}
+  void setHorizonRow(int16_t row,const Parameters&)override{horizon_=row>=32?clamp(row,32,144):-1;project(nullptr);}
+  void renderSpan(int x,int y,int count,uint16_t* dst,const RenderContext& r)const override{const auto& t=theme();const uint16_t glow=pack(t.highlight),haze=pack(t.sky1);const int sunx=world_==6?212:246,suny=world_==6?37:29,rad=world_==2?19:world_==6?23:12;
+   for(int k=0;k<count;++k){const int px=x+k;const unsigned code=image_[y*kWidth+px];if(code){dst[k]=code>=192?mix565(colors_[code],r.palette[220],24):colors_[code];continue;}
+diff --git a/src/population/hydro_voxel.cpp b/src/population/hydro_voxel.cpp
+index 0675d8c..61bb347 100644
+--- a/src/population/hydro_voxel.cpp
++++ b/src/population/hydro_voxel.cpp
+@@ -143,8 +143,12 @@ class Hydro final:public Scene {
+  bool supportsParallelUpdate()const override{return true;}
+  bool init(Arena& a,uint32_t seed,unsigned preset)override{bed_=a.array<uint8_t>(Cells);mat_=a.array<uint8_t>(Cells);surface_=a.array<uint8_t>(Cells);light_=a.array<uint8_t>(Cells);image_=a.array<uint8_t>(Pixels);if(!bed_||!mat_||!surface_||!light_||!image_)return false;
+   world_=family_*3+preset%3;seed_=seed?seed:info().default_seed;frame_=0;horizon_=-1;x_=9*256;y_=center(x_);eye_=desiredEye(x_,0.5f);yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);terrain();colors();waves();project(nullptr);return !a.failed();}
+- void update(const FrameContext& f)override{++frame_;waves();const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
+-  if(ne>int(surface_[column(nx,ny)])+8){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;project(f.compute);}
++ // Surface waves feed camera clearance, so rebuild them for each context.
++ // Reproject only after the last context because images are not simulation input.
++ void advanceFrame(const FrameContext& f){++frame_;waves();const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
++  if(ne>int(surface_[column(nx,ny)])+8){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;}
++ void update(const FrameContext& f)override{advanceFrame(f);project(f.compute);}
++ void updateBatch(const FrameContext* frames,unsigned count)override{if(!count)return;for(unsigned i=0;i<count;++i)advanceFrame(frames[i]);project(frames[count-1].compute);}
+  void setHorizonRow(int16_t row,const Parameters&)override{horizon_=row>=32?clamp(row,32,144):-1;project(nullptr);}
+  void renderSpan(int x,int y,int count,uint16_t* dst,const RenderContext& r)const override{const int sunx=world_==1?235:world_==2?78:247,suny=world_==2?35:29,rad=world_==1?23:world_==2?17:12;const uint16_t glow=pack(theme().foam);
+   for(int k=0;k<count;++k){const int px=x+k;const unsigned code=image_[y*kWidth+px];if(code){dst[k]=(world_==5&&code>=128&&code<160)?mix565(colors_[code],r.palette[220],42):colors_[code];continue;}
+diff --git a/src/population/kinetic_voxel.cpp b/src/population/kinetic_voxel.cpp
+index 5a9f5ba..57ff79f 100644
+--- a/src/population/kinetic_voxel.cpp
++++ b/src/population/kinetic_voxel.cpp
+@@ -221,8 +221,12 @@ class Kinetic final:public Scene {
+   bool init(Arena& a,uint32_t seed,unsigned preset)override{voxels_=a.array<uint32_t>(Cells);ground_=a.array<uint8_t>(Cells);tags_=a.array<uint8_t>(Cells);image_=a.array<uint8_t>(Pixels);if(!voxels_||!ground_||!tags_||!image_)return false;
+     world_=family_*3+preset%3;seed_=seed?seed:info().default_seed;frame_=0;horizon_=-1;x_=9*256;y_=center(x_);eye_=desiredEye(x_,0.5f);yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);
+     terrain();buildColors();dynamic();project(nullptr);return !a.failed()&&safe(x_,y_,eye_);}
+-  void update(const FrameContext& f)override{++frame_;dynamic();const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
+-    if(safe(nx,ny,ne)){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;project(f.compute);}
++  // Occupancy is simulation input for safe(); rebuild it for every context.
++  // Only the final native-resolution image projection is unobserved in-batch.
++  void advanceFrame(const FrameContext& f){++frame_;dynamic();const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
++    if(safe(nx,ny,ne)){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;}
++  void update(const FrameContext& f)override{advanceFrame(f);project(f.compute);}
++  void updateBatch(const FrameContext* frames,unsigned count)override{if(!count)return;for(unsigned i=0;i<count;++i)advanceFrame(frames[i]);project(frames[count-1].compute);}
+   void setHorizonRow(int16_t row,const Parameters&)override{horizon_=row>=32?clamp(row,32,144):-1;project(nullptr);}
+   void renderSpan(int x,int y,int count,uint16_t* dst,const RenderContext& r)const override{
+     const int sunx=world_==0||world_==1?224:251,suny=36,rad=world_==0?20:world_==8?18:12;const uint16_t sun=colors_[124];
+diff --git a/src/population/nimbus_voxel.cpp b/src/population/nimbus_voxel.cpp
+index 7ab6668..bb3fba5 100644
+--- a/src/population/nimbus_voxel.cpp
++++ b/src/population/nimbus_voxel.cpp
+@@ -139,8 +139,12 @@ class Nimbus final:public Scene {
+  bool supportsParallelUpdate()const override{return true;}
+  bool init(Arena& a,uint32_t seed,unsigned preset)override{height_=a.array<uint8_t>(Cells);material_=a.array<uint8_t>(Cells);density_=a.array<uint8_t>(Cells*2);cloud_=a.array<uint8_t>(Cache*2);image_=a.array<uint8_t>(Pixels);if(!height_||!material_||!density_||!cloud_||!image_)return false;
+   world_=family_*3+preset%3;seed_=seed?seed:info().default_seed;frame_=0;horizon_=-1;x_=9*256;y_=center(x_);eye_=desiredEye(x_,0.5f);yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);terrain();buildColors();project(nullptr);return !a.failed();}
+- void update(const FrameContext& f)override{++frame_;const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
+-  if(ne>int(height_[column(nx,ny)])+8){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;project(f.compute);}
++ // Camera and frame state advance for every context; final-only projection
++ // rebuilds the height-tested cloud layers and indexed image before observation.
++ void advanceFrame(const FrameContext& f){++frame_;const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
++  if(ne>int(height_[column(nx,ny)])+8){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;}
++ void update(const FrameContext& f)override{advanceFrame(f);project(f.compute);}
++ void updateBatch(const FrameContext* frames,unsigned count)override{if(!count)return;for(unsigned i=0;i<count;++i)advanceFrame(frames[i]);project(frames[count-1].compute);}
+  void setHorizonRow(int16_t row,const Parameters&)override{horizon_=row>=32?clamp(row,32,144):-1;project(nullptr);}
+  void renderSpan(int x,int y,int count,uint16_t* dst,const RenderContext& r)const override{const auto& t=theme();const uint16_t glow=pack(t.cloud1),shadow=pack(t.cloud0),sky=sky_[y];const int sunx=world_==1||world_==8?224:248,suny=32,rad=world_==1||world_==8?21:12;
+   for(int k=0;k<count;++k){const int px=x+k;const unsigned code=image_[y*kWidth+px];if(code&&code<=192){dst[k]=colors_[code];continue;}
+diff --git a/src/population/radiance_voxel.cpp b/src/population/radiance_voxel.cpp
+index d356271..24cb1c5 100644
+--- a/src/population/radiance_voxel.cpp
++++ b/src/population/radiance_voxel.cpp
+@@ -146,8 +146,12 @@ class Radiance final:public Scene {
+  bool supportsParallelUpdate()const override{return true;}
+  bool init(Arena& a,uint32_t seed,unsigned preset)override{height_=a.array<uint8_t>(Cells);material_=a.array<uint8_t>(Cells);density_=a.array<uint8_t>(Cells);cloud_=a.array<uint8_t>(Cache*Layers);image_=a.array<uint8_t>(Pixels);if(!height_||!material_||!density_||!cloud_||!image_)return false;
+   world_=family_*3+preset%3;seed_=seed?seed:info().default_seed;frame_=0;horizon_=-1;x_=9*256;y_=center(x_);eye_=desiredEye(x_,0.5f);yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);terrain();buildColors();project(nullptr);return !a.failed();}
+- void update(const FrameContext& f)override{++frame_;const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
+-  if(ne>int(height_[column(nx,ny)])+8){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;project(f.compute);}
++ // Frame/camera state advance every time; cloud-depth caches and native image
++ // are render products and can be rebuilt once after a hidden update group.
++ void advanceFrame(const FrameContext& f){++frame_;const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
++  if(ne>int(height_[column(nx,ny)])+8){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;}
++ void update(const FrameContext& f)override{advanceFrame(f);project(f.compute);}
++ void updateBatch(const FrameContext* frames,unsigned count)override{if(!count)return;for(unsigned i=0;i<count;++i)advanceFrame(frames[i]);project(frames[count-1].compute);}
+  void setHorizonRow(int16_t row,const Parameters&)override{horizon_=row>=32?clamp(row,32,144):-1;project(nullptr);}
+  void renderSpan(int x,int y,int count,uint16_t* dst,const RenderContext& r)const override{const auto sky=sky_[y];const uint16_t star=pack(theme().cloud1);const int sunx=world_==8?224:248,suny=33,rad=world_==8?20:9;
+   for(int k=0;k<count;++k){const int px=x+k;const unsigned code=image_[y*kWidth+px];if(code&&code<=160){dst[k]=colors_[code];continue;}

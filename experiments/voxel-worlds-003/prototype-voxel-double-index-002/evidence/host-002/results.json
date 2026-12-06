@@ -1,0 +1,31 @@
+{
+  "outcome": "PASS",
+  "scope": "ISOLATED HOST ASYNC/EXACTNESS/LIFETIME TEST; no CYD allocation, core-affinity, bandwidth or FPS result",
+  "source_sha256": {
+    "CMakeLists.txt": "f6bdf949f2938ee8b7121157a794d175bf287550ae0ccf8037c643a011c94c48",
+    "double_index.cpp": "228f845ab0f6729d4ed8468c1a0aa18fdc8af8616671637013b8701834545d78",
+    "double_index.h": "c0db7d71a0a99fda0687e1569ea293d41d457691f21fa0cffd1bced4549dff1f",
+    "platform.h": "d572deaaabb65b5a498e09a3026f588b4dcf32c16ee5ed5ac57c4e5250238579",
+    "platform_freertos.h": "5ffa3527bb853e9a2daf3bfd5360b83a2644243cb494217d247f0cd21450dfa1",
+    "platform_host.h": "d6cb29ffb4db206b26323f33d16c49204767af4fec3e7d032afcc5709037c082",
+    "run_host.py": "81886478fa01411d8864608d88a42644bf69f189ffb006204bd7a8dd9fa2f09e",
+    "source-provenance.json": "b8a207f144bc3008f649f2bce842559524b67a570f410a280d020b8557d8660d",
+    "test_double_index.cpp": "512db57148f9fd81e8de1809b5ea6e9d16f2b9bba2b214f10445ba5fefd0887c",
+    "candidate/amber_kernel.inc": "378a692d494dacc46a82db2a8e39a72dbd17e77e3749d70f67eb64067060b1ac",
+    "frozen/amber.cpp": "128801a96dc4431419e9c80c029365cd0a2f8b844148cc464de249704b7c8225",
+    "frozen/palette.cpp": "bc55aaf08f07e9af1049ac0cd9c23b49491bc490c607a6ac125f0e4b3047f21b",
+    "frozen/pipeline.cpp": "e9cbb33d245fb8f592e432b5e19fbbde6440025860815ac92b2c59d035e9f676",
+    "frozen/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+    "frozen/stormglass_v2m.h": "7fa2631dbfeea41a577cb790df094693653cb2eb1f961b6107fe3c37650a9ee9",
+    "frozen/include/visions/app.h": "59d52dba50e27d667c717d29910a22f453310b6eb5e218ef1e254212e159e12b",
+    "frozen/include/visions/build.h": "f0a06cdeb6b01832979b45da1ba531a201128e91eab29db80150ccd96c56997e",
+    "frozen/include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+    "frozen/include/visions/scene.h": "84eb5753f10c362e9380972cc37630265ff5c81a6383d11b6adadc42b5874086",
+    "frozen/include/visions/display/pipeline.h": "cb2cdc184bcc6bc778d71ee3b2a9d424692032e48fbdec675e1f21b5d2b3b12a",
+    "frozen/include/visions/population/common.h": "5553a72604cb7e23da47a031905e9b6e36cd39b58aa93223213bce10c735f327",
+    "frozen/include/visions/population/signed_quotient_stepper.h": "a64d9bb0465e9cdaf761373df0379cb673dbe611314403380186998fd1ebddfc",
+    "frozen/include/visions/population/voxel_projection.h": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d"
+  },
+  "executable_sha256": "7ecf77c5baf5b314dd85f3f09c3fcdff5e1cba151b972df8031095d9d77b335a",
+  "source_provenance_sha256": "b8a207f144bc3008f649f2bce842559524b67a570f410a280d020b8557d8660d"
+}

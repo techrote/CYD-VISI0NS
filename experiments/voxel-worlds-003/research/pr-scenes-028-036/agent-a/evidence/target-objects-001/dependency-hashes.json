@@ -1,0 +1,2360 @@
+[
+  {
+    "object": "atlas",
+    "depfile_sha256": "d01ed6d4616e0e3c9799a657d2875690f47ae505322c2eaa401680390d91d947",
+    "dependencies": [
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\evidence\\target-objects-001\\atlas_probe.cpp",
+        "bytes": 303,
+        "sha256": "867a9ae2049d3415b0338831ee3a974068849d136a6a5e8f7fd4d7f32c92e894"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-28-head\\src\\population\\atlas_voxel.cpp",
+        "bytes": 18286,
+        "sha256": "30166d7a7f6f0dc0236ea682fc1becb51d4eb3ff0a2e05ac9483860f2bae09b4"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-28-head\\include\\visions\\population\\common.h",
+        "bytes": 4430,
+        "sha256": "656da19c6f974ced1cc5840a260b78be24c53f320ecf88b65da47142b746398f"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-28-head\\include\\visions\\scene.h",
+        "bytes": 4798,
+        "sha256": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-28-head\\include\\visions\\build.h",
+        "bytes": 867,
+        "sha256": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-28-head\\include\\visions\\compute.h",
+        "bytes": 739,
+        "sha256": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cstddef",
+        "bytes": 6440,
+        "sha256": "f966ffa7063ddba55ff4dfe2c44491dbd34ad14815f54515f91f348baa22dde1"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\c++config.h",
+        "bytes": 57762,
+        "sha256": "3c407232eaae033a5e9acc821aa589347449c77993d82ae336d3d299a42f1914"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\os_defines.h",
+        "bytes": 2210,
+        "sha256": "f77e51bdb5c72b28424aa2eb7ee6ed6e9624e68f1d74f0c5bb0be8f8523fcda7"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\cpu_defines.h",
+        "bytes": 1333,
+        "sha256": "9c6795057399ff9910c7c0bb665aa2244f531e48996f7ddd009e01ff4f3e333d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\lib\\gcc\\xtensa-esp32-elf\\8.4.0\\include\\stddef.h",
+        "bytes": 14140,
+        "sha256": "00d0ea9efd2c42822baefc048d5e99e136e5f3482fbeb610ec512867c6c5f391"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cstdint",
+        "bytes": 2167,
+        "sha256": "f8f9ff95a93d035970a3d986be6f6e0d3d8766dc6552365a61ba4a3bb8139dd8"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\lib\\gcc\\xtensa-esp32-elf\\8.4.0\\include\\stdint.h",
+        "bytes": 328,
+        "sha256": "86a7914ab7d6a18465a6fb9a7b54f945cad604fdbf3ca0d10e4e0254e0037911"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\stdint.h",
+        "bytes": 12432,
+        "sha256": "99fe201684856075ccd92704f63b702f6fa882b9dab61bd7a9bcce2588275861"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\_default_types.h",
+        "bytes": 6650,
+        "sha256": "5d8f9f7ead7927e4b8b7ed00172e84f2ae82ea7f5f6ba3240ff813a9236771b3"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\features.h",
+        "bytes": 16330,
+        "sha256": "a0efa8fe696cb885fac7b307793fff00e40bdb1051ecf81306c1a17c1bddef0f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\_newlib_version.h",
+        "bytes": 337,
+        "sha256": "93a397574a25b9c143cee7fcb86d8fc9a0c9ba418e4710a30d2d19ba1e4120db"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_intsup.h",
+        "bytes": 5741,
+        "sha256": "1af8abe244b43a3a5b5a85f6c834aa206930b6938e8109fbec430bc140b68df5"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_stdint.h",
+        "bytes": 1824,
+        "sha256": "49f8328943afa2a83ed4a35fcb808ed08b8c9fcb55373c786fb1b1d3a21952d7"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cstring",
+        "bytes": 3123,
+        "sha256": "41f498f3540c1522402388fce741389379cf04be7cbb085e6970c9ec8fc45e80"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\string.h",
+        "bytes": 5593,
+        "sha256": "3dfccecfe9a38d9cb6d32c371c8269ca5c20e8103ea7f4547c82d38347220634"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\_ansi.h",
+        "bytes": 2625,
+        "sha256": "5c6403b471ee897c9a6c12e00a58617247804eb3ee72d7baeb7c08616090dd1d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\newlib.h",
+        "bytes": 7293,
+        "sha256": "3ef7b3e450249c3146c88050f2a30281dadd6ec6592c05d488b6017ae715cac5"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\config.h",
+        "bytes": 7661,
+        "sha256": "19e01fbd1d5d99b06baa9575a6c3c99353ac720ca055a68dfe95a69becc6e153"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\ieeefp.h",
+        "bytes": 10105,
+        "sha256": "d4a06e4410874187a345752942ada750c74c9d80849e1b0d081b98a9c570db4f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\reent.h",
+        "bytes": 25782,
+        "sha256": "33391d61a83ebbfb122e80514fbf7ed4d770556d8e8d46e029addbbf6077cd79"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\_ansi.h",
+        "bytes": 2625,
+        "sha256": "5c6403b471ee897c9a6c12e00a58617247804eb3ee72d7baeb7c08616090dd1d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_types.h",
+        "bytes": 5027,
+        "sha256": "1bf0428859ddd602938cd25864ba4ebcb7bac003893c1a89d6ff1f11cd04752f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\_types.h",
+        "bytes": 112,
+        "sha256": "44544ecbbc10c8aa58ca2da6d0617ffeee5af847af24515ab108c8218d6d92c8"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\lock.h",
+        "bytes": 2455,
+        "sha256": "f5cad9196ce745967fd2673e085b5c03df7887d4d11d7544aff05ff6679be6b8"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\assert.h",
+        "bytes": 1172,
+        "sha256": "76d2c321e49e268077d5e6f14e3da71b8f1e28ced650fe3cd403261b3d09923f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\cdefs.h",
+        "bytes": 23259,
+        "sha256": "d8db73988994274b0d28d8abddb8bc555a9687db55d1f54f680e0842e959d296"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_locale.h",
+        "bytes": 247,
+        "sha256": "adc8e11513e5f83a0c73ac641c256815b0aa6cc8a09a43d2c97b1ee79db9f154"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\strings.h",
+        "bytes": 2788,
+        "sha256": "743121afb2f530045eb63bcfa3fdbc4ecf555131bd1cf7ce36a268f758bb4be5"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\string.h",
+        "bytes": 116,
+        "sha256": "b7164ee36ccb0a08bc27c7e381ea417c97d8c3fd3157de62b75d2a6bf7a0a589"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\new",
+        "bytes": 7521,
+        "sha256": "b59bbf2b371a27a5e6e4c38febacc5693fced5024a48172806de8202018e5efe"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\exception",
+        "bytes": 4803,
+        "sha256": "7976a0304708a49ed3b233e2cf8cd8d2d996395fa0feb2ff82174ff2849bcf7f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\exception.h",
+        "bytes": 2280,
+        "sha256": "ef5cc4132c96792ff8bcc50aee9304b5a31e72ea118d57c2f3f9044d52e644f7"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\exception_ptr.h",
+        "bytes": 5981,
+        "sha256": "6809e5bd787c389b6385ca78c26e539a2dc4465c4515b9a19ca4b9989f4029a7"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\exception_defines.h",
+        "bytes": 1645,
+        "sha256": "e521a1d39e8857143ae177023b52e471abda4236fce51a011373ca7b0d3e04b9"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\cxxabi_init_exception.h",
+        "bytes": 2220,
+        "sha256": "13ab6f8a669e572d2823899d4210e5599b006d5a1c066db9264b92f331856259"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\typeinfo",
+        "bytes": 7692,
+        "sha256": "a5efe0b2286884fa28110dc0dc051fc846e5eba6a956d1440f23a443d4f46b83"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\hash_bytes.h",
+        "bytes": 2146,
+        "sha256": "76dac3f62ee3e96f7fe19c989b3a9369b5644295e8788cb1aaeef1680d44a34e"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\nested_exception.h",
+        "bytes": 4802,
+        "sha256": "88e87e0e04bddccd46e3389a9e34d276b3f2e292ca59c30827a2fd86bf2dd47f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\move.h",
+        "bytes": 6529,
+        "sha256": "051e7e41610d40d51e429fca4db5f68d1cb5dbdaaec178b1e103106aec53e304"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\concept_check.h",
+        "bytes": 3423,
+        "sha256": "5c5ffb20b762aaabf0897de71fae7b91a2f0d4d65cdf9696ac3024fe0951ea5a"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\type_traits",
+        "bytes": 86114,
+        "sha256": "5d23dbf5ecb5c3ee5c1eb828110cebedefb5e78ad8c88794f3f8e2109cee8edb"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\algorithm",
+        "bytes": 2518,
+        "sha256": "376bfc13791566ab9f7f23a2841feec7c4fbbcb7cfa5b3c4a1a387cef9765374"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\utility",
+        "bytes": 12303,
+        "sha256": "25cc55b343b5533e51c730ccabf4e70da26411a2e1e98680ffa344fb3d3347ba"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_relops.h",
+        "bytes": 4594,
+        "sha256": "51264f925a012de9ffe131637fd4a677f27aabe2bae7f753b18f90aaf5e159d5"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_pair.h",
+        "bytes": 18642,
+        "sha256": "22a2a6dae41af1d79349183dc433a68d72aaf39f6e9c9514cbc35bb940cac699"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\initializer_list",
+        "bytes": 2974,
+        "sha256": "08c7b9abc7cfc59900b3c21e6eaea89aa6ec8742cc995067ccfb1150345053ca"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_algobase.h",
+        "bytes": 50494,
+        "sha256": "6a3e93b15cf79108ce91e9e51ceb3d3c2fab0e2bad291b99ee00bd01f733a4e3"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\functexcept.h",
+        "bytes": 3254,
+        "sha256": "738f9370f40830414d089d3c35f9742f1d9fde15924100ab2b0f9ed3dc13c4a2"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\cpp_type_traits.h",
+        "bytes": 9789,
+        "sha256": "b718e538d5d2bed95b03214ad821ea7774137324f14d697316667f979d88e9f3"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\ext\\type_traits.h",
+        "bytes": 5914,
+        "sha256": "e95b0738f7db54ad2264c2e0f4adb6e4d2221480034d8bf41e146109fe05fd79"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\ext\\numeric_traits.h",
+        "bytes": 4575,
+        "sha256": "83da724d8403cb4c75add9f309c84d3db0442b6aabedbd695e62db8a8b9d4449"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_iterator_base_types.h",
+        "bytes": 8680,
+        "sha256": "930b8a5639fbe195b1474090cd9d0131533c76990680497b97bbec69862fba12"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_iterator_base_funcs.h",
+        "bytes": 8178,
+        "sha256": "8722f2028674bbd0ee99e0616024425c1a982172b84ca667daee409840aa4cc2"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\debug\\assertions.h",
+        "bytes": 2411,
+        "sha256": "070ccf58bc229bafe4d160ceb1e8dcbcc6706c282a373e80e56c32dead2390e4"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_iterator.h",
+        "bytes": 42291,
+        "sha256": "7e7d16ff6500e4d591deecc0e5240487555eb7816d69b794dd0d667d10338742"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\ptr_traits.h",
+        "bytes": 6394,
+        "sha256": "a9901c7314114dc3f46b378ff1afca61cce999cef70ed5c0b7d1b3f878e46d12"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\debug\\debug.h",
+        "bytes": 5221,
+        "sha256": "e0c05aa6e9a8d0ad729be3fdb72a1c25a57bbdf0c38a58185c7120ee2e08952f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\predefined_ops.h",
+        "bytes": 9083,
+        "sha256": "87743b3d60f8f0c147ed8524d29e17222207cbbf4a38a2605f7d3b3936706ef2"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_algo.h",
+        "bytes": 214249,
+        "sha256": "c1739dcf96d9a4e0328a50e4d2e230548b25e109f38950c6c9dd3ddfee38547c"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cstdlib",
+        "bytes": 6325,
+        "sha256": "8d4840125d7c926f13538a49ccc6d5f03aaf817c76a19cb8a780129c97190b73"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\stdlib.h",
+        "bytes": 11901,
+        "sha256": "6ce97f49c423d05b3ef8305591c3e00837027ca10be391e8793109bcec7957d2"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\stdlib.h",
+        "bytes": 138,
+        "sha256": "43552e520d412993325ba62cb496839cd03fd46b0df67149a5ccbe1b95c45fdd"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\alloca.h",
+        "bytes": 412,
+        "sha256": "fdebd60de65105d933b55dcde1650f6c9b3cf6142c225397c5f956638208d4de"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\std_abs.h",
+        "bytes": 3266,
+        "sha256": "a359b00da6bb9a3f8f74c52a57fa83044b9e1bd3d1fe6f156aa761b2c5e9c05d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\algorithmfwd.h",
+        "bytes": 21736,
+        "sha256": "319f674da9e5b1d0960e4c8c32383be83691e9771fee75c982a779f19d4526eb"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_heap.h",
+        "bytes": 20206,
+        "sha256": "14a41a8d7df7ab7aa35dbab63c518629dfdc74c1a1c49a1e48e3b5f580988e41"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_tempbuf.h",
+        "bytes": 8344,
+        "sha256": "d4df2e4478d7a3a85cdea4575572c1687db70353b375d1c3f7279ae245a822ac"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_construct.h",
+        "bytes": 7397,
+        "sha256": "b30edba157104666b7a34e1865319580e7d0bb40ff24f1f4a0a09f532f3dd1b5"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\ext\\alloc_traits.h",
+        "bytes": 5702,
+        "sha256": "4550f016b30cb17e0c6c6c55cc4f1f80910711109839efa047e820de1ea04a5f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\alloc_traits.h",
+        "bytes": 20066,
+        "sha256": "767a6fb5b57f03f3e4fc346af28d0a05d97e3f359c1d31fa0a4cdf10306cc452"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\memoryfwd.h",
+        "bytes": 2453,
+        "sha256": "604afc897da4324a408262ded6d325ed122a36a2a2e4a15defa463da1ec5be7c"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\uniform_int_dist.h",
+        "bytes": 10081,
+        "sha256": "2c2eb548240a1a27bf88b4f7ce14be5d6a58f2280096bafc6cc481a11f8b59ed"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\limits",
+        "bytes": 69181,
+        "sha256": "110ee9e6b7e1258d11f5637789c954b6077137fbe87aa6dacbb3bcfe1a5f4857"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cmath",
+        "bytes": 48142,
+        "sha256": "76fc1c1b0826efc41b7048f931ed958857eaeb9c79a7a81870e5a9c6dc1371d7"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\math.h",
+        "bytes": 19620,
+        "sha256": "ea29b2a42a214fed92b3ad44690c505c3958f8b2474bb6cbc7c3e0e655c3a228"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\specfun.h",
+        "bytes": 47051,
+        "sha256": "a37cd2bddb10a477785efbcd4779b98e0dfb5983ca1bb706feee0ec965ecae0c"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\gamma.tcc",
+        "bytes": 14682,
+        "sha256": "a8ea6b46d3b9ee96f3c673b5c7f14d7562a4fd39c9df126e6e8c07da565fe9a9"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\special_function_util.h",
+        "bytes": 5055,
+        "sha256": "3dd576085c5154ad69f527a0507314f29e90098bd13133cc15d5120865ff73cf"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\bessel_function.tcc",
+        "bytes": 22473,
+        "sha256": "b38e294cdaabb4bdee88998fab43bd5da2c967f2ba0b6c958c2f81c62bd71263"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\special_function_util.h",
+        "bytes": 5055,
+        "sha256": "3dd576085c5154ad69f527a0507314f29e90098bd13133cc15d5120865ff73cf"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\beta_function.tcc",
+        "bytes": 5995,
+        "sha256": "aef82f873ea527e74b9858973fedfe852c4463574e4b1f53eac1b34234023d56"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\ell_integral.tcc",
+        "bytes": 27724,
+        "sha256": "8037cedced98a1e6aa09e71de74f9f293bb8deaf65dbe71cadd409df675846cb"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\exp_integral.tcc",
+        "bytes": 16009,
+        "sha256": "257bca8d6a210fe77c55574b41b252e0483b36359e2310037a9cdeddd4f8c4a5"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\hypergeometric.tcc",
+        "bytes": 28066,
+        "sha256": "9bda91c6e982ea9445e1871716c399f1f6f0d9094fb84e251f1eaff4234a266b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\legendre_function.tcc",
+        "bytes": 10909,
+        "sha256": "709308aef45eb37e8777304b016c872ba0a3b31e9a455c21ca3ba39cfc034d0b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\modified_bessel_func.tcc",
+        "bytes": 16320,
+        "sha256": "730c169fea300d12aebd610453885963832be3112f6635c7e890bd1781cf0d14"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\poly_hermite.tcc",
+        "bytes": 3925,
+        "sha256": "2dd66b5638d4e431ebc16d587b2674f3f8c438d118cf770f6d609ebdb958e336"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\poly_laguerre.tcc",
+        "bytes": 11676,
+        "sha256": "e180cbeaacd9aa2a760581f494239c99fee0930d4c9c59ad1a0d339a0573e7d3"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\riemann_zeta.tcc",
+        "bytes": 14063,
+        "sha256": "df22754bb236dc34dbc16c1502c55fc40b66561f96e6383fe1bf1eed23fd1e3d"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-28-head\\include\\visions\\population\\voxel_projection.h",
+        "bytes": 2203,
+        "sha256": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-28-head\\include\\visions\\population\\atlas_voxel.h",
+        "bytes": 240,
+        "sha256": "57a1a906b506045bdc0e239e559508f87dba2ecea77e25ff1a1778ad5d5a16c0"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\array",
+        "bytes": 11657,
+        "sha256": "5b89faa5ea66ba8153c5389efbbfad214d9ed7b54a3d3fc9f45a201a563d3bff"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\stdexcept",
+        "bytes": 7975,
+        "sha256": "92454f7edcea482c480d3dd840751fc8aefc922c9820014935ebcf891a1b7b37"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\string",
+        "bytes": 1940,
+        "sha256": "2ae1768ab35461173512d24a51ce5b83415fa20d146c127a29e21bc729db6a9a"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stringfwd.h",
+        "bytes": 2607,
+        "sha256": "eea79ff5946893e177ca367871fe6e3bfb13f42bac9bfba86e37b1a1595b1140"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\char_traits.h",
+        "bytes": 20813,
+        "sha256": "e2824be5120c8fea3edf3787c7b908349e4cfa60319f5f401ade83f86e61c0bf"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\postypes.h",
+        "bytes": 8208,
+        "sha256": "41fce12eeaa862ca6c20c68aec2aa646f4b710d76173d90649eefbc1cccb40f9"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cwchar",
+        "bytes": 6509,
+        "sha256": "d8b433a8d1a547075b9ceefc0f09e7f7865e3e2a63dedbdb08608c716f7813e1"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\wchar.h",
+        "bytes": 11994,
+        "sha256": "cdfe4b9e2d1bbad86f8410a7497a5638909c41ebace763cdb1a68cb33a50e435"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\lib\\gcc\\xtensa-esp32-elf\\8.4.0\\include\\stdarg.h",
+        "bytes": 4072,
+        "sha256": "c13e54e7c95faa3ad5ebe3f024852a755612c26db49eabcf2b15cea48d4aa3c9"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\allocator.h",
+        "bytes": 7569,
+        "sha256": "e2467cbcd21af3d6dc998d457e1bd7d4711012cfb5e73dce719d510f889c610e"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\c++allocator.h",
+        "bytes": 1979,
+        "sha256": "82b1e66f7147a2ef86f4637384efdf06ac96221c0b9ce1eb54a0a1cad25a4a31"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\ext\\new_allocator.h",
+        "bytes": 4805,
+        "sha256": "4401fa6bf7f74f98b2371dc6c0b1b54b9c6bbce0acc3ee64ab4abc5e1457c8a2"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\localefwd.h",
+        "bytes": 5646,
+        "sha256": "5d3475e808a807ea74b22153d24a89444a19f0e4544c215ac888a5575d6a4de8"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\c++locale.h",
+        "bytes": 2742,
+        "sha256": "f05c23c7833af7093fe7511fe166895677f0a7f68c0fcc74b7cd96b2631c98c6"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\clocale",
+        "bytes": 1905,
+        "sha256": "207458d111e531e58fea4d2dbc313f6c2c33408d004ed416a55818f6fdd33f4d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\locale.h",
+        "bytes": 2225,
+        "sha256": "fc543dc6cf75255649ba5b6799feb643fbf6992191246fb034abfc5167cd1e5e"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\iosfwd",
+        "bytes": 6918,
+        "sha256": "79d19884e4365f8f36cdb715c520ca2ad4f50a27b6e4c492733da6e3a6d7e200"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cctype",
+        "bytes": 2409,
+        "sha256": "781c4a3108beb7a99d61df0aaca21ee5679e77f69a488e64a8333a477baab0e2"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\ctype.h",
+        "bytes": 5990,
+        "sha256": "cdf15e7581347623ec96e3dd5e17d002e852ffcb2dd9ab0ea8e2c1a980e154dc"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\ostream_insert.h",
+        "bytes": 4002,
+        "sha256": "1c2726208aa27ce20173d5c4399d49a9fda323935eb69fab5a180d011995c960"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\cxxabi_forced.h",
+        "bytes": 1811,
+        "sha256": "b178f617b05f5aa39099b07fe2bded301de5d2d53fbf56a41612ecd1a3612163"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_function.h",
+        "bytes": 41745,
+        "sha256": "5136e33b82c19ae52a1860b1a9f2df407f44cd5f64dca9a615a127ce02563d6b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\backward\\binders.h",
+        "bytes": 7167,
+        "sha256": "a4958d72ce5d4a1e685037e214369a974d66a690c7611fb20b8c8c2f78098d7b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\range_access.h",
+        "bytes": 10030,
+        "sha256": "613d1ec9886c0161f448e863dadce529b926716f457d0ea831a5513f93d6a33b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\basic_string.h",
+        "bytes": 242567,
+        "sha256": "a2dd3edafcc050bb2dd7766474ff8951bbf96f03e2727cbe7790c4a65d4c2485"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\ext\\atomicity.h",
+        "bytes": 3509,
+        "sha256": "2268fe79fd3a8774439883391417bc08603cc4c087b9fd75e64036e8a1c0f635"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\gthr.h",
+        "bytes": 5675,
+        "sha256": "91cedd5df988a98e318322faee1b4cf6dda11e5e09a9758de11f098f65e71c25"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\gthr-default.h",
+        "bytes": 24765,
+        "sha256": "81746f61bfeac9da7185a008c89d84c8db6f53d3e6d7bf849bd5ed2ec1fbb21b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\pthread.h",
+        "bytes": 14671,
+        "sha256": "2d33d992f86f8b6e41f742bc75381b0d35cbcf4ae3ae6a9bb543d0817def15be"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\unistd.h",
+        "bytes": 257,
+        "sha256": "5fb2ba9922cbe3933a24096bae525b65a49af51e9060bd449f634b3a8abe0134"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\unistd.h",
+        "bytes": 22488,
+        "sha256": "1c679327eb69af733fe51f95d48e397ff94ba26427aec1213eaf48691e92e7ca"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\types.h",
+        "bytes": 5467,
+        "sha256": "0a9beb981196c25b1992ed65eb25c909d6de4047c498392ee24da069e93abf40"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\endian.h",
+        "bytes": 1725,
+        "sha256": "c9cb16333e537785dde867ed059915ef2d09661dbab7cc8b4519b646735eace4"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\_endian.h",
+        "bytes": 665,
+        "sha256": "6a2878de2ce76eed443de3891e5dd49c67e3f41eea7054b47f9bd7ec27a144d0"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\select.h",
+        "bytes": 2321,
+        "sha256": "c7a8995e47c133c28b7e976aa5cc6877b4a439b9064e8f555f4aed673a786c60"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_sigset.h",
+        "bytes": 2087,
+        "sha256": "16e78626ff97ef85ec70ba9898082fccf70b741b0c6586c57e4421fc60b9a07d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_timeval.h",
+        "bytes": 2188,
+        "sha256": "976b01c11c44422953444b3f612ca6a7d41d70569e25a4c0674e9f8899101b22"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\timespec.h",
+        "bytes": 2411,
+        "sha256": "c2c2dfdcf9deacccb8919ff633f212afa455e4779a2d12c47b9afa0eff7d73c1"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_timespec.h",
+        "bytes": 2173,
+        "sha256": "cea8007561c4c9285063cc2f941a284d008e9f044fdfa346572e8bb39f236391"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_pthreadtypes.h",
+        "bytes": 7510,
+        "sha256": "e0924bdccdc1b9983c51436971b690cd58024aa7c56b83f3e076bfc4f51091b6"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\sched.h",
+        "bytes": 1898,
+        "sha256": "48534a2ecc4bbf6287a8ea9dfde9c7660608e25f0812d56c3733da696bd04743"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\types.h",
+        "bytes": 372,
+        "sha256": "3be8e785d201f2972db6a96ae1adb4263227623c7e298aded1a662cb8da93ea3"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\time.h",
+        "bytes": 7875,
+        "sha256": "5fe8bd4d140bb1831424023cda5c13bb9a76a0d2ca9515d3d7224cdc2202f075"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\time.h",
+        "bytes": 384,
+        "sha256": "ac7672170b5e2df1fe1d40a9aa5a83356e7df9c221de771c8dbf79da68e0757d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\signal.h",
+        "bytes": 774,
+        "sha256": "663ea64d0ea7288f6b7bd4c9c61a28b182a0199278bc39bf5e1cd9570cf24d39"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\signal.h",
+        "bytes": 11995,
+        "sha256": "2bcb2d265bb5d0c3d9033c6ff7c83612d60ad4f56fa8da42e5c182e0973e8815"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sched.h",
+        "bytes": 2699,
+        "sha256": "f764c017b8afb592a04b39c21df42a3c50c5d7276e692e6de64be67bd5c1f522"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\atomic_word.h",
+        "bytes": 1518,
+        "sha256": "2591cd4234f51f4f92eaa8f1f00cc870df88cfd077fc9662e9d8af307a44c260"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\string_view",
+        "bytes": 21004,
+        "sha256": "099c5bcd836f8aeb16a70c665bebb0171a8aafff2051d2a637a32ee88f7ab140"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\functional_hash.h",
+        "bytes": 8238,
+        "sha256": "057807ce40537963c6e0ddc81112fa8a29d39fec575430452275ba4386f4de9f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\string_view.tcc",
+        "bytes": 6698,
+        "sha256": "fed01e195261fcc1ddfc57e71aa2146a4f6a23e183c60f7c6fea00789ff11b69"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\ext\\string_conversions.h",
+        "bytes": 3597,
+        "sha256": "e4c57ad43b827af96f01bda7511b4975430bf0f7f488f498a7715350bbe21fab"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cstdio",
+        "bytes": 4439,
+        "sha256": "782c59e89bb68dc0fe24139761ca345aa9237b46958b5205e517a40a6c467e45"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\stdio.h",
+        "bytes": 29725,
+        "sha256": "48c6e22a842695f5ea6147a796da05b8cb3d9422c9d507ac6ccf411fdcac98c9"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\stdio.h",
+        "bytes": 799,
+        "sha256": "bd987ea6fed5d31d8a4e7d183a7d988e981ecca3cffce76ee482fcb0bf65594b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cerrno",
+        "bytes": 1770,
+        "sha256": "c2794a0acc021b08e096070b221bb50339fe66bcb0fafed3acfc1f3cde3f6d43"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\errno.h",
+        "bytes": 174,
+        "sha256": "53d288d669b43f2341048bf58bc5e6e46a5cfbe68c6d296a3b2e2f1378ac3ca8"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\errno.h",
+        "bytes": 7439,
+        "sha256": "9a9125c78ab81fd223146630c99996f81bc4049a2a488360c78609092acc9fca"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\basic_string.tcc",
+        "bytes": 53755,
+        "sha256": "e0950847d276bd1bd85389c6677add21cd2d0ae353fd93cce45c18df59fb0a68"
+      }
+    ]
+  },
+  {
+    "object": "strata",
+    "depfile_sha256": "60223af5bb0d86672fa3fc3b293b6f138660b60c4ab8614a127dbe700f4c4486",
+    "dependencies": [
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\evidence\\target-objects-001\\strata_probe.cpp",
+        "bytes": 306,
+        "sha256": "e54e8b4b636bbf89dace76363c99685961768bcb8366f5487795f6576e06bc17"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-30-head\\src\\population\\strata_voxel.cpp",
+        "bytes": 15340,
+        "sha256": "762bb673f615440495526e58f49c9c2451687f511bce52a39ce7ed1a6e915f77"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-30-head\\include\\visions\\population\\common.h",
+        "bytes": 4576,
+        "sha256": "7daf10dfbca06b1b954d7ee9ca1c9089fadb32e42395db9a212a2897befdf871"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-30-head\\include\\visions\\scene.h",
+        "bytes": 4798,
+        "sha256": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-30-head\\include\\visions\\build.h",
+        "bytes": 867,
+        "sha256": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-30-head\\include\\visions\\compute.h",
+        "bytes": 739,
+        "sha256": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cstddef",
+        "bytes": 6440,
+        "sha256": "f966ffa7063ddba55ff4dfe2c44491dbd34ad14815f54515f91f348baa22dde1"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\c++config.h",
+        "bytes": 57762,
+        "sha256": "3c407232eaae033a5e9acc821aa589347449c77993d82ae336d3d299a42f1914"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\os_defines.h",
+        "bytes": 2210,
+        "sha256": "f77e51bdb5c72b28424aa2eb7ee6ed6e9624e68f1d74f0c5bb0be8f8523fcda7"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\cpu_defines.h",
+        "bytes": 1333,
+        "sha256": "9c6795057399ff9910c7c0bb665aa2244f531e48996f7ddd009e01ff4f3e333d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\lib\\gcc\\xtensa-esp32-elf\\8.4.0\\include\\stddef.h",
+        "bytes": 14140,
+        "sha256": "00d0ea9efd2c42822baefc048d5e99e136e5f3482fbeb610ec512867c6c5f391"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cstdint",
+        "bytes": 2167,
+        "sha256": "f8f9ff95a93d035970a3d986be6f6e0d3d8766dc6552365a61ba4a3bb8139dd8"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\lib\\gcc\\xtensa-esp32-elf\\8.4.0\\include\\stdint.h",
+        "bytes": 328,
+        "sha256": "86a7914ab7d6a18465a6fb9a7b54f945cad604fdbf3ca0d10e4e0254e0037911"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\stdint.h",
+        "bytes": 12432,
+        "sha256": "99fe201684856075ccd92704f63b702f6fa882b9dab61bd7a9bcce2588275861"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\_default_types.h",
+        "bytes": 6650,
+        "sha256": "5d8f9f7ead7927e4b8b7ed00172e84f2ae82ea7f5f6ba3240ff813a9236771b3"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\features.h",
+        "bytes": 16330,
+        "sha256": "a0efa8fe696cb885fac7b307793fff00e40bdb1051ecf81306c1a17c1bddef0f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\_newlib_version.h",
+        "bytes": 337,
+        "sha256": "93a397574a25b9c143cee7fcb86d8fc9a0c9ba418e4710a30d2d19ba1e4120db"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_intsup.h",
+        "bytes": 5741,
+        "sha256": "1af8abe244b43a3a5b5a85f6c834aa206930b6938e8109fbec430bc140b68df5"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_stdint.h",
+        "bytes": 1824,
+        "sha256": "49f8328943afa2a83ed4a35fcb808ed08b8c9fcb55373c786fb1b1d3a21952d7"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cstring",
+        "bytes": 3123,
+        "sha256": "41f498f3540c1522402388fce741389379cf04be7cbb085e6970c9ec8fc45e80"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\string.h",
+        "bytes": 5593,
+        "sha256": "3dfccecfe9a38d9cb6d32c371c8269ca5c20e8103ea7f4547c82d38347220634"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\_ansi.h",
+        "bytes": 2625,
+        "sha256": "5c6403b471ee897c9a6c12e00a58617247804eb3ee72d7baeb7c08616090dd1d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\newlib.h",
+        "bytes": 7293,
+        "sha256": "3ef7b3e450249c3146c88050f2a30281dadd6ec6592c05d488b6017ae715cac5"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\config.h",
+        "bytes": 7661,
+        "sha256": "19e01fbd1d5d99b06baa9575a6c3c99353ac720ca055a68dfe95a69becc6e153"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\ieeefp.h",
+        "bytes": 10105,
+        "sha256": "d4a06e4410874187a345752942ada750c74c9d80849e1b0d081b98a9c570db4f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\reent.h",
+        "bytes": 25782,
+        "sha256": "33391d61a83ebbfb122e80514fbf7ed4d770556d8e8d46e029addbbf6077cd79"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\_ansi.h",
+        "bytes": 2625,
+        "sha256": "5c6403b471ee897c9a6c12e00a58617247804eb3ee72d7baeb7c08616090dd1d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_types.h",
+        "bytes": 5027,
+        "sha256": "1bf0428859ddd602938cd25864ba4ebcb7bac003893c1a89d6ff1f11cd04752f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\_types.h",
+        "bytes": 112,
+        "sha256": "44544ecbbc10c8aa58ca2da6d0617ffeee5af847af24515ab108c8218d6d92c8"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\lock.h",
+        "bytes": 2455,
+        "sha256": "f5cad9196ce745967fd2673e085b5c03df7887d4d11d7544aff05ff6679be6b8"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\assert.h",
+        "bytes": 1172,
+        "sha256": "76d2c321e49e268077d5e6f14e3da71b8f1e28ced650fe3cd403261b3d09923f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\cdefs.h",
+        "bytes": 23259,
+        "sha256": "d8db73988994274b0d28d8abddb8bc555a9687db55d1f54f680e0842e959d296"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_locale.h",
+        "bytes": 247,
+        "sha256": "adc8e11513e5f83a0c73ac641c256815b0aa6cc8a09a43d2c97b1ee79db9f154"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\strings.h",
+        "bytes": 2788,
+        "sha256": "743121afb2f530045eb63bcfa3fdbc4ecf555131bd1cf7ce36a268f758bb4be5"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\string.h",
+        "bytes": 116,
+        "sha256": "b7164ee36ccb0a08bc27c7e381ea417c97d8c3fd3157de62b75d2a6bf7a0a589"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\new",
+        "bytes": 7521,
+        "sha256": "b59bbf2b371a27a5e6e4c38febacc5693fced5024a48172806de8202018e5efe"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\exception",
+        "bytes": 4803,
+        "sha256": "7976a0304708a49ed3b233e2cf8cd8d2d996395fa0feb2ff82174ff2849bcf7f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\exception.h",
+        "bytes": 2280,
+        "sha256": "ef5cc4132c96792ff8bcc50aee9304b5a31e72ea118d57c2f3f9044d52e644f7"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\exception_ptr.h",
+        "bytes": 5981,
+        "sha256": "6809e5bd787c389b6385ca78c26e539a2dc4465c4515b9a19ca4b9989f4029a7"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\exception_defines.h",
+        "bytes": 1645,
+        "sha256": "e521a1d39e8857143ae177023b52e471abda4236fce51a011373ca7b0d3e04b9"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\cxxabi_init_exception.h",
+        "bytes": 2220,
+        "sha256": "13ab6f8a669e572d2823899d4210e5599b006d5a1c066db9264b92f331856259"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\typeinfo",
+        "bytes": 7692,
+        "sha256": "a5efe0b2286884fa28110dc0dc051fc846e5eba6a956d1440f23a443d4f46b83"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\hash_bytes.h",
+        "bytes": 2146,
+        "sha256": "76dac3f62ee3e96f7fe19c989b3a9369b5644295e8788cb1aaeef1680d44a34e"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\nested_exception.h",
+        "bytes": 4802,
+        "sha256": "88e87e0e04bddccd46e3389a9e34d276b3f2e292ca59c30827a2fd86bf2dd47f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\move.h",
+        "bytes": 6529,
+        "sha256": "051e7e41610d40d51e429fca4db5f68d1cb5dbdaaec178b1e103106aec53e304"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\concept_check.h",
+        "bytes": 3423,
+        "sha256": "5c5ffb20b762aaabf0897de71fae7b91a2f0d4d65cdf9696ac3024fe0951ea5a"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\type_traits",
+        "bytes": 86114,
+        "sha256": "5d23dbf5ecb5c3ee5c1eb828110cebedefb5e78ad8c88794f3f8e2109cee8edb"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\algorithm",
+        "bytes": 2518,
+        "sha256": "376bfc13791566ab9f7f23a2841feec7c4fbbcb7cfa5b3c4a1a387cef9765374"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\utility",
+        "bytes": 12303,
+        "sha256": "25cc55b343b5533e51c730ccabf4e70da26411a2e1e98680ffa344fb3d3347ba"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_relops.h",
+        "bytes": 4594,
+        "sha256": "51264f925a012de9ffe131637fd4a677f27aabe2bae7f753b18f90aaf5e159d5"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_pair.h",
+        "bytes": 18642,
+        "sha256": "22a2a6dae41af1d79349183dc433a68d72aaf39f6e9c9514cbc35bb940cac699"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\initializer_list",
+        "bytes": 2974,
+        "sha256": "08c7b9abc7cfc59900b3c21e6eaea89aa6ec8742cc995067ccfb1150345053ca"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_algobase.h",
+        "bytes": 50494,
+        "sha256": "6a3e93b15cf79108ce91e9e51ceb3d3c2fab0e2bad291b99ee00bd01f733a4e3"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\functexcept.h",
+        "bytes": 3254,
+        "sha256": "738f9370f40830414d089d3c35f9742f1d9fde15924100ab2b0f9ed3dc13c4a2"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\cpp_type_traits.h",
+        "bytes": 9789,
+        "sha256": "b718e538d5d2bed95b03214ad821ea7774137324f14d697316667f979d88e9f3"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\ext\\type_traits.h",
+        "bytes": 5914,
+        "sha256": "e95b0738f7db54ad2264c2e0f4adb6e4d2221480034d8bf41e146109fe05fd79"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\ext\\numeric_traits.h",
+        "bytes": 4575,
+        "sha256": "83da724d8403cb4c75add9f309c84d3db0442b6aabedbd695e62db8a8b9d4449"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_iterator_base_types.h",
+        "bytes": 8680,
+        "sha256": "930b8a5639fbe195b1474090cd9d0131533c76990680497b97bbec69862fba12"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_iterator_base_funcs.h",
+        "bytes": 8178,
+        "sha256": "8722f2028674bbd0ee99e0616024425c1a982172b84ca667daee409840aa4cc2"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\debug\\assertions.h",
+        "bytes": 2411,
+        "sha256": "070ccf58bc229bafe4d160ceb1e8dcbcc6706c282a373e80e56c32dead2390e4"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_iterator.h",
+        "bytes": 42291,
+        "sha256": "7e7d16ff6500e4d591deecc0e5240487555eb7816d69b794dd0d667d10338742"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\ptr_traits.h",
+        "bytes": 6394,
+        "sha256": "a9901c7314114dc3f46b378ff1afca61cce999cef70ed5c0b7d1b3f878e46d12"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\debug\\debug.h",
+        "bytes": 5221,
+        "sha256": "e0c05aa6e9a8d0ad729be3fdb72a1c25a57bbdf0c38a58185c7120ee2e08952f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\predefined_ops.h",
+        "bytes": 9083,
+        "sha256": "87743b3d60f8f0c147ed8524d29e17222207cbbf4a38a2605f7d3b3936706ef2"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_algo.h",
+        "bytes": 214249,
+        "sha256": "c1739dcf96d9a4e0328a50e4d2e230548b25e109f38950c6c9dd3ddfee38547c"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cstdlib",
+        "bytes": 6325,
+        "sha256": "8d4840125d7c926f13538a49ccc6d5f03aaf817c76a19cb8a780129c97190b73"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\stdlib.h",
+        "bytes": 11901,
+        "sha256": "6ce97f49c423d05b3ef8305591c3e00837027ca10be391e8793109bcec7957d2"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\stdlib.h",
+        "bytes": 138,
+        "sha256": "43552e520d412993325ba62cb496839cd03fd46b0df67149a5ccbe1b95c45fdd"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\alloca.h",
+        "bytes": 412,
+        "sha256": "fdebd60de65105d933b55dcde1650f6c9b3cf6142c225397c5f956638208d4de"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\std_abs.h",
+        "bytes": 3266,
+        "sha256": "a359b00da6bb9a3f8f74c52a57fa83044b9e1bd3d1fe6f156aa761b2c5e9c05d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\algorithmfwd.h",
+        "bytes": 21736,
+        "sha256": "319f674da9e5b1d0960e4c8c32383be83691e9771fee75c982a779f19d4526eb"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_heap.h",
+        "bytes": 20206,
+        "sha256": "14a41a8d7df7ab7aa35dbab63c518629dfdc74c1a1c49a1e48e3b5f580988e41"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_tempbuf.h",
+        "bytes": 8344,
+        "sha256": "d4df2e4478d7a3a85cdea4575572c1687db70353b375d1c3f7279ae245a822ac"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_construct.h",
+        "bytes": 7397,
+        "sha256": "b30edba157104666b7a34e1865319580e7d0bb40ff24f1f4a0a09f532f3dd1b5"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\ext\\alloc_traits.h",
+        "bytes": 5702,
+        "sha256": "4550f016b30cb17e0c6c6c55cc4f1f80910711109839efa047e820de1ea04a5f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\alloc_traits.h",
+        "bytes": 20066,
+        "sha256": "767a6fb5b57f03f3e4fc346af28d0a05d97e3f359c1d31fa0a4cdf10306cc452"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\memoryfwd.h",
+        "bytes": 2453,
+        "sha256": "604afc897da4324a408262ded6d325ed122a36a2a2e4a15defa463da1ec5be7c"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\uniform_int_dist.h",
+        "bytes": 10081,
+        "sha256": "2c2eb548240a1a27bf88b4f7ce14be5d6a58f2280096bafc6cc481a11f8b59ed"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\limits",
+        "bytes": 69181,
+        "sha256": "110ee9e6b7e1258d11f5637789c954b6077137fbe87aa6dacbb3bcfe1a5f4857"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cmath",
+        "bytes": 48142,
+        "sha256": "76fc1c1b0826efc41b7048f931ed958857eaeb9c79a7a81870e5a9c6dc1371d7"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\math.h",
+        "bytes": 19620,
+        "sha256": "ea29b2a42a214fed92b3ad44690c505c3958f8b2474bb6cbc7c3e0e655c3a228"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\specfun.h",
+        "bytes": 47051,
+        "sha256": "a37cd2bddb10a477785efbcd4779b98e0dfb5983ca1bb706feee0ec965ecae0c"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\gamma.tcc",
+        "bytes": 14682,
+        "sha256": "a8ea6b46d3b9ee96f3c673b5c7f14d7562a4fd39c9df126e6e8c07da565fe9a9"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\special_function_util.h",
+        "bytes": 5055,
+        "sha256": "3dd576085c5154ad69f527a0507314f29e90098bd13133cc15d5120865ff73cf"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\bessel_function.tcc",
+        "bytes": 22473,
+        "sha256": "b38e294cdaabb4bdee88998fab43bd5da2c967f2ba0b6c958c2f81c62bd71263"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\special_function_util.h",
+        "bytes": 5055,
+        "sha256": "3dd576085c5154ad69f527a0507314f29e90098bd13133cc15d5120865ff73cf"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\beta_function.tcc",
+        "bytes": 5995,
+        "sha256": "aef82f873ea527e74b9858973fedfe852c4463574e4b1f53eac1b34234023d56"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\ell_integral.tcc",
+        "bytes": 27724,
+        "sha256": "8037cedced98a1e6aa09e71de74f9f293bb8deaf65dbe71cadd409df675846cb"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\exp_integral.tcc",
+        "bytes": 16009,
+        "sha256": "257bca8d6a210fe77c55574b41b252e0483b36359e2310037a9cdeddd4f8c4a5"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\hypergeometric.tcc",
+        "bytes": 28066,
+        "sha256": "9bda91c6e982ea9445e1871716c399f1f6f0d9094fb84e251f1eaff4234a266b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\legendre_function.tcc",
+        "bytes": 10909,
+        "sha256": "709308aef45eb37e8777304b016c872ba0a3b31e9a455c21ca3ba39cfc034d0b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\modified_bessel_func.tcc",
+        "bytes": 16320,
+        "sha256": "730c169fea300d12aebd610453885963832be3112f6635c7e890bd1781cf0d14"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\poly_hermite.tcc",
+        "bytes": 3925,
+        "sha256": "2dd66b5638d4e431ebc16d587b2674f3f8c438d118cf770f6d609ebdb958e336"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\poly_laguerre.tcc",
+        "bytes": 11676,
+        "sha256": "e180cbeaacd9aa2a760581f494239c99fee0930d4c9c59ad1a0d339a0573e7d3"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\riemann_zeta.tcc",
+        "bytes": 14063,
+        "sha256": "df22754bb236dc34dbc16c1502c55fc40b66561f96e6383fe1bf1eed23fd1e3d"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-30-head\\include\\visions\\population\\voxel_projection.h",
+        "bytes": 2203,
+        "sha256": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-30-head\\include\\visions\\population\\strata_voxel.h",
+        "bytes": 233,
+        "sha256": "c7ad4cca133cf04f211464997a4b08fe710f471f9fa1d271748a368a42e7d66a"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\array",
+        "bytes": 11657,
+        "sha256": "5b89faa5ea66ba8153c5389efbbfad214d9ed7b54a3d3fc9f45a201a563d3bff"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\stdexcept",
+        "bytes": 7975,
+        "sha256": "92454f7edcea482c480d3dd840751fc8aefc922c9820014935ebcf891a1b7b37"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\string",
+        "bytes": 1940,
+        "sha256": "2ae1768ab35461173512d24a51ce5b83415fa20d146c127a29e21bc729db6a9a"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stringfwd.h",
+        "bytes": 2607,
+        "sha256": "eea79ff5946893e177ca367871fe6e3bfb13f42bac9bfba86e37b1a1595b1140"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\char_traits.h",
+        "bytes": 20813,
+        "sha256": "e2824be5120c8fea3edf3787c7b908349e4cfa60319f5f401ade83f86e61c0bf"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\postypes.h",
+        "bytes": 8208,
+        "sha256": "41fce12eeaa862ca6c20c68aec2aa646f4b710d76173d90649eefbc1cccb40f9"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cwchar",
+        "bytes": 6509,
+        "sha256": "d8b433a8d1a547075b9ceefc0f09e7f7865e3e2a63dedbdb08608c716f7813e1"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\wchar.h",
+        "bytes": 11994,
+        "sha256": "cdfe4b9e2d1bbad86f8410a7497a5638909c41ebace763cdb1a68cb33a50e435"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\lib\\gcc\\xtensa-esp32-elf\\8.4.0\\include\\stdarg.h",
+        "bytes": 4072,
+        "sha256": "c13e54e7c95faa3ad5ebe3f024852a755612c26db49eabcf2b15cea48d4aa3c9"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\allocator.h",
+        "bytes": 7569,
+        "sha256": "e2467cbcd21af3d6dc998d457e1bd7d4711012cfb5e73dce719d510f889c610e"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\c++allocator.h",
+        "bytes": 1979,
+        "sha256": "82b1e66f7147a2ef86f4637384efdf06ac96221c0b9ce1eb54a0a1cad25a4a31"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\ext\\new_allocator.h",
+        "bytes": 4805,
+        "sha256": "4401fa6bf7f74f98b2371dc6c0b1b54b9c6bbce0acc3ee64ab4abc5e1457c8a2"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\localefwd.h",
+        "bytes": 5646,
+        "sha256": "5d3475e808a807ea74b22153d24a89444a19f0e4544c215ac888a5575d6a4de8"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\c++locale.h",
+        "bytes": 2742,
+        "sha256": "f05c23c7833af7093fe7511fe166895677f0a7f68c0fcc74b7cd96b2631c98c6"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\clocale",
+        "bytes": 1905,
+        "sha256": "207458d111e531e58fea4d2dbc313f6c2c33408d004ed416a55818f6fdd33f4d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\locale.h",
+        "bytes": 2225,
+        "sha256": "fc543dc6cf75255649ba5b6799feb643fbf6992191246fb034abfc5167cd1e5e"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\iosfwd",
+        "bytes": 6918,
+        "sha256": "79d19884e4365f8f36cdb715c520ca2ad4f50a27b6e4c492733da6e3a6d7e200"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cctype",
+        "bytes": 2409,
+        "sha256": "781c4a3108beb7a99d61df0aaca21ee5679e77f69a488e64a8333a477baab0e2"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\ctype.h",
+        "bytes": 5990,
+        "sha256": "cdf15e7581347623ec96e3dd5e17d002e852ffcb2dd9ab0ea8e2c1a980e154dc"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\ostream_insert.h",
+        "bytes": 4002,
+        "sha256": "1c2726208aa27ce20173d5c4399d49a9fda323935eb69fab5a180d011995c960"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\cxxabi_forced.h",
+        "bytes": 1811,
+        "sha256": "b178f617b05f5aa39099b07fe2bded301de5d2d53fbf56a41612ecd1a3612163"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_function.h",
+        "bytes": 41745,
+        "sha256": "5136e33b82c19ae52a1860b1a9f2df407f44cd5f64dca9a615a127ce02563d6b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\backward\\binders.h",
+        "bytes": 7167,
+        "sha256": "a4958d72ce5d4a1e685037e214369a974d66a690c7611fb20b8c8c2f78098d7b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\range_access.h",
+        "bytes": 10030,
+        "sha256": "613d1ec9886c0161f448e863dadce529b926716f457d0ea831a5513f93d6a33b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\basic_string.h",
+        "bytes": 242567,
+        "sha256": "a2dd3edafcc050bb2dd7766474ff8951bbf96f03e2727cbe7790c4a65d4c2485"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\ext\\atomicity.h",
+        "bytes": 3509,
+        "sha256": "2268fe79fd3a8774439883391417bc08603cc4c087b9fd75e64036e8a1c0f635"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\gthr.h",
+        "bytes": 5675,
+        "sha256": "91cedd5df988a98e318322faee1b4cf6dda11e5e09a9758de11f098f65e71c25"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\gthr-default.h",
+        "bytes": 24765,
+        "sha256": "81746f61bfeac9da7185a008c89d84c8db6f53d3e6d7bf849bd5ed2ec1fbb21b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\pthread.h",
+        "bytes": 14671,
+        "sha256": "2d33d992f86f8b6e41f742bc75381b0d35cbcf4ae3ae6a9bb543d0817def15be"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\unistd.h",
+        "bytes": 257,
+        "sha256": "5fb2ba9922cbe3933a24096bae525b65a49af51e9060bd449f634b3a8abe0134"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\unistd.h",
+        "bytes": 22488,
+        "sha256": "1c679327eb69af733fe51f95d48e397ff94ba26427aec1213eaf48691e92e7ca"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\types.h",
+        "bytes": 5467,
+        "sha256": "0a9beb981196c25b1992ed65eb25c909d6de4047c498392ee24da069e93abf40"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\endian.h",
+        "bytes": 1725,
+        "sha256": "c9cb16333e537785dde867ed059915ef2d09661dbab7cc8b4519b646735eace4"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\_endian.h",
+        "bytes": 665,
+        "sha256": "6a2878de2ce76eed443de3891e5dd49c67e3f41eea7054b47f9bd7ec27a144d0"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\select.h",
+        "bytes": 2321,
+        "sha256": "c7a8995e47c133c28b7e976aa5cc6877b4a439b9064e8f555f4aed673a786c60"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_sigset.h",
+        "bytes": 2087,
+        "sha256": "16e78626ff97ef85ec70ba9898082fccf70b741b0c6586c57e4421fc60b9a07d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_timeval.h",
+        "bytes": 2188,
+        "sha256": "976b01c11c44422953444b3f612ca6a7d41d70569e25a4c0674e9f8899101b22"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\timespec.h",
+        "bytes": 2411,
+        "sha256": "c2c2dfdcf9deacccb8919ff633f212afa455e4779a2d12c47b9afa0eff7d73c1"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_timespec.h",
+        "bytes": 2173,
+        "sha256": "cea8007561c4c9285063cc2f941a284d008e9f044fdfa346572e8bb39f236391"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_pthreadtypes.h",
+        "bytes": 7510,
+        "sha256": "e0924bdccdc1b9983c51436971b690cd58024aa7c56b83f3e076bfc4f51091b6"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\sched.h",
+        "bytes": 1898,
+        "sha256": "48534a2ecc4bbf6287a8ea9dfde9c7660608e25f0812d56c3733da696bd04743"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\types.h",
+        "bytes": 372,
+        "sha256": "3be8e785d201f2972db6a96ae1adb4263227623c7e298aded1a662cb8da93ea3"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\time.h",
+        "bytes": 7875,
+        "sha256": "5fe8bd4d140bb1831424023cda5c13bb9a76a0d2ca9515d3d7224cdc2202f075"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\time.h",
+        "bytes": 384,
+        "sha256": "ac7672170b5e2df1fe1d40a9aa5a83356e7df9c221de771c8dbf79da68e0757d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\signal.h",
+        "bytes": 774,
+        "sha256": "663ea64d0ea7288f6b7bd4c9c61a28b182a0199278bc39bf5e1cd9570cf24d39"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\signal.h",
+        "bytes": 11995,
+        "sha256": "2bcb2d265bb5d0c3d9033c6ff7c83612d60ad4f56fa8da42e5c182e0973e8815"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sched.h",
+        "bytes": 2699,
+        "sha256": "f764c017b8afb592a04b39c21df42a3c50c5d7276e692e6de64be67bd5c1f522"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\atomic_word.h",
+        "bytes": 1518,
+        "sha256": "2591cd4234f51f4f92eaa8f1f00cc870df88cfd077fc9662e9d8af307a44c260"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\string_view",
+        "bytes": 21004,
+        "sha256": "099c5bcd836f8aeb16a70c665bebb0171a8aafff2051d2a637a32ee88f7ab140"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\functional_hash.h",
+        "bytes": 8238,
+        "sha256": "057807ce40537963c6e0ddc81112fa8a29d39fec575430452275ba4386f4de9f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\string_view.tcc",
+        "bytes": 6698,
+        "sha256": "fed01e195261fcc1ddfc57e71aa2146a4f6a23e183c60f7c6fea00789ff11b69"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\ext\\string_conversions.h",
+        "bytes": 3597,
+        "sha256": "e4c57ad43b827af96f01bda7511b4975430bf0f7f488f498a7715350bbe21fab"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cstdio",
+        "bytes": 4439,
+        "sha256": "782c59e89bb68dc0fe24139761ca345aa9237b46958b5205e517a40a6c467e45"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\stdio.h",
+        "bytes": 29725,
+        "sha256": "48c6e22a842695f5ea6147a796da05b8cb3d9422c9d507ac6ccf411fdcac98c9"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\stdio.h",
+        "bytes": 799,
+        "sha256": "bd987ea6fed5d31d8a4e7d183a7d988e981ecca3cffce76ee482fcb0bf65594b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cerrno",
+        "bytes": 1770,
+        "sha256": "c2794a0acc021b08e096070b221bb50339fe66bcb0fafed3acfc1f3cde3f6d43"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\errno.h",
+        "bytes": 174,
+        "sha256": "53d288d669b43f2341048bf58bc5e6e46a5cfbe68c6d296a3b2e2f1378ac3ca8"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\errno.h",
+        "bytes": 7439,
+        "sha256": "9a9125c78ab81fd223146630c99996f81bc4049a2a488360c78609092acc9fca"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\basic_string.tcc",
+        "bytes": 53755,
+        "sha256": "e0950847d276bd1bd85389c6677add21cd2d0ae353fd93cce45c18df59fb0a68"
+      }
+    ]
+  },
+  {
+    "object": "volume",
+    "depfile_sha256": "23c1c61f2d4c669d7f3c942a7e9945063da0d7b8c63df1425616a408346687db",
+    "dependencies": [
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\evidence\\target-objects-001\\volume_probe.cpp",
+        "bytes": 306,
+        "sha256": "f6bfef6aa6a0eeeb88aedf0ae0fa13ce8c4b5af5c336b265ea078d9362858477"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-31-head\\src\\population\\volume_voxel.cpp",
+        "bytes": 16914,
+        "sha256": "cc8335db06c49e66e36146730cd8b2b661c5d10d9429ed7071e4767556ff95d4"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-31-head\\include\\visions\\population\\common.h",
+        "bytes": 4714,
+        "sha256": "c42144f47d1ba0b6863b915152a811d4f2aa2f69d91f707232002ffc75105760"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-31-head\\include\\visions\\scene.h",
+        "bytes": 4798,
+        "sha256": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-31-head\\include\\visions\\build.h",
+        "bytes": 867,
+        "sha256": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-31-head\\include\\visions\\compute.h",
+        "bytes": 739,
+        "sha256": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cstddef",
+        "bytes": 6440,
+        "sha256": "f966ffa7063ddba55ff4dfe2c44491dbd34ad14815f54515f91f348baa22dde1"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\c++config.h",
+        "bytes": 57762,
+        "sha256": "3c407232eaae033a5e9acc821aa589347449c77993d82ae336d3d299a42f1914"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\os_defines.h",
+        "bytes": 2210,
+        "sha256": "f77e51bdb5c72b28424aa2eb7ee6ed6e9624e68f1d74f0c5bb0be8f8523fcda7"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\cpu_defines.h",
+        "bytes": 1333,
+        "sha256": "9c6795057399ff9910c7c0bb665aa2244f531e48996f7ddd009e01ff4f3e333d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\lib\\gcc\\xtensa-esp32-elf\\8.4.0\\include\\stddef.h",
+        "bytes": 14140,
+        "sha256": "00d0ea9efd2c42822baefc048d5e99e136e5f3482fbeb610ec512867c6c5f391"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cstdint",
+        "bytes": 2167,
+        "sha256": "f8f9ff95a93d035970a3d986be6f6e0d3d8766dc6552365a61ba4a3bb8139dd8"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\lib\\gcc\\xtensa-esp32-elf\\8.4.0\\include\\stdint.h",
+        "bytes": 328,
+        "sha256": "86a7914ab7d6a18465a6fb9a7b54f945cad604fdbf3ca0d10e4e0254e0037911"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\stdint.h",
+        "bytes": 12432,
+        "sha256": "99fe201684856075ccd92704f63b702f6fa882b9dab61bd7a9bcce2588275861"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\_default_types.h",
+        "bytes": 6650,
+        "sha256": "5d8f9f7ead7927e4b8b7ed00172e84f2ae82ea7f5f6ba3240ff813a9236771b3"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\features.h",
+        "bytes": 16330,
+        "sha256": "a0efa8fe696cb885fac7b307793fff00e40bdb1051ecf81306c1a17c1bddef0f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\_newlib_version.h",
+        "bytes": 337,
+        "sha256": "93a397574a25b9c143cee7fcb86d8fc9a0c9ba418e4710a30d2d19ba1e4120db"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_intsup.h",
+        "bytes": 5741,
+        "sha256": "1af8abe244b43a3a5b5a85f6c834aa206930b6938e8109fbec430bc140b68df5"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_stdint.h",
+        "bytes": 1824,
+        "sha256": "49f8328943afa2a83ed4a35fcb808ed08b8c9fcb55373c786fb1b1d3a21952d7"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cstring",
+        "bytes": 3123,
+        "sha256": "41f498f3540c1522402388fce741389379cf04be7cbb085e6970c9ec8fc45e80"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\string.h",
+        "bytes": 5593,
+        "sha256": "3dfccecfe9a38d9cb6d32c371c8269ca5c20e8103ea7f4547c82d38347220634"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\_ansi.h",
+        "bytes": 2625,
+        "sha256": "5c6403b471ee897c9a6c12e00a58617247804eb3ee72d7baeb7c08616090dd1d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\newlib.h",
+        "bytes": 7293,
+        "sha256": "3ef7b3e450249c3146c88050f2a30281dadd6ec6592c05d488b6017ae715cac5"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\config.h",
+        "bytes": 7661,
+        "sha256": "19e01fbd1d5d99b06baa9575a6c3c99353ac720ca055a68dfe95a69becc6e153"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\ieeefp.h",
+        "bytes": 10105,
+        "sha256": "d4a06e4410874187a345752942ada750c74c9d80849e1b0d081b98a9c570db4f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\reent.h",
+        "bytes": 25782,
+        "sha256": "33391d61a83ebbfb122e80514fbf7ed4d770556d8e8d46e029addbbf6077cd79"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\_ansi.h",
+        "bytes": 2625,
+        "sha256": "5c6403b471ee897c9a6c12e00a58617247804eb3ee72d7baeb7c08616090dd1d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_types.h",
+        "bytes": 5027,
+        "sha256": "1bf0428859ddd602938cd25864ba4ebcb7bac003893c1a89d6ff1f11cd04752f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\_types.h",
+        "bytes": 112,
+        "sha256": "44544ecbbc10c8aa58ca2da6d0617ffeee5af847af24515ab108c8218d6d92c8"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\lock.h",
+        "bytes": 2455,
+        "sha256": "f5cad9196ce745967fd2673e085b5c03df7887d4d11d7544aff05ff6679be6b8"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\assert.h",
+        "bytes": 1172,
+        "sha256": "76d2c321e49e268077d5e6f14e3da71b8f1e28ced650fe3cd403261b3d09923f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\cdefs.h",
+        "bytes": 23259,
+        "sha256": "d8db73988994274b0d28d8abddb8bc555a9687db55d1f54f680e0842e959d296"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_locale.h",
+        "bytes": 247,
+        "sha256": "adc8e11513e5f83a0c73ac641c256815b0aa6cc8a09a43d2c97b1ee79db9f154"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\strings.h",
+        "bytes": 2788,
+        "sha256": "743121afb2f530045eb63bcfa3fdbc4ecf555131bd1cf7ce36a268f758bb4be5"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\string.h",
+        "bytes": 116,
+        "sha256": "b7164ee36ccb0a08bc27c7e381ea417c97d8c3fd3157de62b75d2a6bf7a0a589"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\new",
+        "bytes": 7521,
+        "sha256": "b59bbf2b371a27a5e6e4c38febacc5693fced5024a48172806de8202018e5efe"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\exception",
+        "bytes": 4803,
+        "sha256": "7976a0304708a49ed3b233e2cf8cd8d2d996395fa0feb2ff82174ff2849bcf7f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\exception.h",
+        "bytes": 2280,
+        "sha256": "ef5cc4132c96792ff8bcc50aee9304b5a31e72ea118d57c2f3f9044d52e644f7"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\exception_ptr.h",
+        "bytes": 5981,
+        "sha256": "6809e5bd787c389b6385ca78c26e539a2dc4465c4515b9a19ca4b9989f4029a7"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\exception_defines.h",
+        "bytes": 1645,
+        "sha256": "e521a1d39e8857143ae177023b52e471abda4236fce51a011373ca7b0d3e04b9"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\cxxabi_init_exception.h",
+        "bytes": 2220,
+        "sha256": "13ab6f8a669e572d2823899d4210e5599b006d5a1c066db9264b92f331856259"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\typeinfo",
+        "bytes": 7692,
+        "sha256": "a5efe0b2286884fa28110dc0dc051fc846e5eba6a956d1440f23a443d4f46b83"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\hash_bytes.h",
+        "bytes": 2146,
+        "sha256": "76dac3f62ee3e96f7fe19c989b3a9369b5644295e8788cb1aaeef1680d44a34e"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\nested_exception.h",
+        "bytes": 4802,
+        "sha256": "88e87e0e04bddccd46e3389a9e34d276b3f2e292ca59c30827a2fd86bf2dd47f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\move.h",
+        "bytes": 6529,
+        "sha256": "051e7e41610d40d51e429fca4db5f68d1cb5dbdaaec178b1e103106aec53e304"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\concept_check.h",
+        "bytes": 3423,
+        "sha256": "5c5ffb20b762aaabf0897de71fae7b91a2f0d4d65cdf9696ac3024fe0951ea5a"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\type_traits",
+        "bytes": 86114,
+        "sha256": "5d23dbf5ecb5c3ee5c1eb828110cebedefb5e78ad8c88794f3f8e2109cee8edb"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\algorithm",
+        "bytes": 2518,
+        "sha256": "376bfc13791566ab9f7f23a2841feec7c4fbbcb7cfa5b3c4a1a387cef9765374"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\utility",
+        "bytes": 12303,
+        "sha256": "25cc55b343b5533e51c730ccabf4e70da26411a2e1e98680ffa344fb3d3347ba"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_relops.h",
+        "bytes": 4594,
+        "sha256": "51264f925a012de9ffe131637fd4a677f27aabe2bae7f753b18f90aaf5e159d5"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_pair.h",
+        "bytes": 18642,
+        "sha256": "22a2a6dae41af1d79349183dc433a68d72aaf39f6e9c9514cbc35bb940cac699"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\initializer_list",
+        "bytes": 2974,
+        "sha256": "08c7b9abc7cfc59900b3c21e6eaea89aa6ec8742cc995067ccfb1150345053ca"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_algobase.h",
+        "bytes": 50494,
+        "sha256": "6a3e93b15cf79108ce91e9e51ceb3d3c2fab0e2bad291b99ee00bd01f733a4e3"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\functexcept.h",
+        "bytes": 3254,
+        "sha256": "738f9370f40830414d089d3c35f9742f1d9fde15924100ab2b0f9ed3dc13c4a2"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\cpp_type_traits.h",
+        "bytes": 9789,
+        "sha256": "b718e538d5d2bed95b03214ad821ea7774137324f14d697316667f979d88e9f3"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\ext\\type_traits.h",
+        "bytes": 5914,
+        "sha256": "e95b0738f7db54ad2264c2e0f4adb6e4d2221480034d8bf41e146109fe05fd79"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\ext\\numeric_traits.h",
+        "bytes": 4575,
+        "sha256": "83da724d8403cb4c75add9f309c84d3db0442b6aabedbd695e62db8a8b9d4449"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_iterator_base_types.h",
+        "bytes": 8680,
+        "sha256": "930b8a5639fbe195b1474090cd9d0131533c76990680497b97bbec69862fba12"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_iterator_base_funcs.h",
+        "bytes": 8178,
+        "sha256": "8722f2028674bbd0ee99e0616024425c1a982172b84ca667daee409840aa4cc2"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\debug\\assertions.h",
+        "bytes": 2411,
+        "sha256": "070ccf58bc229bafe4d160ceb1e8dcbcc6706c282a373e80e56c32dead2390e4"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_iterator.h",
+        "bytes": 42291,
+        "sha256": "7e7d16ff6500e4d591deecc0e5240487555eb7816d69b794dd0d667d10338742"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\ptr_traits.h",
+        "bytes": 6394,
+        "sha256": "a9901c7314114dc3f46b378ff1afca61cce999cef70ed5c0b7d1b3f878e46d12"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\debug\\debug.h",
+        "bytes": 5221,
+        "sha256": "e0c05aa6e9a8d0ad729be3fdb72a1c25a57bbdf0c38a58185c7120ee2e08952f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\predefined_ops.h",
+        "bytes": 9083,
+        "sha256": "87743b3d60f8f0c147ed8524d29e17222207cbbf4a38a2605f7d3b3936706ef2"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_algo.h",
+        "bytes": 214249,
+        "sha256": "c1739dcf96d9a4e0328a50e4d2e230548b25e109f38950c6c9dd3ddfee38547c"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cstdlib",
+        "bytes": 6325,
+        "sha256": "8d4840125d7c926f13538a49ccc6d5f03aaf817c76a19cb8a780129c97190b73"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\stdlib.h",
+        "bytes": 11901,
+        "sha256": "6ce97f49c423d05b3ef8305591c3e00837027ca10be391e8793109bcec7957d2"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\stdlib.h",
+        "bytes": 138,
+        "sha256": "43552e520d412993325ba62cb496839cd03fd46b0df67149a5ccbe1b95c45fdd"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\alloca.h",
+        "bytes": 412,
+        "sha256": "fdebd60de65105d933b55dcde1650f6c9b3cf6142c225397c5f956638208d4de"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\std_abs.h",
+        "bytes": 3266,
+        "sha256": "a359b00da6bb9a3f8f74c52a57fa83044b9e1bd3d1fe6f156aa761b2c5e9c05d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\algorithmfwd.h",
+        "bytes": 21736,
+        "sha256": "319f674da9e5b1d0960e4c8c32383be83691e9771fee75c982a779f19d4526eb"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_heap.h",
+        "bytes": 20206,
+        "sha256": "14a41a8d7df7ab7aa35dbab63c518629dfdc74c1a1c49a1e48e3b5f580988e41"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_tempbuf.h",
+        "bytes": 8344,
+        "sha256": "d4df2e4478d7a3a85cdea4575572c1687db70353b375d1c3f7279ae245a822ac"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_construct.h",
+        "bytes": 7397,
+        "sha256": "b30edba157104666b7a34e1865319580e7d0bb40ff24f1f4a0a09f532f3dd1b5"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\ext\\alloc_traits.h",
+        "bytes": 5702,
+        "sha256": "4550f016b30cb17e0c6c6c55cc4f1f80910711109839efa047e820de1ea04a5f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\alloc_traits.h",
+        "bytes": 20066,
+        "sha256": "767a6fb5b57f03f3e4fc346af28d0a05d97e3f359c1d31fa0a4cdf10306cc452"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\memoryfwd.h",
+        "bytes": 2453,
+        "sha256": "604afc897da4324a408262ded6d325ed122a36a2a2e4a15defa463da1ec5be7c"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\uniform_int_dist.h",
+        "bytes": 10081,
+        "sha256": "2c2eb548240a1a27bf88b4f7ce14be5d6a58f2280096bafc6cc481a11f8b59ed"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\limits",
+        "bytes": 69181,
+        "sha256": "110ee9e6b7e1258d11f5637789c954b6077137fbe87aa6dacbb3bcfe1a5f4857"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cmath",
+        "bytes": 48142,
+        "sha256": "76fc1c1b0826efc41b7048f931ed958857eaeb9c79a7a81870e5a9c6dc1371d7"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\math.h",
+        "bytes": 19620,
+        "sha256": "ea29b2a42a214fed92b3ad44690c505c3958f8b2474bb6cbc7c3e0e655c3a228"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\specfun.h",
+        "bytes": 47051,
+        "sha256": "a37cd2bddb10a477785efbcd4779b98e0dfb5983ca1bb706feee0ec965ecae0c"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\gamma.tcc",
+        "bytes": 14682,
+        "sha256": "a8ea6b46d3b9ee96f3c673b5c7f14d7562a4fd39c9df126e6e8c07da565fe9a9"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\special_function_util.h",
+        "bytes": 5055,
+        "sha256": "3dd576085c5154ad69f527a0507314f29e90098bd13133cc15d5120865ff73cf"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\bessel_function.tcc",
+        "bytes": 22473,
+        "sha256": "b38e294cdaabb4bdee88998fab43bd5da2c967f2ba0b6c958c2f81c62bd71263"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\special_function_util.h",
+        "bytes": 5055,
+        "sha256": "3dd576085c5154ad69f527a0507314f29e90098bd13133cc15d5120865ff73cf"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\beta_function.tcc",
+        "bytes": 5995,
+        "sha256": "aef82f873ea527e74b9858973fedfe852c4463574e4b1f53eac1b34234023d56"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\ell_integral.tcc",
+        "bytes": 27724,
+        "sha256": "8037cedced98a1e6aa09e71de74f9f293bb8deaf65dbe71cadd409df675846cb"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\exp_integral.tcc",
+        "bytes": 16009,
+        "sha256": "257bca8d6a210fe77c55574b41b252e0483b36359e2310037a9cdeddd4f8c4a5"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\hypergeometric.tcc",
+        "bytes": 28066,
+        "sha256": "9bda91c6e982ea9445e1871716c399f1f6f0d9094fb84e251f1eaff4234a266b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\legendre_function.tcc",
+        "bytes": 10909,
+        "sha256": "709308aef45eb37e8777304b016c872ba0a3b31e9a455c21ca3ba39cfc034d0b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\modified_bessel_func.tcc",
+        "bytes": 16320,
+        "sha256": "730c169fea300d12aebd610453885963832be3112f6635c7e890bd1781cf0d14"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\poly_hermite.tcc",
+        "bytes": 3925,
+        "sha256": "2dd66b5638d4e431ebc16d587b2674f3f8c438d118cf770f6d609ebdb958e336"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\poly_laguerre.tcc",
+        "bytes": 11676,
+        "sha256": "e180cbeaacd9aa2a760581f494239c99fee0930d4c9c59ad1a0d339a0573e7d3"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\tr1\\riemann_zeta.tcc",
+        "bytes": 14063,
+        "sha256": "df22754bb236dc34dbc16c1502c55fc40b66561f96e6383fe1bf1eed23fd1e3d"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-31-head\\include\\visions\\population\\voxel_projection.h",
+        "bytes": 2203,
+        "sha256": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d"
+      },
+      {
+        "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\pr-31-head\\include\\visions\\population\\volume_voxel.h",
+        "bytes": 1072,
+        "sha256": "783bddc39a9efb6d9fc1789855327501e7a8fcb44ff73741b636c584c0aa87c9"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\array",
+        "bytes": 11657,
+        "sha256": "5b89faa5ea66ba8153c5389efbbfad214d9ed7b54a3d3fc9f45a201a563d3bff"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\stdexcept",
+        "bytes": 7975,
+        "sha256": "92454f7edcea482c480d3dd840751fc8aefc922c9820014935ebcf891a1b7b37"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\string",
+        "bytes": 1940,
+        "sha256": "2ae1768ab35461173512d24a51ce5b83415fa20d146c127a29e21bc729db6a9a"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stringfwd.h",
+        "bytes": 2607,
+        "sha256": "eea79ff5946893e177ca367871fe6e3bfb13f42bac9bfba86e37b1a1595b1140"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\char_traits.h",
+        "bytes": 20813,
+        "sha256": "e2824be5120c8fea3edf3787c7b908349e4cfa60319f5f401ade83f86e61c0bf"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\postypes.h",
+        "bytes": 8208,
+        "sha256": "41fce12eeaa862ca6c20c68aec2aa646f4b710d76173d90649eefbc1cccb40f9"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cwchar",
+        "bytes": 6509,
+        "sha256": "d8b433a8d1a547075b9ceefc0f09e7f7865e3e2a63dedbdb08608c716f7813e1"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\wchar.h",
+        "bytes": 11994,
+        "sha256": "cdfe4b9e2d1bbad86f8410a7497a5638909c41ebace763cdb1a68cb33a50e435"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\lib\\gcc\\xtensa-esp32-elf\\8.4.0\\include\\stdarg.h",
+        "bytes": 4072,
+        "sha256": "c13e54e7c95faa3ad5ebe3f024852a755612c26db49eabcf2b15cea48d4aa3c9"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\allocator.h",
+        "bytes": 7569,
+        "sha256": "e2467cbcd21af3d6dc998d457e1bd7d4711012cfb5e73dce719d510f889c610e"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\c++allocator.h",
+        "bytes": 1979,
+        "sha256": "82b1e66f7147a2ef86f4637384efdf06ac96221c0b9ce1eb54a0a1cad25a4a31"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\ext\\new_allocator.h",
+        "bytes": 4805,
+        "sha256": "4401fa6bf7f74f98b2371dc6c0b1b54b9c6bbce0acc3ee64ab4abc5e1457c8a2"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\localefwd.h",
+        "bytes": 5646,
+        "sha256": "5d3475e808a807ea74b22153d24a89444a19f0e4544c215ac888a5575d6a4de8"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\c++locale.h",
+        "bytes": 2742,
+        "sha256": "f05c23c7833af7093fe7511fe166895677f0a7f68c0fcc74b7cd96b2631c98c6"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\clocale",
+        "bytes": 1905,
+        "sha256": "207458d111e531e58fea4d2dbc313f6c2c33408d004ed416a55818f6fdd33f4d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\locale.h",
+        "bytes": 2225,
+        "sha256": "fc543dc6cf75255649ba5b6799feb643fbf6992191246fb034abfc5167cd1e5e"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\iosfwd",
+        "bytes": 6918,
+        "sha256": "79d19884e4365f8f36cdb715c520ca2ad4f50a27b6e4c492733da6e3a6d7e200"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cctype",
+        "bytes": 2409,
+        "sha256": "781c4a3108beb7a99d61df0aaca21ee5679e77f69a488e64a8333a477baab0e2"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\ctype.h",
+        "bytes": 5990,
+        "sha256": "cdf15e7581347623ec96e3dd5e17d002e852ffcb2dd9ab0ea8e2c1a980e154dc"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\ostream_insert.h",
+        "bytes": 4002,
+        "sha256": "1c2726208aa27ce20173d5c4399d49a9fda323935eb69fab5a180d011995c960"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\cxxabi_forced.h",
+        "bytes": 1811,
+        "sha256": "b178f617b05f5aa39099b07fe2bded301de5d2d53fbf56a41612ecd1a3612163"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\stl_function.h",
+        "bytes": 41745,
+        "sha256": "5136e33b82c19ae52a1860b1a9f2df407f44cd5f64dca9a615a127ce02563d6b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\backward\\binders.h",
+        "bytes": 7167,
+        "sha256": "a4958d72ce5d4a1e685037e214369a974d66a690c7611fb20b8c8c2f78098d7b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\range_access.h",
+        "bytes": 10030,
+        "sha256": "613d1ec9886c0161f448e863dadce529b926716f457d0ea831a5513f93d6a33b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\basic_string.h",
+        "bytes": 242567,
+        "sha256": "a2dd3edafcc050bb2dd7766474ff8951bbf96f03e2727cbe7790c4a65d4c2485"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\ext\\atomicity.h",
+        "bytes": 3509,
+        "sha256": "2268fe79fd3a8774439883391417bc08603cc4c087b9fd75e64036e8a1c0f635"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\gthr.h",
+        "bytes": 5675,
+        "sha256": "91cedd5df988a98e318322faee1b4cf6dda11e5e09a9758de11f098f65e71c25"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\gthr-default.h",
+        "bytes": 24765,
+        "sha256": "81746f61bfeac9da7185a008c89d84c8db6f53d3e6d7bf849bd5ed2ec1fbb21b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\pthread.h",
+        "bytes": 14671,
+        "sha256": "2d33d992f86f8b6e41f742bc75381b0d35cbcf4ae3ae6a9bb543d0817def15be"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\unistd.h",
+        "bytes": 257,
+        "sha256": "5fb2ba9922cbe3933a24096bae525b65a49af51e9060bd449f634b3a8abe0134"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\unistd.h",
+        "bytes": 22488,
+        "sha256": "1c679327eb69af733fe51f95d48e397ff94ba26427aec1213eaf48691e92e7ca"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\types.h",
+        "bytes": 5467,
+        "sha256": "0a9beb981196c25b1992ed65eb25c909d6de4047c498392ee24da069e93abf40"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\endian.h",
+        "bytes": 1725,
+        "sha256": "c9cb16333e537785dde867ed059915ef2d09661dbab7cc8b4519b646735eace4"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\_endian.h",
+        "bytes": 665,
+        "sha256": "6a2878de2ce76eed443de3891e5dd49c67e3f41eea7054b47f9bd7ec27a144d0"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\select.h",
+        "bytes": 2321,
+        "sha256": "c7a8995e47c133c28b7e976aa5cc6877b4a439b9064e8f555f4aed673a786c60"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_sigset.h",
+        "bytes": 2087,
+        "sha256": "16e78626ff97ef85ec70ba9898082fccf70b741b0c6586c57e4421fc60b9a07d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_timeval.h",
+        "bytes": 2188,
+        "sha256": "976b01c11c44422953444b3f612ca6a7d41d70569e25a4c0674e9f8899101b22"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\timespec.h",
+        "bytes": 2411,
+        "sha256": "c2c2dfdcf9deacccb8919ff633f212afa455e4779a2d12c47b9afa0eff7d73c1"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_timespec.h",
+        "bytes": 2173,
+        "sha256": "cea8007561c4c9285063cc2f941a284d008e9f044fdfa346572e8bb39f236391"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\_pthreadtypes.h",
+        "bytes": 7510,
+        "sha256": "e0924bdccdc1b9983c51436971b690cd58024aa7c56b83f3e076bfc4f51091b6"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\sched.h",
+        "bytes": 1898,
+        "sha256": "48534a2ecc4bbf6287a8ea9dfde9c7660608e25f0812d56c3733da696bd04743"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\types.h",
+        "bytes": 372,
+        "sha256": "3be8e785d201f2972db6a96ae1adb4263227623c7e298aded1a662cb8da93ea3"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\time.h",
+        "bytes": 7875,
+        "sha256": "5fe8bd4d140bb1831424023cda5c13bb9a76a0d2ca9515d3d7224cdc2202f075"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\machine\\time.h",
+        "bytes": 384,
+        "sha256": "ac7672170b5e2df1fe1d40a9aa5a83356e7df9c221de771c8dbf79da68e0757d"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\signal.h",
+        "bytes": 774,
+        "sha256": "663ea64d0ea7288f6b7bd4c9c61a28b182a0199278bc39bf5e1cd9570cf24d39"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\signal.h",
+        "bytes": 11995,
+        "sha256": "2bcb2d265bb5d0c3d9033c6ff7c83612d60ad4f56fa8da42e5c182e0973e8815"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sched.h",
+        "bytes": 2699,
+        "sha256": "f764c017b8afb592a04b39c21df42a3c50c5d7276e692e6de64be67bd5c1f522"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\xtensa-esp32-elf\\no-rtti\\bits\\atomic_word.h",
+        "bytes": 1518,
+        "sha256": "2591cd4234f51f4f92eaa8f1f00cc870df88cfd077fc9662e9d8af307a44c260"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\string_view",
+        "bytes": 21004,
+        "sha256": "099c5bcd836f8aeb16a70c665bebb0171a8aafff2051d2a637a32ee88f7ab140"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\functional_hash.h",
+        "bytes": 8238,
+        "sha256": "057807ce40537963c6e0ddc81112fa8a29d39fec575430452275ba4386f4de9f"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\string_view.tcc",
+        "bytes": 6698,
+        "sha256": "fed01e195261fcc1ddfc57e71aa2146a4f6a23e183c60f7c6fea00789ff11b69"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\ext\\string_conversions.h",
+        "bytes": 3597,
+        "sha256": "e4c57ad43b827af96f01bda7511b4975430bf0f7f488f498a7715350bbe21fab"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cstdio",
+        "bytes": 4439,
+        "sha256": "782c59e89bb68dc0fe24139761ca345aa9237b46958b5205e517a40a6c467e45"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\stdio.h",
+        "bytes": 29725,
+        "sha256": "48c6e22a842695f5ea6147a796da05b8cb3d9422c9d507ac6ccf411fdcac98c9"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\stdio.h",
+        "bytes": 799,
+        "sha256": "bd987ea6fed5d31d8a4e7d183a7d988e981ecca3cffce76ee482fcb0bf65594b"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\cerrno",
+        "bytes": 1770,
+        "sha256": "c2794a0acc021b08e096070b221bb50339fe66bcb0fafed3acfc1f3cde3f6d43"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\errno.h",
+        "bytes": 174,
+        "sha256": "53d288d669b43f2341048bf58bc5e6e46a5cfbe68c6d296a3b2e2f1378ac3ca8"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\sys-include\\sys\\errno.h",
+        "bytes": 7439,
+        "sha256": "9a9125c78ab81fd223146630c99996f81bc4049a2a488360c78609092acc9fca"
+      },
+      {
+        "path": "c:\\users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\xtensa-esp32-elf\\include\\c++\\8.4.0\\bits\\basic_string.tcc",
+        "bytes": 53755,
+        "sha256": "e0950847d276bd1bd85389c6677add21cd2d0ae353fd93cce45c18df59fb0a68"
+      }
+    ]
+  }
+]

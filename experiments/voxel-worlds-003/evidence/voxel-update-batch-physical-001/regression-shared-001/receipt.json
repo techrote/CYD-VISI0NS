@@ -1,0 +1,54 @@
+{
+  "outcome": "PASS",
+  "scope": "Permanent regression compiling current shared firmware under synthetic hardware boundaries; Windows native only; no hardware/OTA/performance claim",
+  "test_count": 3,
+  "test_names": [
+    "batch_api_exact",
+    "batch_live_protocol",
+    "batch_legacy_main"
+  ],
+  "observed_checks": {
+    "api_full_image_state": 3072,
+    "live_fixed_cases": 192,
+    "live_trace_cases": 16,
+    "ordinary_loops": 856,
+    "legacy_groups": 6,
+    "legacy_protocol_records": 720
+  },
+  "linux_sanitizers": "ASan/UBSan/float-cast-overflow/LeakSanitizer configured in CI; not executed by this Windows receipt",
+  "worktree_head": "91b704f281534e749f904a751cb8faea15bf6657",
+  "project_sha256": {
+    "tests/batch_trace/CMakeLists.txt": "a371d4f97d091f5ff547611ae722c6dd6fdffa8f1481fd29808640e9baab77b4",
+    "tests/batch_trace/README.md": "35e0f6fc422ee0107579fed073dbf1ed49d845582b6922bb3bd050f862a7102b",
+    ".github/workflows/qualification.yml": "c0aca4b3a6f42c71c6cea670513ec78a48776935f9f85b74497db4a253e4440e"
+  },
+  "generated_model_sha256": {
+    "build-batch-regression-shared-001/shared_live.cpp": "511dfdc3feba57bae145cc5d230c0cdc793eac46c6809297a0584fe975b483ef",
+    "build-batch-regression-shared-001/shared_legacy.cpp": "677bbbaeee8b84b7679260a7d22f115a4063545c2347eb117d964e531986e810",
+    "build-batch-regression-shared-001/model_include/visions/build.h": "95ac0140b03b09efc5aaa45e213428886cbd79e2f695bdf82fbb226a3a13630a"
+  },
+  "logs_sha256": {
+    "experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/regression-shared-001/configure-001.log": "041a7224ceb4b96e66d5e3ccf963a01bd30b8ed1f274514b75050f62251bf4ef",
+    "experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/regression-shared-001/build-001.log": "ee1b82e3ce96a6dd4889fb9b9b7fabf92cb17984e92b19a2961cad291b536031",
+    "experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/regression-shared-001/tests-001.log": "0bb60abde496e8cfd1a75d128456ca326d687efecbc6bff044703fcfe1ac4532",
+    "experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/regression-shared-001/execution-001.log": "080dfbd176967951b338f590ab17d7bfc09bb3da92b93f4a5df1c2c09ed9c9c3"
+  },
+  "native_artifacts": [
+    {
+      "path": "build-batch-regression-shared-001/Release/batch_api_exact.exe",
+      "bytes": 321536,
+      "sha256": "8f33b22e096bcdfe3192105b7eb9d1bacb2121dac74d0a06d6f4df6dbaf9702d"
+    },
+    {
+      "path": "build-batch-regression-shared-001/Release/batch_live_protocol.exe",
+      "bytes": 585728,
+      "sha256": "c1950140d55b9c9726e5cfd534b78e22d618eeaed5b5c208b768d37040ef4786"
+    },
+    {
+      "path": "build-batch-regression-shared-001/Release/batch_legacy_main.exe",
+      "bytes": 620032,
+      "sha256": "872eb365c03f523669470fa06d0848e58cfc97c5ff90b7fe316680317a31c21d"
+    }
+  ],
+  "ci_artifact_scope": "Copies batch log under existing build artifact root to preserve downstream gallery paths, retaining CTest failure status"
+}

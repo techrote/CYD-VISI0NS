@@ -1,0 +1,7 @@
+#define makeRadiancePolar makeRadiancePolarReference
+#define makeRadianceNebula makeRadianceNebulaReference
+#define makeRadianceExpeditions makeRadianceExpeditionsReference
+#define inspectRadiance inspectRadianceReference
+#define radianceOracle radianceOracleReference
+#include "reference/radiance_voxel.original.cpp"
+

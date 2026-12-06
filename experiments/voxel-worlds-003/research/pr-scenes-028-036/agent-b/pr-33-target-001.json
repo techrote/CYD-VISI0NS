@@ -1,0 +1,72 @@
+{
+  "scope": "Exact-head classic LX6 O3 ET_REL/ABI/static frames only; no full firmware/physical result",
+  "pr": 33,
+  "head": "da539f625b7120abe6fd1323ebb758536d8bdb67",
+  "object_bytes": 1380,
+  "size_output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  21005\t      0\t      0\t  21005\t   520d\tC:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\scene.o\n",
+  "static_frames": [
+    "scene.h:91:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const\t32\tstatic",
+    "aether_voxel.cpp:110:7:void visions::population::{anonymous}::Aether::prepare()\t80\tstatic",
+    "aether_voxel.cpp:166:19:virtual const visions::SceneInfo& visions::population::{anonymous}::Aether::info() const\t32\tstatic",
+    "aether_voxel.cpp:167:7:virtual bool visions::population::{anonymous}::Aether::supportsParallelUpdate() const\t32\tstatic",
+    "aether_voxel.cpp:180:11:virtual uint64_t visions::population::{anonymous}::Aether::stateHash() const\t32\tstatic",
+    "aether_voxel.cpp:45:7:visions::population::{anonymous}::Aether::~Aether()\t32\tstatic",
+    "aether_voxel.cpp:45:7:virtual visions::population::{anonymous}::Aether::~Aether()\t32\tstatic",
+    "aether_voxel.cpp:149:7:void visions::population::{anonymous}::Aether::columns(unsigned int, unsigned int, bool)\t368\tstatic",
+    "aether_voxel.cpp:163:149:static void visions::population::{anonymous}::Aether::project(visions::ComputeExecutor*)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)\t32\tstatic",
+    "aether_voxel.cpp:172:7:virtual void visions::population::{anonymous}::Aether::setHorizonRow(int16_t, const visions::Parameters&)\t32\tstatic",
+    "aether_voxel.cpp:173:7:virtual void visions::population::{anonymous}::Aether::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const\t128\tstatic",
+    "aether_voxel.cpp:168:7:virtual bool visions::population::{anonymous}::Aether::init(visions::Arena&, uint32_t, unsigned int)\t208\tstatic",
+    "aether_voxel.cpp:170:7:virtual void visions::population::{anonymous}::Aether::update(const visions::FrameContext&)\t368\tstatic",
+    "aether_voxel.cpp:195:8:visions::Scene* visions::population::makeAetherStorm()\t32\tstatic",
+    "aether_voxel.cpp:196:8:visions::Scene* visions::population::makeAetherEcology()\t32\tstatic",
+    "aether_voxel.cpp:197:8:visions::Scene* visions::population::makeAetherCosmos()\t32\tstatic"
+  ],
+  "compiler": {
+    "path": "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+    "bytes": 973824,
+    "sha256": "adaee963c4ff7607c44a30edf2e906bef99e9be6e204f1da5d0608aebe098c14"
+  },
+  "source": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\src\\population\\aether_voxel.cpp",
+    "bytes": 18831,
+    "sha256": "f674adb0dcc658503059a9da5d5dd58ff39ba0b470b7c2bcf9730dbb3f9dcec0"
+  },
+  "files": [
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\commands.json",
+      "bytes": 1419,
+      "sha256": "a7cde18c2cf5c47054042e6df04f704dcba5936dd8a0fcf7c7040967c0c4f114"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\scene.o",
+      "bytes": 53124,
+      "sha256": "9e9ef0b9a4ee2cc75ff9529aeca56612e2b12590ef07ac13a7d18379a7ee1086"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\scene.su",
+      "bytes": 1896,
+      "sha256": "65c01fa9742d6bfce01eb5b8ea445dd309a7165b027132c7352a896c0fb4601b"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\size_probe.cpp",
+      "bytes": 203,
+      "sha256": "c12c92c3fe037af65d72aeda8eab1ec2475192b2d07b97f8e81b21e86e800626"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\size_probe.o",
+      "bytes": 53160,
+      "sha256": "aa6e9f8b244b71ecbfe67f8f66e95ab9ad2da7a5226caeba92c84ae0f29b8960"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\size_probe.su",
+      "bytes": 1896,
+      "sha256": "65c01fa9742d6bfce01eb5b8ea445dd309a7165b027132c7352a896c0fb4601b"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-33\\review\\target-001\\symbols.txt",
+      "bytes": 2161,
+      "sha256": "a2f588be2ea27efb3de77ea0d09523a66fa6d83ef269f510d2109398648b8798"
+    }
+  ]
+}

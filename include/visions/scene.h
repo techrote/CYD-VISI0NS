@@ -76,6 +76,12 @@ class Scene {
   virtual const SceneInfo& info() const = 0;
   virtual bool init(Arena& arena, uint32_t seed, unsigned preset) = 0;
   virtual void update(const FrameContext& frame) = 0;
+  // Synchronous fixed-step group: preserve every supplied simulation context.
+  // Overrides may skip intermediate cache reprojection when simulation never
+  // reads it. No render/state/input observation may occur inside the group.
+  virtual void updateBatch(const FrameContext* frames,unsigned count) {
+    for(unsigned i=0;i<count;++i) update(frames[i]);
+  }
   // A view-only control change. Camera scenes may rebuild their cached
   // projection here without advancing simulation; other scenes ignore it.
   virtual void setHorizonRow(int16_t, const Parameters&) {}

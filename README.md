@@ -10,12 +10,76 @@ graphics are the focus; no PSRAM, radio, audio or auxiliary processor is require
 
 ## Current mission CYD
 
-The mission CYD (COM28, MAC b8:bb:11:82:b2:24) runs a clean O3 application built from source commit 35301f769b7a2e2fcb0d79c7258ab7f19a53b6b6, source-tree SHA-256 722deee8f04005fa401104affbb47f7fd0145c20b145828c637ef683821e7bae, app SHA-256 93bab76b81eeb796d82806794565c748a73e19eaf5fc71631db6f95d2b594342. It is a classic ESP32-D0WD-V3 at 240 MHz, 40 MHz LCD SPI, native 320×240 RGB565, 4 MiB flash and no PSRAM. The image is VALID in running/selected slot 0x190000; its first-frame OTA self-test passed.
+The mission CYD (COM28, MAC b8:bb:11:82:b2:24) runs the exact batch-projection candidate: clean source `244194ff7912dbb7edfe845def887e81677a584f`, firmware-input tree `ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b`, app SHA256 `a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da`. The 986,112 B app is selected/running VALID at `0x10000`, with retained first-frame self-test PASS. It keeps app O3 / dependencies O2, CPU 240 / LCD 40 MHz, native 320×240, no PSRAM and no HUD. Static RAM is 42,876 B; each OTA slot retains 586,752 B headroom. The [integration packet](experiments/voxel-worlds-003/evidence/pr-scenes-batch-integration001/README.md) retains all build/source/install proof.
 
-The exact-image physical matrix covered Voxelworld, Tidelock, Renaissance and Expedition, all three presets, window and stream transport, two repeats and 96 measured frames per cohort: 48 cohorts / 4,608 frames. Every sample passed the >12 FPS floor; pooled median was 20.74 FPS and the slowest measured interval was 55.169 ms (18.13 FPS equivalent). None met the 28 FPS stretch. Window/stream output hashes matched in all 24 paired comparisons, with zero telemetry drops. These are firmware render/submit/transfer intervals; LCD GRAM, panel scanout and optical refresh were not measured.
+The [eight-PR review](experiments/voxel-worlds-003/research/pr-scenes-028-036/README.md) adds 24 families / 72 presets behind a dedicated gate, preserving old indices. The historical source 7d [complete baseline report](experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/report-002/REPORT.md) passes **144 cohorts / 13,824 measured frames / all 144 final native software image/state pairs**. Fixed-N1 preset averages span 10.812–21.740 FPS; ordinary accumulator averages span 3.764–12.469 FPS. The ordinary workload repeatedly projects catch-up images and drops 12,262 simulation steps in measured windows. The new source 244 candidate preserves every supplied context and projects only the final image, with live `batch 0/1` attribution. Native64/64 and target builds pass; its [matched physical comparison](experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/README.md) is a separate result set. The [reboot checkpoint](experiments/voxel-worlds-003/evidence/reboot-checkpoint-2026-12-05-001/README.md) records the pause and next work.
 
-See the [physical qualification report](experiments/voxel-worlds-001/evidence/native-rendering-renaissance-001/final-physical-campaign-002/PHYSICAL-QUALIFICATION.md), [immutable app-only package](experiments/voxel-worlds-001/evidence/native-rendering-renaissance-001/installed-image-001/README.md), [current board record](docs/CURRENT-STATE.md) and [performance findings](docs/PERFORMANCE.md).
+| Historical source 7d pack | Fixed-N1 pooled FPS | Ordinary cap30 pooled FPS |
+| --- | ---: | ---: |
+| PR28 Atlas | 20.83 | 11.00 |
+| PR30 Strata | 20.81 | 11.18 |
+| PR31 Volume | 14.42 | 5.62 |
+| PR32 Kinetic | 16.37 | 6.98 |
+| PR33 Aether | 20.71 | 10.91 |
+| PR34 Hydrosphere | 15.28 | 6.23 |
+| PR35 Nimbus | 14.94 | 6.12 |
+| PR36 Radiance | 11.26 | 3.97 |
+
+Each row pools 864 measured frames across nine presets at the same clocks,
+window 16 / compute 1 / parallel 1 / prepare 1, batch 0, parameters (.5,.5), horizon auto.
+These are firmware timing observations. The native atlas below preserves each
+320×240 reference cell, matched to the CYD's post-window software hash; it is
+not a panel photograph or LCD GRAM readback.
+
+![All 72 native PR scene references](experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/atlas-fixed-n126/all-72-native.png)
+
+### Closed exact-batching comparison and reboot pause
+
+The installed source 244 image passes **32 ABBA cohorts / 3,072 measured frames** across eight baseline-selected representatives. Equal N4 complete-interval P50 falls **47.87–65.30%**. All modes retain the same 504-step native final image/state endpoint. This is a same-image fixed-work comparison; the new all 72 ordinary playback is deferred.
+
+Testing is paused at the owner’s request, with COM28 closed. [Matched results](experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/PHYSICAL-RESULTS-001.md) and the [checkpoint](experiments/voxel-worlds-003/evidence/reboot-checkpoint-2026-12-05-001/README.md) retain the complete restart record.
+
+### Previous allocation study — source3c
+
+The preceding admission-only image was clean source `3c8744f8eab50fea86a4654105c34ef2fd539aea`, full tree `5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52`, app SHA256 `7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e`. Its 847,040 B app was selected/running VALID at `0x10000`, with retained first-frame self-test PASS. It retained 42 selections and an opt-in allocation probe, with linked static RAM 42,956 B.
+
+The [physical admission campaign](experiments/voxel-worlds-003/evidence/async-admission-results001/report-003/REPORT.md) passes **14/14 cycles in gated 1→3→10 stages**:14 jobs,42 contexts and 126 resource-phase records. A separate native back image and producer fit: active free heap/largest block 39,648/14,324 B; every restored/settled observation returns to 126,996/86,004 B. The observed back+engine allocation change is 87,672 B including allocator costs. A first-entry200 B gap remains unexplained and separately recorded. Producer/owner remaining-stack minima are 7,416/3,836 B; no sync/input/telemetry loss occurs.
+
+![Physical allocation and cleanup phase observations](experiments/voxel-worlds-003/evidence/async-admission-results001/report-003/phase-memory.png)
+
+The probe does not display its prepared cache or measure FPS. It restores the saved scene at frame0. At closure of that study the worker audition was resumed with palette1, compute/raster workers, batch1/prepare1, window16, cap30 and HUDoff. Actual displayed overlap remains a separate experiment. The PR scene image above is the current installation; see [current state](docs/CURRENT-STATE.md).
+
+### Latest full renderer timing — D37 image
+
+These renderer gains belong to the preceding source D37/image 1abe1bbb, rather than the newly installed allocation image.
+
+The [completed Amber comparison](experiments/voxel-worlds-003/evidence/amber003-physical-001/PHYSICAL-RESULTS-001.md) retains **48 ABBA cohorts /4,608 measured presents, preset 0 only**, all final native software image/state pairs exact. Cache plus math lowers equal-work complete medians by **5.37–5.38%**; math plus the joined column worker by **20.14–21.26%**, to 43.884/43.237 ms at N1/N4. Ordinary cap-0 average FPS is **18.37 reference →19.37 math →23.08 worker**. Cache-only is slower and remains a documented negative result. All sampled intervals pass 12 FPS; none 24/28. Every ordinary measured cohort has zero dropped/clamped simulation time. Detail, colour, camera, pixels and clocks are unchanged.
+
+A [second same-image attribution study](experiments/voxel-worlds-003/evidence/amber003-followup-001/README.md) adds **48 cohorts / 4,608 timed presents across presets 0/1/2**, at equal N1/N4 supplied contexts. Cache→math with compute off lowers complete medians **5.38–5.58%**; the same worker alias with compute 0→1 lowers them **15.46–16.69%**. All 48 final native pairs match, and both repeats improve P50/P95/P99/maximum in all twelve comparisons. Worker averages are 22.87–23.00 FPS. These isolate arithmetic and worker effects; keep their baselines distinct from the combined reference comparison above.
+
+![Amber ordinary playback complete intervals](experiments/voxel-worlds-003/evidence/amber003-physical-001/trace-report-001/cadence.png)
+
+These are firmware cadence and software-state findings; ordinary modes have different actual steps/endpoints. Owner motion, optical scanout and long endurance remain separate. The recorded D37 audition was worker p0/palette 1, batch 1/prepare 1, cap 30, HUD off. Compiled batching remains off; live controls retain the reference. D37 linked static RAM was 42,876 B; candidate objects add252 B of live heap, with the same101,376 B scene arena and 20,480 B DMA strips. The measured largest block remains86,004 B. Exact binary, raw data, native references, compiler ELF/map archive and reproducible tools are retained with the report.
+
+The preceding [batching campaign](experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/PHYSICAL-RESULTS-001.md) retains **72 cohorts /6,912 presents** on its own source 6802 image. Keeping every supplied state update and projecting only its last image improves ordinary average FPS18.74→25.00 Lantern,8.55→18.22 Amber and 14.25→23.40 Breakwater. The earlier [DMA preparation comparison](experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md) retains 24 cohorts/2,304 frames and 3.6–7.3% lower complete medians. Keep these image-specific results separate rather than multiplying gains across images.
+
+See the [current board record](docs/CURRENT-STATE.md), [performance ledger](docs/PERFORMANCE.md), [voxel technique guide](docs/voxel-techniques/README.md) and [earlier four-family qualification](experiments/voxel-worlds-001/evidence/native-rendering-renaissance-001/final-physical-campaign-002/PHYSICAL-QUALIFICATION.md).
+
 ## See every effect
+
+The baseline [Stormglass l/m/n physical report](experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md)
+records 3,456 measured frames: all meet the 12 FPS floor; pooled scene median
+rates are 23.71 FPS (Lantern Gorge), 17.53 (Amber Shear), and 18.11 (Breakwater
+serial traversal). All final software hashes match native oracles. The
+same-image kernel/schedule comparison is also complete; this is fixed-step
+timing, with panel scanout and full interactive timing still unmeasured.
+
+![Stormglass l/m/n native final-frame references](experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/primary-contact-sheet.png)
+
+These native host frames match the completed physical software hashes; they
+are not LCD GRAM captures. The [voxel technique guide](docs/voxel-techniques/README.md)
+documents the rendering recipes, measured wins and losses, source domains,
+memory/transport budgets and next experiments.
 
 The **[complete FX atlas](docs/fx-atlas/README.md)** contains an individual
 screenshot for every catalogued test effect, grouped by firmware family, with
@@ -48,6 +112,7 @@ captures as current-image qualification.
 | Build, run and reproduce checks | [Build and run](docs/BUILD-AND-RUN.md) |
 | Identify firmware lanes and last recorded board image | [Current state](docs/CURRENT-STATE.md) |
 | Understand measured limits and rendering choices | [Performance findings](docs/PERFORMANCE.md) |
+| Reuse voxel rendering and optimisation tricks | [Voxel technique guide](docs/voxel-techniques/README.md) |
 | Understand PR consolidation and independent alternatives | [Merge ledger](docs/MERGEDOWN-001.md) |
 | Port shaders into another context | [Shader reference cards](experiments/physical-envelope-001/research/shader-reference/INDEX.md) |
 | Inspect physical measurement methodology | [Qualification contract](docs/QUALIFICATION.md), [lab test suite](experiments/physical-envelope-001/TEST-SUITE.md) |
@@ -57,9 +122,9 @@ captures as current-image qualification.
 The Foundation application provides scene engines, presets, parameters, touch
 interaction and a native desktop evaluator. Its registered native lineup
 contains five kernel scenes and 27 population scenes, with 96 preset frames.
-The current merged O3 image contains that source lineup; the physical matrix
-linked above is specifically a four-family voxel timing campaign, not a
-full-lineup physical qualification.
+The gated l/m/n image adds seven experimental selections for 39 total; its
+60-cohort campaign is separate from the previous four-family O3 checkpoint.
+Neither matrix physically qualifies every registered scene.
 
 The laboratory retains independent kernels and transport experiments. The
 oil/material, retro/HQ, optical-texture and richer builds are separate
@@ -72,6 +137,15 @@ and the six Renaissance/Expedition worlds. PR #26 and #27 document the early
 voxel changes and their cumulative optimization tranche. The exact integrated
 source/image qualification is recorded above; older trio, Saltglass and
 Stormglass O2 measurements remain useful historical evidence only.
+
+The isolated [Stormglass prototype family](experiments/voxel-worlds-003/prototype-stormglass-v2x/INDEX.md)
+now contains v2c–v2n with per-scene source, native host previews, replay
+evidence and clearly bounded claims. The v2l–v2n tranche applies and tests
+techniques from PR #27: visibility/depth rejection, signed quotient stepping
+with fog hoisting, and serial/interleaved/grouped column scheduling. Original
+specimens remain isolated; exact v2l/m/n snapshots are now admitted by the
+explicit experimental build gate for matched physical tests. Host operation
+counts and probes remain distinct from the image-specific physical findings.
 
 The richer gallery has 114 scenes: 36 new demonstrations, 72 preserved Claude
 HQ scenes and six dramatic derivatives. It starts a twelve-second automatic

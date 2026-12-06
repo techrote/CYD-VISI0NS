@@ -1,0 +1,50 @@
+{
+  "outcome": "PHASE_EXPORT_VALIDATION_PASS",
+  "scope": "Offline derivative export and gate mutations; no serial or new physical measurement",
+  "rows": 192,
+  "byte_identical_to_frozen_csv": true,
+  "exporter_sha256": "45fe688ed3992ff92bbe81b674d6598a2dc93bd65a74c5938039d25e04f67640",
+  "python": "3.13.16 (tags/v3.13.16:cbc944f, Sep 30 2026, 19:17:50) [MSC v.1944 64 bit (AMD64)]",
+  "source_capture": "abba-001",
+  "original_artifacts_unchanged_sha256": {
+    "analysis.json": "ea158bf19a87ec53b716be586345e40b56ba2b666b433f34369baf1fd0abcce9",
+    "results.json": "a99a28c096ce6ed6b2787bea1d7dedf4a4d02f0cba19ab3085f7270f98d81399",
+    "uart.jsonl": "b8874ead26987329c4630519fa5b4ffb9af008a36e1c947960e2a8c87d67b3af",
+    "groups.csv": "0d57b6c4b020d95dc34f521d3cb55b442a2bca194e5fa39fd9c81cebda3129f5",
+    "comparisons.csv": "a53d5649334c09849f7cf043fc566616d79b7338a761c9f4829ece351c6279cb",
+    "phase-details.csv": "5674a11c8910c185a3909a9f50ffabec94a172724950445ae05482dbeb213124"
+  },
+  "reproduced_csv_sha256": "5674a11c8910c185a3909a9f50ffabec94a172724950445ae05482dbeb213124",
+  "negative_gate_checks": [
+    {
+      "case": "existing output rejected unchanged",
+      "diagnostic": "FileExistsError: [Errno 17] File exists: 'C:\\\\cyd-diviner\\\\CYD-VISI0NS-voxel-worlds-001\\\\experiments\\\\voxel-worlds-003\\\\evidence\\\\dma-prepare-physical-001\\\\phase-export-validation-001\\\\reproduced-phase-details.csv'",
+      "status": "PASS"
+    },
+    {
+      "case": "nonterminal analysis",
+      "diagnostic": "ValueError: terminal validated 24-cohort / 2304-sample analysis required",
+      "status": "PASS"
+    },
+    {
+      "case": "results hash mismatch",
+      "diagnostic": "ValueError: results/raw SHA-256 differs from validated analysis",
+      "status": "PASS"
+    },
+    {
+      "case": "raw hash mismatch",
+      "diagnostic": "ValueError: results/raw SHA-256 differs from validated analysis",
+      "status": "PASS"
+    },
+    {
+      "case": "nonterminal capture with consistent hash",
+      "diagnostic": "ValueError: complete terminal DMA capture required",
+      "status": "PASS"
+    },
+    {
+      "case": "percentile inconsistency",
+      "diagnostic": "ValueError: sample-derived percentile differs from analysis: sim_us_p50",
+      "status": "PASS"
+    }
+  ]
+}

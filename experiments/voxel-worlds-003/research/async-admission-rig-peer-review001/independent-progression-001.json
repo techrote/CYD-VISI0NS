@@ -1,0 +1,30 @@
+{
+  "outcome": "PASS",
+  "scope": "temporary SYNTHETIC fake-Link controller/actual-parser progression; no saved fake physical captures, no serial objects",
+  "progression": [
+    {
+      "requested_repeats": 1,
+      "prior_pass_probes": null,
+      "transactions": 6,
+      "outcome": "ADMISSION_PASS"
+    },
+    {
+      "requested_repeats": 3,
+      "prior_pass_probes": 1,
+      "transactions": 10,
+      "outcome": "ADMISSION_PASS"
+    },
+    {
+      "requested_repeats": 10,
+      "prior_pass_probes": 3,
+      "transactions": 24,
+      "outcome": "ADMISSION_PASS"
+    }
+  ],
+  "raw_mutations_rejected": [
+    "unplanned-bench",
+    "tx-during-loan",
+    "truncated-quartet"
+  ],
+  "earlier_attempt": "Before source freeze, a reviewer fixture reset the future board to unpaused step17 between series; the newly added continuation guard correctly rejected it. Final replay uses fixture start_paused=True for 3/10."
+}
