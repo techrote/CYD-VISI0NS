@@ -1,4 +1,5 @@
 #include "visions/app.h"
+#include "scene_roster_expectations.h"
 #include "visions/display/native_rows.h"
 #include <algorithm>
 #include <array>
@@ -14,11 +15,6 @@
 #endif
 using namespace visions;
 namespace {
-#if defined(VISIONS_PR_SCENES_028_036)
-constexpr size_t kAdditionalPrScenes=24;
-#else
-constexpr size_t kAdditionalPrScenes=0;
-#endif
 constexpr size_t kArena = 101376u;
 const char* ids[] = {"stormglass-v2l", "stormglass-v2m", "stormglass-v2n",
   "stormglass-v2n-interleaved", "stormglass-v2n-grouped4",
@@ -137,20 +133,17 @@ void exactKernels(display::NativeRows& worker) {
 #endif
 }
 int main() {
+  require(sceneCount() == test::kExpectedSceneCount, "exact mainline roster plus enabled experimental aliases");
+  for (const char* id : test::kMergedSceneIds)
+    require(findScene(id) >= 0, "merged scene family registered regardless of legacy compatibility flag");
 #if defined(VISIONS_STORMGLASS_LMN_EXPERIMENT)
-#if defined(VISIONS_AMBER003_EXPERIMENT)
-  require(sceneCount() == 42u+kAdditionalPrScenes, "LMN/Amber roster plus explicitly gated PR scenes");
-#else
-  require(sceneCount() == 39u+kAdditionalPrScenes, "LMN roster plus explicitly gated PR scenes");
-#endif
   registryLifecycle();
   display::NativeRows worker;
   require(worker.begin() && worker.ready(), "native two-range executor ready");
   exactKernels(worker);
   std::printf("PASS experimental registry/lifecycle, exact 101376-byte arena, paused horizon, partial-span guards, per-update kernel/schedule parity and %zu full RGB565/state comparisons\n", comparisons);
 #else
-  require(sceneCount() == 32u+kAdditionalPrScenes, "baseline roster plus explicitly gated PR scenes");
   for (const char* id : ids) require(findScene(id) < 0, "experimental ID hidden by default");
-  std::puts("PASS default roster unchanged; seven experimental kernel IDs excluded");
+  std::puts("PASS complete mainline roster; seven experimental kernel IDs excluded");
 #endif
 }

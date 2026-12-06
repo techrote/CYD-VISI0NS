@@ -1,4 +1,5 @@
 #include "visions/app.h"
+#include "scene_roster_expectations.h"
 #include "visions/display/native_rows.h"
 #include <algorithm>
 #include <array>
@@ -10,11 +11,6 @@
 using namespace visions;
 #define CHECK(x) do{if(!(x)){std::fprintf(stderr,"FAIL Amber integration line%d: %s\n",__LINE__,#x);std::abort();}}while(0)
 namespace {
-#if defined(VISIONS_PR_SCENES_028_036)
-constexpr size_t additional_pr_scenes=24;
-#else
-constexpr size_t additional_pr_scenes=0;
-#endif
 const char* ids[]={"amber003-cache","amber003-math","amber003-worker"};
 constexpr size_t arena_bytes=101376;
 std::vector<uint16_t> render(const Scene& scene,const RenderContext& context){
@@ -40,7 +36,7 @@ void metadata(const SceneInfo& registry,const SceneInfo& scene){
 }
 void guard(const std::vector<uint8_t>& memory){for(unsigned i=0;i<32;++i)CHECK(memory[i]==0xa7&&memory[memory.size()-1-i]==0xa7);}
 void integration(){
-  CHECK(sceneCount()==42+additional_pr_scenes);const int baseline_index=findScene("stormglass-v2m");CHECK(baseline_index>=0);
+  CHECK(sceneCount()==test::kExpectedSceneCount);const int baseline_index=findScene("stormglass-v2m");CHECK(baseline_index>=0);
   TrackedCompute executor;unsigned comparisons=0;
   for(unsigned alias=0;alias<3;++alias){const int index=findScene(ids[alias]);CHECK(index>=0);
     std::vector<uint8_t> short_memory(arena_bytes-1);App short_app(short_memory.data(),short_memory.size());CHECK(!short_app.select(size_t(index)));
@@ -73,12 +69,8 @@ int main(){
 #if defined(VISIONS_AMBER003_EXPERIMENT)
   integration();
 #else
-#if defined(VISIONS_STORMGLASS_LMN_EXPERIMENT)
-  CHECK(sceneCount()==39+additional_pr_scenes);
-#else
-  CHECK(sceneCount()==32+additional_pr_scenes);
-#endif
+  CHECK(sceneCount()==test::kExpectedSceneCount);
   for(const char* id:ids)CHECK(findScene(id)<0);
-  std::puts("PASS Amber aliases excluded; normal/LMN baseline roster unchanged");
+  std::puts("PASS Amber aliases excluded; exact mainline/LMN roster retained");
 #endif
 }
