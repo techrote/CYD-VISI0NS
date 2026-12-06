@@ -26,7 +26,7 @@ def main():
             raise RuntimeError("unexpected source identity")
     before = [s for s in old["scenes"] if s["id"].startswith("prism-")]
     after = [s for s in new["scenes"] if s["id"].startswith("prism-")]
-    if len(before) != 15 or len(after) != 19 or [s["id"] for s in before] != [s["id"] for s in after[:15]]:
+    if len(before) != 19 or len(after) != 23 or [s["id"] for s in before] != [s["id"] for s in after[:19]]:
         raise RuntimeError("unexpected catalogue or registry order")
     for a, b in zip(before, after):
         if any(a[k] != b[k] for k in ("id", "seed", "presets")):
@@ -63,7 +63,7 @@ def main():
               "passed": all(r["equal"] for r in results)}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    if len(results) != 90 or not report["passed"]:
+    if len(results) != 114 or not report["passed"]:
         raise RuntimeError("Prism regression failed")
 
 if __name__ == "__main__":

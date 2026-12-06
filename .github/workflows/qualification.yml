@@ -206,15 +206,15 @@ jobs:
       - run: ctest --test-dir "${RUNNER_TEMP}/prism-build" -R '^prism_voxel_' --parallel 4 --output-on-failure
       - run: python -m unittest discover -s tests/tools -v
       - name: New twelve-effect native gallery
-        run: python tools/voxel_renaissance_gallery.py --exe "${RUNNER_TEMP}/prism-build/visions" --out "${RUNNER_TEMP}/prism-evidence/gallery" --families prism-curvature prism-megastructures prism-weaves prism-deepflight --contact-sheet
+        run: python tools/voxel_renaissance_gallery.py --exe "${RUNNER_TEMP}/prism-build/visions" --out "${RUNNER_TEMP}/prism-evidence/gallery" --families prism-vector-assault prism-tunnel-wars prism-battlezone-horizons prism-arcade-flux --contact-sheet
       - name: Build exact previous revision
         run: |
-          git fetch --no-tags --depth=1 origin 8f9e01f0f6db2cd6f212ff3d7eb109ec7c54c5c7
-          git worktree add --detach "${RUNNER_TEMP}/prism-reference" 8f9e01f0f6db2cd6f212ff3d7eb109ec7c54c5c7
+          git fetch --no-tags --depth=1 origin 9bd6f259e4a45163abf961c3046b4a8fc1ab83c2
+          git worktree add --detach "${RUNNER_TEMP}/prism-reference" 9bd6f259e4a45163abf961c3046b4a8fc1ab83c2
           cmake -S "${RUNNER_TEMP}/prism-reference" -B "${RUNNER_TEMP}/prism-reference-build" -G Ninja -DCMAKE_BUILD_TYPE=Release
           cmake --build "${RUNNER_TEMP}/prism-reference-build" --target visions --parallel 4
-      - name: Compare all 45 previous effects at two control settings
-        run: python tools/prism_regression.py --reference "${RUNNER_TEMP}/prism-reference-build/visions" --candidate "${RUNNER_TEMP}/prism-build/visions" --reference-sha 8f9e01f0f6db2cd6f212ff3d7eb109ec7c54c5c7 --candidate-sha "${VISIONS_CANDIDATE_SHA}" --out "${RUNNER_TEMP}/prism-evidence/regression.json"
+      - name: Compare all 57 previous effects at two control settings
+        run: python tools/prism_regression.py --reference "${RUNNER_TEMP}/prism-reference-build/visions" --candidate "${RUNNER_TEMP}/prism-build/visions" --reference-sha 9bd6f259e4a45163abf961c3046b4a8fc1ab83c2 --candidate-sha "${VISIONS_CANDIDATE_SHA}" --out "${RUNNER_TEMP}/prism-evidence/regression.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

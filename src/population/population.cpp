@@ -83,7 +83,11 @@ const SceneInfo kInfo[SceneCount] = {
   {"prism-curvature", "CURVED MANIFOLDS", "Optical geometry", "Waisted meshes, twisted transverse ribbons and interwoven orbital cages", "Travel speed", "Optical twist", {"Catenoid Chamber", "Helicoid Sail", "Triadic Orbit"}, 98400, 0x50524355u},
   {"prism-megastructures", "LIGHT MEGASTRUCTURES", "Optical geometry", "Pointed truss vaults, faceted obelisks and axial turbine cages", "Travel speed", "Optical twist", {"Truss Cathedral", "Crystal Spires", "Dynamo Arcade"}, 98400, 0x50524d47u},
   {"prism-weaves", "HARMONIC WEAVES", "Optical geometry", "Crossed Fourier ribbons, rotating rose curves and dual wave sheets", "Travel speed", "Optical twist", {"Fourier Loom", "Spherical Rosette", "Phase Garden"}, 98400, 0x50525745u},
-  {"prism-deepflight", "DEEPFLIGHT VOYAGES", "Optical geometry", "Decagonal panels, curved saddle vaults and a continuous 128-unit descent", "Travel speed", "Optical twist", {"Quasicrystal Corridor", "Hyperbolic Vault", "Horizon Cascade"}, 98400, 0x50524446u}
+  {"prism-deepflight", "DEEPFLIGHT VOYAGES", "Optical geometry", "Decagonal panels, curved saddle vaults and a continuous 128-unit descent", "Travel speed", "Optical twist", {"Quasicrystal Corridor", "Hyperbolic Vault", "Horizon Cascade"}, 98400, 0x50524446u},
+  {"prism-vector-assault", "VECTOR ASSAULT", "Optical geometry", "Angular space formations, tumbling rocks and radial fortress structures", "Travel speed", "Optical twist", {"Asteroid Drift", "Interceptor Swarm", "Command Citadel"}, 98400, 0x50525641u},
+  {"prism-tunnel-wars", "TUNNEL WARS", "Optical geometry", "Descending web tunnels, trench walls and luminous reactor chambers", "Travel speed", "Optical twist", {"Tempest Well", "Prism Trench", "Lattice Reactor"}, 98400, 0x50525457u},
+  {"prism-battlezone-horizons", "BATTLEZONE HORIZONS", "Optical geometry", "Sparse ridge horizons, angular outposts and desert silhouettes", "Travel speed", "Optical twist", {"Wire Ridge", "Vector Outpost", "Neon Badlands"}, 98400, 0x50524248u},
+  {"prism-arcade-flux", "ARCADE FLUX", "Optical geometry", "Fast vector gates, orbital cages and descending landing-pad approaches", "Travel speed", "Optical twist", {"Star Lance", "Gravitar Orbit", "Lunar Vector"}, 98400, 0x50524146u}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -121,6 +125,7 @@ Scene* createPopulationScene(size_t index) {
     case PrismManifoldsIndex: return makePrismManifolds(); case PrismMonumentsIndex: return makePrismMonuments(); case PrismResonanceIndex: return makePrismResonance(); case PrismGravityIndex: return makePrismGravity();
     case PrismPolyhedraIndex: return makePrismPolyhedra(); case PrismArcadesIndex: return makePrismArcades(); case PrismFieldsIndex: return makePrismFields(); case PrismInfinityIndex: return makePrismInfinity();
     case PrismCurvatureIndex: return makePrismCurvature(); case PrismMegastructuresIndex: return makePrismMegastructures(); case PrismWeavesIndex: return makePrismWeaves(); case PrismDeepflightIndex: return makePrismDeepflight();
+    case PrismVectorAssaultIndex: return makePrismVectorAssault(); case PrismTunnelWarsIndex: return makePrismTunnelWars(); case PrismBattlezoneHorizonsIndex: return makePrismBattlezoneHorizons(); case PrismArcadeFluxIndex: return makePrismArcadeFlux();
     default: return nullptr;
   }
 }
