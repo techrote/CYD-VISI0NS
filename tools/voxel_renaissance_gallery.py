@@ -7,7 +7,7 @@ import json
 import subprocess
 import tempfile
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 FAMILIES = {"voxelworld": (2, 1, 0), "tidelock": (2, 6, 4),
             "renaissance": (2, 6, 7), "expedition": (4, 0, 5),
@@ -22,13 +22,17 @@ FAMILIES = {"voxelworld": (2, 1, 0), "tidelock": (2, 6, 4),
             "prism-gates": (2, 3, 5), "prism-life": (7, 4, 3), "prism-expeditions": (2, 5, 1),
             "prism-topology": (2, 3, 5), "prism-architecture": (1, 7, 3), "prism-harmonics": (2, 5, 7), "prism-voyages": (5, 3, 1),
             "prism-manifolds": (2, 3, 5), "prism-monuments": (1, 6, 4), "prism-resonance": (7, 2, 5), "prism-gravity": (2, 3, 1),
-            "prism-polyhedra": (2, 3, 5), "prism-arcades": (1, 6, 4), "prism-fields": (7, 2, 5), "prism-infinity": (2, 3, 1)}
+            "prism-polyhedra": (2, 3, 5), "prism-arcades": (1, 6, 4), "prism-fields": (7, 2, 5), "prism-infinity": (2, 3, 1),
+            "prism-curvature": (2, 3, 5), "prism-megastructures": (1, 7, 2), "prism-weaves": (3, 5, 7), "prism-deepflight": (1, 5, 2)}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--exe", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--families", nargs="+", choices=tuple(FAMILIES), help="Limit this run to explicitly selected families")
+    parser.add_argument("--contact-sheet", action="store_true", help="Create a labelled sheet of actual native PNGs")
     args = parser.parse_args()
+    families = {name: FAMILIES[name] for name in dict.fromkeys(args.families or FAMILIES)}
     exe, out = args.exe.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     def invoke(*argv):
@@ -45,9 +49,9 @@ def main():
                 "lcd_transfer": "NOT RUN", "scenes": []}
     for scene in catalog["scenes"]:
         ident = scene["id"]
-        if ident not in FAMILIES:
+        if ident not in families:
             continue
-        for preset, palette in enumerate(FAMILIES[ident]):
+        for preset, palette in enumerate(families[ident]):
             stem = f"{ident}-{preset}"
             common = ["--scene", ident, "--preset", preset, "--palette", palette,
                       "--seed", scene["seed"], "--x", 0.5, "--y", 0.5]
@@ -85,7 +89,7 @@ def main():
                     raise RuntimeError(f"matched benchmark frame mismatch: {stem}")
                 clip = None
                 if ident in ("renaissance", "expedition") or ident.startswith(("atlas-", "strata-", "volume-", "kinetic-", "aether-", "hydro-", "nimbus-", "radiance-", "prism-")):
-                    is_descent = (ident, preset) in (("renaissance", 1), ("expedition", 0), ("atlas-voyager", 0), ("atlas-voyager", 2), ("strata-frontier", 2), ("volume-horizons", 2), ("kinetic-machina", 2), ("aether-cosmos", 2), ("hydro-rivers", 0), ("hydro-rivers", 1), ("hydro-rivers", 2), ("nimbus-expeditions", 0), ("nimbus-expeditions", 1), ("nimbus-expeditions", 2), ("radiance-expeditions", 0), ("radiance-expeditions", 1), ("radiance-expeditions", 2), ("prism-expeditions", 2), ("prism-voyages", 2), ("prism-gravity", 2), ("prism-infinity", 2))
+                    is_descent = (ident, preset) in (("renaissance", 1), ("expedition", 0), ("atlas-voyager", 0), ("atlas-voyager", 2), ("strata-frontier", 2), ("volume-horizons", 2), ("kinetic-machina", 2), ("aether-cosmos", 2), ("hydro-rivers", 0), ("hydro-rivers", 1), ("hydro-rivers", 2), ("nimbus-expeditions", 0), ("nimbus-expeditions", 1), ("nimbus-expeditions", 2), ("radiance-expeditions", 0), ("radiance-expeditions", 1), ("radiance-expeditions", 2), ("prism-expeditions", 2), ("prism-voyages", 2), ("prism-gravity", 2), ("prism-infinity", 2), ("prism-deepflight", 2))
                     count, stride = (120, 16) if is_descent else (48, 6)
                     folder = tmp / "frames"
                     seq = invoke("sequence", *common, "--compute", 1, "--frames", count,
@@ -108,8 +112,20 @@ def main():
                     "native_png": f"{stem}.png", "animation": clip, "rgb_sha256": hashes[0],
                     "render_receipts": receipts, "benchmark_receipts": [c["receipt"] for c in cohorts]})
                 print(f"PASS {stem}: native exact serial/parallel, 96 matched frames", flush=True)
-    if len(manifest["scenes"]) != 3 * len(FAMILIES):
+    if len(manifest["scenes"]) != 3 * len(families):
         raise RuntimeError("missing native voxel presets")
+    if args.contact_sheet:
+        scenes = manifest["scenes"]
+        cols, cell_w, cell_h = 3, 336, 276
+        sheet = Image.new("RGB", (cols * cell_w, ((len(scenes) + cols - 1) // cols) * cell_h), "#101521")
+        draw = ImageDraw.Draw(sheet)
+        font = ImageFont.load_default()
+        for index, row in enumerate(scenes):
+            x, y = (index % cols) * cell_w + 8, (index // cols) * cell_h + 8
+            with Image.open(out / row["native_png"]) as frame:
+                sheet.paste(frame.convert("RGB"), (x, y))
+            draw.text((x, y + 247), row["name"], fill="#e8eef7", font=font)
+        sheet.save(out / "native-contact-sheet.png")
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 if __name__ == "__main__":
     main()
