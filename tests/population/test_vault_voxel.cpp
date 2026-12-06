@@ -58,7 +58,10 @@ void cohort(unsigned index,unsigned p,display::NativeRows& worker,std::set<uint6
     VaultAudit now{};require(inspectVault(*a.scene,now),"route audit");const int step=n<=2500?15:n<=3300?9:21;
     require(now.frame==n&&((now.x_q8-prev.x_q8)&32767)==step,"continuous forward motion");
     require(std::abs(now.y_q8-prev.y_q8)<=32&&std::abs(now.eye-prev.eye)<=2,"continuous lateral/vertical motion");
-    for(int z=0;z<32;++z)if(now.occupied&(uint32_t(1)<<z)){const int clearance=now.eye<z*8?z*8-now.eye:now.eye>z*8+8?now.eye-(z*8+8):0;min_clearance=std::min(min_clearance,clearance);require(clearance>8,"voxel clearance");}
+    require(now.column<Cells,"audit column bounds");
+    require((now.occupied&a.words[now.column])==a.words[now.column],"effective occupancy preserves backing solids");
+    if(index<VaultKineticMachinaIndex)require(now.occupied==a.words[now.column],"static occupancy unchanged");
+    for(int z=0;z<32;++z)if(now.occupied&(uint32_t(1)<<z)){const int clearance=now.eye<z*8?z*8-now.eye:now.eye>z*8+8?now.eye-(z*8+8):0;min_clearance=std::min(min_clearance,clearance);require(clearance>8,"effective static and moving voxel clearance");}
     if(now.x_q8<prev.x_q8)++seams;
     if(n<=2500){descent+=now.eye<prev.eye;ascent+=now.eye>prev.eye;}
     if(index>=VaultKineticMachinaIndex&&n%17==0&&now.dynamic_hash){require(now.dynamic_columns,"procedural moving solid probe");dynamic_states.insert(now.dynamic_hash);max_dynamic_columns=std::max(max_dynamic_columns,now.dynamic_columns);}

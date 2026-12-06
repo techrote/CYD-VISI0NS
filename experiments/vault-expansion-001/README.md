@@ -171,3 +171,7 @@ The local gallery/regression wrappers relaxed only extracted-source cleanliness 
 The PR-scoped `vault-focused` job now runs all 45 Vault route cohorts plus catalogue diversity, renders the four advanced families, rebuilds exact previous head `6c728f51ac9f44c0bc4a615ec08dac7bd9fe79a3`, and compares all 33 previous Vault presets across two controls (**6,336 exact previous-effect frame pairs**). The focused job timeout is raised from 20 to 30 minutes solely for the larger catalogue and regression workload; no acceptance criterion is weakened.
 
 Physical CYD FPS, target stack high-water and owner panel acceptance remain NOT RUN for this advanced head. Draft/HOLD; no hardware access, flashing, clock change, merge or Ready promotion.
+
+### Mergedown review — effective moving-solid clearance
+
+The previous 45-cohort clearance receipt measured backing occupancy only. The review correction reserves the existing static camera corridor in dynamic additions, tests candidate movement against the same next-frame occupancy used by projection, and reports combined occupancy to the host route audit. The existing per-frame clearance gate now covers moving solids as well; backing storage and earlier 33 effects remain unchanged by construction. New exact-head qualification, including prior-effect regression, is required before admission. Earlier clearance figures must not be interpreted as combined moving-solid clearance evidence.

@@ -540,7 +540,7 @@ class Vault final:public Scene {
       for(unsigned z=2;z<=MaxDepth&&visible.remaining;++z){
         const unsigned wx=(sx>>9)&Mask,wy=(sy>>9)&Mask,i=wy*Side+wx;sx+=uint32_t(rx);sy+=uint32_t(ry);
         uint32_t bits=occupancy_[i];uint16_t mats=materials_[i];
-        if(world_>=33)dynamicColumn(wx,wy,bits,mats);
+        if(world_>=33)dynamicColumn(wx,wy,bits,mats,frame_);
         while(bits){
           const unsigned lo=volumeFirstBit(bits),hi=volumeRunEnd(bits,lo);bits&=~volumeBand(lo,hi);
           // Group contiguous material bands inside the finite occupied run.
@@ -582,9 +582,14 @@ class Vault final:public Scene {
     }
   }
   void project(ComputeExecutor* worker){std::fill(image_,image_+Pixels,uint8_t(0));buildSky();if(!worker){columns(0,kWidth,false);return;}worker->forRows(kWidth,[](void* p,unsigned a,unsigned b){static_cast<Vault*>(p)->columns(a,b,true);},this);}
-  bool safe(int x,int y,int eye)const{
+  uint32_t occupiedAt(unsigned i,uint32_t atFrame)const{
+    uint32_t bits=occupancy_[i];
+    if(world_>=33){uint16_t mats=materials_[i];dynamicColumn(i%Side,i/Side,bits,mats,atFrame);}
+    return bits;
+  }
+  bool safe(int x,int y,int eye,uint32_t atFrame)const{
     const unsigned lo=unsigned(clamp(eye-9,0,255)/8),hi=unsigned(clamp(eye+9,0,255)/8+1);
-    return !(occupancy_[column(x,y)]&volumeBand(lo,hi));
+    return !(occupiedAt(column(x,y),atFrame)&volumeBand(lo,hi));
   }
  public:
   explicit Vault(unsigned family):family_(family){}
@@ -594,11 +599,11 @@ class Vault final:public Scene {
     occupancy_=a.array<uint32_t>(Cells);materials_=a.array<uint16_t>(Cells);image_=a.array<uint8_t>(Pixels);
     if(!occupancy_||!materials_||!image_)return false;
     world_=family_*3+preset%3;seed_=seed?seed:info().default_seed;frame_=0;horizon_=-1;x_=9*256;y_=center(x_);eye_=desiredEye(x_,0.5f);
-    yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);build();buildColors();project(nullptr);return !a.failed()&&safe(x_,y_,eye_);
+    yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);build();buildColors();project(nullptr);return !a.failed()&&safe(x_,y_,eye_,frame_);
   }
   void update(const FrameContext& f)override{
     const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
-    if(safe(nx,ny,ne)){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);
+    if(safe(nx,ny,ne,frame_+1u)){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);
     horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;++frame_;project(f.compute);
   }
   void setHorizonRow(int16_t row,const Parameters&)override{horizon_=row>=32?clamp(row,32,144):-1;project(nullptr);}
@@ -621,7 +626,7 @@ class Vault final:public Scene {
   void audit(VaultAudit& a)const{
     const auto i=column(x_,y_);
     unsigned changed=0;const uint64_t dynamic=dynamicSignature(changed);
-    a={x_,y_,eye_,i,occupancy_[i],frame_,dynamic,changed};
+    a={x_,y_,eye_,i,occupiedAt(i,frame_),frame_,dynamic,changed};
   }
 #endif
 };
