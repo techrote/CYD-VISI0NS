@@ -187,3 +187,38 @@ jobs:
         with:
           name: CYD-VISI0NS-owner-evaluator-${{ env.VISIONS_CANDIDATE_SHA }}
           path: artifacts/*.zip
+
+  prism-focused:
+    name: Prism focused native qualification and gallery
+    if: github.event_name == 'pull_request' && github.head_ref == 'renaissance/prism-expansion-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.VISIONS_CANDIDATE_SHA }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install cmake==3.31.6 ninja==1.11.1.4 Pillow==11.1.0
+      - run: cmake -S . -B "${RUNNER_TEMP}/prism-build" -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build "${RUNNER_TEMP}/prism-build" --target visions prism_voxel_tests --parallel 4
+      - run: ctest --test-dir "${RUNNER_TEMP}/prism-build" -R '^prism_voxel_' --parallel 4 --output-on-failure
+      - run: python -m unittest discover -s tests/tools -v
+      - name: New twelve-effect native gallery
+        run: python tools/voxel_renaissance_gallery.py --exe "${RUNNER_TEMP}/prism-build/visions" --out "${RUNNER_TEMP}/prism-evidence/gallery" --families prism-space-battle prism-vector-racing prism-vector-mazes prism-planetary --contact-sheet
+      - name: Build exact previous revision
+        run: |
+          git fetch --no-tags --depth=1 origin 3b27f2ed901888ca1f2490ae8c86c0c70dd1481b
+          git worktree add --detach "${RUNNER_TEMP}/prism-reference" 3b27f2ed901888ca1f2490ae8c86c0c70dd1481b
+          cmake -S "${RUNNER_TEMP}/prism-reference" -B "${RUNNER_TEMP}/prism-reference-build" -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build "${RUNNER_TEMP}/prism-reference-build" --target visions --parallel 4
+      - name: Compare all 69 previous effects at two control settings
+        run: python tools/prism_regression.py --reference "${RUNNER_TEMP}/prism-reference-build/visions" --candidate "${RUNNER_TEMP}/prism-build/visions" --reference-sha 3b27f2ed901888ca1f2490ae8c86c0c70dd1481b --candidate-sha "${VISIONS_CANDIDATE_SHA}" --out "${RUNNER_TEMP}/prism-evidence/regression.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: prism-focused-${{ env.VISIONS_CANDIDATE_SHA }}
+          path: |
+            ${{ runner.temp }}/prism-evidence/
+            ${{ runner.temp }}/prism-build/Testing/Temporary/LastTest.log
