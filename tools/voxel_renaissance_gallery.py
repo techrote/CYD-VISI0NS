@@ -12,7 +12,8 @@ from PIL import Image
 FAMILIES = {"voxelworld": (2, 1, 0), "tidelock": (2, 6, 4),
             "renaissance": (2, 6, 7), "expedition": (4, 0, 5),
             "atlas-celestial": (2, 1, 3), "atlas-biomes": (3, 7, 2), "atlas-voyager": (7, 4, 2),
-            "strata-depths": (2, 1, 7), "strata-skyworks": (2, 7, 4), "strata-frontier": (3, 2, 1)}
+            "strata-depths": (2, 1, 7), "strata-skyworks": (2, 7, 4), "strata-frontier": (3, 2, 1),
+            "volume-relics": (2, 3, 5), "volume-life": (7, 2, 3), "volume-horizons": (4, 1, 1)}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -74,8 +75,8 @@ def main():
                 if cohorts[0]["hashes"] != cohorts[1]["hashes"]:
                     raise RuntimeError(f"matched benchmark frame mismatch: {stem}")
                 clip = None
-                if ident in ("renaissance", "expedition") or ident.startswith(("atlas-", "strata-")):
-                    is_descent = (ident, preset) in (("renaissance", 1), ("expedition", 0), ("atlas-voyager", 0), ("atlas-voyager", 2), ("strata-frontier", 2))
+                if ident in ("renaissance", "expedition") or ident.startswith(("atlas-", "strata-", "volume-")):
+                    is_descent = (ident, preset) in (("renaissance", 1), ("expedition", 0), ("atlas-voyager", 0), ("atlas-voyager", 2), ("strata-frontier", 2), ("volume-horizons", 2))
                     count, stride = (120, 16) if is_descent else (48, 6)
                     folder = tmp / "frames"
                     seq = invoke("sequence", *common, "--compute", 1, "--frames", count,
