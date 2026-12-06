@@ -106,3 +106,68 @@ Executed local evidence for the 33-effect candidate:
 - Native gallery: **12 PNG stills + 12 lossless WebP animations**, 792 animation frames total; three descent clips use 120 frames, nine other clips use 48 frames. Native render and 96-frame benchmark cohorts match serial/parallel exactly for every new preset.
 
 The local gallery used a local-only wrapper that relaxed extracted-source cleanliness checks because the Windows source package has no Git metadata. The renderer and benchmark bytes were unchanged; committed gallery tooling remains strict and the hosted focused job will produce clean-source receipts. The cumulative all-renderers `population_tests` binary exceeded the local execution window and remains **NOT CLAIMED PASS** on this head pending hosted Foundation qualification.
+
+
+## Fourth Vault expansion — procedurally moving solid voxel systems
+
+This batch is intentionally more advanced than the prior static environments. Four append-only families extend Vault from 33 to 45 effects:
+
+- **Kinetic Machina:** Piston Foundry, Shutter Reactor, Liftworks.
+- **Transforming Monuments:** Iris Temple, Sliding Bastion, Phase Bridge.
+- **Biomechanical Vaults:** Coral Engine, Mycelial Breather, Rootheart Gate.
+- **Dynamic Descents:** Conveyor Abyss, Counterweight Chasm, Forge Elevator.
+
+The central architectural change is a **procedural moving-solid overlay** evaluated during projection. The persisted 64×64×32 occupancy field and eight 2-bit material bands remain immutable after initialization. For worlds 33–44, the renderer derives additional finite voxel runs from `(world cell, frame, seed)` and merges them with the static column only for the current projection sample. Moving pistons, shutters, lift platforms, iris blocks, translating walls, bridge decks, pulsing crowns, root valves, conveyor blocks, counterweights and lift cages therefore behave as actual occluding voxel solids without storing a second occupancy map.
+
+Persistent arena accounting remains unchanged:
+
+- static occupancy: 4,096 × 4 B = 16,384 B
+- material bands: 4,096 × 2 B = 8,192 B
+- native indexed image: 320 × 240 = 76,800 B
+- **total: 101,376 B**
+
+The procedural overlay allocates no persistent or per-frame heap memory. It does not mutate the backing occupancy/material arrays. A test-only dynamic signature samples the generated column state at fixed intervals to prove that moving solids change independently of camera travel while the stored maps remain byte-identical. Dynamic solids use the existing first-claim nearest-span visibility, material ramping, edge emphasis and fog path. For performance, local-neighbour contact/emissive contribution continues to use the immutable backing field rather than recursively evaluating neighbouring dynamic overlays; this is a stylized shading approximation, not physical light transport.
+
+Dynamic Descents retain continuous periodic route profiles and protected camera corridors. Conveyor Abyss, Counterweight Chasm and Forge Elevator descend 64, 72 and 88 height units over the first 96 map cells and recover over the final 32, while machinery continues to animate independently.
+
+### Executed local qualification
+
+Exact prior source was recovered from the successful Windows evaluator artifact for `6c728f51ac9f44c0bc4a615ec08dac7bd9fe79a3`; its `source.zip` SHA-256 is `0fcadf9a3faa262c7eba793c37fa3ab323d3e4511552d5912cd5ff203904992c`.
+
+The expanded source compiles with GCC 14.2 / CMake 3.31.6 / Ninja Release.
+
+- **46/46 Vault gates PASS:** 45 independent 4,096-step route cohorts plus catalogue-diversity witness.
+- **184,320 traversal steps** across 45 Vault effects.
+- **8,640 exact serial/parallel RGB565 + state comparisons** (192 per effect).
+- The twelve advanced effects each produce **64/64 distinct sampled frames**.
+- Stored occupancy + material bytes remain immutable throughout every advanced route.
+- Procedural dynamic-state witnesses range from **8 to 184 distinct sampled states**; sampled moving columns range from **7 to 84**.
+- New minimum camera clearance is **26 world units**.
+- Dynamic Descent down/recovery witnesses:
+  - Conveyor Abyss: **76 / 64**
+  - Counterweight Chasm: **87 / 72**
+  - Forge Elevator: **105 / 88**
+- Advanced multi-run static-column populations range from **128 to 933**.
+- Short-arena rejection, arena guards, view-only horizon and scalar nearest-span/rim-ownership oracle remain PASS.
+- Python tooling: **71/71 PASS**.
+- Full cumulative population qualification: **PASS — 279 presets + 3 FP32 variants**, including replay, bounds, spans, admission, parameter corners, Q12 bounds, packed-byte oracle, trail-diffusion oracle, sine tolerance, exact signed quotient recurrences and ocean ray projection.
+- Previous **33 Vault effects:** **6,336 / 6,336 exact old/new frame hashes PASS** (33 presets × 2 control settings × 96 measured frames, 30 warmup).
+
+### Advanced native gallery and host evidence
+
+The selected twelve-effect native gallery completed with exact serial/parallel render and benchmark hashes for every preset:
+
+- 12 native 320×240 PNG stills.
+- 12 lossless WebP animations.
+- 792 animation frames total: nine 48-frame clips plus three 120-frame descent clips.
+- 96 matched benchmark frames per compute mode per preset.
+
+Local host simulation p50 for the advanced effects ranges from **652 µs to 1,340 µs** across the sampled serial/compute cohorts; raster p50 ranges from **86 µs to 136 µs**. These are host-only observations and do **not** establish ESP32 FPS.
+
+The local gallery/regression wrappers relaxed only extracted-source cleanliness checks because the Windows source archive contains no `.git` metadata. Renderer, test and benchmark logic was unchanged. Committed tooling remains strict and hosted CI must reproduce clean-source receipts.
+
+### Hosted gate update
+
+The PR-scoped `vault-focused` job now runs all 45 Vault route cohorts plus catalogue diversity, renders the four advanced families, rebuilds exact previous head `6c728f51ac9f44c0bc4a615ec08dac7bd9fe79a3`, and compares all 33 previous Vault presets across two controls (**6,336 exact previous-effect frame pairs**). The focused job timeout is raised from 20 to 30 minutes solely for the larger catalogue and regression workload; no acceptance criterion is weakened.
+
+Physical CYD FPS, target stack high-water and owner panel acceptance remain NOT RUN for this advanced head. Draft/HOLD; no hardware access, flashing, clock change, merge or Ready promotion.

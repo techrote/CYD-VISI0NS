@@ -102,7 +102,11 @@ const SceneInfo kInfo[SceneCount] = {
   {"vault-skylines", "SKYLINE COLOSSI", "Packed voxel volumes", "Tower seas, elevated rail citadels and luminous excavation terraces", "Travel speed", "Eye height", {"Tower Sea", "Skyrail Citadel", "Neon Quarry"}, 101376, 0x564c5453u},
   {"vault-geology", "GEOLOGIC CATHEDRALS", "Packed voxel volumes", "Crystalline basilicas, pale labyrinths and basalt needle forests", "Travel speed", "Eye height", {"Geode Basilica", "Salt Labyrinth", "Basalt Needles"}, 101376, 0x564c5447u},
   {"vault-infrastructure", "INDUSTRIAL HORIZONS", "Packed voxel volumes", "Pipeline networks, descending conveyors and monumental turbine halls", "Travel speed", "Eye height", {"Pipeline Expanse", "Conveyor Gorge", "Turbine Cathedral"}, 101376, 0x564c5449u},
-  {"vault-xeno", "XENO MEGASTRUCTURES", "Packed voxel volumes", "Skeletal palaces, crystalline forests and descending meteor vaults", "Travel speed", "Eye height", {"Bone Palace", "Glass Forest", "Meteor Vault"}, 101376, 0x564c5458u}
+  {"vault-xeno", "XENO MEGASTRUCTURES", "Packed voxel volumes", "Skeletal palaces, crystalline forests and descending meteor vaults", "Travel speed", "Eye height", {"Bone Palace", "Glass Forest", "Meteor Vault"}, 101376, 0x564c5458u},
+  {"vault-kinetic-machina", "KINETIC MACHINA", "Procedural moving voxel solids", "Pistons, shutters and lift platforms generated during projection without persistent arena growth", "Travel speed", "Eye height", {"Piston Foundry", "Shutter Reactor", "Liftworks"}, 101376, 0x564c544bu},
+  {"vault-transforming", "TRANSFORMING MONUMENTS", "Procedural moving voxel solids", "Iris structures, translating bastions and vertically phased bridge decks", "Travel speed", "Eye height", {"Iris Temple", "Sliding Bastion", "Phase Bridge"}, 101376, 0x564c5454u},
+  {"vault-biomechanics", "BIOMECHANICAL VAULTS", "Procedural moving voxel solids", "Pulsing coral engines, breathing mycelial caps and moving root gates", "Travel speed", "Eye height", {"Coral Engine", "Mycelial Breather", "Rootheart Gate"}, 101376, 0x564c544du},
+  {"vault-dynamic-expeditions", "DYNAMIC DESCENTS", "Procedural moving voxel solids", "Descending conveyor, counterweight and forge-elevator environments with moving solid machinery", "Travel speed", "Eye height", {"Conveyor Abyss", "Counterweight Chasm", "Forge Elevator"}, 101376, 0x564c5444u}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -145,6 +149,7 @@ Scene* createPopulationScene(size_t index) {
     case VaultDepthsIndex: return makeVaultDepths(); case VaultRelicsIndex: return makeVaultRelics(); case VaultExpeditionsIndex: return makeVaultExpeditions();
     case VaultBastionsIndex: return makeVaultBastions(); case VaultMachinaIndex: return makeVaultMachina(); case VaultLivingIndex: return makeVaultLiving(); case VaultDeepwaysIndex: return makeVaultDeepways();
     case VaultSkylinesIndex: return makeVaultSkylines(); case VaultGeologyIndex: return makeVaultGeology(); case VaultInfrastructureIndex: return makeVaultInfrastructure(); case VaultXenoIndex: return makeVaultXeno();
+    case VaultKineticMachinaIndex: return makeVaultKineticMachina(); case VaultTransformingIndex: return makeVaultTransforming(); case VaultBiomechanicsIndex: return makeVaultBiomechanics(); case VaultDynamicExpeditionsIndex: return makeVaultDynamicExpeditions();
     default: return nullptr;
   }
 }

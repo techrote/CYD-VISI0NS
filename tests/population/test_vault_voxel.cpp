@@ -49,8 +49,8 @@ void cohort(unsigned index,unsigned p,display::NativeRows& worker,std::set<uint6
   const auto immutable=hashBytes(bytes,ImageOffset);
   Palette palette{};makePalette(2,palette);std::vector<uint16_t> pa(kWidth*kHeight),pb(kWidth*kHeight);
   VaultAudit prev{};require(inspectVault(*a.scene,prev),"route audit");
-  unsigned seams=0,suspended_frames=0,maximum_suspended=0,lit_frames=0,peak_lit=0;int descent=0,ascent=0,min_clearance=255;
-  std::set<uint64_t> frames;
+  unsigned seams=0,suspended_frames=0,maximum_suspended=0,lit_frames=0,peak_lit=0,max_dynamic_columns=0;int descent=0,ascent=0,min_clearance=255;
+  std::set<uint64_t> frames,dynamic_states;
   for(unsigned n=1;n<=4096;++n){
     FrameContext f{};f.frame=n;f.params=n<=2500?Parameters{0.5f,0.5f}:n<=3300?Parameters{0,0}:Parameters{1,1};f.horizon_row=n>=3500?115:-1;
     a.scene->update(f);
@@ -61,6 +61,8 @@ void cohort(unsigned index,unsigned p,display::NativeRows& worker,std::set<uint6
     for(int z=0;z<32;++z)if(now.occupied&(uint32_t(1)<<z)){const int clearance=now.eye<z*8?z*8-now.eye:now.eye>z*8+8?now.eye-(z*8+8):0;min_clearance=std::min(min_clearance,clearance);require(clearance>8,"voxel clearance");}
     if(now.x_q8<prev.x_q8)++seams;
     if(n<=2500){descent+=now.eye<prev.eye;ascent+=now.eye>prev.eye;}
+    if(index>=VaultKineticMachinaIndex&&n%17==0&&now.dynamic_hash){require(now.dynamic_columns,"procedural moving solid probe");dynamic_states.insert(now.dynamic_hash);max_dynamic_columns=std::max(max_dynamic_columns,now.dynamic_columns);}
+    else if(index<VaultKineticMachinaIndex)require(now.dynamic_hash==0&&!now.dynamic_columns,"static Vault dynamic audit");
     if(n%64==0){frames.insert(render(*a.scene,palette,pa));unsigned count=0,lit=0;for(int i=0;i<kWidth*kHeight;++i){const unsigned code=image[i];require(code==0||(code>=1&&code<=124)||(code>=129&&code<=252),"indexed bounds");count+=code>=129;lit+=code&&((unsigned(code&127u)-1u)/31u)==3u;}suspended_frames+=count>0;maximum_suspended=std::max(maximum_suspended,count);lit_frames+=lit>0;peak_lit=std::max(peak_lit,lit);require(hashBytes(bytes,ImageOffset)==immutable,"immutable volume and materials");}
     if(n==240)catalogue.insert(render(*a.scene,palette,pa));
     require(a.arena.used()==Bytes,"frame arena");prev=now;
@@ -68,10 +70,11 @@ void cohort(unsigned index,unsigned p,display::NativeRows& worker,std::set<uint6
   require(seams>=1&&frames.size()>=56,"seam and temporal variety");
   require(suspended_frames>=32&&maximum_suspended>=256,"visible separated volumes");
   require(lit_frames>=8&&peak_lit>=16,"visible emissive structures");
-  if(index==VaultExpeditionsIndex||index==VaultDeepwaysIndex||(index==VaultSkylinesIndex&&p==2)||(index==VaultInfrastructureIndex&&p==1)||(index==VaultXenoIndex&&p==2))require(descent>=40&&ascent>=40,"downhill and recovery");
+  if(index==VaultExpeditionsIndex||index==VaultDeepwaysIndex||(index==VaultSkylinesIndex&&p==2)||(index==VaultInfrastructureIndex&&p==1)||(index==VaultXenoIndex&&p==2)||index==VaultDynamicExpeditionsIndex)require(descent>=40&&ascent>=40,"downhill and recovery");
+  if(index>=VaultKineticMachinaIndex)require(dynamic_states.size()>=4&&max_dynamic_columns>0,"procedural moving solid states");
   const auto before=prev;a.scene->setHorizonRow(32,{0.5f,0.5f});VaultAudit after{};require(inspectVault(*a.scene,after)&&after.frame==before.frame&&after.x_q8==before.x_q8&&after.eye==before.eye,"view-only horizon");
   require(std::all_of(a.words.begin()+Bytes/4,a.words.end(),[](uint32_t v){return v==0xa5a5a5a5u;}),"arena guard");
-  std::printf("%s preset %u: 4096 steps, %u seams, min clearance %d, %u multi-run columns, %zu distinct frames, suspended frames %u max pixels %u, descent/ascent %d/%d, 192 exact parallel frames, emissive frames %u peak %u\n",meta.id,p,seams,min_clearance,multi,frames.size(),suspended_frames,maximum_suspended,descent,ascent,lit_frames,peak_lit);std::fflush(stdout);
+  std::printf("%s preset %u: 4096 steps, %u seams, min clearance %d, %u multi-run columns, %zu distinct frames, suspended frames %u max pixels %u, descent/ascent %d/%d, 192 exact parallel frames, emissive frames %u peak %u, dynamic states %zu sampled columns %u\n",meta.id,p,seams,min_clearance,multi,frames.size(),suspended_frames,maximum_suspended,descent,ascent,lit_frames,peak_lit,dynamic_states.size(),max_dynamic_columns);std::fflush(stdout);
 }
 }
 int main(int argc,char** argv){
@@ -79,13 +82,13 @@ int main(int argc,char** argv){
   std::set<uint64_t> catalogue;
   if(argc==2&&std::string(argv[1])=="catalogue"){
     Palette palette{};makePalette(2,palette);std::vector<uint16_t> pixels(kWidth*kHeight);
-    for(unsigned i=VaultDepthsIndex;i<=VaultXenoIndex;++i)for(unsigned p=0;p<3;++p){
+    for(unsigned i=VaultDepthsIndex;i<=VaultDynamicExpeditionsIndex;++i)for(unsigned p=0;p<3;++p){
       Instance a(i);require(a.scene->init(a.arena,a.scene->info().default_seed,p),"catalogue init");
       for(unsigned n=1;n<=240;++n){FrameContext f{};f.frame=n;f.params={0.5f,0.5f};a.scene->update(f);}
       catalogue.insert(render(*a.scene,palette,pixels));
     }
-    require(catalogue.size()==33,"distinct preset outputs");return 0;
+    require(catalogue.size()==45,"distinct preset outputs");return 0;
   }
   const unsigned n=argc==2?unsigned(std::strtoul(argv[1],nullptr,10)):99;
-  require(n<33,"preset selector");cohort(VaultDepthsIndex+n/3,n%3,worker,catalogue);return 0;
+  require(n<45,"preset selector");cohort(VaultDepthsIndex+n/3,n%3,worker,catalogue);return 0;
 }

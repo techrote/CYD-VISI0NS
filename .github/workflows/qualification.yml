@@ -227,7 +227,7 @@ jobs:
     name: Vault focused native qualification and gallery
     if: github.event_name == 'pull_request' && github.head_ref == 'renaissance/vault-expansion-001'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -243,15 +243,15 @@ jobs:
       - run: python -m unittest discover -s tests/tools -v
       - name: Native Vault gallery
         if: always() && steps.build.outcome == 'success'
-        run: python tools/voxel_renaissance_gallery.py --exe "${RUNNER_TEMP}/vault-build/visions" --out "${RUNNER_TEMP}/vault-evidence/gallery" --families vault-skylines vault-geology vault-infrastructure vault-xeno --contact-sheet
+        run: python tools/voxel_renaissance_gallery.py --exe "${RUNNER_TEMP}/vault-build/visions" --out "${RUNNER_TEMP}/vault-evidence/gallery" --families vault-kinetic-machina vault-transforming vault-biomechanics vault-dynamic-expeditions --contact-sheet
       - name: Build exact previous Vault revision
         run: |
-          git fetch --no-tags --depth=1 origin 3e469e4d0935bc7ec1282d65d48cc6653cd1950c
-          git worktree add --detach "${RUNNER_TEMP}/vault-reference" 3e469e4d0935bc7ec1282d65d48cc6653cd1950c
+          git fetch --no-tags --depth=1 origin 6c728f51ac9f44c0bc4a615ec08dac7bd9fe79a3
+          git worktree add --detach "${RUNNER_TEMP}/vault-reference" 6c728f51ac9f44c0bc4a615ec08dac7bd9fe79a3
           cmake -S "${RUNNER_TEMP}/vault-reference" -B "${RUNNER_TEMP}/vault-reference-build" -G Ninja -DCMAKE_BUILD_TYPE=Release
           cmake --build "${RUNNER_TEMP}/vault-reference-build" --target visions --parallel 4
-      - name: Compare previous twenty-one Vault presets
-        run: python tools/vault_regression.py --reference "${RUNNER_TEMP}/vault-reference-build/visions" --candidate "${RUNNER_TEMP}/vault-build/visions" --reference-sha 3e469e4d0935bc7ec1282d65d48cc6653cd1950c --candidate-sha "${VISIONS_CANDIDATE_SHA}" --out "${RUNNER_TEMP}/vault-evidence/regression.json"
+      - name: Compare previous thirty-three Vault presets
+        run: python tools/vault_regression.py --reference "${RUNNER_TEMP}/vault-reference-build/visions" --candidate "${RUNNER_TEMP}/vault-build/visions" --reference-sha 6c728f51ac9f44c0bc4a615ec08dac7bd9fe79a3 --candidate-sha "${VISIONS_CANDIDATE_SHA}" --out "${RUNNER_TEMP}/vault-evidence/regression.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

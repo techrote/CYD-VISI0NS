@@ -43,7 +43,19 @@ constexpr Theme themes[]={
   {{7,10,30},{99,112,166},{36,81,134},{107,113,159},{165,159,205},{119,231,255},106,80,36},
   {{16,9,19},{139,95,79},{73,63,72},{123,103,94},{180,154,133},{246,219,173},105,82,35},
   {{4,19,35},{98,173,181},{27,107,140},{104,151,157},{170,211,205},{132,249,236},104,79,34},
-  {{26,7,17},{184,83,49},{130,43,24},{137,84,70},{193,121,77},{255,202,71},100,88,34}
+  {{26,7,17},{184,83,49},{130,43,24},{137,84,70},{193,121,77},{255,202,71},100,88,34},
+  {{8,12,25},{104,126,154},{48,71,103},{104,111,124},{173,128,75},{255,183,48},103,84,35},
+  {{4,18,31},{82,145,158},{27,89,113},{90,119,125},{145,177,174},{100,247,233},104,82,34},
+  {{12,8,29},{91,88,141},{43,70,120},{104,99,139},{170,145,191},{220,190,255},106,80,36},
+  {{9,17,35},{113,167,193},{32,96,136},{121,131,157},{184,172,134},{255,221,109},106,82,35},
+  {{18,10,29},{128,99,139},{64,72,116},{120,104,138},{194,151,187},{255,186,224},105,80,36},
+  {{5,20,34},{92,161,181},{26,101,139},{91,141,159},{158,205,202},{115,247,237},105,80,34},
+  {{9,24,22},{105,167,108},{37,91,74},{89,130,80},{135,183,96},{196,252,126},103,82,35},
+  {{17,8,23},{141,88,69},{93,54,42},{125,92,78},{189,133,85},{255,187,61},102,84,34},
+  {{9,11,31},{103,112,168},{43,77,129},{109,108,154},{165,145,204},{232,197,255},105,80,36},
+  {{12,15,29},{112,145,155},{42,94,110},{111,121,127},{169,170,154},{109,242,225},103,84,35},
+  {{22,9,19},{161,83,53},{105,48,31},{137,88,70},{198,125,72},{255,190,48},100,88,34},
+  {{7,16,33},{99,150,195},{31,92,142},{106,130,168},{170,195,218},{129,244,255},102,86,35}
 };
 constexpr std::array<uint16_t,MaxDepth+1> reciprocals(){std::array<uint16_t,MaxDepth+1> a{};for(unsigned z=2;z<=MaxDepth;++z)a[z]=uint16_t(65536u/z);return a;}
 constexpr auto reciprocal=reciprocals();
@@ -100,11 +112,13 @@ class Vault final:public Scene {
     x&=127u;
     const int fall=world_==6?56:world_==7?48:world_==8?64:
       world_==18?72:world_==19?56:world_==20?80:
-      world_==23?60:world_==28?68:world_==32?76:0;
+      world_==23?60:world_==28?68:world_==32?76:
+      world_==42?64:world_==43?72:world_==44?88:0;
     if(fall)return x<=96?104-int(x*unsigned(fall)/96u):104-fall+int((x-96u)*unsigned(fall)/32u);
     return world_==1?32:world_==3?24:world_==12?34:world_==16?36:40;
   }
   int desiredEye(int q8,float y)const{const unsigned x=unsigned(q8)&QMask;return lerp(datum(x>>8),datum((x>>8)+1),int(x&255u))+theme().margin+int(unit(y)*24.0f+0.5f);}
+#include "vault_advanced.inc"
   static unsigned column(int x,int y){return ((unsigned(y)>>9)&Mask)*Side+((unsigned(x)>>9)&Mask);}
   void build(){
     for(unsigned y=0;y<Side;++y)for(unsigned x=0;x<Side;++x){
@@ -115,7 +129,7 @@ class Vault final:public Scene {
       const int lx=int(wx&15u)-8,ly=int(wy&15u)-8,q=std::max(std::abs(lx),std::abs(ly));
       const int rib=std::abs(int(wx&31u)-16);
       const bool wet=world_==1||world_==3||world_==4||world_==7||world_==8||
-        world_==9||world_==16||world_==19||world_==21||world_==27||world_==31;
+        world_==9||world_==16||world_==19||world_==21||world_==27||world_==31||world_==39;
       int h=base+(dist>8?std::max(0,a-115)/9+b/64:0);
       if(world_==0||world_==2||(world_>=6&&world_<=8)||(world_>=18&&world_<=20)||
          world_==23||world_==28||world_==32)
@@ -492,6 +506,7 @@ class Vault final:public Scene {
           if(dist>=14&&dist<=20&&q<=2)v.add(base+48,base+63,3);
           break;
         }
+#include "vault_advanced_cases.inc"
         default: { // Magma Basilica: descending volcanic nave and luminous lava buttresses.
           if(rib<=4&&dist<=29){
             const int vault=base+61+std::max(0,28-dist)*2;
@@ -524,16 +539,17 @@ class Vault final:public Scene {
       uint32_t sx=uint32_t(x_+rx*2),sy=uint32_t(y_+ry*2);Coverage visible;
       for(unsigned z=2;z<=MaxDepth&&visible.remaining;++z){
         const unsigned wx=(sx>>9)&Mask,wy=(sy>>9)&Mask,i=wy*Side+wx;sx+=uint32_t(rx);sy+=uint32_t(ry);
-        uint32_t bits=occupancy_[i];
+        uint32_t bits=occupancy_[i];uint16_t mats=materials_[i];
+        if(world_>=33)dynamicColumn(wx,wy,bits,mats);
         while(bits){
           const unsigned lo=volumeFirstBit(bits),hi=volumeRunEnd(bits,lo);bits&=~volumeBand(lo,hi);
           // Group contiguous material bands inside the finite occupied run.
           // The occupancy shape and front-to-back ordering remain unchanged.
           unsigned start=lo;
           while(start<hi){
-            const unsigned m=(materials_[i]>>((start/4u)*2u))&3u;
+            const unsigned m=(mats>>((start/4u)*2u))&3u;
             unsigned end=std::min(hi,(start/4u+1u)*4u);
-            while(end<hi&&((materials_[i]>>((end/4u)*2u))&3u)==m)end=std::min(hi,end+4u);
+            while(end<hi&&((mats>>((end/4u)*2u))&3u)==m)end=std::min(hi,end+4u);
             const unsigned low=start;start=end;
             const int nTop=(eye_-int(end)*8)*focal,nBottom=(eye_-int(low)*8)*focal;
             if(!voxelVisible(nTop,int(z),visible.lower-hor)||!voxelVisible(-nBottom,int(z),hor-visible.upper))continue;
@@ -602,7 +618,11 @@ class Vault final:public Scene {
   uint64_t stateHash()const override{uint64_t h=hashBytes(occupancy_,Cells*sizeof(uint32_t));h=hashBytes(materials_,Cells*sizeof(uint16_t),h);h=hashBytes(image_,Pixels,h);
     h=hashWord(h,world_);h=hashWord(h,seed_);h=hashWord(h,frame_);h=hashWord(h,unsigned(x_));h=hashWord(h,unsigned(y_));h=hashWord(h,unsigned(eye_));h=hashWord(h,unsigned(yaw_));return hashWord(h,unsigned(horizon_));}
 #if !defined(ARDUINO)
-  void audit(VaultAudit& a)const{const auto i=column(x_,y_);a={x_,y_,eye_,i,occupancy_[i],frame_};}
+  void audit(VaultAudit& a)const{
+    const auto i=column(x_,y_);
+    unsigned changed=0;const uint64_t dynamic=dynamicSignature(changed);
+    a={x_,y_,eye_,i,occupancy_[i],frame_,dynamic,changed};
+  }
 #endif
 };
 static_assert(Cells*6+Pixels==101376,"arena accounting");
@@ -619,6 +639,10 @@ Scene* makeVaultSkylines(){return new(std::nothrow)Vault(7);}
 Scene* makeVaultGeology(){return new(std::nothrow)Vault(8);}
 Scene* makeVaultInfrastructure(){return new(std::nothrow)Vault(9);}
 Scene* makeVaultXeno(){return new(std::nothrow)Vault(10);}
+Scene* makeVaultKineticMachina(){return new(std::nothrow)Vault(11);}
+Scene* makeVaultTransforming(){return new(std::nothrow)Vault(12);}
+Scene* makeVaultBiomechanics(){return new(std::nothrow)Vault(13);}
+Scene* makeVaultDynamicExpeditions(){return new(std::nothrow)Vault(14);}
 #if !defined(ARDUINO)
 bool vaultCoverageOracle(){
   // Compare the actual visibility writer against a scalar nearest-span oracle.
@@ -640,7 +664,7 @@ bool vaultCoverageOracle(){
 }
 bool inspectVault(const Scene& s,VaultAudit& a){
   bool admitted=false;
-  for(unsigned i=VaultDepthsIndex;i<=VaultXenoIndex;++i)admitted=admitted||&s.info()==&kInfo[i];
+  for(unsigned i=VaultDepthsIndex;i<=VaultDynamicExpeditionsIndex;++i)admitted=admitted||&s.info()==&kInfo[i];
   if(!admitted)return false;
   static_cast<const Vault&>(s).audit(a);return true;
 }
