@@ -462,7 +462,8 @@ int main(int argc, char** argv) {
       "prism-vector-assault", "prism-tunnel-wars", "prism-battlezone-horizons", "prism-arcade-flux",
       "prism-space-battle", "prism-vector-racing", "prism-vector-mazes", "prism-planetary",
       "vault-depths", "vault-relics", "vault-expeditions",
-      "vault-bastions", "vault-machina", "vault-living", "vault-deepways"
+      "vault-bastions", "vault-machina", "vault-living", "vault-deepways",
+      "vault-skylines", "vault-geology", "vault-infrastructure", "vault-xeno"
     };
     require(count == population::SceneCount &&
             count == sizeof(expected) / sizeof(expected[0]),

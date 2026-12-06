@@ -23,7 +23,7 @@ def main():
             raise RuntimeError("unexpected source identity")
     old=[s for s in before["scenes"] if s["id"].startswith("vault-")]
     new=[s for s in after["scenes"] if s["id"].startswith("vault-")]
-    if len(old)!=3 or len(new)!=7 or [s["id"] for s in old] != [s["id"] for s in new[:3]]:
+    if len(old)!=7 or len(new)!=11 or [s["id"] for s in old] != [s["id"] for s in new[:7]]:
         raise RuntimeError("unexpected Vault registry")
     rows_out=[]
     with tempfile.TemporaryDirectory(prefix="vault-regression-") as td:
@@ -53,7 +53,7 @@ def main():
             "passed":all(r["equal"] for r in rows_out)}
     a.out.parent.mkdir(parents=True,exist_ok=True)
     a.out.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
-    if len(rows_out)!=18 or not report["passed"]:
+    if len(rows_out)!=42 or not report["passed"]:
         raise RuntimeError("Vault regression failed")
 if __name__=="__main__":
     main()

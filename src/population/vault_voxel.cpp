@@ -31,7 +31,19 @@ constexpr Theme themes[]={
   {{13,10,28},{111,89,127},{52,72,116},{111,96,137},{163,137,171},{238,201,126},108,80,36},
   {{19,11,24},{174,130,91},{77,84,112},{145,109,83},{198,158,103},{255,219,134},100,88,35},
   {{5,16,38},{121,187,223},{27,99,150},{125,164,201},{205,231,242},{133,248,255},98,90,34},
-  {{35,8,17},{211,104,48},{162,38,12},{124,73,62},{192,116,68},{255,202,48},99,86,34}
+  {{35,8,17},{211,104,48},{162,38,12},{124,73,62},{192,116,68},{255,202,48},99,86,34},
+  {{7,20,43},{132,188,218},{28,105,149},{112,139,171},{171,194,204},{238,224,135},105,84,37},
+  {{6,14,38},{104,168,210},{22,91,148},{101,124,168},{157,184,213},{96,237,255},104,82,36},
+  {{22,10,24},{178,111,69},{116,53,31},{142,100,76},{195,139,84},{255,190,67},102,84,34},
+  {{12,9,30},{121,106,153},{44,76,132},{112,99,148},{178,156,205},{226,208,255},108,78,37},
+  {{17,18,34},{198,194,165},{61,103,131},{177,171,147},{216,207,178},{255,244,199},106,80,35},
+  {{13,12,25},{126,122,126},{52,81,104},{106,102,105},{153,142,128},{234,185,111},104,84,35},
+  {{5,19,31},{91,153,168},{31,99,126},{89,123,139},{139,172,180},{91,241,229},105,82,34},
+  {{18,9,20},{158,84,53},{98,50,33},{129,91,72},{183,129,79},{255,186,58},101,86,34},
+  {{7,10,30},{99,112,166},{36,81,134},{107,113,159},{165,159,205},{119,231,255},106,80,36},
+  {{16,9,19},{139,95,79},{73,63,72},{123,103,94},{180,154,133},{246,219,173},105,82,35},
+  {{4,19,35},{98,173,181},{27,107,140},{104,151,157},{170,211,205},{132,249,236},104,79,34},
+  {{26,7,17},{184,83,49},{130,43,24},{137,84,70},{193,121,77},{255,202,71},100,88,34}
 };
 constexpr std::array<uint16_t,MaxDepth+1> reciprocals(){std::array<uint16_t,MaxDepth+1> a{};for(unsigned z=2;z<=MaxDepth;++z)a[z]=uint16_t(65536u/z);return a;}
 constexpr auto reciprocal=reciprocals();
@@ -87,7 +99,8 @@ class Vault final:public Scene {
   int datum(unsigned x)const{
     x&=127u;
     const int fall=world_==6?56:world_==7?48:world_==8?64:
-      world_==18?72:world_==19?56:world_==20?80:0;
+      world_==18?72:world_==19?56:world_==20?80:
+      world_==23?60:world_==28?68:world_==32?76:0;
     if(fall)return x<=96?104-int(x*unsigned(fall)/96u):104-fall+int((x-96u)*unsigned(fall)/32u);
     return world_==1?32:world_==3?24:world_==12?34:world_==16?36:40;
   }
@@ -102,9 +115,10 @@ class Vault final:public Scene {
       const int lx=int(wx&15u)-8,ly=int(wy&15u)-8,q=std::max(std::abs(lx),std::abs(ly));
       const int rib=std::abs(int(wx&31u)-16);
       const bool wet=world_==1||world_==3||world_==4||world_==7||world_==8||
-        world_==9||world_==16||world_==19;
+        world_==9||world_==16||world_==19||world_==21||world_==27||world_==31;
       int h=base+(dist>8?std::max(0,a-115)/9+b/64:0);
-      if(world_==0||world_==2||(world_>=6&&world_<=8)||world_>=18)
+      if(world_==0||world_==2||(world_>=6&&world_<=8)||(world_>=18&&world_<=20)||
+         world_==23||world_==28||world_==32)
         h=base+std::min(7,std::max(0,dist-9)/4)*(world_==7||world_==19?9:10)+b/48;
       // Keep the complete camera-altitude envelope in open space. The base
       // ground remains intact even where finite decks span above the route.
@@ -370,6 +384,114 @@ class Vault final:public Scene {
           if(rib<=2&&dist<=16)v.add(base+96,base+109,2);
           break;
         }
+        case 21: { // Tower Sea: dense exterior towers with high skybridges.
+          const int cellx=int(wx&31u)-16,celly=int(wy&31u)-16;
+          const int bx=std::abs(cellx),by=std::abs(celly),block=std::max(bx,by);
+          if(dist>9&&block<=6){
+            const int top=base+54+int((key>>7)&63u);
+            v.add(h,top,1);v.add(top,top+14,2);
+            if(block<=2&&((key>>4)&3u)==0)v.add(top+14,top+29,3);
+          }
+          if(rib<=2&&dist>=13&&dist<=29)v.add(base+104,base+116,2);
+          if((wx&31u)>=7&&(wx&31u)<=10&&dist>=16&&dist<=24)v.add(base+86,base+99,2);
+          break;
+        }
+        case 22: { // Skyrail Citadel: elevated twin rails, stations and tower pylons.
+          for(int side : {-1,1}){
+            const int dd=std::abs(d-side*21);
+            if(dd<=3){v.add(base+92,base+105,2);if(rib<=2)v.add(h,base+92,1);}
+            if(dd<=7&&rib<=4&&(wx&31u)<=7){const int top=base+62+int((key>>8)&31u);v.add(h,top,1);v.add(top,top+22,2);if(dd<=2)v.add(top+22,top+34,3);}
+          }
+          if(rib<=2&&dist<=27)v.add(base+116,base+128,2);
+          if(dist>=11&&dist<=14&&(wx&15u)>=5&&(wx&15u)<=10)v.add(base+77,base+90,3);
+          break;
+        }
+        case 23: { // Neon Quarry: descending terraced excavation and luminous seams.
+          const int terrace=std::min(6,std::max(0,dist-8)/4);
+          if(dist>8)v.add(h,base+9+terrace*9,1);
+          if(rib<=3&&dist>=12&&dist<=30){const int deck=base+67+std::max(0,24-dist);v.add(deck,deck+13,2);if(dist>=25)v.add(h,deck,1);}
+          if(dist>=15&&dist<=22&&q<=3){v.add(h,base+44,2);if(q<=1)v.add(base+44,base+61,3);}
+          if((wx&15u)<=2&&dist>=10&&dist<=28)v.add(base+30,base+38,3);
+          break;
+        }
+        case 24: { // Geode Basilica: faceted crystalline caverns and central nave.
+          const int radius=6+int((key>>5)&3u),r2=lx*lx+ly*ly;
+          if(dist>8&&r2<radius*radius){
+            const int mid=base+58+int((key>>9)&31u),thick=(radius*radius-r2)/4;
+            v.add(h,mid-8-thick,1);v.add(mid-8-thick,mid+10+thick,2);
+            if(r2<=radius*radius/3)v.add(mid+10,mid+24+thick/2,3);
+          }
+          if(rib<=4&&dist<=26){const int crown=base+80+std::max(0,24-dist)*2;v.add(crown,crown+16,2);if(dist>=22)v.add(h,crown,1);}
+          if(dist>=13&&dist<=18&&q<=2)v.add(base+104,base+118,3);
+          break;
+        }
+        case 25: { // Salt Labyrinth: pale block walls, arches and luminous salt windows.
+          const int lane=(int(wx/8u)+int(wy/8u))&1;
+          if(dist>8&&((wx&15u)<=3||(wy&15u)<=3)){
+            const int top=base+54+lane*18+int((key>>10)&15u);v.add(h,top,1);
+            if((wx&15u)<=1||(wy&15u)<=1)v.add(top,top+16,2);
+            if(((wx+wy)&15u)==0)v.add(top+16,top+26,3);
+          }
+          if(rib<=3&&dist<=23){const int arch=base+49+std::max(0,22-dist)*3;v.add(arch,arch+14,2);if(dist>=20)v.add(h,arch,1);}
+          break;
+        }
+        case 26: { // Basalt Needles: clustered polygonal columns and overhead shelves.
+          const int radius=3+int((key>>5)&3u),r2=lx*lx+ly*ly;
+          if(dist>9&&r2<=radius*radius){const int top=base+46+int((key>>8)&63u);v.add(h,top,1);if(r2<=2)v.add(top,top+21,2);if((key&7u)==0)v.add(top+21,top+31,3);}
+          if(rib<=2&&dist>=13&&dist<=27)v.add(base+94,base+108,2);
+          if(dist>=18&&dist<=23&&(wx&15u)>=4&&(wx&15u)<=11)v.add(base+119,base+130,2);
+          break;
+        }
+        case 27: { // Pipeline Expanse: blocky elevated pipes, supports and service towers.
+          for(int side : {-1,1}){
+            const int dd=std::abs(d-side*19);
+            if(dd<=2)v.add(base+79,base+94,2);
+            if(dd<=5&&rib<=2)v.add(h,base+79,1);
+            if(dd<=8&&(wx&31u)<=5){const int top=base+52+int((key>>8)&31u);v.add(h,top,1);v.add(top,top+17,2);}
+          }
+          if(rib<=2&&dist<=30){v.add(base+108,base+120,2);if(dist>=27)v.add(h,base+108,1);}
+          if(dist>=10&&dist<=14&&(wx&7u)<=2)v.add(base+34,base+45,3);
+          break;
+        }
+        case 28: { // Conveyor Gorge: descending industrial terraces and overhead belts.
+          const int terrace=std::min(6,std::max(0,dist-9)/4);v.add(h,base+8+terrace*8,1);
+          for(int side : {-1,1}){const int dd=std::abs(d-side*21);if(dd<=4){v.add(base+63,base+76,2);if(rib<=2)v.add(h,base+63,1);}}
+          if(rib<=3&&dist<=28){v.add(base+101,base+114,2);if(dist>=24)v.add(h,base+101,1);}
+          if(dist>=14&&dist<=19&&(wx&15u)<=3)v.add(base+46,base+57,3);
+          break;
+        }
+        case 29: { // Turbine Cathedral: massive machinery pylons and luminous axle halls.
+          const int gx=int(wx&31u)-16,gy=d,r2=gx*gx+gy*gy;
+          if(r2<49){v.add(h,base+67,1);v.add(base+67,base+112,2);v.add(base+112,base+126,3);}
+          if(r2>=90&&r2<=220&&((std::abs(gx)+std::abs(gy))&3)<=1)v.add(base+55,base+82,2);
+          if(rib<=3&&dist<=29){v.add(base+119,base+132,2);if(dist>=25)v.add(h,base+119,1);}
+          if(dist>=16&&dist<=20&&q<=2)v.add(base+38,base+52,3);
+          break;
+        }
+        case 30: { // Bone Palace: ribbed towers, arches and pale skeletal bridges.
+          for(int side : {-1,1}){
+            const int dd=std::abs(d-side*22);
+            if(dd<=4&&rib<=5){const int top=base+72+std::max(0,4-dd)*8;v.add(h,top,1);v.add(top,top+18,2);if(dd<=1)v.add(top+18,top+30,3);}
+          }
+          if(rib<=4&&dist<=27){const int arch=base+60+std::max(0,25-dist)*2;v.add(arch,arch+15,2);if(dist>=23)v.add(h,arch,1);}
+          if(dist>=12&&dist<=17&&q<=3)v.add(base+101,base+114,2);
+          break;
+        }
+        case 31: { // Glass Forest: slender crystal trunks and elevated translucent-looking crowns.
+          const int radius=4+int((key>>6)&3u),r2=lx*lx+ly*ly;
+          if(dist>8&&r2<=radius*radius){const int top=base+72+int((key>>9)&31u);if(r2<=3)v.add(h,top,1);v.add(top-7,top+12+(radius*radius-r2)/4,2);if(r2<=radius*radius/2)v.add(top+12,top+25,3);}
+          if(rib<=2&&dist>=14&&dist<=25)v.add(base+96,base+108,2);
+          if(dist>=18&&dist<=22&&(wx&15u)<=2)v.add(base+118,base+128,3);
+          break;
+        }
+        case 32: { // Meteor Vault: descending crater, suspended impact blocks and hot core bridges.
+          const int wall=std::min(7,std::max(0,dist-8)/4);if(dist>8)v.add(h,base+10+wall*9,1);
+          const int radius=5+int((key>>5)&3u),r2=lx*lx+ly*ly;
+          if(dist>12&&r2<radius*radius&&c>110){const int mid=base+88+int((key>>9)&31u),thick=(radius*radius-r2)/4;v.add(mid-9-thick,mid+10+thick,2);if(r2<=3)v.add(mid+10,mid+22,3);}
+          if(rib<=3&&dist<=28){v.add(base+106,base+119,2);if(dist>=25)v.add(h,base+106,1);}
+          if(dist>=14&&dist<=20&&q<=2)v.add(base+48,base+63,3);
+          break;
+        }
         default: { // Magma Basilica: descending volcanic nave and luminous lava buttresses.
           if(rib<=4&&dist<=29){
             const int vault=base+61+std::max(0,28-dist)*2;
@@ -493,6 +615,10 @@ Scene* makeVaultBastions(){return new(std::nothrow)Vault(3);}
 Scene* makeVaultMachina(){return new(std::nothrow)Vault(4);}
 Scene* makeVaultLiving(){return new(std::nothrow)Vault(5);}
 Scene* makeVaultDeepways(){return new(std::nothrow)Vault(6);}
+Scene* makeVaultSkylines(){return new(std::nothrow)Vault(7);}
+Scene* makeVaultGeology(){return new(std::nothrow)Vault(8);}
+Scene* makeVaultInfrastructure(){return new(std::nothrow)Vault(9);}
+Scene* makeVaultXeno(){return new(std::nothrow)Vault(10);}
 #if !defined(ARDUINO)
 bool vaultCoverageOracle(){
   // Compare the actual visibility writer against a scalar nearest-span oracle.
@@ -514,7 +640,7 @@ bool vaultCoverageOracle(){
 }
 bool inspectVault(const Scene& s,VaultAudit& a){
   bool admitted=false;
-  for(unsigned i=VaultDepthsIndex;i<=VaultDeepwaysIndex;++i)admitted=admitted||&s.info()==&kInfo[i];
+  for(unsigned i=VaultDepthsIndex;i<=VaultXenoIndex;++i)admitted=admitted||&s.info()==&kInfo[i];
   if(!admitted)return false;
   static_cast<const Vault&>(s).audit(a);return true;
 }

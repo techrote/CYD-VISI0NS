@@ -67,3 +67,42 @@ The twelve-new-world native gallery also completed with exact serial/parallel re
 The PR-scoped `vault-focused` job is extended to run all 21 Vault tests, render only the twelve new worlds for the selected native gallery, build exact previous head `5dade7a315391ccd3b9e4f3d4fb402daff72c47b`, and compare all nine previous Vault presets across two control settings using `tools/vault_regression.py` (**1,728 exact previous-effect frame pairs**). The inherited full Foundation jobs remain unchanged.
 
 Physical ESP32 FPS, target stack high-water and panel visual acceptance remain NOT RUN for this expanded head. Draft/HOLD. No hardware access, flashing, merge or Ready promotion.
+
+
+## Third Vault expansion — twelve exterior, geological, industrial and xeno worlds
+
+Four append-only families extend Vault from 21 to 33 effects while preserving the exact packed-volume architecture and 101,376-byte arena:
+
+- **Skyline Colossi:** Tower Sea, Skyrail Citadel, Neon Quarry.
+- **Geologic Cathedrals:** Geode Basilica, Salt Labyrinth, Basalt Needles.
+- **Industrial Horizons:** Pipeline Expanse, Conveyor Gorge, Turbine Cathedral.
+- **Xeno Megastructures:** Bone Palace, Glass Forest, Meteor Vault.
+
+The new worlds deliberately move Vault outward from enclosed rooms into city-scale silhouettes and open structural landscapes. Geometry remains finite occupancy: towers, rail decks, excavation terraces, crystalline masses, maze walls, column forests, elevated pipe runs, conveyors, turbine pylons, rib structures, suspended crystalline crowns and meteor blocks are all represented by real occupied voxel runs with genuine gaps and overhangs. No line renderer, polygon overlay, second geometry map, per-frame allocation or additional arena storage is introduced.
+
+Neon Quarry, Conveyor Gorge and Meteor Vault use continuous periodic descent/recovery profiles of 60, 68 and 76 height units respectively. Existing camera corridor carving, eye-height slew and route wrapping are retained. These are visual flythroughs rather than physics, mining, transport, city or gameplay simulations.
+
+Local qualification was executed from the exact Windows evaluator source package for prior head `3e469e4d0935bc7ec1282d65d48cc6653cd1950c` (source.zip SHA-256 recorded separately in delivery notes). The candidate compiles with GCC 14.2 / CMake 3.31.6 / Ninja Release. All 33 route cohorts pass plus catalogue diversity: 135,168 traversal steps and 6,336 exact serial/parallel frame/state comparisons. The twelve new effects each produce 64/64 distinct sampled frames, visible separated volumes and emissive material, zero arena growth, guard preservation and voxel clearance >8. New minimum clearance is 18 units (Conveyor Gorge). Descent/ascent witnesses: Neon Quarry 72/60, Conveyor Gorge 81/68, Meteor Vault 91/76. New multi-run column populations range from 180 to 1,145.
+
+Python tooling qualification passes 71/71. The cumulative all-renderers `population_tests` binary exceeded the local execution window and is therefore **not claimed PASS** for this head; the inherited hosted Foundation job remains authoritative for that gate.
+
+The PR-scoped Vault workflow is updated to render only the twelve new families, rebuild exact previous head `3e469e4d0935bc7ec1282d65d48cc6653cd1950c`, and compare all 21 prior Vault presets at two control settings (42 cohorts / 4,032 exact previous-effect frame pairs). Physical board FPS, target stack high-water and owner panel acceptance remain NOT RUN. Draft/HOLD; no flash, hardware access, merge or promotion.
+
+### Third-expansion executed evidence
+
+Exact previous source was recovered from the successful Windows evaluator artifact for `3e469e4d0935bc7ec1282d65d48cc6653cd1950c`; `source.zip` SHA-256 is `7ef987150221205490cea2944458f47524310f8309c06eb1adab9292a72ff6a5`.
+
+Executed local evidence for the 33-effect candidate:
+
+- **34/34 Vault gates PASS**: 33 route cohorts plus catalogue-diversity witness.
+- **135,168 traversal steps** and **6,336 exact serial/parallel RGB565 + state comparisons** across all 33 Vault presets.
+- Twelve new presets each produce **64/64 distinct sampled frames**.
+- New minimum camera clearance: **18 world units** (Conveyor Gorge).
+- New descent/recovery witnesses: Neon Quarry **72/60**, Conveyor Gorge **81/68**, Meteor Vault **91/76**.
+- New multi-run-column populations range from **180** (Tower Sea) to **1,145** (Glass Forest).
+- All twelve new effects show separated finite-volume geometry and visible emissive material; arena remains exactly **101,376 bytes** with guard preservation and short-arena rejection.
+- Python tooling: **71/71 PASS**.
+- Exact previous-21-effect regression: **4,032/4,032 frame hashes PASS** (21 presets × 2 control settings × 96 measured frames, 30 warmup).
+- Native gallery: **12 PNG stills + 12 lossless WebP animations**, 792 animation frames total; three descent clips use 120 frames, nine other clips use 48 frames. Native render and 96-frame benchmark cohorts match serial/parallel exactly for every new preset.
+
+The local gallery used a local-only wrapper that relaxed extracted-source cleanliness checks because the Windows source package has no Git metadata. The renderer and benchmark bytes were unchanged; committed gallery tooling remains strict and the hosted focused job will produce clean-source receipts. The cumulative all-renderers `population_tests` binary exceeded the local execution window and remains **NOT CLAIMED PASS** on this head pending hosted Foundation qualification.

@@ -98,7 +98,11 @@ const SceneInfo kInfo[SceneCount] = {
   {"vault-bastions", "SKY BASTIONS", "Packed voxel volumes", "High keeps, suspended decks and crystalline bridgework", "Travel speed", "Eye height", {"Sky Bastion", "Copper Citadel", "Crystal Keep"}, 101376, 0x564c5442u},
   {"vault-machina", "COLOSSAL MACHINA", "Packed voxel volumes", "Reactor spines, industrial pylon arrays and radial machine vaults", "Travel speed", "Eye height", {"Reactor Spine", "Foundry Array", "Gearvault"}, 101376, 0x564c544du},
   {"vault-living", "LIVING MEGASTRUCTURES", "Packed voxel volumes", "Mycelial palaces, coral monoliths and giant root cathedrals", "Travel speed", "Eye height", {"Mycelial Palace", "Coral Monoliths", "Root Cathedral"}, 101376, 0x564c544cu},
-  {"vault-deepways", "DEEPWAYS", "Packed voxel volumes", "Descending sepulchres, ice ramparts and volcanic basilicas", "Travel speed", "Eye height", {"Sepulchre Steps", "Icefall Ramparts", "Magma Basilica"}, 101376, 0x564c5457u}
+  {"vault-deepways", "DEEPWAYS", "Packed voxel volumes", "Descending sepulchres, ice ramparts and volcanic basilicas", "Travel speed", "Eye height", {"Sepulchre Steps", "Icefall Ramparts", "Magma Basilica"}, 101376, 0x564c5457u},
+  {"vault-skylines", "SKYLINE COLOSSI", "Packed voxel volumes", "Tower seas, elevated rail citadels and luminous excavation terraces", "Travel speed", "Eye height", {"Tower Sea", "Skyrail Citadel", "Neon Quarry"}, 101376, 0x564c5453u},
+  {"vault-geology", "GEOLOGIC CATHEDRALS", "Packed voxel volumes", "Crystalline basilicas, pale labyrinths and basalt needle forests", "Travel speed", "Eye height", {"Geode Basilica", "Salt Labyrinth", "Basalt Needles"}, 101376, 0x564c5447u},
+  {"vault-infrastructure", "INDUSTRIAL HORIZONS", "Packed voxel volumes", "Pipeline networks, descending conveyors and monumental turbine halls", "Travel speed", "Eye height", {"Pipeline Expanse", "Conveyor Gorge", "Turbine Cathedral"}, 101376, 0x564c5449u},
+  {"vault-xeno", "XENO MEGASTRUCTURES", "Packed voxel volumes", "Skeletal palaces, crystalline forests and descending meteor vaults", "Travel speed", "Eye height", {"Bone Palace", "Glass Forest", "Meteor Vault"}, 101376, 0x564c5458u}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -140,6 +144,7 @@ Scene* createPopulationScene(size_t index) {
     case PrismSpaceBattleIndex: return makePrismSpaceBattle(); case PrismVectorRacingIndex: return makePrismVectorRacing(); case PrismVectorMazesIndex: return makePrismVectorMazes(); case PrismPlanetaryIndex: return makePrismPlanetary();
     case VaultDepthsIndex: return makeVaultDepths(); case VaultRelicsIndex: return makeVaultRelics(); case VaultExpeditionsIndex: return makeVaultExpeditions();
     case VaultBastionsIndex: return makeVaultBastions(); case VaultMachinaIndex: return makeVaultMachina(); case VaultLivingIndex: return makeVaultLiving(); case VaultDeepwaysIndex: return makeVaultDeepways();
+    case VaultSkylinesIndex: return makeVaultSkylines(); case VaultGeologyIndex: return makeVaultGeology(); case VaultInfrastructureIndex: return makeVaultInfrastructure(); case VaultXenoIndex: return makeVaultXeno();
     default: return nullptr;
   }
 }
