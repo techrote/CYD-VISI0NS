@@ -243,7 +243,15 @@ jobs:
       - run: python -m unittest discover -s tests/tools -v
       - name: Native Vault gallery
         if: always() && steps.build.outcome == 'success'
-        run: python tools/voxel_renaissance_gallery.py --exe "${RUNNER_TEMP}/vault-build/visions" --out "${RUNNER_TEMP}/vault-evidence/gallery" --families vault-depths vault-relics vault-expeditions --contact-sheet
+        run: python tools/voxel_renaissance_gallery.py --exe "${RUNNER_TEMP}/vault-build/visions" --out "${RUNNER_TEMP}/vault-evidence/gallery" --families vault-bastions vault-machina vault-living vault-deepways --contact-sheet
+      - name: Build exact previous Vault revision
+        run: |
+          git fetch --no-tags --depth=1 origin 5dade7a315391ccd3b9e4f3d4fb402daff72c47b
+          git worktree add --detach "${RUNNER_TEMP}/vault-reference" 5dade7a315391ccd3b9e4f3d4fb402daff72c47b
+          cmake -S "${RUNNER_TEMP}/vault-reference" -B "${RUNNER_TEMP}/vault-reference-build" -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build "${RUNNER_TEMP}/vault-reference-build" --target visions --parallel 4
+      - name: Compare previous nine Vault presets
+        run: python tools/vault_regression.py --reference "${RUNNER_TEMP}/vault-reference-build/visions" --candidate "${RUNNER_TEMP}/vault-build/visions" --reference-sha 5dade7a315391ccd3b9e4f3d4fb402daff72c47b --candidate-sha "${VISIONS_CANDIDATE_SHA}" --out "${RUNNER_TEMP}/vault-evidence/regression.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

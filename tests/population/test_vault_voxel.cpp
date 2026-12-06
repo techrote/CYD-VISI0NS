@@ -68,7 +68,7 @@ void cohort(unsigned index,unsigned p,display::NativeRows& worker,std::set<uint6
   require(seams>=1&&frames.size()>=56,"seam and temporal variety");
   require(suspended_frames>=32&&maximum_suspended>=256,"visible separated volumes");
   require(lit_frames>=8&&peak_lit>=16,"visible emissive structures");
-  if(index==VaultExpeditionsIndex)require(descent>=40&&ascent>=40,"downhill and recovery");
+  if(index==VaultExpeditionsIndex||index==VaultDeepwaysIndex)require(descent>=40&&ascent>=40,"downhill and recovery");
   const auto before=prev;a.scene->setHorizonRow(32,{0.5f,0.5f});VaultAudit after{};require(inspectVault(*a.scene,after)&&after.frame==before.frame&&after.x_q8==before.x_q8&&after.eye==before.eye,"view-only horizon");
   require(std::all_of(a.words.begin()+Bytes/4,a.words.end(),[](uint32_t v){return v==0xa5a5a5a5u;}),"arena guard");
   std::printf("%s preset %u: 4096 steps, %u seams, min clearance %d, %u multi-run columns, %zu distinct frames, suspended frames %u max pixels %u, descent/ascent %d/%d, 192 exact parallel frames, emissive frames %u peak %u\n",meta.id,p,seams,min_clearance,multi,frames.size(),suspended_frames,maximum_suspended,descent,ascent,lit_frames,peak_lit);std::fflush(stdout);
@@ -79,13 +79,13 @@ int main(int argc,char** argv){
   std::set<uint64_t> catalogue;
   if(argc==2&&std::string(argv[1])=="catalogue"){
     Palette palette{};makePalette(2,palette);std::vector<uint16_t> pixels(kWidth*kHeight);
-    for(unsigned i=VaultDepthsIndex;i<=VaultExpeditionsIndex;++i)for(unsigned p=0;p<3;++p){
+    for(unsigned i=VaultDepthsIndex;i<=VaultDeepwaysIndex;++i)for(unsigned p=0;p<3;++p){
       Instance a(i);require(a.scene->init(a.arena,a.scene->info().default_seed,p),"catalogue init");
       for(unsigned n=1;n<=240;++n){FrameContext f{};f.frame=n;f.params={0.5f,0.5f};a.scene->update(f);}
       catalogue.insert(render(*a.scene,palette,pixels));
     }
-    require(catalogue.size()==9,"distinct preset outputs");return 0;
+    require(catalogue.size()==21,"distinct preset outputs");return 0;
   }
   const unsigned n=argc==2?unsigned(std::strtoul(argv[1],nullptr,10)):99;
-  require(n<9,"preset selector");cohort(VaultDepthsIndex+n/3,n%3,worker,catalogue);return 0;
+  require(n<21,"preset selector");cohort(VaultDepthsIndex+n/3,n%3,worker,catalogue);return 0;
 }

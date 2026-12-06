@@ -94,7 +94,11 @@ const SceneInfo kInfo[SceneCount] = {
   {"prism-planetary", "PLANETARY APPROACHES", "Optical geometry", "Planetary limbs, docking bays and descending canyon slalom", "Travel speed", "Optical twist", {"Planetfall", "Starbase Dock", "Canyon Slalom"}, 98400, 0x50525041u},
   {"vault-depths", "SUBTERRANEAN VAULTS", "Packed voxel volumes", "Solid basalt chambers, furnace stacks and porous organic crowns", "Travel speed", "Eye height", {"Basalt Catacombs", "Ember Foundry", "Viridian Rootvault"}, 101376, 0x564c5444u},
   {"vault-relics", "ANCIENT MEGASTRUCTURES", "Packed voxel volumes", "Flooded temple terraces, elevated channels and ornamented solid gates", "Travel speed", "Eye height", {"Sunken Ziggurats", "Sapphire Aqueduct", "Obsidian Arcade"}, 101376, 0x564c5452u},
-  {"vault-expeditions", "DEEP VOXEL EXPEDITIONS", "Packed voxel volumes", "Continuous mineral, glacial and volcanic canyon descents through finite overpasses", "Travel speed", "Eye height", {"Faultline Descent", "Glacier Maw", "Furnace Deep"}, 101376, 0x564c5445u}
+  {"vault-expeditions", "DEEP VOXEL EXPEDITIONS", "Packed voxel volumes", "Continuous mineral, glacial and volcanic canyon descents through finite overpasses", "Travel speed", "Eye height", {"Faultline Descent", "Glacier Maw", "Furnace Deep"}, 101376, 0x564c5445u},
+  {"vault-bastions", "SKY BASTIONS", "Packed voxel volumes", "High keeps, suspended decks and crystalline bridgework", "Travel speed", "Eye height", {"Sky Bastion", "Copper Citadel", "Crystal Keep"}, 101376, 0x564c5442u},
+  {"vault-machina", "COLOSSAL MACHINA", "Packed voxel volumes", "Reactor spines, industrial pylon arrays and radial machine vaults", "Travel speed", "Eye height", {"Reactor Spine", "Foundry Array", "Gearvault"}, 101376, 0x564c544du},
+  {"vault-living", "LIVING MEGASTRUCTURES", "Packed voxel volumes", "Mycelial palaces, coral monoliths and giant root cathedrals", "Travel speed", "Eye height", {"Mycelial Palace", "Coral Monoliths", "Root Cathedral"}, 101376, 0x564c544cu},
+  {"vault-deepways", "DEEPWAYS", "Packed voxel volumes", "Descending sepulchres, ice ramparts and volcanic basilicas", "Travel speed", "Eye height", {"Sepulchre Steps", "Icefall Ramparts", "Magma Basilica"}, 101376, 0x564c5457u}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -135,6 +139,7 @@ Scene* createPopulationScene(size_t index) {
     case PrismVectorAssaultIndex: return makePrismVectorAssault(); case PrismTunnelWarsIndex: return makePrismTunnelWars(); case PrismBattlezoneHorizonsIndex: return makePrismBattlezoneHorizons(); case PrismArcadeFluxIndex: return makePrismArcadeFlux();
     case PrismSpaceBattleIndex: return makePrismSpaceBattle(); case PrismVectorRacingIndex: return makePrismVectorRacing(); case PrismVectorMazesIndex: return makePrismVectorMazes(); case PrismPlanetaryIndex: return makePrismPlanetary();
     case VaultDepthsIndex: return makeVaultDepths(); case VaultRelicsIndex: return makeVaultRelics(); case VaultExpeditionsIndex: return makeVaultExpeditions();
+    case VaultBastionsIndex: return makeVaultBastions(); case VaultMachinaIndex: return makeVaultMachina(); case VaultLivingIndex: return makeVaultLiving(); case VaultDeepwaysIndex: return makeVaultDeepways();
     default: return nullptr;
   }
 }

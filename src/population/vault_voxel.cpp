@@ -19,7 +19,19 @@ constexpr Theme themes[]={
   {{12,8,26},{106,79,112},{40,72,122},{100,88,110},{164,140,143},{250,190,93},108,80,35},
   {{11,14,31},{108,131,152},{38,105,133},{120,102,103},{167,131,104},{255,213,112},102,88,35},
   {{5,16,37},{118,184,220},{24,100,147},{116,156,189},{186,225,235},{116,247,255},100,90,34},
-  {{28,6,16},{145,65,48},{169,35,12},{107,65,67},{176,112,78},{255,193,47},102,84,35}
+  {{28,6,16},{145,65,48},{169,35,12},{107,65,67},{176,112,78},{255,193,47},102,84,35},
+  {{8,24,48},{145,196,216},{31,109,150},{126,143,167},{183,172,132},{247,222,118},106,84,38},
+  {{28,13,21},{204,127,71},{78,94,124},{161,102,67},{212,158,83},{255,207,72},106,79,36},
+  {{9,18,50},{117,159,213},{30,91,149},{126,126,177},{177,205,232},{135,246,255},107,82,37},
+  {{7,19,29},{92,144,125},{30,87,106},{88,123,134},{138,172,157},{112,237,204},106,80,35},
+  {{24,10,14},{155,71,41},{137,40,17},{121,79,70},{186,125,77},{255,190,52},103,82,34},
+  {{8,8,27},{94,104,157},{40,75,132},{107,107,154},{160,143,191},{213,190,255},110,77,37},
+  {{6,17,20},{96,152,101},{30,88,73},{84,119,75},{123,173,89},{189,251,126},104,80,36},
+  {{5,21,38},{89,171,181},{25,107,142},{99,149,153},{167,215,205},{112,248,238},106,78,34},
+  {{13,10,28},{111,89,127},{52,72,116},{111,96,137},{163,137,171},{238,201,126},108,80,36},
+  {{19,11,24},{174,130,91},{77,84,112},{145,109,83},{198,158,103},{255,219,134},100,88,35},
+  {{5,16,38},{121,187,223},{27,99,150},{125,164,201},{205,231,242},{133,248,255},98,90,34},
+  {{35,8,17},{211,104,48},{162,38,12},{124,73,62},{192,116,68},{255,202,48},99,86,34}
 };
 constexpr std::array<uint16_t,MaxDepth+1> reciprocals(){std::array<uint16_t,MaxDepth+1> a{};for(unsigned z=2;z<=MaxDepth;++z)a[z]=uint16_t(65536u/z);return a;}
 constexpr auto reciprocal=reciprocals();
@@ -74,9 +86,10 @@ class Vault final:public Scene {
   int center(int q8)const{const uint32_t p=uint32_t(q8)*2u+((seed_&255u)<<8);return 64*256+sine(p)*3*256/32768+sine(p*2u+12000u)*2*256/32768;}
   int datum(unsigned x)const{
     x&=127u;
-    const int fall=world_==6?56:world_==7?48:world_==8?64:0;
+    const int fall=world_==6?56:world_==7?48:world_==8?64:
+      world_==18?72:world_==19?56:world_==20?80:0;
     if(fall)return x<=96?104-int(x*unsigned(fall)/96u):104-fall+int((x-96u)*unsigned(fall)/32u);
-    return world_==1?32:world_==3?24:40;
+    return world_==1?32:world_==3?24:world_==12?34:world_==16?36:40;
   }
   int desiredEye(int q8,float y)const{const unsigned x=unsigned(q8)&QMask;return lerp(datum(x>>8),datum((x>>8)+1),int(x&255u))+theme().margin+int(unit(y)*24.0f+0.5f);}
   static unsigned column(int x,int y){return ((unsigned(y)>>9)&Mask)*Side+((unsigned(x)>>9)&Mask);}
@@ -88,9 +101,11 @@ class Vault final:public Scene {
       const uint32_t key=mix(seed_^(wx/16)*0x9e3779b9u^(wy/16)*0x85ebca6bu);
       const int lx=int(wx&15u)-8,ly=int(wy&15u)-8,q=std::max(std::abs(lx),std::abs(ly));
       const int rib=std::abs(int(wx&31u)-16);
-      const bool wet=world_==1||world_==3||world_==4||world_==7||world_==8;
+      const bool wet=world_==1||world_==3||world_==4||world_==7||world_==8||
+        world_==9||world_==16||world_==19;
       int h=base+(dist>8?std::max(0,a-115)/9+b/64:0);
-      if(world_==0||world_==2||world_>=6)h=base+std::min(7,std::max(0,dist-9)/4)*(world_==7?9:10)+b/48;
+      if(world_==0||world_==2||(world_>=6&&world_<=8)||world_>=18)
+        h=base+std::min(7,std::max(0,dist-9)/4)*(world_==7||world_==19?9:10)+b/48;
       // Keep the complete camera-altitude envelope in open space. The base
       // ground remains intact even where finite decks span above the route.
       if(dist<=7)h=base;
@@ -201,7 +216,7 @@ class Vault final:public Scene {
           if(dist>=12&&dist<=19&&rib>=9)v.add(base+94,base+106,2);
           break;
         }
-        default: { // Furnace Deep: descent under solid lava-rock lintels and gantries.
+        case 8: { // Furnace Deep: descent under solid lava-rock lintels and gantries.
           if(rib<=4&&dist<=29){
             const int vault=base+58+std::max(0,29-dist)*2;
             v.add(vault,vault+20,2);
@@ -210,6 +225,159 @@ class Vault final:public Scene {
           }
           if(dist>=16&&dist<23&&q<=3){v.add(h,base+64,1);v.add(base+64,base+80,3);}
           if(dist>=12&&dist<=16&&(wx&15u)>=3&&(wx&15u)<=9)v.add(base+91,base+105,2);
+          break;
+        }
+        case 9: { // Sky Bastion: massive towers, suspended decks and open gate spans.
+          const int bx=std::abs(int(wx&31u)-16),by=std::abs(dist-26);
+          if(bx<=7&&by<=8){
+            const int tier=std::max(bx,by);
+            v.add(h,base+52+(7-tier)*7,1);
+            if(tier<=4)v.add(base+64,base+103+(4-tier)*8,2);
+            if(tier<=1)v.add(base+103,base+126,3);
+          }
+          if(rib<=3&&dist<=27){v.add(base+96,base+110,2);
+            if(dist>=22)v.add(h,base+96,1);}
+          if(dist>=14&&dist<=18&&(wx&15u)>=5&&(wx&15u)<=10)v.add(base+116,base+126,3);
+          break;
+        }
+        case 10: { // Copper Citadel: terraced keep, corner towers and hot crown.
+          const int tx=std::abs(int(wx&31u)-16),ty=std::abs(dist-27);
+          const int tier=std::max(tx,ty);
+          if(tier<=13){
+            const int step=(13-tier)/3;
+            v.add(h,base+20+step*14,1);
+            if(tier<=7)v.add(base+48,base+91+step*6,2);
+            if(tier<=3)v.add(base+91,base+118,1);
+            if(tier<=1)v.add(base+118,base+137,3);
+          }
+          if((tx<=2||ty<=2)&&tier<=13)v.add(base+46,base+68,2);
+          if(dist>=14&&dist<=18&&q<=2)v.add(h,base+38,3);
+          break;
+        }
+        case 11: { // Crystal Keep: luminous crystalline buttresses and high bridgework.
+          if(dist>10&&q<=4){
+            const int peak=base+34+(5-q)*16+int((key>>8)&15u);
+            v.add(h,peak,2);
+            if(q<=2)v.add(peak,peak+18,3);
+          }
+          if(rib<=4&&dist<=29){
+            const int deck=base+92+std::max(0,23-dist);
+            v.add(deck,deck+14,2);
+            if(dist>=24)v.add(h,deck,1);
+            if(rib<=1&&dist<=13)v.add(deck+14,deck+27,3);
+          }
+          if(dist>=18&&dist<=22&&(wx&15u)<=3)v.add(base+111,base+122,3);
+          break;
+        }
+        case 12: { // Reactor Spine: paired towers around an open luminous core.
+          for(int side : {-1,1}){
+            const int cx=side*23,dx=std::abs(d-cx);
+            if(dx<=6&&rib<=7){
+              const int t=std::max(dx,rib);
+              v.add(h,base+58+(7-t)*5,1);
+              if(t<=3)v.add(base+58,base+122+int((key>>6)&15u),2);
+              if(t<=1)v.add(base+122,base+142,3);
+            }
+          }
+          if(dist<=10&&rib<=2){v.add(base+82,base+101,3);}
+          if(dist>=16&&dist<=20&&rib<=3)v.add(base+104,base+117,2);
+          break;
+        }
+        case 13: { // Foundry Array: pylons, crossbeams, elevated work platforms.
+          const int cellx=int(wx&15u)-8,celly=int(wy&15u)-8;
+          const int pillar=std::max(std::abs(cellx),std::abs(celly));
+          if(dist>9&&pillar<=2){
+            const int top=base+72+int((key>>8)&31u);
+            v.add(h,top,1);v.add(top,top+20,2);if((key&3u)==0)v.add(top+20,top+34,3);
+          }
+          if((wx&15u)>=5&&(wx&15u)<=10&&dist>=13&&dist<=31)v.add(base+89,base+103,2);
+          if(rib<=2&&dist<=31){v.add(base+118,base+132,2);if(dist>=27)v.add(h,base+118,1);}
+          if(dist>=10&&dist<=14&&(wx&7u)<=2)v.add(h,base+26,3);
+          break;
+        }
+        case 14: { // Gearvault: radial block rings, hubs and axle bridges.
+          const int gx=int(wx&31u)-16,gy=d;
+          const int r2=gx*gx+gy*gy;
+          if(r2>=85&&r2<=200){
+            v.add(h,base+55+int((key>>9)&15u),2);
+            if(((std::abs(gx)+std::abs(gy))&3)==0)v.add(base+55,base+73,3);
+          }
+          if(r2<36){v.add(h,base+73,1);v.add(base+73,base+105,2);v.add(base+105,base+117,3);}
+          if(rib<=2&&dist<=30){v.add(base+112,base+125,2);if(dist>=26)v.add(h,base+112,1);}
+          break;
+        }
+        case 15: { // Mycelial Palace: branching stems and layered luminous caps.
+          const int radius=5+int((key>>4)&3u),r2=lx*lx+ly*ly;
+          if(dist>8&&r2<=radius*radius){
+            const int stem=base+66+int((key>>10)&15u),cap=(radius*radius-r2)/3;
+            if(r2<=5)v.add(h,stem,1);
+            v.add(stem-7-cap,stem+8+cap/2,2);
+            if(r2<=radius*radius/2)v.add(stem+8,stem+20+cap/2,3);
+          }
+          if(rib<=3&&dist<=24){
+            const int arch=base+50+std::max(0,23-dist)*2;
+            v.add(arch,arch+14,2);if(dist>=20)v.add(h,arch,1);
+          }
+          break;
+        }
+        case 16: { // Coral Monoliths: porous stacked reef towers and shelves.
+          const int radius=6+int((key>>5)&3u),r2=lx*lx+ly*ly;
+          if(dist>8&&r2<radius*radius){
+            const int top=base+54+int((key>>10)&31u),thick=(radius*radius-r2)/5;
+            v.add(h,top,1);
+            if(r2>8)v.carve(base+20,base+35);
+            v.add(top-7-thick,top+9,2);
+            if(c>170)v.add(top+9,top+19,3);
+          }
+          if(dist>=13&&dist<=19&&rib<=2)v.add(base+94,base+107,2);
+          break;
+        }
+        case 17: { // Root Cathedral: buttress roots, overhead arches and glowing nodes.
+          for(int side : {-1,1}){
+            const int dd=std::abs(d-side*22);
+            if(dd<=5&&rib<=5){
+              const int top=base+78+std::max(0,5-dd)*6;
+              v.add(h,top,1);v.add(top,top+18,2);
+              if(dd<=1)v.add(top+18,top+31,3);
+            }
+          }
+          if(rib<=4&&dist<=25){
+            const int crown=base+68+std::max(0,24-dist)*2;
+            v.add(crown,crown+17,2);if(dist>=21)v.add(h,crown,1);
+          }
+          if(dist>9&&q<=2&&c>150)v.add(h,h+24,3);
+          break;
+        }
+        case 18: { // Sepulchre Steps: descending tomb terraces and lintel galleries.
+          const int tier=std::min(7,std::max(0,dist-8+(a-128)/40)/4);
+          v.add(h,base+10+tier*9,1);
+          if(dist>=12&&dist<=27&&rib<=3){
+            const int lintel=base+73+std::max(0,24-dist);
+            v.add(lintel,lintel+15,2);if(dist>=23)v.add(h,lintel,1);
+          }
+          if(dist>=16&&dist<=21&&q<=3){v.add(h,base+49,2);if(q<=1)v.add(base+49,base+63,3);}
+          break;
+        }
+        case 19: { // Icefall Ramparts: descending ice fortress and crystalline bridges.
+          if(dist>=10&&dist<=25&&rib<=4){
+            const int deck=base+61+std::max(0,24-dist)*2;
+            v.add(deck,deck+16,2);if(dist>=22)v.add(h,deck,1);
+          }
+          if(dist>9&&q<=4&&c>115){
+            const int peak=base+28+(5-q)*12+int(key&7u);
+            v.add(h,peak,2);if(q<=1)v.add(peak,peak+15,3);
+          }
+          if(rib<=2&&dist<=16)v.add(base+96,base+109,2);
+          break;
+        }
+        default: { // Magma Basilica: descending volcanic nave and luminous lava buttresses.
+          if(rib<=4&&dist<=29){
+            const int vault=base+61+std::max(0,28-dist)*2;
+            v.add(vault,vault+21,2);if(dist>=24)v.add(h,vault,1);
+            if(rib<=1&&dist<=13)v.add(vault+21,vault+31,3);
+          }
+          if(dist>=14&&dist<=21&&q<=3){v.add(h,base+58,1);v.add(base+58,base+75,3);}
+          if(dist>=10&&dist<=14&&(wx&15u)>=4&&(wx&15u)<=9)v.add(base+95,base+109,2);
           break;
         }
       }
@@ -321,6 +489,10 @@ static_assert(sizeof(Vault)<1152,"bounded object");
 Scene* makeVaultDepths(){return new(std::nothrow)Vault(0);}
 Scene* makeVaultRelics(){return new(std::nothrow)Vault(1);}
 Scene* makeVaultExpeditions(){return new(std::nothrow)Vault(2);}
+Scene* makeVaultBastions(){return new(std::nothrow)Vault(3);}
+Scene* makeVaultMachina(){return new(std::nothrow)Vault(4);}
+Scene* makeVaultLiving(){return new(std::nothrow)Vault(5);}
+Scene* makeVaultDeepways(){return new(std::nothrow)Vault(6);}
 #if !defined(ARDUINO)
 bool vaultCoverageOracle(){
   // Compare the actual visibility writer against a scalar nearest-span oracle.
@@ -340,6 +512,11 @@ bool vaultCoverageOracle(){
   }
   return true;
 }
-bool inspectVault(const Scene& s,VaultAudit& a){if(&s.info()!=&kInfo[VaultDepthsIndex]&& &s.info()!=&kInfo[VaultRelicsIndex]&& &s.info()!=&kInfo[VaultExpeditionsIndex])return false;static_cast<const Vault&>(s).audit(a);return true;}
+bool inspectVault(const Scene& s,VaultAudit& a){
+  bool admitted=false;
+  for(unsigned i=VaultDepthsIndex;i<=VaultDeepwaysIndex;++i)admitted=admitted||&s.info()==&kInfo[i];
+  if(!admitted)return false;
+  static_cast<const Vault&>(s).audit(a);return true;
+}
 #endif
 }}
