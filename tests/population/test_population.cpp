@@ -459,7 +459,8 @@ int main(int argc, char** argv) {
       "prism-manifolds", "prism-monuments", "prism-resonance", "prism-gravity",
       "prism-polyhedra", "prism-arcades", "prism-fields", "prism-infinity",
       "prism-curvature", "prism-megastructures", "prism-weaves", "prism-deepflight",
-      "prism-vector-assault", "prism-tunnel-wars", "prism-battlezone-horizons", "prism-arcade-flux"
+      "prism-vector-assault", "prism-tunnel-wars", "prism-battlezone-horizons", "prism-arcade-flux",
+      "prism-space-battle", "prism-vector-racing", "prism-vector-mazes", "prism-planetary"
     };
     require(count == population::SceneCount &&
             count == sizeof(expected) / sizeof(expected[0]),

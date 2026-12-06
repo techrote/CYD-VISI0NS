@@ -87,7 +87,11 @@ const SceneInfo kInfo[SceneCount] = {
   {"prism-vector-assault", "VECTOR ASSAULT", "Optical geometry", "Angular space formations, tumbling rocks and radial fortress structures", "Travel speed", "Optical twist", {"Asteroid Drift", "Interceptor Swarm", "Command Citadel"}, 98400, 0x50525641u},
   {"prism-tunnel-wars", "TUNNEL WARS", "Optical geometry", "Descending web tunnels, trench walls and luminous reactor chambers", "Travel speed", "Optical twist", {"Tempest Well", "Prism Trench", "Lattice Reactor"}, 98400, 0x50525457u},
   {"prism-battlezone-horizons", "BATTLEZONE HORIZONS", "Optical geometry", "Sparse ridge horizons, angular outposts and desert silhouettes", "Travel speed", "Optical twist", {"Wire Ridge", "Vector Outpost", "Neon Badlands"}, 98400, 0x50524248u},
-  {"prism-arcade-flux", "ARCADE FLUX", "Optical geometry", "Fast vector gates, orbital cages and descending landing-pad approaches", "Travel speed", "Optical twist", {"Star Lance", "Gravitar Orbit", "Lunar Vector"}, 98400, 0x50524146u}
+  {"prism-arcade-flux", "ARCADE FLUX", "Optical geometry", "Fast vector gates, orbital cages and descending landing-pad approaches", "Travel speed", "Optical twist", {"Star Lance", "Gravitar Orbit", "Lunar Vector"}, 98400, 0x50524146u},
+  {"prism-space-battle", "SPACE BATTLE", "Optical geometry", "Original delta-wing craft, comets and asymmetric capital ships", "Travel speed", "Optical twist", {"Vector Dogfight", "Comet Pursuit", "Dreadnought Run"}, 98400, 0x50525342u},
+  {"prism-vector-racing", "VECTOR RACING", "Optical geometry", "Curved roads, banked tracks and rolling hovercraft routes", "Travel speed", "Optical twist", {"Vector Grand Prix", "Neon Speedway", "Hover Rally"}, 98400, 0x50525652u},
+  {"prism-vector-mazes", "VECTOR MAZES", "Optical geometry", "Branching maze alleys, fortified gateways and luminous brick walls", "Travel speed", "Optical twist", {"Vector Labyrinth", "Polygon Siege", "Brickfield"}, 98400, 0x5052564du},
+  {"prism-planetary", "PLANETARY APPROACHES", "Optical geometry", "Planetary limbs, docking bays and descending canyon slalom", "Travel speed", "Optical twist", {"Planetfall", "Starbase Dock", "Canyon Slalom"}, 98400, 0x50525041u}
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -126,6 +130,7 @@ Scene* createPopulationScene(size_t index) {
     case PrismPolyhedraIndex: return makePrismPolyhedra(); case PrismArcadesIndex: return makePrismArcades(); case PrismFieldsIndex: return makePrismFields(); case PrismInfinityIndex: return makePrismInfinity();
     case PrismCurvatureIndex: return makePrismCurvature(); case PrismMegastructuresIndex: return makePrismMegastructures(); case PrismWeavesIndex: return makePrismWeaves(); case PrismDeepflightIndex: return makePrismDeepflight();
     case PrismVectorAssaultIndex: return makePrismVectorAssault(); case PrismTunnelWarsIndex: return makePrismTunnelWars(); case PrismBattlezoneHorizonsIndex: return makePrismBattlezoneHorizons(); case PrismArcadeFluxIndex: return makePrismArcadeFlux();
+    case PrismSpaceBattleIndex: return makePrismSpaceBattle(); case PrismVectorRacingIndex: return makePrismVectorRacing(); case PrismVectorMazesIndex: return makePrismVectorMazes(); case PrismPlanetaryIndex: return makePrismPlanetary();
     default: return nullptr;
   }
 }

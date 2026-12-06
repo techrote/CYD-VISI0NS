@@ -80,7 +80,19 @@ constexpr Theme themes[]={
  {{3,1,0},{8,4,1},{251,162,66},{255,86,77}},
  {{0,2,4},{1,6,10},{73,225,255},{232,247,255}},
  {{2,1,4},{5,3,10},{255,215,85},{173,111,255}},
- {{0,1,3},{3,5,9},{231,239,247},{255,196,79}}
+ {{0,1,3},{3,5,9},{231,239,247},{255,196,79}},
+ {{0,1,4},{2,6,10},{90,230,255},{255,100,111}},
+ {{1,1,4},{5,3,8},{255,205,80},{126,199,255}},
+ {{1,2,3},{4,5,9},{102,255,185},{196,155,255}},
+ {{0,2,0},{2,6,1},{102,255,122},{255,236,155}},
+ {{2,0,4},{6,2,9},{247,85,209},{92,229,250}},
+ {{0,2,3},{1,6,7},{82,226,252},{255,218,105}},
+ {{0,2,1},{2,7,3},{105,255,138},{211,252,202}},
+ {{2,1,0},{7,4,1},{255,189,72},{255,103,92}},
+ {{3,0,4},{8,2,9},{228,95,255},{91,234,225}},
+ {{1,1,4},{4,4,10},{119,203,255},{255,176,81}},
+ {{0,2,4},{2,6,11},{81,228,252},{243,245,255}},
+ {{3,1,0},{9,4,1},{255,180,65},{98,232,218}}
 };
 int clamp(int n,int a,int b){return std::max(a,std::min(b,n));}
 int osc(uint32_t p,int a){return sine(p)*a/32768;}
@@ -114,7 +126,7 @@ class Prism final:public Scene {
  Segment* segments_=nullptr;uint8_t *image_=nullptr,*glow_=nullptr,*scratch_=nullptr;
  uint16_t colors_[256]{},sky_[kHeight]{};
  const Theme& theme()const{return themes[world_];}
- int route(unsigned q)const{const unsigned x=(q%Loop)/256;return world_==8?(x<=384?72-int(x*64u/384u):8+int((x-384u)*64u/128u)):world_==20?(x<=384?88-int(x*80u/384u):8+int((x-384u)*80u/128u)):world_==32?(x<=384?104-int(x*96u/384u):8+int((x-384u)*96u/128u)):world_==44?(x<=384?120-int(x*112u/384u):8+int((x-384u)*112u/128u)):world_==56?(x<=384?136-int(x*128u/384u):8+int((x-384u)*128u/128u)):world_==60?(x<=384?80-int(x*72u/384u):8+int((x-384u)*72u/128u)):world_==68?(x<=384?128-int(x*120u/384u):8+int((x-384u)*120u/128u)):0;}
+ int route(unsigned q)const{const unsigned x=(q%Loop)/256;return world_==8?(x<=384?72-int(x*64u/384u):8+int((x-384u)*64u/128u)):world_==20?(x<=384?88-int(x*80u/384u):8+int((x-384u)*80u/128u)):world_==32?(x<=384?104-int(x*96u/384u):8+int((x-384u)*96u/128u)):world_==44?(x<=384?120-int(x*112u/384u):8+int((x-384u)*112u/128u)):world_==56?(x<=384?136-int(x*128u/384u):8+int((x-384u)*128u/128u)):world_==60?(x<=384?80-int(x*72u/384u):8+int((x-384u)*72u/128u)):world_==68?(x<=384?128-int(x*120u/384u):8+int((x-384u)*120u/128u)):world_==74?12+osc(x*128u,12):world_==78?(x<=384?96-int(x*88u/384u):8+int((x-384u)*88u/128u)):world_==80?(x<=384?120-int(x*112u/384u):8+int((x-384u)*112u/128u)):0;}
  int horizon()const{return horizon_>=32?horizon_:kHeight/2;}
  void colors(){const auto& t=theme();for(unsigned a=0;a<16;++a)for(unsigned b=0;b<16;++b){
   const unsigned x=a*a+8*a,y=b*b+8*b;
@@ -151,6 +163,7 @@ class Prism final:public Scene {
 #include "prism_lattice.inc"
 #include "prism_sculptures.inc"
 #include "prism_arcade.inc"
+#include "prism_vector_more.inc"
  void extended(unsigned id,int z,int base,int next,uint32_t p,uint32_t key){
   switch(world_){
    case 9:{ // Torus Nexus: closed major/minor loops, rotating in three dimensions.
@@ -260,7 +273,7 @@ class Prism final:public Scene {
     case 8:
      ring(z,base,p/3u,33,27,8,0,15,3);ring(z,base,p/3u+4096u,26,21,8,1,11);
      for(int sign:{-1,1}){emit(point(z,base,sign*23,-24),point(z+Spacing,next,sign*23,-24),1,14);emit(point(z,base,sign*32,0),point(z+Spacing,next,sign*32,0),0,10);}break;
-    default:if(world_<21)extended(id,z,base,next,p,key);else if(world_<33)more(id,z,base,next,p);else if(world_<45)lattice(id,z,base,next,p,key);else if(world_<57)sculptures(id,z,base,next,p,key);else arcade(id,z,base,next,p,key);break;
+    default:if(world_<21)extended(id,z,base,next,p,key);else if(world_<33)more(id,z,base,next,p);else if(world_<45)lattice(id,z,base,next,p,key);else if(world_<57)sculptures(id,z,base,next,p,key);else if(world_<69)arcade(id,z,base,next,p,key);else vectorArcade(id,z,base,next,p,key);break;
    }
   }
   if(world_>=57)arcadeHud();
@@ -279,7 +292,7 @@ class Prism final:public Scene {
   w->forRows(BH,[](void* p,unsigned a,unsigned b){static_cast<Prism*>(p)->raster(a,b);},this);
   w->forRows(BH,[](void* p,unsigned a,unsigned b){static_cast<Prism*>(p)->horizontal(a,b);},this);
   w->forRows(BH,[](void* p,unsigned a,unsigned b){static_cast<Prism*>(p)->vertical(a,b);},this);}
- void camera(){eye_=route(travel_);camX_=osc(travel_/2u,4*256);camY_=eye_*256+osc(travel_,2*256);}
+ void camera(){eye_=route(travel_);camX_=(world_>=72&&world_<=74)||world_==80?roadCenter(travel_)+osc(travel_,2*256):osc(travel_/2u,4*256);camY_=eye_*256+osc(travel_,2*256);}
  public:
  explicit Prism(unsigned f):family_(f){}
  const SceneInfo& info()const override{return kInfo[PrismGatesIndex+family_];}
@@ -319,6 +332,10 @@ Scene* makePrismVectorAssault(){return new(std::nothrow)Prism(19);}
 Scene* makePrismTunnelWars(){return new(std::nothrow)Prism(20);}
 Scene* makePrismBattlezoneHorizons(){return new(std::nothrow)Prism(21);}
 Scene* makePrismArcadeFlux(){return new(std::nothrow)Prism(22);}
+Scene* makePrismSpaceBattle(){return new(std::nothrow)Prism(23);}
+Scene* makePrismVectorRacing(){return new(std::nothrow)Prism(24);}
+Scene* makePrismVectorMazes(){return new(std::nothrow)Prism(25);}
+Scene* makePrismPlanetary(){return new(std::nothrow)Prism(26);}
 #if !defined(ARDUINO)
 bool prismOracle(){
  for(unsigned a=0;a<256;++a)for(unsigned b=0;b<256;++b){const unsigned hi=std::min(15u,a/16+b/16),lo=std::min(15u,a%16+b%16);if(add(uint8_t(a),uint8_t(b))!=hi*16+lo)return false;}
@@ -327,6 +344,6 @@ bool prismOracle(){
   int x=coord(),y=coord(),u=coord(),v=coord();if(screenClip(x,y,u,v)&&(outcode(x,y)||outcode(u,v)))return false;}
  return true;
 }
-bool inspectPrism(const Scene& s,PrismAudit& a){bool admitted=false;for(unsigned i=PrismGatesIndex;i<=PrismArcadeFluxIndex;++i)admitted=admitted||&s.info()==&kInfo[i];if(!admitted)return false;static_cast<const Prism&>(s).audit(a);return true;}
+bool inspectPrism(const Scene& s,PrismAudit& a){bool admitted=false;for(unsigned i=PrismGatesIndex;i<=PrismPlanetaryIndex;++i)admitted=admitted||&s.info()==&kInfo[i];if(!admitted)return false;static_cast<const Prism&>(s).audit(a);return true;}
 #endif
 }}

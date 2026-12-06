@@ -41,9 +41,11 @@ void cohort(unsigned id,unsigned p){
  require(seams>=1&&frames.size()>=56&&cores.size()>=56,"temporal diversity and seamless loop");if((id==PrismExpeditionsIndex||id==PrismVoyagesIndex||id==PrismGravityIndex||id==PrismInfinityIndex||id==PrismDeepflightIndex)&&p==2)require(down>=64&&up>=64,"descent and recovery");
  if((id==PrismTunnelWarsIndex&&p==0)||(id==PrismArcadeFluxIndex&&p==2))require(down>=100&&up>=100,"arcade descent and recovery");
  if(id==PrismBattlezoneHorizonsIndex)require(!down&&!up,"stable battlefield horizon datum");
+ if(id==PrismPlanetaryIndex&&p!=1)require(down>=120&&up>=120,"planetary descent and recovery");
+ if(id==PrismVectorRacingIndex&&p==2)require(down>=30&&up>=30,"rolling track altitude");
  a.scene->setHorizonRow(32,{0.5f,0.5f});PrismAudit after{};require(inspectPrism(*a.scene,after)&&after.travel==prev.travel&&after.frame==prev.frame&&after.eye==prev.eye,"view-only horizon");
  require(std::all_of(a.storage.begin()+Bytes/4,a.storage.end(),[](uint32_t x){return x==0xa5a5a5a5u;}),"arena guards");
  std::printf("%s %u: 4096 steps, %u seams, %zu unique RGB565 samples, %zu distinct cores, max %u segments, max %u core pixels, min %u glow cells, descent/ascent %u/%u, 192 exact parallel frames\n",meta.id,p,seams,frames.size(),cores.size(),peakSegments,peak,minGlow,down,up);
 }
 }
-int main(int argc,char** argv){const unsigned n=argc==2?unsigned(std::strtoul(argv[1],nullptr,10)):99;require(n<69,"preset selector");cohort(PrismGatesIndex+n/3,n%3);return 0;}
+int main(int argc,char** argv){const unsigned n=argc==2?unsigned(std::strtoul(argv[1],nullptr,10)):99;require(n<81,"preset selector");cohort(PrismGatesIndex+n/3,n%3);return 0;}
