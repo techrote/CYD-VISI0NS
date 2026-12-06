@@ -1,5 +1,3 @@
-// Reviewed PR scene; opt-in roster, original renderer retained.
-#if defined(VISIONS_PR_SCENES_028_036)
 #include "visions/population/common.h"
 #include "visions/population/voxel_projection.h"
 #include "visions/population/radiance_voxel.h"
@@ -183,4 +181,3 @@ bool inspectRadiance(const Scene& s,RadianceAudit& a){if(&s.info()!=&kInfo[Radia
 #endif
 }}
 
-#endif

@@ -76,7 +76,6 @@ const SceneInfo kInfo[SceneCount] = {
   101376u, 0x414d4252u
 }
 #endif
-#if defined(VISIONS_PR_SCENES_028_036)
   ,{"atlas-celestial", "CELESTIAL ATLAS", "Voxel landscapes", "Native glacial fjords, volcanic calderas and planetary impact basins", "Travel speed", "Eye height", {"Aurora Fjords", "Cinder Caldera", "Pale Ring Basin"}, 101376, 0x41544c43u}
   ,{"atlas-biomes", "ALIEN BIOMES", "Voxel landscapes", "Native coral atolls, fungal hills and luminous faultlands", "Travel speed", "Eye height", {"Coral Labyrinth", "Titan Garden", "Electric Badlands"}, 101376, 0x41544c42u}
   ,{"atlas-voyager", "VOYAGER ATLAS", "Voxel landscapes", "Continuous travel through terraced watersheds, megaliths and glacial descents", "Travel speed", "Eye height", {"Terraced Eden", "Megalith Causeway", "Shardfall Pass"}, 101376, 0x41544c56u}
@@ -101,7 +100,6 @@ const SceneInfo kInfo[SceneCount] = {
   ,{"radiance-polar", "POLAR RADIANCE", "Emissive voxel landscapes", "Folded auroral curtains above islands, dunes and alpine terrain", "Travel speed", "Eye height", {"Verdigris Aurora", "Magenta Veil", "Polar Crown"}, 99328, 0x52414450u}
   ,{"radiance-nebula", "NEBULAR REALMS", "Emissive voxel landscapes", "Luminous plumes, nebular bands and glowing estuary mist", "Travel speed", "Eye height", {"Helium Gardens", "Violet Nebula", "Stellar Estuary"}, 99328, 0x5241444eu}
   ,{"radiance-expeditions", "RADIANT EXPEDITIONS", "Emissive voxel landscapes", "Continuous descents through auroral, electrical and amber light fields", "Travel speed", "Eye height", {"Aurora Chasm", "Ionfall Run", "Amberlight Descent"}, 99328, 0x52414445u}
-#endif
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];
 } // namespace population
@@ -140,7 +138,6 @@ Scene* createPopulationScene(size_t index) {
     case Amber003MathIndex: return makeAmber003Math();
     case Amber003WorkerIndex: return makeAmber003Worker();
 #endif
-#if defined(VISIONS_PR_SCENES_028_036)
     case AtlasCelestialIndex: return makeAtlasCelestial(); case AtlasBiomesIndex: return makeAtlasBiomes(); case AtlasVoyagerIndex: return makeAtlasVoyager();
     case StrataDepthsIndex: return makeStrataDepths(); case StrataSkyworksIndex: return makeStrataSkyworks(); case StrataFrontierIndex: return makeStrataFrontier();
     case VolumeRelicsIndex: return makeVolumeRelics(); case VolumeLifeIndex: return makeVolumeLife(); case VolumeHorizonsIndex: return makeVolumeHorizons();
@@ -149,7 +146,6 @@ Scene* createPopulationScene(size_t index) {
     case HydroMirrorIndex: return makeHydroMirror(); case HydroShoalsIndex: return makeHydroShoals(); case HydroRiversIndex: return makeHydroRivers();
     case NimbusSkiesIndex: return makeNimbusSkies(); case NimbusClimesIndex: return makeNimbusClimes(); case NimbusExpeditionsIndex: return makeNimbusExpeditions();
     case RadiancePolarIndex: return makeRadiancePolar(); case RadianceNebulaIndex: return makeRadianceNebula(); case RadianceExpeditionsIndex: return makeRadianceExpeditions();
-#endif
     default: return nullptr;
   }
 }

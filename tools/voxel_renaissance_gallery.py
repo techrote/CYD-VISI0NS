@@ -10,7 +10,15 @@ from pathlib import Path
 from PIL import Image
 
 FAMILIES = {"voxelworld": (2, 1, 0), "tidelock": (2, 6, 4),
-            "renaissance": (2, 6, 7), "expedition": (4, 0, 5)}
+            "renaissance": (2, 6, 7), "expedition": (4, 0, 5),
+            "atlas-celestial": (2, 1, 3), "atlas-biomes": (3, 7, 2), "atlas-voyager": (7, 4, 2),
+            "strata-depths": (2, 1, 7), "strata-skyworks": (2, 7, 4), "strata-frontier": (3, 2, 1),
+            "volume-relics": (2, 3, 5), "volume-life": (7, 2, 3), "volume-horizons": (4, 1, 1),
+            "kinetic-cosmos": (2, 3, 5), "kinetic-life": (3, 7, 2), "kinetic-machina": (4, 3, 1),
+            "aether-storm": (2, 6, 1), "aether-ecology": (7, 4, 2), "aether-cosmos": (1, 5, 1),
+            "hydro-mirror": (2, 1, 6), "hydro-shoals": (2, 7, 5), "hydro-rivers": (2, 1, 4),
+            "nimbus-skies": (2, 1, 6), "nimbus-climes": (2, 5, 7), "nimbus-expeditions": (2, 5, 1),
+            "radiance-polar": (7, 3, 2), "radiance-nebula": (1, 5, 2), "radiance-expeditions": (7, 5, 1)}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -46,7 +54,7 @@ def main():
                     ppm = tmp / f"{compute}.ppm"
                     receipt = invoke("render", *common, "--compute", compute, "--frames", 240, "--out", ppm)
                     exact(receipt)
-                    if receipt["arena_bytes"] != 101376:
+                    if receipt["arena_bytes"] != (99328 if ident.startswith("radiance-") else 100864 if ident.startswith("nimbus-") else 93184 if ident.startswith("hydro-") else 98560 if ident.startswith("aether-") else 101376):
                         raise RuntimeError("arena mismatch")
                     with Image.open(ppm) as im:
                         if im.size != (320, 240):
@@ -72,8 +80,8 @@ def main():
                 if cohorts[0]["hashes"] != cohorts[1]["hashes"]:
                     raise RuntimeError(f"matched benchmark frame mismatch: {stem}")
                 clip = None
-                if ident in ("renaissance", "expedition"):
-                    is_descent = (ident, preset) in (("renaissance", 1), ("expedition", 0))
+                if ident in ("renaissance", "expedition") or ident.startswith(("atlas-", "strata-", "volume-", "kinetic-", "aether-", "hydro-", "nimbus-", "radiance-")):
+                    is_descent = (ident, preset) in (("renaissance", 1), ("expedition", 0), ("atlas-voyager", 0), ("atlas-voyager", 2), ("strata-frontier", 2), ("volume-horizons", 2), ("kinetic-machina", 2), ("aether-cosmos", 2), ("hydro-rivers", 0), ("hydro-rivers", 1), ("hydro-rivers", 2), ("nimbus-expeditions", 0), ("nimbus-expeditions", 1), ("nimbus-expeditions", 2), ("radiance-expeditions", 0), ("radiance-expeditions", 1), ("radiance-expeditions", 2))
                     count, stride = (120, 16) if is_descent else (48, 6)
                     folder = tmp / "frames"
                     seq = invoke("sequence", *common, "--compute", 1, "--frames", count,
@@ -96,7 +104,7 @@ def main():
                     "native_png": f"{stem}.png", "animation": clip, "rgb_sha256": hashes[0],
                     "render_receipts": receipts, "benchmark_receipts": [c["receipt"] for c in cohorts]})
                 print(f"PASS {stem}: native exact serial/parallel, 96 matched frames", flush=True)
-    if len(manifest["scenes"]) != 12:
+    if len(manifest["scenes"]) != 3 * len(FAMILIES):
         raise RuntimeError("missing native voxel presets")
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 if __name__ == "__main__":

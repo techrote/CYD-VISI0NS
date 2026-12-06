@@ -103,15 +103,49 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(nearest_rank([1],99),1)
         with self.assertRaises(ValueError):nearest_rank([],99)
     def test_plans(self):
-        self.assertEqual(len(SCENES),22)
+        self.assertEqual(len(SCENES),56)
         self.assertEqual(len(plan("portfolio")),len(SCENES)*3)
         portfolio = plan("portfolio")
         expected = ["plasma", "interference", "warp", "spectral", "fractal", "gate", "ashfire", "kaleido",
                     "glyphfall", "attractor", "flowfield", "morphogen", "excitable", "organism", "feedback",
-                    "voxel", "reticulum", "fluid", "voxelworld", "tidelock", "renaissance", "expedition"]
+                    "voxel", "reticulum", "fluid", "voxelworld", "tidelock",
+                    "squallglass", "canopy", "riftvoxel", "solarflux", "saltglass", "stormglass", "verdantsink", "citadelpass", "stormglass-v2a", "stormglass-v2b", "renaissance", "expedition", "atlas-celestial", "atlas-biomes", "atlas-voyager", "strata-depths", "strata-skyworks", "strata-frontier", "volume-relics", "volume-life", "volume-horizons", "kinetic-cosmos", "kinetic-life", "kinetic-machina", "aether-storm", "aether-ecology", "aether-cosmos", "hydro-mirror", "hydro-shoals", "hydro-rivers", "nimbus-skies", "nimbus-climes", "nimbus-expeditions", "radiance-polar", "radiance-nebula", "radiance-expeditions"]
         self.assertEqual([(c["scene"], c["preset"]) for c in portfolio],
                          [(scene, preset) for scene in expected for preset in range(3)])
-        self.assertEqual(len(portfolio), 66)
+        self.assertEqual(len(portfolio), 168)
+        radiance = plan("radiance")
+        self.assertEqual(len(radiance), 18)
+        self.assertEqual([(c["cycle"], c["scene"], c["preset"]) for c in radiance], [(r,s,p) for r in range(2) for s in ("radiance-polar", "radiance-nebula", "radiance-expeditions") for p in range(3)])
+        self.assertTrue(all((c["rows"],c["parallel"],c["compute"],c["transport"])==(16,1,1,"stream") for c in radiance))
+        nimbus = plan("nimbus")
+        self.assertEqual(len(nimbus), 18)
+        self.assertEqual([(c["cycle"], c["scene"], c["preset"]) for c in nimbus], [(r,s,p) for r in range(2) for s in ("nimbus-skies", "nimbus-climes", "nimbus-expeditions") for p in range(3)])
+        self.assertTrue(all((c["rows"],c["parallel"],c["compute"],c["transport"])==(16,1,1,"stream") for c in nimbus))
+        hydro = plan("hydrosphere")
+        self.assertEqual(len(hydro), 18)
+        self.assertEqual([(c["cycle"], c["scene"], c["preset"]) for c in hydro], [(r,s,p) for r in range(2) for s in ("hydro-mirror", "hydro-shoals", "hydro-rivers") for p in range(3)])
+        self.assertTrue(all((c["rows"],c["parallel"],c["compute"],c["transport"])==(16,1,1,"stream") for c in hydro))
+        aether = plan("aether")
+        self.assertEqual(len(aether), 18)
+        self.assertEqual([(c["cycle"], c["scene"], c["preset"]) for c in aether], [(r,s,p) for r in range(2) for s in ("aether-storm", "aether-ecology", "aether-cosmos") for p in range(3)])
+        self.assertTrue(all((c["rows"],c["parallel"],c["compute"],c["transport"])==(16,1,1,"stream") for c in aether))
+        kinetic = plan("kinetic")
+        self.assertEqual(len(kinetic), 18)
+        self.assertEqual([(c["cycle"], c["scene"], c["preset"]) for c in kinetic], [(r,s,p) for r in range(2) for s in ("kinetic-cosmos", "kinetic-life", "kinetic-machina") for p in range(3)])
+        self.assertTrue(all((c["rows"],c["parallel"],c["compute"],c["transport"])==(16,1,1,"stream") for c in kinetic))
+        volume = plan("volume")
+        self.assertEqual(len(volume), 18)
+        self.assertEqual([(c["cycle"], c["scene"], c["preset"]) for c in volume], [(r,s,p) for r in range(2) for s in ("volume-relics", "volume-life", "volume-horizons") for p in range(3)])
+        self.assertTrue(all((c["rows"],c["parallel"],c["compute"],c["transport"])==(16,1,1,"stream") for c in volume))
+        strata = plan("strata")
+        self.assertEqual(len(strata), 18)
+        self.assertEqual([(c["cycle"], c["scene"], c["preset"]) for c in strata], [(r,s,p) for r in range(2) for s in ("strata-depths", "strata-skyworks", "strata-frontier") for p in range(3)])
+        self.assertTrue(all((c["rows"],c["parallel"],c["compute"],c["transport"])==(16,1,1,"stream") for c in strata))
+        atlas = plan("atlas")
+        self.assertEqual(len(atlas), 18)
+        self.assertEqual([(c["cycle"], c["scene"], c["preset"]) for c in atlas],
+                         [(r,s,p) for r in range(2) for s in ("atlas-celestial", "atlas-biomes", "atlas-voyager") for p in range(3)])
+        self.assertTrue(all((c["rows"],c["parallel"],c["compute"],c["transport"])==(16,1,1,"stream") for c in atlas))
         for name, scenes in (("voxelreference", ("voxelworld", "tidelock")),
                              ("voxelrenaissance", ("renaissance", "expedition"))):
             cohort = plan(name)

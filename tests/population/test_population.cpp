@@ -445,7 +445,15 @@ int main(int argc, char** argv) {
       "morphogen", "excitable", "organism", "feedback", "voxel", "reticulum",
       "fluid", "voxelworld", "tidelock", "squallglass", "canopy", "riftvoxel",
       "solarflux", "saltglass", "stormglass", "verdantsink", "citadelpass",
-      "stormglass-v2a", "stormglass-v2b", "renaissance", "expedition"
+      "stormglass-v2a", "stormglass-v2b", "renaissance", "expedition",
+      "atlas-celestial", "atlas-biomes", "atlas-voyager",
+      "strata-depths", "strata-skyworks", "strata-frontier",
+      "volume-relics", "volume-life", "volume-horizons",
+      "kinetic-cosmos", "kinetic-life", "kinetic-machina",
+      "aether-storm", "aether-ecology", "aether-cosmos",
+      "hydro-mirror", "hydro-shoals", "hydro-rivers",
+      "nimbus-skies", "nimbus-climes", "nimbus-expeditions",
+      "radiance-polar", "radiance-nebula", "radiance-expeditions"
     };
     require(count == population::SceneCount &&
             count == sizeof(expected) / sizeof(expected[0]),

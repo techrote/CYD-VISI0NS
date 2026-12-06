@@ -1,5 +1,3 @@
-// Reviewed PR scene; opt-in roster, original renderer retained.
-#if defined(VISIONS_PR_SCENES_028_036)
 #include "visions/population/common.h"
 #include "visions/population/voxel_projection.h"
 #include "visions/population/volume_voxel.h"
@@ -283,4 +281,3 @@ bool inspectVolume(const Scene& s,VolumeAudit& a){if(&s.info()!=&kInfo[VolumeRel
 #endif
 }}
 
-#endif

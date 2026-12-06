@@ -1,5 +1,3 @@
-// Reviewed PR scene; opt-in roster, original renderer retained.
-#if defined(VISIONS_PR_SCENES_028_036)
 #include "visions/population/common.h"
 #include "visions/population/voxel_projection.h"
 #include "visions/population/strata_voxel.h"
@@ -266,4 +264,3 @@ bool inspectStrata(const Scene& s,StrataAudit& a){
 #endif
 }}
 
-#endif

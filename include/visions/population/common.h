@@ -78,9 +78,7 @@ enum SceneIndex : size_t { GateIndex, AshfireIndex, KaleidoIndex, GlyphfallIndex
 #if defined(VISIONS_AMBER003_EXPERIMENT)
   Amber003CacheIndex, Amber003MathIndex, Amber003WorkerIndex,
 #endif
-#if defined(VISIONS_PR_SCENES_028_036)
   AtlasCelestialIndex, AtlasBiomesIndex, AtlasVoyagerIndex, StrataDepthsIndex, StrataSkyworksIndex, StrataFrontierIndex, VolumeRelicsIndex, VolumeLifeIndex, VolumeHorizonsIndex, KineticCosmosIndex, KineticLifeIndex, KineticMachinaIndex, AetherStormIndex, AetherEcologyIndex, AetherCosmosIndex, HydroMirrorIndex, HydroShoalsIndex, HydroRiversIndex, NimbusSkiesIndex, NimbusClimesIndex, NimbusExpeditionsIndex, RadiancePolarIndex, RadianceNebulaIndex, RadianceExpeditionsIndex,
-#endif
   SceneCount };
 extern const SceneInfo kInfo[SceneCount];
 Scene* makeGate(); Scene* makeAshfire(); Scene* makeKaleido(); Scene* makeGlyphfall();
@@ -99,7 +97,6 @@ Scene* makeCitadelVoxel();
 Scene* makeStormglassV2A();
 Scene* makeStormglassV2b();
 Scene* makeRenaissance(); Scene* makeExpedition();
-#if defined(VISIONS_PR_SCENES_028_036)
 Scene* makeAtlasCelestial(); Scene* makeAtlasBiomes(); Scene* makeAtlasVoyager();
 Scene* makeStrataDepths(); Scene* makeStrataSkyworks(); Scene* makeStrataFrontier();
 Scene* makeVolumeRelics(); Scene* makeVolumeLife(); Scene* makeVolumeHorizons();
@@ -108,5 +105,4 @@ Scene* makeAetherStorm(); Scene* makeAetherEcology(); Scene* makeAetherCosmos();
 Scene* makeHydroMirror(); Scene* makeHydroShoals(); Scene* makeHydroRivers();
 Scene* makeNimbusSkies(); Scene* makeNimbusClimes(); Scene* makeNimbusExpeditions();
 Scene* makeRadiancePolar(); Scene* makeRadianceNebula(); Scene* makeRadianceExpeditions();
-#endif
 }} // namespace visions::population
