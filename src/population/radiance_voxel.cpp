@@ -13,6 +13,9 @@ constexpr int distances[Layers]={18,38,72,124};
 #define VISIONS_RADIANCE_EXACT_DEPTH_CLASS 1
 #define VISIONS_RADIANCE_EXACT_PREPARE_RAYS 1
 #endif
+#if defined(VISIONS_RADIANCE_PACKED_RECONSTRUCT) && !defined(VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP)
+#define VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP 1
+#endif
 #if defined(VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP)
 #define VISIONS_RADIANCE_EXACT_RECONSTRUCT_ROW_LUT 1
 #endif
@@ -68,6 +71,25 @@ constexpr std::array<uint16_t,kHeight> reconstructRows(){
 }
 constexpr auto reconstructionRows=reconstructRows();
 #endif
+#if defined(VISIONS_RADIANCE_PACKED_RECONSTRUCT)
+struct PackedReconstructionWeights { uint8_t a,b,c,d; };
+constexpr std::array<PackedReconstructionWeights,30> makePackedReconstructionWeights(){
+ std::array<PackedReconstructionWeights,30> weights{};
+ for(unsigned fx=0;fx<5;++fx)for(unsigned fy=0;fy<6;++fy){
+  const unsigned c0=5-fx,c1=fx,f0=6-fy,f1=fy;
+  weights[fx*6+fy]={uint8_t(c0*f0),uint8_t(c1*f0),uint8_t(c0*f1),uint8_t(c1*f1)};
+ }
+ return weights;
+}
+constexpr auto packedReconstructionWeights=makePackedReconstructionWeights();
+constexpr bool packedReconstructionWeightsValid(){
+ for(const auto& w:packedReconstructionWeights)
+  if(unsigned(w.a)+w.b+w.c+w.d!=30u)return false;
+ return true;
+}
+static_assert(packedReconstructionWeightsValid(),"packed reconstruction coefficients must sum to 30");
+static_assert(15u*30u+15u<(1u<<9),"rounded nibble-channel sum must not carry between packed lanes");
+#endif
 uint8_t reconstructMapped(const uint8_t* field,const ReconstructX& x,int y){
  int base,fy;
 #if defined(VISIONS_RADIANCE_EXACT_RECONSTRUCT_ROW_LUT)
@@ -75,10 +97,21 @@ uint8_t reconstructMapped(const uint8_t* field,const ReconstructX& x,int y){
 #else
  const int v=clamp(y-3,0,(CH-1)*6);base=(v/6)*CW;fy=v%6;
 #endif
- const int next=base+(base<(CH-1)*CW?CW:0),fx=x.fx,c0=5-fx,c1=fx,f0=6-fy,f1=fy;
+ const int next=base+(base<(CH-1)*CW?CW:0),fx=x.fx;
  const unsigned a=field[base+x.left],b=field[base+x.right],c=field[next+x.left],d=field[next+x.right];
+#if defined(VISIONS_RADIANCE_PACKED_RECONSTRUCT)
+ const auto& w=packedReconstructionWeights[unsigned(fx)*6u+unsigned(fy)];
+ const unsigned pa=(((a>>4)&15u)<<9)|(a&15u),pb=(((b>>4)&15u)<<9)|(b&15u);
+ const unsigned pc=(((c>>4)&15u)<<9)|(c&15u),pd=(((d>>4)&15u)<<9)|(d&15u);
+ // Each 9-bit lane is at most 15*30+15 = 465, so the low-lane sum cannot carry.
+ const unsigned sum=pa*w.a+pb*w.b+pc*w.c+pd*w.d+((15u<<9)|15u);
+ const unsigned high=((sum>>9)&0x1ffu)/30u,low=(sum&0x1ffu)/30u;
+ return uint8_t(high*16u+low);
+#else
+ const int c0=5-fx,c1=fx,f0=6-fy,f1=fy;
  auto channel=[&](unsigned shift){const int p=int((a>>shift)&15u),q=int((b>>shift)&15u),r=int((c>>shift)&15u),s=int((d>>shift)&15u);return unsigned(((p*c0+q*c1)*f0+(r*c0+s*c1)*f1+15)/30);};
  return uint8_t(channel(4)*16u+channel(0));
+#endif
 }
 #endif
 uint8_t composite(uint8_t ground,uint8_t light){
