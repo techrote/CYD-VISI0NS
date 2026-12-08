@@ -1,0 +1,1014 @@
+{
+  "baseline_good_package": {
+    "image_bytes": 710928,
+    "image_sha256": "b3d1c6150de5d8d716b009e31b24fcef4c80c5b12e6b45f55769395fc16fe4f2",
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wanderer-intake-20261208-001\\new-board-rift-candidate-002\\ota-app-only",
+    "source_commit": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+    "source_dirty": true,
+    "source_tree_sha256": "3b75333361c2826498520ef2a18dd76845cc1bfa3039df050f2c4a949ace259e"
+  },
+  "baud": 115200,
+  "candidate_provenance": {
+    "build_environment": "cyd-serial-ota-wanderer-rift",
+    "image_bytes": 710928,
+    "image_sha256": "b3d1c6150de5d8d716b009e31b24fcef4c80c5b12e6b45f55769395fc16fe4f2",
+    "outcome": "OFFLINE_PACKAGE_ADMITTED_NOT_INSTALLED",
+    "package_manifest_sha256": "1761fa27237a40343bda2f3d85609929ebbac3c6e2666059622bd28275d03589",
+    "schema": 1,
+    "scope": "New-MAC manifest and byte-preserved patched source archive; no hardware opened. Logical manifest offset is protocol convention; physical receiver must advertise inactive App1 0x190000.",
+    "source_archive_sha256": "33862bff396196d74326652381486c1c602581feafc036be3989f6498b4cc81c",
+    "source_checkout": "C:\\cyd-diviner\\reviews\\cyd-wanderer-intake-20261208-001\\exp-amber-rift-ota",
+    "source_commit": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+    "source_dirty": true,
+    "source_inputs": [
+      {
+        "bytes": 15145,
+        "file": "experiments/voxel-worlds-003/research/serial-ota-loader.md",
+        "sha256": "6dde3b8179b9bba8308dc65f7e890a6cc8561428881f0a3440fe560d6916ef99"
+      },
+      {
+        "bytes": 5561,
+        "file": "experiments/voxel-worlds-003/serial-ota-prototype/README.md",
+        "sha256": "5e5f83e10aa3da96e55d2a987b45cedcd736804cd8d943fa55950cf1ed77b755"
+      },
+      {
+        "bytes": 11433,
+        "file": "experiments/voxel-worlds-003/serial-ota-prototype/package_candidate.py",
+        "sha256": "19cca9eb6201ae8dd95c51d9a84075f072d7a20406c915903872bfd7df70b254"
+      },
+      {
+        "bytes": 208,
+        "file": "experiments/voxel-worlds-003/serial-ota-prototype/partitions-dual-ota.csv",
+        "sha256": "79b5ddf11d975662d8a7a3ceb4297bcd7d3afeca04caed09cce293d781929f73"
+      },
+      {
+        "bytes": 7323,
+        "file": "experiments/voxel-worlds-003/serial-ota-prototype/protocol.py",
+        "sha256": "8c7afc572b6cd849f3df3a4de7b3d8d0c738a9a580c0c679500ed912358842fc"
+      },
+      {
+        "bytes": 1867,
+        "file": "experiments/voxel-worlds-003/serial-ota-prototype/test_partition_layout.py",
+        "sha256": "fafbcfa60ebd9df1920dfb868496fc26ef5a9eb70e5d57b5efb1b9292dbbf2ef"
+      },
+      {
+        "bytes": 15704,
+        "file": "experiments/voxel-worlds-003/serial-ota-prototype/test_protocol.py",
+        "sha256": "265439f0494c63c099309ee9fbff89d1726dca2ce70d14a5c3da25ed1aa49fe8"
+      },
+      {
+        "bytes": 17754,
+        "file": "experiments/voxel-worlds-003/serial-ota-prototype/test_uploader.py",
+        "sha256": "3cef0f4af39dcc88ab4355dbb7fc8f5d3edaf17540290a8ff80dadcd9149f767"
+      },
+      {
+        "bytes": 14143,
+        "file": "experiments/voxel-worlds-003/serial-ota-prototype/uploader.py",
+        "sha256": "8f04ff792e43c4a46b7c1ca305911ddf44e1fd964c56e2e7985df38ed168fd4b"
+      },
+      {
+        "bytes": 3286,
+        "file": "include/visions/app.h",
+        "sha256": "5f86ababc3b8152593541e922a97480e98592e17819e9d65331d95d840224ca4"
+      },
+      {
+        "bytes": 867,
+        "file": "include/visions/build.h",
+        "sha256": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7"
+      },
+      {
+        "bytes": 959,
+        "file": "include/visions/command.h",
+        "sha256": "8ec5c19cb8eb0ea68202f7ee822098e3ff13179f5828bc6b9e0988ca55841a90"
+      },
+      {
+        "bytes": 739,
+        "file": "include/visions/compute.h",
+        "sha256": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711"
+      },
+      {
+        "bytes": 825,
+        "file": "include/visions/course.h",
+        "sha256": "e88305472e70292c80eabde149850162142e7a1afcef564d2fddc7e7fae77562"
+      },
+      {
+        "bytes": 725,
+        "file": "include/visions/display/byte_order.h",
+        "sha256": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5"
+      },
+      {
+        "bytes": 1369,
+        "file": "include/visions/display/damage.h",
+        "sha256": "56b89b341ac1c19142da83175db652625638b2872909d7a9a2d36abbda03c2ac"
+      },
+      {
+        "bytes": 3200,
+        "file": "include/visions/display/esp32.h",
+        "sha256": "fd5b22dada00cd0314133c0a3b3a57276af23e0e39f8275195bb5ec01fcc199f"
+      },
+      {
+        "bytes": 935,
+        "file": "include/visions/display/native_rows.h",
+        "sha256": "fc0769db0a863c03dd07db6a301260fb82712401df07a2662ed1053997480a3c"
+      },
+      {
+        "bytes": 5167,
+        "file": "include/visions/display/pipeline.h",
+        "sha256": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27"
+      },
+      {
+        "bytes": 1210,
+        "file": "include/visions/kernels/benchmark.h",
+        "sha256": "52d29c3e2e14ead94aeca8852b3de49c6866585ded0966f0d2073bb033916bdb"
+      },
+      {
+        "bytes": 1147,
+        "file": "include/visions/kernels/fractal.h",
+        "sha256": "b7ff041999e49a6b14af61c9825f512f727fb224f8fa59a384897e8a3c05de6f"
+      },
+      {
+        "bytes": 6462,
+        "file": "include/visions/kernels/math.h",
+        "sha256": "a5ac32d2c6f583aa5d15c968aa80c87a19c02fd5e55a78f78502079984b28e5e"
+      },
+      {
+        "bytes": 569,
+        "file": "include/visions/population/cellular.h",
+        "sha256": "4f55539207ca01fc8ec30ec638cbf64c220414a5751e551d415169443e98e1b9"
+      },
+      {
+        "bytes": 735,
+        "file": "include/visions/population/chemotaxis.h",
+        "sha256": "2dede8fb26ee373c8bb36192338dc00923578f3008202d54091b8d3c445fe82b"
+      },
+      {
+        "bytes": 4290,
+        "file": "include/visions/population/common.h",
+        "sha256": "8a247835d4b50349ccf6ac6f0e546549df26fa49f0abf95bcb86ac8c637bb963"
+      },
+      {
+        "bytes": 1178,
+        "file": "include/visions/population/depth_reciprocal.h",
+        "sha256": "c23e1724a6a516f3c73d1ea2825bf5265879fe1f119232d7c9b2e98eb08bc4d2"
+      },
+      {
+        "bytes": 3275,
+        "file": "include/visions/population/fluid.h",
+        "sha256": "9091e367877a8040ca524bca442a6eb46c39f3de0f0ba09c4a772004912f5887"
+      },
+      {
+        "bytes": 802,
+        "file": "include/visions/population/morphogen_raster.h",
+        "sha256": "04fce674076fe7ac54c6ccce1da79446da96032dd7ee15e144138ec6c453579a"
+      },
+      {
+        "bytes": 258,
+        "file": "include/visions/population/ocean.h",
+        "sha256": "6b0b277bec3cff12413f04e97ed1b2789532c13c1b4536e925b4bfa00675148d"
+      },
+      {
+        "bytes": 1656,
+        "file": "include/visions/population/ocean_ray.h",
+        "sha256": "9218b2810b66f94236a4add251ec4a2c0df4f49d223ece818cec15fb34cec418"
+      },
+      {
+        "bytes": 2923,
+        "file": "include/visions/population/reaction_diffusion.h",
+        "sha256": "b9a3f94b5f7b1f87da4128a3eba861611e2201a9329fa346adcb8216d4921a29"
+      },
+      {
+        "bytes": 1187,
+        "file": "include/visions/population/signed_quotient_stepper.h",
+        "sha256": "a64d9bb0465e9cdaf761373df0379cb673dbe611314403380186998fd1ebddfc"
+      },
+      {
+        "bytes": 111,
+        "file": "include/visions/population/tidelock.h",
+        "sha256": "21539be82032fb46f83b52592d74200f28723d23179b38bdcfe6294136a4ae35"
+      },
+      {
+        "bytes": 2203,
+        "file": "include/visions/population/voxel_projection.h",
+        "sha256": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d"
+      },
+      {
+        "bytes": 340,
+        "file": "include/visions/population/voxel_route_audit.h",
+        "sha256": "00f65733b0662c32485918a63103239e8bb7cbd24f6094d404cd005a461992e9"
+      },
+      {
+        "bytes": 938,
+        "file": "include/visions/presentation.h",
+        "sha256": "4e80a5380a5e36ff3bd7a8301d6c9002989e1b06bc61b26343fb2dcf0742118b"
+      },
+      {
+        "bytes": 5331,
+        "file": "include/visions/scene.h",
+        "sha256": "85a9d269785f8230c03e81554374adac598088798cdd6ab1b7198daaa9bd8c88"
+      },
+      {
+        "bytes": 174,
+        "file": "partitions.csv",
+        "sha256": "62a04453202fc9edb9c09672da413abf7e6c813e8725e69746e01a3ff7faabc4"
+      },
+      {
+        "bytes": 3047,
+        "file": "platformio.ini",
+        "sha256": "2a7bf17d4895c2b1aaa204aeb31e17c6e916082c184b42b740bea88f72ebe314"
+      },
+      {
+        "bytes": 6200,
+        "file": "src/app/app.cpp",
+        "sha256": "f46243c158122d10264feb99dc305273e0c79afd64510e48685483585be373f1"
+      },
+      {
+        "bytes": 5448,
+        "file": "src/app/command.cpp",
+        "sha256": "a41a38c27b33c767760aea5086f14856195db1d7c642327257fc2f03c2e3eaec"
+      },
+      {
+        "bytes": 2820,
+        "file": "src/app/overlay.cpp",
+        "sha256": "3370726253e2885a7974f1cb92a2d6f5cdb069bce68c529b56f64c33ee10c02b"
+      },
+      {
+        "bytes": 1364,
+        "file": "src/app/palette.cpp",
+        "sha256": "bc55aaf08f07e9af1049ac0cd9c23b49491bc490c607a6ac125f0e4b3047f21b"
+      },
+      {
+        "bytes": 1669,
+        "file": "src/app/presentation.cpp",
+        "sha256": "2ac52b329f4009909d7a78986ac2b9fb9eb8ba3306d0d77288f939dbaecf3732"
+      },
+      {
+        "bytes": 884,
+        "file": "src/display/byte_order.cpp",
+        "sha256": "bdd712c5c579dbccbec42b26b6bfcd8d7a85684ff60baf2c53ca2d0b20d8e5a9"
+      },
+      {
+        "bytes": 2159,
+        "file": "src/display/damage.cpp",
+        "sha256": "6f98e0fa06b1e4c4b6b84880c3bad8e01a30f64942434fc3532e30eb41febe35"
+      },
+      {
+        "bytes": 6615,
+        "file": "src/display/esp32.cpp",
+        "sha256": "e8e91123d28ccaadc99278f3d0a66936ea855584f83db27aa3e247cbcdf7eba0"
+      },
+      {
+        "bytes": 4013,
+        "file": "src/display/native_rows.cpp",
+        "sha256": "ee3b46b31fede70970f10543970081181932da7911fac231f773bc3e680076f5"
+      },
+      {
+        "bytes": 8873,
+        "file": "src/display/pipeline.cpp",
+        "sha256": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb"
+      },
+      {
+        "bytes": 4731,
+        "file": "src/kernel_scenes/fractal.cpp",
+        "sha256": "6130420c20c46f987105acb9c983d0cbd112f48356a8c7bf1916de1767529936"
+      },
+      {
+        "bytes": 4451,
+        "file": "src/kernel_scenes/interference.cpp",
+        "sha256": "077ae62ce6ff9eeb91879ba02bb50cd659f8eeb20a9ea960b9376b3d192f3b0a"
+      },
+      {
+        "bytes": 808,
+        "file": "src/kernel_scenes/internal.h",
+        "sha256": "a81606d5a8abd2b7625c8e9f369d6c10ba639fa5ae62602143784c63f872ad2e"
+      },
+      {
+        "bytes": 3622,
+        "file": "src/kernel_scenes/plasma.cpp",
+        "sha256": "6489769abdc4983d50ffb642c374b897d79cfdc7f2eebbed9e41ff325107e7dc"
+      },
+      {
+        "bytes": 1731,
+        "file": "src/kernel_scenes/registry.cpp",
+        "sha256": "c1ecd5ee30120a8c085dca02bdb3d1cf3eb5306eb1f0fb1a3a6b186e7231514d"
+      },
+      {
+        "bytes": 3805,
+        "file": "src/kernel_scenes/spectral.cpp",
+        "sha256": "4babf3f59bb388163485979f648d85096eee78313120f2786f25716cdad0547d"
+      },
+      {
+        "bytes": 2852,
+        "file": "src/kernel_scenes/warp.cpp",
+        "sha256": "5c1e6041a213f216fbf4683ff9f14a527cb1093cb7d0d0c2b3611c7fdca45f6f"
+      },
+      {
+        "bytes": 14683,
+        "file": "src/kernels/benchmark.cpp",
+        "sha256": "d534d1cb26a50b2a8a40071c254f71fad19d8e0c54055fcaca9dc0998a1e6842"
+      },
+      {
+        "bytes": 2043,
+        "file": "src/kernels/fractal.cpp",
+        "sha256": "636d839635ce699e4f49dc09b0decdd3fb2e13bad6db63acc6be9cc0665f3dc7"
+      },
+      {
+        "bytes": 9687,
+        "file": "src/kernels/math.cpp",
+        "sha256": "3f186687fd4a6123eea3623257d91a3a26d42cb12b8340a48c1f8e1adef7026a"
+      },
+      {
+        "bytes": 7771,
+        "file": "src/kernels/sine_table.cpp",
+        "sha256": "787ae41b86d4de43ee8c25121eb08c1c5f2b5e5ce2bb217f5ff171df373cceb9"
+      },
+      {
+        "bytes": 1645,
+        "file": "src/platform/esp32/board.h",
+        "sha256": "e16beda06aa8fe66cca2bb7c53ce88fb876ad8568d7c7b8c695b798877fc7d20"
+      },
+      {
+        "bytes": 42504,
+        "file": "src/platform/esp32/main.cpp",
+        "sha256": "f25076e89c34bfaa2902084e161972cb0344ba3c39c9bc1d671583f432c4c26d"
+      },
+      {
+        "bytes": 1628,
+        "file": "src/platform/esp32/profiler.cpp",
+        "sha256": "5518a4499628f3e760f9a66cc05a7b7674227f7495da407dcb17160a30d3481e"
+      },
+      {
+        "bytes": 161,
+        "file": "src/platform/esp32/profiler.h",
+        "sha256": "058d4cde781e6e0b69f500d72d992d14497fa6d8dba83c960371010d1ecfbc52"
+      },
+      {
+        "bytes": 16829,
+        "file": "src/platform/esp32/serial_ota.cpp",
+        "sha256": "d7488e044064c4bbd1b81c2044765d4732ea1785e893138cdd5cc356654975e2"
+      },
+      {
+        "bytes": 3512,
+        "file": "src/platform/esp32/serial_ota.h",
+        "sha256": "ea16ee4f4c97499bc372380f8327f9a3a20a829653d464fddf7d809085c4833f"
+      },
+      {
+        "bytes": 1772,
+        "file": "src/platform/esp32/telemetry.h",
+        "sha256": "17b2f5d56903dcaa1a2d06a334d252961cc89849c58137efe42723a73a9a7bec"
+      },
+      {
+        "bytes": 2604,
+        "file": "src/platform/native/host.h",
+        "sha256": "30a5bdff3c48755069c606999622f6c92a96d09dafd046459513fcef46102912"
+      },
+      {
+        "bytes": 9056,
+        "file": "src/platform/native/main.cpp",
+        "sha256": "88a7450665546ca48c488a25239cb458f8806f308f86ffee120da44a5bec1c0a"
+      },
+      {
+        "bytes": 16474,
+        "file": "src/platform/native/window_win32.cpp",
+        "sha256": "a65615308d8d7267db62d6b900805fec4d1c16323f8d03400f5f7bc461053028"
+      },
+      {
+        "bytes": 2477,
+        "file": "src/population/ashfire.cpp",
+        "sha256": "02f96ee428459f5d5b44722a265353d220c3eda77ae2bb099a7ab2ad1e16b3dd"
+      },
+      {
+        "bytes": 3084,
+        "file": "src/population/attractor.cpp",
+        "sha256": "8f2a395ed69fea67479d85c4ab7835d1b33091f85b9294c69ed67e613495aef1"
+      },
+      {
+        "bytes": 24798,
+        "file": "src/population/canopy_voxel.cpp",
+        "sha256": "9cc4edd51d02de01b77ab3ef21353c9972e89c862b64e1293bc3d5004ed2385a"
+      },
+      {
+        "bytes": 332,
+        "file": "src/population/canopy_voxel.h",
+        "sha256": "efb780a217e7935a171c13ab4c427477e9632a53708083c3ae7b0c63cd83e601"
+      },
+      {
+        "bytes": 44834,
+        "file": "src/population/canopy_voxel_assets.h",
+        "sha256": "cc99afdb81391ea458d1c12a87a77299ea877ab03cfb14d603191a7f11afb49e"
+      },
+      {
+        "bytes": 15305,
+        "file": "src/population/citadel_voxel.cpp",
+        "sha256": "86aa96f74afcae55ffc62a6b51dbb494826647cddd04ed2b23acc2aef1f22bd8"
+      },
+      {
+        "bytes": 224,
+        "file": "src/population/citadel_voxel.h",
+        "sha256": "f6144504e9512c3b5d7e042c259354f672091f861279390e50e64a855a2c100d"
+      },
+      {
+        "bytes": 4865,
+        "file": "src/population/excitable.cpp",
+        "sha256": "0900c48abd0ea0031470929687afc9c39ab28e28beb0ba46cad9881d5f0b3724"
+      },
+      {
+        "bytes": 5344,
+        "file": "src/population/feedback.cpp",
+        "sha256": "5cf5d638ea1574616adab3365018cf9bd259f4292e425020f251d4a8e8619dea"
+      },
+      {
+        "bytes": 3999,
+        "file": "src/population/flowfield.cpp",
+        "sha256": "b41de473ea45f32c31946441a1b8164edc3bf890745baeb70f0c4a10f1118568"
+      },
+      {
+        "bytes": 12157,
+        "file": "src/population/fluid.cpp",
+        "sha256": "d89f8fc04045921a4d2f56ee5e2c8a16cc02876abdb52f35990e8dbba7a5b05e"
+      },
+      {
+        "bytes": 7450,
+        "file": "src/population/fluid_kernels.cpp",
+        "sha256": "34d476d0a1439f1f4c95a82bbd1ba4d1f80cd612af5a9815a4b43c78239b3952"
+      },
+      {
+        "bytes": 3234,
+        "file": "src/population/gate.cpp",
+        "sha256": "c6198ad07913e44af621abecbb610e253ebc59efcf8f42859b54201a3b5bfbaf"
+      },
+      {
+        "bytes": 3739,
+        "file": "src/population/glyphfall.cpp",
+        "sha256": "a2879d79c288c45c5bdf30cccfe402958f19052f83ca4817c960fb728e01cc79"
+      },
+      {
+        "bytes": 5146,
+        "file": "src/population/kaleido.cpp",
+        "sha256": "1a68d3faac5995e9d84125ac6ca09da60fa2c78bb3562d0cb98ae6241270c7e1"
+      },
+      {
+        "bytes": 14493,
+        "file": "src/population/morphogen.cpp",
+        "sha256": "21754f9946a206525c506013ab6dffd987fb2f53215bfc2cf589db3664a2ba3d"
+      },
+      {
+        "bytes": 3324,
+        "file": "src/population/morphogen_raster.cpp",
+        "sha256": "d42113dc328643765274715ccfc4db32379c28b7e16de0cbf51c440e66ff34ec"
+      },
+      {
+        "bytes": 16439,
+        "file": "src/population/ocean.cpp",
+        "sha256": "f428f6e7f6924cfd4cbd1cebaa93feb28cbba940df25d6355aa140974c4ed47f"
+      },
+      {
+        "bytes": 5123,
+        "file": "src/population/organism.cpp",
+        "sha256": "e1ed27aa01ab0d865934d871b615f7567917451d8ad20daa682aa7454481bccd"
+      },
+      {
+        "bytes": 8416,
+        "file": "src/population/population.cpp",
+        "sha256": "ed37adf5337041e32dcc49db7554b15e17b5c995cf25545421a1b181922cc7c3"
+      },
+      {
+        "bytes": 5817,
+        "file": "src/population/reticulum.cpp",
+        "sha256": "4f6af28ff3602446ca4516f046a7c6e31d8b16b0229195651806bede745fc042"
+      },
+      {
+        "bytes": 17133,
+        "file": "src/population/rift_voxel.cpp",
+        "sha256": "9d2a465d8f34e342346c05c46d670d423c30272924d5b5a106d08f6a7cfe5236"
+      },
+      {
+        "bytes": 186,
+        "file": "src/population/rift_voxel.h",
+        "sha256": "ee8d4e6ab0c70e06bb013e2296a652234bd17dcefa54b9bea0d4bf51010e7dce"
+      },
+      {
+        "bytes": 16930,
+        "file": "src/population/saltglass_dunes_voxel.cpp",
+        "sha256": "66f61abf3b93e6dcaec6a9062843b809638245e87634fd6ab291269e3bbdf929"
+      },
+      {
+        "bytes": 549,
+        "file": "src/population/saltglass_dunes_voxel.h",
+        "sha256": "30ca13769dd0a298bf3d1b4b757d484186e1354bb2e983b0faf3f7d7f28799d4"
+      },
+      {
+        "bytes": 2085,
+        "file": "src/population/sine.cpp",
+        "sha256": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10"
+      },
+      {
+        "bytes": 14430,
+        "file": "src/population/solar_flux_voxel.cpp",
+        "sha256": "ae57258c7fa52c99df994ede87234b4f4bd736dc04ba0068bf83b93a8b2010de"
+      },
+      {
+        "bytes": 149,
+        "file": "src/population/solar_flux_voxel.h",
+        "sha256": "ad94956cbba90dd5dc2b14c83a9951c8cbfdb49c7f79f24e5b358c2bffd1dd95"
+      },
+      {
+        "bytes": 16513,
+        "file": "src/population/solar_flux_voxel_tables.h",
+        "sha256": "8a1b49a5eccc2daeea3b2e00bf941d449a84d58766e225c02833fee16357e340"
+      },
+      {
+        "bytes": 19556,
+        "file": "src/population/stormglass_v2a.cpp",
+        "sha256": "95f087cdac110bb2e5a6589c9d8531cd0b7d58a7072ef5460ae77c920bd2ab57"
+      },
+      {
+        "bytes": 363,
+        "file": "src/population/stormglass_v2a.h",
+        "sha256": "d9911aee189fa54d8651c0f5a8d84b56aeb77dc9540a0655334e6c116053a08e"
+      },
+      {
+        "bytes": 17167,
+        "file": "src/population/stormglass_v2b.cpp",
+        "sha256": "0c4baee80690ff3a83035108612ddc2e1627630e3ba230684780ca056062f66b"
+      },
+      {
+        "bytes": 368,
+        "file": "src/population/stormglass_v2b.h",
+        "sha256": "17573b03505c7c4207f8833d1df3d7576444dff5bbbdbf38c75d2ff1db36f876"
+      },
+      {
+        "bytes": 17657,
+        "file": "src/population/stormglass_voxel.cpp",
+        "sha256": "bc7991adf5f351cc56bcec1e106e91b3436cab3599c9964e1014b0c388292850"
+      },
+      {
+        "bytes": 351,
+        "file": "src/population/stormglass_voxel.h",
+        "sha256": "013afff0afcbfeaca07cfe69f1a7a1a3495da4135ac9fafe2c0a2d99ce52b470"
+      },
+      {
+        "bytes": 15064,
+        "file": "src/population/tidelock.cpp",
+        "sha256": "519a4f8ba718dfd529ee1b36b479a02c5653dc0a91b9d89536e600389f53bd27"
+      },
+      {
+        "bytes": 21897,
+        "file": "src/population/verdant_sink_voxel.cpp",
+        "sha256": "3d0eadaca611919e2adc1e5c17fd5df2f237710df3cb2f70975e5470eb555b13"
+      },
+      {
+        "bytes": 253,
+        "file": "src/population/verdant_sink_voxel.h",
+        "sha256": "4bcfb2358236da0f78da2c9640244b36b9f0dedfedb46b2dae333a71ec45ff7e"
+      },
+      {
+        "bytes": 5532,
+        "file": "src/population/voxel.cpp",
+        "sha256": "99278d898b62efa2de3a5867393cef64f1c46cea121dca1f08b9566792b57bc3"
+      },
+      {
+        "bytes": 42791,
+        "file": "src/population/worlds.cpp",
+        "sha256": "9c5d5dad14ffaf05ed8e0b68d0f42a7e8029768617cd32a78ca53b14ff9b0b6a"
+      },
+      {
+        "bytes": 8063,
+        "file": "tools/analyse_capture.py",
+        "sha256": "0d03776f131f9bf23c4abaad3de561bda2038e2918a2d6fe211359d47935575e"
+      },
+      {
+        "bytes": 1506,
+        "file": "tools/archive_merge_alternatives.py",
+        "sha256": "fcfa900599012716d81693989b2a3874a6f94c0b893c62842cd189f954c0b2a7"
+      },
+      {
+        "bytes": 83219,
+        "file": "tools/build_fx_atlas.py",
+        "sha256": "950cbf1f086a2f3e9ee8d5d93f6a8ce2c97de56e0b83461b045d857c6317981d"
+      },
+      {
+        "bytes": 6717,
+        "file": "tools/bundle.py",
+        "sha256": "1620e8894849a39edf95c2f4960ea84eba0c9e4c50cb2307674a4dd72a529edc"
+      },
+      {
+        "bytes": 4143,
+        "file": "tools/check_gallery.py",
+        "sha256": "92637b4da1796cf6067b2d782ffdf8dd74468a8be12128c8958fa6c6e89e2fe5"
+      },
+      {
+        "bytes": 1877,
+        "file": "tools/check_repository_docs.py",
+        "sha256": "664278c992c8f6b418c50e75c52e86959bd66e17ffdafef7a9836928343e439b"
+      },
+      {
+        "bytes": 53258,
+        "file": "tools/evaluate.py",
+        "sha256": "80e76b3d968793480b615c2d15d714bac6cf59004ea36000e12e9d8f91f757cb"
+      },
+      {
+        "bytes": 13069,
+        "file": "tools/gallery.py",
+        "sha256": "b7720c4e73fff0ae92c8e9bdaff7cc57cc98e919480a0aca85a38d599f91f575"
+      },
+      {
+        "bytes": 15393,
+        "file": "tools/package.py",
+        "sha256": "d6dff47717eafe6934e67ab32d347d33881c637d49079b1d4bc196fed175bf94"
+      },
+      {
+        "bytes": 2073,
+        "file": "tools/pio_version.py",
+        "sha256": "53c2ffe748a60cdfa6e117f3a416bdf2c5bb1b71630453e2a8d141a1dba483a9"
+      },
+      {
+        "bytes": 5797,
+        "file": "tools/qualify_window.py",
+        "sha256": "b42271cc6497fb242721794d60a5216ce5860209aabd506f7960d99ed2a42af5"
+      },
+      {
+        "bytes": 2792,
+        "file": "tools/reproducibility.py",
+        "sha256": "d1697a148f309057b45d4a294bfd2744e472bd6cf48a8506fa8f3f04a1ac637d"
+      },
+      {
+        "bytes": 30,
+        "file": "tools/requirements-evaluator.txt",
+        "sha256": "4c3078cd15567f8dc0824090ffe311abaee4b045dca7a99d760a33e9b5560451"
+      },
+      {
+        "bytes": 2903,
+        "file": "tools/source_tree_fingerprint.py",
+        "sha256": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f"
+      },
+      {
+        "bytes": 6504,
+        "file": "tools/temporal_review.py",
+        "sha256": "ee6752a8b89837afe1f7904285d46dd77b05940ac19938b93f20244b2f0d2b7a"
+      },
+      {
+        "bytes": 1997,
+        "file": "tools/test_source_tree_fingerprint.py",
+        "sha256": "45425da5f2a7fda7ee49e37ba3739acfea951d6c1eeb93d3644642771b1f158e"
+      },
+      {
+        "bytes": 8101,
+        "file": "tools/verify_delivery.py",
+        "sha256": "25ba8651b302613d9cd00ab0fda026765f8a33ed22d3f26ddff6ea5adbfdf59a"
+      },
+      {
+        "bytes": 3706,
+        "file": "tools/verify_firmware_model.py",
+        "sha256": "3fcecd685a292dec2926faebbf51aa37c70c0228a26f6a0b957ed9b86954501b"
+      },
+      {
+        "bytes": 5548,
+        "file": "tools/voxel_renaissance_gallery.py",
+        "sha256": "4f911c58a874708de8f0eef13ec3dae42eb5f00d2caa8a2231171d2447ece8de"
+      }
+    ],
+    "source_tree_sha256": "3b75333361c2826498520ef2a18dd76845cc1bfa3039df050f2c4a949ace259e",
+    "target_mac": "b4:a6:4a:7a:fd:a8"
+  },
+  "cases": [
+    {
+      "elapsed_s": 0.92,
+      "name": "preflight",
+      "snapshot": {
+        "ota_status": {
+          "image_state": 2,
+          "inactive_offset": 1638400,
+          "qualification_reject": false,
+          "request_id": 0,
+          "running_offset": 65536,
+          "selected_offset": 65536,
+          "slot_bytes": 1572864,
+          "source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+          "source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+          "state_result": 0,
+          "type": "ota_status"
+        },
+        "status": {
+          "arena_capacity": 101376,
+          "arena_used": 101376,
+          "batch_updates": true,
+          "bench_steps": 1,
+          "board": "ESP32-2432S028R-ILI9341",
+          "build_identity": "VISIONS_BUILD:244194ff7912:clean:ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+          "cap_fps": 30,
+          "chip": "ESP32-D0WD-V3",
+          "clamped_simulation_us": 642846,
+          "compute": true,
+          "cores": 2,
+          "cpu_mhz": 240,
+          "cpu_sampler": true,
+          "cpu_ticks": [
+            1324508,
+            641916,
+            1324508,
+            1271820
+          ],
+          "damage": false,
+          "dropped_steps": 2194,
+          "failure": "",
+          "flash_bytes": 4194304,
+          "flash_hz": 40000000,
+          "heap_free": 126696,
+          "heap_min": 119960,
+          "height": 240,
+          "horizon_override_row": -1,
+          "hud": false,
+          "input_drops": 0,
+          "largest_block": 86004,
+          "lcd_hz": 40000000,
+          "loop_stack_hwm_bytes": 4028,
+          "mac": "b4:a6:4a:7a:fd:a8",
+          "model": "default",
+          "palette": 2,
+          "parallel": true,
+          "paused": false,
+          "prepare_before_wait": true,
+          "preset": 0,
+          "psram_bytes": 0,
+          "ready": true,
+          "request_id": 0,
+          "rotation": 5,
+          "scene": "atlas-celestial",
+          "schema": 1,
+          "seed": 1096043587,
+          "source": "244194ff7912",
+          "source_dirty": false,
+          "step": 61407,
+          "strip_bytes": 20480,
+          "strip_rows": 16,
+          "telemetry_drops": 0,
+          "touch_ready": true,
+          "transition_us": 80716,
+          "transport": "window",
+          "type": "status",
+          "width": 320,
+          "worker_stack_hwm_bytes": 3452,
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "status": "PASS",
+      "uart_log": "01-preflight.uart.jsonl",
+      "uart_log_sha256": "a44b4e3cff5bb4ae2643ad0f71162d9ae9d882ce8461918276208d1192af827b"
+    },
+    {
+      "elapsed_s": 75.296,
+      "name": "wanderer-rift-retained-first-frame",
+      "self_test_event": {
+        "checks": "scene-allocation,lcd-frame,touch-ready,serial-drain",
+        "pass": true,
+        "type": "ota_self_test"
+      },
+      "snapshot_after": {
+        "ota_status": {
+          "image_state": 2,
+          "inactive_offset": 65536,
+          "qualification_reject": false,
+          "request_id": 0,
+          "running_offset": 1638400,
+          "selected_offset": 1638400,
+          "slot_bytes": 1572864,
+          "source_commit": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+          "source_tree_sha256": "3b75333361c2826498520ef2a18dd76845cc1bfa3039df050f2c4a949ace259e",
+          "state_result": 0,
+          "type": "ota_status"
+        },
+        "status": {
+          "arena_capacity": 101376,
+          "arena_used": 101376,
+          "board": "ESP32-2432S028R-ILI9341",
+          "build_identity": "VISIONS_BUILD:8a5cab55e814:dirty:3b75333361c2826498520ef2a18dd76845cc1bfa3039df050f2c4a949ace259e",
+          "cap_fps": 30,
+          "chip": "ESP32-D0WD-V3",
+          "clamped_simulation_us": 108063,
+          "compute": true,
+          "cores": 2,
+          "cpu_mhz": 240,
+          "cpu_sampler": true,
+          "cpu_ticks": [
+            1048,
+            253,
+            1048,
+            854
+          ],
+          "damage": false,
+          "dropped_steps": 2,
+          "failure": "",
+          "flash_bytes": 4194304,
+          "flash_hz": 40000000,
+          "heap_free": 128084,
+          "heap_min": 122568,
+          "height": 240,
+          "horizon_override_row": -1,
+          "hud": false,
+          "input_drops": 0,
+          "largest_block": 86004,
+          "lcd_hz": 40000000,
+          "loop_stack_hwm_bytes": 4332,
+          "mac": "b4:a6:4a:7a:fd:a8",
+          "model": "default",
+          "palette": 1,
+          "parallel": true,
+          "paused": false,
+          "preset": 1,
+          "psram_bytes": 0,
+          "ready": true,
+          "request_id": 0,
+          "rotation": 5,
+          "scene": "voxelworld",
+          "schema": 1,
+          "seed": 1464816204,
+          "source": "8a5cab55e814",
+          "source_dirty": true,
+          "step": 282,
+          "strip_bytes": 20480,
+          "strip_rows": 16,
+          "telemetry_drops": 0,
+          "touch_ready": true,
+          "transition_us": 144376,
+          "transport": "stream",
+          "type": "status",
+          "width": 320,
+          "worker_stack_hwm_bytes": 3436,
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "status": "PASS",
+      "uart_log": "02-wanderer-rift-retained-first-frame.uart.jsonl",
+      "uart_log_sha256": "8b1268fd8eb70974f6230977da2c2510bf73460f76bae9e5afc1c57a74d58ce6",
+      "uploader_output": "Receiver: ESP32-2432S028R, MAC b4:a6:4a:7a:fd:a8, running 244194ff7912 tree ab697dc6183a, inactive slot 0x190000 (1572864 bytes)\nPackage: source 8a5cab55e814, image 710928 bytes, SHA-256 b3d1c6150de5d8d716b009e31b24fcef4c80c5b12e6b45f55769395fc16fe4f2, tree 3b75333361c2826498520ef2a18dd76845cc1bfa3039df050f2c4a949ace259e, state dirty\nTransferred 65536/710928 bytes\nTransferred 131072/710928 bytes\nTransferred 196608/710928 bytes\nTransferred 262144/710928 bytes\nTransferred 327680/710928 bytes\nTransferred 393216/710928 bytes\nTransferred 458752/710928 bytes\nTransferred 524288/710928 bytes\nTransferred 589824/710928 bytes\nTransferred 655360/710928 bytes\nTransferred 710928/710928 bytes\nImage SHA and ESP image validation passed. Current app remains active until COMMIT.\nCommit target MAC b4:a6:4a:7a:fd:a8; app SHA-256 b3d1c6150de5d8d716b009e31b24fcef4c80c5b12e6b45f55769395fc16fe4f2; source tree 3b75333361c2826498520ef2a18dd76845cc1bfa3039df050f2c4a949ace259e; state dirty.\nReceiver selected the verified image. It may now restart in software.\n"
+    }
+  ],
+  "dtr": false,
+  "expected_mac": "b4:a6:4a:7a:fd:a8",
+  "fault_package": null,
+  "finished_utc": "2026-12-08T19:22:27.332584+00:00",
+  "good_package": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wanderer-intake-20261208-001\\new-board-rift-candidate-002\\ota-app-only",
+  "initial_snapshot": {
+    "ota_status": {
+      "image_state": 2,
+      "inactive_offset": 1638400,
+      "qualification_reject": false,
+      "request_id": 0,
+      "running_offset": 65536,
+      "selected_offset": 65536,
+      "slot_bytes": 1572864,
+      "source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+      "source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+      "state_result": 0,
+      "type": "ota_status"
+    },
+    "status": {
+      "arena_capacity": 101376,
+      "arena_used": 101376,
+      "batch_updates": true,
+      "bench_steps": 1,
+      "board": "ESP32-2432S028R-ILI9341",
+      "build_identity": "VISIONS_BUILD:244194ff7912:clean:ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+      "cap_fps": 30,
+      "chip": "ESP32-D0WD-V3",
+      "clamped_simulation_us": 642846,
+      "compute": true,
+      "cores": 2,
+      "cpu_mhz": 240,
+      "cpu_sampler": true,
+      "cpu_ticks": [
+        1324508,
+        641916,
+        1324508,
+        1271820
+      ],
+      "damage": false,
+      "dropped_steps": 2194,
+      "failure": "",
+      "flash_bytes": 4194304,
+      "flash_hz": 40000000,
+      "heap_free": 126696,
+      "heap_min": 119960,
+      "height": 240,
+      "horizon_override_row": -1,
+      "hud": false,
+      "input_drops": 0,
+      "largest_block": 86004,
+      "lcd_hz": 40000000,
+      "loop_stack_hwm_bytes": 4028,
+      "mac": "b4:a6:4a:7a:fd:a8",
+      "model": "default",
+      "palette": 2,
+      "parallel": true,
+      "paused": false,
+      "prepare_before_wait": true,
+      "preset": 0,
+      "psram_bytes": 0,
+      "ready": true,
+      "request_id": 0,
+      "rotation": 5,
+      "scene": "atlas-celestial",
+      "schema": 1,
+      "seed": 1096043587,
+      "source": "244194ff7912",
+      "source_dirty": false,
+      "step": 61407,
+      "strip_bytes": 20480,
+      "strip_rows": 16,
+      "telemetry_drops": 0,
+      "touch_ready": true,
+      "transition_us": 80716,
+      "transport": "window",
+      "type": "status",
+      "width": 320,
+      "worker_stack_hwm_bytes": 3452,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  "last_valid_snapshot": {
+    "ota_status": {
+      "image_state": 2,
+      "inactive_offset": 65536,
+      "qualification_reject": false,
+      "request_id": 0,
+      "running_offset": 1638400,
+      "selected_offset": 1638400,
+      "slot_bytes": 1572864,
+      "source_commit": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+      "source_tree_sha256": "3b75333361c2826498520ef2a18dd76845cc1bfa3039df050f2c4a949ace259e",
+      "state_result": 0,
+      "type": "ota_status"
+    },
+    "status": {
+      "arena_capacity": 101376,
+      "arena_used": 101376,
+      "board": "ESP32-2432S028R-ILI9341",
+      "build_identity": "VISIONS_BUILD:8a5cab55e814:dirty:3b75333361c2826498520ef2a18dd76845cc1bfa3039df050f2c4a949ace259e",
+      "cap_fps": 30,
+      "chip": "ESP32-D0WD-V3",
+      "clamped_simulation_us": 108063,
+      "compute": true,
+      "cores": 2,
+      "cpu_mhz": 240,
+      "cpu_sampler": true,
+      "cpu_ticks": [
+        1048,
+        253,
+        1048,
+        854
+      ],
+      "damage": false,
+      "dropped_steps": 2,
+      "failure": "",
+      "flash_bytes": 4194304,
+      "flash_hz": 40000000,
+      "heap_free": 128084,
+      "heap_min": 122568,
+      "height": 240,
+      "horizon_override_row": -1,
+      "hud": false,
+      "input_drops": 0,
+      "largest_block": 86004,
+      "lcd_hz": 40000000,
+      "loop_stack_hwm_bytes": 4332,
+      "mac": "b4:a6:4a:7a:fd:a8",
+      "model": "default",
+      "palette": 1,
+      "parallel": true,
+      "paused": false,
+      "preset": 1,
+      "psram_bytes": 0,
+      "ready": true,
+      "request_id": 0,
+      "rotation": 5,
+      "scene": "voxelworld",
+      "schema": 1,
+      "seed": 1464816204,
+      "source": "8a5cab55e814",
+      "source_dirty": true,
+      "step": 282,
+      "strip_bytes": 20480,
+      "strip_rows": 16,
+      "telemetry_drops": 0,
+      "touch_ready": true,
+      "transition_us": 144376,
+      "transport": "stream",
+      "type": "status",
+      "width": 320,
+      "worker_stack_hwm_bytes": 3436,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  "operator": "Root; owner-authorized mission development update",
+  "outcome": "PASS",
+  "port": "COM28",
+  "rts": false,
+  "schema": 1,
+  "scope": "Qualification-only dual-OTA WANDERER bridge; app-only, no support-image writes",
+  "started_utc": "2026-12-08T19:21:10.957645+00:00",
+  "suite": "wanderer-rift-candidate-first-frame"
+}

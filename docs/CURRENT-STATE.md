@@ -27,9 +27,15 @@ The active epic now also supports physical testing of CYD-WANDER and
 CYD-WANDERER as remote agents iterate. Preserve tested commits and separate
 board/firmware evidence. Current no-BOOT resident updates are verified on this
 board; old-MAC benchmark helpers remain unchanged. The WANDERER new-MAC
-app-only package and WANDER pending-only bridge are under offline review;
-neither is installed. Automatic ROM entry failed read-only; RTS reset restored
-the normal app. Preserve App0 until the foreign-app rollback path is qualified.
+app-only package passed review and [physical first-frame startup](../experiments/voxel-worlds-003/research/cyd-wanderer-intake-20261208-001/install-candidate-002/receipt.json)
+at19:22UTC. The **current live trial** is App1 0x190000 VALID, base8a5cab plus
+dirtytree3b753333, appb3d1c615…16fe4f2/710928 B. It boots Amber Rift/voxelworld
+P1 with HUDoff/native320x240/CPU240/LCD40. Bounded scene/steering timing is
+next; no WANDERER FPS or owner visual acceptance claim yet. The scoped
+`restore_source244.py` return tool has passed offline admission and retains
+the normal resident receiver in both directions. WANDER's pending-only bridge
+remains offline. Automatic ROM entry failed read-only; RTS reset restored
+the normal app. Return to A6 App0 before any pending-only WANDER audition.
 
 ## Historical image and reboot pause — 2026-12-05
 

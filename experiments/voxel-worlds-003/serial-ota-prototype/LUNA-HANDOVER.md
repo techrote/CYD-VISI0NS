@@ -22,17 +22,19 @@ retains the private factory-backup identity, observed factory table, scoped
 new-MAC package,13 offline admission tests, reviewed installer, verified four
 ROM writes, initial software-reset liveness and normal resident commit.
 The standard old-layout migration guard was not weakened.
+Use the [new-board operator guide](NEW-BOARD-OPERATOR-20261208.md);
+the original QUALIFICATION packet is historical loader-suite evidence.
 
-Installed app: clean source `244194ff7912dbb7edfe845def887e81677a584f`, tree
+Protected baseline app: clean source `244194ff7912dbb7edfe845def887e81677a584f`, tree
 `ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b`,
 986112 B SHA256
 `a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da`.
 New-board resident commit captured `ota_self_test.pass=true` with allocation,
 LCD-frame,touch-ready,serial-drain checks. A second normal resident commit now
-protects the baseline in **selected/running `0x10000` VALID**:
+protected the baseline in **selected/running `0x10000` VALID**:
 [slot0 receipt](../evidence/fresh-cyd-intake-2026-12-08-001/resident-baseline-slot0-001/receipt.json).
-App1 still holds the same bytes from the first commit; do not infer simultaneous
-metadata from sequential receipts. Current audition is Aurora Fjords/atlas-celestial P0/palette2,
+That was followed by the WANDERER trial below. The pre-trial accepted audition
+was Aurora Fjords/atlas-celestial P0/palette2,
 batch1/prepare1/compute1/parallel1/window16/cap30,HUDoff/damageoff,
 params(.5,.5),horizonauto,unpaused and advancing. COM28 is closed between tests.
 Owner accepted the physical image/animation (“Image and animation look amazing.”).
@@ -57,13 +59,29 @@ Automatic ROM entry failed in a read-only probe (wrong boot mode0x13); no flash
 write occurred. A subsequent single RTS reset recovered the normal app. Use
 resident updates; do not assume ROM recovery works without a button.
 
-Next: review/qualify the new-MAC WANDERER side-chasm app-only bridge, preserving
-its independent source8a5cab plus patched tree3b7533. WANDER requires an opt-in
+**Live trial at19:22UTC:** WANDERER side-chasm candidate002 is installed in
+selected/running **App1 0x190000 VALID**, with retained first-frame PASS.
+[Install receipt](../research/cyd-wanderer-intake-20261208-001/install-candidate-002/receipt.json).
+Base source `8a5cab55e814993361ba0aa3724746eacaa110a4`, dirty input tree
+`3b75333361c2826498520ef2a18dd76845cc1bfa3039df050f2c4a949ace259e`, app710928 B
+SHA `b3d1c6150de5d8d716b009e31b24fcef4c80c5b12e6b45f55769395fc16fe4f2`.
+It boots voxelworld P1/palette1/seed1464816204, stream16, compute/rasterworker,
+HUDoff,cap30, native320x240/CPU240/LCD40. Ready heap128084/largest86004.
+COM28 closed. No WANDERER FPS/touch/owner visual acceptance claim yet.
+The matching isolated source checkout owns package admission; do not override
+the rootab fingerprint to make it accept the candidate. After bounded scene/
+steering tests, use `restore_source244.py` in that research directory, with
+explicitphysical/commit and freshoutput, to return A6 to App0 and retain its
+first-frame/VALID. That tool's plan-only check passes. Do not confuse this
+resident WANDERER return with the pending-only WANDER design.
+
+Next: finish/run the separately reviewed WANDERER route/steer timing rig.
+WANDER requires an opt-in
 dual identity marker and separate host adapter: its CYD_WANDER_BUILD provenance
 remains authoritative; VISIONS_BUILD is only the current receiver's transport
 token. Keep A6 App0 VALID and audition WANDER only pending in App1, with actual
-on-device table/App0 digest checks and explicit invalid/rollback return. No
-foreign package has been installed yet. Track remote heads separately from
+on-device table/App0 digest checks and explicit invalid/rollback return. WANDER
+itself is not installed. Track remote heads separately from
 tested binaries. Exact Radiance optimization is isolated in a source244 worktree.
 Longer all72 ordinary batch-enabled tests, route/motion/optical/endurance and
 finite async display remain distinct work.

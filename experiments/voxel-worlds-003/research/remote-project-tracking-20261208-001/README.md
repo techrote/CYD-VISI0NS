@@ -32,3 +32,26 @@ For each candidate:
 Old December5 VISIONS timings belong to its previous board. New-board onboarding
 proves installation, self-test/VALID and visible animation, without a new FPS
 claim. The current source244 baseline and external-project tests stay separate.
+
+## Later observed heads and CI failures
+
+[Heads002](heads-002.json) is a read-only19:18UTC snapshot. Main WANDER and the
+selected WANDERER side-chasm source stayed unchanged, while specialist/research
+branches advanced. This is observation, not a scheduling or auto-merge rule.
+
+- WANDER worlds f65a5bc: [run48137015306](https://github.com/techrote/CYD-WANDER/actions/runs/48137015306)
+  fails native campaign bounds (`preset<3,palette<8`) and the Chromium
+  two-complete-journal-record assertion. Full CLI failed-job log and SHA receipt
+  are `wander-ci-48137015306.log/.json`. Do not simply widen expectations
+  without reconciling the content/save format contract.
+- WANDER embedded abb3dbc: [run48140224570](https://github.com/techrote/CYD-WANDER/actions/runs/48140224570)
+  fails firmware compilation on missing `wander/journal_transfer.h`; the web
+  bridge references legacy/continuation APIs absent from its current headers.
+  The Firefox job also lacks Playwright. Full CLI failed-job log and SHA receipt
+  are `wander-ci-48140224570.log/.json`. Native campaign/game checks earlier in
+  that log pass; this is not a claim that every native check failed.
+
+Newer heads appeared during this review. Preserve each run's SHA and do not
+attribute these failures to main e376edd or to later commits. The first physical
+WANDER bridge stays pinned to main e376edd; the WANDERER trial is independent
+base8a5cab plus its archived overlay. No donor branch or issue was modified.

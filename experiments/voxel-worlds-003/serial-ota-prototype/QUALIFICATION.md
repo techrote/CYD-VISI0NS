@@ -1,5 +1,12 @@
 # Resident serial updater — current review packet
 
+**8 December2026 operational notice:** the board has changed. Use the
+[new-board operator guide](NEW-BOARD-OPERATOR-20261208.md) and
+[canonical live state](../../../docs/CURRENT-STATE.md). The historical006/MAC
+b8:bb:11:82:b2:24 commands/results below describe the original loader
+qualification; they are not the current specimen, selected image or upload
+command. Its fault-suite evidence remains authoritative for that checkpoint.
+
 The implementation review and current physical results are in
 [serial-loader-review-001](../research/serial-loader-review-001.md). The original
 README and older packages record the development checkpoints; this page is the

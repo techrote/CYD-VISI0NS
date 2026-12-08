@@ -12,8 +12,8 @@ graphics are the focus; no PSRAM, radio, audio or auxiliary processor is require
 
 The new COM28 specimen, MAC `b4:a6:4a:7a:fd:a8`, is installed and has passed
 a resident serial update, retained first-frame self-test and VALID-slot checks.
-It runs the unchanged source244194f voxel build and displays animated Aurora
-Fjords. [New-board evidence](experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/README.md)
+Its qualified baseline is the unchanged source244194f voxel build; the owner
+accepted animated Aurora Fjords. [New-board evidence](experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/README.md)
 records the private factory backup, explicit approval, layout change and exact
 firmware provenance. December5 measurements below remain specific to the old
 board. The resumed epic now also supports CYD-WANDER and CYD-WANDERER testing.
@@ -24,7 +24,9 @@ endpoints. Coral Labyrinth/Manta Drift/Stellar Estuary average18.87/15.87/10.87
 software FPS at fixed N1. The first two pass12FPS in every sample; Stellar
 Estuary needs optimization. These are image-specific firmware timings, separate
 from optical scanout and the accepted Aurora audition. The resident source244
-baseline is now protected in selected/running App0 VALID.
+baseline is protected in App0. A separately source-pinned WANDERER side-chasm
+trial has since passed first-frame startup in App1 VALID; see the
+[current board record](docs/CURRENT-STATE.md) for live test/return state.
 
 ![Native software endpoints for the new-board baseline; not LCD photographs](experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/analysis-capture-002/native-endpoint-contact-sheet.png)
 
