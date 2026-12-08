@@ -11,7 +11,12 @@
 using namespace visions;
 using namespace visions::population;
 namespace {
-constexpr size_t Bytes=99328,Cells=4096,Cache=2560,EmissionOffset=Cells*3,ImageOffset=EmissionOffset+Cache*4;
+#if defined(VISIONS_RADIANCE_EXACT_HOTPATH) || defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
+constexpr size_t Bytes=99584;
+#else
+constexpr size_t Bytes=99328;
+#endif
+constexpr size_t Cells=4096,Cache=2560,EmissionOffset=Cells*3,ImageOffset=EmissionOffset+Cache*4;
 void require(bool ok,const char* why){if(!ok){std::fprintf(stderr,"FAIL %s\n",why);std::exit(1);}}
 struct Instance {
  std::vector<uint32_t> words;Arena arena;std::unique_ptr<Scene> scene;

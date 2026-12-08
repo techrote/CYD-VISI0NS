@@ -19,6 +19,11 @@
 #endif
 
 namespace visions { namespace population {
+#if defined(VISIONS_RADIANCE_EXACT_HOTPATH) || defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
+constexpr size_t RadianceArenaBytes=99584;
+#else
+constexpr size_t RadianceArenaBytes=99328;
+#endif
 const SceneInfo kInfo[SceneCount] = {
   {"gate", "GATE", "Polar tunnel", "Perspective tunnel with cached quadrant geometry and three procedural materials", "Travel", "Twist", {"Ember vault", "Circuit throat", "Liquid aperture"}, 76800, 0x47415445u},
   {"ashfire", "ASHFIRE", "Cellular heat", "Wind-driven stochastic heat diffusion with smooth reconstruction", "Fuel", "Crosswind", {"Furnace", "Spirit flames", "Solar corona"}, 19360, 0x41534846u},
@@ -98,9 +103,9 @@ const SceneInfo kInfo[SceneCount] = {
   ,{"nimbus-skies", "NIMBUS SKIES", "Layered cloud landscapes", "Animated cloud layers, alpine peaks and atmospheric depth", "Travel speed", "Eye height", {"Silver Cloudsea", "Sunset Anvil", "Boreal Cirrus"}, 100864, 0x4e494d53u}
   ,{"nimbus-climes", "FLOATING CLIMES", "Layered cloud landscapes", "Cloudbound archipelagos, storm basins and rolling green hills", "Travel speed", "Eye height", {"Skyglass Archipelago", "Thunderhead Basin", "Emerald Stratus"}, 100864, 0x4e494d43u}
   ,{"nimbus-expeditions", "CLOUD EXPEDITIONS", "Layered cloud landscapes", "Continuous descents through moving cloud decks and canyon terrain", "Travel speed", "Eye height", {"Veilfall Gorge", "Tempest Run", "Sunlit Cloudpass"}, 100864, 0x4e494d45u}
-  ,{"radiance-polar", "POLAR RADIANCE", "Emissive voxel landscapes", "Folded auroral curtains above islands, dunes and alpine terrain", "Travel speed", "Eye height", {"Verdigris Aurora", "Magenta Veil", "Polar Crown"}, 99328, 0x52414450u}
-  ,{"radiance-nebula", "NEBULAR REALMS", "Emissive voxel landscapes", "Luminous plumes, nebular bands and glowing estuary mist", "Travel speed", "Eye height", {"Helium Gardens", "Violet Nebula", "Stellar Estuary"}, 99328, 0x5241444eu}
-  ,{"radiance-expeditions", "RADIANT EXPEDITIONS", "Emissive voxel landscapes", "Continuous descents through auroral, electrical and amber light fields", "Travel speed", "Eye height", {"Aurora Chasm", "Ionfall Run", "Amberlight Descent"}, 99328, 0x52414445u}
+  ,{"radiance-polar", "POLAR RADIANCE", "Emissive voxel landscapes", "Folded auroral curtains above islands, dunes and alpine terrain", "Travel speed", "Eye height", {"Verdigris Aurora", "Magenta Veil", "Polar Crown"}, RadianceArenaBytes, 0x52414450u}
+  ,{"radiance-nebula", "NEBULAR REALMS", "Emissive voxel landscapes", "Luminous plumes, nebular bands and glowing estuary mist", "Travel speed", "Eye height", {"Helium Gardens", "Violet Nebula", "Stellar Estuary"}, RadianceArenaBytes, 0x5241444eu}
+  ,{"radiance-expeditions", "RADIANT EXPEDITIONS", "Emissive voxel landscapes", "Continuous descents through auroral, electrical and amber light fields", "Travel speed", "Eye height", {"Aurora Chasm", "Ionfall Run", "Amberlight Descent"}, RadianceArenaBytes, 0x52414445u}
 #endif
 };
 const SceneInfo& kOceanInfo = kInfo[OceanIndex];

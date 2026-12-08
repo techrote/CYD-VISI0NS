@@ -9,6 +9,13 @@ namespace {
 constexpr int Side=64,Mask=63,Cells=4096,QMask=32767,Pixels=kWidth*kHeight;
 constexpr int CW=64,CH=40,Cache=CW*CH,Depth=168,Layers=4;
 constexpr int distances[Layers]={18,38,72,124};
+#if defined(VISIONS_RADIANCE_EXACT_HOTPATH)
+#define VISIONS_RADIANCE_EXACT_DEPTH_CLASS 1
+#define VISIONS_RADIANCE_EXACT_PREPARE_RAYS 1
+#endif
+#if defined(VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP)
+#define VISIONS_RADIANCE_EXACT_RECONSTRUCT_ROW_LUT 1
+#endif
 struct RGB { uint8_t r,g,b; };
 struct Theme { RGB sky0,sky1,water,soil,rock,plant,cloud0,cloud1; int horizon,focal,margin; };
 constexpr Theme themes[]={
@@ -45,6 +52,35 @@ uint8_t reconstruct(const uint8_t* field,int x,int y){
  auto channel=[&](unsigned shift){const int p=int((a>>shift)&15u),q=int((b>>shift)&15u),r=int((c>>shift)&15u),s=int((d>>shift)&15u);return unsigned(((p*(5-fx)+q*fx)*(6-fy)+(r*(5-fx)+s*fx)*fy+15)/30);};
  return uint8_t(channel(4)*16u+channel(0));
 }
+#if defined(VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP)
+struct ReconstructX { uint8_t left,right,fx; };
+ReconstructX reconstructX(int x){
+ const int u=clamp(x-2,0,(CW-1)*5),left=u/5,fx=u%5;
+ // At fx==0 the right sample has zero weight; otherwise left is at most 62.
+ return {uint8_t(left),uint8_t(left+(fx!=0)),uint8_t(fx)};
+}
+#if defined(VISIONS_RADIANCE_EXACT_RECONSTRUCT_ROW_LUT)
+// The 64-aligned row base leaves the low three bits for fy (0..5).
+constexpr std::array<uint16_t,kHeight> reconstructRows(){
+ std::array<uint16_t,kHeight> rows{};
+ for(int y=0;y<kHeight;++y){const int v=y<3?0:y-3>=(CH-1)*6?(CH-1)*6:y-3;rows[unsigned(y)]=uint16_t((v/6)*CW|(v%6));}
+ return rows;
+}
+constexpr auto reconstructionRows=reconstructRows();
+#endif
+uint8_t reconstructMapped(const uint8_t* field,const ReconstructX& x,int y){
+ int base,fy;
+#if defined(VISIONS_RADIANCE_EXACT_RECONSTRUCT_ROW_LUT)
+ const unsigned packed=reconstructionRows[unsigned(y)];base=int(packed&~7u);fy=int(packed&7u);
+#else
+ const int v=clamp(y-3,0,(CH-1)*6);base=(v/6)*CW;fy=v%6;
+#endif
+ const int next=base+(base<(CH-1)*CW?CW:0),fx=x.fx,c0=5-fx,c1=fx,f0=6-fy,f1=fy;
+ const unsigned a=field[base+x.left],b=field[base+x.right],c=field[next+x.left],d=field[next+x.right];
+ auto channel=[&](unsigned shift){const int p=int((a>>shift)&15u),q=int((b>>shift)&15u),r=int((c>>shift)&15u),s=int((d>>shift)&15u);return unsigned(((p*c0+q*c1)*f0+(r*c0+s*c1)*f1+15)/30);};
+ return uint8_t(channel(4)*16u+channel(0));
+}
+#endif
 uint8_t composite(uint8_t ground,uint8_t light){
  const unsigned a=std::min(7u,(unsigned(light>>4)+1u)/2u),b=std::min(7u,(unsigned(light&15u)+1u)/2u);
  if(!a&&!b)return ground;
@@ -57,6 +93,9 @@ uint16_t add565(uint16_t a,uint16_t b){const unsigned r=std::min(31u,unsigned(a>
 class Radiance final:public Scene {
  const unsigned family_;unsigned world_=0;uint32_t seed_=0,frame_=0;
  int x_=0,y_=0,eye_=0,yaw_=0,horizon_=-1;
+#if defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
+ int16_t *prepare_rx_=nullptr,*prepare_ry_=nullptr;
+#endif
  uint8_t *height_=nullptr,*material_=nullptr,*density_=nullptr,*cloud_=nullptr,*image_=nullptr;
  uint16_t colors_[161]{},sky_[kHeight]{},emission_[64]{};
  const Theme& theme()const{return themes[world_];}
@@ -120,23 +159,66 @@ class Radiance final:public Scene {
  }
  void prepare(){const int hor=horizon(),focal=theme().focal,dx=sine(uint32_t(yaw_)+16384u),dy=sine(uint32_t(yaw_));
   for(int y=0;y<kHeight;++y)sky_[y]=pack(blend(theme().sky0,theme().sky1,clamp(y*255/std::max(1,hor),0,255)));
-  for(int row=0;row<CH;++row)for(int col=0;col<CW;++col){const int px=col*5+2,py=row*6+3,rx=(dx-dy*(px-kWidth/2)/190)/128,ry=(dy+dx*(px-kWidth/2)/190)/128;const unsigned i=unsigned(row*CW+col);uint8_t prefix=0;
+#if defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
+  // These rays depend on column and yaw only; retain row-major cache writes below.
+  for(int col=0;col<CW;++col){const int px=col*5+2,offset=px-kWidth/2;prepare_rx_[col]=int16_t((dx-dy*offset/190)/128);prepare_ry_[col]=int16_t((dy+dx*offset/190)/128);}
+#endif
+  for(int row=0;row<CH;++row)for(int col=0;col<CW;++col){const int py=row*6+3;const unsigned i=unsigned(row*CW+col);uint8_t prefix=0;
+#if defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
+   const int rx=prepare_rx_[col],ry=prepare_ry_[col];
+#else
+   const int px=col*5+2,rx=(dx-dy*(px-kWidth/2)/190)/128,ry=(dy+dx*(px-kWidth/2)/190)/128;
+#endif
    for(unsigned l=0;l<Layers;++l){const int z=distances[l],h=eye_-(py-hor)*z/focal;
     const uint8_t light=glow(uint32_t(x_+rx*z),uint32_t(y_+ry*z),h,l);prefix=accumulate(prefix,light>>4,light&15u);cloud_[l*Cache+i]=prefix;}
   }
  }
  void columns(unsigned begin,unsigned end,bool parallel){const int dx=sine(uint32_t(yaw_)+16384u),dy=sine(uint32_t(yaw_)),hor=horizon(),focal=theme().focal;
   for(unsigned w=begin;w<end;++w){const int x=int(voxelColumn(w,parallel,false)),rx=(dx-dy*(x-kWidth/2)/190)/128,ry=(dy+dx*(x-kWidth/2)/190)/128;
-   uint32_t sx=uint32_t(x_+rx*2),sy=uint32_t(y_+ry*2);int ceiling=kHeight;uint8_t depth[kHeight];std::fill(depth,depth+kHeight,uint8_t(255));
+#if defined(VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP)
+   const auto reconstruct_x=reconstructX(x);
+#endif
+   uint32_t sx=uint32_t(x_+rx*2),sy=uint32_t(y_+ry*2);int ceiling=kHeight;uint8_t depth[kHeight];
+#if defined(VISIONS_RADIANCE_EXACT_DEPTH_CLASS)
+   std::fill(depth,depth+kHeight,uint8_t(Layers));
+#else
+   std::fill(depth,depth+kHeight,uint8_t(255));
+#endif
    for(int z=2;z<=Depth&&ceiling>0;++z){const unsigned wx=(sx>>9)&Mask,wy=(sy>>9)&Mask,i=wy*Side+wx;sx+=uint32_t(rx);sy+=uint32_t(ry);const int h=height_[i],n=(eye_-h)*focal;
     if(!voxelVisible(n,z,ceiling-hor))continue;
     const int top=std::max(0,hor+voxelDivideByDepth(n,unsigned(z),reciprocal[unsigned(z)]));const unsigned m=material_[i];int shade=2+(h-int(height_[wy*Side+((wx+1)&Mask)]))/4-(h-int(height_[((wy+1)&Mask)*Side+wx]))/6;
     if(m==0)shade+=osc(wx*3100u+wy*1700u+frame_*41u,1);
     shade=clamp(voxelFog(clamp(shade,1,3),0,clamp((z-34)*2,0,224)),0,3);
-    const int code=1+int(m)*4+shade;for(int y=ceiling-1;y>=top;--y){depth[y]=uint8_t(z);image_[y*kWidth+x]=uint8_t(y==top?std::min(1+int(m)*4+3,code+1):code);}ceiling=top;
+    const int code=1+int(m)*4+shade;
+#if defined(VISIONS_RADIANCE_EXACT_DEPTH_CLASS)
+    // Classify a visible depth once, then reuse that layer count for its pixels.
+    const uint8_t layer_count=uint8_t(prefixCount(unsigned(z)));
+#endif
+    for(int y=ceiling-1;y>=top;--y){
+#if defined(VISIONS_RADIANCE_EXACT_DEPTH_CLASS)
+     depth[y]=layer_count;
+#else
+     depth[y]=uint8_t(z);
+#endif
+     image_[y*kWidth+x]=uint8_t(y==top?std::min(1+int(m)*4+3,code+1):code);
+    }
+    ceiling=top;
    }
    for(int y=ceiling-1;y>=0;--y)image_[y*kWidth+x]=0;
-   for(int y=0;y<kHeight;++y){const unsigned n=prefixCount(depth[y]);if(n){auto& code=image_[y*kWidth+x];code=composite(code,reconstruct(cloud_+(n-1)*Cache,x,y));}}
+   for(int y=0;y<kHeight;++y){
+#if defined(VISIONS_RADIANCE_EXACT_DEPTH_CLASS)
+    const unsigned n=depth[y];
+#else
+    const unsigned n=prefixCount(depth[y]);
+#endif
+    if(n){auto& code=image_[y*kWidth+x];
+#if defined(VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP)
+     code=composite(code,reconstructMapped(cloud_+(n-1)*Cache,reconstruct_x,y));
+#else
+     code=composite(code,reconstruct(cloud_+(n-1)*Cache,x,y));
+#endif
+    }
+   }
   }
  }
  void project(ComputeExecutor* worker){prepare();if(!worker){columns(0,kWidth,false);return;}worker->forRows(kWidth,[](void* p,unsigned a,unsigned b){static_cast<Radiance*>(p)->columns(a,b,true);},this);}
@@ -144,7 +226,15 @@ class Radiance final:public Scene {
  explicit Radiance(unsigned family):family_(family){}
  const SceneInfo& info()const override{return kInfo[RadiancePolarIndex+family_];}
  bool supportsParallelUpdate()const override{return true;}
- bool init(Arena& a,uint32_t seed,unsigned preset)override{height_=a.array<uint8_t>(Cells);material_=a.array<uint8_t>(Cells);density_=a.array<uint8_t>(Cells);cloud_=a.array<uint8_t>(Cache*Layers);image_=a.array<uint8_t>(Pixels);if(!height_||!material_||!density_||!cloud_||!image_)return false;
+ bool init(Arena& a,uint32_t seed,unsigned preset)override{height_=a.array<uint8_t>(Cells);material_=a.array<uint8_t>(Cells);density_=a.array<uint8_t>(Cells);cloud_=a.array<uint8_t>(Cache*Layers);image_=a.array<uint8_t>(Pixels);
+#if defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
+  prepare_rx_=a.array<int16_t>(CW);prepare_ry_=a.array<int16_t>(CW);
+#endif
+  if(!height_||!material_||!density_||!cloud_||!image_
+#if defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
+   ||!prepare_rx_||!prepare_ry_
+#endif
+  )return false;
   world_=family_*3+preset%3;seed_=seed?seed:info().default_seed;frame_=0;horizon_=-1;x_=9*256;y_=center(x_);eye_=desiredEye(x_,0.5f);yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);terrain();buildColors();project(nullptr);return !a.failed();}
  // Frame/camera state advance every time; cloud-depth caches and native image
  // are render products and can be rebuilt once after a hidden update group.
@@ -165,7 +255,11 @@ class Radiance final:public Scene {
  void audit(RadianceAudit& a)const{unsigned active=0,dual=0;bool valid=true;for(int i=0;i<Cache;++i){unsigned prev=0;for(unsigned l=0;l<Layers;++l){const unsigned v=cloud_[l*Cache+i];valid=valid&&(v>>4)>=(prev>>4)&&(v&15u)>=(prev&15u);prev=v;}active+=prev!=0;dual+=(prev>>4)&&(prev&15u);}a={x_,y_,eye_,height_[column(x_,y_)],frame_,active,dual,valid};}
 #endif
 };
+#if defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
+static_assert(Cells*3+Cache*Layers+Pixels+sizeof(int16_t)*CW*2==99584,"arena accounting");
+#else
 static_assert(Cells*3+Cache*Layers+Pixels==99328,"arena accounting");
+#endif
 static_assert(sizeof(Radiance)<1152,"bounded scene object");
 }
 Scene* makeRadiancePolar(){return new(std::nothrow)Radiance(0);}
@@ -176,6 +270,9 @@ bool radianceOracle(){
  for(unsigned p=0;p<256;++p)for(unsigned a=0;a<16;++a)for(unsigned b=0;b<16;++b){const unsigned hi=std::min(15u,p/16+a),lo=std::min(15u,p%16+b);if(accumulate(uint8_t(p),a,b)!=hi*16+lo)return false;}
  for(unsigned d=0;d<256;++d){unsigned n=0;for(int z:distances)n+=unsigned(z)<d;if(prefixCount(d)!=n)return false;}
  std::array<uint8_t,Cache> field{};for(unsigned value:{0u,1u,16u,127u,255u}){field.fill(uint8_t(value));for(int y=0;y<kHeight;++y)for(int x=0;x<kWidth;++x)if(reconstruct(field.data(),x,y)!=value)return false;}
+#if defined(VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP)
+ for(unsigned mode=0;mode<3;++mode){for(unsigned i=0;i<Cache;++i)field[i]=uint8_t(mode==0?i*37u+11u:mode==1?mix(i*0x9e3779b9u)&255u:((i/CW)^i)&255u);for(int y=0;y<kHeight;++y)for(int x=0;x<kWidth;++x)if(reconstructMapped(field.data(),reconstructX(x),y)!=reconstruct(field.data(),x,y))return false;}
+#endif
  for(unsigned g=0;g<=16;++g)for(unsigned l=0;l<256;++l){const unsigned out=composite(uint8_t(g),uint8_t(l));if(!l&&out!=g)return false;if(g&&(out<1||out>160||(out-1)%16!=(g-1)%16))return false;if(!g&&l&&out<193)return false;}
  return true;
 }
