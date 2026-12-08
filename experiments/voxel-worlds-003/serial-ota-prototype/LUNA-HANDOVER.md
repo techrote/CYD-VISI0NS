@@ -28,9 +28,11 @@ Installed app: clean source `244194ff7912dbb7edfe845def887e81677a584f`, tree
 986112 B SHA256
 `a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da`.
 New-board resident commit captured `ota_self_test.pass=true` with allocation,
-LCD-frame,touch-ready,serial-drain checks; selected/running `0x190000` VALID.
-The verified original app remains in0x10000; do not claim both slots have
-VALID metadata. Current audition is Aurora Fjords/atlas-celestial P0/palette2,
+LCD-frame,touch-ready,serial-drain checks. A second normal resident commit now
+protects the baseline in **selected/running `0x10000` VALID**:
+[slot0 receipt](../evidence/fresh-cyd-intake-2026-12-08-001/resident-baseline-slot0-001/receipt.json).
+App1 still holds the same bytes from the first commit; do not infer simultaneous
+metadata from sequential receipts. Current audition is Aurora Fjords/atlas-celestial P0/palette2,
 batch1/prepare1/compute1/parallel1/window16/cap30,HUDoff/damageoff,
 params(.5,.5),horizonauto,unpaused and advancing. COM28 is closed between tests.
 Owner accepted the physical image/animation (“Image and animation look amazing.”).
@@ -43,12 +45,28 @@ benchmark rigs still pin the old MAC. Use new-board-scoped adapters/packages;
 do not globally replace old identity or reinterpret old receipts. The source
 fingerprint stays unchanged; host manifest rebinding did not rebuild firmware.
 
-Next: finish new-board baseline adapter review/native references and physically
-measure a bounded representative baseline; inspect/pin current CYD-WANDER and
-CYD-WANDERER heads/builds, then prepare independent safe qualification plans.
-Do not install an external app that removes the resident receiver without
-first documenting the return path. Longer all72 ordinary batch-enabled tests,
-route/motion/optical/endurance and finite async display remain distinct work.
+The [new-board baseline](../evidence/new-board-baseline-20261208-001/analysis-capture-002/report.md)
+is closed: three N1 cohorts/288 measured frames, exact three native endpoints,
+independent UART replay and host/source freeze PASS. P50 complete intervals are
+52.998 ms Coral Labyrinth,62.998 ms Manta Drift,91.999 ms Stellar Estuary.
+The first two pass12FPS in96/96 intervals; Stellar passes0/96. All20/24/28/30
+deadlines fail here. App1 was active during capture; the later App0 commit is
+not a remeasurement. Negative capture001 and its unsupported-model cause remain.
+
+Automatic ROM entry failed in a read-only probe (wrong boot mode0x13); no flash
+write occurred. A subsequent single RTS reset recovered the normal app. Use
+resident updates; do not assume ROM recovery works without a button.
+
+Next: review/qualify the new-MAC WANDERER side-chasm app-only bridge, preserving
+its independent source8a5cab plus patched tree3b7533. WANDER requires an opt-in
+dual identity marker and separate host adapter: its CYD_WANDER_BUILD provenance
+remains authoritative; VISIONS_BUILD is only the current receiver's transport
+token. Keep A6 App0 VALID and audition WANDER only pending in App1, with actual
+on-device table/App0 digest checks and explicit invalid/rollback return. No
+foreign package has been installed yet. Track remote heads separately from
+tested binaries. Exact Radiance optimization is isolated in a source244 worktree.
+Longer all72 ordinary batch-enabled tests, route/motion/optical/endurance and
+finite async display remain distinct work.
 Historical paragraphs below identify the board/image named at that checkpoint.
 
 

@@ -1,0 +1,11 @@
+{
+  "outcome": "FAILED_NO_AUTOMATIC_RETRY",
+  "expected_mac": "b4:a6:4a:7a:fd:a8",
+  "port": "COM28",
+  "reset_once": false,
+  "scope": "Initial startup and telemetry liveness; not FPS, panel readback or pending-OTA self-test proof",
+  "started_utc": "2026-12-08T18:53:27.107391+00:00",
+  "error": "TimeoutError: timed out waiting for expected JSON telemetry",
+  "finished_utc": "2026-12-08T18:53:35.559208+00:00",
+  "uart_sha256": "f38fe78c570a07b3619fcf83b480d2ca42a9a412330f79729ad81fe5f7ba2733"
+}

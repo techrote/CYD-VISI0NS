@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "outcome": "FAILED_OFFLINE_METADATA_GUARD",
+  "scope": "Native host preparation only; no UART, reset, flash, or board access",
+  "reason": "The first generator draft expected a separate source_tree_sha256 field in native evaluator stdout. The retained executable emits the same exact tree in its complete VISIONS_BUILD marker instead.",
+  "source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+  "source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+  "native_executable_sha256": "cb9e28e3d2c65689ae1af07cddade5f33034692f994e42a66e6a630b73184fd4",
+  "retained_artifact": "atlas-biomes-p0-pal3-s1096043586-f126-c0.ppm",
+  "retained_artifact_sha256": "48a34bd1ad8030e14744b0dc9221108e4921340c0ad2ce66d0152ddfb8196070",
+  "correction": "The generator now validates source, dirty bit, commit, and full tree using the executable's complete build_identity; completed exact oracles are retained under native-oracles-002.",
+  "failed_utc": "2026-12-08"
+}

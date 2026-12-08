@@ -18,6 +18,16 @@ records the private factory backup, explicit approval, layout change and exact
 firmware provenance. December5 measurements below remain specific to the old
 board. The resumed epic now also supports CYD-WANDER and CYD-WANDERER testing.
 
+The [new-board baseline](experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/analysis-capture-002/report.md)
+now records288 measured frames, strict raw-UART replay and three exact native
+endpoints. Coral Labyrinth/Manta Drift/Stellar Estuary average18.87/15.87/10.87
+software FPS at fixed N1. The first two pass12FPS in every sample; Stellar
+Estuary needs optimization. These are image-specific firmware timings, separate
+from optical scanout and the accepted Aurora audition. The resident source244
+baseline is now protected in selected/running App0 VALID.
+
+![Native software endpoints for the new-board baseline; not LCD photographs](experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/analysis-capture-002/native-endpoint-contact-sheet.png)
+
 ## Previous mission CYD — 5 December 2026
 
 The mission CYD (COM28, MAC b8:bb:11:82:b2:24) runs the exact batch-projection candidate: clean source `244194ff7912dbb7edfe845def887e81677a584f`, firmware-input tree `ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b`, app SHA256 `a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da`. The 986,112 B app is selected/running VALID at `0x10000`, with retained first-frame self-test PASS. It keeps app O3 / dependencies O2, CPU 240 / LCD 40 MHz, native 320×240, no PSRAM and no HUD. Static RAM is 42,876 B; each OTA slot retains 586,752 B headroom. The [integration packet](experiments/voxel-worlds-003/evidence/pr-scenes-batch-integration001/README.md) retains all build/source/install proof.

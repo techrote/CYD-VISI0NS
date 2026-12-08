@@ -1,6 +1,6 @@
 # Current recorded state
 
-This is the canonical operational summary, refreshed 2026-12-05. Historical
+This is the canonical operational summary, refreshed 2026-12-08. Historical
 handovers and evidence directories describe their own source/image
 checkpoints. A repository merge or a new host build does not change the
 firmware on a physical board.
@@ -10,15 +10,26 @@ firmware on a physical board.
 COM28 now contains **MAC `b4:a6:4a:7a:fd:a8`**, a separately identified
 classic ESP32-D0WD-V3 rev3.1 with4MiB flash. Owner-authorized bootstrap and a
 normal resident update pass: exact source244194f/appa6bd72…d380da, retained
-first-frame self-test, selected/running0x190000 VALID and animated Aurora Fjords.
+first-frame self-test, and now a second normal commit to **selected/running
+0x10000 VALID** to protect the baseline. Animated Aurora Fjords was restored
+and the owner accepted its image and animation.
 The old MAC and December5 measurements below belong to the previous specimen.
 [New-board intake and source/backup/install evidence](../experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/README.md)
-is authoritative for this change. No new-board FPS claim is made by onboarding.
+is authoritative for onboarding. The separate
+[new-board baseline report](../experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/analysis-capture-002/report.md)
+records288 timed frames and three exact native endpoints: P50 complete
+intervals52.998/62.998/91.999 ms for Coral Labyrinth/Manta Drift/Stellar Estuary.
+The first two meet12FPS in96/96 intervals each; Stellar meets0/96. None meets
+20/24/28/30FPS. These are fixed N1 measurements on this image/board, not a
+cross-board speed comparison or optical cadence measurement.
 
 The active epic now also supports physical testing of CYD-WANDER and
 CYD-WANDERER as remote agents iterate. Preserve tested commits and separate
 board/firmware evidence. Current no-BOOT resident updates are verified on this
-board; old-MAC benchmark helpers remain unchanged.
+board; old-MAC benchmark helpers remain unchanged. The WANDERER new-MAC
+app-only package and WANDER pending-only bridge are under offline review;
+neither is installed. Automatic ROM entry failed read-only; RTS reset restored
+the normal app. Preserve App0 until the foreign-app rollback path is qualified.
 
 ## Historical image and reboot pause — 2026-12-05
 

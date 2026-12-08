@@ -101,9 +101,38 @@ metadata. No button press was needed for startup or the resident update.
 [Audition receipt](audition-001/receipt.json) confirms Aurora Fjords P0/palette2,
 window16/compute1/parallel1/prepare1/batch1/cap30,HUDoff/damageoff,parameters(.5,.5),
 auto horizon and advancing App steps. COM28 closed at the end of each operation.
-Owner image acceptance is pending separately; no FPS, optical, physical touch
+Owner image acceptance is recorded below; no FPS, optical, physical touch
 latency, intentional rollback or long-endurance claim belongs to this intake.
 
 Owner visual acceptance: **“Image and animation look amazing.”** This confirms the displayed audition was visible and accepted; it is not a physical touch-latency or optical FPS measurement.
 
 The old lab branch has advanced remotely with mainline/Prism reconciliation. This intact source244 lab work is recorded on isolated `lab/fresh-cyd-20261208-001`; those remote changes are not overwritten or merged into the measured source.
+
+## Later baseline protection and recovery probe
+
+The separate [new-board baseline](../new-board-baseline-20261208-001/analysis-capture-002/report.md)
+is closed and does not change the scope of the original onboarding receipts.
+Its timing capture used App1. A subsequent
+[second resident commit](resident-baseline-slot0-001/receipt.json) captures the
+normal first-frame PASS and selects/runs **App0 0x10000 VALID** as the protected
+baseline for foreign-app experiments. The
+[restored Aurora receipt](audition-after-baseline-001/receipt.json) confirms
+the original no-HUD controls, advancing animation and the same App0 identity.
+COM28 was closed after that operation.
+
+The [read-only automatic ROM probe](automatic-rom-recovery-readback-001.log)
+failed with wrong boot mode0x13. It did not produce a partition readback and
+performed no flash write. An ensuing non-reset query timed out
+([negative](after-auto-rom-001/receipt.json)); a single scoped RTS reset then
+[recovered the normal VALID app](after-auto-rom-002/receipt.json).
+No owner button was requested. Automatic ROM entry is **not qualified**.
+
+The ESP image-info [record](resident-image-info-001.log) distinguishes the
+full-file app SHA `a6bd72…d380da` from embedded APP digest
+`66a2d27215486c49320d4580208126d073acfeebd3d916f71e20ecc4141d5299`.
+The latter is the value returned by `esp_partition_get_sha256(APP)` and used
+by the proposed foreign-app return guard. A derived expected4096-byte table
+SHA (3072 verified package bytes plus1024 erased FF bytes) is
+`e119a55ad1b68a9988bb9c9e0f00fecfa25c4fb921b3376f08cb0c1b3fa5bcfa`;
+it is **not a host readback**. Future lab firmware must compare actual flash
+bytes on device before calling its table guard passed.

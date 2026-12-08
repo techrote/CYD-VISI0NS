@@ -1,5 +1,6 @@
 """New-board Aurora Fjords controls and liveness, with no benchmark or reset."""
 from datetime import datetime,timezone
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -15,10 +16,16 @@ import qualify as q
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,default=HERE/'audition-001')
+    args=parser.parse_args()
     prior=json.loads((HERE/'resident-qualification-001/receipt.json').read_text(encoding='utf-8'))
     if prior['outcome']!='PASS' or prior['expected_mac']!=prepared.NEW_MAC:
         raise ValueError('New-board resident qualification PASS required')
-    out=HERE/'audition-001';out.mkdir(exist_ok=False)
+    out=args.output.resolve()
+    if not out.is_relative_to(HERE) or out.exists():
+        raise ValueError('Fresh local output required')
+    out.mkdir()
     log=q.RawUartLog(out/'uart.jsonl')
     data=dict(outcome='RUNNING',port='COM28',expected_mac=prepared.NEW_MAC,commands=[],
               started_utc=datetime.now(timezone.utc).isoformat(),scope='Control and software liveness only; no FPS or panel-readback claim')

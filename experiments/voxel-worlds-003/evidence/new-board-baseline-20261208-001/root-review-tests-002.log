@@ -1,0 +1,15 @@
+test_capture_path_must_be_fresh_and_local (test_capture.CaptureGuards.test_capture_path_must_be_fresh_and_local) ... ok
+test_duplicate_json_keys_are_rejected (test_capture.CaptureGuards.test_duplicate_json_keys_are_rejected) ... ok
+test_fixed_window_requires_all_samples_and_native_endpoint_hashes (test_capture.CaptureGuards.test_fixed_window_requires_all_samples_and_native_endpoint_hashes) ... ok
+test_live_identity_accepts_only_new_mac_and_valid_source244_slot (test_capture.CaptureGuards.test_live_identity_accepts_only_new_mac_and_valid_source244_slot) ... ok
+test_native_endpoint_key_rejects_bool_and_float_aliases (test_capture.CaptureGuards.test_native_endpoint_key_rejects_bool_and_float_aliases) ... ok
+test_offline_plan_does_not_construct_link (test_capture.CaptureGuards.test_offline_plan_does_not_construct_link) ... ok
+test_plan_is_three_bounded_fixed_workloads (test_capture.CaptureGuards.test_plan_is_three_bounded_fixed_workloads) ... ok
+test_prelaunch_snapshot_covers_tools_and_detects_drift (test_capture.CaptureGuards.test_prelaunch_snapshot_covers_tools_and_detects_drift) ... ok
+test_raw_uart_audit_proves_no_tx_inside_window (test_capture.CaptureGuards.test_raw_uart_audit_proves_no_tx_inside_window) ... ok
+test_real_new_board_audition_quartet_passes_live_identity_contract (test_capture.CaptureGuards.test_real_new_board_audition_quartet_passes_live_identity_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.330s
+
+OK

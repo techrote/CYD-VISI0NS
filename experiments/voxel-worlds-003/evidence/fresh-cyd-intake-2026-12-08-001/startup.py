@@ -72,7 +72,8 @@ def main():
             raise ValueError('Application did not advance')
         data.update(outcome='BOOTSTRAP_IDENTITY_AND_LIVENESS_PASS',final_snapshot=after,
                     startup_events=reader.records,
-                    pending_ota_self_test='NOT_APPLICABLE_UNTIL_FIRST_RESIDENT_COMMIT')
+                    pending_ota_self_test=('NOT_ASSERTED_BY_READ_ONLY_CHECK_ALREADY_VALID'
+                        if after['ota_status']['image_state']==2 else 'NOT_APPLICABLE_BOOTSTRAP_UNDEFINED'))
     except BaseException as error:
         data.update(outcome='FAILED_NO_AUTOMATIC_RETRY',error=f'{type(error).__name__}: {error}')
         raise

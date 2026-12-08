@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "scope": "NATIVE HOST SOFTWARE ORACLES; no physical FPS/LCD/optical result",
+  "profile": "fixed-N1",
+  "samples": 96,
+  "warmup_frames": 30,
+  "endpoint_app_steps": 126,
+  "target_mac": "b4:a6:4a:7a:fd:a8",
+  "package_source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+  "package_source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+  "package_image_sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da",
+  "package_manifest_sha256": "322e5e2199ae74f768356f1f4cce8dc2d98fc843ea2ad6b8b5fe039ab8d1927a",
+  "firmware_source_fingerprint": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+  "firmware_inputs_dirty": false,
+  "native_executable": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\out\\pr-scenes-batch-native001\\Release\\visions.exe",
+  "native_executable_sha256": "cb9e28e3d2c65689ae1af07cddade5f33034692f994e42a66e6a630b73184fd4",
+  "native_source_dirty": true,
+  "native_build_identity": "VISIONS_BUILD:244194ff7912:dirty:ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+  "native_commands_sha256": "83d05ecd38785aa891eaeef247ef67029d6b38ef26a7136a475f99b6f9d41868",
+  "installation_receipt": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\fresh-cyd-intake-2026-12-08-001\\resident-qualification-001\\receipt.json",
+    "sha256": "063810de1e4efa69da16662718055dac033ce661b8efd72999edcae97794ee6e",
+    "outcome": "PASS",
+    "self_test_pass": true,
+    "expected_mac": "b4:a6:4a:7a:fd:a8",
+    "image_sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da"
+  },
+  "generated_utc": "2026-12-08T18:25:32.376908+00:00",
+  "records": [
+    {
+      "scene": "atlas-biomes",
+      "preset": 0,
+      "palette": 3,
+      "seed": 1096043586,
+      "steps": 126,
+      "arena_bytes": 101376,
+      "frame_hash": "bc4ff5e3f4ded1cb",
+      "state_hash": "29d33c61d3228804",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "atlas-biomes-p0-pal3-s1096043586-f126.png",
+      "rgb565le": "atlas-biomes-p0-pal3-s1096043586-f126.rgb565le",
+      "png_sha256": "8700097e5a87d1403c4882acdd906c539f9bafae5439e41e1680f89276cf84d2",
+      "rgb565le_sha256": "ac81edf00642bc94699f9f9b803951ef16bf24a345b5760b259cc7c12ca193a0"
+    },
+    {
+      "scene": "kinetic-life",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1263095372,
+      "steps": 126,
+      "arena_bytes": 101376,
+      "frame_hash": "1f6c4f5146e7bfc9",
+      "state_hash": "06070e9a70d94248",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "kinetic-life-p2-pal2-s1263095372-f126.png",
+      "rgb565le": "kinetic-life-p2-pal2-s1263095372-f126.rgb565le",
+      "png_sha256": "cd932a62e09a783ecc50458b310c1eb0f0cb271bd15e137cc3ea1b626f1b7b68",
+      "rgb565le_sha256": "1325f85065cd4d065e22132d16b1b3285ab55eb19122c0d9996e96bc397edc4b"
+    },
+    {
+      "scene": "radiance-nebula",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1380009038,
+      "steps": 126,
+      "arena_bytes": 99328,
+      "frame_hash": "6449716b59519b82",
+      "state_hash": "363df4fd9c674da7",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "radiance-nebula-p2-pal2-s1380009038-f126.png",
+      "rgb565le": "radiance-nebula-p2-pal2-s1380009038-f126.rgb565le",
+      "png_sha256": "7c2dba10eeef2fe7fd15cb89a9f4e327c8dcf83300c6df7d0d9ff2859c81f9e8",
+      "rgb565le_sha256": "8c0ea03f80ae8891bc0f22450a6775ace4110a42464fe663172c54ba72b69e21"
+    }
+  ]
+}
