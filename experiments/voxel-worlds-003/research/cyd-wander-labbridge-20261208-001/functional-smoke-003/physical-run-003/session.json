@@ -1,0 +1,892 @@
+{
+  "actual_serial_settings": {
+    "baud": 115200,
+    "dtr": false,
+    "port": "COM28",
+    "rts": false
+  },
+  "baud": 115200,
+  "commit_token": "COMMIT WANDER b4:a6:4a:7a:fd:a8 b097e71334616b286b76ee65664813a01b61c620629316a98a3bfc03fc59ff01 e2d5cc0e370d939a4efab598c142299080282b870c2dfe2b911e8114afef9d41",
+  "committed": true,
+  "device_text": [],
+  "dtr": false,
+  "final_game_status": {
+    "arena_bytes": 101376,
+    "beacons": 0,
+    "complete": false,
+    "frames": 130,
+    "heap_free": 219956,
+    "heap_min": 213312,
+    "input_drops": 0,
+    "lane_q8": 0,
+    "parallel_projection": true,
+    "present_us": 36169,
+    "ready": true,
+    "region": 0,
+    "relics": 0,
+    "strip_bytes": 10240,
+    "surveys": 0,
+    "touch_gap_ms_max": 306,
+    "touch_ready": true,
+    "type": "status",
+    "x_q8": 6144
+  },
+  "finished_utc": "2026-12-08T21:42:34.764968+00:00",
+  "firmware_inputs_sha256": "7d04d1b12a5f9d7e7c20986e43f1624e220e779602feb7c3e66bc3f379d8ac25",
+  "fresh_state_gate": "PASS: region 0, zero beacons/surveys/relics, default camp coordinate",
+  "functional_checks": {
+    "forward_and_reverse_position_changed": true,
+    "frames_advanced": true,
+    "fresh_entry_sequence": true,
+    "fresh_save_gate": true,
+    "journal_and_atlas_open_commands_sent": true,
+    "menu_pause_resume_commands_sent": true,
+    "minimum_free_heap_bytes": 32768,
+    "no_ui_screen_or_physical_touch_claim": true,
+    "successful_nvs_save_ack": true,
+    "walk_stop_stable": true,
+    "zero_input_drops": true
+  },
+  "game_commands": [
+    {
+      "command": "?",
+      "t_ns": 54271129400,
+      "wire_hex": "3f"
+    },
+    {
+      "command": "c",
+      "t_ns": 54333021700,
+      "wire_hex": "63"
+    },
+    {
+      "command": "c",
+      "t_ns": 54592041300,
+      "wire_hex": "63"
+    },
+    {
+      "command": "c",
+      "t_ns": 54917637100,
+      "wire_hex": "63"
+    },
+    {
+      "command": "?",
+      "t_ns": 55247153900,
+      "wire_hex": "3f"
+    },
+    {
+      "command": "w",
+      "t_ns": 55338618700,
+      "wire_hex": "77"
+    },
+    {
+      "command": "?",
+      "t_ns": 57426076000,
+      "wire_hex": "3f"
+    },
+    {
+      "command": "r",
+      "t_ns": 57484222800,
+      "wire_hex": "72"
+    },
+    {
+      "command": "?",
+      "t_ns": 59566106200,
+      "wire_hex": "3f"
+    },
+    {
+      "command": "w",
+      "t_ns": 59633208100,
+      "wire_hex": "77"
+    },
+    {
+      "command": "?",
+      "t_ns": 59633316500,
+      "wire_hex": "3f"
+    },
+    {
+      "command": "?",
+      "t_ns": 60153699400,
+      "wire_hex": "3f"
+    },
+    {
+      "command": "m",
+      "t_ns": 60244158800,
+      "wire_hex": "6d"
+    },
+    {
+      "command": "?",
+      "t_ns": 60645705900,
+      "wire_hex": "3f"
+    },
+    {
+      "command": "m",
+      "t_ns": 60677162100,
+      "wire_hex": "6d"
+    },
+    {
+      "command": "?",
+      "t_ns": 60992168200,
+      "wire_hex": "3f"
+    },
+    {
+      "command": "j",
+      "t_ns": 61053124700,
+      "wire_hex": "6a"
+    },
+    {
+      "command": "?",
+      "t_ns": 61386234300,
+      "wire_hex": "3f"
+    },
+    {
+      "command": "t",
+      "t_ns": 61434175400,
+      "wire_hex": "74"
+    },
+    {
+      "command": "?",
+      "t_ns": 61748127900,
+      "wire_hex": "3f"
+    },
+    {
+      "command": "?",
+      "t_ns": 61797179000,
+      "wire_hex": "3f"
+    }
+  ],
+  "game_save_events": [
+    {
+      "ok": true,
+      "sequence": 1,
+      "type": "save"
+    },
+    {
+      "ok": true,
+      "sequence": 2,
+      "type": "save"
+    }
+  ],
+  "game_statuses": [
+    {
+      "label": "fresh-title-status",
+      "status": {
+        "arena_bytes": 101376,
+        "beacons": 0,
+        "complete": false,
+        "frames": 2,
+        "heap_free": 219956,
+        "heap_min": 213460,
+        "input_drops": 0,
+        "lane_q8": 0,
+        "parallel_projection": true,
+        "present_us": 36047,
+        "ready": true,
+        "region": 0,
+        "relics": 0,
+        "strip_bytes": 10240,
+        "surveys": 0,
+        "touch_gap_ms_max": 306,
+        "touch_ready": true,
+        "type": "status",
+        "x_q8": 6144
+      }
+    },
+    {
+      "label": "after-fresh-explore-sequence",
+      "status": {
+        "arena_bytes": 101376,
+        "beacons": 0,
+        "complete": false,
+        "frames": 20,
+        "heap_free": 219956,
+        "heap_min": 213316,
+        "input_drops": 0,
+        "lane_q8": 0,
+        "parallel_projection": true,
+        "present_us": 47633,
+        "ready": true,
+        "region": 0,
+        "relics": 0,
+        "strip_bytes": 10240,
+        "surveys": 0,
+        "touch_gap_ms_max": 306,
+        "touch_ready": true,
+        "type": "status",
+        "x_q8": 6144
+      }
+    },
+    {
+      "label": "after-walk-forward",
+      "status": {
+        "arena_bytes": 101376,
+        "beacons": 0,
+        "complete": false,
+        "frames": 53,
+        "heap_free": 219956,
+        "heap_min": 213312,
+        "input_drops": 0,
+        "lane_q8": 0,
+        "parallel_projection": true,
+        "present_us": 48234,
+        "ready": true,
+        "region": 0,
+        "relics": 0,
+        "strip_bytes": 10240,
+        "surveys": 0,
+        "touch_gap_ms_max": 306,
+        "touch_ready": true,
+        "type": "status",
+        "x_q8": 8144
+      }
+    },
+    {
+      "label": "after-walk-reverse",
+      "status": {
+        "arena_bytes": 101376,
+        "beacons": 0,
+        "complete": false,
+        "frames": 86,
+        "heap_free": 219956,
+        "heap_min": 213312,
+        "input_drops": 0,
+        "lane_q8": 0,
+        "parallel_projection": true,
+        "present_us": 48099,
+        "ready": true,
+        "region": 0,
+        "relics": 0,
+        "strip_bytes": 10240,
+        "surveys": 0,
+        "touch_gap_ms_max": 306,
+        "touch_ready": true,
+        "type": "status",
+        "x_q8": 6208
+      }
+    },
+    {
+      "label": "after-walk-stop-key",
+      "status": {
+        "arena_bytes": 101376,
+        "beacons": 0,
+        "complete": false,
+        "frames": 87,
+        "heap_free": 219956,
+        "heap_min": 213312,
+        "input_drops": 0,
+        "lane_q8": 0,
+        "parallel_projection": true,
+        "present_us": 47744,
+        "ready": true,
+        "region": 0,
+        "relics": 0,
+        "strip_bytes": 10240,
+        "surveys": 0,
+        "touch_gap_ms_max": 306,
+        "touch_ready": true,
+        "type": "status",
+        "x_q8": 6144
+      }
+    },
+    {
+      "label": "after-walk-stop-quiet",
+      "status": {
+        "arena_bytes": 101376,
+        "beacons": 0,
+        "complete": false,
+        "frames": 95,
+        "heap_free": 219956,
+        "heap_min": 213312,
+        "input_drops": 0,
+        "lane_q8": 0,
+        "parallel_projection": true,
+        "present_us": 47800,
+        "ready": true,
+        "region": 0,
+        "relics": 0,
+        "strip_bytes": 10240,
+        "surveys": 0,
+        "touch_gap_ms_max": 306,
+        "touch_ready": true,
+        "type": "status",
+        "x_q8": 6144
+      }
+    },
+    {
+      "label": "status-after-menu-pause",
+      "status": {
+        "arena_bytes": 101376,
+        "beacons": 0,
+        "complete": false,
+        "frames": 105,
+        "heap_free": 219956,
+        "heap_min": 213312,
+        "input_drops": 0,
+        "lane_q8": 0,
+        "parallel_projection": true,
+        "present_us": 36101,
+        "ready": true,
+        "region": 0,
+        "relics": 0,
+        "strip_bytes": 10240,
+        "surveys": 0,
+        "touch_gap_ms_max": 306,
+        "touch_ready": true,
+        "type": "status",
+        "x_q8": 6144
+      }
+    },
+    {
+      "label": "status-after-menu-resume",
+      "status": {
+        "arena_bytes": 101376,
+        "beacons": 0,
+        "complete": false,
+        "frames": 111,
+        "heap_free": 219956,
+        "heap_min": 213312,
+        "input_drops": 0,
+        "lane_q8": 0,
+        "parallel_projection": true,
+        "present_us": 47844,
+        "ready": true,
+        "region": 0,
+        "relics": 0,
+        "strip_bytes": 10240,
+        "surveys": 0,
+        "touch_gap_ms_max": 306,
+        "touch_ready": true,
+        "type": "status",
+        "x_q8": 6144
+      }
+    },
+    {
+      "label": "status-after-journal-open",
+      "status": {
+        "arena_bytes": 101376,
+        "beacons": 0,
+        "complete": false,
+        "frames": 120,
+        "heap_free": 219956,
+        "heap_min": 213312,
+        "input_drops": 0,
+        "lane_q8": 0,
+        "parallel_projection": true,
+        "present_us": 35433,
+        "ready": true,
+        "region": 0,
+        "relics": 0,
+        "strip_bytes": 10240,
+        "surveys": 0,
+        "touch_gap_ms_max": 306,
+        "touch_ready": true,
+        "type": "status",
+        "x_q8": 6144
+      }
+    },
+    {
+      "label": "status-after-atlas-open",
+      "status": {
+        "arena_bytes": 101376,
+        "beacons": 0,
+        "complete": false,
+        "frames": 129,
+        "heap_free": 219956,
+        "heap_min": 213312,
+        "input_drops": 0,
+        "lane_q8": 0,
+        "parallel_projection": true,
+        "present_us": 35910,
+        "ready": true,
+        "region": 0,
+        "relics": 0,
+        "strip_bytes": 10240,
+        "surveys": 0,
+        "touch_gap_ms_max": 306,
+        "touch_ready": true,
+        "type": "status",
+        "x_q8": 6144
+      }
+    },
+    {
+      "label": "final-game-status",
+      "status": {
+        "arena_bytes": 101376,
+        "beacons": 0,
+        "complete": false,
+        "frames": 130,
+        "heap_free": 219956,
+        "heap_min": 213312,
+        "input_drops": 0,
+        "lane_q8": 0,
+        "parallel_projection": true,
+        "present_us": 36169,
+        "ready": true,
+        "region": 0,
+        "relics": 0,
+        "strip_bytes": 10240,
+        "surveys": 0,
+        "touch_gap_ms_max": 306,
+        "touch_ready": true,
+        "type": "status",
+        "x_q8": 6144
+      }
+    }
+  ],
+  "hello": {
+    "board": "ESP32-2432S028R",
+    "mac": "b4:a6:4a:7a:fd:a8",
+    "running_source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+    "running_source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+    "target_capacity": 1572864,
+    "target_offset": 1638400
+  },
+  "host_freeze_after_close": [],
+  "host_freeze_before_open": {
+    "C:\\Users\\_\\AppData\\Local\\Temp\\cyd-wander-review-e376edd06ef5416a61dbdeb195a496d0c8812784\\tools\\wander_ota_adapter.py": {
+      "bytes": 33508,
+      "mtime_ns": 1796758886240378500,
+      "sha256": "efc508fd497faf7774316e39b556e4d18e35f3aef3a8d6484f34c41ff5adf3a2"
+    },
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wander-labbridge-20261208-001\\firmware-build-receipt.json": {
+      "bytes": 4245,
+      "mtime_ns": 1796759740120637300,
+      "sha256": "78d78d1231824c97057dece53809231c9305c3d11267d2f979b8ced5f839d522"
+    },
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wander-labbridge-20261208-001\\firmware-input-manifest.json": {
+      "bytes": 3565,
+      "mtime_ns": 1796759943730604800,
+      "sha256": "5113844236da9923f5eb01a732a5b604ae01ee7acf878617f287e848f0fc835b"
+    },
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wander-labbridge-20261208-001\\functional-smoke-002\\physical-run-002\\session.json": {
+      "bytes": 10058,
+      "mtime_ns": 1796765341870956100,
+      "sha256": "5fd880d0298fbab24e3850ab86d3d5f26d78cb34b29ceffef4e157fab876266e"
+    },
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wander-labbridge-20261208-001\\functional-smoke-002\\physical-run-002\\uart.jsonl": {
+      "bytes": 1973611,
+      "mtime_ns": 1796765341508993900,
+      "sha256": "2a87497317176fa234fd8f149f99e7fb388a32dcf8706bece681abc930848c33"
+    },
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wander-labbridge-20261208-001\\functional-smoke-003\\README.md": {
+      "bytes": 2898,
+      "mtime_ns": 1796765944200628900,
+      "sha256": "f53b7431d7ff06022342a9a69ef236223f6a05b2a8e7711d58cabb11445b4496"
+    },
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wander-labbridge-20261208-001\\functional-smoke-003\\TYPE-BOUNDARY-AUDIT-003.md": {
+      "bytes": 3501,
+      "mtime_ns": 1796765917191685000,
+      "sha256": "eddda648de26148b33a146a70c3d162767eaf140996ea7da919800db0431e905"
+    },
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wander-labbridge-20261208-001\\functional-smoke-003\\offline-plan-003.json": {
+      "bytes": 6120,
+      "mtime_ns": 1796765928953375700,
+      "sha256": "ce40568b72c84f868b1f742b5ddc9398692822614c415f7e189dec0616a8f7a3"
+    },
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wander-labbridge-20261208-001\\functional-smoke-003\\offline-tests-003.log": {
+      "bytes": 1402,
+      "mtime_ns": 1796765933508722100,
+      "sha256": "5c8a840b46c56d1f984836208e4239798b672aff69546b94667dbcd8d0face2b"
+    },
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wander-labbridge-20261208-001\\functional-smoke-003\\test_wander_functional_smoke.py": {
+      "bytes": 10216,
+      "mtime_ns": 1796765834575902500,
+      "sha256": "f6cdb7cadeaba01ccd513420c561d9955bf921726bb7273a77560cbd63410799"
+    },
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wander-labbridge-20261208-001\\functional-smoke-003\\wander_functional_smoke.py": {
+      "bytes": 41828,
+      "mtime_ns": 1796765876219255200,
+      "sha256": "e33baa127892d9e0a3f6c6ca0680f0946b95e76efec7c39b830d4556aafb149b"
+    },
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wander-labbridge-20261208-001\\package\\CYD-WANDER-LABBRIDGE-d485ece6d0f9.zip": {
+      "bytes": 307668,
+      "mtime_ns": 1796759109694188100,
+      "sha256": "b097e71334616b286b76ee65664813a01b61c620629316a98a3bfc03fc59ff01"
+    },
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wander-labbridge-20261208-001\\package\\firmware.bin": {
+      "bytes": 517904,
+      "mtime_ns": 1796759434589090100,
+      "sha256": "e2d5cc0e370d939a4efab598c142299080282b870c2dfe2b911e8114afef9d41"
+    },
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wander-labbridge-20261208-001\\package\\manifest.json": {
+      "bytes": 6886,
+      "mtime_ns": 1796759434589090100,
+      "sha256": "84ec877b27412858e013eb01e7f8696ea38a5f3226a2647ead9e13940955990c"
+    }
+  },
+  "lab_ready": {
+    "app0_embedded_sha256": "66a2d27215486c49320d4580208126d073acfeebd3d916f71e20ecc4141d5299",
+    "app0_offset": 65536,
+    "app0_state": "VALID",
+    "candidate_state": "PENDING_VERIFY",
+    "event": "LAB_READY",
+    "firmware_inputs_sha256": "7d04d1b12a5f9d7e7c20986e43f1624e220e779602feb7c3e66bc3f379d8ac25",
+    "frames": 1,
+    "height": 240,
+    "partition_table_bytes": 4096,
+    "partition_table_expected_domain": "derived-3072-byte-build-table-plus-1024-erased-FF; NOT_HOST_READBACK",
+    "partition_table_sha256": "e119a55ad1b68a9988bb9c9e0f00fecfa25c4fb921b3376f08cb0c1b3fa5bcfa",
+    "running_offset": 1638400,
+    "selected_offset": 1638400,
+    "source_commit": "d485ece6d0f942a752d712ecd4e0cf71bb5cd8ce",
+    "source_tree_sha256": "50f10c50898569dca4d2c6a7ac63dcdccf126f99bb9744584a9438968819be77",
+    "touch_ready": true,
+    "type": "labbridge",
+    "width": 320
+  },
+  "movement_check": {
+    "forward_changed": true,
+    "forward_position_after": [
+      0,
+      8144,
+      0
+    ],
+    "forward_position_before": [
+      0,
+      6144,
+      0
+    ],
+    "reverse_changed": true,
+    "reverse_position_after": [
+      0,
+      6208,
+      0
+    ],
+    "scope": "software position/frame progression; no route-completeness or optical-FPS claim"
+  },
+  "navigation_checks": [
+    {
+      "command": "m",
+      "frames_healthy": true,
+      "label": "menu-pause",
+      "screen_claim": "not exposed by serial status"
+    },
+    {
+      "command": "m",
+      "frames_healthy": true,
+      "label": "menu-resume",
+      "screen_claim": "not exposed by serial status"
+    },
+    {
+      "command": "j",
+      "frames_healthy": true,
+      "label": "journal-open",
+      "screen_claim": "not exposed by serial status"
+    },
+    {
+      "command": "t",
+      "frames_healthy": true,
+      "label": "atlas-open",
+      "screen_claim": "not exposed by serial status"
+    }
+  ],
+  "no_tx_windows": [
+    {
+      "elapsed_ns": 258688600,
+      "end_ns": 54591715500,
+      "label": "fresh-journey-step-1",
+      "start_ns": 54333026900
+    },
+    {
+      "elapsed_ns": 325305000,
+      "end_ns": 54917351500,
+      "label": "fresh-journey-step-2",
+      "start_ns": 54592046500
+    },
+    {
+      "elapsed_ns": 329281600,
+      "end_ns": 55246922900,
+      "label": "fresh-journey-step-3",
+      "start_ns": 54917641300
+    },
+    {
+      "elapsed_ns": 2086807400,
+      "end_ns": 57425428900,
+      "label": "walk-forward-2s",
+      "start_ns": 55338621500
+    },
+    {
+      "elapsed_ns": 2081231900,
+      "end_ns": 59565457400,
+      "label": "walk-reverse-2s",
+      "start_ns": 57484225500
+    },
+    {
+      "elapsed_ns": 434693100,
+      "end_ns": 60153466100,
+      "label": "walk-stop-stability-400ms",
+      "start_ns": 59718773000
+    },
+    {
+      "elapsed_ns": 400982800,
+      "end_ns": 60645145300,
+      "label": "menu-pause",
+      "start_ns": 60244162500
+    },
+    {
+      "elapsed_ns": 314811800,
+      "end_ns": 60991976800,
+      "label": "menu-resume",
+      "start_ns": 60677165000
+    },
+    {
+      "elapsed_ns": 332883400,
+      "end_ns": 61386010900,
+      "label": "journal-open",
+      "start_ns": 61053127500
+    },
+    {
+      "elapsed_ns": 313712800,
+      "end_ns": 61747891100,
+      "label": "atlas-open",
+      "start_ns": 61434178300
+    }
+  ],
+  "operator_visual_input": false,
+  "outcome": "FUNCTIONAL_SMOKE_PASS_RETURNED_TO_A6",
+  "package_archive_sha256": "b097e71334616b286b76ee65664813a01b61c620629316a98a3bfc03fc59ff01",
+  "package_image_sha256": "e2d5cc0e370d939a4efab598c142299080282b870c2dfe2b911e8114afef9d41",
+  "package_zip": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wander-labbridge-20261208-001\\package\\CYD-WANDER-LABBRIDGE-d485ece6d0f9.zip",
+  "port": "COM28",
+  "postrun_source_package_validation": "PASS_UNCHANGED",
+  "preflight_a6_app0": {
+    "ota_status": {
+      "image_state": 2,
+      "inactive_offset": 1638400,
+      "qualification_reject": false,
+      "request_id": 3381318586,
+      "running_offset": 65536,
+      "selected_offset": 65536,
+      "slot_bytes": 1572864,
+      "source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+      "source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+      "state_result": 0,
+      "type": "ota_status"
+    },
+    "status": {
+      "arena_capacity": 101376,
+      "arena_used": 101376,
+      "batch_updates": true,
+      "bench_steps": 1,
+      "board": "ESP32-2432S028R-ILI9341",
+      "build_identity": "VISIONS_BUILD:244194ff7912:clean:ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+      "cap_fps": 30,
+      "chip": "ESP32-D0WD-V3",
+      "clamped_simulation_us": 546267,
+      "compute": true,
+      "cores": 2,
+      "cpu_mhz": 240,
+      "cpu_sampler": true,
+      "cpu_ticks": [
+        749912,
+        363731,
+        749913,
+        721128
+      ],
+      "damage": false,
+      "dropped_steps": 869,
+      "failure": "",
+      "flash_bytes": 4194304,
+      "flash_hz": 40000000,
+      "heap_free": 126508,
+      "heap_min": 119816,
+      "height": 240,
+      "horizon_override_row": -1,
+      "hud": false,
+      "input_drops": 0,
+      "largest_block": 86004,
+      "lcd_hz": 40000000,
+      "loop_stack_hwm_bytes": 4028,
+      "mac": "b4:a6:4a:7a:fd:a8",
+      "model": "default",
+      "palette": 2,
+      "parallel": true,
+      "paused": false,
+      "prepare_before_wait": true,
+      "preset": 0,
+      "psram_bytes": 0,
+      "ready": true,
+      "request_id": 3381318586,
+      "rotation": 5,
+      "scene": "atlas-celestial",
+      "schema": 1,
+      "seed": 1096043587,
+      "source": "244194ff7912",
+      "source_dirty": false,
+      "step": 38288,
+      "strip_bytes": 20480,
+      "strip_rows": 16,
+      "telemetry_drops": 0,
+      "touch_ready": true,
+      "transition_us": 80716,
+      "transport": "window",
+      "type": "status",
+      "width": 320,
+      "worker_stack_hwm_bytes": 3452,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  "rollback_pass": true,
+  "rollback_requested": true,
+  "rollback_status": {
+    "ota_status": {
+      "image_state": 2,
+      "inactive_offset": 1638400,
+      "qualification_reject": false,
+      "request_id": 3381318587,
+      "running_offset": 65536,
+      "selected_offset": 65536,
+      "slot_bytes": 1572864,
+      "source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+      "source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+      "state_result": 0,
+      "type": "ota_status"
+    },
+    "status": {
+      "arena_capacity": 101376,
+      "arena_used": 101376,
+      "batch_updates": false,
+      "bench_steps": 1,
+      "board": "ESP32-2432S028R-ILI9341",
+      "build_identity": "VISIONS_BUILD:244194ff7912:clean:ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+      "cap_fps": 30,
+      "chip": "ESP32-D0WD-V3",
+      "clamped_simulation_us": 0,
+      "compute": true,
+      "cores": 2,
+      "cpu_mhz": 240,
+      "cpu_sampler": true,
+      "cpu_ticks": [
+        221,
+        70,
+        222,
+        212
+      ],
+      "damage": false,
+      "dropped_steps": 0,
+      "failure": "",
+      "flash_bytes": 4194304,
+      "flash_hz": 40000000,
+      "heap_free": 127088,
+      "heap_min": 121624,
+      "height": 240,
+      "horizon_override_row": -1,
+      "hud": false,
+      "input_drops": 0,
+      "largest_block": 86004,
+      "lcd_hz": 40000000,
+      "loop_stack_hwm_bytes": 4332,
+      "mac": "b4:a6:4a:7a:fd:a8",
+      "model": "default",
+      "palette": 0,
+      "parallel": false,
+      "paused": false,
+      "prepare_before_wait": false,
+      "preset": 0,
+      "psram_bytes": 0,
+      "ready": true,
+      "request_id": 3381318587,
+      "rotation": 5,
+      "scene": "amber003-worker",
+      "schema": 1,
+      "seed": 1095582290,
+      "source": "244194ff7912",
+      "source_dirty": false,
+      "step": 7,
+      "strip_bytes": 20480,
+      "strip_rows": 16,
+      "telemetry_drops": 0,
+      "touch_ready": true,
+      "transition_us": 32571,
+      "transport": "window",
+      "type": "status",
+      "width": 320,
+      "worker_stack_hwm_bytes": 3452,
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  "rts": false,
+  "rts_reset_used": false,
+  "save_check": {
+    "explicit_s_sent": false,
+    "reason": "explicit s is sent at most once and only if no successful autosave was observed",
+    "successful_save_events": [
+      {
+        "ok": true,
+        "sequence": 1,
+        "type": "save"
+      },
+      {
+        "ok": true,
+        "sequence": 2,
+        "type": "save"
+      }
+    ]
+  },
+  "schema": 1,
+  "source_commit": "d485ece6d0f942a752d712ecd4e0cf71bb5cd8ce",
+  "source_defined_game_transitions": [
+    {
+      "basis": "pinned src/game/game.cpp key/activate flow; screen name is not reported in serial status",
+      "command": "c",
+      "expected_transition": "Title-to-NewJourney-dialogue"
+    },
+    {
+      "basis": "pinned src/game/game.cpp key/activate flow; screen name is not reported in serial status",
+      "command": "c",
+      "expected_transition": "Dialogue-to-Help"
+    },
+    {
+      "basis": "pinned src/game/game.cpp key/activate flow; screen name is not reported in serial status",
+      "command": "c",
+      "expected_transition": "Help-to-Explore"
+    }
+  ],
+  "source_tree_sha256": "50f10c50898569dca4d2c6a7ac63dcdccf126f99bb9744584a9438968819be77",
+  "started_utc": "2026-12-08T21:41:30.752714+00:00",
+  "startup_save_gate": {
+    "both_absent_before_lab_ready": true,
+    "diagnostics": [
+      "[   369][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: save0 NOT_FOUND",
+      "[   377][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: save1 NOT_FOUND"
+    ],
+    "save_event_before_lab_ready": false
+  },
+  "target_mac": "b4:a6:4a:7a:fd:a8",
+  "terminal_exit_code": 0,
+  "terminal_failure_reasons": [],
+  "touch_tested": false,
+  "uart_audit": {
+    "all_tx_rows": 534,
+    "game_command_plan_exact_match": true,
+    "one_byte_game_commands": [
+      "?",
+      "c",
+      "c",
+      "c",
+      "?",
+      "w",
+      "?",
+      "r",
+      "?",
+      "w",
+      "?",
+      "?",
+      "m",
+      "?",
+      "m",
+      "?",
+      "j",
+      "?",
+      "t",
+      "?",
+      "?",
+      "b"
+    ],
+    "persisted_no_tx_window_count": 10,
+    "raw_uart_sha256": "66213dab9ad5ff2efd8c369adf8d514ad056fd6ccb5ffebf3d5be9323e318926",
+    "tx_during_persisted_no_tx_windows": 0
+  },
+  "walk_stop_check": "PASS: frames advanced and position stayed fixed through 400 ms"
+}

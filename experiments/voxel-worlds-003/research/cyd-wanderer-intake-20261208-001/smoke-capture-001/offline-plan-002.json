@@ -1,0 +1,118 @@
+{
+  "scope": "OFFLINE PLAN; no serial module or COM link created",
+  "target": {
+    "port": "COM28",
+    "mac": "b4:a6:4a:7a:fd:a8",
+    "board": "ESP32-2432S028R-ILI9341",
+    "chip": "ESP32-D0WD-V3"
+  },
+  "package": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wanderer-intake-20261208-001\\new-board-rift-candidate-002\\ota-app-only",
+    "manifest_sha256": "1761fa27237a40343bda2f3d85609929ebbac3c6e2666059622bd28275d03589",
+    "image_sha256": "b3d1c6150de5d8d716b009e31b24fcef4c80c5b12e6b45f55769395fc16fe4f2",
+    "image_bytes": 710928,
+    "source_commit": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+    "source_tree_sha256": "3b75333361c2826498520ef2a18dd76845cc1bfa3039df050f2c4a949ace259e",
+    "source_dirty": true,
+    "source_archive_sha256": "33862bff396196d74326652381486c1c602581feafc036be3989f6498b4cc81c",
+    "source_input_count": 129,
+    "package_receipt_sha256": "041db5737417d3f2abfe1f5d121db2d24b00944bd32e6a57f52b2ab0b99f7421"
+  },
+  "retained_install": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wanderer-intake-20261208-001\\install-candidate-002\\receipt.json",
+    "sha256": "2246eb69278f0a9e63b30fa0e6dd0e64b1305124a52c9fcf0dccc2dfebdecdad",
+    "outcome": "PASS",
+    "self_test_pass": true,
+    "app_sha256": "b3d1c6150de5d8d716b009e31b24fcef4c80c5b12e6b45f55769395fc16fe4f2",
+    "source_tree_sha256": "3b75333361c2826498520ef2a18dd76845cc1bfa3039df050f2c4a949ace259e",
+    "running_offset": 1638400,
+    "image_state": 2
+  },
+  "source_fingerprint": {
+    "commit": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+    "tree": "3b75333361c2826498520ef2a18dd76845cc1bfa3039df050f2c4a949ace259e",
+    "dirty": true
+  },
+  "generic_uart_source": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\voxel-scene-29fps-001\\capture_scene_matrix.py",
+    "sha256": "638a74c81ffbd32c6a725df80a2334e038b8b813f0f53af33b0775fa47d7d666"
+  },
+  "host_tools": {
+    "adapter_sha256": "27fdcf064af39ee579b849b31a0cc01fab89785ea1bdf210cdcdb964a3ca3798",
+    "synthetic_tests_sha256": "2c88ba2b8c7bc8cb880ba7644c0961efb77659a0fc3f5c1069354d25346ec43a",
+    "source_fingerprint_sha256": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f",
+    "package_source_archive_sha256": "33862bff396196d74326652381486c1c602581feafc036be3989f6498b4cc81c"
+  },
+  "actual_status_fixture": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wanderer-intake-20261208-001\\smoke-capture-001\\live-status-fixture.json",
+    "sha256": "0865417b649fbd97f7cbe2c28fa718aba0c309ee531a08262353d34fd2fb79ad",
+    "from_new_board_candidate_startup_uart": true,
+    "wander_pose_request_id": "absent; grouped by ordered single-owner status burst"
+  },
+  "quiet_cohorts": [
+    {
+      "fx": 55,
+      "scene": "voxelworld",
+      "preset": 1,
+      "palette": 1,
+      "seed": 1464816204,
+      "quiet_s": 4.0,
+      "host_window_seconds": 4.0,
+      "measurement": "firmware wander_perf interval count/sum/max; software completion cadence only"
+    },
+    {
+      "fx": 64,
+      "scene": "canopy",
+      "preset": 1,
+      "palette": 0,
+      "seed": 1369948382,
+      "quiet_s": 4.0,
+      "host_window_seconds": 4.0,
+      "measurement": "firmware wander_perf interval count/sum/max; software completion cadence only"
+    },
+    {
+      "fx": 89,
+      "scene": "stormglass-v2b",
+      "preset": 2,
+      "palette": 0,
+      "seed": 1397839410,
+      "quiet_s": 4.0,
+      "host_window_seconds": 4.0,
+      "measurement": "firmware wander_perf interval count/sum/max; software completion cadence only"
+    }
+  ],
+  "steer_smoke": {
+    "serial_injected_commands": [
+      "steer left",
+      "steer right",
+      "steer reverse",
+      "steer reverse"
+    ],
+    "left_right_hold_ms": 900,
+    "center_reverse_hold_ms": 100,
+    "hold_observation_ms": 350,
+    "post_release_observation_ms": 400,
+    "assertions": [
+      "left heading turns negative while held",
+      "right heading turns positive while held",
+      "heading stops changing after timed release",
+      "reverse toggles true then false"
+    ],
+    "physical_touch": "NOT TESTED by serial injection"
+  },
+  "commands": [
+    "@rid status/hud 0/cap 0/pause 0",
+    "raw fx NN; drain its uncorrelated status burst; then fresh @rid status",
+    "raw steer left/right/reverse; wait without TX; then fresh @rid status"
+  ],
+  "dtr": false,
+  "rts": false,
+  "limits": [
+    "single COM owner; panel untouched",
+    "first transaction is read-only status",
+    "one pass only; no retry, auto-reset, flash, BOOT or ROM-loader command",
+    "stop on identity/slot/profile mismatch, unexpected event/scene or transfer",
+    "no fixed bench, no new native endpoint oracle, no LCD/optical claim",
+    "final volatile scene remains selected; no automatic restore"
+  ]
+}

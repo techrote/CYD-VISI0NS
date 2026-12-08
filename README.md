@@ -17,6 +17,9 @@ accepted animated Aurora Fjords. [New-board evidence](experiments/voxel-worlds-0
 records the private factory backup, explicit approval, layout change and exact
 firmware provenance. December5 measurements below remain specific to the old
 board. The resumed epic now also supports CYD-WANDER and CYD-WANDERER testing.
+For these visually rich worlds, the current owner-approved floor is 10 FPS;
+12 FPS or higher remains the optimization target. Qualification reports keep
+both deadlines and observed worst intervals, with quality changes optional.
 
 The [new-board baseline](experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/analysis-capture-002/report.md)
 now records288 measured frames, strict raw-UART replay and three exact native
@@ -24,11 +27,30 @@ endpoints. Coral Labyrinth/Manta Drift/Stellar Estuary average18.87/15.87/10.87
 software FPS at fixed N1. The first two pass12FPS in every sample; Stellar
 Estuary needs optimization. These are image-specific firmware timings, separate
 from optical scanout and the accepted Aurora audition. The resident source244
-baseline is protected in App0. A separately source-pinned WANDERER side-chasm
-trial has since passed first-frame startup in App1 VALID; see the
-[current board record](docs/CURRENT-STATE.md) for live test/return state.
+baseline passed an Aurora Fjords return audition. The active comparison has
+since completed an [exact-output Radiance ABBA comparison](experiments/voxel-worlds-003/evidence/radiance-exact-physical-20261208-001/analysis/abba-fixed-n1-001/final-report.md):
+51 cohorts / 4,896 measured frames, all final image/state checks and independent
+raw/input replays pass. Every matrix preset saves about 3–5 ms, with unchanged
+detail and clocks; Stellar p50 falls 92.007 to 88.993 ms. The combined image's
+2,400 samples all meet the 10 FPS floor (worst interval 89.154 ms), while the
+12 FPS target remains unmet in most samples. These are bounded fixed-N1
+firmware timings. Exact A6 has been restored to App0 and Aurora is advancing.
+The [measured source branch](https://github.com/techrote/CYD-VISI0NS/tree/lab/radiance-exact-hotpath-20261208-001)
+preserves the optional kernels for reuse. The independent
+[WANDERER motion test](experiments/voxel-worlds-003/research/cyd-wanderer-intake-20261208-001/smoke-capture-001/analysis-physical-run-002/report.md)
+records Rift/forest/ocean mean software cadence20.41/24.16/21.72Hz with serial
+steering/release/reverse checks. These are short status-bracketed windows,
+separate from fixedN1 and optical FPS. The
+[WANDER pending-image bridge](experiments/voxel-worlds-003/research/cyd-wander-labbridge-20261208-001/PHYSICAL-RESULTS-001.md)
+passes first-frame guards and both serial and explicit RTS return to the
+baseline. A later [bounded control test](experiments/voxel-worlds-003/research/cyd-wander-labbridge-20261208-001/functional-smoke-003/physical-run-003/session.json)
+also passes software movement/reverse/stop, normal saves and rollback, retaining
+both earlier harness failures. See the [current board record](docs/CURRENT-STATE.md)
+for live state and continuing optimization work.
 
 ![Native software endpoints for the new-board baseline; not LCD photographs](experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/analysis-capture-002/native-endpoint-contact-sheet.png)
+
+![Radiance paired fixed-N1 interval medians; lower is faster, firmware timing only](experiments/voxel-worlds-003/evidence/radiance-exact-physical-20261208-001/analysis/abba-fixed-n1-001/paired-intervals.png)
 
 ## Previous mission CYD — 5 December 2026
 

@@ -1,0 +1,26 @@
+{
+  "extracted_source_functions": {
+    "clamp": {
+      "start_line": 34
+    },
+    "reconstruct_mapped_and_row_lut": {
+      "end_line": 83,
+      "start_line": 55
+    },
+    "reconstruct_original": {
+      "end_line": 54,
+      "start_line": 48
+    }
+  },
+  "field_domain": "64x40 uint8_t; each byte has two independent 4-bit channels",
+  "generated_source": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\radiance-packed-reconstruct-001\\reconstruct_probe.cpp",
+  "generated_source_sha256": "bfcac28e4782960c2acfc811bc05b696a421b582919e80c463d6fc6874ba8988",
+  "pixel_domain": "320x240",
+  "schema": 1,
+  "scope": "standalone native/ESP32-GCC algorithm probe; no source checkout edits",
+  "source_checkout_clean": true,
+  "source_commit": "0b630a1f5b3614f489b61b36ed2f841cf809f811",
+  "source_file": "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\src\\population\\radiance_voxel.cpp",
+  "source_file_sha256": "c6de33671cfbe9bec42b4f25baa6d526262875c1ff91a27efcca9797b4f13952",
+  "source_tree": "8bdf009e4a7efb632ff14a937f343f4ddf824f49"
+}

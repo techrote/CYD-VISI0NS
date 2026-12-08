@@ -5,7 +5,24 @@ handovers and evidence directories describe their own source/image
 checkpoints. A repository merge or a new host build does not change the
 firmware on a physical board.
 
+The owner now accepts a **10 FPS hard floor**, with **12 FPS or higher** as
+the optimization target where plausible, preserving the accepted visuals.
+Reports retain both 100,000 us and 83,333 us deadlines and observed maxima.
+
 ## New mission board — 8 December 2026
+
+**Current runtime, 21:44 UTC:** Radiance ABBA has closed 51 cohorts / 4,896
+measured frames with passing capture/native endpoint/freeze gates. Exact A6
+App0 restoration then passed first-frame and VALID. Both WANDER helper002
+attempts are closed host failures with safe `b` rollback and no gameplay input:
+run001 console encoding, run002 diagnostic bytes/text mismatch after LAB_READY.
+Corrected helper003 then passed bounded forward/reverse/stop, frame progression,
+ordinary saves and verified `b` return, with10 persisted no-TX windows and all
+final audit/freeze/package gates passing. NVS now contains those normal game
+saves; do not rerun fresh-save assumptions or erase them. Source244/A6 is selected/running App0
+VALID; Aurora Fjords was restored animated, HUD off, with normal optimized
+runtime settings in [the latest audition receipt](../experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/audition-after-functional-smoke-003/receipt.json).
+COM28 is closed; no physical session is active.
 
 COM28 now contains **MAC `b4:a6:4a:7a:fd:a8`**, a separately identified
 classic ESP32-D0WD-V3 rev3.1 with4MiB flash. Owner-authorized bootstrap and a
@@ -23,19 +40,44 @@ The first two meet12FPS in96/96 intervals each; Stellar meets0/96. None meets
 20/24/28/30FPS. These are fixed N1 measurements on this image/board, not a
 cross-board speed comparison or optical cadence measurement.
 
-The active epic now also supports physical testing of CYD-WANDER and
-CYD-WANDERER as remote agents iterate. Preserve tested commits and separate
-board/firmware evidence. Current no-BOOT resident updates are verified on this
-board; old-MAC benchmark helpers remain unchanged. The WANDERER new-MAC
-app-only package passed review and [physical first-frame startup](../experiments/voxel-worlds-003/research/cyd-wanderer-intake-20261208-001/install-candidate-002/receipt.json)
-at19:22UTC. The **current live trial** is App1 0x190000 VALID, base8a5cab plus
-dirtytree3b753333, appb3d1c615…16fe4f2/710928 B. It boots Amber Rift/voxelworld
-P1 with HUDoff/native320x240/CPU240/LCD40. Bounded scene/steering timing is
-next; no WANDERER FPS or owner visual acceptance claim yet. The scoped
-`restore_source244.py` return tool has passed offline admission and retains
-the normal resident receiver in both directions. WANDER's pending-only bridge
-remains offline. Automatic ROM entry failed read-only; RTS reset restored
-the normal app. Return to A6 App0 before any pending-only WANDER audition.
+The active epic also supports CYD-WANDER and CYD-WANDERER as remote agents
+iterate. [WANDERER motion002](../experiments/voxel-worlds-003/research/cyd-wanderer-intake-20261208-001/smoke-capture-001/analysis-physical-run-002/report.md)
+passes short ordinary-travel/serial-steering checks on its independent8a5cab/
+dirtytree3b753333/appb3d1c615 image. Mean software completion rates are
+20.41/24.16/21.72Hz(Rift/forest/ocean), maxima49.849/42.258/47.076ms across299
+reported intervals. Held-turn signs, release-to-hold and reverse toggles pass.
+All3 cadence bounds persist; independent raw replay covers7 stored no-TX
+windows, while the live audit counts11 with4 missing saved bounds. Physical
+touch, optical cadence and broader routes remain untested. Run001 stays a
+host-audit failure. The normal resident return restores exactA6 App0 with
+first-frame PASS.
+
+[WANDER's two pending-image trials](../experiments/voxel-worlds-003/research/cyd-wander-labbridge-20261208-001/PHYSICAL-RESULTS-001.md)
+pass first-frame LAB_READY and both serial-b and explicit100msRTS rollback to
+A6 App0 VALID. The foreign app never becomes VALID. Actual on-device4096-byte
+table SHAe119a55a and App0 embedded digest66a2d272 match their pinned expectations;
+this remains separate from a host ROM readback. No owner buttons were needed.
+The [bounded software-control smoke](../experiments/voxel-worlds-003/research/cyd-wander-labbridge-20261208-001/functional-smoke-003/physical-run-003/session.json)
+also passes. Menu/journal/atlas inputs were sent, but current UI screen is not
+exposed in status. Broader gameplay, physical touch and optical timing remain
+separate tests.
+
+Before the new A1 install, source244194f/appa6bd72…d380da was selected/running
+App0 VALID, animated Aurora Fjords P0/palette2, window16/compute1/parallel1,
+prepare1/batch1/cap30,HUDoff/damageoff,params(.5,.5),horizonauto,advancing.
+[Pre-comparison receipt](../experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/audition-after-wander-trials-001/receipt.json).
+The [closed Radiance ABBA report](../experiments/voxel-worlds-003/evidence/radiance-exact-physical-20261208-001/analysis/abba-fixed-n1-001/final-report.md)
+records 51 cohorts / 4,896 measured fixed-N1 frames with every final software/
+native image-state pair and independent raw/input replay passing. All nine
+matrix cases improve about 3–5 ms; A2 returns to A1 within a few microseconds.
+Stellar p50 is 92.007 -> 88.993 -> 92.002 ms. Combined2400 samples have no
+10 FPS misses, maximum89.154 ms;1910 exceed the12 FPS target period. Baseline
+2496 samples have no10 FPS misses, maximum93.081 ms. Frozen source0b630a1/
+tree9b46c192 is remotely preserved, with exact baseline/combined packages.
+These are bounded software intervals, not optical cadence or every-route
+guarantees. The [qualified return receipt](../experiments/voxel-worlds-003/evidence/radiance-exact-physical-20261208-001/installer-return-001/receipts/a6-return-001/receipt.json)
+restores source244/A6 App0; the later WANDER failed attempts also return to it.
+Automatic ROM entry remains unqualified; use resident updates.
 
 ## Historical image and reboot pause — 2026-12-05
 

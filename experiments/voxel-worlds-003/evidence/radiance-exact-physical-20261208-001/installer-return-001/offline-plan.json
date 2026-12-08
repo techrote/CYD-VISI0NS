@@ -1,0 +1,134 @@
+{
+  "admission_modules_sha256": {
+    "radiance": {
+      "protocol.py": "8c7afc572b6cd849f3df3a4de7b3d8d0c738a9a580c0c679500ed912358842fc",
+      "qualify.py": "d6da179a62f53993001417cfb443ed29fc747862754ac35df5b03ab8a03fe23d",
+      "uploader.py": "8f04ff792e43c4a46b7c1ca305911ddf44e1fd964c56e2e7985df38ed168fd4b"
+    },
+    "source244-return": {
+      "protocol.py": "8c7afc572b6cd849f3df3a4de7b3d8d0c738a9a580c0c679500ed912358842fc",
+      "qualify.py": "d6da179a62f53993001417cfb443ed29fc747862754ac35df5b03ab8a03fe23d",
+      "uploader.py": "8f04ff792e43c4a46b7c1ca305911ddf44e1fd964c56e2e7985df38ed168fd4b"
+    }
+  },
+  "board": {
+    "chip": "ESP32-D0WD-V3",
+    "cores": 2,
+    "cpu_mhz": 240,
+    "flash_bytes": 4194304,
+    "flash_hz": 40000000,
+    "height": 240,
+    "identity": "ESP32-2432S028R-ILI9341",
+    "lcd_hz": 40000000,
+    "mac": "b4:a6:4a:7a:fd:a8",
+    "psram_bytes": 0,
+    "width": 320
+  },
+  "created_utc": "2026-12-08T20:28:30.084012+00:00",
+  "evidence_dir": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\radiance-exact-physical-20261208-001\\installer-return-001",
+  "invariants": [
+    "Use the matching checkout's unchanged qualify.py/uploader.py admission for each package.",
+    "Exact manifest bytes and full app BIN SHA-256 are pinned per environment; commit/tree alone do not distinguish the two Radiance variants.",
+    "Each upload targets only the currently inactive app slot (0x10000 or 0x190000), capacity 0x180000.",
+    "Each transfer retains the same UART session through COMMIT, first-frame self-test, and VALID status.",
+    "No bootloader, partition table, NVS, eFuse, clock, or source inputs are written or changed.",
+    "The B2 case reuses the existing combined B1 installation and must not trigger a second upload.",
+    "Status/HELLO identify source commit/tree but do not expose the variant's full BIN hash; variant identity is carried by the just-qualified install receipt and ordered sequence.",
+    "Packages remain HOLD_BUILD_EVIDENCE_ONLY until the separate physical review and qualification are complete."
+  ],
+  "packages": {
+    "baseline": {
+      "environment": "cyd-serial-ota-pr-scenes-028-036",
+      "image_bytes": 986112,
+      "image_sha256": "0a872f7e9834570918f663c272db0e4345fa6d390e96758b81a15217faea6f06",
+      "manifest_sha256": "8c6c553e6fe4eab8e5aba0bcc158fd02af6e05bb32b3a3463bc57e3b3cfdb407",
+      "package": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\radiance-exact-physical-20261208-001\\packages\\baseline",
+      "source_commit": "0b630a1f5b3614f489b61b36ed2f841cf809f811",
+      "source_dirty": false,
+      "source_tree_sha256": "9b46c1921c5095f39b24d4eac64d9616be8eb378627faf84434e07327aafc185",
+      "status": "HOLD_BUILD_EVIDENCE_ONLY"
+    },
+    "combined": {
+      "environment": "cyd-serial-ota-pr-scenes-radexact-combined",
+      "image_bytes": 986816,
+      "image_sha256": "2203c13334caeb5328282ed577c32ba798d5d1550c914b6d849f0e00f121e27d",
+      "manifest_sha256": "2ddf033885dd7ae30d11720fd602c0525ad50919a234331d0a26c02e333ec93b",
+      "package": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\radiance-exact-physical-20261208-001\\packages\\combined",
+      "source_commit": "0b630a1f5b3614f489b61b36ed2f841cf809f811",
+      "source_dirty": false,
+      "source_tree_sha256": "9b46c1921c5095f39b24d4eac64d9616be8eb378627faf84434e07327aafc185",
+      "status": "HOLD_BUILD_EVIDENCE_ONLY"
+    },
+    "source244": {
+      "image_bytes": 986112,
+      "image_sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da",
+      "manifest_sha256": "322e5e2199ae74f768356f1f4cce8dc2d98fc843ea2ad6b8b5fe039ab8d1927a",
+      "package": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\fresh-cyd-intake-2026-12-08-001\\bootstrap-source244-001\\ota-app-only",
+      "qualified_return_receipt": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wanderer-intake-20261208-001\\return-source244-001\\receipt.json",
+      "qualified_return_receipt_sha256": "107ccb1fa8692651605c01f70bf1638ea6db0c8c77957c88a87964d6a7bd658b",
+      "running_offset": 65536,
+      "source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+      "source_dirty": false,
+      "source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+      "status": "HOLD_BUILD_EVIDENCE_ONLY"
+    }
+  },
+  "partition_layout": {
+    "app0_offset": 65536,
+    "app1_offset": 1638400,
+    "slot_bytes": 1572864,
+    "source": "Current qualified resident profile; manifest 0x10000 is the logical app entry, while HELLO binds the actual inactive target; no partition writes in this plan."
+  },
+  "radiance_checkout": {
+    "dirty": false,
+    "head": "0b630a1f5b3614f489b61b36ed2f841cf809f811",
+    "path": "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001",
+    "tree_sha256": "9b46c1921c5095f39b24d4eac64d9616be8eb378627faf84434e07327aafc185"
+  },
+  "schema": 1,
+  "scope": "Offline admission plan for app-only Radiance A/B OTA trial; no serial/flash action performed.",
+  "sequence": [
+    {
+      "flash": true,
+      "prior": "Pinned source244 App0 VALID/self-test receipt.",
+      "stage": "baseline-a1",
+      "target_offset": 1638400,
+      "variant": "baseline"
+    },
+    {
+      "flash": true,
+      "prior": "Qualified baseline-a1 in App1.",
+      "stage": "combined-b1",
+      "target_offset": 65536,
+      "variant": "combined"
+    },
+    {
+      "flash": false,
+      "prior": "Reuse combined-b1 install; this stage must not upload or flash again.",
+      "stage": "combined-b2",
+      "target_offset": 65536,
+      "variant": "combined"
+    },
+    {
+      "flash": true,
+      "prior": "Qualified combined-b1 install (and completed B2 workload) in App0.",
+      "stage": "baseline-a2",
+      "target_offset": 1638400,
+      "variant": "baseline"
+    },
+    {
+      "flash": true,
+      "prior": "Qualified baseline-a2 in App1.",
+      "stage": "a6-return",
+      "target_offset": 65536,
+      "variant": "source244"
+    }
+  ],
+  "tokens": {
+    "a6-return": "a6-return:b4a64a7afda8:a6bd72c4",
+    "baseline-a1": "baseline-a1:b4a64a7afda8:0a872f7e",
+    "baseline-a2": "baseline-a2:b4a64a7afda8:0a872f7e",
+    "combined-b1": "combined-b1:b4a64a7afda8:2203c133"
+  },
+  "workspace": "C:\\cyd-diviner"
+}

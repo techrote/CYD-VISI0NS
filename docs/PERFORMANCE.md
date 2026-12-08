@@ -6,6 +6,26 @@ transfer. Added visual complexity still has to fit that budget; target labels
 are not guarantees. This document links comparative results to their exact
 firmware and retains misses as useful evidence.
 
+## New-board Radiance exact comparison — 8 December 2026
+
+On the separately identified new CYD, source0b630a1's exact prepared-ray,
+depth-class and reconstruction-map kernels improve all nine fixed-N1 matrix
+presets by about3–5 ms. The complete ABBA closes51 cohorts /4,896 measured
+frames with every final software/native image-state check and independent
+raw/input replay passing. Stellar p50 is92.007 ->88.993 ->92.002 ms.
+
+The combined build's2400 intervals have maximum89.154 ms and zero10 FPS misses;
+1910 exceed the12 FPS target period. The owner now accepts10 FPS as the hard
+floor and12 FPS or higher as the optimization target, preserving visuals.
+These bounded software intervals do not establish optical or all-route cadence.
+
+The [reimplementation recipe and budgets](voxel-techniques/RADIANCE-EXACT-001.md)
+explain the exact transformations,256 B extra arena use,704 B larger app, and
+pending packed-lane arithmetic. The [physical report](../experiments/voxel-worlds-003/evidence/radiance-exact-physical-20261208-001/analysis/abba-fixed-n1-001/final-report.md)
+retains all percentiles, deadline misses, raw data, oracle/source/image identity
+and negative setup evidence. Packed reconstruction has host/object proof only;
+its separate target comparison is being prepared.
+
 ## Eight-PR baseline and exact final-projection comparison
 
 The installed source 244 image passes **32 ABBA cohorts / 3,072 measured frames** across eight baseline-selected representatives. Equal N4 complete-interval P50 falls **47.87–65.30%**. All modes retain the same 504-step native final image/state endpoint. This is a same-image fixed-work comparison; the new all 72 ordinary playback is deferred.

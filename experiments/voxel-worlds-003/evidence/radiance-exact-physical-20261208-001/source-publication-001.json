@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "verified_utc": "2026-12-08 21:24:54 UTC",
+  "outcome": "PASS_REMOTE_REF_MATCH",
+  "repository": "https://github.com/techrote/CYD-VISI0NS",
+  "ref": "refs/heads/lab/radiance-exact-hotpath-20261208-001",
+  "commit": "0b630a1f5b3614f489b61b36ed2f841cf809f811",
+  "source_tree_sha256": "9b46c1921c5095f39b24d4eac64d9616be8eb378627faf84434e07327aafc185",
+  "source_checkout_dirty_after_push": false,
+  "verification": "git ls-remote --heads origin refs/heads/lab/radiance-exact-hotpath-20261208-001",
+  "scope": "Exact already-built and physically measured source branch preserved remotely; no merge or source modification"
+}

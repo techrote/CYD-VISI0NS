@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "outcome": "PASS",
+  "scope": "Committed source and exact raw build inputs are distinct domains; no hardware access",
+  "source_commit": "d485ece6d0f942a752d712ecd4e0cf71bb5cd8ce",
+  "input_count": 33,
+  "raw_input_archive_sha256": "f6fe7970c495881e591a5385695c9d2897922b7258acb8f16b890d008d80d261",
+  "git_bundle_sha256": "ed144a7c666d55156858b95997be3735a1d3f322587ecdabfdc3fda9c322439e",
+  "git_archive_input_differences": [
+    {
+      "file": "experiments/labbridge/partitions-dual-ota.csv",
+      "committed_archive_sha256": "3237a0d257cf7c16ad4c23bf70516d80e17ca680f9e2cf4e6919d3ac5d715baf",
+      "working_input_sha256": "a7d0f57c478e0a0db8911f48d6b065dc17abaafccacf59daee5cbb2be0dba244",
+      "only_line_endings_differ": true
+    },
+    {
+      "file": "experiments/labbridge/resident-profile.json",
+      "committed_archive_sha256": "c33466f0f4452498892e8860338eea0f0af2194de3c34cdd2f95605ab2520775",
+      "working_input_sha256": "195bbfc0666c05cef5e319cd554c8893855d3e02b7981378a244ada9458ba0ab",
+      "only_line_endings_differ": true
+    },
+    {
+      "file": "platformio.ini",
+      "committed_archive_sha256": "9ee9ce463544308c428c129d6d4513a55ce8ee8aef2542dcda27c7921ee6e72b",
+      "working_input_sha256": "27ad8a1205ba76d20849ebcf06bb85f2598695a6d1b3b8acfbf9ae3e238f2f30",
+      "only_line_endings_differ": true
+    },
+    {
+      "file": "src/platform/esp32/main.cpp",
+      "committed_archive_sha256": "abb86b3d4112986138316e15b176c62c1d5467fb97bb2946c36d30d479d9664f",
+      "working_input_sha256": "af069bab519f60160c5677fa9e75426a866d2eb67b8d6fa6cae905b9872eb077",
+      "only_line_endings_differ": true
+    },
+    {
+      "file": "tools/build_identity.py",
+      "committed_archive_sha256": "d80f19169345f2fc7960f0f463bb79544b54bf9beee3b3acacb1a67d0ac04eb3",
+      "working_input_sha256": "0812eb998ee40dd28aca46e092b704b2f174798e29842cd8c83601c411bc03ce",
+      "only_line_endings_differ": true
+    },
+    {
+      "file": "tools/labbridge_identity.py",
+      "committed_archive_sha256": "dc9169ae46b5960611885def3da2001d6684f4653040d4ea93d801c885753fdd",
+      "working_input_sha256": "adb17457eea80b57f93dacddf9971afa54bf64d6bc2a09b7f2a288435ca040c1",
+      "only_line_endings_differ": true
+    },
+    {
+      "file": "tools/pio_labbridge_identity.py",
+      "committed_archive_sha256": "8697e3b3772e4a3e92a31842823a8c2aa619a4e910ff138a16c5fcf2de970381",
+      "working_input_sha256": "a19154570998fa24559f04137d3042c7da50d4f0afddf8ef20f34c92ef0ae416",
+      "only_line_endings_differ": true
+    }
+  ],
+  "restore": "Clone the bundle, checkout source_commit, then restore raw-build-inputs.zip byte-for-byte before validating firmware_inputs. Do not regenerate or normalize line endings."
+}

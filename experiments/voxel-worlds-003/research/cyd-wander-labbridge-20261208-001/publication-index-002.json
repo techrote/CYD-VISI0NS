@@ -1,0 +1,264 @@
+{
+  "schema": "cyd-wander-publication-index/v2",
+  "revision": 2,
+  "publication_state": "closed packet; limited-scope physical evidence",
+  "generated_utc": "2026-12-08",
+  "reader_entry": "CLOSED-EVIDENCE-README-002.md",
+  "authoritative_result_summary": "PHYSICAL-RESULTS-001.md",
+  "independent_traceability_review": "traceability-review-001.md",
+  "qualification": {
+    "result": "PASS_WITH_LIMITED_SCOPE",
+    "scope": "pending first-frame startup and return to retained source244 App0 through serial b and adapter-driven RTS reset",
+    "qualified_claims": [
+      "candidate reached LAB_READY with one completed 320x240 frame while App1 remained PENDING_VERIFY",
+      "serial b trial returned running and selected app to App0 at 0x10000 VALID",
+      "adapter-driven 100 ms RTS reset trial returned running and selected app to App0 at 0x10000 VALID"
+    ],
+    "not_qualified": [
+      "gameplay or exploration behavior",
+      "FPS, cadence, or performance",
+      "physical touch operation or optical/visual presentation",
+      "save recovery, all worlds, or endurance",
+      "host ROM flash readback of the partition table"
+    ],
+    "partition_table_hash_domain": "device-side hash only; expected host value derives from 3072 build bytes plus 1024 erased FF bytes; NOT_HOST_READBACK"
+  },
+  "target": {
+    "mac": "b4:a6:4a:7a:fd:a8",
+    "board": "ESP32-2432S028R",
+    "chip": "ESP32-D0WD-V3",
+    "flash_bytes": 4194304,
+    "candidate_app_slot": "App1",
+    "candidate_app_offset": 1638400,
+    "candidate_app_capacity": 1572864,
+    "retained_resident": "VISIONS source244 clean in App0",
+    "retained_resident_app0_offset": 65536,
+    "retained_resident_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+    "retained_app0_embedded_sha256": "66a2d27215486c49320d4580208126d073acfeebd3d916f71e20ecc4141d5299"
+  },
+  "candidate_source": {
+    "upstream_main": "e376edd06ef5416a61dbdeb195a496d0c8812784",
+    "commit": "d485ece6d0f942a752d712ecd4e0cf71bb5cd8ce",
+    "source_tree_sha256": "50f10c50898569dca4d2c6a7ac63dcdccf126f99bb9744584a9438968819be77",
+    "firmware_input_fingerprint": "7d04d1b12a5f9d7e7c20986e43f1624e220e779602feb7c3e66bc3f379d8ac25",
+    "firmware_input_count": 33,
+    "app_image_bytes": 517904,
+    "app_image_sha256": "e2d5cc0e370d939a4efab598c142299080282b870c2dfe2b911e8114afef9d41",
+    "package_zip_sha256": "b097e71334616b286b76ee65664813a01b61c620629316a98a3bfc03fc59ff01"
+  },
+  "package_time_history": {
+    "artifact_index": {
+      "path": "artifact-index.json",
+      "sha256": "7a81fca5c10f96f1e8e27031d32457c24c72ceb3a3578958a840d3c1001ece06",
+      "physical_board_tested_at_package_time": false,
+      "scope_note": "Preserved package-time snapshot, not a current-status field; the closed physical trials are recorded below."
+    },
+    "checksums_file": {
+      "path": "checksums.sha256",
+      "sha256": "b05ac7e02aa0c922dd88803d77dd855ed6f2f1bb969b6600c03264f3ef8361b9",
+      "inventory_row_count": 17,
+      "scope_note": "Original 17-file package inventory preserved byte-for-byte; it does not enumerate the later physical session/raw UART artifacts or source-preservation addendum."
+    },
+    "original_17_file_inventory": [
+      {
+        "path": "artifact-index.json",
+        "sha256": "7a81fca5c10f96f1e8e27031d32457c24c72ceb3a3578958a840d3c1001ece06"
+      },
+      {
+        "path": "clean-source-archive.zip",
+        "sha256": "0d4a0b30f43ad354075666cc07926f2f86a25618b55e8ccf371c665329d0fe7a"
+      },
+      {
+        "path": "firmware-build-receipt.json",
+        "sha256": "78d78d1231824c97057dece53809231c9305c3d11267d2f979b8ced5f839d522"
+      },
+      {
+        "path": "firmware-input-manifest.json",
+        "sha256": "5113844236da9923f5eb01a732a5b604ae01ee7acf878617f287e848f0fc835b"
+      },
+      {
+        "path": "logs/default-build-clean.log",
+        "sha256": "7518cacde3eb8d675ab4e3de68bbea88336763ebf86d7109211f97d27dd4a2aa"
+      },
+      {
+        "path": "logs/default-clean.log",
+        "sha256": "738bbfb76430343d60f368138b6d9c4bbffd0b05096d4d599abb76c5c0eba896"
+      },
+      {
+        "path": "logs/labbridge-build-clean.log",
+        "sha256": "3631061679b3dd3db235fde91121c13968dd92d77364c1af42d5fb9b241544f3"
+      },
+      {
+        "path": "logs/labbridge-clean.log",
+        "sha256": "5eacbc3c4d3af5aa1fe2f1b76c2519f3e36ccb2d838ba646ebdffe2b8191077f"
+      },
+      {
+        "path": "logs/offline-inspect-only-optimized.log",
+        "sha256": "47ab9d0c09faacd4b5f8e191ba5bf32d51c24c19ae6674e9ae00b8be162aaeab"
+      },
+      {
+        "path": "logs/offline-inspect-only.log",
+        "sha256": "47ab9d0c09faacd4b5f8e191ba5bf32d51c24c19ae6674e9ae00b8be162aaeab"
+      },
+      {
+        "path": "logs/offline-unit-tests.log",
+        "sha256": "c795dfdb5263222c781079a3d7bfa5811c3ad09c2ed3612ccaec05f6dc7b89ae"
+      },
+      {
+        "path": "operator-readme.md",
+        "sha256": "4c187476c7358f25bbb49cfd319943efb80d68c689a563cafc31d10591560d71"
+      },
+      {
+        "path": "package/CYD-WANDER-LABBRIDGE-d485ece6d0f9.zip",
+        "sha256": "b097e71334616b286b76ee65664813a01b61c620629316a98a3bfc03fc59ff01"
+      },
+      {
+        "path": "package/firmware.bin",
+        "sha256": "e2d5cc0e370d939a4efab598c142299080282b870c2dfe2b911e8114afef9d41"
+      },
+      {
+        "path": "package/manifest.json",
+        "sha256": "84ec877b27412858e013eb01e7f8696ea38a5f3226a2647ead9e13940955990c"
+      },
+      {
+        "path": "review-packet.md",
+        "sha256": "27be4177fcc2b4ec8e1b02d975cbb520b0d04b223a1b4b7efb0aa1400377ed21"
+      },
+      {
+        "path": "source-identity.json",
+        "sha256": "a2cc834a88b5de90864253de5d48f76005f0d6969bb3c29c3764ce1cf11f144b"
+      }
+    ]
+  },
+  "source_preservation_addendum": {
+    "addendum": {
+      "path": "source-preservation-002.json",
+      "bytes": 2792,
+      "sha256": "5675fb98bd5c13e3f7487833daa4ee8a1e135e8d0cbf9bf461cf6250849e82ba"
+    },
+    "result": "PASS",
+    "input_count": 33,
+    "raw_build_inputs_archive": {
+      "path": "raw-build-inputs.zip",
+      "bytes": 73243,
+      "sha256": "f6fe7970c495881e591a5385695c9d2897922b7258acb8f16b890d008d80d261"
+    },
+    "git_history_bundle": {
+      "path": "source-history.bundle",
+      "bytes": 427920,
+      "sha256": "ed144a7c666d55156858b95997be3735a1d3f322587ecdabfdc3fda9c322439e"
+    },
+    "committed_source_archive": {
+      "path": "clean-source-archive.zip",
+      "bytes": 440744,
+      "sha256": "0d4a0b30f43ad354075666cc07926f2f86a25618b55e8ccf371c665329d0fe7a"
+    },
+    "firmware_input_manifest": {
+      "path": "firmware-input-manifest.json",
+      "bytes": 3565,
+      "sha256": "5113844236da9923f5eb01a732a5b604ae01ee7acf878617f287e848f0fc835b"
+    },
+    "firmware_build_receipt": {
+      "path": "firmware-build-receipt.json",
+      "bytes": 4245,
+      "sha256": "78d78d1231824c97057dece53809231c9305c3d11267d2f979b8ced5f839d522"
+    },
+    "difference_count": 7,
+    "difference_semantics": "all seven listed Git/archive differences are line-ending-only"
+  },
+  "closed_trials": [
+    {
+      "trial_id": "trial-b-001",
+      "outcome": "rollback_pass",
+      "return_method": "single-byte serial b",
+      "target_mac": "b4:a6:4a:7a:fd:a8",
+      "board": "ESP32-2432S028R",
+      "source_commit": "d485ece6d0f942a752d712ecd4e0cf71bb5cd8ce",
+      "source_tree_sha256": "50f10c50898569dca4d2c6a7ac63dcdccf126f99bb9744584a9438968819be77",
+      "firmware_inputs_sha256": "7d04d1b12a5f9d7e7c20986e43f1624e220e779602feb7c3e66bc3f379d8ac25",
+      "package_zip_sha256": "b097e71334616b286b76ee65664813a01b61c620629316a98a3bfc03fc59ff01",
+      "app_image_sha256": "e2d5cc0e370d939a4efab598c142299080282b870c2dfe2b911e8114afef9d41",
+      "dtr_at_close": false,
+      "rts_at_close": false,
+      "session": {
+        "path": "trial-b-001/session.json",
+        "bytes": 6470,
+        "sha256": "6c9d8397e641a905023dd6b77be6ce2de839956e0c55e92dc1722eeb5830cd9f"
+      },
+      "raw_uart": {
+        "path": "trial-b-001/uart.jsonl",
+        "bytes": 1973672,
+        "sha256": "c3d26656990d32287597aaf33ea547d7652e5574a5f4eeaaf282fc33de8e5232"
+      },
+      "raw_uart_reference_in_session": false,
+      "retained_final_status_correlated_to_raw_uart": true,
+      "retained_final_ota_status_correlated_to_raw_uart": true,
+      "retained_lab_ready_correlated_to_raw_uart": true
+    },
+    {
+      "trial_id": "trial-rts-001",
+      "outcome": "rts_rollback_pass",
+      "return_method": "adapter-driven single 100 ms RTS reset",
+      "target_mac": "b4:a6:4a:7a:fd:a8",
+      "board": "ESP32-2432S028R",
+      "source_commit": "d485ece6d0f942a752d712ecd4e0cf71bb5cd8ce",
+      "source_tree_sha256": "50f10c50898569dca4d2c6a7ac63dcdccf126f99bb9744584a9438968819be77",
+      "firmware_inputs_sha256": "7d04d1b12a5f9d7e7c20986e43f1624e220e779602feb7c3e66bc3f379d8ac25",
+      "package_zip_sha256": "b097e71334616b286b76ee65664813a01b61c620629316a98a3bfc03fc59ff01",
+      "app_image_sha256": "e2d5cc0e370d939a4efab598c142299080282b870c2dfe2b911e8114afef9d41",
+      "dtr_at_close": false,
+      "rts_at_close": false,
+      "session": {
+        "path": "trial-rts-001/session.json",
+        "bytes": 6465,
+        "sha256": "c983c61e0a388413a9b6c85664e87b40884bc2c9f97c3a22231873ede62f9260"
+      },
+      "raw_uart": {
+        "path": "trial-rts-001/uart.jsonl",
+        "bytes": 1973568,
+        "sha256": "6133cb6f86ef82bda296c0cf2977356fd66a7f7fbf1f6d97cd015bf472c0a0df"
+      },
+      "raw_uart_reference_in_session": false,
+      "retained_final_status_correlated_to_raw_uart": true,
+      "retained_final_ota_status_correlated_to_raw_uart": true,
+      "retained_lab_ready_correlated_to_raw_uart": true
+    }
+  ],
+  "publication_documents": [
+    {
+      "path": "PHYSICAL-RESULTS-001.md",
+      "bytes": 3829,
+      "sha256": "979b40a4e5f1be83d274dec2a64e521fa48cec152d8830cbe6c5079605bda3ca"
+    },
+    {
+      "path": "traceability-review-001.md",
+      "bytes": 5392,
+      "sha256": "fabb506c3c71ac5fb722633e1eadbdc895119e6ee2561818eab4dcb67082cffa"
+    },
+    {
+      "path": "FUNCTIONAL-SMOKE-PROVENANCE-002.md",
+      "bytes": 1069,
+      "sha256": "cab02481f80841ce63729bfd759f38dca378d71d09a9829f1b894712927d30d4"
+    },
+    {
+      "path": "CLOSED-EVIDENCE-README-002.md",
+      "bytes": 1412,
+      "sha256": "76152eded238bcf5c2b10292fb7f4642a7318536023753396dd284e88e9a0a58"
+    }
+  ],
+  "related_unqualified_offline_plan": {
+    "helper": {
+      "path": "functional-smoke-001/wander_functional_smoke.py",
+      "bytes": 35603,
+      "sha256": "5d60035a401a90318204ccd1fb0374bc3493d9f90e80192a0ce2dae0faec82de"
+    },
+    "offline_plan": {
+      "path": "functional-smoke-001/offline-plan-001.json",
+      "bytes": 4786,
+      "sha256": "f5c445e2d1c94952c7f033fa4e47f724240df6eaa5b38cace534bf34c340908c"
+    },
+    "note": "The helper SHA matches helper_sha256 in offline-plan-001. This offline plan is not a physical gameplay result and does not expand qualification scope."
+  },
+  "publication_integrity_file": "publication-checksums-002.sha256",
+  "history_preservation": "artifact-index.json, checksums.sha256, package receipts, and all original package artifacts remain preserved as package-time history; this revision is additive."
+}

@@ -1,0 +1,3 @@
+Native: clang++ -std=c++17 -O3 -DNDEBUG -march=native reconstruct_probe.cpp -o reconstruct_probe.exe
+Target: xtensa-esp32-elf-g++ -std=gnu++17 -O3 -DNDEBUG -DPROBE_TARGET_OBJECT=1 -fno-exceptions -fno-rtti -ffunction-sections -fdata-sections -fstack-usage -fno-lto -c reconstruct_probe.cpp -o reconstruct_probe_xtensa.o
+Target inspect: xtensa-esp32-elf-objdump -d -C; xtensa-esp32-elf-nm -S --size-sort -C; xtensa-esp32-elf-size -A

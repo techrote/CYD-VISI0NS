@@ -1,0 +1,44 @@
+test_missing_receipt_is_rejected (test_build_identity.BuildIdentityTests.test_missing_receipt_is_rejected) ... ok
+test_modified_binary_is_rejected (test_build_identity.BuildIdentityTests.test_modified_binary_is_rejected) ... ok
+test_source_change_requires_rebuild (test_build_identity.BuildIdentityTests.test_source_change_requires_rebuild) ... ok
+test_source_changes_during_compile_are_rejected (test_build_identity.BuildIdentityTests.test_source_changes_during_compile_are_rejected) ... ok
+test_unchanged_inputs_and_output_validate (test_build_identity.BuildIdentityTests.test_unchanged_inputs_and_output_validate) ... ok
+test_exact_dual_ota_layout_is_admitted (test_labbridge_package.LabBridgePackageTests.test_exact_dual_ota_layout_is_admitted) ... ok
+test_image_requires_both_wander_and_protocol_markers (test_labbridge_package.LabBridgePackageTests.test_image_requires_both_wander_and_protocol_markers) ... ok
+test_image_requires_wander_marker_and_fits (test_labbridge_package.LabBridgePackageTests.test_image_requires_wander_marker_and_fits) ... ok
+test_mac_is_normalized (test_labbridge_package.LabBridgePackageTests.test_mac_is_normalized) ... ok
+test_manifest_is_app_only_and_pins_return_path (test_labbridge_package.LabBridgePackageTests.test_manifest_is_app_only_and_pins_return_path) ... ok
+test_manifest_requires_pinned_build_table (test_labbridge_package.LabBridgePackageTests.test_manifest_requires_pinned_build_table) ... ok
+test_marker_requires_full_identities (test_labbridge_package.LabBridgePackageTests.test_marker_requires_full_identities) ... ok
+test_wrong_ota_slot_is_rejected (test_labbridge_package.LabBridgePackageTests.test_wrong_ota_slot_is_rejected) ... ok
+test_empty_manifest_is_rejected (test_packaging.PackageIntegrityTests.test_empty_manifest_is_rejected) ... ok
+test_intact_package_passes (test_packaging.PackageIntegrityTests.test_intact_package_passes) ... ok
+test_manifest_cannot_read_outside_package (test_packaging.PackageIntegrityTests.test_manifest_cannot_read_outside_package) ... ok
+test_missing_file_is_rejected (test_packaging.PackageIntegrityTests.test_missing_file_is_rejected) ... ok
+test_single_byte_corruption_is_rejected (test_packaging.PackageIntegrityTests.test_single_byte_corruption_is_rejected) ... ok
+test_truncated_file_is_rejected (test_packaging.PackageIntegrityTests.test_truncated_file_is_rejected) ... ok
+test_corrupt_partition_magic_is_rejected (test_packaging.PartitionTableTests.test_corrupt_partition_magic_is_rejected) ... ok
+test_data_partition_cannot_impersonate_application (test_packaging.PartitionTableTests.test_data_partition_cannot_impersonate_application) ... ok
+test_reads_realistic_nvs_then_app_layout (test_packaging.PartitionTableTests.test_reads_realistic_nvs_then_app_layout) ... ok
+test_truncated_table_is_rejected (test_packaging.PartitionTableTests.test_truncated_table_is_rejected) ... ok
+test_wrong_application_offset_is_rejected (test_packaging.PartitionTableTests.test_wrong_application_offset_is_rejected) ... ok
+test_ack_read_is_one_byte_and_preserves_following_lab_ready (test_wander_ota_adapter.WanderOtaAdmissionTests.test_ack_read_is_one_byte_and_preserves_following_lab_ready) ... ok
+test_archive_requires_exact_members_and_valid_json (test_wander_ota_adapter.WanderOtaAdmissionTests.test_archive_requires_exact_members_and_valid_json) ... ok
+test_clean_package_and_all_markers_are_admitted (test_wander_ota_adapter.WanderOtaAdmissionTests.test_clean_package_and_all_markers_are_admitted) ... ok
+test_hello_must_select_the_expected_inactive_app1 (test_wander_ota_adapter.WanderOtaAdmissionTests.test_hello_must_select_the_expected_inactive_app1) ... ok
+test_image_hash_and_transport_markers_are_required (test_wander_ota_adapter.WanderOtaAdmissionTests.test_image_hash_and_transport_markers_are_required) ... ok
+test_lab_ready_requires_runtime_app0_table_and_pending_state (test_wander_ota_adapter.WanderOtaAdmissionTests.test_lab_ready_requires_runtime_app0_table_and_pending_state) ... ok
+test_live_preflight_requires_valid_pinned_app0_and_inactive_app1 (test_wander_ota_adapter.WanderOtaAdmissionTests.test_live_preflight_requires_valid_pinned_app0_and_inactive_app1) ... ok
+test_partition_hash_domain_cannot_claim_host_readback (test_wander_ota_adapter.WanderOtaAdmissionTests.test_partition_hash_domain_cannot_claim_host_readback) ... ok
+test_rts_rollback_uses_one_100ms_pulse_with_dtr_low (test_wander_ota_adapter.WanderOtaAdmissionTests.test_rts_rollback_uses_one_100ms_pulse_with_dtr_low) ... ok
+test_stale_source_commit_tree_and_input_manifest_are_rejected (test_wander_ota_adapter.WanderOtaAdmissionTests.test_stale_source_commit_tree_and_input_manifest_are_rejected) ... ok
+test_status_uses_unique_request_id_and_ignores_stale_snapshot (test_wander_ota_adapter.WanderOtaAdmissionTests.test_status_uses_unique_request_id_and_ignores_stale_snapshot) ... ok
+test_wrong_mac_or_target_offset_is_rejected (test_wander_ota_adapter.WanderOtaAdmissionTests.test_wrong_mac_or_target_offset_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.110s
+
+OK
+Verified 1 package files; source qualification fixture
+Performed one 100 ms RTS reset with DTR low; waiting for app0 rollback.
+PASS: resident app0 is running and VALID after the RTS rollback.

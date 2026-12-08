@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "outcome": "PASS_INDEPENDENT_OFFLINE_REPLAY",
+  "scope": "Replayed saved baseline Stellar status/configuration, fixed-N1 samples, native endpoint, UART quartets, no-TX bounds, and frozen host inputs; no device access",
+  "capture_results_sha256": "84b301f7d078e986a96f43effa5e8aef933a6c914963ebf2ca893d07cbc55667",
+  "raw_uart_sha256": "3cb50066988bd1c003e7cd7c6732f757426eba02825166876b49045562003980",
+  "package": {
+    "profile": "baseline",
+    "image_sha256": "0a872f7e9834570918f663c272db0e4345fa6d390e96758b81a15217faea6f06",
+    "image_bytes": 986112,
+    "source_commit": "0b630a1f5b3614f489b61b36ed2f841cf809f811",
+    "source_tree_sha256": "9b46c1921c5095f39b24d4eac64d9616be8eb378627faf84434e07327aafc185"
+  },
+  "initial_status": {
+    "scene": "amber003-worker",
+    "arena_used": 101376,
+    "live_running_offset": 1638400,
+    "receipt_running_offset": 1638400,
+    "receipt_slot_match": true
+  },
+  "global_setup": {
+    "commands": [
+      "prepare 1",
+      "hud 0",
+      "cap 0",
+      "damage 0",
+      "transport window",
+      "pipeline 16",
+      "parallel 1",
+      "compute 1",
+      "pause 0",
+      "horizon auto",
+      "params 0.500000 0.500000",
+      "batch 1",
+      "benchsteps 1"
+    ],
+    "expected_fold": {
+      "x": 0.5,
+      "y": 0.5,
+      "horizon_override_row": -1,
+      "hud": false,
+      "damage": false,
+      "paused": false,
+      "cap_fps": 0,
+      "strip_rows": 16,
+      "parallel": true,
+      "compute": true,
+      "transport": "window",
+      "prepare_before_wait": true,
+      "batch_updates": true,
+      "bench_steps": 1
+    },
+    "actual_status_quartets": 14,
+    "model_command_sent": false,
+    "amber_arena_stable": true
+  },
+  "cohort": {
+    "scene": "radiance-nebula",
+    "preset": 2,
+    "palette": 2,
+    "seed": 1380009038,
+    "app_step_end": 126,
+    "interval_p50_us": 92007,
+    "interval_p95_us": 93036,
+    "interval_p99_us": 93081,
+    "interval_max_us": 93081,
+    "sim_p50_us": 58545,
+    "raster_p50_us": 9414,
+    "present_p50_us": 32365,
+    "frame_hash": "6449716b59519b82",
+    "state_hash": "363df4fd9c674da7",
+    "native_frame_hash": "6449716b59519b82",
+    "native_state_hash": "363df4fd9c674da7",
+    "samples": 96,
+    "warmup_frames": 30
+  },
+  "raw_uart_replay": {
+    "transactions": [
+      {
+        "request_id": 95000,
+        "command": "status"
+      },
+      {
+        "request_id": 95001,
+        "command": "prepare 1"
+      },
+      {
+        "request_id": 95002,
+        "command": "hud 0"
+      },
+      {
+        "request_id": 95003,
+        "command": "cap 0"
+      },
+      {
+        "request_id": 95004,
+        "command": "damage 0"
+      },
+      {
+        "request_id": 95005,
+        "command": "transport window"
+      },
+      {
+        "request_id": 95006,
+        "command": "pipeline 16"
+      },
+      {
+        "request_id": 95007,
+        "command": "parallel 1"
+      },
+      {
+        "request_id": 95008,
+        "command": "compute 1"
+      },
+      {
+        "request_id": 95009,
+        "command": "pause 0"
+      },
+      {
+        "request_id": 95010,
+        "command": "horizon auto"
+      },
+      {
+        "request_id": 95011,
+        "command": "params 0.500000 0.500000"
+      },
+      {
+        "request_id": 95012,
+        "command": "batch 1"
+      },
+      {
+        "request_id": 95013,
+        "command": "benchsteps 1"
+      },
+      {
+        "request_id": 95014,
+        "command": "scene radiance-nebula"
+      },
+      {
+        "request_id": 95015,
+        "command": "preset 2"
+      },
+      {
+        "request_id": 95016,
+        "command": "palette 2"
+      },
+      {
+        "request_id": 95017,
+        "command": "bench 96"
+      }
+    ],
+    "timed_windows": 1,
+    "tx_during_window": 0,
+    "correlated_status_quartets": 18,
+    "samples": 96
+  },
+  "no_tx_window": {
+    "request_id": 95017,
+    "case": {
+      "scene": "radiance-nebula",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1380009038,
+      "repeat": 1,
+      "cohort_ordinal": 0
+    },
+    "state": "CLOSED",
+    "tx_blocked": true,
+    "start_ns": 8256567200,
+    "end_ns": 24922982200,
+    "start_boundary": "after bench command flush",
+    "end_boundary": "after bench_end and complete post-end status quartet",
+    "start_event_index": 68,
+    "elapsed_ns": 16666415000,
+    "end_event_index": 170,
+    "first_rx_ns": 8771306200,
+    "last_rx_ns": 24922794100
+  },
+  "host_input_freeze": {
+    "paths": 46,
+    "prelaunch_matches_current": true,
+    "source_fingerprint_matches": true
+  },
+  "candidate_capture_adapter_sha256": "ce271542a568330e8ac3ad9e225041852944b2f8f639514297712993f5e88fd8",
+  "native_oracle_manifest_sha256": "013c7f5e7e7ecfcc6adf29220e1cbf7280c3df157e49beec0a39ae3246803699",
+  "physical_claims": "none; firmware timing/software output only, no LCD or optical claim"
+}

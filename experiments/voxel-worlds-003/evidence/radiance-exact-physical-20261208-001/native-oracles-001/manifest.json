@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "outcome": "PASS",
+  "scope": "NATIVE HOST RGB565/STATE ORACLES; not LCD/optical/FPS",
+  "started_utc": "2026-12-08T19:47:47.884207+00:00",
+  "source_commit": "0b630a1f5b3614f489b61b36ed2f841cf809f811",
+  "source_tree_sha256": "9b46c1921c5095f39b24d4eac64d9616be8eb378627faf84434e07327aafc185",
+  "source_dirty": false,
+  "native_executable": "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\out\\radiance-exact-hotpath-001\\native-final-fingerprint\\Release\\visions.exe",
+  "native_executable_sha256": "bea0bc79c52bad1f9b550e4b49cd4bbf321677c73a90cb6c4911692919142d2b",
+  "native_features": "PR-scenes ON, HOTPATH ON, RECONSTRUCT_MAP ON; other optional catalog lanes OFF",
+  "actual_feature_catalog_is_target_identical": false,
+  "note": "The selected Radiance kernels/geometry match combined target flags; unrelated optional scene registrations differ.",
+  "warmup_frames": 30,
+  "samples": 96,
+  "endpoint_app_steps": 126,
+  "records": [
+    {
+      "scene": "radiance-polar",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1380009040,
+      "steps": 126,
+      "arena_bytes": 99584,
+      "compute_modes": [
+        0,
+        1
+      ],
+      "frame_hash": "5b1d8df879484cf5",
+      "state_hash": "b87d694f5260ac1a",
+      "png": "radiance-polar-p0-pal2-s1380009040-f126.png",
+      "rgb565le": "radiance-polar-p0-pal2-s1380009040-f126.rgb565le",
+      "png_sha256": "79fa875e3f8e7a767f354953e80a4270a5472d570a6fe4559baadabe7fae7043",
+      "rgb565le_sha256": "dbecb83fedce7af2997f6f70bd799decf62bc4ce145bb9c7411ff3de14a8ff61"
+    },
+    {
+      "scene": "radiance-polar",
+      "preset": 1,
+      "palette": 2,
+      "seed": 1380009040,
+      "steps": 126,
+      "arena_bytes": 99584,
+      "compute_modes": [
+        0,
+        1
+      ],
+      "frame_hash": "396b00248d3f39f7",
+      "state_hash": "2b81b47eb24b98d4",
+      "png": "radiance-polar-p1-pal2-s1380009040-f126.png",
+      "rgb565le": "radiance-polar-p1-pal2-s1380009040-f126.rgb565le",
+      "png_sha256": "9dca04eb1c4c255def412585d84233654810c90b7ab1c5ae02081ffe005709de",
+      "rgb565le_sha256": "9acd258400f47c4ed5bb613fd9a0645d24bfd07769196122e29de534bb0b23dd"
+    },
+    {
+      "scene": "radiance-polar",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1380009040,
+      "steps": 126,
+      "arena_bytes": 99584,
+      "compute_modes": [
+        0,
+        1
+      ],
+      "frame_hash": "76ad8895349faabc",
+      "state_hash": "713f3961c2b7902e",
+      "png": "radiance-polar-p2-pal2-s1380009040-f126.png",
+      "rgb565le": "radiance-polar-p2-pal2-s1380009040-f126.rgb565le",
+      "png_sha256": "0028c4483e9dbb03841fa0b14dfe011b4836b87da916e18e0459514ed7bff075",
+      "rgb565le_sha256": "e356ced38b9c301daa89069fc13cc8ef59bd4be13f7ed0b228b4300a209f6d80"
+    },
+    {
+      "scene": "radiance-nebula",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1380009038,
+      "steps": 126,
+      "arena_bytes": 99584,
+      "compute_modes": [
+        0,
+        1
+      ],
+      "frame_hash": "15f65045fcbf915c",
+      "state_hash": "e10f09a5b4783503",
+      "png": "radiance-nebula-p0-pal2-s1380009038-f126.png",
+      "rgb565le": "radiance-nebula-p0-pal2-s1380009038-f126.rgb565le",
+      "png_sha256": "3a78b75bd303ef361b309a37f21a87c506f0a319fa3ab0c8f382eb904be80e5c",
+      "rgb565le_sha256": "4fe2eb3b8e32acece9ec3c0fb46f48a8c45ebab9e301c155934d704d3c92e517"
+    },
+    {
+      "scene": "radiance-nebula",
+      "preset": 1,
+      "palette": 2,
+      "seed": 1380009038,
+      "steps": 126,
+      "arena_bytes": 99584,
+      "compute_modes": [
+        0,
+        1
+      ],
+      "frame_hash": "df6796d6bdf65579",
+      "state_hash": "57405323f48c3fd2",
+      "png": "radiance-nebula-p1-pal2-s1380009038-f126.png",
+      "rgb565le": "radiance-nebula-p1-pal2-s1380009038-f126.rgb565le",
+      "png_sha256": "f7e1bef43ca7dcc9ae9a43328bbb8294495520782e10d0b12d0ee1f04cfdf466",
+      "rgb565le_sha256": "397fa6990ff1b0af886587e8c2859171f28b2b524a7ea0225aacc79662e0b81c"
+    },
+    {
+      "scene": "radiance-nebula",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1380009038,
+      "steps": 126,
+      "arena_bytes": 99584,
+      "compute_modes": [
+        0,
+        1
+      ],
+      "frame_hash": "6449716b59519b82",
+      "state_hash": "363df4fd9c674da7",
+      "png": "radiance-nebula-p2-pal2-s1380009038-f126.png",
+      "rgb565le": "radiance-nebula-p2-pal2-s1380009038-f126.rgb565le",
+      "png_sha256": "7c2dba10eeef2fe7fd15cb89a9f4e327c8dcf83300c6df7d0d9ff2859c81f9e8",
+      "rgb565le_sha256": "8c0ea03f80ae8891bc0f22450a6775ace4110a42464fe663172c54ba72b69e21"
+    },
+    {
+      "scene": "radiance-expeditions",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1380009029,
+      "steps": 126,
+      "arena_bytes": 99584,
+      "compute_modes": [
+        0,
+        1
+      ],
+      "frame_hash": "1b631548bd30a6ba",
+      "state_hash": "0dcd8d699d2b7e60",
+      "png": "radiance-expeditions-p0-pal2-s1380009029-f126.png",
+      "rgb565le": "radiance-expeditions-p0-pal2-s1380009029-f126.rgb565le",
+      "png_sha256": "d3310486798f30c9802c0cf96e9d96324fdf6e5ff9bf8727d0c555d1cd23f780",
+      "rgb565le_sha256": "bc1659a3550973d84b8271d6b8694dc3f335b085920a917d3493df187bc00102"
+    },
+    {
+      "scene": "radiance-expeditions",
+      "preset": 1,
+      "palette": 2,
+      "seed": 1380009029,
+      "steps": 126,
+      "arena_bytes": 99584,
+      "compute_modes": [
+        0,
+        1
+      ],
+      "frame_hash": "9882a59b9433f734",
+      "state_hash": "6d70756851c45eaf",
+      "png": "radiance-expeditions-p1-pal2-s1380009029-f126.png",
+      "rgb565le": "radiance-expeditions-p1-pal2-s1380009029-f126.rgb565le",
+      "png_sha256": "2694f8e6bd1f6d3404e0add90c2a86a7c3a15a3400752531fa8e62224f15b77a",
+      "rgb565le_sha256": "600953a24482cf8e36586a2496f374c40aeb21935794a7a47189336622721346"
+    },
+    {
+      "scene": "radiance-expeditions",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1380009029,
+      "steps": 126,
+      "arena_bytes": 99584,
+      "compute_modes": [
+        0,
+        1
+      ],
+      "frame_hash": "d0f62fdbab2bacb8",
+      "state_hash": "c427ec6800b44c28",
+      "png": "radiance-expeditions-p2-pal2-s1380009029-f126.png",
+      "rgb565le": "radiance-expeditions-p2-pal2-s1380009029-f126.rgb565le",
+      "png_sha256": "70724cbbecc8bb2f940636db12e559f19da58eef6f21566842a8ad6b638265b4",
+      "rgb565le_sha256": "864b8e5967313c34a8b329e4dc83857a838c91a8d724b256252014902576a4f0"
+    }
+  ],
+  "finished_utc": "2026-12-08T19:47:53.306126+00:00"
+}

@@ -1,0 +1,16 @@
+PASS weight bounds: sum=30, max coefficient=30, lane max after rounding=465/65535
+PASS exhaustive nibble/weight cases: 1966080 tuples, 16-bit and 9-bit two-lane checks included
+PASS randomized mixed-byte tuples: 500000
+PASS full mapped rasters: 3 source patterns + 48 random byte fields x 320x240
+Native timing: clang-compiled full 320x240 map, 32 frames/sample, 7 samples/variant, 4 rotating 2,560-byte fields
+scalar_source_reference median_ns/call=7.17 Mpx/s=139.39 checksum=315310840
+packed_separable median_ns/call=4.70 Mpx/s=212.92 checksum=315310840
+scalar_direct_inline median_ns/call=5.67 Mpx/s=176.44 checksum=315310840
+packed_direct_inline median_ns/call=4.66 Mpx/s=214.81 checksum=315310840
+scalar_direct_lut median_ns/call=5.68 Mpx/s=176.05 checksum=315310840
+packed_direct_lut median_ns/call=3.24 Mpx/s=308.75 checksum=315310840
+packed9_direct_lut median_ns/call=3.54 Mpx/s=282.16 checksum=315310840
+packed9_quotient_lut median_ns/call=3.24 Mpx/s=308.45 checksum=315310840
+packed9_expand_lut median_ns/call=4.40 Mpx/s=227.41 checksum=315310840
+packed9_expand_quotient_lut median_ns/call=3.90 Mpx/s=256.18 checksum=315310840
+benchmark_sink=0

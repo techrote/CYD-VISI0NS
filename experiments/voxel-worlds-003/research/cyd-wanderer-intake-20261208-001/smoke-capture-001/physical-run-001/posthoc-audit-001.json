@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "kind": "POSTHOC_AUDIT_ONLY",
+  "original_run_outcome": "FAILED_RAW_UART_AUDIT",
+  "notice": "This supplementary replay does not change physical-run-001/results.json or reclassify its original FAILED_RAW_UART_AUDIT outcome.",
+  "original_adapter_sha256": "23f191297edfc3f9e7697d1ea21be580f7ddd588e0d40e7bc3dc90df130c805d",
+  "corrected_auditor_sha256": "27fdcf064af39ee579b849b31a0cc01fab89785ea1bdf210cdcdb964a3ca3798",
+  "raw_uart_sha256": "7c7e3b4789a034d174d3e3df13eae265b8ea3daf8a828fb98c37b90a4e2975aa",
+  "results_json_sha256": "c20bd701b64ff5e012ad35db6231021fa306267452ea8abf0261205c02632539",
+  "postrun_host_freeze": "PASS_UNCHANGED",
+  "corrected_tx_audit": {
+    "host_tx_count": 38,
+    "tx_during_quiet_windows": 0,
+    "quiet_windows": 3,
+    "tx_commands": [
+      {
+        "request_id": 94000,
+        "command": "status",
+        "t_ns": 23172200
+      },
+      {
+        "request_id": 94001,
+        "command": "hud 0",
+        "t_ns": 480571200
+      },
+      {
+        "request_id": 94002,
+        "command": "cap 0",
+        "t_ns": 938174900
+      },
+      {
+        "request_id": 94003,
+        "command": "pause 0",
+        "t_ns": 1394192200
+      },
+      {
+        "request_id": 94004,
+        "command": "status",
+        "t_ns": 1851886000
+      },
+      {
+        "request_id": null,
+        "command": "fx 55",
+        "t_ns": 2298656300
+      },
+      {
+        "request_id": 94005,
+        "command": "status",
+        "t_ns": 2882138500
+      },
+      {
+        "request_id": 94006,
+        "command": "status",
+        "t_ns": 3375832000
+      },
+      {
+        "request_id": 94007,
+        "command": "status",
+        "t_ns": 7949637100
+      },
+      {
+        "request_id": null,
+        "command": "fx 64",
+        "t_ns": 8449149400
+      },
+      {
+        "request_id": 94008,
+        "command": "status",
+        "t_ns": 8941044200
+      },
+      {
+        "request_id": 94009,
+        "command": "status",
+        "t_ns": 9417499600
+      },
+      {
+        "request_id": 94010,
+        "command": "status",
+        "t_ns": 13986615700
+      },
+      {
+        "request_id": null,
+        "command": "fx 89",
+        "t_ns": 14437651900
+      },
+      {
+        "request_id": 94011,
+        "command": "status",
+        "t_ns": 14958395200
+      },
+      {
+        "request_id": 94012,
+        "command": "status",
+        "t_ns": 15433645100
+      },
+      {
+        "request_id": 94013,
+        "command": "status",
+        "t_ns": 20015572400
+      },
+      {
+        "request_id": null,
+        "command": "fx 55",
+        "t_ns": 20470143700
+      },
+      {
+        "request_id": 94014,
+        "command": "status",
+        "t_ns": 21065180400
+      },
+      {
+        "request_id": 94015,
+        "command": "status",
+        "t_ns": 21510259500
+      },
+      {
+        "request_id": null,
+        "command": "steer left",
+        "t_ns": 21968196100
+      },
+      {
+        "request_id": 94016,
+        "command": "status",
+        "t_ns": 22388348600
+      },
+      {
+        "request_id": 94017,
+        "command": "status",
+        "t_ns": 23271980000
+      },
+      {
+        "request_id": 94018,
+        "command": "status",
+        "t_ns": 24161116400
+      },
+      {
+        "request_id": null,
+        "command": "fx 55",
+        "t_ns": 24614159100
+      },
+      {
+        "request_id": 94019,
+        "command": "status",
+        "t_ns": 25198546500
+      },
+      {
+        "request_id": 94020,
+        "command": "status",
+        "t_ns": 25703776100
+      },
+      {
+        "request_id": null,
+        "command": "steer right",
+        "t_ns": 26192654500
+      },
+      {
+        "request_id": 94021,
+        "command": "status",
+        "t_ns": 26613684500
+      },
+      {
+        "request_id": 94022,
+        "command": "status",
+        "t_ns": 27483957600
+      },
+      {
+        "request_id": 94023,
+        "command": "status",
+        "t_ns": 28396306800
+      },
+      {
+        "request_id": null,
+        "command": "fx 55",
+        "t_ns": 28844353600
+      },
+      {
+        "request_id": 94024,
+        "command": "status",
+        "t_ns": 29431139700
+      },
+      {
+        "request_id": null,
+        "command": "steer reverse",
+        "t_ns": 29933246400
+      },
+      {
+        "request_id": 94025,
+        "command": "status",
+        "t_ns": 30160183900
+      },
+      {
+        "request_id": null,
+        "command": "steer reverse",
+        "t_ns": 30641672000
+      },
+      {
+        "request_id": 94026,
+        "command": "status",
+        "t_ns": 30852340300
+      },
+      {
+        "request_id": 94027,
+        "command": "status",
+        "t_ns": 31322467300
+      }
+    ]
+  },
+  "cohorts": [
+    {
+      "fx": 55,
+      "scene": "voxelworld",
+      "preset": 1,
+      "palette": 1,
+      "seed": 1464816204,
+      "interval_count": 93,
+      "interval_sum_us": 4557785,
+      "max_interval_us": 49845,
+      "mean_completion_rate_hz": 20.40464831052803,
+      "route_transfer_seen": false,
+      "scope": "status-bracketed firmware completion aggregate; not LCD/optical FPS"
+    },
+    {
+      "fx": 64,
+      "scene": "canopy",
+      "preset": 1,
+      "palette": 0,
+      "seed": 1369948382,
+      "interval_count": 109,
+      "interval_sum_us": 4511523,
+      "max_interval_us": 42223,
+      "mean_completion_rate_hz": 24.160355604969762,
+      "route_transfer_seen": false,
+      "scope": "status-bracketed firmware completion aggregate; not LCD/optical FPS"
+    },
+    {
+      "fx": 89,
+      "scene": "stormglass-v2b",
+      "preset": 2,
+      "palette": 0,
+      "seed": 1397839410,
+      "interval_count": 98,
+      "interval_sum_us": 4512105,
+      "max_interval_us": 47076,
+      "mean_completion_rate_hz": 21.719352718963766,
+      "route_transfer_seen": false,
+      "scope": "status-bracketed firmware completion aggregate; not LCD/optical FPS"
+    }
+  ],
+  "steer": [
+    {
+      "command": "steer left",
+      "held_signed_heading_delta": -4508,
+      "hold_observation_elapsed_ms": 883.7837,
+      "check": "PASS_SERIAL_INJECTED_APP_INPUT; physical touch not tested"
+    },
+    {
+      "command": "steer right",
+      "held_signed_heading_delta": 5096,
+      "hold_observation_elapsed_ms": 887.0871,
+      "check": "PASS_SERIAL_INJECTED_APP_INPUT; physical touch not tested"
+    }
+  ],
+  "reverse_toggles": [
+    {
+      "index": 1,
+      "wanted": true,
+      "observed": true
+    },
+    {
+      "index": 2,
+      "wanted": false,
+      "observed": false
+    }
+  ],
+  "analysis_utc": "2026-12-08T20:00:17.545111+00:00"
+}

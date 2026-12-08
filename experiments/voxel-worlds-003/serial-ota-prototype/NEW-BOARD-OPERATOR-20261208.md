@@ -62,7 +62,20 @@ and the App0 digest, then return by invalid/rollback or one proven RTS reset.
 Do not use the normal helper requiring foreign VALID. The opt-in secondary
 `VISIONS_BUILD` token is only a receiver protocol compatibility token; its
 `CYD_WANDER_BUILD` marker and full source inventory remain WANDER provenance.
-Until that bridge is physically qualified, it is an offline candidate only.
+The [first-frame/return trials](../research/cyd-wander-labbridge-20261208-001/PHYSICAL-RESULTS-001.md)
+now pass both b and explicit100msRTS return on this board. This qualifies those
+bounded pending-only operations, not gameplay or production confirmation.
+Its manifest remains immutable and records its original untested package-time
+state; physical receipts are separate. Preserve A6 App0 for later auditions.
+
+The [later bounded software-control test](../research/cyd-wander-labbridge-20261208-001/FUNCTIONAL-RESULTS-003.md)
+also passes movement, reverse, stop, ordinary saves and verified `b` return.
+It created normal NVS saves (successful sequence1/2 acknowledgements). The
+fresh-only helper's absent-save gate should therefore refuse a later fresh
+journey test. Preserve these saves; do not erase NVS to force that gate. A
+future continuation test needs an explicit saved-state expectation. Launch
+boot-log-capable Python tools with `-X utf8 -B` on Windows; both earlier host
+failures and their safe returns are retained in the report.
 
 ## Startup and evidence gates
 
