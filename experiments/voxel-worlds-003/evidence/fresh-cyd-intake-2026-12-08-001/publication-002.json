@@ -1,0 +1,382 @@
+{
+  "schema": 1,
+  "outcome": "PASS",
+  "scope": "Staged byte-evidence equality before publication; receipt itself added afterward",
+  "files": [
+    {
+      "file": "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/README.md",
+      "sha256": "89d5f1a5832277eff43861953fc3554683ba76ef215e57898bee5d75d84b1865",
+      "bytes": 8220
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/after-auto-rom-001/receipt.json",
+      "sha256": "7d4ef9903d81196d062e3465b22e88194ef6aeeab01c63fe0fa767c97fa2429f",
+      "bytes": 501
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/after-auto-rom-001/uart.jsonl",
+      "sha256": "f38fe78c570a07b3619fcf83b480d2ca42a9a412330f79729ad81fe5f7ba2733",
+      "bytes": 391
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/after-auto-rom-002/receipt.json",
+      "sha256": "6ea5a6cc39a5b837da0cf71c2c306af7b976cda36c3bfb4ca51722a55266150a",
+      "bytes": 15550
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/after-auto-rom-002/uart.jsonl",
+      "sha256": "438d8a6cf040a57f02d9c829ff8e3838bbd90e2d8c2bd84f8311c39c5d47fa35",
+      "bytes": 15457
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/audition-after-baseline-001/receipt.json",
+      "sha256": "112b8212789443ae432ca25b18577d53b65ee4531907d554bb6e5139307ec4aa",
+      "bytes": 67988
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/audition-after-baseline-001/uart.jsonl",
+      "sha256": "c1800ee664aac8b7aa25b6870e582dc223675e0dfc2bef8ea78d175cadfe5ff0",
+      "bytes": 86638
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/audition.py",
+      "sha256": "33d1388a0e1db6b08f05750b29ad51a57ee2d11d9ec4da33c12f09cbb5a76858",
+      "bytes": 4438
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/automatic-rom-recovery-readback-001.log",
+      "sha256": "f0d27dcb03a25c80b656a62a6c8ef3a461d7f74357d237fd4d76cb589c6bec65",
+      "bytes": 325
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/qualify_baseline_slot0.py",
+      "sha256": "6df135543905291dbf0c8603cda75985c3a811e03aae5e88a222953871dd03c8",
+      "bytes": 3307
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/resident-baseline-slot0-001/01-preflight.uart.jsonl",
+      "sha256": "a88f3e2bb395eab7822d3448a8aeb25b941c4ca75a02fcba3879a65f40c10da8",
+      "bytes": 4867
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/resident-baseline-slot0-001/02-resident-baseline-slot0-retained-first-frame.uart.jsonl",
+      "sha256": "67c4be30cb7db8fb655b04dede9c349830701295292e88c50c0fe7541324c76c",
+      "bytes": 3612470
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/resident-baseline-slot0-001/receipt.json",
+      "sha256": "9c8772a64e4b4f697e477aa09d8de58133dce2c8cb544c443aa69b7cd4cb9a05",
+      "bytes": 12679
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/resident-image-info-001.log",
+      "sha256": "3b8f0c99a51066df75016a52c2780559628564d16d6114af29e6f9a67c9ed89b",
+      "bytes": 571
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/startup.py",
+      "sha256": "927561318f62e933bd03693a5561920d464c39f510c19d604feda81528158cd7",
+      "bytes": 4030
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/README.md",
+      "sha256": "47d521202f1913e2908dc4cdc87cac669221a0fdae7377c4916c53df83fd8777",
+      "bytes": 7971
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/analysis-capture-002/native-endpoint-contact-sheet.png",
+      "sha256": "25c4bf2821af67cdbd01dda8c731686107a5ca6300a64eadeedd9ee08f4c0497",
+      "bytes": 76287
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/analysis-capture-002/replay-analysis.json",
+      "sha256": "1aa86873b4fa6ac45cc4477ed62a844b2bf86b153e9b89bcbba57bb71fb44da9",
+      "bytes": 28023
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/analysis-capture-002/replay_analysis.py",
+      "sha256": "81769601fa83d521e7c1501e21bbdd8e5f1d0a6a88d443cf72c853329d823d2e",
+      "bytes": 43640
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/analysis-capture-002/report.md",
+      "sha256": "c7228b00e6c33d8a6c9c6397b544215487263b16508601ca4fbb225fedb96c11",
+      "bytes": 8910
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/analysis-capture-002/scene-summary.csv",
+      "sha256": "4d4be356be3cfb05215eca1bf15f599ee7c02d63f66aab87416b1f31d1986dc0",
+      "bytes": 374
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/capture-001/results.json",
+      "sha256": "6dc85e58c468bfd25ff46922224528dc5abf7c55d2f16df0a1f4a7a12d720bb4",
+      "bytes": 46753
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/capture-001/uart.jsonl",
+      "sha256": "5836de3161ee6586529c4d6e57a22fda8d89f88d7e501178098d4ef99ca3deee",
+      "bytes": 45009
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/capture-002/results.json",
+      "sha256": "cfe20d7c75a98e95becf651ddeb762cb25cbf6898d55a185bf908aec3f99454f",
+      "bytes": 362734
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/capture-002/uart.jsonl",
+      "sha256": "dd241a62a5e853aaee1a259405860661492ddc53b3f982e9b3088d3057581220",
+      "bytes": 418774
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/capture.py",
+      "sha256": "c15a804151c35379150b2f5c73a1c719a321dec8c3233a7b59a1634cc0e223ff",
+      "bytes": 48000
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/failure-attribution-001.json",
+      "sha256": "13e71bf0dd64ee9f451d964567686b837ea9acbfc34ba52445dfbc376bdc7af0",
+      "bytes": 343
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/generate_oracles.py",
+      "sha256": "09745abaed8609b6d2c937ec44a52f9d378eb9b3a136e96013b97b0ba7b0d9e5",
+      "bytes": 8187
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-001/atlas-biomes-p0-pal3-s1096043586-f126-c0.ppm",
+      "sha256": "48a34bd1ad8030e14744b0dc9221108e4921340c0ad2ce66d0152ddfb8196070",
+      "bytes": 230415
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-001/failure-001.json",
+      "sha256": "7f65190b7831387746e51695236acab14bdc4d939c4ef85c35965429b597be74",
+      "bytes": 1008
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-001/inspect-c0.ppm",
+      "sha256": "48a34bd1ad8030e14744b0dc9221108e4921340c0ad2ce66d0152ddfb8196070",
+      "bytes": 230415
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-002/atlas-biomes-p0-pal3-s1096043586-f126.png",
+      "sha256": "8700097e5a87d1403c4882acdd906c539f9bafae5439e41e1680f89276cf84d2",
+      "bytes": 16433
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-002/atlas-biomes-p0-pal3-s1096043586-f126.rgb565le",
+      "sha256": "ac81edf00642bc94699f9f9b803951ef16bf24a345b5760b259cc7c12ca193a0",
+      "bytes": 153600
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-002/kinetic-life-p2-pal2-s1263095372-f126.png",
+      "sha256": "cd932a62e09a783ecc50458b310c1eb0f0cb271bd15e137cc3ea1b626f1b7b68",
+      "bytes": 8517
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-002/kinetic-life-p2-pal2-s1263095372-f126.rgb565le",
+      "sha256": "1325f85065cd4d065e22132d16b1b3285ab55eb19122c0d9996e96bc397edc4b",
+      "bytes": 153600
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-002/manifest.json",
+      "sha256": "b80c97a19c444b6c41473c740c772ba6a64ef163e6823b7ec1807accadfe7aff",
+      "bytes": 3863
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-002/native-commands.jsonl",
+      "sha256": "83d05ecd38785aa891eaeef247ef67029d6b38ef26a7136a475f99b6f9d41868",
+      "bytes": 5167
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-002/radiance-nebula-p2-pal2-s1380009038-f126.png",
+      "sha256": "7c2dba10eeef2fe7fd15cb89a9f4e327c8dcf83300c6df7d0d9ff2859c81f9e8",
+      "bytes": 9392
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-002/radiance-nebula-p2-pal2-s1380009038-f126.rgb565le",
+      "sha256": "8c0ea03f80ae8891bc0f22450a6775ace4110a42464fe663172c54ba72b69e21",
+      "bytes": 153600
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/offline-plan-001.json",
+      "sha256": "7361d2aa63584fb9aca8a00d32190cac3799013ade6cc3a1e1c0b715b3aaafe3",
+      "bytes": 4477
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/offline-plan-002.json",
+      "sha256": "b7a49858e508495d87af3b75c5efd477ddd55bc55f47ec9754db4247d9a83e4f",
+      "bytes": 4876
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/offline-plan-003.json",
+      "sha256": "80000e72de11c0e8566188d201b17a47a5413626e1ef56b02ac3befa1950a117",
+      "bytes": 4855
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/offline-plan-004.json",
+      "sha256": "ee13ba545406cd9ab8d71c9817b707c0dd7505b7c2c62cc3679c1a6ae6eea3aa",
+      "bytes": 4855
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/offline-plan-005.json",
+      "sha256": "913ba94a5aef6d7c8a2fe62d2c38e13c1898eeb727e2d2badfecdf31e4078f85",
+      "bytes": 4855
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-review-plan-001.json",
+      "sha256": "3e1ee1be6b846dbe9b8a668117fa918a87b52b4aa452e98161fb492392e1281c",
+      "bytes": 5047
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-review-tests-001.log",
+      "sha256": "7ddf38566d7a741ba21dd65540149475a8f6f26f977dee1de023da974a41c1da",
+      "bytes": 1516
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-review-tests-002.log",
+      "sha256": "3cbbac3e5e1f1dc25fcef38339117f0a4908581de5e75474e41eb89c44d156b5",
+      "bytes": 1516
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-review-tests-003.log",
+      "sha256": "9d6eb9e2b1beba6508fef946726013ef492124488a6a813b6768fcb84aad078f",
+      "bytes": 1671
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-source-snapshot-001/experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/capture.py",
+      "sha256": "b0911bc004394432a2178390ab5f094a78739d7da4e1bc8856b5291a9255c810",
+      "bytes": 47443
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-source-snapshot-001/experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/generate_oracles.py",
+      "sha256": "09745abaed8609b6d2c937ec44a52f9d378eb9b3a136e96013b97b0ba7b0d9e5",
+      "bytes": 8187
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-source-snapshot-001/experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/capture_scene_matrix.py",
+      "sha256": "638a74c81ffbd32c6a725df80a2334e038b8b813f0f53af33b0775fa47d7d666",
+      "bytes": 24560
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-source-snapshot-001/receipt.json",
+      "sha256": "7d4efe532270f200c9e45401df4682d4f5d4a3005252dbe89188da875f681907",
+      "bytes": 870
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-source-snapshot-001/tools/source_tree_fingerprint.py",
+      "sha256": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f",
+      "bytes": 2903
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-source-snapshot-002/experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/capture.py",
+      "sha256": "3788a31e92b6d602aed9acddad104c62e29e9ab70e2998f861abc238dfd886ae",
+      "bytes": 47527
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-source-snapshot-002/experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/generate_oracles.py",
+      "sha256": "09745abaed8609b6d2c937ec44a52f9d378eb9b3a136e96013b97b0ba7b0d9e5",
+      "bytes": 8187
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-source-snapshot-002/experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/capture_scene_matrix.py",
+      "sha256": "638a74c81ffbd32c6a725df80a2334e038b8b813f0f53af33b0775fa47d7d666",
+      "bytes": 24560
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-source-snapshot-002/receipt.json",
+      "sha256": "4c8a4373a3c4ae62148d5fd06e70370ba27f3f2b01902faba4af6d0777e84b6f",
+      "bytes": 833
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-source-snapshot-002/tools/source_tree_fingerprint.py",
+      "sha256": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f",
+      "bytes": 2903
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-source-snapshot-003/experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/capture.py",
+      "sha256": "c15a804151c35379150b2f5c73a1c719a321dec8c3233a7b59a1634cc0e223ff",
+      "bytes": 48000
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-source-snapshot-003/experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/generate_oracles.py",
+      "sha256": "09745abaed8609b6d2c937ec44a52f9d378eb9b3a136e96013b97b0ba7b0d9e5",
+      "bytes": 8187
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-source-snapshot-003/experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/capture_scene_matrix.py",
+      "sha256": "638a74c81ffbd32c6a725df80a2334e038b8b813f0f53af33b0775fa47d7d666",
+      "bytes": 24560
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-source-snapshot-003/receipt.json",
+      "sha256": "b024b4c845dcc964546d23bda53d806e458b2a40ebceb0def8b01052fb206694",
+      "bytes": 833
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/root-source-snapshot-003/tools/source_tree_fingerprint.py",
+      "sha256": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f",
+      "bytes": 2903
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/source244-bench-schema-001.json",
+      "sha256": "f3b2a97cb134410c7ffe43b4153601863103ec8be71a93752f37049fe568915d",
+      "bytes": 4935
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/status-fixture-001.json",
+      "sha256": "43f8bf4632cb2b90db178be5387fdc209ff00010ecc5142cae3330125ac53457",
+      "bytes": 2829
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/synthetic-tests-001.log",
+      "sha256": "352f5eb4af56a5d824da1527b894adb622d26661efeea9d54b91726dd2c9844f",
+      "bytes": 1501
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/synthetic-tests-002.log",
+      "sha256": "732d6397f1413856dc0f5822bbce647b8682801ebfc4123ebfeb050cd59a5faa",
+      "bytes": 1501
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/synthetic-tests-003.log",
+      "sha256": "a53a6dcbec147ceb810ad2cf6435b4639e4d560b409bed5dd571b7e39c80256d",
+      "bytes": 1501
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/synthetic-tests-004.log",
+      "sha256": "d841761dd07dc721ae95f3e6d18a36b8b1637bd27565ffd7af65f3ef8009d42b",
+      "bytes": 1501
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/synthetic-tests-005.log",
+      "sha256": "a017a2c414af1717c1b4407c89174573c1cf410e8a948cb1745049463cf9ee8e",
+      "bytes": 1655
+    },
+    {
+      "file": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/test_capture.py",
+      "sha256": "a4aaf9cf150593c3e985eba38b2c19031f84b1da71ece9bc10ea69f32530f070",
+      "bytes": 16200
+    },
+    {
+      "file": "experiments/voxel-worlds-003/research/remote-project-tracking-20261208-001/README.md",
+      "sha256": "553440988f74505de184ccef05e4af8730c848d58a9fa0e757830bfdcd36d011",
+      "bytes": 2072
+    },
+    {
+      "file": "experiments/voxel-worlds-003/research/remote-project-tracking-20261208-001/heads-001.json",
+      "sha256": "657d664a60bc815f776a9034d9e3bd97c71978affcbb3c42c4030bd7484b2f6b",
+      "bytes": 2016
+    },
+    {
+      "file": "experiments/voxel-worlds-003/research/remote-project-tracking-20261208-001/wander-mechanics-ci-48130848781.log",
+      "sha256": "bf6a263e3de6014c72225481803bfa68777fd9a985771e1432b339bde479533b",
+      "bytes": 57355
+    },
+    {
+      "file": "experiments/voxel-worlds-003/research/remote-project-tracking-20261208-001/wander-worlds-ci-48130419696.log",
+      "sha256": "52ef03d7d844d6f65bbf39c42b1910eea82336fff17cd864c59afa54b18e44fb",
+      "bytes": 9553
+    }
+  ]
+}

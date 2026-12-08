@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "scope": "Read-only BIN comparison; no synthetic image written, no timing or pixel proof",
+  "original_sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da",
+  "new_baseline_sha256": "0a872f7e9834570918f663c272db0e4345fa6d390e96758b81a15217faea6f06",
+  "equal_lengths": true,
+  "bytes": 986112,
+  "raw_changed_byte_count": 246,
+  "normalized_domains": [
+    "full Git commit string",
+    "12-character Git source string",
+    "full firmware input-tree string"
+  ],
+  "excluded_domains": [
+    {
+      "offset": 176,
+      "bytes": 32,
+      "domain": "ESP app descriptor ELF digest"
+    },
+    {
+      "offset": 986079,
+      "bytes": 33,
+      "domain": "ESP image checksum and appended image digest"
+    }
+  ],
+  "unexplained_byte_differences": [],
+  "outcome": "PASS_METADATA_ONLY_DIFFERENCE"
+}

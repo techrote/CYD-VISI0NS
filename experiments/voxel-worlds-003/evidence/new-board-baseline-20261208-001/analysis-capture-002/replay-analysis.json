@@ -1,0 +1,1020 @@
+{
+  "analysis_method": {
+    "comparison": "No cross-board gain is claimed; historical source-7 N1 and source-244 N4 contexts differ from this source-244 new-board N1 capture.",
+    "fps": "Equivalent software cadence is 1,000,000 divided by arithmetic mean interval_us; not physical LCD scanout.",
+    "interval_remainder": "interval_us minus sim_us minus present_us is an arithmetic remainder outside those separately measured windows; it is not a direct measurement of one phase.",
+    "percentile": "Nearest rank: sorted[ceil(p*N/100)-1]; P50 is lower central sample for even N.",
+    "stack": "Reported *_stack_hwm_bytes values are the firmware's high-water telemetry fields, not inferred stack allocation/use.",
+    "threshold": "A sample meets a target only when interval_us <= floor(1,000,000/target_fps). Counts use actual measured N.",
+    "timings": "Pipeline phase metrics are separately reported; raster/main/worker/join and submit/wait/ownership/completion overlap or nest and must not be summed."
+  },
+  "identity": {
+    "app_sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da",
+    "dtr": false,
+    "hardware": {
+      "arena_capacity": 101376,
+      "arena_used": 101376,
+      "batch_updates": false,
+      "bench_steps": 1,
+      "board": "ESP32-2432S028R-ILI9341",
+      "build_identity": "VISIONS_BUILD:244194ff7912:clean:ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+      "cap_fps": 30,
+      "chip": "ESP32-D0WD-V3",
+      "clamped_simulation_us": 0,
+      "compute": true,
+      "cores": 2,
+      "cpu_mhz": 240,
+      "cpu_sampler": true,
+      "cpu_ticks": [
+        102458,
+        49588,
+        102458,
+        97334
+      ],
+      "damage": false,
+      "dropped_steps": 710,
+      "failure": "",
+      "flash_bytes": 4194304,
+      "flash_hz": 40000000,
+      "heap_free": 127276,
+      "heap_min": 121768,
+      "height": 240,
+      "horizon_override_row": -1,
+      "hud": false,
+      "input_drops": 0,
+      "largest_block": 86004,
+      "lcd_hz": 40000000,
+      "loop_stack_hwm_bytes": 4220,
+      "mac": "b4:a6:4a:7a:fd:a8",
+      "model": "default",
+      "palette": 0,
+      "parallel": false,
+      "paused": false,
+      "prepare_before_wait": false,
+      "preset": 0,
+      "psram_bytes": 0,
+      "ready": true,
+      "request_id": 93000,
+      "rotation": 5,
+      "scene": "amber003-worker",
+      "schema": 1,
+      "seed": 1095582290,
+      "source": "244194ff7912",
+      "source_dirty": false,
+      "step": 5431,
+      "strip_bytes": 20480,
+      "strip_rows": 16,
+      "telemetry_drops": 0,
+      "touch_ready": true,
+      "transition_us": 32571,
+      "transport": "window",
+      "type": "status",
+      "width": 320,
+      "worker_stack_hwm_bytes": 3452,
+      "x": 0.5,
+      "y": 0.5
+    },
+    "mac": "b4:a6:4a:7a:fd:a8",
+    "port": "COM28",
+    "rts": false,
+    "source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+    "source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b"
+  },
+  "integrity": {
+    "correlated_status_quartets": 26,
+    "current_firmware_fingerprint": {
+      "dirty": false,
+      "tree": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b"
+    },
+    "firmware_fingerprint_before_after": {
+      "dirty": false,
+      "tree": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b"
+    },
+    "input_freeze_checks": [
+      {
+        "bytes": 986112,
+        "mtime_ns": 1796752597169962200,
+        "path": "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/bootstrap-source244-001/ota-app-only/firmware/firmware.bin",
+        "sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da",
+        "unchanged": true
+      },
+      {
+        "bytes": 2258,
+        "mtime_ns": 1796752597169962200,
+        "path": "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/bootstrap-source244-001/ota-app-only/manifest.json",
+        "sha256": "322e5e2199ae74f768356f1f4cce8dc2d98fc843ea2ad6b8b5fe039ab8d1927a",
+        "unchanged": true
+      },
+      {
+        "bytes": 12636,
+        "mtime_ns": 1796753406446206100,
+        "path": "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/resident-qualification-001/receipt.json",
+        "sha256": "063810de1e4efa69da16662718055dac033ce661b8efd72999edcae97794ee6e",
+        "unchanged": true
+      },
+      {
+        "bytes": 48000,
+        "mtime_ns": 1796756078727060200,
+        "path": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/capture.py",
+        "sha256": "c15a804151c35379150b2f5c73a1c719a321dec8c3233a7b59a1634cc0e223ff",
+        "unchanged": true
+      },
+      {
+        "bytes": 8187,
+        "mtime_ns": 1796754320898427900,
+        "path": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/generate_oracles.py",
+        "sha256": "09745abaed8609b6d2c937ec44a52f9d378eb9b3a136e96013b97b0ba7b0d9e5",
+        "unchanged": true
+      },
+      {
+        "bytes": 16433,
+        "mtime_ns": 1796754331430623800,
+        "path": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-002/atlas-biomes-p0-pal3-s1096043586-f126.png",
+        "sha256": "8700097e5a87d1403c4882acdd906c539f9bafae5439e41e1680f89276cf84d2",
+        "unchanged": true
+      },
+      {
+        "bytes": 153600,
+        "mtime_ns": 1796754331430623800,
+        "path": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-002/atlas-biomes-p0-pal3-s1096043586-f126.rgb565le",
+        "sha256": "ac81edf00642bc94699f9f9b803951ef16bf24a345b5760b259cc7c12ca193a0",
+        "unchanged": true
+      },
+      {
+        "bytes": 8517,
+        "mtime_ns": 1796754331695794200,
+        "path": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-002/kinetic-life-p2-pal2-s1263095372-f126.png",
+        "sha256": "cd932a62e09a783ecc50458b310c1eb0f0cb271bd15e137cc3ea1b626f1b7b68",
+        "unchanged": true
+      },
+      {
+        "bytes": 153600,
+        "mtime_ns": 1796754331695794200,
+        "path": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-002/kinetic-life-p2-pal2-s1263095372-f126.rgb565le",
+        "sha256": "1325f85065cd4d065e22132d16b1b3285ab55eb19122c0d9996e96bc397edc4b",
+        "unchanged": true
+      },
+      {
+        "bytes": 3863,
+        "mtime_ns": 1796754332376530600,
+        "path": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-002/manifest.json",
+        "sha256": "b80c97a19c444b6c41473c740c772ba6a64ef163e6823b7ec1807accadfe7aff",
+        "unchanged": true
+      },
+      {
+        "bytes": 5167,
+        "mtime_ns": 1796754332369468700,
+        "path": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-002/native-commands.jsonl",
+        "sha256": "83d05ecd38785aa891eaeef247ef67029d6b38ef26a7136a475f99b6f9d41868",
+        "unchanged": true
+      },
+      {
+        "bytes": 9392,
+        "mtime_ns": 1796754332112800100,
+        "path": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-002/radiance-nebula-p2-pal2-s1380009038-f126.png",
+        "sha256": "7c2dba10eeef2fe7fd15cb89a9f4e327c8dcf83300c6df7d0d9ff2859c81f9e8",
+        "unchanged": true
+      },
+      {
+        "bytes": 153600,
+        "mtime_ns": 1796754332112800100,
+        "path": "experiments/voxel-worlds-003/evidence/new-board-baseline-20261208-001/native-oracles-002/radiance-nebula-p2-pal2-s1380009038-f126.rgb565le",
+        "sha256": "8c0ea03f80ae8891bc0f22450a6775ace4110a42464fe663172c54ba72b69e21",
+        "unchanged": true
+      },
+      {
+        "bytes": 24560,
+        "mtime_ns": 1796434226476428600,
+        "path": "experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/capture_scene_matrix.py",
+        "sha256": "638a74c81ffbd32c6a725df80a2334e038b8b813f0f53af33b0775fa47d7d666",
+        "unchanged": true
+      },
+      {
+        "bytes": 556544,
+        "mtime_ns": 1796475547157110500,
+        "path": "out/pr-scenes-batch-native001/Release/visions.exe",
+        "sha256": "cb9e28e3d2c65689ae1af07cddade5f33034692f994e42a66e6a630b73184fd4",
+        "unchanged": true
+      },
+      {
+        "bytes": 2903,
+        "mtime_ns": 1796398950859266200,
+        "path": "tools/source_tree_fingerprint.py",
+        "sha256": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f",
+        "unchanged": true
+      }
+    ],
+    "input_freeze_verified_currently": true,
+    "install_receipt_sha256": "063810de1e4efa69da16662718055dac033ce661b8efd72999edcae97794ee6e",
+    "native_executable_sha256": "cb9e28e3d2c65689ae1af07cddade5f33034692f994e42a66e6a630b73184fd4",
+    "native_manifest_sha256": "b80c97a19c444b6c41473c740c772ba6a64ef163e6823b7ec1807accadfe7aff",
+    "native_png_rgb565_pairs_verified": 3,
+    "old_capture001_negative_preserved": {
+      "results_sha256": "6dc85e58c468bfd25ff46922224528dc5abf7c55d2f16df0a1f4a7a12d720bb4",
+      "uart_sha256": "5836de3161ee6586529c4d6e57a22fda8d89f88d7e501178098d4ef99ca3deee"
+    },
+    "package_manifest_sha256": "322e5e2199ae74f768356f1f4cce8dc2d98fc843ea2ad6b8b5fe039ab8d1927a",
+    "raw_samples": 288,
+    "raw_tx_during_timed_windows": 0,
+    "raw_uart_sha256": "dd241a62a5e853aaee1a259405860661492ddc53b3f982e9b3088d3057581220",
+    "raw_uart_transactions": 26,
+    "recorded_input_freeze_entries": 16,
+    "recorded_postrun_freeze": "PASS_UNCHANGED",
+    "result_sha256": "cfe20d7c75a98e95becf651ddeb762cb25cbf6898d55a185bf908aec3f99454f"
+  },
+  "pooled_selected_scenes": {
+    "interval_us": {
+      "max": 92140,
+      "mean": 69329.892,
+      "min": 52922,
+      "n": 288,
+      "p50": 62998,
+      "p95": 92027,
+      "p99": 92064
+    },
+    "samples": 288,
+    "scope": "pooled equally sampled three selected scenes; not a single-scene FPS claim",
+    "thresholds": {
+      "12": {
+        "budget_us": 83333,
+        "met": 192,
+        "percent": 66.667,
+        "total": 288
+      },
+      "20": {
+        "budget_us": 50000,
+        "met": 0,
+        "percent": 0.0,
+        "total": 288
+      },
+      "24": {
+        "budget_us": 41666,
+        "met": 0,
+        "percent": 0.0,
+        "total": 288
+      },
+      "28": {
+        "budget_us": 35714,
+        "met": 0,
+        "percent": 0.0,
+        "total": 288
+      },
+      "30": {
+        "budget_us": 33333,
+        "met": 0,
+        "percent": 0.0,
+        "total": 288
+      }
+    }
+  },
+  "raw_replay": [
+    {
+      "native_frame_and_state_hash_pair_exact": true,
+      "raw_begin_sample_end_equals_results": true,
+      "request_id": 93017,
+      "samples": 96,
+      "scene": "atlas-biomes"
+    },
+    {
+      "native_frame_and_state_hash_pair_exact": true,
+      "raw_begin_sample_end_equals_results": true,
+      "request_id": 93021,
+      "samples": 96,
+      "scene": "kinetic-life"
+    },
+    {
+      "native_frame_and_state_hash_pair_exact": true,
+      "raw_begin_sample_end_equals_results": true,
+      "request_id": 93025,
+      "samples": 96,
+      "scene": "radiance-nebula"
+    }
+  ],
+  "scenes": [
+    {
+      "final_app_step": 126,
+      "frame_hash": "bc4ff5e3f4ded1cb",
+      "interval_remainder_after_sim_and_present_us": {
+        "max": 1640,
+        "mean": 1364.688,
+        "min": 1069,
+        "n": 96,
+        "p50": 1358,
+        "p95": 1604,
+        "p99": 1640
+      },
+      "memory_samples": {
+        "heap_free": {
+          "max": 126696,
+          "mean": 126696.0,
+          "min": 126696,
+          "n": 96,
+          "p50": 126696,
+          "p95": 126696,
+          "p99": 126696
+        },
+        "largest_block": {
+          "max": 86004,
+          "mean": 86004.0,
+          "min": 86004,
+          "n": 96,
+          "p50": 86004,
+          "p95": 86004,
+          "p99": 86004
+        }
+      },
+      "name": "Coral Labyrinth",
+      "palette": 3,
+      "preset": 0,
+      "request_id": 93017,
+      "samples": 96,
+      "scene": "atlas-biomes",
+      "seed": 1096043586,
+      "software_rate_fps_from_mean_interval": 18.8699,
+      "state_hash": "29d33c61d3228804",
+      "status_memory": {
+        "app_object_heap_bytes": 596,
+        "arena_capacity_bytes": 101376,
+        "arena_heap_bytes": 101376,
+        "arena_used_bytes": 101376,
+        "benchmark_static_bytes": 11776,
+        "heap_free_configured_bytes": 126696,
+        "heap_min_configured_bytes": 119960,
+        "heap_min_post_bytes": 119056,
+        "largest_block_configured_bytes": 86004,
+        "loop_stack_hwm_configured_bytes": 4028,
+        "loop_stack_hwm_post_bytes": 4028,
+        "scene_object_heap_bytes": 888,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "worker_stack_hwm_configured_bytes": 3452,
+        "worker_stack_hwm_post_bytes": 3452
+      },
+      "thresholds": {
+        "12": {
+          "budget_us": 83333,
+          "met": 96,
+          "percent": 100.0,
+          "total": 96
+        },
+        "20": {
+          "budget_us": 50000,
+          "met": 0,
+          "percent": 0.0,
+          "total": 96
+        },
+        "24": {
+          "budget_us": 41666,
+          "met": 0,
+          "percent": 0.0,
+          "total": 96
+        },
+        "28": {
+          "budget_us": 35714,
+          "met": 0,
+          "percent": 0.0,
+          "total": 96
+        },
+        "30": {
+          "budget_us": 33333,
+          "met": 0,
+          "percent": 0.0,
+          "total": 96
+        }
+      },
+      "timings": {
+        "compare_us": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "n": 96,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "completion_observed_us": {
+          "max": 32103,
+          "mean": 32094.135,
+          "min": 32077,
+          "n": 96,
+          "p50": 32093,
+          "p95": 32101,
+          "p99": 32103
+        },
+        "compose_us": {
+          "max": 117,
+          "mean": 109.604,
+          "min": 106,
+          "n": 96,
+          "p50": 109,
+          "p95": 116,
+          "p99": 117
+        },
+        "interval_us": {
+          "max": 53074,
+          "mean": 52994.375,
+          "min": 52922,
+          "n": 96,
+          "p50": 52998,
+          "p95": 53053,
+          "p99": 53074
+        },
+        "join_us": {
+          "max": 246,
+          "mean": 194.073,
+          "min": 153,
+          "n": 96,
+          "p50": 195,
+          "p95": 231,
+          "p99": 246
+        },
+        "main_render_us": {
+          "max": 7305,
+          "mean": 7230.219,
+          "min": 7161,
+          "n": 96,
+          "p50": 7220,
+          "p95": 7290,
+          "p99": 7305
+        },
+        "prepare_us": {
+          "max": 2721,
+          "mean": 2681.792,
+          "min": 2655,
+          "n": 96,
+          "p50": 2674,
+          "p95": 2711,
+          "p99": 2721
+        },
+        "present_us": {
+          "max": 32161,
+          "mean": 32151.75,
+          "min": 32131,
+          "n": 96,
+          "p50": 32151,
+          "p95": 32159,
+          "p99": 32161
+        },
+        "raster_us": {
+          "max": 7577,
+          "mean": 7519.115,
+          "min": 7455,
+          "n": 96,
+          "p50": 7522,
+          "p95": 7555,
+          "p99": 7577
+        },
+        "service_gap_us": {
+          "max": 2092,
+          "mean": 2084.885,
+          "min": 2084,
+          "n": 96,
+          "p50": 2084,
+          "p95": 2091,
+          "p99": 2092
+        },
+        "service_us": {
+          "max": 744,
+          "mean": 728.948,
+          "min": 713,
+          "n": 96,
+          "p50": 729,
+          "p95": 739,
+          "p99": 744
+        },
+        "sim_us": {
+          "max": 19771,
+          "mean": 19477.938,
+          "min": 19202,
+          "n": 96,
+          "p50": 19487,
+          "p95": 19700,
+          "p99": 19771
+        },
+        "submit_us": {
+          "max": 428,
+          "mean": 420.479,
+          "min": 413,
+          "n": 96,
+          "p50": 419,
+          "p95": 427,
+          "p99": 428
+        },
+        "transfer_ownership_us": {
+          "max": 31081,
+          "mean": 31072.51,
+          "min": 31067,
+          "n": 96,
+          "p50": 31071,
+          "p95": 31080,
+          "p99": 31081
+        },
+        "wait_us": {
+          "max": 20427,
+          "mean": 20400.885,
+          "min": 20370,
+          "n": 96,
+          "p50": 20400,
+          "p95": 20420,
+          "p99": 20427
+        },
+        "worker_render_us": {
+          "max": 7023,
+          "mean": 6974.802,
+          "min": 6891,
+          "n": 96,
+          "p50": 6983,
+          "p95": 7014,
+          "p99": 7023
+        }
+      },
+      "warmup_frames": 30
+    },
+    {
+      "final_app_step": 126,
+      "frame_hash": "1f6c4f5146e7bfc9",
+      "interval_remainder_after_sim_and_present_us": {
+        "max": 1980,
+        "mean": 1472.917,
+        "min": 1155,
+        "n": 96,
+        "p50": 1489,
+        "p95": 1792,
+        "p99": 1980
+      },
+      "memory_samples": {
+        "heap_free": {
+          "max": 126536,
+          "mean": 126536.0,
+          "min": 126536,
+          "n": 96,
+          "p50": 126536,
+          "p95": 126536,
+          "p99": 126536
+        },
+        "largest_block": {
+          "max": 86004,
+          "mean": 86004.0,
+          "min": 86004,
+          "n": 96,
+          "p50": 86004,
+          "p95": 86004,
+          "p99": 86004
+        }
+      },
+      "name": "Manta Drift",
+      "palette": 2,
+      "preset": 2,
+      "request_id": 93021,
+      "samples": 96,
+      "scene": "kinetic-life",
+      "seed": 1263095372,
+      "software_rate_fps_from_mean_interval": 15.8743,
+      "state_hash": "06070e9a70d94248",
+      "status_memory": {
+        "app_object_heap_bytes": 596,
+        "arena_capacity_bytes": 101376,
+        "arena_heap_bytes": 101376,
+        "arena_used_bytes": 101376,
+        "benchmark_static_bytes": 11776,
+        "heap_free_configured_bytes": 126536,
+        "heap_min_configured_bytes": 118896,
+        "heap_min_post_bytes": 118896,
+        "largest_block_configured_bytes": 86004,
+        "loop_stack_hwm_configured_bytes": 4028,
+        "loop_stack_hwm_post_bytes": 4028,
+        "scene_object_heap_bytes": 1048,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "worker_stack_hwm_configured_bytes": 3436,
+        "worker_stack_hwm_post_bytes": 3436
+      },
+      "thresholds": {
+        "12": {
+          "budget_us": 83333,
+          "met": 96,
+          "percent": 100.0,
+          "total": 96
+        },
+        "20": {
+          "budget_us": 50000,
+          "met": 0,
+          "percent": 0.0,
+          "total": 96
+        },
+        "24": {
+          "budget_us": 41666,
+          "met": 0,
+          "percent": 0.0,
+          "total": 96
+        },
+        "28": {
+          "budget_us": 35714,
+          "met": 0,
+          "percent": 0.0,
+          "total": 96
+        },
+        "30": {
+          "budget_us": 33333,
+          "met": 0,
+          "percent": 0.0,
+          "total": 96
+        }
+      },
+      "timings": {
+        "compare_us": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "n": 96,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "completion_observed_us": {
+          "max": 32286,
+          "mean": 32230.042,
+          "min": 32155,
+          "n": 96,
+          "p50": 32235,
+          "p95": 32270,
+          "p99": 32286
+        },
+        "compose_us": {
+          "max": 87,
+          "mean": 73.167,
+          "min": 71,
+          "n": 96,
+          "p50": 72,
+          "p95": 76,
+          "p99": 87
+        },
+        "interval_us": {
+          "max": 63103,
+          "mean": 62994.948,
+          "min": 62820,
+          "n": 96,
+          "p50": 62998,
+          "p95": 63057,
+          "p99": 63103
+        },
+        "join_us": {
+          "max": 427,
+          "mean": 333.625,
+          "min": 250,
+          "n": 96,
+          "p50": 333,
+          "p95": 405,
+          "p99": 427
+        },
+        "main_render_us": {
+          "max": 7355,
+          "mean": 7040.76,
+          "min": 6612,
+          "n": 96,
+          "p50": 7001,
+          "p95": 7318,
+          "p99": 7355
+        },
+        "prepare_us": {
+          "max": 2737,
+          "mean": 2678.24,
+          "min": 2658,
+          "n": 96,
+          "p50": 2668,
+          "p95": 2729,
+          "p99": 2737
+        },
+        "present_us": {
+          "max": 32320,
+          "mean": 32264.281,
+          "min": 32189,
+          "n": 96,
+          "p50": 32269,
+          "p95": 32304,
+          "p99": 32320
+        },
+        "raster_us": {
+          "max": 7789,
+          "mean": 7482.583,
+          "min": 7075,
+          "n": 96,
+          "p50": 7502,
+          "p95": 7773,
+          "p99": 7789
+        },
+        "service_gap_us": {
+          "max": 2092,
+          "mean": 2084.479,
+          "min": 2084,
+          "n": 96,
+          "p50": 2084,
+          "p95": 2090,
+          "p99": 2092
+        },
+        "service_us": {
+          "max": 642,
+          "mean": 619.406,
+          "min": 584,
+          "n": 96,
+          "p50": 618,
+          "p95": 634,
+          "p99": 642
+        },
+        "sim_us": {
+          "max": 29594,
+          "mean": 29257.75,
+          "min": 28873,
+          "n": 96,
+          "p50": 29227,
+          "p95": 29571,
+          "p99": 29594
+        },
+        "submit_us": {
+          "max": 416,
+          "mean": 408.104,
+          "min": 402,
+          "n": 96,
+          "p50": 407,
+          "p95": 415,
+          "p99": 416
+        },
+        "transfer_ownership_us": {
+          "max": 31065,
+          "mean": 31055.885,
+          "min": 31050,
+          "n": 96,
+          "p50": 31054,
+          "p95": 31063,
+          "p99": 31065
+        },
+        "wait_us": {
+          "max": 21155,
+          "mean": 20795.104,
+          "min": 20490,
+          "n": 96,
+          "p50": 20744,
+          "p95": 21131,
+          "p99": 21155
+        },
+        "worker_render_us": {
+          "max": 7165,
+          "mean": 6883.219,
+          "min": 6439,
+          "n": 96,
+          "p50": 6895,
+          "p95": 7140,
+          "p99": 7165
+        }
+      },
+      "warmup_frames": 30
+    },
+    {
+      "final_app_step": 126,
+      "frame_hash": "6449716b59519b82",
+      "interval_remainder_after_sim_and_present_us": {
+        "max": 1292,
+        "mean": 1139.823,
+        "min": 994,
+        "n": 96,
+        "p50": 1144,
+        "p95": 1251,
+        "p99": 1292
+      },
+      "memory_samples": {
+        "heap_free": {
+          "max": 126592,
+          "mean": 126592.0,
+          "min": 126592,
+          "n": 96,
+          "p50": 126592,
+          "p95": 126592,
+          "p99": 126592
+        },
+        "largest_block": {
+          "max": 86004,
+          "mean": 86004.0,
+          "min": 86004,
+          "n": 96,
+          "p50": 86004,
+          "p95": 86004,
+          "p99": 86004
+        }
+      },
+      "name": "Stellar Estuary",
+      "palette": 2,
+      "preset": 2,
+      "request_id": 93025,
+      "samples": 96,
+      "scene": "radiance-nebula",
+      "seed": 1380009038,
+      "software_rate_fps_from_mean_interval": 10.8695,
+      "state_hash": "363df4fd9c674da7",
+      "status_memory": {
+        "app_object_heap_bytes": 596,
+        "arena_capacity_bytes": 101376,
+        "arena_heap_bytes": 101376,
+        "arena_used_bytes": 99328,
+        "benchmark_static_bytes": 11776,
+        "heap_free_configured_bytes": 126592,
+        "heap_min_configured_bytes": 118896,
+        "heap_min_post_bytes": 118896,
+        "largest_block_configured_bytes": 86004,
+        "loop_stack_hwm_configured_bytes": 4028,
+        "loop_stack_hwm_post_bytes": 4028,
+        "scene_object_heap_bytes": 992,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "worker_stack_hwm_configured_bytes": 3212,
+        "worker_stack_hwm_post_bytes": 3212
+      },
+      "thresholds": {
+        "12": {
+          "budget_us": 83333,
+          "met": 0,
+          "percent": 0.0,
+          "total": 96
+        },
+        "20": {
+          "budget_us": 50000,
+          "met": 0,
+          "percent": 0.0,
+          "total": 96
+        },
+        "24": {
+          "budget_us": 41666,
+          "met": 0,
+          "percent": 0.0,
+          "total": 96
+        },
+        "28": {
+          "budget_us": 35714,
+          "met": 0,
+          "percent": 0.0,
+          "total": 96
+        },
+        "30": {
+          "budget_us": 33333,
+          "met": 0,
+          "percent": 0.0,
+          "total": 96
+        }
+      },
+      "timings": {
+        "compare_us": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "n": 96,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "completion_observed_us": {
+          "max": 32412,
+          "mean": 32320.198,
+          "min": 32278,
+          "n": 96,
+          "p50": 32301,
+          "p95": 32390,
+          "p99": 32412
+        },
+        "compose_us": {
+          "max": 71,
+          "mean": 61.802,
+          "min": 60,
+          "n": 96,
+          "p50": 61,
+          "p95": 69,
+          "p99": 71
+        },
+        "interval_us": {
+          "max": 92140,
+          "mean": 92000.354,
+          "min": 91933,
+          "n": 96,
+          "p50": 91999,
+          "p95": 92052,
+          "p99": 92140
+        },
+        "join_us": {
+          "max": 443,
+          "mean": 369.406,
+          "min": 273,
+          "n": 96,
+          "p50": 370,
+          "p95": 427,
+          "p99": 443
+        },
+        "main_render_us": {
+          "max": 9240,
+          "mean": 9011.0,
+          "min": 8774,
+          "n": 96,
+          "p50": 8931,
+          "p95": 9223,
+          "p99": 9240
+        },
+        "prepare_us": {
+          "max": 2698,
+          "mean": 2679.417,
+          "min": 2660,
+          "n": 96,
+          "p50": 2679,
+          "p95": 2695,
+          "p99": 2698
+        },
+        "present_us": {
+          "max": 32474,
+          "mean": 32383.698,
+          "min": 32340,
+          "n": 96,
+          "p50": 32363,
+          "p95": 32461,
+          "p99": 32474
+        },
+        "raster_us": {
+          "max": 9655,
+          "mean": 9459.323,
+          "min": 9250,
+          "n": 96,
+          "p50": 9418,
+          "p95": 9647,
+          "p99": 9655
+        },
+        "service_gap_us": {
+          "max": 2096,
+          "mean": 2095.948,
+          "min": 2095,
+          "n": 96,
+          "p50": 2096,
+          "p95": 2096,
+          "p99": 2096
+        },
+        "service_us": {
+          "max": 671,
+          "mean": 658.5,
+          "min": 650,
+          "n": 96,
+          "p50": 658,
+          "p95": 667,
+          "p99": 671
+        },
+        "sim_us": {
+          "max": 58567,
+          "mean": 58476.833,
+          "min": 58376,
+          "n": 96,
+          "p50": 58481,
+          "p95": 58543,
+          "p99": 58567
+        },
+        "submit_us": {
+          "max": 493,
+          "mean": 484.458,
+          "min": 480,
+          "n": 96,
+          "p50": 483,
+          "p95": 492,
+          "p99": 493
+        },
+        "transfer_ownership_us": {
+          "max": 31146,
+          "mean": 31136.417,
+          "min": 31132,
+          "n": 96,
+          "p50": 31135,
+          "p95": 31144,
+          "p99": 31146
+        },
+        "wait_us": {
+          "max": 19038,
+          "mean": 18863.01,
+          "min": 18694,
+          "n": 96,
+          "p50": 18880,
+          "p95": 19022,
+          "p99": 19038
+        },
+        "worker_render_us": {
+          "max": 9166,
+          "mean": 8957.156,
+          "min": 8763,
+          "n": 96,
+          "p50": 8916,
+          "p95": 9135,
+          "p99": 9166
+        }
+      },
+      "warmup_frames": 30
+    }
+  ],
+  "schema": 1,
+  "scope": "Independent read-only replay of new-board capture-002; software timing and native software endpoint checks only."
+}

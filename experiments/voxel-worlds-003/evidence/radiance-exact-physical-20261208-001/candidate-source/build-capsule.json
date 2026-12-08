@@ -1,0 +1,821 @@
+{
+  "status": "OFFLINE_BUILD_EVIDENCE_ONLY_NO_PHYSICAL_QUALIFICATION",
+  "scope": "isolated source candidate and target-app packages; no hardware, serial, flash, external push, or board claim",
+  "workspace": "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001",
+  "branch": "lab/radiance-exact-hotpath-20261208-001",
+  "base_source_commit": "244194ff7912",
+  "candidate_commit": "0b630a1f5b3614f489b61b36ed2f841cf809f811",
+  "firmware_source_tree_sha256": "9b46c1921c5095f39b24d4eac64d9616be8eb378627faf84434e07327aafc185",
+  "source_dirty": false,
+  "source_archive": {
+    "path": "final-capsule\\source-0b630a1f5b36.zip",
+    "bytes": 41757,
+    "sha256": "0384b28723330e83a9f2cb4887882141ea40a2044f587f81754f765d2975ee10"
+  },
+  "source_archive_scope": [
+    "CMakeLists.txt",
+    "experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/README.md",
+    "experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/benchmark_native.ps1",
+    "experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/compare.cpp",
+    "experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/package_app_only.py",
+    "experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/reference/radiance_voxel_244194ff.cpp",
+    "experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/target_object_probe.py",
+    "platformio.ini",
+    "src/population/population.cpp",
+    "src/population/radiance_voxel.cpp",
+    "tests/population/test_radiance_voxel.cpp"
+  ],
+  "base_to_candidate_patch": {
+    "path": "final-capsule\\patch-244194ff-to-0b630a1f5b36.patch",
+    "bytes": 65372,
+    "sha256": "5420c8c4797c32ff5f12d4c365d76d62dd075d086ec734038ba1365477fe1dfb"
+  },
+  "frozen_reference": {
+    "path": "experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/reference/radiance_voxel_244194ff.cpp",
+    "sha256": "a7513564e3c40fe259e616ce5715c81636f8e5b4e3082bb04e7401ed20cfdba8"
+  },
+  "native_candidate": {
+    "path": "out\\radiance-exact-hotpath-001\\native-final-fingerprint\\Release\\visions.exe",
+    "bytes": 516096,
+    "sha256": "bea0bc79c52bad1f9b550e4b49cd4bbf321677c73a90cb6c4911692919142d2b",
+    "build_identity": "VISIONS_BUILD:0b630a1f5b36:clean:9b46c1921c5095f39b24d4eac64d9616be8eb378627faf84434e07327aafc185",
+    "flags": [
+      "Release",
+      "VISIONS_PR_SCENES_028_036=ON",
+      "VISIONS_NATIVE_SOURCE_FINGERPRINT=ON",
+      "VISIONS_RADIANCE_EXACT_HOTPATH=ON",
+      "VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP=ON"
+    ],
+    "cmake_cache": {
+      "path": "final-capsule\\CMakeCache.txt",
+      "bytes": 16025,
+      "sha256": "cb288c05c9429665b00404b05f033822113c2ac9a86bb009ccec09661bad4225"
+    }
+  },
+  "native_baseline": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\out\\pr-scenes-batch-native001\\Release\\visions.exe",
+    "bytes": 556544,
+    "sha256": "cb9e28e3d2c65689ae1af07cddade5f33034692f994e42a66e6a630b73184fd4",
+    "source_commit_prefix": "244194ff7912"
+  },
+  "native_benchmark": {
+    "samples": 60,
+    "warmup": 12,
+    "cells": [
+      {
+        "scene": "radiance-expeditions",
+        "preset": 0,
+        "compute": 0,
+        "baseline_sim_p50_us": 1318,
+        "candidate_sim_p50_us": 1052,
+        "reduction_fraction": 0.20182094081942337,
+        "baseline_raster_p50_us": 118,
+        "candidate_raster_p50_us": 121
+      },
+      {
+        "scene": "radiance-expeditions",
+        "preset": 0,
+        "compute": 1,
+        "baseline_sim_p50_us": 878,
+        "candidate_sim_p50_us": 768,
+        "reduction_fraction": 0.1252847380410023,
+        "baseline_raster_p50_us": 118,
+        "candidate_raster_p50_us": 120
+      },
+      {
+        "scene": "radiance-expeditions",
+        "preset": 1,
+        "compute": 0,
+        "baseline_sim_p50_us": 1336,
+        "candidate_sim_p50_us": 1073,
+        "reduction_fraction": 0.1968562874251497,
+        "baseline_raster_p50_us": 116,
+        "candidate_raster_p50_us": 118
+      },
+      {
+        "scene": "radiance-expeditions",
+        "preset": 1,
+        "compute": 1,
+        "baseline_sim_p50_us": 914,
+        "candidate_sim_p50_us": 790,
+        "reduction_fraction": 0.13566739606126915,
+        "baseline_raster_p50_us": 115,
+        "candidate_raster_p50_us": 118
+      },
+      {
+        "scene": "radiance-expeditions",
+        "preset": 2,
+        "compute": 0,
+        "baseline_sim_p50_us": 1296,
+        "candidate_sim_p50_us": 1037,
+        "reduction_fraction": 0.19984567901234568,
+        "baseline_raster_p50_us": 133,
+        "candidate_raster_p50_us": 136
+      },
+      {
+        "scene": "radiance-expeditions",
+        "preset": 2,
+        "compute": 1,
+        "baseline_sim_p50_us": 853,
+        "candidate_sim_p50_us": 738,
+        "reduction_fraction": 0.13481828839390386,
+        "baseline_raster_p50_us": 133,
+        "candidate_raster_p50_us": 135
+      },
+      {
+        "scene": "radiance-nebula",
+        "preset": 0,
+        "compute": 0,
+        "baseline_sim_p50_us": 1223,
+        "candidate_sim_p50_us": 967,
+        "reduction_fraction": 0.20932134096484056,
+        "baseline_raster_p50_us": 153,
+        "candidate_raster_p50_us": 156
+      },
+      {
+        "scene": "radiance-nebula",
+        "preset": 0,
+        "compute": 1,
+        "baseline_sim_p50_us": 818,
+        "candidate_sim_p50_us": 683,
+        "reduction_fraction": 0.16503667481662593,
+        "baseline_raster_p50_us": 151,
+        "candidate_raster_p50_us": 156
+      },
+      {
+        "scene": "radiance-nebula",
+        "preset": 1,
+        "compute": 0,
+        "baseline_sim_p50_us": 1271,
+        "candidate_sim_p50_us": 1016,
+        "reduction_fraction": 0.2006294256490952,
+        "baseline_raster_p50_us": 171,
+        "candidate_raster_p50_us": 175
+      },
+      {
+        "scene": "radiance-nebula",
+        "preset": 1,
+        "compute": 1,
+        "baseline_sim_p50_us": 866,
+        "candidate_sim_p50_us": 750,
+        "reduction_fraction": 0.13394919168591224,
+        "baseline_raster_p50_us": 171,
+        "candidate_raster_p50_us": 176
+      },
+      {
+        "scene": "radiance-nebula",
+        "preset": 2,
+        "compute": 0,
+        "baseline_sim_p50_us": 1316,
+        "candidate_sim_p50_us": 1053,
+        "reduction_fraction": 0.19984802431610943,
+        "baseline_raster_p50_us": 164,
+        "candidate_raster_p50_us": 166
+      },
+      {
+        "scene": "radiance-nebula",
+        "preset": 2,
+        "compute": 1,
+        "baseline_sim_p50_us": 849,
+        "candidate_sim_p50_us": 719,
+        "reduction_fraction": 0.15312131919905772,
+        "baseline_raster_p50_us": 162,
+        "candidate_raster_p50_us": 165
+      },
+      {
+        "scene": "radiance-polar",
+        "preset": 0,
+        "compute": 0,
+        "baseline_sim_p50_us": 1214,
+        "candidate_sim_p50_us": 971,
+        "reduction_fraction": 0.200164744645799,
+        "baseline_raster_p50_us": 133,
+        "candidate_raster_p50_us": 137
+      },
+      {
+        "scene": "radiance-polar",
+        "preset": 0,
+        "compute": 1,
+        "baseline_sim_p50_us": 833,
+        "candidate_sim_p50_us": 704,
+        "reduction_fraction": 0.15486194477791115,
+        "baseline_raster_p50_us": 133,
+        "candidate_raster_p50_us": 137
+      },
+      {
+        "scene": "radiance-polar",
+        "preset": 1,
+        "compute": 0,
+        "baseline_sim_p50_us": 1340,
+        "candidate_sim_p50_us": 1088,
+        "reduction_fraction": 0.1880597014925373,
+        "baseline_raster_p50_us": 151,
+        "candidate_raster_p50_us": 155
+      },
+      {
+        "scene": "radiance-polar",
+        "preset": 1,
+        "compute": 1,
+        "baseline_sim_p50_us": 903,
+        "candidate_sim_p50_us": 765,
+        "reduction_fraction": 0.15282392026578073,
+        "baseline_raster_p50_us": 151,
+        "candidate_raster_p50_us": 155
+      },
+      {
+        "scene": "radiance-polar",
+        "preset": 2,
+        "compute": 0,
+        "baseline_sim_p50_us": 1160,
+        "candidate_sim_p50_us": 948,
+        "reduction_fraction": 0.18275862068965518,
+        "baseline_raster_p50_us": 82,
+        "candidate_raster_p50_us": 91
+      },
+      {
+        "scene": "radiance-polar",
+        "preset": 2,
+        "compute": 1,
+        "baseline_sim_p50_us": 780,
+        "candidate_sim_p50_us": 688,
+        "reduction_fraction": 0.11794871794871795,
+        "baseline_raster_p50_us": 88,
+        "candidate_raster_p50_us": 91
+      }
+    ],
+    "all_sim_p50_cells_improved": true,
+    "mean_relative_sim_p50_reduction": 0.16960094201139647,
+    "median_relative_sim_p50_reduction": 0.18275862068965518,
+    "summary": {
+      "path": "final-capsule\\summary.csv",
+      "bytes": 5603,
+      "sha256": "a0b49317a63ed69f8800359a8bbab2d04d8dbb9cead236c7b2458b23da26fa63"
+    }
+  },
+  "exact_native_comparison": {
+    "result": "PASS",
+    "pairs": 2016,
+    "matrix": "9 family/presets x 2 seeds x serial/parallel x 56 checkpoints",
+    "checkpoint_coverage": "init, 48 individual updates with 6 varied parameter/horizon contexts, batch counts 1..4, horizons 32/144/default",
+    "compared": [
+      "every RGB565 pixel",
+      "scene state hash",
+      "Radiance camera/emission audit",
+      "arena guards"
+    ],
+    "candidate_arena_bytes": 99584,
+    "arena_capacity_bytes": 101376,
+    "csv": {
+      "path": "final-capsule\\exact-combined-final.csv",
+      "bytes": 149024,
+      "sha256": "fdd4626ecd923f47158769538daed3ca539a516b558173f6973fb79f0aa8c8c5"
+    }
+  },
+  "target_objects": {
+    "scope": "Classic ESP32 GCC 8.4 translation-unit object audit; no linked IRAM map, board execution, or FPS claim",
+    "compiler": "xtensa-esp32-elf-g++.exe (crosstool-NG esp-2021r2-patch5) 8.4.0\nCopyright (C) 2018 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "compiler_sha256": "adaee963c4ff7607c44a30edf2e906bef99e9be6e204f1da5d0608aebe098c14",
+    "baseline_source": "experiments\\voxel-worlds-003\\research\\radiance-exact-hotpath-001\\reference\\radiance_voxel_244194ff.cpp",
+    "baseline_source_sha256": "a7513564e3c40fe259e616ce5715c81636f8e5b4e3082bb04e7401ed20cfdba8",
+    "candidate_source": "src\\population\\radiance_voxel.cpp",
+    "candidate_source_sha256": "c6de33671cfbe9bec42b4f25baa6d526262875c1ff91a27efcca9797b4f13952",
+    "results": [
+      {
+        "variant": "baseline",
+        "optimization": "O2",
+        "source_sha256": "a7513564e3c40fe259e616ce5715c81636f8e5b4e3082bb04e7401ed20cfdba8",
+        "object_sha256": "66c2727d9e644a28bad4d2a3c4fa1c3743f8293e143012be20b7006bffb7c3cd",
+        "object_bytes": 37512,
+        "method_text_bytes": {
+          "columns": 1516,
+          "prepare": 1922
+        },
+        "text_section_bytes": 11375,
+        "rodata_section_bytes": 754,
+        "stack_bytes": {
+          "prepare": 112,
+          "columns": 352
+        },
+        "artifacts": {
+          "object": "out\\radiance-exact-hotpath-001\\target-object-probe\\baseline\\radiance-O2.o",
+          "size": "out\\radiance-exact-hotpath-001\\target-object-probe\\baseline\\radiance-O2-size.txt",
+          "disassembly": "out\\radiance-exact-hotpath-001\\target-object-probe\\baseline\\radiance-O2-disasm.txt",
+          "stack_usage": "out\\radiance-exact-hotpath-001\\target-object-probe\\baseline\\radiance-O2.su"
+        },
+        "command": [
+          "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+          "-std=gnu++17",
+          "-mlongcalls",
+          "-mtext-section-literals",
+          "-fno-exceptions",
+          "-fno-rtti",
+          "-fno-threadsafe-statics",
+          "-fno-use-cxa-atexit",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fstack-usage",
+          "-MD",
+          "-DARDUINO=10819",
+          "-DARDUINO_ARCH_ESP32=1",
+          "-DVISIONS_PR_SCENES_028_036=1",
+          "-I",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\include",
+          "-O2",
+          "-c",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\experiments\\voxel-worlds-003\\research\\radiance-exact-hotpath-001\\reference\\radiance_voxel_244194ff.cpp",
+          "-o",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\out\\radiance-exact-hotpath-001\\target-object-probe\\baseline\\radiance-O2.o"
+        ]
+      },
+      {
+        "variant": "baseline",
+        "optimization": "O3",
+        "source_sha256": "a7513564e3c40fe259e616ce5715c81636f8e5b4e3082bb04e7401ed20cfdba8",
+        "object_sha256": "476415e681e0d5e8dc88e6f7fbf051c921de4883134928a1de247365f3bdc54b",
+        "object_bytes": 40744,
+        "method_text_bytes": {
+          "columns": 1542,
+          "prepare": 1958
+        },
+        "text_section_bytes": 12904,
+        "rodata_section_bytes": 754,
+        "stack_bytes": {
+          "prepare": 112,
+          "columns": 352
+        },
+        "artifacts": {
+          "object": "out\\radiance-exact-hotpath-001\\target-object-probe\\baseline\\radiance-O3.o",
+          "size": "out\\radiance-exact-hotpath-001\\target-object-probe\\baseline\\radiance-O3-size.txt",
+          "disassembly": "out\\radiance-exact-hotpath-001\\target-object-probe\\baseline\\radiance-O3-disasm.txt",
+          "stack_usage": "out\\radiance-exact-hotpath-001\\target-object-probe\\baseline\\radiance-O3.su"
+        },
+        "command": [
+          "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+          "-std=gnu++17",
+          "-mlongcalls",
+          "-mtext-section-literals",
+          "-fno-exceptions",
+          "-fno-rtti",
+          "-fno-threadsafe-statics",
+          "-fno-use-cxa-atexit",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fstack-usage",
+          "-MD",
+          "-DARDUINO=10819",
+          "-DARDUINO_ARCH_ESP32=1",
+          "-DVISIONS_PR_SCENES_028_036=1",
+          "-I",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\include",
+          "-O3",
+          "-c",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\experiments\\voxel-worlds-003\\research\\radiance-exact-hotpath-001\\reference\\radiance_voxel_244194ff.cpp",
+          "-o",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\out\\radiance-exact-hotpath-001\\target-object-probe\\baseline\\radiance-O3.o"
+        ]
+      },
+      {
+        "variant": "hotpath",
+        "optimization": "O2",
+        "source_sha256": "c6de33671cfbe9bec42b4f25baa6d526262875c1ff91a27efcca9797b4f13952",
+        "object_sha256": "fe94cc1f15d6f6d36eb2f4e93e9b1bd6d7c7b09a24b29e0fe917d791020806af",
+        "object_bytes": 38272,
+        "method_text_bytes": {
+          "columns": 1492,
+          "prepare": 1954
+        },
+        "text_section_bytes": 11592,
+        "rodata_section_bytes": 754,
+        "stack_bytes": {
+          "prepare": 96,
+          "columns": 352
+        },
+        "artifacts": {
+          "object": "out\\radiance-exact-hotpath-001\\target-object-probe\\hotpath\\radiance-O2.o",
+          "size": "out\\radiance-exact-hotpath-001\\target-object-probe\\hotpath\\radiance-O2-size.txt",
+          "disassembly": "out\\radiance-exact-hotpath-001\\target-object-probe\\hotpath\\radiance-O2-disasm.txt",
+          "stack_usage": "out\\radiance-exact-hotpath-001\\target-object-probe\\hotpath\\radiance-O2.su"
+        },
+        "command": [
+          "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+          "-std=gnu++17",
+          "-mlongcalls",
+          "-mtext-section-literals",
+          "-fno-exceptions",
+          "-fno-rtti",
+          "-fno-threadsafe-statics",
+          "-fno-use-cxa-atexit",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fstack-usage",
+          "-MD",
+          "-DARDUINO=10819",
+          "-DARDUINO_ARCH_ESP32=1",
+          "-DVISIONS_PR_SCENES_028_036=1",
+          "-I",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\include",
+          "-O2",
+          "-DVISIONS_RADIANCE_EXACT_HOTPATH=1",
+          "-c",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\src\\population\\radiance_voxel.cpp",
+          "-o",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\out\\radiance-exact-hotpath-001\\target-object-probe\\hotpath\\radiance-O2.o"
+        ]
+      },
+      {
+        "variant": "hotpath",
+        "optimization": "O3",
+        "source_sha256": "c6de33671cfbe9bec42b4f25baa6d526262875c1ff91a27efcca9797b4f13952",
+        "object_sha256": "a674ee4e71960175cac14439a486d3801f01a58465eee62cd5ccf18de60d93cb",
+        "object_bytes": 41644,
+        "method_text_bytes": {
+          "columns": 1510,
+          "prepare": 1987
+        },
+        "text_section_bytes": 13196,
+        "rodata_section_bytes": 754,
+        "stack_bytes": {
+          "prepare": 96,
+          "columns": 352
+        },
+        "artifacts": {
+          "object": "out\\radiance-exact-hotpath-001\\target-object-probe\\hotpath\\radiance-O3.o",
+          "size": "out\\radiance-exact-hotpath-001\\target-object-probe\\hotpath\\radiance-O3-size.txt",
+          "disassembly": "out\\radiance-exact-hotpath-001\\target-object-probe\\hotpath\\radiance-O3-disasm.txt",
+          "stack_usage": "out\\radiance-exact-hotpath-001\\target-object-probe\\hotpath\\radiance-O3.su"
+        },
+        "command": [
+          "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+          "-std=gnu++17",
+          "-mlongcalls",
+          "-mtext-section-literals",
+          "-fno-exceptions",
+          "-fno-rtti",
+          "-fno-threadsafe-statics",
+          "-fno-use-cxa-atexit",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fstack-usage",
+          "-MD",
+          "-DARDUINO=10819",
+          "-DARDUINO_ARCH_ESP32=1",
+          "-DVISIONS_PR_SCENES_028_036=1",
+          "-I",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\include",
+          "-O3",
+          "-DVISIONS_RADIANCE_EXACT_HOTPATH=1",
+          "-c",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\src\\population\\radiance_voxel.cpp",
+          "-o",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\out\\radiance-exact-hotpath-001\\target-object-probe\\hotpath\\radiance-O3.o"
+        ]
+      },
+      {
+        "variant": "map_only",
+        "optimization": "O2",
+        "source_sha256": "c6de33671cfbe9bec42b4f25baa6d526262875c1ff91a27efcca9797b4f13952",
+        "object_sha256": "9b8c14c306dd0de8a5f0241e544f6ae1e063766c69efae1ab9a4274c0953d986",
+        "object_bytes": 38180,
+        "method_text_bytes": {
+          "columns": 1484,
+          "prepare": 1922
+        },
+        "text_section_bytes": 11347,
+        "rodata_section_bytes": 1234,
+        "stack_bytes": {
+          "prepare": 112,
+          "columns": 368
+        },
+        "artifacts": {
+          "object": "out\\radiance-exact-hotpath-001\\target-object-probe\\map_only\\radiance-O2.o",
+          "size": "out\\radiance-exact-hotpath-001\\target-object-probe\\map_only\\radiance-O2-size.txt",
+          "disassembly": "out\\radiance-exact-hotpath-001\\target-object-probe\\map_only\\radiance-O2-disasm.txt",
+          "stack_usage": "out\\radiance-exact-hotpath-001\\target-object-probe\\map_only\\radiance-O2.su"
+        },
+        "command": [
+          "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+          "-std=gnu++17",
+          "-mlongcalls",
+          "-mtext-section-literals",
+          "-fno-exceptions",
+          "-fno-rtti",
+          "-fno-threadsafe-statics",
+          "-fno-use-cxa-atexit",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fstack-usage",
+          "-MD",
+          "-DARDUINO=10819",
+          "-DARDUINO_ARCH_ESP32=1",
+          "-DVISIONS_PR_SCENES_028_036=1",
+          "-I",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\include",
+          "-O2",
+          "-DVISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP=1",
+          "-c",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\src\\population\\radiance_voxel.cpp",
+          "-o",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\out\\radiance-exact-hotpath-001\\target-object-probe\\map_only\\radiance-O2.o"
+        ]
+      },
+      {
+        "variant": "map_only",
+        "optimization": "O3",
+        "source_sha256": "c6de33671cfbe9bec42b4f25baa6d526262875c1ff91a27efcca9797b4f13952",
+        "object_sha256": "34427808f8c26bf4e98b38f2be8efe4753ff6ab0da522eaaa71cb9682e1630b8",
+        "object_bytes": 41428,
+        "method_text_bytes": {
+          "columns": 1530,
+          "prepare": 1958
+        },
+        "text_section_bytes": 12896,
+        "rodata_section_bytes": 1234,
+        "stack_bytes": {
+          "prepare": 112,
+          "columns": 368
+        },
+        "artifacts": {
+          "object": "out\\radiance-exact-hotpath-001\\target-object-probe\\map_only\\radiance-O3.o",
+          "size": "out\\radiance-exact-hotpath-001\\target-object-probe\\map_only\\radiance-O3-size.txt",
+          "disassembly": "out\\radiance-exact-hotpath-001\\target-object-probe\\map_only\\radiance-O3-disasm.txt",
+          "stack_usage": "out\\radiance-exact-hotpath-001\\target-object-probe\\map_only\\radiance-O3.su"
+        },
+        "command": [
+          "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+          "-std=gnu++17",
+          "-mlongcalls",
+          "-mtext-section-literals",
+          "-fno-exceptions",
+          "-fno-rtti",
+          "-fno-threadsafe-statics",
+          "-fno-use-cxa-atexit",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fstack-usage",
+          "-MD",
+          "-DARDUINO=10819",
+          "-DARDUINO_ARCH_ESP32=1",
+          "-DVISIONS_PR_SCENES_028_036=1",
+          "-I",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\include",
+          "-O3",
+          "-DVISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP=1",
+          "-c",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\src\\population\\radiance_voxel.cpp",
+          "-o",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\out\\radiance-exact-hotpath-001\\target-object-probe\\map_only\\radiance-O3.o"
+        ]
+      },
+      {
+        "variant": "combined",
+        "optimization": "O2",
+        "source_sha256": "c6de33671cfbe9bec42b4f25baa6d526262875c1ff91a27efcca9797b4f13952",
+        "object_sha256": "578e0512addd4d746e20996ca5262335d3fac994767188cd3e101e115b3cb6e8",
+        "object_bytes": 38980,
+        "method_text_bytes": {
+          "columns": 1492,
+          "prepare": 1954
+        },
+        "text_section_bytes": 11596,
+        "rodata_section_bytes": 1234,
+        "stack_bytes": {
+          "prepare": 96,
+          "columns": 352
+        },
+        "artifacts": {
+          "object": "out\\radiance-exact-hotpath-001\\target-object-probe\\combined\\radiance-O2.o",
+          "size": "out\\radiance-exact-hotpath-001\\target-object-probe\\combined\\radiance-O2-size.txt",
+          "disassembly": "out\\radiance-exact-hotpath-001\\target-object-probe\\combined\\radiance-O2-disasm.txt",
+          "stack_usage": "out\\radiance-exact-hotpath-001\\target-object-probe\\combined\\radiance-O2.su"
+        },
+        "command": [
+          "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+          "-std=gnu++17",
+          "-mlongcalls",
+          "-mtext-section-literals",
+          "-fno-exceptions",
+          "-fno-rtti",
+          "-fno-threadsafe-statics",
+          "-fno-use-cxa-atexit",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fstack-usage",
+          "-MD",
+          "-DARDUINO=10819",
+          "-DARDUINO_ARCH_ESP32=1",
+          "-DVISIONS_PR_SCENES_028_036=1",
+          "-I",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\include",
+          "-O2",
+          "-DVISIONS_RADIANCE_EXACT_HOTPATH=1",
+          "-DVISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP=1",
+          "-c",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\src\\population\\radiance_voxel.cpp",
+          "-o",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\out\\radiance-exact-hotpath-001\\target-object-probe\\combined\\radiance-O2.o"
+        ]
+      },
+      {
+        "variant": "combined",
+        "optimization": "O3",
+        "source_sha256": "c6de33671cfbe9bec42b4f25baa6d526262875c1ff91a27efcca9797b4f13952",
+        "object_sha256": "34f0b1d0e9906cf6d6eaa2220a319e9663b3ba0e59e520eff1b52aefe6f5058b",
+        "object_bytes": 42360,
+        "method_text_bytes": {
+          "columns": 1506,
+          "prepare": 1987
+        },
+        "text_section_bytes": 13196,
+        "rodata_section_bytes": 1234,
+        "stack_bytes": {
+          "prepare": 96,
+          "columns": 352
+        },
+        "artifacts": {
+          "object": "out\\radiance-exact-hotpath-001\\target-object-probe\\combined\\radiance-O3.o",
+          "size": "out\\radiance-exact-hotpath-001\\target-object-probe\\combined\\radiance-O3-size.txt",
+          "disassembly": "out\\radiance-exact-hotpath-001\\target-object-probe\\combined\\radiance-O3-disasm.txt",
+          "stack_usage": "out\\radiance-exact-hotpath-001\\target-object-probe\\combined\\radiance-O3.su"
+        },
+        "command": [
+          "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+          "-std=gnu++17",
+          "-mlongcalls",
+          "-mtext-section-literals",
+          "-fno-exceptions",
+          "-fno-rtti",
+          "-fno-threadsafe-statics",
+          "-fno-use-cxa-atexit",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-fstack-usage",
+          "-MD",
+          "-DARDUINO=10819",
+          "-DARDUINO_ARCH_ESP32=1",
+          "-DVISIONS_PR_SCENES_028_036=1",
+          "-I",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\include",
+          "-O3",
+          "-DVISIONS_RADIANCE_EXACT_HOTPATH=1",
+          "-DVISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP=1",
+          "-c",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\src\\population\\radiance_voxel.cpp",
+          "-o",
+          "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001\\out\\radiance-exact-hotpath-001\\target-object-probe\\combined\\radiance-O3.o"
+        ]
+      }
+    ]
+  },
+  "target_linked_sections": {
+    "cyd-serial-ota-pr-scenes-028-036": {
+      "sections_bytes": {
+        ".iram0.vectors": 1027,
+        ".iram0.text": 61387,
+        ".dram0.data": 17604,
+        ".dram0.bss": 25272,
+        ".flash.appdesc": 256,
+        ".flash.rodata": 168068,
+        ".flash.text": 737667
+      },
+      "firmware_bin_bytes": 986112,
+      "elf_sha256": "8279e35d02bc034fa32a514fcb0d91525d1e435d88b1ba143ab9070cc33352f0",
+      "map_sha256": "dac40788d299d961fd7c11a685513a7e084ee2b2dd9f8455a5f40a14867c4c10"
+    },
+    "cyd-serial-ota-pr-scenes-radexact-combined": {
+      "sections_bytes": {
+        ".iram0.vectors": 1027,
+        ".iram0.text": 61387,
+        ".dram0.data": 17604,
+        ".dram0.bss": 25272,
+        ".flash.appdesc": 256,
+        ".flash.rodata": 168548,
+        ".flash.text": 737879
+      },
+      "firmware_bin_bytes": 986816,
+      "elf_sha256": "bc6268ba8a785f745fc627a7eff820bc545bc1e833ae84443b422c1a711890e0",
+      "map_sha256": "69e2128cf77a24197390e7142eadb0e5d1348ab5fd4635308eb96384f98f8212"
+    }
+  },
+  "target_packages": {
+    "board_mac": "b4:a6:4a:7a:fd:a8",
+    "ota_slot_bytes": 1572864,
+    "baseline": {
+      "package_path": "out\\radiance-exact-hotpath-001\\package-baseline",
+      "manifest": {
+        "path": "final-capsule\\baseline-manifest.json",
+        "bytes": 1688,
+        "sha256": "8c6c553e6fe4eab8e5aba0bcc158fd02af6e05bb32b3a3463bc57e3b3cfdb407"
+      },
+      "application": {
+        "path": "final-capsule\\baseline-firmware.bin",
+        "bytes": 986112,
+        "sha256": "0a872f7e9834570918f663c272db0e4345fa6d390e96758b81a15217faea6f06"
+      },
+      "environment": "cyd-serial-ota-pr-scenes-028-036",
+      "defines": [
+        "-DVISIONS_ESP32=1",
+        "-DVISIONS_LCD_HZ=40000000",
+        "-DVISIONS_DEFAULT_STRIP_ROWS=8",
+        "-DVISIONS_SERIAL_OTA_EXPERIMENT=1",
+        "-DVISIONS_DEFAULT_STRIP_ROWS=16",
+        "-DVISIONS_STORMGLASS_LMN_EXPERIMENT=1",
+        "-DVISIONS_AMBER003_EXPERIMENT=1",
+        "-DVISIONS_AMBER003_BOOT_SELF_TEST=1",
+        "-DVISIONS_PR_SCENES_028_036=1"
+      ]
+    },
+    "combined": {
+      "package_path": "out\\radiance-exact-hotpath-001\\package-combined",
+      "manifest": {
+        "path": "final-capsule\\combined-manifest.json",
+        "bytes": 1796,
+        "sha256": "2ddf033885dd7ae30d11720fd602c0525ad50919a234331d0a26c02e333ec93b"
+      },
+      "application": {
+        "path": "final-capsule\\combined-firmware.bin",
+        "bytes": 986816,
+        "sha256": "2203c13334caeb5328282ed577c32ba798d5d1550c914b6d849f0e00f121e27d"
+      },
+      "environment": "cyd-serial-ota-pr-scenes-radexact-combined",
+      "defines": [
+        "-DVISIONS_ESP32=1",
+        "-DVISIONS_LCD_HZ=40000000",
+        "-DVISIONS_DEFAULT_STRIP_ROWS=8",
+        "-DVISIONS_SERIAL_OTA_EXPERIMENT=1",
+        "-DVISIONS_DEFAULT_STRIP_ROWS=16",
+        "-DVISIONS_STORMGLASS_LMN_EXPERIMENT=1",
+        "-DVISIONS_AMBER003_EXPERIMENT=1",
+        "-DVISIONS_AMBER003_BOOT_SELF_TEST=1",
+        "-DVISIONS_PR_SCENES_028_036=1",
+        "-DVISIONS_RADIANCE_EXACT_HOTPATH=1",
+        "-DVISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP=1"
+      ]
+    },
+    "validation": "package_app_only.py called uploader.checked_package; serial_opened=false; physical_qualification=false"
+  },
+  "tools": {
+    "platformio": {
+      "path": "C:\\Users\\_\\AppData\\Local\\Programs\\Python\\Python313\\Scripts\\platformio.exe",
+      "version": "PlatformIO Core, version 6.2.0",
+      "sha256": "24d7bfdea907f60b4aa200b6754737bc3881a121dbc717342d0d12003310ef72"
+    },
+    "xtensa_gcc": {
+      "path": "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+      "version": "xtensa-esp32-elf-g++.exe (crosstool-NG esp-2021r2-patch5) 8.4.0",
+      "sha256": "adaee963c4ff7607c44a30edf2e906bef99e9be6e204f1da5d0608aebe098c14"
+    },
+    "xtensa_size": {
+      "path": "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-size.exe",
+      "sha256": "db81907805f772d95ebb221ec70ed698cdad08c57b9f487b83c4a1c89394dc36"
+    },
+    "esptool": {
+      "path": "C:\\Users\\_\\.platformio\\packages\\tool-esptoolpy\\esptool.py",
+      "sha256": "7e6833367b891629474c7717eb1689178377c1b13be286016ef72ee2c4e269a9",
+      "package": "tool-esptoolpy 2.41100.260830 (esptool 4.11.0)"
+    },
+    "cmake": {
+      "path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe",
+      "version": "cmake version 3.31.6-msvc6",
+      "sha256": "6fe2e6431b45cf32b9b2f3e50a8efae046a2366eb34d0fb36da027cf56102aec"
+    },
+    "native_msvc": {
+      "path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.38.33130\\bin\\Hostx64\\x64\\cl.exe",
+      "version": "MSVC 19.38.33145.0 (CMake configure record)",
+      "sha256": "d66e441c8ef64b7f52553beafcbd0c53decff0b0ba4e0896a7e0671d72a198c9"
+    },
+    "toolchain_manifest": {
+      "compiler": "xtensa-esp32-elf-g++.exe (crosstool-NG esp-2021r2-patch5) 8.4.0\nCopyright (C) 2018 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "compiler_sha256": "adaee963c4ff7607c44a30edf2e906bef99e9be6e204f1da5d0608aebe098c14"
+    },
+    "pio_target_platform": "espressif32 7.1.3",
+    "framework": "Arduino-ESP32 4.20017.260907+sha.dcc1105b",
+    "idf": "v4.4.7"
+  },
+  "pinned_build_dependencies": {
+    "LovyanGFX": {
+      "version": "1.2.32",
+      "package_id": 7359,
+      "license_declared_by_library_json": "MIT AND BSD-2-Clause",
+      "installed_tree_sha256": "00dad844993f551045e26760e1b3c39e508c69d3c8da7476320cf3229a030144",
+      "license_text": {
+        "path": "final-capsule\\LovyanGFX-license.txt",
+        "bytes": 5952,
+        "sha256": "ec7c22d763503f016c1e743e6089042e780fbb1c118ebcc0b1eb72232e8903b3"
+      }
+    },
+    "XPT2046_Touchscreen": {
+      "version": "1.4",
+      "git_commit": "d57f64c8b5f2bc5b8d10d121550806eeff7b06d9",
+      "license_field_in_library_properties": null,
+      "source_header_license_notice": "MIT-style permission notice in XPT2046_Touchscreen.cpp; no standalone LICENSE/COPYING file in pinned checkout",
+      "installed_tree_sha256": "4c7962c9579632a3d7a82b2463cf9a1c138fb62e770b1020b986d906939867ea",
+      "license_notice_copy": {
+        "path": "final-capsule\\XPT2046-license-notice.txt",
+        "bytes": 1240,
+        "sha256": "2918d9f37d88618ef65a178fcdc80690c2e86f0abe5677cab5f332ce250050c6"
+      }
+    },
+    "fetch_note": "The isolated PlatformIO build fetched only the dependency versions/commit explicitly declared in platformio.ini because its project-local library cache was empty. No dependency version was changed."
+  },
+  "no_target_performance_claim": true
+}

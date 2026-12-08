@@ -1,0 +1,36 @@
+{
+  "outcome": "OFFLINE_PLAN_ONLY",
+  "port": "COM28",
+  "expected_mac": "b4:a6:4a:7a:fd:a8",
+  "original_factory_table_sha256": "8edc409c4d09a6ac4cb2b3029ad9aaf2edcd2c5e0e89137861b1018a7d21ee15",
+  "backup_sha256": "28cc552e78e33db41fa58816cc28e2d04b01cb1458366f021a2e6750809acb5f",
+  "app_sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da",
+  "source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+  "writes": [
+    {
+      "offset": "0x1000",
+      "file": "bootstrap-source244-001/firmware/bootloader.bin",
+      "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8"
+    },
+    {
+      "offset": "0x8000",
+      "file": "bootstrap-source244-001/firmware/partitions.bin",
+      "sha256": "ab7a19ebb0ea19e684687802f2d8f199225a270c6b7dd72d73e8a8876f382e73"
+    },
+    {
+      "offset": "0xe000",
+      "file": "bootstrap-source244-001/firmware/boot_app0.bin",
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+      "offset": "0x10000",
+      "file": "bootstrap-source244-001/firmware/firmware.bin",
+      "sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da"
+    }
+  ],
+  "scope": "One-time replace factory bootloader/table/OTA seed/app; no eFuse or full-chip erase; old guard unchanged",
+  "pinned_esptool_path": "C:\\Users\\_\\.platformio\\packages\\tool-esptoolpy\\esptool.py",
+  "pinned_esptool_entry_sha256": "7e6833367b891629474c7717eb1689178377c1b13be286016ef72ee2c4e269a9",
+  "pinned_esptool_version": "4.11.0",
+  "package_manifest_sha256": "be3a1a2e7b11b23f0a3e027cae9205cbefd0184b6acf83b871ab62d42215c6b5"
+}

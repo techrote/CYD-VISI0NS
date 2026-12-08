@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "package_type": "resident-serial-ota-app-only",
+  "status": "HOLD_BUILD_EVIDENCE_ONLY",
+  "source_commit": "0b630a1f5b3614f489b61b36ed2f841cf809f811",
+  "source_dirty": false,
+  "source_tree_sha256": "9b46c1921c5095f39b24d4eac64d9616be8eb378627faf84434e07327aafc185",
+  "target_mac": "b4:a6:4a:7a:fd:a8",
+  "qualification_fault": false,
+  "hardware": {
+    "board": "ESP32-2432S028R",
+    "chip": "ESP32",
+    "flash_bytes": 4194304,
+    "requires_psram": false
+  },
+  "build": {
+    "environment": "cyd-serial-ota-pr-scenes-028-036",
+    "optimization": "O3",
+    "dependency_optimization": "O2",
+    "resolved_build_flags": [
+      "-std=gnu++17",
+      "-O2",
+      "-DVISIONS_ESP32=1",
+      "-DLGFX_USE_V1",
+      "-DVISIONS_LCD_HZ=40000000",
+      "-DVISIONS_DEFAULT_STRIP_ROWS=8",
+      "-DVISIONS_SERIAL_OTA_EXPERIMENT=1",
+      "-DVISIONS_DEFAULT_STRIP_ROWS=16",
+      "-DVISIONS_STORMGLASS_LMN_EXPERIMENT=1",
+      "-DVISIONS_AMBER003_EXPERIMENT=1",
+      "-DVISIONS_AMBER003_BOOT_SELF_TEST=1",
+      "-DVISIONS_PR_SCENES_028_036=1"
+    ],
+    "resolved_build_src_flags": [
+      "-O3"
+    ],
+    "platform": "espressif32 7.1.3",
+    "framework": "Arduino-ESP32 4.20017.260907+sha.dcc1105b",
+    "idf": "v4.4.7",
+    "toolchain": "xtensa-esp32 8.4.0+2021r2-patch5",
+    "physical_qualification": false
+  },
+  "ota_slot_bytes": 1572864,
+  "installation_images": [
+    {
+      "offset": 65536,
+      "file": "firmware/firmware.bin"
+    }
+  ],
+  "files": {
+    "firmware/firmware.bin": {
+      "bytes": 986112,
+      "sha256": "0a872f7e9834570918f663c272db0e4345fa6d390e96758b81a15217faea6f06"
+    }
+  }
+}

@@ -1,0 +1,213 @@
+native	Gameplay and renderer checks	﻿2026-12-08T19:17:11.0579403Z ##[group]Run mkdir -p build/qualification
+native	Gameplay and renderer checks	2026-12-08T19:17:11.0580794Z ^[[36;1mmkdir -p build/qualification^[[0m
+native	Gameplay and renderer checks	2026-12-08T19:17:11.0581903Z ^[[36;1mset -o pipefail^[[0m
+native	Gameplay and renderer checks	2026-12-08T19:17:11.0583233Z ^[[36;1mpython tools/build.py host 2>&1 | tee build/qualification/native.log^[[0m
+native	Gameplay and renderer checks	2026-12-08T19:17:11.0585332Z ^[[36;1mpython tools/verify_legacy_compatibility.py 2>&1 | tee build/qualification/legacy-reader.log^[[0m
+native	Gameplay and renderer checks	2026-12-08T19:17:11.0587090Z ^[[36;1mmkdir -p build/game-preview^[[0m
+native	Gameplay and renderer checks	2026-12-08T19:17:11.0588922Z ^[[36;1mbuild/native/continuation_test build/game-preview > build/game-preview/witness.log^[[0m
+native	Gameplay and renderer checks	2026-12-08T19:17:11.0591228Z ^[[36;1mpython tools/gallery.py --input build/game-preview --output build/game-gallery --ordinary-input^[[0m
+native	Gameplay and renderer checks	2026-12-08T19:17:11.0635383Z shell: /usr/bin/bash -e {0}
+native	Gameplay and renderer checks	2026-12-08T19:17:11.0636307Z env:
+native	Gameplay and renderer checks	2026-12-08T19:17:11.0637221Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+native	Gameplay and renderer checks	2026-12-08T19:17:11.0638856Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+native	Gameplay and renderer checks	2026-12-08T19:17:11.0640402Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+native	Gameplay and renderer checks	2026-12-08T19:17:11.0641762Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+native	Gameplay and renderer checks	2026-12-08T19:17:11.0643132Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+native	Gameplay and renderer checks	2026-12-08T19:17:11.0644506Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+native	Gameplay and renderer checks	2026-12-08T19:17:11.0645689Z ##[endgroup]
+native	Gameplay and renderer checks	2026-12-08T19:17:11.1836281Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 -c /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/campaign.cpp -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_campaign.cpp.o
+native	Gameplay and renderer checks	2026-12-08T19:17:11.6511430Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 -c /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/content.cpp -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_content.cpp.o
+native	Gameplay and renderer checks	2026-12-08T19:17:11.6725584Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 -c /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_game.cpp.o
+native	Gameplay and renderer checks	2026-12-08T19:17:11.9545124Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 -c /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/storage.cpp -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_storage.cpp.o
+native	Gameplay and renderer checks	2026-12-08T19:17:12.0033652Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 -c /home/runner/work/CYD-WANDER/CYD-WANDER/src/render/palette.cpp -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_palette.cpp.o
+native	Gameplay and renderer checks	2026-12-08T19:17:12.1502938Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 -c /home/runner/work/CYD-WANDER/CYD-WANDER/src/render/sine.cpp -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_sine.cpp.o
+native	Gameplay and renderer checks	2026-12-08T19:17:12.2732603Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 -c /home/runner/work/CYD-WANDER/CYD-WANDER/src/render/world.cpp -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_world.cpp.o
+native	Gameplay and renderer checks	2026-12-08T19:17:13.3300329Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 -c /home/runner/work/CYD-WANDER/CYD-WANDER/src/display/byte_order.cpp -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_byte_order.cpp.o
+native	Gameplay and renderer checks	2026-12-08T19:17:13.3684439Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 -c /home/runner/work/CYD-WANDER/CYD-WANDER/src/display/esp32.cpp -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_esp32.cpp.o
+native	Gameplay and renderer checks	2026-12-08T19:17:13.3977433Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 -c /home/runner/work/CYD-WANDER/CYD-WANDER/src/display/pipeline.cpp -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_pipeline.cpp.o
+native	Gameplay and renderer checks	2026-12-08T19:17:13.6006217Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 -c /home/runner/work/CYD-WANDER/CYD-WANDER/src/ui/ui.cpp -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_ui_ui.cpp.o
+native	Gameplay and renderer checks	2026-12-08T19:17:15.8721206Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 /home/runner/work/CYD-WANDER/CYD-WANDER/tests/campaign_test.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_campaign.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_content.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_game.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_storage.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_palette.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_sine.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_world.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_byte_order.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_esp32.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_pipeline.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_ui_ui.cpp.o -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/campaign_test
+native	Gameplay and renderer checks	2026-12-08T19:17:16.5364495Z + /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/campaign_test
+native	Gameplay and renderer checks	2026-12-08T19:17:16.5409178Z PASS campaign: 14577 checks; both branch orders, optional relics, ending/postgame, atomic save rejection and content reachability
+native	Gameplay and renderer checks	2026-12-08T19:17:16.5416610Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 /home/runner/work/CYD-WANDER/CYD-WANDER/tests/game_test.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_campaign.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_content.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_game.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_storage.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_palette.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_sine.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_world.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_byte_order.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_esp32.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_pipeline.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_ui_ui.cpp.o -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/game_test
+native	Gameplay and renderer checks	2026-12-08T19:17:17.1323350Z + /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/game_test
+native	Gameplay and renderer checks	2026-12-08T19:17:17.2108300Z   reached region 0: 3 surveys, side-lane keepsake and beacon via actual controls
+native	Gameplay and renderer checks	2026-12-08T19:17:17.2109034Z   reached region 2: 3 surveys, side-lane keepsake and beacon via actual controls
+native	Gameplay and renderer checks	2026-12-08T19:17:17.2109500Z   reached region 1: 3 surveys, side-lane keepsake and beacon via actual controls
+native	Gameplay and renderer checks	2026-12-08T19:17:17.2109965Z   reached region 3: 3 surveys, side-lane keepsake and beacon via actual controls
+native	Gameplay and renderer checks	2026-12-08T19:17:17.2110353Z   reached region 5: 3 surveys, side-lane keepsake and beacon via actual controls
+native	Gameplay and renderer checks	2026-12-08T19:17:17.2110735Z   reached region 4: 3 surveys, side-lane keepsake and beacon via actual controls
+native	Gameplay and renderer checks	2026-12-08T19:17:17.2111259Z PASS integrated game: 37577 checks; complete six-world journey through real controls, save/resume, input isolation and all menus
+native	Gameplay and renderer checks	2026-12-08T19:17:17.2119580Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 /home/runner/work/CYD-WANDER/CYD-WANDER/tests/narrative_test.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_campaign.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_content.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_game.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_storage.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_palette.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_sine.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_world.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_byte_order.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_esp32.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_pipeline.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_ui_ui.cpp.o -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/narrative_test
+native	Gameplay and renderer checks	2026-12-08T19:17:17.5226617Z + /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/narrative_test
+native	Gameplay and renderer checks	2026-12-08T19:17:17.5297379Z PASS narrative: 101 live story/event/journal layouts, all 32 journal pages, objectives fit without clipping
+native	Gameplay and renderer checks	2026-12-08T19:17:17.5302800Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 /home/runner/work/CYD-WANDER/CYD-WANDER/tests/storage_test.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_campaign.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_content.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_game.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_storage.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_palette.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_sine.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_world.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_byte_order.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_esp32.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_pipeline.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_ui_ui.cpp.o -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/storage_test
+native	Gameplay and renderer checks	2026-12-08T19:17:17.7733720Z + /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/storage_test
+native	Gameplay and renderer checks	2026-12-08T19:17:17.7776055Z PASS: 6529 storage checks; all 768 single-bit corruptions, every torn-write boundary, CRC/semantic rejection and sequence wrap
+native	Gameplay and renderer checks	2026-12-08T19:17:17.7781456Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 /home/runner/work/CYD-WANDER/CYD-WANDER/tests/ui_tests.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_campaign.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_content.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_game.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_storage.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_palette.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_sine.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_world.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_byte_order.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_esp32.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_pipeline.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_ui_ui.cpp.o -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/ui_tests
+native	Gameplay and renderer checks	2026-12-08T19:17:18.1541259Z + /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/ui_tests
+native	Gameplay and renderer checks	2026-12-08T19:17:18.2240396Z PASS UI: 15,840 full/segmented rows, guarded clipping, both atlases, explicit continuation, three-choice instruments, handedness, settings pages, original ending golden and distinct authored continuation ending
+native	Gameplay and renderer checks	2026-12-08T19:17:18.2246505Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 /home/runner/work/CYD-WANDER/CYD-WANDER/tests/preview.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_campaign.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_content.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_game.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_storage.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_palette.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_sine.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_render_world.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_byte_order.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_esp32.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_display_pipeline.cpp.o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_ui_ui.cpp.o -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/preview
+native	Gameplay and renderer checks	2026-12-08T19:17:18.7838034Z + /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/preview /home/runner/work/CYD-WANDER/CYD-WANDER/build/previews
+native	Gameplay and renderer checks	2026-12-08T19:17:18.8548804Z PASS previews: 24 actual renderer screens in /home/runner/work/CYD-WANDER/CYD-WANDER/build/previews
+native	Gameplay and renderer checks	2026-12-08T19:17:18.8706140Z python: can't open file '/home/runner/work/CYD-WANDER/CYD-WANDER/tools/verify_legacy_compatibility.py': [Errno 2] No such file or directory
+native	Gameplay and renderer checks	2026-12-08T19:17:18.8741468Z ##[error]Process completed with exit code 2.
+firmware	Compile classic ESP32 firmware	﻿2026-12-08T19:17:22.6387524Z ##[group]Run mkdir -p build/qualification
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:22.6387947Z ^[[36;1mmkdir -p build/qualification^[[0m
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:22.6388214Z ^[[36;1mset -o pipefail^[[0m
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:22.6388512Z ^[[36;1mpython -m platformio settings set enable_telemetry No^[[0m
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:22.6388970Z ^[[36;1mpython -m platformio run -e cyd -j 2 2>&1 | tee build/qualification/firmware.log^[[0m
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:22.6420707Z shell: /usr/bin/bash -e {0}
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:22.6420889Z env:
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:22.6421061Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:22.6421322Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:22.6421578Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:22.6421814Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:22.6422041Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:22.6422272Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:22.6422533Z ##[endgroup]
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:23.5597901Z The new value for the setting has been set!
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:23.5601805Z Name              Current value [Default]    Description
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:23.5630182Z ----------------  -------------------------  ---------------------------------------------------------
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:23.5630813Z enable_telemetry  No [Yes]                   Telemetry service <https://bit.ly/pio-telemetry> (Yes/No)
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:23.9811802Z Processing cyd (platform: espressif32 @ 7.1.3; board: esp32dev; framework: arduino)
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:23.9812200Z --------------------------------------------------------------------------------
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:23.9878290Z Library Manager: Installing lovyan03/LovyanGFX @ 1.2.32
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.0300593Z Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.1215589Z Library Manager: LovyanGFX@1.2.32 has been installed!
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.1221584Z Library Manager: Installing git+https://github.com/PaulStoffregen/XPT2046_Touchscreen.git#d57f64c8b5f2bc5b8d10d121550806eeff7b06d9
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.1254650Z git version 2.56.1
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.1271768Z Cloning into '/home/runner/.platformio/.cache/tmp/pkg-installing-un_41m8z'...
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.6000457Z HEAD is now at d57f64c Version 1.4
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.6290979Z Library Manager: XPT2046_Touchscreen@0.0.0+sha.d57f64c has been installed!
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.8503167Z Verbose mode can be enabled via `-v, --verbose` option
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.8586602Z CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.8587086Z PLATFORM: Espressif 32 (7.1.3) > Espressif ESP32 Dev Module
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.8587437Z HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.8588066Z DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.8588647Z PACKAGES: 
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.8606215Z  - framework-arduinoespressif32 @ 4.20017.260907+sha.dcc1105b 
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.8606768Z  - tool-esptoolpy @ 2.41100.260830 (4.11.0) 
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.8607036Z  - tool-scons @ 4.40801.0 (4.8.1) 
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.8607316Z  - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.8746527Z LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.8746817Z LDF Modes: Finder ~ chain, Compatibility ~ soft
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.9145487Z Found 35 compatible libraries
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:27.9145727Z Scanning dependencies...
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:28.5692961Z Dependency Graph
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:28.5693356Z |-- LovyanGFX @ 1.2.32
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:28.5693643Z |-- XPT2046_Touchscreen @ 0.0.0+sha.d57f64c
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:28.5694162Z |-- Preferences @ 2.0.0
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:28.5695142Z |-- SPI @ 2.0.0
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:28.5849830Z Building in release mode
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:28.8555516Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/Fonts/IPA/lgfx_font_japan.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:28.8908007Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_cn.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:29.3246531Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_ja.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:29.6340404Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_kr.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:30.2954447Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_tw.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:30.3165127Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/utility/lgfx_miniz.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:30.8893970Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/utility/lgfx_pngle.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:31.0803870Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/utility/lgfx_qoi.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:31.4030755Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/utility/lgfx_qrcode.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:31.4300970Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/utility/lgfx_tjpgd.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:31.6678991Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/v1/LGFXBase.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:31.7201896Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/v1/lgfx_fonts.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:33.4945678Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/v1/lgfx_v1.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:34.6115766Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/v1/lgfx_v1_panel.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:35.0532795Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/v1/lgfx_v1_platforms.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:37.3804419Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/v1/lgfx_v1_touch.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:38.1329438Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/v1/panel/Panel_M5HDMI.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:38.2255672Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/v1/touch/Touch_GSLx680.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:38.7864562Z Compiling .pio/build/cyd/src/display/byte_order.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:38.9698761Z Compiling .pio/build/cyd/src/display/esp32.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:39.4548848Z Compiling .pio/build/cyd/src/display/pipeline.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:39.6790345Z Compiling .pio/build/cyd/src/game/campaign.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:39.7087357Z Compiling .pio/build/cyd/src/game/content.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:39.7459105Z Compiling .pio/build/cyd/src/game/game.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:39.9751593Z Compiling .pio/build/cyd/src/game/storage.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:40.0649778Z Compiling .pio/build/cyd/src/platform/esp32/main.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:40.0837485Z Compiling .pio/build/cyd/src/render/palette.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:40.2450780Z Compiling .pio/build/cyd/src/render/sine.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:40.2662081Z src/platform/esp32/main.cpp:4:10: fatal error: wander/journal_transfer.h: No such file or directory
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:40.2662839Z  #include "wander/journal_transfer.h"
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:40.2663373Z           ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:40.2663694Z compilation terminated.
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:40.2701085Z *** [.pio/build/cyd/src/platform/esp32/main.cpp.o] Error 1
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:40.5523342Z ========================= [FAILED] Took 16.57 seconds =========================
+firmware	Compile classic ESP32 firmware	2026-12-08T19:17:40.5879504Z ##[error]Process completed with exit code 1.
+browser	Build the shared C++ game for browsers	﻿2026-12-08T19:17:42.7646784Z ##[group]Run mkdir -p build/browser-checks
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:42.7647327Z ^[[36;1mmkdir -p build/browser-checks^[[0m
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:42.7647855Z ^[[36;1mset -o pipefail^[[0m
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:42.7648318Z ^[[36;1mpython3 tools/build.py web 2>&1 | tee build/browser-checks/build.log^[[0m
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:42.7677256Z shell: /usr/bin/bash -e {0}
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:42.7677773Z env:
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:42.7679192Z   PATH: /home/runner/work/_temp/c37b98f7-562a-4eee-b4b1-780ef67f6f0c/emsdk-main:/home/runner/work/_temp/c37b98f7-562a-4eee-b4b1-780ef67f6f0c/emsdk-main/upstream/emscripten:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:42.7680922Z   EMSDK: /home/runner/work/_temp/c37b98f7-562a-4eee-b4b1-780ef67f6f0c/emsdk-main
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:42.7681629Z   EMSDK_NODE: /home/runner/work/_temp/c37b98f7-562a-4eee-b4b1-780ef67f6f0c/emsdk-main/node/24.19.0_64bit/bin/node
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:42.7682308Z ##[endgroup]
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:42.8269986Z + em++ -std=c++17 -O3 -DNDEBUG -I/home/runner/work/CYD-WANDER/CYD-WANDER/include /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/campaign.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/content.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/storage.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/render/palette.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/render/sine.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/render/world.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/display/byte_order.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/display/esp32.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/display/pipeline.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/ui/ui.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp --no-entry -sMODULARIZE=1 -sEXPORT_NAME=createWander -sENVIRONMENT=web -sFILESYSTEM=0 -sSINGLE_FILE=1 -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=16777216 '-sEXPORTED_RUNTIME_METHODS=['"'"'ccall'"'"','"'"'cwrap'"'"']' -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/web/wander.js
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:43.0350298Z shared:INFO: (Emscripten: Running sanity checks)
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5613394Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp:12:39: error: no member named 'kLegacyRecordSize' in namespace 'wander::storage'
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5614774Z    12 | uint8_t legacyRecord[wander::storage::kLegacyRecordSize];
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5615279Z       |                      ~~~~~~~~~~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5641214Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp:70:82: error: no member named 'kLegacyRecordSize' in namespace 'wander::storage'
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5642495Z    70 | EMSCRIPTEN_KEEPALIVE int wander_legacy_record_size(){return int(wander::storage::kLegacyRecordSize);}
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5643078Z       |                                                                 ~~~~~~~~~~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5656519Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp:72:27: error: no member named 'kLegacySaveSize' in namespace 'wander'
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5657495Z    72 |   uint8_t payload[wander::kLegacySaveSize];
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5657903Z       |                   ~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5685315Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp:73:22: error: no member named 'serializeLegacy' in 'wander::Campaign'
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5686640Z    73 |   if(game.campaign().serializeLegacy(payload,sizeof(payload))!=sizeof(payload))return nullptr;
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5687466Z       |      ~~~~~~~~~~~~~~~ ^
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5688198Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp:74:23: error: no member named 'encodeLegacyRecord' in namespace 'wander::storage'; did you mean 'encodeRecord'?
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5689241Z    74 |   if(wander::storage::encodeLegacyRecord(legacyRecord,sizeof(legacyRecord),payload,sequence+1)!=sizeof(legacyRecord))return nullptr;
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5690224Z       |      ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5690587Z       |                       encodeRecord
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5691247Z /home/runner/work/CYD-WANDER/CYD-WANDER/include/wander/storage.h:13:8: note: 'encodeRecord' declared here
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5691905Z    13 | size_t encodeRecord(uint8_t* output, size_t capacity, const uint8_t* payload,
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5692487Z       |        ^
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5699922Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp:98:88: error: no member named 'kOriginalRegionCount' in namespace 'wander'
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5701431Z    98 | EMSCRIPTEN_KEEPALIVE unsigned wander_beacons(){unsigned n=0;for(unsigned r=0;r<wander::kOriginalRegionCount;++r)n+=game.campaign().lit(r);return n;}
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5702511Z       |                                                                                ~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5718467Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp:99:88: error: no member named 'kOriginalRegionCount' in namespace 'wander'
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5719796Z    99 | EMSCRIPTEN_KEEPALIVE unsigned wander_surveys(){unsigned n=0;for(unsigned r=0;r<wander::kOriginalRegionCount;++r)n+=game.campaign().surveyCount(r);return n;}
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5720523Z       |                                                                                ~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5736421Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp:100:87: error: no member named 'kOriginalRegionCount' in namespace 'wander'
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5737901Z   100 | EMSCRIPTEN_KEEPALIVE unsigned wander_relics(){unsigned n=0;for(unsigned r=0;r<wander::kOriginalRegionCount;++r)n+=game.campaign().hasRelic(r);return n;}
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5738623Z       |                                                                               ~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5754600Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp:101:88: error: no member named 'kOriginalRegionCount' in namespace 'wander'
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5755961Z   101 | EMSCRIPTEN_KEEPALIVE unsigned wander_far_beacons(){unsigned n=0;for(unsigned r=wander::kOriginalRegionCount;r<wander::kRegionCount;++r)n+=game.campaign().lit(r);return n;}
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5757227Z       |                                                                                ~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5772575Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp:102:88: error: no member named 'kOriginalRegionCount' in namespace 'wander'
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5774202Z   102 | EMSCRIPTEN_KEEPALIVE unsigned wander_far_surveys(){unsigned n=0;for(unsigned r=wander::kOriginalRegionCount;r<wander::kRegionCount;++r)n+=game.campaign().surveyCount(r);return n;}
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5775057Z       |                                                                                ~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5790580Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp:103:87: error: no member named 'kOriginalRegionCount' in namespace 'wander'
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5792253Z   103 | EMSCRIPTEN_KEEPALIVE unsigned wander_far_relics(){unsigned n=0;for(unsigned r=wander::kOriginalRegionCount;r<wander::kRegionCount;++r)n+=game.campaign().hasRelic(r);return n;}
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5793288Z       |                                                                               ~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5794442Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp:104:83: error: no member named 'continuationStarted' in 'wander::Progress'
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5795694Z   104 | EMSCRIPTEN_KEEPALIVE unsigned wander_far_started(){return game.campaign().state().continuationStarted?1u:0u;}
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5796327Z       |                                                           ~~~~~~~~~~~~~~~~~~~~~~~ ^
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5797032Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp:105:84: error: no member named 'continuationCompleted' in 'wander::Progress'
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5798124Z   105 | EMSCRIPTEN_KEEPALIVE unsigned wander_far_complete(){return game.campaign().state().continuationCompleted?1u:0u;}
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5798726Z       |                                                            ~~~~~~~~~~~~~~~~~~~~~~~ ^
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5830865Z 13 errors generated.
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.5859965Z em++: error: '/home/runner/work/_temp/c37b98f7-562a-4eee-b4b1-780ef67f6f0c/emsdk-main/upstream/bin/clang++ -target wasm32-unknown-emscripten -fignore-exceptions -mno-bulk-memory -mno-bulk-memory-opt -mno-nontrapping-fptoint -mllvm -combiner-global-alias-analysis=false -mllvm -enable-emscripten-sjlj -mllvm -disable-lsr --sysroot=/home/runner/work/_temp/c37b98f7-562a-4eee-b4b1-780ef67f6f0c/emsdk-main/upstream/emscripten/cache/sysroot -DEMSCRIPTEN -Xclang -iwithsysroot/include/fakesdl -Xclang -iwithsysroot/include/compat -std=c++17 -O3 -DNDEBUG -I/home/runner/work/CYD-WANDER/CYD-WANDER/include /home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp -c -o /tmp/emscripten_temp_usgy05l8/bridge_11.o' failed (returned 1)
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.6051884Z Build failed: Command '['em++', '-std=c++17', '-O3', '-DNDEBUG', '-I/home/runner/work/CYD-WANDER/CYD-WANDER/include', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/game/campaign.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/game/content.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/game/storage.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/render/palette.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/render/sine.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/render/world.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/display/byte_order.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/display/esp32.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/display/pipeline.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/ui/ui.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp', '--no-entry', '-sMODULARIZE=1', '-sEXPORT_NAME=createWander', '-sENVIRONMENT=web', '-sFILESYSTEM=0', '-sSINGLE_FILE=1', '-sALLOW_MEMORY_GROWTH=1', '-sINITIAL_MEMORY=16777216', "-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap']", '-o', '/home/runner/work/CYD-WANDER/CYD-WANDER/build/web/wander.js']' returned non-zero exit status 1.
+browser	Build the shared C++ game for browsers	2026-12-08T19:17:46.6144247Z ##[error]Process completed with exit code 1.
+browser	Exercise offline game and save recovery in Firefox	﻿2026-12-08T19:17:46.6226086Z ##[group]Run set -o pipefail
+browser	Exercise offline game and save recovery in Firefox	2026-12-08T19:17:46.6226533Z ^[[36;1mset -o pipefail^[[0m
+browser	Exercise offline game and save recovery in Firefox	2026-12-08T19:17:46.6227229Z ^[[36;1mpython3 tools/test_browser.py --browser firefox --campaign --output build/browser-checks/firefox 2>&1 | tee build/browser-checks/firefox.log^[[0m
+browser	Exercise offline game and save recovery in Firefox	2026-12-08T19:17:46.6251744Z shell: /usr/bin/bash -e {0}
+browser	Exercise offline game and save recovery in Firefox	2026-12-08T19:17:46.6252212Z env:
+browser	Exercise offline game and save recovery in Firefox	2026-12-08T19:17:46.6253731Z   PATH: /home/runner/work/_temp/c37b98f7-562a-4eee-b4b1-780ef67f6f0c/emsdk-main:/home/runner/work/_temp/c37b98f7-562a-4eee-b4b1-780ef67f6f0c/emsdk-main/upstream/emscripten:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+browser	Exercise offline game and save recovery in Firefox	2026-12-08T19:17:46.6255340Z   EMSDK: /home/runner/work/_temp/c37b98f7-562a-4eee-b4b1-780ef67f6f0c/emsdk-main
+browser	Exercise offline game and save recovery in Firefox	2026-12-08T19:17:46.6256009Z   EMSDK_NODE: /home/runner/work/_temp/c37b98f7-562a-4eee-b4b1-780ef67f6f0c/emsdk-main/node/24.19.0_64bit/bin/node
+browser	Exercise offline game and save recovery in Firefox	2026-12-08T19:17:46.6256703Z ##[endgroup]
+browser	Exercise offline game and save recovery in Firefox	2026-12-08T19:17:46.7402810Z Traceback (most recent call last):
+browser	Exercise offline game and save recovery in Firefox	2026-12-08T19:17:46.7405097Z   File "/home/runner/work/CYD-WANDER/CYD-WANDER/tools/test_browser.py", line 244, in <module>
+browser	Exercise offline game and save recovery in Firefox	2026-12-08T19:17:46.7406416Z     raise SystemExit(main())
+browser	Exercise offline game and save recovery in Firefox	2026-12-08T19:17:46.7407137Z                      ~~~~^^
+browser	Exercise offline game and save recovery in Firefox	2026-12-08T19:17:46.7408415Z   File "/home/runner/work/CYD-WANDER/CYD-WANDER/tools/test_browser.py", line 16, in main
+browser	Exercise offline game and save recovery in Firefox	2026-12-08T19:17:46.7409898Z     from playwright.sync_api import sync_playwright
+browser	Exercise offline game and save recovery in Firefox	2026-12-08T19:17:46.7411075Z ModuleNotFoundError: No module named 'playwright'
+browser	Exercise offline game and save recovery in Firefox	2026-12-08T19:17:46.7592590Z ##[error]Process completed with exit code 1.

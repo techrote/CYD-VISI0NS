@@ -12,6 +12,7 @@ before moving a result to another image, scene, camera or workload.
 |---|---|
 | Reimplement the worlds, camera, materials and composition | [Rendering recipes](RENDERING.md) |
 | Choose exact arithmetic and per-pixel kernels | [Kernel recipes and domains](KERNELS.md) |
+| Reuse exact Radiance ray/depth caches and mapped interpolation | [Radiance exact recipe and physical limits](RADIANCE-EXACT-001.md) |
 | Budget SPI, strips, DMA, workers and byte order | [Pipeline recipes](PIPELINE.md) |
 | Review PR28 / PR30–36 physical baseline and exact batch projection | [Eight-pack baseline and recipe](PR-PACKS-001.md) |
 | Inspect measured samples and current comparisons | [Kernel baseline](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md), [DMA ABBA report](../../experiments/voxel-worlds-003/evidence/dma-prepare-physical-001/PERFORMANCE-RESULTS-001.md), [batching report](../../experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/PHYSICAL-RESULTS-001.md) |

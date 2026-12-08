@@ -1,0 +1,404 @@
+{
+  "analysis": "independent read-only replay of physical-run-002",
+  "final_loss_counters": {
+    "input_drops": 0,
+    "telemetry_drops": 0
+  },
+  "hashes": {
+    "app_sha256": "b3d1c6150de5d8d716b009e31b24fcef4c80c5b12e6b45f55769395fc16fe4f2",
+    "host_adapter_sha256": "27fdcf064af39ee579b849b31a0cc01fab89785ea1bdf210cdcdb964a3ca3798",
+    "install_receipt_sha256": "2246eb69278f0a9e63b30fa0e6dd0e64b1305124a52c9fcf0dccc2dfebdecdad",
+    "results_json_sha256": "1c474120f000253948334a2f9043e1fbfd457248c1ff0102bda62c7d1f8cf708",
+    "source_tree_sha256": "3b75333361c2826498520ef2a18dd76845cc1bfa3039df050f2c4a949ace259e",
+    "uart_jsonl_sha256": "74eb1974373bc1ec4c5461853f74c0ef7243b22ba9a535ec961245359ada5a1b"
+  },
+  "limits": [
+    "wander_perf completion cadence is firmware software timing, not LCD scanout, optical output, or physical FPS.",
+    "Each rate is count divided by firmware interval_sum_us in a status-bracketed aggregate; the saved quiet host window is a separate duration.",
+    "No whole-application native endpoint hash was generated for this dirty WANDERER build.",
+    "Steering is serial-injected App input. Physical touch and contact latency were not tested.",
+    "wander_pose has no request_id; it is associated only by ordered sequential status bursts.",
+    "Physical external input cannot be excluded from host records; operator panel untouched is an operator attestation.",
+    "No comparison or performance-gain claim against another board, source build, or capture context is made."
+  ],
+  "replay": {
+    "all_15_prelaunch_inputs_match_hash_size_mtime": true,
+    "asynchronous_transfers": 0,
+    "no_tx_replay_limit": "The run record reports all 11 intervals clear. Exact bounds are persisted for only 7; the 2 release-boundary and 2 reverse no-TX intervals cannot be independently timestamp-replayed from these immutable artifacts.",
+    "persisted_no_tx_intervals_independently_checked": 7,
+    "persisted_no_tx_intervals_with_tx": 0,
+    "postrun_host_freeze": "PASS_UNCHANGED",
+    "raw_uart_rows": 208,
+    "recorded_in_run_audit": {
+      "host_tx_count": 38,
+      "quiet_windows": 11,
+      "tx_commands": [
+        {
+          "command": "status",
+          "request_id": 94000,
+          "t_ns": 24614100
+        },
+        {
+          "command": "hud 0",
+          "request_id": 94001,
+          "t_ns": 493080900
+        },
+        {
+          "command": "cap 0",
+          "request_id": 94002,
+          "t_ns": 935780200
+        },
+        {
+          "command": "pause 0",
+          "request_id": 94003,
+          "t_ns": 1393476300
+        },
+        {
+          "command": "status",
+          "request_id": 94004,
+          "t_ns": 1840533700
+        },
+        {
+          "command": "fx 55",
+          "request_id": null,
+          "t_ns": 2296049200
+        },
+        {
+          "command": "status",
+          "request_id": 94005,
+          "t_ns": 2914618100
+        },
+        {
+          "command": "status",
+          "request_id": 94006,
+          "t_ns": 3403896700
+        },
+        {
+          "command": "status",
+          "request_id": 94007,
+          "t_ns": 7957608500
+        },
+        {
+          "command": "fx 64",
+          "request_id": null,
+          "t_ns": 8430252900
+        },
+        {
+          "command": "status",
+          "request_id": 94008,
+          "t_ns": 8881161000
+        },
+        {
+          "command": "status",
+          "request_id": 94009,
+          "t_ns": 9338186900
+        },
+        {
+          "command": "status",
+          "request_id": 94010,
+          "t_ns": 13873132900
+        },
+        {
+          "command": "fx 89",
+          "request_id": null,
+          "t_ns": 14340278100
+        },
+        {
+          "command": "status",
+          "request_id": 94011,
+          "t_ns": 14860277500
+        },
+        {
+          "command": "status",
+          "request_id": 94012,
+          "t_ns": 15332513400
+        },
+        {
+          "command": "status",
+          "request_id": 94013,
+          "t_ns": 19911435800
+        },
+        {
+          "command": "fx 55",
+          "request_id": null,
+          "t_ns": 20378738800
+        },
+        {
+          "command": "status",
+          "request_id": 94014,
+          "t_ns": 20974527900
+        },
+        {
+          "command": "status",
+          "request_id": 94015,
+          "t_ns": 21464044800
+        },
+        {
+          "command": "steer left",
+          "request_id": null,
+          "t_ns": 21923376600
+        },
+        {
+          "command": "status",
+          "request_id": 94016,
+          "t_ns": 22343815900
+        },
+        {
+          "command": "status",
+          "request_id": 94017,
+          "t_ns": 23227102700
+        },
+        {
+          "command": "status",
+          "request_id": 94018,
+          "t_ns": 24100195400
+        },
+        {
+          "command": "fx 55",
+          "request_id": null,
+          "t_ns": 24558024500
+        },
+        {
+          "command": "status",
+          "request_id": 94019,
+          "t_ns": 25152643900
+        },
+        {
+          "command": "status",
+          "request_id": 94020,
+          "t_ns": 25637716000
+        },
+        {
+          "command": "steer right",
+          "request_id": null,
+          "t_ns": 26104167400
+        },
+        {
+          "command": "status",
+          "request_id": 94021,
+          "t_ns": 26517987300
+        },
+        {
+          "command": "status",
+          "request_id": 94022,
+          "t_ns": 27400416600
+        },
+        {
+          "command": "status",
+          "request_id": 94023,
+          "t_ns": 28290253400
+        },
+        {
+          "command": "fx 55",
+          "request_id": null,
+          "t_ns": 28751161500
+        },
+        {
+          "command": "status",
+          "request_id": 94024,
+          "t_ns": 29334342900
+        },
+        {
+          "command": "steer reverse",
+          "request_id": null,
+          "t_ns": 29829079700
+        },
+        {
+          "command": "status",
+          "request_id": 94025,
+          "t_ns": 30044317200
+        },
+        {
+          "command": "steer reverse",
+          "request_id": null,
+          "t_ns": 30551993800
+        },
+        {
+          "command": "status",
+          "request_id": 94026,
+          "t_ns": 30769023200
+        },
+        {
+          "command": "status",
+          "request_id": 94027,
+          "t_ns": 31277265400
+        }
+      ],
+      "tx_during_quiet_windows": 0
+    },
+    "run_audit_windows_not_serialized_as_exact_bounds": 4,
+    "rx_json_events": 204,
+    "status_bundle_payloads_match_raw_uart": true,
+    "tx_count": 38,
+    "tx_plan_exact_match": true
+  },
+  "reverse": [
+    {
+      "heading": 0,
+      "index": 1,
+      "observed": true,
+      "result": "PASS",
+      "wanted": true
+    },
+    {
+      "heading": 0,
+      "index": 2,
+      "observed": false,
+      "result": "PASS",
+      "wanted": false
+    }
+  ],
+  "run_directory": "experiments\\voxel-worlds-003\\research\\cyd-wanderer-intake-20261208-001\\smoke-capture-001\\physical-run-002",
+  "run_finished_utc": "2026-12-08T20:00:24.598077+00:00",
+  "run_outcome": "CAPTURED_AND_AUDITED",
+  "run_started_utc": "2026-12-08T19:59:52.433831+00:00",
+  "runtime_profile": {
+    "cap_fps": 0,
+    "compute": true,
+    "damage": false,
+    "hud": false,
+    "model": "default",
+    "parallel": true,
+    "paused": false,
+    "strip_rows": 16,
+    "transport": "stream"
+  },
+  "scenes": [
+    {
+      "fx": 55,
+      "interval_count": 92,
+      "interval_sum_us": 4508662,
+      "max_interval_ms": 49.849,
+      "max_interval_us": 49849,
+      "mean_completion_rate_hz": 20.4051667656613,
+      "mean_interval_ms": 49.00719565217391,
+      "mean_interval_us": 49007.19565217391,
+      "memory": {
+        "app_object_heap_bytes": 596,
+        "arena_heap_bytes": 101376,
+        "benchmark_static_bytes": 11264,
+        "heap_free_after": 128084,
+        "heap_free_before": 128084,
+        "heap_min": 119232,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4076,
+        "scene_object_heap_bytes": 84,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "uart_driver_tx_bytes": 0,
+        "worker_stack_hwm_bytes": 3436
+      },
+      "palette": 1,
+      "preset": 1,
+      "quiet_window_elapsed_ns": 4110304400,
+      "scene": "voxelworld",
+      "seed": 1464816204
+    },
+    {
+      "fx": 64,
+      "interval_count": 109,
+      "interval_sum_us": 4510779,
+      "max_interval_ms": 42.258,
+      "max_interval_us": 42258,
+      "mean_completion_rate_hz": 24.164340571772637,
+      "mean_interval_ms": 41.383293577981654,
+      "mean_interval_us": 41383.293577981654,
+      "memory": {
+        "app_object_heap_bytes": 596,
+        "arena_heap_bytes": 101376,
+        "benchmark_static_bytes": 11264,
+        "heap_free_after": 126096,
+        "heap_free_before": 126096,
+        "heap_min": 119232,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4076,
+        "scene_object_heap_bytes": 2072,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "uart_driver_tx_bytes": 0,
+        "worker_stack_hwm_bytes": 3436
+      },
+      "palette": 0,
+      "preset": 1,
+      "quiet_window_elapsed_ns": 4105218300,
+      "scene": "canopy",
+      "seed": 1369948382
+    },
+    {
+      "fx": 89,
+      "interval_count": 98,
+      "interval_sum_us": 4512105,
+      "max_interval_ms": 47.076,
+      "max_interval_us": 47076,
+      "mean_completion_rate_hz": 21.719352718963766,
+      "mean_interval_ms": 46.04188775510204,
+      "mean_interval_us": 46041.88775510204,
+      "memory": {
+        "app_object_heap_bytes": 596,
+        "arena_heap_bytes": 101376,
+        "benchmark_static_bytes": 11264,
+        "heap_free_after": 126900,
+        "heap_free_before": 126900,
+        "heap_min": 119232,
+        "largest_block": 86004,
+        "loop_stack_hwm_bytes": 4076,
+        "scene_object_heap_bytes": 1268,
+        "strip_heap_bytes": [
+          10240,
+          10240
+        ],
+        "uart_driver_tx_bytes": 0,
+        "worker_stack_hwm_bytes": 3436
+      },
+      "palette": 0,
+      "preset": 2,
+      "quiet_window_elapsed_ns": 4115121300,
+      "scene": "stormglass-v2b",
+      "seed": 1397839410
+    }
+  ],
+  "schema": 1,
+  "steering": [
+    {
+      "baseline_heading": 0,
+      "command": "steer left",
+      "held_heading": 61028,
+      "held_window_ms": 411.8854,
+      "hold_observation_elapsed_ms": 885.9143,
+      "post_release_window_ms": 409.2227,
+      "release_boundary_heading": 54756,
+      "released_heading": 54756,
+      "result": "PASS_SERIAL_INJECTED_APP_INPUT",
+      "signed_held_delta": -4508
+    },
+    {
+      "baseline_heading": 0,
+      "command": "steer right",
+      "held_heading": 4508,
+      "held_window_ms": 406.2662,
+      "hold_observation_elapsed_ms": 884.6962,
+      "post_release_window_ms": 421.4674,
+      "release_boundary_heading": 10780,
+      "released_heading": 10780,
+      "result": "PASS_SERIAL_INJECTED_APP_INPUT",
+      "signed_held_delta": 4508
+    }
+  ],
+  "target": {
+    "app_sha256": "b3d1c6150de5d8d716b009e31b24fcef4c80c5b12e6b45f55769395fc16fe4f2",
+    "app_slot": "App1",
+    "chip": "ESP32-D0WD-V3",
+    "flash_bytes": 4194304,
+    "image_state": "VALID",
+    "mac": "b4:a6:4a:7a:fd:a8",
+    "port": "COM28",
+    "psram_bytes": 0,
+    "running_offset": 1638400,
+    "source_commit": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+    "source_tree_sha256": "3b75333361c2826498520ef2a18dd76845cc1bfa3039df050f2c4a949ace259e"
+  }
+}

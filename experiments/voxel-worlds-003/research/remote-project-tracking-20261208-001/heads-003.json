@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-12-08 21:22:55 UTC",
+  "scope": "Read-only remote refs; no checkout changes, hardware actions, or remote writes",
+  "connector_branch_inventory": "GitHub connector branch-name inventory succeeded; Git ls-remote supplies exact commit IDs absent from that inventory",
+  "repositories": [
+    {
+      "repository": "techrote/CYD-WANDER",
+      "command": "git ls-remote https://github.com/techrote/CYD-WANDER.git 'refs/heads/*'",
+      "raw_stdout": "e376edd06ef5416a61dbdeb195a496d0c8812784\trefs/heads/main\n3254d833604b06a920aeffe15b0194da48108d91\trefs/heads/renaissance/lantern-atlas-001\nae92a9cbac5c372e06bb2a6c30a7c6c05a165120\trefs/heads/specialist/lantern-embedded-online\n82d477de4f5e736f3e6e322ab894e3c5d12f268b\trefs/heads/specialist/lantern-mechanics-online\n26572dacec832312c2790266c272ce0ca29c1cdf\trefs/heads/specialist/lantern-worlds-online\n",
+      "refs": {
+        "refs/heads/main": "e376edd06ef5416a61dbdeb195a496d0c8812784",
+        "refs/heads/renaissance/lantern-atlas-001": "3254d833604b06a920aeffe15b0194da48108d91",
+        "refs/heads/specialist/lantern-embedded-online": "ae92a9cbac5c372e06bb2a6c30a7c6c05a165120",
+        "refs/heads/specialist/lantern-mechanics-online": "82d477de4f5e736f3e6e322ab894e3c5d12f268b",
+        "refs/heads/specialist/lantern-worlds-online": "26572dacec832312c2790266c272ce0ca29c1cdf"
+      }
+    },
+    {
+      "repository": "techrote/CYD-WANDERER",
+      "command": "git ls-remote https://github.com/techrote/CYD-WANDERER.git 'refs/heads/*'",
+      "raw_stdout": "69d3be9dae2cb960f6c99d2cdbf5acb4e69e5f3e\trefs/heads/experiment/amber-rift-side-chasms\n32f692c7a0603531149393045bf985794d2f3ec7\trefs/heads/feature/course-steering-005\nc6e517f8e944f3591f6745862ce76149a28e50f5\trefs/heads/main\nbbc8293f35d3035cc28ba1631884af53911c07aa\trefs/heads/research/voxel-game-tangents-001\n6147023543cf85abecc6f1bccd9b265797e2133e\trefs/heads/research/voxel-tangents-001-aviator\ne879deb4e4e6ee88d1cefa0ec6ad9d8909a8f106\trefs/heads/research/voxel-tangents-001-isometric\nc6e517f8e944f3591f6745862ce76149a28e50f5\trefs/heads/research/voxel-tangents-001-sideworld\n",
+      "refs": {
+        "refs/heads/experiment/amber-rift-side-chasms": "69d3be9dae2cb960f6c99d2cdbf5acb4e69e5f3e",
+        "refs/heads/feature/course-steering-005": "32f692c7a0603531149393045bf985794d2f3ec7",
+        "refs/heads/main": "c6e517f8e944f3591f6745862ce76149a28e50f5",
+        "refs/heads/research/voxel-game-tangents-001": "bbc8293f35d3035cc28ba1631884af53911c07aa",
+        "refs/heads/research/voxel-tangents-001-aviator": "6147023543cf85abecc6f1bccd9b265797e2133e",
+        "refs/heads/research/voxel-tangents-001-isometric": "e879deb4e4e6ee88d1cefa0ec6ad9d8909a8f106",
+        "refs/heads/research/voxel-tangents-001-sideworld": "c6e517f8e944f3591f6745862ce76149a28e50f5"
+      }
+    }
+  ],
+  "limitations": "Independent remote reads are not an atomic cross-repository snapshot. Branches may advance after this observation."
+}

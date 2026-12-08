@@ -1,0 +1,68 @@
+{
+  "admission_modules_sha256": {
+    "radiance": {
+      "protocol.py": "8c7afc572b6cd849f3df3a4de7b3d8d0c738a9a580c0c679500ed912358842fc",
+      "qualify.py": "d6da179a62f53993001417cfb443ed29fc747862754ac35df5b03ab8a03fe23d",
+      "uploader.py": "8f04ff792e43c4a46b7c1ca305911ddf44e1fd964c56e2e7985df38ed168fd4b"
+    },
+    "source244-return": {
+      "protocol.py": "8c7afc572b6cd849f3df3a4de7b3d8d0c738a9a580c0c679500ed912358842fc",
+      "qualify.py": "d6da179a62f53993001417cfb443ed29fc747862754ac35df5b03ab8a03fe23d",
+      "uploader.py": "8f04ff792e43c4a46b7c1ca305911ddf44e1fd964c56e2e7985df38ed168fd4b"
+    }
+  },
+  "artifacts": {
+    "README.md": "1b01f13b875dad5b898bea3b53004aa4903ce6befad726b686966892ddd6f308",
+    "logs/offline-plan.log": "25f7d5efdfb00722bf91a63d7f0c8c8bce08d831ed785943d4f4757b02d5cd5e",
+    "logs/offline-tests.log": "0f76dd7ddc4897f69bd33c12e9d873ea47f7d47f8fe473f319408cca90638398",
+    "offline-plan.json": "2a5deb8182979a3a6be305191d5bff18dc9b703d25b9d828c5d9be4656bcccf7",
+    "radiance_pair.py": "1e937cbb7a94d7d1b56aaa9ab21e7b7298e18b1e5a782fe557f9c27c0e7f456b",
+    "tests/test_radiance_pair.py": "d11deacb4d11229725e8eb0756dce44d84a233cda8b8a50d6b8fe873777f7754"
+  },
+  "offline_tests": "12 passed; see logs/offline-tests.log",
+  "pinned_external_inputs": {
+    "baseline_bin": {
+      "bytes": 986112,
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\radiance-exact-physical-20261208-001\\packages\\baseline\\firmware\\firmware.bin",
+      "sha256": "0a872f7e9834570918f663c272db0e4345fa6d390e96758b81a15217faea6f06"
+    },
+    "baseline_manifest": {
+      "bytes": 1688,
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\radiance-exact-physical-20261208-001\\packages\\baseline\\manifest.json",
+      "sha256": "8c6c553e6fe4eab8e5aba0bcc158fd02af6e05bb32b3a3463bc57e3b3cfdb407"
+    },
+    "combined_bin": {
+      "bytes": 986816,
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\radiance-exact-physical-20261208-001\\packages\\combined\\firmware\\firmware.bin",
+      "sha256": "2203c13334caeb5328282ed577c32ba798d5d1550c914b6d849f0e00f121e27d"
+    },
+    "combined_manifest": {
+      "bytes": 1796,
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\radiance-exact-physical-20261208-001\\packages\\combined\\manifest.json",
+      "sha256": "2ddf033885dd7ae30d11720fd602c0525ad50919a234331d0a26c02e333ec93b"
+    },
+    "source244_bin": {
+      "bytes": 986112,
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\fresh-cyd-intake-2026-12-08-001\\bootstrap-source244-001\\ota-app-only\\firmware\\firmware.bin",
+      "sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da"
+    },
+    "source244_manifest": {
+      "bytes": 2258,
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\fresh-cyd-intake-2026-12-08-001\\bootstrap-source244-001\\ota-app-only\\manifest.json",
+      "sha256": "322e5e2199ae74f768356f1f4cce8dc2d98fc843ea2ad6b8b5fe039ab8d1927a"
+    },
+    "source244_return_receipt": {
+      "bytes": 12360,
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wanderer-intake-20261208-001\\return-source244-001\\receipt.json",
+      "sha256": "107ccb1fa8692651605c01f70bf1638ea6db0c8c77957c88a87964d6a7bd658b"
+    }
+  },
+  "radiance_checkout": {
+    "firmware_tree_sha256": "9b46c1921c5095f39b24d4eac64d9616be8eb378627faf84434e07327aafc185",
+    "head": "0b630a1f5b3614f489b61b36ed2f841cf809f811",
+    "path": "C:\\cyd-diviner\\_radiance-exact-hotpath-20261208-001",
+    "status_porcelain": ""
+  },
+  "schema": 1,
+  "scope": "Offline installer/return packet; no serial access, upload, or flash occurred."
+}

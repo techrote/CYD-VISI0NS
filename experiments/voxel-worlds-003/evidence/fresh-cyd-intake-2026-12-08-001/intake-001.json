@@ -1,0 +1,68 @@
+{
+  "outcome": "READ_ONLY_INTAKE_COMPLETE_NOT_FLASHED",
+  "checked_utc": "2026-12-08T17:57:50.443277+00:00",
+  "port": "COM28",
+  "mac": "b4:a6:4a:7a:fd:a8",
+  "old_mission_mac": "b8:bb:11:82:b2:24",
+  "chip": "ESP32-D0WD-V3",
+  "revision": "v3.1",
+  "reported_max_cpu_mhz": 240,
+  "crystal_mhz": 40,
+  "flash_bytes": 4194304,
+  "flash_manufacturer_hex": "c4",
+  "flash_device_hex": "6016",
+  "backup": {
+    "path": "C:\\Users\\_\\AppData\\Local\\CYD-private\\fresh-cyd-b4a64a7afda8-20261208-001\\full-flash-private.bin",
+    "bytes": 4194304,
+    "sha256": "28cc552e78e33db41fa58816cc28e2d04b01cb1458366f021a2e6750809acb5f",
+    "read_log_sha256": "437962413b9d15d24c38b6756f2073d6f0e6188a8632090b897f70dc6ecdb062"
+  },
+  "partition_layout": "PARSED_MD5_VALID",
+  "partition_entries": [
+    [
+      "nvs",
+      1,
+      2,
+      36864,
+      20480,
+      0
+    ],
+    [
+      "otadata",
+      1,
+      0,
+      57344,
+      8192,
+      0
+    ],
+    [
+      "app0",
+      0,
+      16,
+      65536,
+      1310720,
+      0
+    ],
+    [
+      "app1",
+      0,
+      17,
+      1376256,
+      1310720,
+      0
+    ],
+    [
+      "spiffs",
+      1,
+      130,
+      2686976,
+      1507328,
+      0
+    ]
+  ],
+  "partition_table_sha256": "8edc409c4d09a6ac4cb2b3029ad9aaf2edcd2c5e0e89137861b1018a7d21ee15",
+  "existing_migration_layout_guard": "BLOCKED_CURRENT_LAYOUT",
+  "flashing": "NOT_AUTHORIZED_FOR_NEW_MAC",
+  "new_board_lcd_profile": "OWNER_REPORTED_CYD_NOT_YET_PHYSICALLY_VERIFIED",
+  "migration_guard_error": "Current partition table is not the known original single-slot or dual-slot CYD layout"
+}

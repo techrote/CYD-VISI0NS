@@ -1,0 +1,204 @@
+{
+  "outcome": "FLASH_VERIFIED_NOT_YET_APP_QUALIFIED",
+  "port": "COM28",
+  "expected_mac": "b4:a6:4a:7a:fd:a8",
+  "original_factory_table_sha256": "8edc409c4d09a6ac4cb2b3029ad9aaf2edcd2c5e0e89137861b1018a7d21ee15",
+  "backup_sha256": "28cc552e78e33db41fa58816cc28e2d04b01cb1458366f021a2e6750809acb5f",
+  "app_sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da",
+  "source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+  "writes": [
+    {
+      "offset": "0x1000",
+      "file": "bootstrap-source244-001/firmware/bootloader.bin",
+      "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8"
+    },
+    {
+      "offset": "0x8000",
+      "file": "bootstrap-source244-001/firmware/partitions.bin",
+      "sha256": "ab7a19ebb0ea19e684687802f2d8f199225a270c6b7dd72d73e8a8876f382e73"
+    },
+    {
+      "offset": "0xe000",
+      "file": "bootstrap-source244-001/firmware/boot_app0.bin",
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+      "offset": "0x10000",
+      "file": "bootstrap-source244-001/firmware/firmware.bin",
+      "sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da"
+    }
+  ],
+  "scope": "One-time replace factory bootloader/table/OTA seed/app; no eFuse or full-chip erase; old guard unchanged",
+  "pinned_esptool_path": "C:\\Users\\_\\.platformio\\packages\\tool-esptoolpy\\esptool.py",
+  "pinned_esptool_entry_sha256": "7e6833367b891629474c7717eb1689178377c1b13be286016ef72ee2c4e269a9",
+  "pinned_esptool_version": "4.11.0",
+  "package_manifest_sha256": "be3a1a2e7b11b23f0a3e027cae9205cbefd0184b6acf83b871ab62d42215c6b5",
+  "started_utc": "2026-12-08T18:05:53.567306+00:00",
+  "owner_authorized": true,
+  "commands": [
+    {
+      "argv": [
+        "C:\\Users\\_\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\_\\.platformio\\packages\\tool-esptoolpy\\esptool.py",
+        "--chip",
+        "esp32",
+        "--port",
+        "COM28",
+        "--baud",
+        "460800",
+        "--before",
+        "no_reset",
+        "--after",
+        "no_reset",
+        "read_mac"
+      ],
+      "exit_code": 0,
+      "log": "00-read_mac.log",
+      "sha256": "7c56d796f0420be7b4bfb2df944827bfa728127c1c5acdf75c6db63c900b69ba"
+    },
+    {
+      "argv": [
+        "C:\\Users\\_\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\_\\.platformio\\packages\\tool-esptoolpy\\esptool.py",
+        "--chip",
+        "esp32",
+        "--port",
+        "COM28",
+        "--baud",
+        "460800",
+        "--before",
+        "no_reset",
+        "--after",
+        "no_reset",
+        "flash_id"
+      ],
+      "exit_code": 0,
+      "log": "01-flash_id.log",
+      "sha256": "53ffa8c3f1d66984f6223a38b9273ae92db4cdc036ba9cb6bed77159ec5852c1"
+    },
+    {
+      "argv": [
+        "C:\\Users\\_\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\_\\.platformio\\packages\\tool-esptoolpy\\esptool.py",
+        "--chip",
+        "esp32",
+        "--port",
+        "COM28",
+        "--baud",
+        "460800",
+        "--before",
+        "no_reset",
+        "--after",
+        "no_reset",
+        "read_flash",
+        "0x8000",
+        "0x1000",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\fresh-cyd-intake-2026-12-08-001\\install-002\\factory-table-before-write.bin"
+      ],
+      "exit_code": 0,
+      "log": "02-read_flash.log",
+      "sha256": "7e068e1ad7f88010a08874c2b1e5ca615c5f996fcce9803ea41fd535b46a5946"
+    },
+    {
+      "argv": [
+        "C:\\Users\\_\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\_\\.platformio\\packages\\tool-esptoolpy\\esptool.py",
+        "--chip",
+        "esp32",
+        "--port",
+        "COM28",
+        "--baud",
+        "460800",
+        "--before",
+        "no_reset",
+        "--after",
+        "no_reset",
+        "read_flash",
+        "0x8000",
+        "0x1000",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\fresh-cyd-intake-2026-12-08-001\\install-002\\factory-table-after-confirmation.bin"
+      ],
+      "exit_code": 0,
+      "log": "03-read_flash.log",
+      "sha256": "d342f01579ee4ca4c65d773a8725a9c934b3cc54467844a902cf09eaa0485bff"
+    },
+    {
+      "argv": [
+        "C:\\Users\\_\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\_\\.platformio\\packages\\tool-esptoolpy\\esptool.py",
+        "--chip",
+        "esp32",
+        "--port",
+        "COM28",
+        "--baud",
+        "460800",
+        "--before",
+        "no_reset",
+        "--after",
+        "no_reset",
+        "read_mac"
+      ],
+      "exit_code": 0,
+      "log": "04-read_mac.log",
+      "sha256": "25a400946b1d81a5a8817cce80050b80febee58ab4b6241b108f35da1d572521"
+    },
+    {
+      "argv": [
+        "C:\\Users\\_\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\_\\.platformio\\packages\\tool-esptoolpy\\esptool.py",
+        "--chip",
+        "esp32",
+        "--port",
+        "COM28",
+        "--baud",
+        "460800",
+        "--before",
+        "no_reset",
+        "--after",
+        "no_reset",
+        "write_flash",
+        "0x1000",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\fresh-cyd-intake-2026-12-08-001\\install-002\\staged\\bootloader.bin",
+        "0x8000",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\fresh-cyd-intake-2026-12-08-001\\install-002\\staged\\partitions.bin",
+        "0xe000",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\fresh-cyd-intake-2026-12-08-001\\install-002\\staged\\boot_app0.bin",
+        "0x10000",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\fresh-cyd-intake-2026-12-08-001\\install-002\\staged\\firmware.bin"
+      ],
+      "exit_code": 0,
+      "log": "05-write_flash.log",
+      "sha256": "41457bb48b5cf7429100d000aeb785f17b96da566140470a1c1bd53f012caa8c"
+    },
+    {
+      "argv": [
+        "C:\\Users\\_\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\_\\.platformio\\packages\\tool-esptoolpy\\esptool.py",
+        "--chip",
+        "esp32",
+        "--port",
+        "COM28",
+        "--baud",
+        "460800",
+        "--before",
+        "no_reset",
+        "--after",
+        "no_reset",
+        "verify_flash",
+        "0x1000",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\fresh-cyd-intake-2026-12-08-001\\install-002\\staged\\bootloader.bin",
+        "0x8000",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\fresh-cyd-intake-2026-12-08-001\\install-002\\staged\\partitions.bin",
+        "0xe000",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\fresh-cyd-intake-2026-12-08-001\\install-002\\staged\\boot_app0.bin",
+        "0x10000",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\fresh-cyd-intake-2026-12-08-001\\install-002\\staged\\firmware.bin"
+      ],
+      "exit_code": 0,
+      "log": "06-verify_flash.log",
+      "sha256": "7e1bb3a1dfd286adb09ca987adeaeaccb30ae920cca3c525ab2de0a42f1ddf2b"
+    }
+  ],
+  "required_confirmation": "INSTALL b4:a6:4a:7a:fd:a8 a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da 28cc552e78e33db41fa58816cc28e2d04b01cb1458366f021a2e6750809acb5f 8edc409c4d09a6ac4cb2b3029ad9aaf2edcd2c5e0e89137861b1018a7d21ee15 be3a1a2e7b11b23f0a3e027cae9205cbefd0184b6acf83b871ab62d42215c6b5 \"C:\\\\Users\\\\_\\\\AppData\\\\Local\\\\CYD-private\\\\fresh-cyd-b4a64a7afda8-20261208-001\\\\full-flash-private.bin\"",
+  "finished_utc": "2026-12-08T18:06:41.799147+00:00"
+}

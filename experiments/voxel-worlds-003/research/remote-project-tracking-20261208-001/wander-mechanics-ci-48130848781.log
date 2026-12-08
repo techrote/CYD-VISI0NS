@@ -1,0 +1,346 @@
+browser	Build the shared C++ game for browsers	﻿2026-12-08T18:30:17.8152087Z ##[group]Run python3 tools/build.py web
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:17.8152356Z ^[[36;1mpython3 tools/build.py web^[[0m
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:17.8186101Z shell: /usr/bin/bash -e {0}
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:17.8186268Z env:
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:17.8187105Z   PATH: /home/runner/work/_temp/058442a6-0fec-46c5-bb2d-eb0675cd4a04/emsdk-main:/home/runner/work/_temp/058442a6-0fec-46c5-bb2d-eb0675cd4a04/emsdk-main/upstream/emscripten:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:17.8188206Z   EMSDK: /home/runner/work/_temp/058442a6-0fec-46c5-bb2d-eb0675cd4a04/emsdk-main
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:17.8188576Z   EMSDK_NODE: /home/runner/work/_temp/058442a6-0fec-46c5-bb2d-eb0675cd4a04/emsdk-main/node/24.19.0_64bit/bin/node
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:17.8188865Z ##[endgroup]
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:17.8603998Z + em++ -std=c++17 -O3 -DNDEBUG -I/home/runner/work/CYD-WANDER/CYD-WANDER/include /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/campaign.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/content.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/storage.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/render/palette.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/render/sine.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/render/world.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/display/byte_order.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/display/esp32.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/display/pipeline.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/ui/ui.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp --no-entry -sMODULARIZE=1 -sEXPORT_NAME=createWander -sENVIRONMENT=web -sFILESYSTEM=0 -sSINGLE_FILE=1 -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=16777216 '-sEXPORTED_RUNTIME_METHODS=['"'"'ccall'"'"','"'"'cwrap'"'"']' -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/web/wander.js
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:17.9852458Z shared:INFO: (Emscripten: Running sanity checks)
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.4953371Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:55:121: error: no member named 'Mechanism' in 'wander::Screen'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.4954705Z    55 |   if(campaign_.nearby().kind==InteractionKind::Instrument){selectedChoice_=0;mechanismFeedback_="";changeScreen(Screen::Mechanism);return;}
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.4955415Z       |                                                                                                                 ~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.4973727Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:92:57: error: no member named 'Mechanism' in 'wander::Screen'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.4974592Z    92 |       else if(screen_==Screen::Ending||screen_==Screen::Mechanism)changeScreen(Screen::Explore);
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.4975060Z       |                                                 ~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.4995962Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:105:20: error: no member named 'AtlasOriginal' in 'wander::UiAction'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.4996937Z   105 |     case UiAction::AtlasOriginal: if(screen_==Screen::Atlas){atlasPage_=0;selectedRegion_=uint8_t(campaign_.currentRegion()<6?campaign_.currentRegion():0);}break;
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.4997626Z       |          ~~~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5009768Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:106:20: error: no member named 'AtlasContinuation' in 'wander::UiAction'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5010874Z   106 |     case UiAction::AtlasContinuation: if(screen_==Screen::Atlas&&campaign_.state().completed){atlasPage_=1;selectedRegion_=uint8_t(campaign_.currentRegion()>=6?campaign_.currentRegion():6);}break;
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5011676Z       |          ~~~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5022542Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:107:20: error: no member named 'BeginContinuation' in 'wander::UiAction'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5023111Z   107 |     case UiAction::BeginContinuation:
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5023982Z       |          ~~~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5029958Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:110:20: error: no member named 'Choice0' in 'wander::UiAction'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5030632Z   110 |     case UiAction::Choice0: case UiAction::Choice1: case UiAction::Choice2:
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5031010Z       |          ~~~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5036162Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:110:44: error: no member named 'Choice1' in 'wander::UiAction'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5036804Z   110 |     case UiAction::Choice0: case UiAction::Choice1: case UiAction::Choice2:
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5037196Z       |                                  ~~~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5041956Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:110:68: error: no member named 'Choice2' in 'wander::UiAction'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5042596Z   110 |     case UiAction::Choice0: case UiAction::Choice1: case UiAction::Choice2:
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5043016Z       |                                                          ~~~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5048691Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:111:27: error: no member named 'Mechanism' in 'wander::Screen'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5049247Z   111 |       if(screen_==Screen::Mechanism){
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5049520Z       |                   ~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5054426Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:112:59: error: no member named 'Choice0' in 'wander::UiAction'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5055055Z   112 |         selectedChoice_=uint8_t(int(action)-int(UiAction::Choice0));
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5055449Z       |                                                 ~~~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5074690Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:164:23: error: no member named 'Mechanism' in 'wander::Screen'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5075283Z   164 |   if(screen_==Screen::Mechanism){
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5075574Z       |               ~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5082356Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:166:76: error: no member named 'Choice0' in 'wander::UiAction'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5083089Z   166 |     if(key==Key::Enter||key==Key::Interact)activate(UiAction(int(UiAction::Choice0)+selectedChoice_));
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5083600Z       |                                                                  ~~~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5096326Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:175:114: error: no member named 'BeginContinuation' in 'wander::UiAction'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5097260Z   175 |     if(key==Key::Enter||key==Key::Interact)activate(atlasPage_&&!campaign_.state().continuationStarted?UiAction::BeginContinuation:UiAction::Travel);
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5097985Z       |                                                                                                        ~~~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5115157Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:176:76: error: no member named 'AtlasOriginal' in 'wander::UiAction'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5115920Z   176 |     if(key==Key::Forward||key==Key::Backward)activate(atlasPage_?UiAction::AtlasOriginal:UiAction::AtlasContinuation);
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5116459Z       |                                                                  ~~~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5117076Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:176:100: error: no member named 'AtlasContinuation' in 'wander::UiAction'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5117895Z   176 |     if(key==Key::Forward||key==Key::Backward)activate(atlasPage_?UiAction::AtlasOriginal:UiAction::AtlasContinuation);
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5118493Z       |                                                                                          ~~~~~~~~~~^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5132257Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:242:81: error: no member named 'atlasPage' in 'wander::UiModel'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5132970Z   242 |   ui_.screen=screen_;ui_.region=p.region;ui_.selectedRegion=selectedRegion_;ui_.atlasPage=atlasPage_;
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5133711Z       |                                                                             ~~~ ^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5134426Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:243:7: error: no member named 'continuationAvailable' in 'wander::UiModel'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5135376Z   243 |   ui_.continuationAvailable=p.completed&&!p.continuationStarted;ui_.continuationStarted=p.continuationStarted;ui_.continuationCompleted=p.continuationCompleted;
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5136165Z       |   ~~~ ^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5136658Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:243:69: error: no member named 'continuationStarted' in 'wander::UiModel'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5137641Z   243 |   ui_.continuationAvailable=p.completed&&!p.continuationStarted;ui_.continuationStarted=p.continuationStarted;ui_.continuationCompleted=p.continuationCompleted;
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5138361Z       |                                                                 ~~~ ^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5138987Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:243:115: error: no member named 'continuationCompleted' in 'wander::UiModel'
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5139963Z   243 |   ui_.continuationAvailable=p.completed&&!p.continuationStarted;ui_.continuationStarted=p.continuationStarted;ui_.continuationCompleted=p.continuationCompleted;
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5140760Z       |                                                                                                               ~~~ ^
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5150519Z fatal error: too many errors emitted, stopping now [-ferror-limit=]
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5165621Z 20 errors generated.
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5210623Z em++: error: '/home/runner/work/_temp/058442a6-0fec-46c5-bb2d-eb0675cd4a04/emsdk-main/upstream/bin/clang++ -target wasm32-unknown-emscripten -fignore-exceptions -mno-bulk-memory -mno-bulk-memory-opt -mno-nontrapping-fptoint -mllvm -combiner-global-alias-analysis=false -mllvm -enable-emscripten-sjlj -mllvm -disable-lsr --sysroot=/home/runner/work/_temp/058442a6-0fec-46c5-bb2d-eb0675cd4a04/emsdk-main/upstream/emscripten/cache/sysroot -DEMSCRIPTEN -Xclang -iwithsysroot/include/fakesdl -Xclang -iwithsysroot/include/compat -std=c++17 -O3 -DNDEBUG -I/home/runner/work/CYD-WANDER/CYD-WANDER/include /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp -c -o /tmp/emscripten_temp_7c6kw50l/game_2.o' failed (returned 1)
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5342400Z Build failed: Command '['em++', '-std=c++17', '-O3', '-DNDEBUG', '-I/home/runner/work/CYD-WANDER/CYD-WANDER/include', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/game/campaign.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/game/content.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/game/storage.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/render/palette.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/render/sine.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/render/world.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/display/byte_order.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/display/esp32.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/display/pipeline.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/ui/ui.cpp', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp', '--no-entry', '-sMODULARIZE=1', '-sEXPORT_NAME=createWander', '-sENVIRONMENT=web', '-sFILESYSTEM=0', '-sSINGLE_FILE=1', '-sALLOW_MEMORY_GROWTH=1', '-sINITIAL_MEMORY=16777216', "-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap']", '-o', '/home/runner/work/CYD-WANDER/CYD-WANDER/build/web/wander.js']' returned non-zero exit status 1.
+browser	Build the shared C++ game for browsers	2026-12-08T18:30:18.5419740Z ##[error]Process completed with exit code 1.
+firmware	Compile classic ESP32 firmware	﻿2026-12-08T18:29:57.5604454Z ##[group]Run python -m platformio settings set enable_telemetry No
+firmware	Compile classic ESP32 firmware	2026-12-08T18:29:57.5604829Z ^[[36;1mpython -m platformio settings set enable_telemetry No^[[0m
+firmware	Compile classic ESP32 firmware	2026-12-08T18:29:57.5605054Z ^[[36;1mpython -m platformio run -e cyd^[[0m
+firmware	Compile classic ESP32 firmware	2026-12-08T18:29:57.5634509Z shell: /usr/bin/bash -e {0}
+firmware	Compile classic ESP32 firmware	2026-12-08T18:29:57.5634934Z env:
+firmware	Compile classic ESP32 firmware	2026-12-08T18:29:57.5635099Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+firmware	Compile classic ESP32 firmware	2026-12-08T18:29:57.5635356Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+firmware	Compile classic ESP32 firmware	2026-12-08T18:29:57.5635599Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+firmware	Compile classic ESP32 firmware	2026-12-08T18:29:57.5635822Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+firmware	Compile classic ESP32 firmware	2026-12-08T18:29:57.5636042Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+firmware	Compile classic ESP32 firmware	2026-12-08T18:29:57.5636260Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+firmware	Compile classic ESP32 firmware	2026-12-08T18:29:57.5636452Z ##[endgroup]
+firmware	Compile classic ESP32 firmware	2026-12-08T18:29:58.1999079Z The new value for the setting has been set!
+firmware	Compile classic ESP32 firmware	2026-12-08T18:29:58.2002773Z Name              Current value [Default]    Description
+firmware	Compile classic ESP32 firmware	2026-12-08T18:29:58.2003141Z ----------------  -------------------------  ---------------------------------------------------------
+firmware	Compile classic ESP32 firmware	2026-12-08T18:29:58.2003525Z enable_telemetry  No [Yes]                   Telemetry service <https://bit.ly/pio-telemetry> (Yes/No)
+firmware	Compile classic ESP32 firmware	2026-12-08T18:29:58.3553280Z Processing cyd (platform: espressif32 @ 7.1.3; board: esp32dev; framework: arduino)
+firmware	Compile classic ESP32 firmware	2026-12-08T18:29:58.3553938Z --------------------------------------------------------------------------------
+firmware	Compile classic ESP32 firmware	2026-12-08T18:29:58.3617286Z Library Manager: Installing lovyan03/LovyanGFX @ 1.2.32
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:01.2999702Z Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:01.3869246Z Library Manager: LovyanGFX@1.2.32 has been installed!
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:01.3874186Z Library Manager: Installing git+https://github.com/PaulStoffregen/XPT2046_Touchscreen.git#d57f64c8b5f2bc5b8d10d121550806eeff7b06d9
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:01.3901347Z git version 2.56.1
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:01.3917521Z Cloning into '/home/runner/.platformio/.cache/tmp/pkg-installing-jf3aiob8'...
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:02.5057608Z HEAD is now at d57f64c Version 1.4
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:02.5455308Z Library Manager: XPT2046_Touchscreen@0.0.0+sha.d57f64c has been installed!
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.1175343Z Verbose mode can be enabled via `-v, --verbose` option
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.1266415Z CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.1266909Z PLATFORM: Espressif 32 (7.1.3) > Espressif ESP32 Dev Module
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.1267216Z HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.1267906Z DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.1268583Z PACKAGES: 
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.1268849Z  - framework-arduinoespressif32 @ 4.20017.260907+sha.dcc1105b 
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.1269193Z  - tool-esptoolpy @ 2.41100.260830 (4.11.0) 
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.1269479Z  - tool-scons @ 4.40801.0 (4.8.1) 
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.1269747Z  - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.1444197Z LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.1444771Z LDF Modes: Finder ~ chain, Compatibility ~ soft
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.1860923Z Found 35 compatible libraries
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.1861294Z Scanning dependencies...
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.8159268Z Dependency Graph
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.8159688Z |-- LovyanGFX @ 1.2.32
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.8159951Z |-- XPT2046_Touchscreen @ 0.0.0+sha.d57f64c
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.8160242Z |-- Preferences @ 2.0.0
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.8160557Z |-- SPI @ 2.0.0
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.8307752Z Building in release mode
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:03.9921453Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/Fonts/IPA/lgfx_font_japan.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:04.0275771Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_cn.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:04.0709032Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_ja.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:04.1095859Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_kr.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:04.6361704Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_tw.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:04.6679448Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/utility/lgfx_miniz.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:05.0384993Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/utility/lgfx_pngle.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:05.0715276Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/utility/lgfx_qoi.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:05.2288462Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/utility/lgfx_qrcode.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:05.2391065Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/utility/lgfx_tjpgd.c.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:05.5038900Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/v1/LGFXBase.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:05.5695371Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/v1/lgfx_fonts.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:05.5845221Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/v1/lgfx_v1.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:05.7594847Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/v1/lgfx_v1_panel.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:07.8056934Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/v1/lgfx_v1_platforms.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:07.8254932Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/v1/lgfx_v1_touch.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:09.0504898Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/v1/panel/Panel_M5HDMI.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:09.3135180Z Compiling .pio/build/cyd/lib8c1/LovyanGFX/lgfx/v1/touch/Touch_GSLx680.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:10.1096212Z Compiling .pio/build/cyd/src/display/byte_order.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:10.3814977Z Compiling .pio/build/cyd/src/display/esp32.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:10.5744894Z Compiling .pio/build/cyd/src/display/pipeline.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:10.6169749Z Compiling .pio/build/cyd/src/game/campaign.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:10.8977642Z Compiling .pio/build/cyd/src/game/content.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:10.9586301Z Compiling .pio/build/cyd/src/game/game.cpp.o
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1315047Z src/game/game.cpp: In member function 'void wander::Game::interact()':
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1345064Z src/game/game.cpp:55:121: error: 'Mechanism' is not a member of 'wander::Screen'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1374964Z    if(campaign_.nearby().kind==InteractionKind::Instrument){selectedChoice_=0;mechanismFeedback_="";changeScreen(Screen::Mechanism);return;}
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1404741Z                                                                                                                          ^~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1434820Z src/game/game.cpp: In member function 'void wander::Game::activate(wander::UiAction)':
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1464445Z src/game/game.cpp:92:57: error: 'Mechanism' is not a member of 'wander::Screen'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1494529Z        else if(screen_==Screen::Ending||screen_==Screen::Mechanism)changeScreen(Screen::Explore);
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1514629Z                                                          ^~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1534865Z src/game/game.cpp:105:20: error: 'AtlasOriginal' is not a member of 'wander::UiAction'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1544859Z      case UiAction::AtlasOriginal: if(screen_==Screen::Atlas){atlasPage_=0;selectedRegion_=uint8_t(campaign_.currentRegion()<6?campaign_.currentRegion():0);}break;
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1545653Z                     ^~~~~~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1546302Z src/game/game.cpp:106:20: error: 'AtlasContinuation' is not a member of 'wander::UiAction'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1547332Z      case UiAction::AtlasContinuation: if(screen_==Screen::Atlas&&campaign_.state().completed){atlasPage_=1;selectedRegion_=uint8_t(campaign_.currentRegion()>=6?campaign_.currentRegion():6);}break;
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1548166Z                     ^~~~~~~~~~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1548675Z src/game/game.cpp:107:20: error: 'BeginContinuation' is not a member of 'wander::UiAction'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1549182Z      case UiAction::BeginContinuation:
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1549554Z                     ^~~~~~~~~~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1550012Z src/game/game.cpp:110:20: error: 'Choice0' is not a member of 'wander::UiAction'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1572838Z      case UiAction::Choice0: case UiAction::Choice1: case UiAction::Choice2:
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1573333Z                     ^~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1573911Z src/game/game.cpp:110:44: error: 'Choice1' is not a member of 'wander::UiAction'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1574729Z      case UiAction::Choice0: case UiAction::Choice1: case UiAction::Choice2:
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1575236Z                                             ^~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1575789Z src/game/game.cpp:110:68: error: 'Choice2' is not a member of 'wander::UiAction'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1576356Z      case UiAction::Choice0: case UiAction::Choice1: case UiAction::Choice2:
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1576852Z                                                                     ^~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1577366Z src/game/game.cpp:111:27: error: 'Mechanism' is not a member of 'wander::Screen'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1577858Z        if(screen_==Screen::Mechanism){
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1578249Z                            ^~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1578708Z src/game/game.cpp:112:59: error: 'Choice0' is not a member of 'wander::UiAction'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1579271Z          selectedChoice_=uint8_t(int(action)-int(UiAction::Choice0));
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1579758Z                                                            ^~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1580281Z src/game/game.cpp: In member function 'void wander::Game::key(wander::Key, bool)':
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1580869Z src/game/game.cpp:164:23: error: 'Mechanism' is not a member of 'wander::Screen'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1581359Z    if(screen_==Screen::Mechanism){
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1581729Z                        ^~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1582181Z src/game/game.cpp:166:76: error: 'Choice0' is not a member of 'wander::UiAction'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1582819Z      if(key==Key::Enter||key==Key::Interact)activate(UiAction(int(UiAction::Choice0)+selectedChoice_));
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1583405Z                                                                             ^~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1584184Z src/game/game.cpp:175:114: error: 'BeginContinuation' is not a member of 'wander::UiAction'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1585017Z      if(key==Key::Enter||key==Key::Interact)activate(atlasPage_&&!campaign_.state().continuationStarted?UiAction::BeginContinuation:UiAction::Travel);
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1585796Z                                                                                                                   ^~~~~~~~~~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1586385Z src/game/game.cpp:176:76: error: 'AtlasOriginal' is not a member of 'wander::UiAction'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1587071Z      if(key==Key::Forward||key==Key::Backward)activate(atlasPage_?UiAction::AtlasOriginal:UiAction::AtlasContinuation);
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1587722Z                                                                             ^~~~~~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1588296Z src/game/game.cpp:176:100: error: 'AtlasContinuation' is not a member of 'wander::UiAction'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1589023Z      if(key==Key::Forward||key==Key::Backward)activate(atlasPage_?UiAction::AtlasOriginal:UiAction::AtlasContinuation);
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1589689Z                                                                                                     ^~~~~~~~~~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1590207Z src/game/game.cpp: In member function 'void wander::Game::syncUi()':
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1590777Z src/game/game.cpp:242:81: error: 'struct wander::UiModel' has no member named 'atlasPage'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1591274Z    ui_.screen=screen_;ui_.region=p.region;ui_.selectedRegion=selectedRegion_;ui_.atlasPage=atlasPage_;
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1591689Z                                                                                  ^~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1592218Z src/game/game.cpp:243:7: error: 'struct wander::UiModel' has no member named 'continuationAvailable'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1593137Z    ui_.continuationAvailable=p.completed&&!p.continuationStarted;ui_.continuationStarted=p.continuationStarted;ui_.continuationCompleted=p.continuationCompleted;
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1594327Z        ^~~~~~~~~~~~~~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1594815Z src/game/game.cpp:243:69: error: 'struct wander::UiModel' has no member named 'continuationStarted'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1595862Z    ui_.continuationAvailable=p.completed&&!p.continuationStarted;ui_.continuationStarted=p.continuationStarted;ui_.continuationCompleted=p.continuationCompleted;
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1596798Z                                                                      ^~~~~~~~~~~~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1597385Z src/game/game.cpp:243:115: error: 'struct wander::UiModel' has no member named 'continuationCompleted'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1598330Z    ui_.continuationAvailable=p.completed&&!p.continuationStarted;ui_.continuationStarted=p.continuationStarted;ui_.continuationCompleted=p.continuationCompleted;
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1599137Z                                                                                                                    ^~~~~~~~~~~~~~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1599690Z src/game/game.cpp:272:23: error: 'Mechanism' is not a member of 'wander::Screen'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1600182Z    if(screen_==Screen::Mechanism){
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1600554Z                        ^~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1601035Z src/game/game.cpp:273:47: error: 'struct wander::UiModel' has no member named 'mechanismTitle'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1601765Z      const auto view=campaign_.mechanism();ui_.mechanismTitle=view.title;ui_.mechanismBody=view.body;
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1602431Z                                                ^~~~~~~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1603006Z src/game/game.cpp:273:77: error: 'struct wander::UiModel' has no member named 'mechanismBody'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1603874Z      const auto view=campaign_.mechanism();ui_.mechanismTitle=view.title;ui_.mechanismBody=view.body;
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1604499Z                                                                              ^~~~~~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1605098Z src/game/game.cpp:274:9: error: 'struct wander::UiModel' has no member named 'mechanismStatus'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1605735Z      ui_.mechanismStatus=*mechanismFeedback_?mechanismFeedback_:view.status;
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1606199Z          ^~~~~~~~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1606658Z src/game/game.cpp:275:9: error: 'struct wander::UiModel' has no member named 'choice0'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1607271Z      ui_.choice0=view.choices[0];ui_.choice1=view.choices[1];ui_.choice2=view.choices[2];
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1607885Z          ^~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1608346Z src/game/game.cpp:275:37: error: 'struct wander::UiModel' has no member named 'choice1'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1608952Z      ui_.choice0=view.choices[0];ui_.choice1=view.choices[1];ui_.choice2=view.choices[2];
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1609473Z                                      ^~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1609991Z src/game/game.cpp:275:65: error: 'struct wander::UiModel' has no member named 'choice2'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1610670Z      ui_.choice0=view.choices[0];ui_.choice1=view.choices[1];ui_.choice2=view.choices[2];
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1611219Z                                                                  ^~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1611804Z src/game/game.cpp:276:9: error: 'struct wander::UiModel' has no member named 'choiceEnabledMask'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1612486Z      ui_.choiceEnabledMask=view.enabledMask;ui_.selectedChoice=selectedChoice_;
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1613021Z          ^~~~~~~~~~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1613619Z src/game/game.cpp:276:48: error: 'struct wander::UiModel' has no member named 'selectedChoice'; did you mean 'selectedRegion'?
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1614622Z      ui_.choiceEnabledMask=view.enabledMask;ui_.selectedChoice=selectedChoice_;
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1615171Z                                                 ^~~~~~~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1615624Z                                                 selectedRegion
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1616280Z src/game/game.cpp: In member function 'void wander::Game::prepareFrame(visions::ComputeExecutor*)':
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1617192Z src/game/game.cpp:282:10: error: 'class wander::World' has no member named 'setRestoration'
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1617921Z    world_.setRestoration(uint8_t(campaign_.mechanismKind(p.region)),campaign_.mechanismState(p.region));
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1618501Z           ^~~~~~~~~~~~~~
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.1619022Z *** [.pio/build/cyd/src/game/game.cpp.o] Error 1
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.5107966Z ========================= [FAILED] Took 13.16 seconds =========================
+firmware	Compile classic ESP32 firmware	2026-12-08T18:30:11.5404633Z ##[error]Process completed with exit code 1.
+native	Gameplay and renderer checks	﻿2026-12-08T18:29:47.4521917Z ##[group]Run python tools/build.py host
+native	Gameplay and renderer checks	2026-12-08T18:29:47.4522999Z ^[[36;1mpython tools/build.py host^[[0m
+native	Gameplay and renderer checks	2026-12-08T18:29:47.4579954Z shell: /usr/bin/bash -e {0}
+native	Gameplay and renderer checks	2026-12-08T18:29:47.4580528Z env:
+native	Gameplay and renderer checks	2026-12-08T18:29:47.4581097Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+native	Gameplay and renderer checks	2026-12-08T18:29:47.4581961Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+native	Gameplay and renderer checks	2026-12-08T18:29:47.4583134Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+native	Gameplay and renderer checks	2026-12-08T18:29:47.4583904Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+native	Gameplay and renderer checks	2026-12-08T18:29:47.4584669Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+native	Gameplay and renderer checks	2026-12-08T18:29:47.4585457Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+native	Gameplay and renderer checks	2026-12-08T18:29:47.4586110Z ##[endgroup]
+native	Gameplay and renderer checks	2026-12-08T18:29:47.5696616Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 -c /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/campaign.cpp -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_campaign.cpp.o
+native	Gameplay and renderer checks	2026-12-08T18:29:48.6611277Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 -c /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/content.cpp -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_content.cpp.o
+native	Gameplay and renderer checks	2026-12-08T18:29:48.6849719Z + c++ -std=c++17 -Wall -Wextra -Wpedantic -I/home/runner/work/CYD-WANDER/CYD-WANDER/include -O2 -c /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_game.cpp.o
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7765033Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp: In member function ‘void wander::Game::interact()’:
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7767524Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:55:121: error: ‘Mechanism’ is not a member of ‘wander::Screen’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7769326Z    55 |   if(campaign_.nearby().kind==InteractionKind::Instrument){selectedChoice_=0;mechanismFeedback_="";changeScreen(Screen::Mechanism);return;}
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7770341Z       |                                                                                                                         ^~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7771440Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp: In member function ‘void wander::Game::activate(wander::UiAction)’:
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7773389Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:92:57: error: ‘Mechanism’ is not a member of ‘wander::Screen’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7774718Z    92 |       else if(screen_==Screen::Ending||screen_==Screen::Mechanism)changeScreen(Screen::Explore);
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7775735Z       |                                                         ^~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7777253Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:105:20: error: ‘AtlasOriginal’ is not a member of ‘wander::UiAction’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7779271Z   105 |     case UiAction::AtlasOriginal: if(screen_==Screen::Atlas){atlasPage_=0;selectedRegion_=uint8_t(campaign_.currentRegion()<6?campaign_.currentRegion():0);}break;
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7780709Z       |                    ^~~~~~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7781582Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:106:20: error: ‘AtlasContinuation’ is not a member of ‘wander::UiAction’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7783518Z   106 |     case UiAction::AtlasContinuation: if(screen_==Screen::Atlas&&campaign_.state().completed){atlasPage_=1;selectedRegion_=uint8_t(campaign_.currentRegion()>=6?campaign_.currentRegion():6);}break;
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7784478Z       |                    ^~~~~~~~~~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7785364Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:107:20: error: ‘BeginContinuation’ is not a member of ‘wander::UiAction’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7786062Z   107 |     case UiAction::BeginContinuation:
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7786413Z       |                    ^~~~~~~~~~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7787169Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:110:20: error: ‘Choice0’ is not a member of ‘wander::UiAction’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7788210Z   110 |     case UiAction::Choice0: case UiAction::Choice1: case UiAction::Choice2:
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7788663Z       |                    ^~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7789439Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:110:44: error: ‘Choice1’ is not a member of ‘wander::UiAction’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7790189Z   110 |     case UiAction::Choice0: case UiAction::Choice1: case UiAction::Choice2:
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7790661Z       |                                            ^~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7791407Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:110:68: error: ‘Choice2’ is not a member of ‘wander::UiAction’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7792312Z   110 |     case UiAction::Choice0: case UiAction::Choice1: case UiAction::Choice2:
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7792839Z       |                                                                    ^~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7793647Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:111:27: error: ‘Mechanism’ is not a member of ‘wander::Screen’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7794380Z   111 |       if(screen_==Screen::Mechanism){
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7795067Z       |                           ^~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7796487Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:112:59: error: ‘Choice0’ is not a member of ‘wander::UiAction’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7797787Z   112 |         selectedChoice_=uint8_t(int(action)-int(UiAction::Choice0));
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7798589Z       |                                                           ^~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7800023Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp: In member function ‘void wander::Game::key(wander::Key, bool)’:
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7801871Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:164:23: error: ‘Mechanism’ is not a member of ‘wander::Screen’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7803168Z   164 |   if(screen_==Screen::Mechanism){
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7803624Z       |                       ^~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7804433Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:166:76: error: ‘Choice0’ is not a member of ‘wander::UiAction’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7805281Z   166 |     if(key==Key::Enter||key==Key::Interact)activate(UiAction(int(UiAction::Choice0)+selectedChoice_));
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7805936Z       |                                                                            ^~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7806842Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:175:114: error: ‘BeginContinuation’ is not a member of ‘wander::UiAction’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7807962Z   175 |     if(key==Key::Enter||key==Key::Interact)activate(atlasPage_&&!campaign_.state().continuationStarted?UiAction::BeginContinuation:UiAction::Travel);
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7808848Z       |                                                                                                                  ^~~~~~~~~~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7809819Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:176:76: error: ‘AtlasOriginal’ is not a member of ‘wander::UiAction’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7810795Z   176 |     if(key==Key::Forward||key==Key::Backward)activate(atlasPage_?UiAction::AtlasOriginal:UiAction::AtlasContinuation);
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7811708Z       |                                                                            ^~~~~~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7812916Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:176:100: error: ‘AtlasContinuation’ is not a member of ‘wander::UiAction’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7813939Z   176 |     if(key==Key::Forward||key==Key::Backward)activate(atlasPage_?UiAction::AtlasOriginal:UiAction::AtlasContinuation);
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7814679Z       |                                                                                                    ^~~~~~~~~~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7876046Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp: In member function ‘void wander::Game::syncUi()’:
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7877547Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:242:81: error: ‘struct wander::UiModel’ has no member named ‘atlasPage’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7879022Z   242 |   ui_.screen=screen_;ui_.region=p.region;ui_.selectedRegion=selectedRegion_;ui_.atlasPage=atlasPage_;
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7879883Z       |                                                                                 ^~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7884299Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:243:7: error: ‘struct wander::UiModel’ has no member named ‘continuationAvailable’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7885627Z   243 |   ui_.continuationAvailable=p.completed&&!p.continuationStarted;ui_.continuationStarted=p.continuationStarted;ui_.continuationCompleted=p.continuationCompleted;
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7886513Z       |       ^~~~~~~~~~~~~~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7888009Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:243:69: error: ‘struct wander::UiModel’ has no member named ‘continuationStarted’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7890170Z   243 |   ui_.continuationAvailable=p.completed&&!p.continuationStarted;ui_.continuationStarted=p.continuationStarted;ui_.continuationCompleted=p.continuationCompleted;
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7891810Z       |                                                                     ^~~~~~~~~~~~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7893683Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:243:115: error: ‘struct wander::UiModel’ has no member named ‘continuationCompleted’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7895554Z   243 |   ui_.continuationAvailable=p.completed&&!p.continuationStarted;ui_.continuationStarted=p.continuationStarted;ui_.continuationCompleted=p.continuationCompleted;
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7896904Z       |                                                                                                                   ^~~~~~~~~~~~~~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7898596Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:272:23: error: ‘Mechanism’ is not a member of ‘wander::Screen’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7899726Z   272 |   if(screen_==Screen::Mechanism){
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7900359Z       |                       ^~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7901342Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:273:47: error: ‘struct wander::UiModel’ has no member named ‘mechanismTitle’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7902549Z   273 |     const auto view=campaign_.mechanism();ui_.mechanismTitle=view.title;ui_.mechanismBody=view.body;
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7903189Z       |                                               ^~~~~~~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7904063Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:273:77: error: ‘struct wander::UiModel’ has no member named ‘mechanismBody’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7904991Z   273 |     const auto view=campaign_.mechanism();ui_.mechanismTitle=view.title;ui_.mechanismBody=view.body;
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7905632Z       |                                                                             ^~~~~~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7906514Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:274:9: error: ‘struct wander::UiModel’ has no member named ‘mechanismStatus’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7907384Z   274 |     ui_.mechanismStatus=*mechanismFeedback_?mechanismFeedback_:view.status;
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7907864Z       |         ^~~~~~~~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7908623Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:275:9: error: ‘struct wander::UiModel’ has no member named ‘choice0’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7909683Z   275 |     ui_.choice0=view.choices[0];ui_.choice1=view.choices[1];ui_.choice2=view.choices[2];
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7910186Z       |         ^~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7910951Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:275:37: error: ‘struct wander::UiModel’ has no member named ‘choice1’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7911783Z   275 |     ui_.choice0=view.choices[0];ui_.choice1=view.choices[1];ui_.choice2=view.choices[2];
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7912588Z       |                                     ^~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7913466Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:275:65: error: ‘struct wander::UiModel’ has no member named ‘choice2’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7914484Z   275 |     ui_.choice0=view.choices[0];ui_.choice1=view.choices[1];ui_.choice2=view.choices[2];
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7915036Z       |                                                                 ^~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7915940Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:276:9: error: ‘struct wander::UiModel’ has no member named ‘choiceEnabledMask’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7916795Z   276 |     ui_.choiceEnabledMask=view.enabledMask;ui_.selectedChoice=selectedChoice_;
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7917288Z       |         ^~~~~~~~~~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7918076Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:276:48: error: ‘struct wander::UiModel’ has no member named ‘selectedChoice’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7918900Z   276 |     ui_.choiceEnabledMask=view.enabledMask;ui_.selectedChoice=selectedChoice_;
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7919421Z       |                                                ^~~~~~~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7920331Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp: In member function ‘void wander::Game::prepareFrame(visions::ComputeExecutor*)’:
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7921513Z /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp:282:10: error: ‘class wander::World’ has no member named ‘setRestoration’
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7922696Z   282 |   world_.setRestoration(uint8_t(campaign_.mechanismKind(p.region)),campaign_.mechanismState(p.region));
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7923303Z       |          ^~~~~~~~~~~~~~
+native	Gameplay and renderer checks	2026-12-08T18:29:48.7998117Z Build failed: Command '['c++', '-std=c++17', '-Wall', '-Wextra', '-Wpedantic', '-I/home/runner/work/CYD-WANDER/CYD-WANDER/include', '-O2', '-c', '/home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp', '-o', '/home/runner/work/CYD-WANDER/CYD-WANDER/build/native/src_game_game.cpp.o']' returned non-zero exit status 1.
+native	Gameplay and renderer checks	2026-12-08T18:29:48.8078625Z ##[error]Process completed with exit code 1.

@@ -1,19 +1,184 @@
 # Luna handover: voxel graphics and physical testing
 
-## Current resumption pointer — PAUSED 2026-12-05
+## Current pointer — 8 December 2026, 21:38 UTC
 
-Owner requested comprehensive recording and a stop before reboot. All physical runs are closed, COM28 released, and no testing should resume automatically. Read [the reboot checkpoint](../evidence/reboot-checkpoint-2026-12-05-001/README.md) and [current board record](../../../docs/CURRENT-STATE.md) first.
+**Latest hardware milestone:** WANDER helper003/session **98255** is terminal0,
+`FUNCTIONAL_SMOKE_PASS_RETURNED_TO_A6`, output `functional-smoke-003/physical-run-003`.
+Forward/reverse/stop, frame progression, two normal saves and verified `b`
+return pass;10 persisted quiet windows have zero host TX, final input/package
+freeze and rollback checks pass. Nine offline regressions passed; helper SHA
+`e33baa127892d9e0a3f6c6ca0680f0946b95e76efec7c39b830d4556aafb149b`.
+Root restored advancing Aurora afterward; audition session **35608** is terminal0,
+COM28 closed. Use the latest audition receipt below. NVS now has successful
+game saves seq1/2; the fresh-only helper must not be rerun assuming empty saves.
+Do not erase NVS or edit frozen helper003 inputs / negative run002 fixtures.
 
-Installed source 244194ff7912/tree ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b, app a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da, 986112 B, selected/running0x10000 VALID, first-frame PASS. No reflash is needed. Mission COM28/MAC b8:bb:11:82:b2:24; root is sole hardware owner; open serial with DTR=RTS=false. New subagents use Luna/max, offline only.
+Read this pointer, [CURRENT-STATE.md](../../../docs/CURRENT-STATE.md) and the
+[new-board operator guide](NEW-BOARD-OPERATOR-20261208.md) after every
+compaction/restart. Update the pointer at milestones. The archive below is
+historical and never overrides this pointer.
 
-The installed source 244 image passes **32 ABBA cohorts / 3,072 measured frames** across eight baseline-selected representatives. Equal N4 complete-interval P50 falls **47.87–65.30%**. All modes retain the same 504-step native final image/state endpoint. This is a same-image fixed-work comparison; the new all 72 ordinary playback is deferred.
+The unlimited graphics epic remains active. Continue voxel implementation,
+optimization, auditions and physical qualification, and support the independently
+developed CYD-WANDER and CYD-WANDERER projects. Keep donor branches unchanged.
+The owner now accepts a **10 FPS hard floor**, with **12 FPS or higher** as the
+optimization target where plausible. Preserve the accepted visuals; keep
+quality cuts optional. Report observed maxima and both 100,000 us / 83,333 us
+deadline counts. Finite captures do not establish an all-time guarantee.
 
-Original baseline144 cohorts/13824 samples/all 144 finalpairs PASS; new candidate smoke2+fixed32/3264 samples/all 34 finalpairs PASS. Exact source fingerprints, raw UART, native pixels, freezes, analyses and negative attempts are retained. Final runtime is AuroraFjords p0/palette2, batch1/prepare1/compute1/parallel1, window16/cap30/benchsteps1/HUDoff/damageoff, params(.5,.5)/horizonauto/unpaused and advancing. Power-on still defaults to Amber003 worker/batchoff.
+## Hardware and current runtime
 
-On owner resume: non-reset full status/OTA preflight first, then run `ordinary-enabled` through evidence/pr-scenes-batch-comparison001/run_frozen_capture.py with fresh output/freeze directories. Use the installed app-only package and retained install in evidence/pr-scenes-batch-integration001. Generate actual-final-step native references only after capture closes, using out/pr-scenes-batch-native001/Release/visions.exe; then strict analyze and peer replay. This native executable records dirty=true from unrelated host changes; target inputs remain clean and full commit/tree mustmatch. Existing `smoke-oracles-001` and `smoke-run-001` are immutable negative evidence. Do not reuse their paths. Native source 7d evaluator must remain untouched.
+- Root alone owns **COM28 / MAC `b4:a6:4a:7a:fd:a8`**, ESP32-D0WD-V3 rev3.1,
+  dual core, 4 MiB/no PSRAM, CPU 240/LCD 40/flash 40 MHz, native 320x240,
+  rotation 5. Other ports are untouched. December 5 results and old MAC
+  `b8:bb:11:82:b2:24` belong to another board.
+- Set DTR=RTS=false **before opening**, 115200 baud, one retained connection
+  through COMMIT and first boot. Subagents never open hardware. Existing owner
+  authorization covers ordinary resident development updates; Root supplies
+  software COMMIT tokens without asking for another owner button/confirmation.
+- **Current: exact A6/source244 in selected/running App0 0x10000 VALID.**
+  Source `244194ff7912dbb7edfe845def887e81677a584f`; firmware-input fingerprint
+  `ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b`;
+  986112 B full app SHA256
+  `a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da`.
+  Embedded app digest is separately
+  `66a2d27215486c49320d4580208126d073acfeebd3d916f71e20ecc4141d5299`.
+- Aurora Fjords (`atlas-celestial` P0/palette2) is configured and advancing,
+  HUD/damage off, window16, compute/parallel/prepare/batch1, cap30, benchsteps1,
+  params(.5,.5), horizon auto. Receipt:
+  `../evidence/fresh-cyd-intake-2026-12-08-001/audition-after-functional-smoke-003/receipt.json`.
+  Session35608 is terminal0; COM28 is closed. Owner accepted the visible image
+  and animation. This audition is liveness/appearance evidence, not an FPS test.
+- Boot defaults differ from this configured runtime: Amber003 worker,
+  prepare/batch/parallel off. Configure explicitly before comparing workloads.
+  Automatic ROM entry failed read-only on this board; ordinary resident
+  updates are the qualified path. Never run stock four-image flash scripts.
 
-Full72 ordinary batching, optional ordinary ABBA, routes/motion, optical cadence, endurance and finite async displayed overlap are deferred. Keep Draft/HOLD PR29; donor PRs and main were not merged during this lane. The pre-wrap operational pointer is preserved in [handover-before-wrap.md](../evidence/reboot-checkpoint-2026-12-05-001/handover-before-wrap.md). All operational statements below are historical and superseded.
+Worktree: `C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001`, branch
+`lab/fresh-cyd-20261208-001`, Draft/HOLD PR41. Root history includes startup
+checkpoint a3a5296 and subsequent closed-evidence publication; use `git log`
+and `git status` for its exact current publication boundary.
+Root compiled inputs still equal clean ab697dc6. Newer mainline/Prism work on
+the older lab branch is not imported into this source-pinned checkout.
 
+## Radiance exact comparison — physical captures closed
+
+Frozen source is in `C:/cyd-diviner/_radiance-exact-hotpath-20261208-001`, clean
+commit `0b630a1f5b3614f489b61b36ed2f841cf809f811`, firmware-input fingerprint
+`9b46c1921c5095f39b24d4eac64d9616be8eb378627faf84434e07327aafc185`.
+The exact branch `lab/radiance-exact-hotpath-20261208-001` is pushed and verified.
+It adds optional prepared-ray/depth-prefix and reconstruction-map kernels;
+default output/detail/clocks remain unchanged. Combined arena99,584 versus
+99,328 B; full BIN grows704 B. Source/native proof includes2016 whole-scene
+RGB565/state/audit pairs per mode. Native and target catalogs differ in
+unrelated optional scenes; the Radiance kernels/oracles are explicitly pinned.
+
+Evidence: `../evidence/radiance-exact-physical-20261208-001/`.
+Baseline BIN `0a872f7e9834570918f663c272db0e4345fa6d390e96758b81a15217faea6f06`;
+combined BIN `2203c13334caeb5328282ed577c32ba798d5d1550c914b6d849f0e00f121e27d`.
+The matched-source installer admits these separately despite shared source
+markers, chains actual retained receipts and verifies selected slots/first
+frame/VALID. Sequence A1 reference App1 -> B1 combined App0 -> B2 same install
+-> A2 reference App1 -> exact A6 App0 is complete.
+
+All11 captures closed PASS: **51 cohorts /4,896 measured frames**, each with
+30 warmups +96 samples at fixed N1, all final software/native image-state
+checks and host freezes passing. All nine matrix cases improve about3–5 ms
+in B1/B2; A2 returns to A1 within a few microseconds. Stellar representative
+p50 is92.007 ->88.993 ->92.002 ms. Main saving is simulation/projection,
+58.545 ->54.786 ms; display present remains about32.4 ms. Phase timers overlap
+and must not be summed.
+
+Root independently recomputed matrix-only values in
+`analysis/root-matrix-check-001.json`. Baseline2496 samples: max93.081 ms,
+0 misses at10 FPS,2494 misses at12 FPS. Combined2400 samples: max89.154 ms,
+0 misses at10 FPS,1910 misses at12 FPS. Candidate worst observed margin to
+10 FPS is10.846 ms. These are bounded firmware timings, not optical scanout.
+The final independent report/snapshot is closed, and Root reran its full
+aggregate to an exactly matching `analysis/abba-fixed-n1-001/root-replay-final-001.json`.
+Report SHA df541b487137854f80b3bfbc85c498015caf798d4a6ac59b817141eb52ce621f.
+The final matrix-only label is corrected; mixed-mode Stellar statistics remain
+explicitly identified in detailed JSON. Preserve earlier partial snapshots.
+Negative stellar-baseline-a1-001 remains an actual
+setup failure with its original host snapshot; corrected capture SHA is
+ce271542a568330e8ac3ad9e225041852944b2f8f639514297712993f5e88fd8.
+
+## External project trials and current harness issue
+
+WANDERER packet: `../research/cyd-wanderer-intake-20261208-001/`.
+Candidate002 startup and ordinary motion002 passed on the new board. The
+independent source8a5cab +steering/side-chasm overlay has dirty input tree
+3b753333 and appb3d1c615 (710928 B), not source244. Rift/forest/ocean short
+status-bracketed mean completion rates are20.405/24.164/21.719 Hz; maxima
+49.849/42.258/47.076 ms over299 reported intervals. Steering/release/reverse
+checks pass. These are not fixed-N1 percentiles, optical rates or physical
+touch tests. Only7 of11 reported no-TX window bounds persisted; independent
+replay covers those7. Keep that limitation and failed raw-audit run001.
+The normal resident return to A6 App0 also passed.
+
+WANDER packet: `../research/cyd-wander-labbridge-20261208-001/`.
+Clean local source d485ece6 based on donor main e376edd; app517904 B,
+SHAe2d5cc0e…ef9d41. Its opt-in foreign app must stay **PENDING_VERIFY** in
+App1 while A6 App0 stays VALID. Both initial `b` and explicit100msRTS return
+trials pass; actual device-side4096-byte table hash e119a55a matches derived
+expectation, not a host ROM readback. Exact raw33-input ZIP and Git bundle
+preserve build provenance; seven Git/archive differences are line-ending only.
+
+Functional helper002 has **two closed failures, no gameplay input/NVS writes**:
+run001 host CP1252 boot-log printing; run002 tried `.decode()` on strings while
+recording accepted startup diagnostics. Both sent one `b` and returned to
+exact A6 App0 VALID; raw/input/source-package checks pass. Preserve all files.
+**Functional-smoke-003** fixed the type boundary, passed nine regressions and
+A's peer-review, then physically passed the bounded software-control run.
+Use `python -X utf8 -B` for boot-log-capable launchers. Do not rerun helper002.
+Fresh-save gate requires both ordered save0/save1 NOT_FOUND before LAB_READY;
+missing diagnostics must prevent game keys. Root will supply the software
+COMMIT token and retain the same port through startup, bounded game keys and
+`b` return. Never mark this foreign app VALID.
+
+## Parallel work and next concrete actions
+
+1. F (`new_board_benchmark_adapter`): finish/helper003 regressions and freeze,
+   then first-control audit/plan and publication audit. Owner observed FPS
+   rising after first interaction: “Turning definitely worked, speed control
+   might have worked.” Preliminary audit finds no explicit first-input FPS
+   switch. Turning changes view; speed changes stride; transition/warmup and
+   view-dependent work remain hypotheses. Test separately with matched pose,
+   idle-only warmup control and fixed-N1 versus ordinary work distinguished.
+2. A (`fresh_cyd_bootstrap_review`): peer-review helper003, then integrate a
+   packed exact reconstruction candidate in a NEW worktree from frozen0b.
+   Probe packet `../research/radiance-packed-reconstruct-001/` passes1,966,080
+   exhaustive nibble/weight tuples,500k random quads and51 mapped rasters.
+   Host-only wins and Xtensa object multiply reductions are promising, not
+   physical gains. Original manifest remains frozen; erratum/addendum corrects
+   a range heading and distinguishes Git tree8bdf from firmware fingerprint9b.
+3. R (`radiance_exact_hotpath`): final ABBA report and hashed snapshot are
+   closed. Independently review A's packed integration. Require full-scene parity
+   before target builds, new source/package identities and root review before
+   hardware. Keep default behavior unchanged; LUT variants compile-time gated.
+4. Root: finish independent actual helper003 raw replay (F), then publish
+   closed data/docs to PR41 with staged byte-equality audit. Aurora is restored.
+   `../research/publication-20261208-003/audit_staged.py` is prepared. Exclude
+   active agent files and generated caches. Keep raw negatives immutable.
+   Remote heads003 at21:23 show WANDER main and selected WANDERER pins unchanged;
+   specialist branches advance independently. Pin each later candidate anew.
+
+Packed integration is in `C:/cyd-diviner/_radiance-packed-reconstruct-20261208-001`.
+Draft f1efc482 used9-bit lanes despite its initial16-bit description. Its2016
+native pairs passed, but it has no target build and its comparison CSV labels
+were misleading. Preserve that distinct result and warning. A is making a NEW
+true16-bit commit and correcting the CSV schema after R confirmed the source
+safe to edit. Do not install or call f1 a16-bit/physically qualified image.
+R will rerun full parity and matched combined/packed O3 builds after the new
+source is frozen. A is preparing a separate paired physical rig; old0b inputs
+and Root's compiled source remain untouched.
+
+New subagents use `fork_turns:none`, model `gpt-6-luna`, effort `max` per owner.
+No mainline merge, release, donor-branch modification or new partition writes.
+Keep strong deferred rollback hook, END consumption and short ACK reads intact.
+Factory4MiB backup stays private outside Git; public records contain its hash
+and path only. All temporary hardware states require retained identity and
+return evidence, not assumptions from a successful host build.
 
 ## Historical checkpoint archive — superseded operational pointers
 

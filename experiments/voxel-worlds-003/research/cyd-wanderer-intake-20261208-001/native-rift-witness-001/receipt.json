@@ -1,0 +1,33 @@
+{
+  "outcome": "PASS",
+  "exit_code": 0,
+  "scope": "Rerun of retained host kernel/topology witness, not full target app or physical performance",
+  "retained_inputs": [
+    {
+      "file": "prepare-witness.py",
+      "sha256": "ce442721c552b7331a160b1f1017cddf9dc2732f4a314c8efff8fd1cf2b9a7ce",
+      "bytes": 733
+    },
+    {
+      "file": "registry-subset.cpp",
+      "sha256": "79f337b2b78eaf9f57356c365f3ef0f87ce1e0c69b014456aa515a35e376280d",
+      "bytes": 6403
+    },
+    {
+      "file": "worlds_probe.inc",
+      "sha256": "7b2fa5ed230b10afd828a0dd9c5af01d8e231804bd5e257eb89cc01bfae0c5b1",
+      "bytes": 43747
+    },
+    {
+      "file": "witness.cpp",
+      "sha256": "4d0557f733334faa21dd29fac0cad464f79e7f0ed17711f1ddec37e155a94b76",
+      "bytes": 4085
+    },
+    {
+      "file": "rift-witness.exe",
+      "sha256": "7ccc045f152857f91ef8dfffb91474567c639fba7615f3bc3f49ca89202da4e5",
+      "bytes": 240640
+    }
+  ],
+  "output_log_sha256": "bbd743feaf115bdad8982f587e633d76797c9ee2ad762729081c2eca0247bf5a"
+}

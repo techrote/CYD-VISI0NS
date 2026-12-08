@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "outcome": "PASS",
+  "scope": "Offline replay of actual failed-run initial/configuration quartets; no serial opened or raw receipt changed",
+  "fixture_result_sha256": "65801dccb5990b5c9ad034d24e8e0f9815dbd7309fe703b9051ec8d73c60b952",
+  "capture_adapter_sha256": "01ac99f5c79be2876280656eced4c964fdf3c8aa1e3813fea42d4491d09df437",
+  "global_model_command_sent": false,
+  "rows": [
+    {
+      "request_id": 95000,
+      "command": "status",
+      "scene": "amber003-worker",
+      "arena_used": 101376,
+      "check": "PASS"
+    },
+    {
+      "request_id": 95001,
+      "command": "prepare 1",
+      "scene": "amber003-worker",
+      "arena_used": 101376,
+      "check": "PASS"
+    },
+    {
+      "request_id": 95002,
+      "command": "hud 0",
+      "scene": "amber003-worker",
+      "arena_used": 101376,
+      "check": "PASS"
+    },
+    {
+      "request_id": 95003,
+      "command": "cap 0",
+      "scene": "amber003-worker",
+      "arena_used": 101376,
+      "check": "PASS"
+    },
+    {
+      "request_id": 95004,
+      "command": "damage 0",
+      "scene": "amber003-worker",
+      "arena_used": 101376,
+      "check": "PASS"
+    },
+    {
+      "request_id": 95005,
+      "command": "transport window",
+      "scene": "amber003-worker",
+      "arena_used": 101376,
+      "check": "PASS"
+    },
+    {
+      "request_id": 95006,
+      "command": "pipeline 16",
+      "scene": "amber003-worker",
+      "arena_used": 101376,
+      "check": "PASS"
+    },
+    {
+      "request_id": 95007,
+      "command": "parallel 1",
+      "scene": "amber003-worker",
+      "arena_used": 101376,
+      "check": "PASS"
+    },
+    {
+      "request_id": 95008,
+      "command": "compute 1",
+      "scene": "amber003-worker",
+      "arena_used": 101376,
+      "check": "PASS"
+    },
+    {
+      "request_id": 95009,
+      "command": "pause 0",
+      "scene": "amber003-worker",
+      "arena_used": 101376,
+      "check": "PASS"
+    },
+    {
+      "request_id": 95010,
+      "command": "horizon auto",
+      "scene": "amber003-worker",
+      "arena_used": 101376,
+      "check": "PASS"
+    },
+    {
+      "request_id": 95011,
+      "command": "params 0.500000 0.500000",
+      "scene": "amber003-worker",
+      "arena_used": 101376,
+      "check": "PASS"
+    },
+    {
+      "request_id": 95012,
+      "command": "batch 1",
+      "scene": "amber003-worker",
+      "arena_used": 101376,
+      "check": "PASS"
+    },
+    {
+      "request_id": 95013,
+      "command": "benchsteps 1",
+      "scene": "amber003-worker",
+      "arena_used": 101376,
+      "check": "PASS"
+    }
+  ]
+}

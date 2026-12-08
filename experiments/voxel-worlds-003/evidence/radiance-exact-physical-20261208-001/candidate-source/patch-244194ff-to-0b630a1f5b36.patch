@@ -1,0 +1,1045 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index b6e205c70b016a343623a1afe53b6f91e7257ece..b3f1993f195414acbd224750d5acf33db35976d4 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -12,6 +12,9 @@ if(VISIONS_AMBER003_EXPERIMENT AND NOT VISIONS_STORMGLASS_LMN_EXPERIMENT)
+ endif()
+ option(VISIONS_PR_SCENES_028_036 "Register reviewed PR28/30-36 scene comparison lane" OFF)
+ option(VISIONS_NATIVE_SOURCE_FINGERPRINT "Embed full firmware source-tree identity in native builds" OFF)
++option(VISIONS_RADIANCE_EXACT_HOTPATH "Enable exact Radiance per-frame hot-path kernels" OFF)
++option(VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP "Enable the separately measured exact Radiance reconstruction-map kernel" OFF)
++option(VISIONS_RADIANCE_HOTPATH_COMPARE "Build the frozen-baseline Radiance comparison probe" OFF)
+ if(VISIONS_NATIVE_SOURCE_FINGERPRINT)
+   find_package(Python3 3.10 COMPONENTS Interpreter REQUIRED)
+ endif()
+@@ -49,12 +52,40 @@ endif()
+ if(VISIONS_PR_SCENES_028_036)
+   target_compile_definitions(visions_core PUBLIC VISIONS_PR_SCENES_028_036=1)
+ endif()
++if(VISIONS_RADIANCE_EXACT_HOTPATH)
++  target_compile_definitions(visions_core PUBLIC VISIONS_RADIANCE_EXACT_HOTPATH=1)
++endif()
++if(VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP)
++  target_compile_definitions(visions_core PUBLIC VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP=1)
++endif()
++if(VISIONS_RADIANCE_EXACT_HOTPATH OR VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP OR VISIONS_RADIANCE_HOTPATH_COMPARE)
++  # MSVC in this image only treats std::array::operator[] as constexpr in C++20.
++  # The frozen PR28 source uses it to construct its reciprocal table.
++  set_property(TARGET visions_core PROPERTY CXX_STANDARD 20)
++endif()
+ add_executable(visions src/platform/native/main.cpp)
+ target_link_libraries(visions PRIVATE visions_core)
+ if(WIN32)
+   target_sources(visions PRIVATE src/platform/native/window_win32.cpp)
+   target_link_libraries(visions PRIVATE user32 gdi32)
+ endif()
++if(VISIONS_RADIANCE_HOTPATH_COMPARE)
++  set(RADIANCE_EXPERIMENT_DIR ${CMAKE_SOURCE_DIR}/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001)
++  add_library(radiance_reference OBJECT ${RADIANCE_EXPERIMENT_DIR}/reference/radiance_voxel_244194ff.cpp)
++  set_property(TARGET radiance_reference PROPERTY CXX_STANDARD 20)
++  target_include_directories(radiance_reference PRIVATE ${CMAKE_SOURCE_DIR}/include)
++  target_compile_definitions(radiance_reference PRIVATE
++    VISIONS_PR_SCENES_028_036=1
++    makeRadiancePolar=makeRadiancePolarReference
++    makeRadianceNebula=makeRadianceNebulaReference
++    makeRadianceExpeditions=makeRadianceExpeditionsReference
++    radianceOracle=radianceOracleReference
++    inspectRadiance=inspectRadianceReference)
++  add_executable(radiance_exact_hotpath_compare ${RADIANCE_EXPERIMENT_DIR}/compare.cpp)
++  set_property(TARGET radiance_exact_hotpath_compare PROPERTY CXX_STANDARD 20)
++  target_include_directories(radiance_exact_hotpath_compare PRIVATE ${CMAKE_SOURCE_DIR}/include)
++  target_link_libraries(radiance_exact_hotpath_compare PRIVATE visions_core radiance_reference)
++endif()
+ if(VISIONS_BUILD_TESTS)
+   enable_testing()
+   add_executable(visions_tests tests/app_tests.cpp)
+diff --git a/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/README.md b/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/README.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..3abf90a4002a39a9c785ae64dafda32c6f034a28
+--- /dev/null
++++ b/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/README.md
+@@ -0,0 +1,91 @@
++# Exact Radiance hot-path experiment
++
++This experiment compares exact integer-preserving optimizations for the three
++Radiance voxel families. It is opt-in; normal builds keep the frozen code path.
++The workspace is isolated on `lab/radiance-exact-hotpath-20261208-001`, based on
++firmware input source commit `244194ff`.
++
++## Candidate switches
++
++- `VISIONS_RADIANCE_EXACT_HOTPATH=1` caches the per-column prepare ray and
++  stores `prefixCount(z)` when a visible surface is written. Each visible depth
++  is classified once; untouched sky pixels store four, exactly equal to
++  `prefixCount(255)`. The two ray arrays cost 256 arena bytes (99,584 total,
++  still below the 101,376-byte scene arena).
++- `VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP=1` hoists x mapping per column and
++  uses an exact 240-entry packed y-coordinate table. The low three bits hold
++  `fy` (0..5); the row base is aligned to 64. This is 480 bytes of target
++  read-only data and uses no additional scene arena.
++- The combined flag has both exact changes. Neither switch changes camera,
++  field generation, palettes, depth rules, or native output format.
++
++The reconstruction-map proof compares all 320 x 240 positions over three
++nonconstant cache fields plus the existing constant-value oracle. Full scene
++comparisons compile the frozen source from `reference/radiance_voxel_244194ff.cpp`
++and compare every RGB565 pixel, state hash, audit fields, and arena guards.
++
++## Exactness evidence
++
++`compare.cpp` covers 9 family/preset combinations, 2 seeds, serial and parallel
++execution, 48 varied update contexts, batch counts 1 through 4, and horizons
++32, 144, and default. The final combined candidate passed 2,016 full
++RGB565/state/audit comparisons. Hot-path-only and reconstruction-map-only
++variants also passed all 2,016 comparisons. The native CMake targets are
++opt-in through `VISIONS_RADIANCE_HOTPATH_COMPARE=ON`.
++
++## Native timing evidence
++
++`benchmark_native.ps1` uses the frozen native baseline executable and candidate
++executable for all 9 family/preset combinations, compute 0 and 1, three varied
++parameter pairs, and the corresponding cycling palette. It takes 12 warmups
++and 60 timed samples per executable/case. Raw CSVs and the summary are kept in
++the ignored `out/radiance-exact-hotpath-001` evidence directory. These are
++native host measurements and do not predict target frame rate.
++
++An initial host comparison found the reconstruction map consistently faster
++in all 18 compute/family/preset cells; the hot-path-only variant had small gains
++with one small regression. Their separate measurements are retained to show
++that the combined candidate is not justified by a source-level operation
++count. A fresh combined comparison is captured with the fingerprinted native
++executable after the final source commit.
++
++## Target compiler evidence
++
++`target_object_probe.py` compiles the frozen and exact sources with the classic
++ESP32 Xtensa GCC 8.4 toolchain at O2 and O3, then records object hashes, method
++sizes, text/rodata totals, disassembly, and stack-usage files. Results are
++translation-unit object evidence only; the linked PlatformIO application and
++map provide the actual image/IRAM budget check. O3 method sizes (baseline to
++combined) are prepare 1,958 to 1,987 bytes and columns 1,542 to 1,506 bytes;
++the combined object adds 480 bytes of read-only lookup data. Stack use is
++prepare 112 to 96 bytes and columns remains 352 bytes.
++
++## Build and package commands
++
++Run from the isolated worktree. These commands build only and do not open a
++serial port:
++
++```powershell
++cmake -S . -B out/radiance-exact-hotpath-001/native-final-fingerprint -A x64 `
++  -DCMAKE_BUILD_TYPE=Release `
++  -DVISIONS_PR_SCENES_028_036=ON `
++  -DVISIONS_NATIVE_SOURCE_FINGERPRINT=ON `
++  -DVISIONS_RADIANCE_EXACT_HOTPATH=ON `
++  -DVISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP=ON
++cmake --build out/radiance-exact-hotpath-001/native-final-fingerprint --config Release --target visions
++
++platformio run -e cyd-serial-ota-pr-scenes-028-036
++platformio run -e cyd-serial-ota-pr-scenes-radexact-combined
++python experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/package_app_only.py `
++  --environment cyd-serial-ota-pr-scenes-028-036 `
++  --target-mac b4:a6:4a:7a:fd:a8 `
++  --output out/radiance-exact-hotpath-001/package-baseline
++python experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/package_app_only.py `
++  --environment cyd-serial-ota-pr-scenes-radexact-combined `
++  --target-mac b4:a6:4a:7a:fd:a8 `
++  --output out/radiance-exact-hotpath-001/package-combined
++```
++
++The app-only packages are held for a later physical A/B. The packaging script
++checks the source/tree marker and uploader manifest contract without opening a
++serial port. It does not grant physical qualification.
+diff --git a/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/benchmark_native.ps1 b/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/benchmark_native.ps1
+new file mode 100644
+index 0000000000000000000000000000000000000000..1910b2a2980f3505407c1d5a89f59422a1e14ad9
+--- /dev/null
++++ b/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/benchmark_native.ps1
+@@ -0,0 +1,40 @@
++param(
++  [Parameter(Mandatory=$true)][string]$BaselineExe,
++  [Parameter(Mandatory=$true)][string]$CandidateExe,
++  [Parameter(Mandatory=$true)][string]$OutputDirectory,
++  [int]$Samples=60,
++  [int]$Warmup=12
++)
++$ErrorActionPreference = 'Stop'
++$null = New-Item -ItemType Directory -Force -Path $OutputDirectory
++$scenes = @('radiance-polar','radiance-nebula','radiance-expeditions')
++$variants = @(@{name='baseline'; exe=$BaselineExe},@{name='candidate'; exe=$CandidateExe})
++$rows = [System.Collections.Generic.List[object]]::new()
++foreach ($family in 0..2) {
++  foreach ($preset in 0..2) {
++    $params = switch ($preset) {
++      0 { @{x='0.5'; y='0.5'} }
++      1 { @{x='0.0'; y='1.0'} }
++      2 { @{x='1.0'; y='0.0'} }
++    }
++    $palette = (($family * 3 + $preset) % 8)
++    foreach ($compute in 0..1) {
++      foreach ($variant in $variants) {
++        $scene = $scenes[$family]
++        $samplePath = Join-Path $OutputDirectory ("{0}-{1}-p{2}-c{3}.csv" -f $variant.name,$scene,$preset,$compute)
++        $summary = & $variant.exe benchmark --scene $scene --preset $preset --palette $palette --warmup $Warmup --samples $Samples --compute $compute --x $params.x --y $params.y --out $samplePath | ConvertFrom-Json
++        if ($LASTEXITCODE -ne 0 -or $summary.scenes.Count -ne 1) { throw "Benchmark failed for $($variant.name) $scene preset $preset compute $compute" }
++        $result = $summary.scenes[0]
++        $rows.Add([pscustomobject]@{
++          variant=$variant.name; scene=$scene; preset=$preset; palette=$palette; compute=$compute
++          x=$params.x; y=$params.y; samples=$Samples; warmup=$Warmup
++          sim_p50_us=$result.sim_p50_us; sim_p99_us=$result.sim_p99_us; sim_max_us=$result.sim_max_us
++          raster_p50_us=$result.raster_p50_us; raster_p99_us=$result.raster_p99_us; raster_max_us=$result.raster_max_us
++          arena_bytes=$result.arena_bytes; frame_csv=(Split-Path -Leaf $samplePath)
++        })
++      }
++    }
++  }
++}
++$rows | Export-Csv -Encoding utf8 (Join-Path $OutputDirectory 'summary.csv')
++$rows | Format-Table variant,scene,preset,compute,sim_p50_us,sim_p99_us,raster_p50_us,raster_p99_us,arena_bytes -AutoSize
+diff --git a/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/compare.cpp b/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/compare.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..fd88e89169a669f22fc3c14acae69afd25197c89
+--- /dev/null
++++ b/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/compare.cpp
+@@ -0,0 +1,112 @@
++#include "visions/app.h"
++#include "visions/population/common.h"
++#include "visions/population/radiance_voxel.h"
++#include "visions/display/native_rows.h"
++#include <array>
++#include <cstdint>
++#include <cstdio>
++#include <cstdlib>
++#include <fstream>
++#include <iomanip>
++#include <memory>
++#include <sstream>
++#include <string>
++#include <vector>
++
++namespace visions::population {
++Scene* makeRadiancePolarReference();
++Scene* makeRadianceNebulaReference();
++Scene* makeRadianceExpeditionsReference();
++bool inspectRadianceReference(const Scene&, RadianceAudit&);
++bool radianceOracleReference();
++}
++
++namespace {
++using namespace visions;
++using namespace visions::population;
++constexpr size_t ArenaBytes=101376;
++constexpr size_t BaselineUsed=99328;
++#if defined(VISIONS_RADIANCE_EXACT_HOTPATH) || defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
++constexpr size_t CandidateUsed=99584;
++#else
++constexpr size_t CandidateUsed=99328;
++#endif
++using Factory=Scene* (*)();
++const std::array<Factory,3> referenceFactories={makeRadiancePolarReference,makeRadianceNebulaReference,makeRadianceExpeditionsReference};
++const std::array<Factory,3> candidateFactories={makeRadiancePolar,makeRadianceNebula,makeRadianceExpeditions};
++const char* const families[]={"polar","nebula","expeditions"};
++void require(bool ok,const char* why){if(!ok){std::fprintf(stderr,"FAIL %s\n",why);std::exit(1);}}
++std::string hex(uint64_t n){std::ostringstream out;out<<std::hex<<std::setfill('0')<<std::setw(16)<<n;return out.str();}
++struct Instance {
++ std::vector<uint32_t> words;
++ Arena arena;
++ std::unique_ptr<Scene> scene;
++ explicit Instance(Factory factory):words(ArenaBytes/sizeof(uint32_t)+8,0xa55aa55au),arena(words.data(),ArenaBytes),scene(factory()) {require(bool(scene),"scene factory");}
++ void guard()const{for(size_t i=arena.used()/sizeof(uint32_t);i<ArenaBytes/sizeof(uint32_t);++i)require(words[i]==0xa55aa55au,"unused arena guard");for(size_t i=ArenaBytes/sizeof(uint32_t);i<words.size();++i)require(words[i]==0xa55aa55au,"arena guard");}
++};
++struct Input { Parameters params; int16_t horizon; };
++Input inputAt(unsigned n){
++ if(n<8)return {{0.5f,0.5f},-1};
++ if(n<16)return {{0.0f,1.0f},32};
++ if(n<24)return {{1.0f,0.0f},144};
++ if(n<32)return {{0.25f,0.8f},73};
++ if(n<40)return {{0.9f,0.1f},115};
++ return {{0.75f,0.65f},-1};
++}
++uint64_t render(const Scene& scene,const Palette& palette,Parameters params,int16_t horizon,std::vector<uint16_t>& pixels){
++ const RenderContext context{palette,params,horizon};
++ for(int y=0;y<kHeight;++y)scene.renderSpan(0,y,kWidth,pixels.data()+size_t(y)*kWidth,context);
++ return hashBytes(pixels.data(),pixels.size()*sizeof(uint16_t));
++}
++void comparePair(Instance& baseline,Instance& candidate,const Palette& palette,Parameters params,int16_t horizon,
++ unsigned family,unsigned preset,unsigned seed_index,unsigned parallel,const char* phase,unsigned ordinal,
++ std::ofstream& record,std::vector<uint16_t>& a,std::vector<uint16_t>& b,unsigned& compared){
++ require(baseline.scene->stateHash()==candidate.scene->stateHash(),"native state hash parity");
++ RadianceAudit ra{},ca{};
++ require(inspectRadianceReference(*baseline.scene,ra)&&inspectRadiance(*candidate.scene,ca),"camera audit available");
++ require(ra.x_q8==ca.x_q8&&ra.y_q8==ca.y_q8&&ra.eye==ca.eye&&ra.ground==ca.ground&&ra.frame==ca.frame&&ra.active==ca.active&&ra.dual==ca.dual&&ra.valid==ca.valid,"camera/emission audit parity");
++ const uint64_t ah=render(*baseline.scene,palette,params,horizon,a),ch=render(*candidate.scene,palette,params,horizon,b);
++ require(a==b,"complete native RGB565 frame parity");
++ baseline.guard();candidate.guard();
++ record<<families[family]<<','<<preset<<','<<seed_index<<','<<parallel<<','<<phase<<','<<ordinal<<','
++  <<ra.frame<<','<<hex(ah)<<','<<hex(baseline.scene->stateHash())<<','<<baseline.arena.used()<<','<<candidate.arena.used()<<'\n';
++ ++compared;
++}
++FrameContext contextAt(unsigned n,ComputeExecutor* compute){const auto i=inputAt(n);FrameContext f{};f.frame=n+1;f.params=i.params;f.horizon_row=i.horizon;f.compute=compute;return f;}
++void cohort(unsigned family,unsigned preset,unsigned seed_index,bool parallel,display::NativeRows& worker,std::ofstream& record,unsigned& compared){
++ Instance baseline(referenceFactories[family]),candidate(candidateFactories[family]);
++ const uint32_t seed=seed_index==0?0u:0x51a7c0deu^(family*0x10201u+preset*0x101u);
++ require(baseline.scene->init(baseline.arena,seed,preset)&&candidate.scene->init(candidate.arena,seed,preset),"init with full 101376-byte arena");
++ require(baseline.arena.used()==BaselineUsed,"baseline arena use");
++ require(candidate.arena.used()==CandidateUsed,"candidate arena use");
++ require(candidate.scene->info().state_bytes==CandidateUsed,"candidate reports actual arena use");
++ Palette palette{};makePalette((family*3+preset+seed_index)%8,palette);
++ std::vector<uint16_t> a(kWidth*kHeight),b(kWidth*kHeight);
++ const auto first=inputAt(0);
++ comparePair(baseline,candidate,palette,first.params,first.horizon,family,preset,seed_index,unsigned(parallel),"init",0,record,a,b,compared);
++ for(unsigned n=0;n<48;++n){FrameContext f=contextAt(n,parallel?static_cast<ComputeExecutor*>(&worker):nullptr);baseline.scene->update(f);candidate.scene->update(f);
++  const auto input=inputAt(n);comparePair(baseline,candidate,palette,input.params,input.horizon,family,preset,seed_index,unsigned(parallel),"update",n+1,record,a,b,compared);}
++ for(unsigned count=1;count<=4;++count){FrameContext frames[4]{};for(unsigned i=0;i<count;++i)frames[i]=contextAt(48+4*(count-1)+i,(i&1)?static_cast<ComputeExecutor*>(&worker):nullptr);frames[count-1].compute=parallel?static_cast<ComputeExecutor*>(&worker):nullptr;
++  baseline.scene->updateBatch(frames,count);candidate.scene->updateBatch(frames,count);const auto input=inputAt(48+4*(count-1)+count-1);
++  comparePair(baseline,candidate,palette,input.params,input.horizon,family,preset,seed_index,unsigned(parallel),"batch",count,record,a,b,compared);}
++ for(int16_t horizon:{int16_t(32),int16_t(144),int16_t(-1)}){baseline.scene->setHorizonRow(horizon,{0.5f,0.5f});candidate.scene->setHorizonRow(horizon,{0.5f,0.5f});
++  comparePair(baseline,candidate,palette,{0.5f,0.5f},horizon,family,preset,seed_index,unsigned(parallel),"horizon",unsigned(horizon<0?0:horizon),record,a,b,compared);}
++}
++}
++
++int main(int argc,char** argv){
++ using namespace visions;
++ require(argc==2,"output CSV path required");
++ require(population::radianceOracleReference(),"frozen baseline arithmetic oracle");
++ require(population::radianceOracle(),"candidate exact arithmetic oracle");
++ display::NativeRows worker;require(worker.begin(),"native compute worker startup");
++ std::ofstream record(argv[1],std::ios::trunc);require(bool(record),"open evidence CSV");
++ record<<"family,preset,seed_index,compute,phase,ordinal,frame,baseline_rgb565_hash,candidate_rgb565_hash,baseline_arena_bytes,candidate_arena_bytes\n";
++ unsigned compared=0;
++ for(unsigned family=0;family<3;++family)for(unsigned preset=0;preset<3;++preset)for(unsigned seed_index=0;seed_index<2;++seed_index)for(unsigned parallel=0;parallel<2;++parallel)
++  cohort(family,preset,seed_index,parallel!=0,worker,record,compared);
++ require(compared==2016,"expected comparison matrix size");
++ record.close();worker.end();
++ std::printf("PASS exact Radiance comparison: %u whole RGB565/state/audit pairs; 9 presets, 2 seeds, serial/parallel, 48 updates, batch counts 1..4, horizons 32/144/default; candidate arena %zu/101376 bytes\n",compared,CandidateUsed);
++ return 0;
++}
+diff --git a/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/package_app_only.py b/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/package_app_only.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..bf00875c1547b4b729ffdae11925112c2c672c89
+--- /dev/null
++++ b/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/package_app_only.py
+@@ -0,0 +1,146 @@
++"""Create a source-bound, new-board app-only package without opening a port."""
++
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import shlex
++import shutil
++import subprocess
++import sys
++
++ROOT = Path(__file__).resolve().parents[4]
++sys.path.insert(0, str(ROOT / "tools"))
++from source_tree_fingerprint import source_tree_dirty, source_tree_sha256
++
++OTA_ROOT = ROOT / "experiments/voxel-worlds-003/serial-ota-prototype"
++sys.path.insert(0, str(OTA_ROOT))
++from uploader import checked_package, normalize_mac
++
++SLOT_BYTES = 0x180000
++BOARD = "ESP32-2432S028R"
++
++
++def digest(path: Path) -> str:
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def optimization(values) -> str:
++    tokens = [token for value in values for token in shlex.split(value)]
++    flags = [token for token in tokens if token in ("-O0", "-O1", "-O2", "-O3", "-Os", "-Og", "-Ofast", "-Oz")]
++    if not flags:
++        raise ValueError("PlatformIO environment has no explicit optimization flag")
++    return flags[-1][1:]
++
++
++def build_metadata(environment: str) -> dict:
++    from platformio.project.config import ProjectConfig
++
++    config = ProjectConfig.get_instance(str(ROOT / "platformio.ini"))
++    flags = config.get("env:" + environment, "build_flags")
++    src_flags = config.get("env:" + environment, "build_src_flags", default=[])
++    return {
++        "environment": environment,
++        "optimization": optimization(flags + src_flags),
++        "dependency_optimization": optimization(flags),
++        "resolved_build_flags": flags,
++        "resolved_build_src_flags": src_flags,
++        "platform": "espressif32 7.1.3",
++        "framework": "Arduino-ESP32 4.20017.260907+sha.dcc1105b",
++        "idf": "v4.4.7",
++        "toolchain": "xtensa-esp32 8.4.0+2021r2-patch5",
++        "physical_qualification": False,
++    }
++
++
++def package(environment: str, target_mac: str, output: Path) -> dict:
++    output = output.resolve()
++    allowed_parent = (ROOT / "out/radiance-exact-hotpath-001").resolve()
++    if allowed_parent not in output.parents:
++        raise ValueError("package output must stay under out/radiance-exact-hotpath-001")
++    if output.exists():
++        raise FileExistsError(f"refusing to overwrite {output}")
++
++    target_mac = normalize_mac(target_mac)
++    build_dir = ROOT / ".pio/build" / environment
++    image_source = build_dir / "firmware.bin"
++    image = image_source.read_bytes()
++    if not image or image[0] != 0xE9:
++        raise ValueError("build output is not an ESP application image")
++    if len(image) > SLOT_BYTES:
++        raise ValueError(f"application {len(image)} B exceeds OTA slot {SLOT_BYTES} B")
++
++    tree = source_tree_sha256(ROOT)
++    dirty = source_tree_dirty(ROOT)
++    commit = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip().lower()
++    state = "dirty" if dirty else "clean"
++    marker = f"VISIONS_BUILD:{commit[:12]}:{state}:{tree}".encode("ascii")
++    if marker not in image:
++        raise ValueError("application source/tree marker does not match current firmware inputs")
++
++    app = output / "firmware/firmware.bin"
++    app.parent.mkdir(parents=True)
++    shutil.copyfile(image_source, app)
++    metadata = build_metadata(environment)
++    files = {"firmware/firmware.bin": {"bytes": app.stat().st_size, "sha256": digest(app)}}
++    manifest = {
++        "schema": 1,
++        "package_type": "resident-serial-ota-app-only",
++        "status": "HOLD_BUILD_EVIDENCE_ONLY",
++        "source_commit": commit,
++        "source_dirty": dirty,
++        "source_tree_sha256": tree,
++        "target_mac": target_mac,
++        "qualification_fault": False,
++        "hardware": {"board": BOARD, "chip": "ESP32", "flash_bytes": 0x400000, "requires_psram": False},
++        "build": metadata,
++        "ota_slot_bytes": SLOT_BYTES,
++        "installation_images": [{"offset": 0x10000, "file": "firmware/firmware.bin"}],
++        "files": files,
++    }
++    (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
++    (output / "README.md").write_text(
++        "# App-only build package — HOLD\n\n"
++        "This package is bound to the exact source commit/tree, application SHA-256, and new board MAC in `manifest.json`. "
++        "It has not been uploaded or physically qualified. Only `firmware/firmware.bin` is included for the already-installed resident updater.\n",
++        encoding="utf-8",
++    )
++
++    # Offline-only check of the exact manifest/image contract consumed by uploader.py.
++    checked, checked_image, checked_commit, checked_tree, checked_dirty = checked_package(
++        output, allow_dirty=dirty, current_tree_sha256=tree
++    )
++    if checked_image != image or checked_commit != commit or checked_tree != tree or checked_dirty != dirty:
++        raise RuntimeError("uploader's offline package validator disagrees with package inputs")
++    if source_tree_sha256(ROOT) != tree or source_tree_dirty(ROOT) != dirty:
++        raise RuntimeError("firmware inputs changed while creating the app-only package")
++    return {
++        "environment": environment,
++        "output": str(output),
++        "target_mac": target_mac,
++        "source_commit": commit,
++        "source_dirty": dirty,
++        "source_tree_sha256": tree,
++        "app_bytes": len(image),
++        "app_sha256": digest(app),
++        "optimization": metadata["optimization"],
++        "dependency_optimization": metadata["dependency_optimization"],
++        "uploader_checked_offline": True,
++        "serial_opened": False,
++        "physical_qualification": False,
++    }
++
++
++def main() -> None:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--environment", required=True)
++    parser.add_argument("--target-mac", required=True)
++    parser.add_argument("--output", type=Path, required=True)
++    args = parser.parse_args()
++    print(json.dumps(package(args.environment, args.target_mac, args.output), indent=2))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/reference/radiance_voxel_244194ff.cpp b/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/reference/radiance_voxel_244194ff.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..24cb1c5e670ef99bd889d68418facc9733578de9
+--- /dev/null
++++ b/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/reference/radiance_voxel_244194ff.cpp
+@@ -0,0 +1,186 @@
++// Reviewed PR scene; opt-in roster, original renderer retained.
++#if defined(VISIONS_PR_SCENES_028_036)
++#include "visions/population/common.h"
++#include "visions/population/voxel_projection.h"
++#include "visions/population/radiance_voxel.h"
++#include <array>
++namespace visions { namespace population {
++namespace {
++constexpr int Side=64,Mask=63,Cells=4096,QMask=32767,Pixels=kWidth*kHeight;
++constexpr int CW=64,CH=40,Cache=CW*CH,Depth=168,Layers=4;
++constexpr int distances[Layers]={18,38,72,124};
++struct RGB { uint8_t r,g,b; };
++struct Theme { RGB sky0,sky1,water,soil,rock,plant,cloud0,cloud1; int horizon,focal,margin; };
++constexpr Theme themes[]={
++ {{3,9,28},{23,60,83},{17,66,93},{83,101,117},{73,121,145},{50,108,113},{24,223,131},{79,142,249},108,77,34},
++ {{12,5,31},{74,36,86},{49,53,106},{123,89,125},{110,89,147},{90,106,123},{238,61,183},{90,127,255},110,74,42},
++ {{5,15,37},{64,103,149},{25,77,121},{160,176,188},{109,137,169},{130,174,188},{65,206,255},{155,249,184},105,78,40},
++ {{7,15,28},{62,94,83},{28,91,102},{110,101,77},{78,111,100},{64,151,91},{255,166,47},{117,241,127},108,75,33},
++ {{9,5,31},{64,41,98},{48,51,108},{105,80,131},{93,78,146},{89,116,153},{174,74,252},{255,108,164},112,70,42},
++ {{5,19,43},{45,112,128},{19,119,144},{123,136,127},{89,115,155},{63,147,134},{52,232,218},{113,128,253},110,76,31},
++ {{5,20,41},{65,109,126},{28,103,126},{124,117,97},{90,118,143},{65,143,120},{57,238,146},{92,168,255},99,88,32},
++ {{11,7,35},{66,49,116},{42,66,116},{116,92,136},{87,88,151},{89,116,133},{97,235,255},{191,89,255},101,84,34},
++ {{30,14,32},{145,81,65},{77,85,118},{168,109,68},{137,86,98},{144,131,91},{255,173,61},{255,101,117},104,80,33}
++};
++constexpr std::array<uint16_t,Depth+1> recips(){std::array<uint16_t,Depth+1> a{};for(unsigned z=2;z<=Depth;++z)a[z]=uint16_t(65536u/z);return a;}
++constexpr auto reciprocal=recips();
++int clamp(int n,int a,int b){return std::max(a,std::min(b,n));}
++int lerp(int a,int b,int f){return (a*(256-f)+b*f)/256;}
++int smooth(int f){return f*f*(768-2*f)/65536;}
++int noise(uint32_t seed,unsigned x,unsigned y,unsigned cell){
++ const unsigned period=128/cell,gx=x/cell,gy=y/cell;const int fx=smooth(int(x%cell*256/cell)),fy=smooth(int(y%cell*256/cell));
++ auto n=[&](unsigned a,unsigned b){return int(mix(seed^((a%period)*0x9e3779b9u)^((b%period)*0x85ebca6bu))&255u);};
++ return lerp(lerp(n(gx,gy),n(gx+1,gy),fx),lerp(n(gx,gy+1),n(gx+1,gy+1),fx),fy);
++}
++RGB blend(RGB a,RGB b,int f){return {uint8_t(lerp(a.r,b.r,f)),uint8_t(lerp(a.g,b.g,f)),uint8_t(lerp(a.b,b.b,f))};}
++uint16_t pack(RGB c){return rgb565(c.r,c.g,c.b);}
++int osc(uint32_t p,int a){return sine(p)*a/32768;}
++// Per-depth prefixes carry two independent saturating 4-bit channels.
++uint8_t accumulate(uint8_t prefix,unsigned a,unsigned b){return uint8_t(std::min(15u,unsigned(prefix>>4)+a)*16u+std::min(15u,unsigned(prefix&15u)+b));}
++unsigned prefixCount(unsigned terrainDepth){return unsigned(terrainDepth>18)+unsigned(terrainDepth>38)+unsigned(terrainDepth>72)+unsigned(terrainDepth>124);}
++uint8_t reconstruct(const uint8_t* field,int x,int y){
++ const int u=clamp(x-2,0,(CW-1)*5),v=clamp(y-3,0,(CH-1)*6),ix=u/5,iy=v/6,fx=u%5,fy=v%6;
++ const int nx=std::min(ix+1,CW-1),ny=std::min(iy+1,CH-1);
++ const unsigned a=field[iy*CW+ix],b=field[iy*CW+nx],c=field[ny*CW+ix],d=field[ny*CW+nx];
++ auto channel=[&](unsigned shift){const int p=int((a>>shift)&15u),q=int((b>>shift)&15u),r=int((c>>shift)&15u),s=int((d>>shift)&15u);return unsigned(((p*(5-fx)+q*fx)*(6-fy)+(r*(5-fx)+s*fx)*fy+15)/30);};
++ return uint8_t(channel(4)*16u+channel(0));
++}
++uint8_t composite(uint8_t ground,uint8_t light){
++ const unsigned a=std::min(7u,(unsigned(light>>4)+1u)/2u),b=std::min(7u,(unsigned(light&15u)+1u)/2u);
++ if(!a&&!b)return ground;
++ if(!ground)return uint8_t(192+a*8+b);
++ const unsigned hue=a>2*b?0u:b>2*a?2u:1u,tier=(std::max(a,b)+1u)/3u;
++ return uint8_t(ground+16u*(1u+hue*3u+std::min(2u,tier)));
++}
++RGB addLight(RGB base,RGB a,RGB b,unsigned x,unsigned y){return {uint8_t(std::min(255u,unsigned(base.r)+(a.r*x+b.r*y)/10)),uint8_t(std::min(255u,unsigned(base.g)+(a.g*x+b.g*y)/10)),uint8_t(std::min(255u,unsigned(base.b)+(a.b*x+b.b*y)/10))};}
++uint16_t add565(uint16_t a,uint16_t b){const unsigned r=std::min(31u,unsigned(a>>11)+unsigned(b>>11)),g=std::min(63u,unsigned((a>>5)&63u)+unsigned((b>>5)&63u)),v=std::min(31u,unsigned(a&31u)+unsigned(b&31u));return uint16_t((r<<11)|(g<<5)|v);}
++class Radiance final:public Scene {
++ const unsigned family_;unsigned world_=0;uint32_t seed_=0,frame_=0;
++ int x_=0,y_=0,eye_=0,yaw_=0,horizon_=-1;
++ uint8_t *height_=nullptr,*material_=nullptr,*density_=nullptr,*cloud_=nullptr,*image_=nullptr;
++ uint16_t colors_[161]{},sky_[kHeight]{},emission_[64]{};
++ const Theme& theme()const{return themes[world_];}
++ int horizon()const{return horizon_<0?theme().horizon:horizon_;}
++ int center(int q8)const{const uint32_t p=uint32_t(q8)*2u+((seed_&255u)<<8);return 64*256+osc(p,4*256)+osc(p*2u+12000u,2*256);}
++ int datum(unsigned x)const{x&=127u;const int fall=world_==6?48:world_==7?56:world_==8?40:0;return fall?(x<=96?96-int(x*unsigned(fall)/96u):96-fall+int((x-96u)*unsigned(fall)/32u)):40;}
++ int desiredEye(int q8,float altitude)const{const unsigned x=unsigned(q8)&QMask;return lerp(datum(x>>8),datum((x>>8)+1),int(x&255u))+theme().margin+int(unit(altitude)*24.0f+0.5f);}
++ static unsigned column(int x,int y){return ((unsigned(y)>>9)&Mask)*Side+((unsigned(x)>>9)&Mask);}
++ void terrain(){
++  for(unsigned y=0;y<Side;++y)for(unsigned x=0;x<Side;++x){const unsigned wx=x*2+1,wy=y*2+1,i=y*Side+x;
++   const int a=noise(seed_,wx,wy,32),b=noise(seed_^0x51ed270bu,wx,wy,8),c=noise(seed_^0x9e3779b9u,wx,wy,4),base=datum(wx);
++   const int d=std::abs(int(wy)-center(int(wx*256))/256),ridge=255-std::abs(2*b-255);int h=base;unsigned m=1;
++   switch(world_){
++    case 0:{const int island=std::max(0,a-103);h=base+island*island/245+b/30;m=h>base+28?2u:h>base+12?3u:0u;if(m==0)h=base;break;}
++    case 1:{const int crest=sine(wx*512u+wy*1536u+unsigned(a)*48u);h=base+(crest+32768)/2600+b/48;m=crest>12000?2u:1u;break;}
++    case 2:{const int peak=std::max(0,255-std::abs(2*a-255)-92);h=base+peak*ridge/380+b/24;m=h>base+25?2u:3u;break;}
++    case 3:{const int lx=int(wx&15u)-8,ly=int(wy&15u)-8,cap=std::max(0,49-lx*lx-ly*ly);h=base+a/24+cap*(2+c/90)/6;m=cap>10?3u:1u;break;}
++    case 4:{const int lx=int(wx&31u)-16,ly=int(wy&31u)-16,rim=std::max(0,50-std::abs(lx*lx+ly*ly-120));h=base+a/20+rim/3;m=rim>24?2u:1u;break;}
++    case 5:{const int land=std::max(0,a-132);h=base+land*land/230+b/32;m=h>base+17?3u:0u;if(m==0)h=base;break;}
++    default:{const int tier=std::min(8,std::max(0,d-9+(a-128)/40)/4);h=base+tier*(world_==7?13:world_==6?11:8)+b/30;m=tier<1?0u:tier%3==0?3u:2u;if(world_==7&&tier>3&&ridge>215)h+=c/16;break;}
++   }
++   if(d<=5)h=base;else if(d<16)h=lerp(base,h,smooth((d-5)*256/11));
++   height_[i]=uint8_t(clamp(h,0,255));material_[i]=uint8_t(m);
++   density_[i]=uint8_t((noise(seed_^0x52414449u,wx,wy,32)*4+noise(seed_^0x4c554d45u,wx,wy,8)*3+c)/8);
++  }
++ }
++ // Four finite depth samples of time-varying world-space emissive density.
++ uint8_t glow(uint32_t wx,uint32_t wy,int height,unsigned layer)const{
++  const unsigned x=(wx>>8)&127u,y=(wy>>8)&127u;const int h=height-datum(x);
++  if(h<3||h>186)return 0;
++  const unsigned driftX=(wx+frame_*13u)>>9,driftY=(wy-frame_*9u)>>9;
++  const int n=density_[(driftY&Mask)*Side+(driftX&Mask)];
++  const uint32_t phase=x*512u+y*1024u+frame_*91u;
++  const int fold=osc(x*1024u+frame_*57u,10000)+osc(y*512u-frame_*43u,6000);
++  const int filament=255-std::abs(sine(phase+uint32_t(fold)))/128;
++  int a=0,b=0;
++  if(world_==0||world_==1||world_==2||world_==6||world_==7){
++   const int centerHeight=world_==2?111:world_==7?62:84;
++   const int envelope=std::max(0,70-std::abs(h-centerHeight));
++   const int ridge=std::max(0,filament-(world_==7?198:160));
++   const int striation=osc(x*4096u+y*2048u+frame_*131u,22);
++   a=ridge*envelope*std::max(24,n+striation)/110000;
++   b=std::max(0,filament-126)*std::max(0,62-std::abs(h-centerHeight-35))*std::max(32,255-n)/170000;
++   if(world_==7){const int pulse=2+osc(frame_*283u+x*8192u,2);a=a*pulse;b+=std::max(0,filament-229)*envelope/240;}
++  }else if(world_==3){
++   const int envelope=std::max(0,63-std::abs(h-65));a=std::max(0,n-111)*envelope/770;b=std::max(0,filament-184)*std::max(0,72-std::abs(h-42))/810;
++  }else if(world_==4){
++   const int envelope=std::max(0,96-std::abs(h-103));a=std::max(0,n+osc(phase+unsigned(h)*512u,48)-115)*envelope/940;b=std::max(0,146-n+osc(phase-unsigned(h)*768u,39))*envelope/1170;
++  }else{
++   const int envelope=std::max(0,49-std::abs(h-(world_==5?31:48)));a=std::max(0,n-85)*envelope/570;b=std::max(0,filament-132)*std::max(0,58-std::abs(h-60))/840;
++  }
++  const int weight=layer==0?3:layer==3?2:4;
++  return accumulate(0,unsigned(clamp(a*weight/4,0,10)),unsigned(clamp(b*weight/4,0,10)));
++ }
++ void buildColors(){const auto& t=theme();const RGB base[]={t.water,t.soil,t.rock,t.plant};
++  for(unsigned m=0;m<4;++m)for(unsigned shade=0;shade<4;++shade){const RGB lit=blend(blend(base[m],RGB{4,8,17},105),base[m],int(shade)*75);
++   colors_[1+m*4+shade]=pack(lit);
++   for(unsigned hue=0;hue<3;++hue)for(unsigned tier=0;tier<3;++tier){const unsigned power=1+tier*2;colors_[1+m*4+shade+16*(1+hue*3+tier)]=pack(addLight(lit,t.cloud0,t.cloud1,hue==2?0:power,hue==0?0:power));}
++  }
++  for(unsigned a=0;a<8;++a)for(unsigned b=0;b<8;++b)emission_[a*8+b]=pack(addLight(RGB{0,0,0},t.cloud0,t.cloud1,a,b));
++ }
++ void prepare(){const int hor=horizon(),focal=theme().focal,dx=sine(uint32_t(yaw_)+16384u),dy=sine(uint32_t(yaw_));
++  for(int y=0;y<kHeight;++y)sky_[y]=pack(blend(theme().sky0,theme().sky1,clamp(y*255/std::max(1,hor),0,255)));
++  for(int row=0;row<CH;++row)for(int col=0;col<CW;++col){const int px=col*5+2,py=row*6+3,rx=(dx-dy*(px-kWidth/2)/190)/128,ry=(dy+dx*(px-kWidth/2)/190)/128;const unsigned i=unsigned(row*CW+col);uint8_t prefix=0;
++   for(unsigned l=0;l<Layers;++l){const int z=distances[l],h=eye_-(py-hor)*z/focal;
++    const uint8_t light=glow(uint32_t(x_+rx*z),uint32_t(y_+ry*z),h,l);prefix=accumulate(prefix,light>>4,light&15u);cloud_[l*Cache+i]=prefix;}
++  }
++ }
++ void columns(unsigned begin,unsigned end,bool parallel){const int dx=sine(uint32_t(yaw_)+16384u),dy=sine(uint32_t(yaw_)),hor=horizon(),focal=theme().focal;
++  for(unsigned w=begin;w<end;++w){const int x=int(voxelColumn(w,parallel,false)),rx=(dx-dy*(x-kWidth/2)/190)/128,ry=(dy+dx*(x-kWidth/2)/190)/128;
++   uint32_t sx=uint32_t(x_+rx*2),sy=uint32_t(y_+ry*2);int ceiling=kHeight;uint8_t depth[kHeight];std::fill(depth,depth+kHeight,uint8_t(255));
++   for(int z=2;z<=Depth&&ceiling>0;++z){const unsigned wx=(sx>>9)&Mask,wy=(sy>>9)&Mask,i=wy*Side+wx;sx+=uint32_t(rx);sy+=uint32_t(ry);const int h=height_[i],n=(eye_-h)*focal;
++    if(!voxelVisible(n,z,ceiling-hor))continue;
++    const int top=std::max(0,hor+voxelDivideByDepth(n,unsigned(z),reciprocal[unsigned(z)]));const unsigned m=material_[i];int shade=2+(h-int(height_[wy*Side+((wx+1)&Mask)]))/4-(h-int(height_[((wy+1)&Mask)*Side+wx]))/6;
++    if(m==0)shade+=osc(wx*3100u+wy*1700u+frame_*41u,1);
++    shade=clamp(voxelFog(clamp(shade,1,3),0,clamp((z-34)*2,0,224)),0,3);
++    const int code=1+int(m)*4+shade;for(int y=ceiling-1;y>=top;--y){depth[y]=uint8_t(z);image_[y*kWidth+x]=uint8_t(y==top?std::min(1+int(m)*4+3,code+1):code);}ceiling=top;
++   }
++   for(int y=ceiling-1;y>=0;--y)image_[y*kWidth+x]=0;
++   for(int y=0;y<kHeight;++y){const unsigned n=prefixCount(depth[y]);if(n){auto& code=image_[y*kWidth+x];code=composite(code,reconstruct(cloud_+(n-1)*Cache,x,y));}}
++  }
++ }
++ void project(ComputeExecutor* worker){prepare();if(!worker){columns(0,kWidth,false);return;}worker->forRows(kWidth,[](void* p,unsigned a,unsigned b){static_cast<Radiance*>(p)->columns(a,b,true);},this);}
++ public:
++ explicit Radiance(unsigned family):family_(family){}
++ const SceneInfo& info()const override{return kInfo[RadiancePolarIndex+family_];}
++ bool supportsParallelUpdate()const override{return true;}
++ bool init(Arena& a,uint32_t seed,unsigned preset)override{height_=a.array<uint8_t>(Cells);material_=a.array<uint8_t>(Cells);density_=a.array<uint8_t>(Cells);cloud_=a.array<uint8_t>(Cache*Layers);image_=a.array<uint8_t>(Pixels);if(!height_||!material_||!density_||!cloud_||!image_)return false;
++  world_=family_*3+preset%3;seed_=seed?seed:info().default_seed;frame_=0;horizon_=-1;x_=9*256;y_=center(x_);eye_=desiredEye(x_,0.5f);yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);terrain();buildColors();project(nullptr);return !a.failed();}
++ // Frame/camera state advance every time; cloud-depth caches and native image
++ // are render products and can be rebuilt once after a hidden update group.
++ void advanceFrame(const FrameContext& f){++frame_;const int step=9+int(unit(f.params.x)*12.0f+0.5f),nx=(x_+step)&QMask,ny=center(nx),ne=clamp(desiredEye(nx,f.params.y),eye_-2,eye_+2);
++  if(ne>int(height_[column(nx,ny)])+8){x_=nx;y_=ny;eye_=ne;}yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);horizon_=f.horizon_row>=32?clamp(f.horizon_row,32,144):-1;}
++ void update(const FrameContext& f)override{advanceFrame(f);project(f.compute);}
++ void updateBatch(const FrameContext* frames,unsigned count)override{if(!count)return;for(unsigned i=0;i<count;++i)advanceFrame(frames[i]);project(frames[count-1].compute);}
++ void setHorizonRow(int16_t row,const Parameters&)override{horizon_=row>=32?clamp(row,32,144):-1;project(nullptr);}
++ void renderSpan(int x,int y,int count,uint16_t* dst,const RenderContext& r)const override{const auto sky=sky_[y];const uint16_t star=pack(theme().cloud1);const int sunx=world_==8?224:248,suny=33,rad=world_==8?20:9;
++  for(int k=0;k<count;++k){const int px=x+k;const unsigned code=image_[y*kWidth+px];if(code&&code<=160){dst[k]=colors_[code];continue;}
++   uint16_t c=sky;const int a=px-sunx,b=y-suny,d=a*a+b*b;if(d<rad*rad)c=mix565(star,sky,64);else if(d<(rad+9)*(rad+9))c=mix565(c,star,40);
++   if(y<80&&(px&3)==1&&(y&3)==1&&(mix(seed_+unsigned(px)*71u+unsigned(y)*319u)&63u)==0)c=star;
++   if(code>=193){c=add565(c,emission_[code-192]);if(code>=248)c=mix565(c,r.palette[240],20);}
++   dst[k]=c;
++  }}
++ uint64_t stateHash()const override{uint64_t h=hashBytes(height_,Cells);h=hashBytes(material_,Cells,h);h=hashBytes(density_,Cells,h);h=hashBytes(cloud_,Cache*Layers,h);h=hashBytes(image_,Pixels,h);h=hashWord(h,world_);h=hashWord(h,seed_);h=hashWord(h,frame_);h=hashWord(h,unsigned(x_));h=hashWord(h,unsigned(y_));h=hashWord(h,unsigned(eye_));h=hashWord(h,unsigned(yaw_));return hashWord(h,unsigned(horizon_));}
++#if !defined(ARDUINO)
++ void audit(RadianceAudit& a)const{unsigned active=0,dual=0;bool valid=true;for(int i=0;i<Cache;++i){unsigned prev=0;for(unsigned l=0;l<Layers;++l){const unsigned v=cloud_[l*Cache+i];valid=valid&&(v>>4)>=(prev>>4)&&(v&15u)>=(prev&15u);prev=v;}active+=prev!=0;dual+=(prev>>4)&&(prev&15u);}a={x_,y_,eye_,height_[column(x_,y_)],frame_,active,dual,valid};}
++#endif
++};
++static_assert(Cells*3+Cache*Layers+Pixels==99328,"arena accounting");
++static_assert(sizeof(Radiance)<1152,"bounded scene object");
++}
++Scene* makeRadiancePolar(){return new(std::nothrow)Radiance(0);}
++Scene* makeRadianceNebula(){return new(std::nothrow)Radiance(1);}
++Scene* makeRadianceExpeditions(){return new(std::nothrow)Radiance(2);}
++#if !defined(ARDUINO)
++bool radianceOracle(){
++ for(unsigned p=0;p<256;++p)for(unsigned a=0;a<16;++a)for(unsigned b=0;b<16;++b){const unsigned hi=std::min(15u,p/16+a),lo=std::min(15u,p%16+b);if(accumulate(uint8_t(p),a,b)!=hi*16+lo)return false;}
++ for(unsigned d=0;d<256;++d){unsigned n=0;for(int z:distances)n+=unsigned(z)<d;if(prefixCount(d)!=n)return false;}
++ std::array<uint8_t,Cache> field{};for(unsigned value:{0u,1u,16u,127u,255u}){field.fill(uint8_t(value));for(int y=0;y<kHeight;++y)for(int x=0;x<kWidth;++x)if(reconstruct(field.data(),x,y)!=value)return false;}
++ for(unsigned g=0;g<=16;++g)for(unsigned l=0;l<256;++l){const unsigned out=composite(uint8_t(g),uint8_t(l));if(!l&&out!=g)return false;if(g&&(out<1||out>160||(out-1)%16!=(g-1)%16))return false;if(!g&&l&&out<193)return false;}
++ return true;
++}
++bool inspectRadiance(const Scene& s,RadianceAudit& a){if(&s.info()!=&kInfo[RadiancePolarIndex]&& &s.info()!=&kInfo[RadianceNebulaIndex]&& &s.info()!=&kInfo[RadianceExpeditionsIndex])return false;static_cast<const Radiance&>(s).audit(a);return true;}
++#endif
++}}
++
++#endif
+diff --git a/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/target_object_probe.py b/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/target_object_probe.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..b1d3e9ab4d7e6794c110e53360c04c809d9563fe
+--- /dev/null
++++ b/experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/target_object_probe.py
+@@ -0,0 +1,129 @@
++"""Compile the frozen and exact Radiance kernels with classic ESP32 GCC 8.4."""
++
++from __future__ import annotations
++
++import hashlib
++import json
++from pathlib import Path
++import re
++import subprocess
++
++ROOT = Path(__file__).resolve().parents[4]
++OUT = ROOT / "out/radiance-exact-hotpath-001/target-object-probe"
++BIN = Path(r"C:/Users/_/.platformio/packages/toolchain-xtensa-esp32/bin")
++CC = BIN / "xtensa-esp32-elf-g++.exe"
++SIZE = BIN / "xtensa-esp32-elf-size.exe"
++NM = BIN / "xtensa-esp32-elf-nm.exe"
++OBJDUMP = BIN / "xtensa-esp32-elf-objdump.exe"
++BASELINE = ROOT / "experiments/voxel-worlds-003/research/radiance-exact-hotpath-001/reference/radiance_voxel_244194ff.cpp"
++SOURCE = ROOT / "src/population/radiance_voxel.cpp"
++VARIANTS = {
++    "baseline": [],
++    "hotpath": ["-DVISIONS_RADIANCE_EXACT_HOTPATH=1"],
++    "map_only": ["-DVISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP=1"],
++    "combined": ["-DVISIONS_RADIANCE_EXACT_HOTPATH=1", "-DVISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP=1"],
++}
++
++
++def sha256(path: Path) -> str:
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def run(args: list[str], output: Path) -> str:
++    result = subprocess.run(args, cwd=ROOT, text=True, capture_output=True)
++    output.write_text(result.stdout + result.stderr, encoding="utf-8")
++    if result.returncode:
++        raise RuntimeError(f"command failed ({result.returncode}): {args!r}\n{result.stderr}")
++    return result.stdout
++
++
++def method_sizes(nm_text: str) -> dict[str, int]:
++    found = {}
++    for line in nm_text.splitlines():
++        match = re.match(r"\s*[0-9a-fA-F]+\s+([0-9a-fA-F]+)\s+\w\s+.*Radiance::(prepare|columns)\(", line)
++        if match:
++            found[match.group(2)] = int(match.group(1), 16)
++    return found
++
++
++def section_sizes(size_text: str) -> dict[str, int]:
++    result = {}
++    for line in size_text.splitlines():
++        match = re.match(r"(\.(?:text|rodata)\.[^\s]+)\s+(\d+)", line)
++        if match:
++            result[match.group(1)] = int(match.group(2))
++    return result
++
++
++def stack_sizes(text: str) -> dict[str, int]:
++    result = {}
++    for line in text.splitlines():
++        if "Radiance::prepare()" in line:
++            result["prepare"] = int(line.split("\t")[1].split()[0])
++        if "Radiance::columns(" in line:
++            result["columns"] = int(line.split("\t")[1].split()[0])
++    return result
++
++
++def main() -> None:
++    if sha256(BASELINE) != "a7513564e3c40fe259e616ce5715c81636f8e5b4e3082bb04e7401ed20cfdbA8".lower():
++        raise RuntimeError("frozen 244194ff source hash changed")
++    if not CC.is_file():
++        raise FileNotFoundError(CC)
++    OUT.mkdir(parents=True, exist_ok=True)
++    results = []
++    compiler = subprocess.check_output([str(CC), "--version"], text=True)
++    common = [
++        "-std=gnu++17", "-mlongcalls", "-mtext-section-literals", "-fno-exceptions", "-fno-rtti",
++        "-fno-threadsafe-statics", "-fno-use-cxa-atexit", "-ffunction-sections", "-fdata-sections",
++        "-fstack-usage", "-MD", "-DARDUINO=10819", "-DARDUINO_ARCH_ESP32=1",
++        "-DVISIONS_PR_SCENES_028_036=1", "-I", str(ROOT / "include"),
++    ]
++    for variant, defines in VARIANTS.items():
++        source = BASELINE if variant == "baseline" else SOURCE
++        variant_dir = OUT / variant
++        variant_dir.mkdir(exist_ok=True)
++        for opt in ("O2", "O3"):
++            stem = f"radiance-{opt}"
++            obj = variant_dir / f"{stem}.o"
++            command = [str(CC), *common, f"-{opt}", *defines, "-c", str(source), "-o", str(obj)]
++            run(command, variant_dir / f"{stem}-compile.log")
++            size_text = run([str(SIZE), "-A", str(obj)], variant_dir / f"{stem}-size.txt")
++            nm_text = run([str(NM), "-S", "--size-sort", "-C", str(obj)], variant_dir / f"{stem}-nm.txt")
++            run([str(OBJDUMP), "-drC", str(obj)], variant_dir / f"{stem}-disasm.txt")
++            su = obj.with_suffix(".su")
++            sizes = section_sizes(size_text)
++            results.append({
++                "variant": variant,
++                "optimization": opt,
++                "source_sha256": sha256(source),
++                "object_sha256": sha256(obj),
++                "object_bytes": obj.stat().st_size,
++                "method_text_bytes": method_sizes(nm_text),
++                "text_section_bytes": sum(n for key, n in sizes.items() if key.startswith(".text.")),
++                "rodata_section_bytes": sum(n for key, n in sizes.items() if key.startswith(".rodata.")),
++                "stack_bytes": stack_sizes(su.read_text(encoding="utf-8")),
++                "artifacts": {"object": str(obj.relative_to(ROOT)), "size": str((variant_dir / f"{stem}-size.txt").relative_to(ROOT)),
++                              "disassembly": str((variant_dir / f"{stem}-disasm.txt").relative_to(ROOT)),
++                              "stack_usage": str(su.relative_to(ROOT))},
++                "command": command,
++            })
++    receipt = {
++        "scope": "Classic ESP32 GCC 8.4 translation-unit object audit; no linked IRAM map, board execution, or FPS claim",
++        "compiler": compiler,
++        "compiler_sha256": sha256(CC),
++        "baseline_source": str(BASELINE.relative_to(ROOT)),
++        "baseline_source_sha256": sha256(BASELINE),
++        "candidate_source": str(SOURCE.relative_to(ROOT)),
++        "candidate_source_sha256": sha256(SOURCE),
++        "results": results,
++    }
++    (OUT / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
++    for item in results:
++        print(item["variant"], item["optimization"], item["method_text_bytes"],
++              "text", item["text_section_bytes"], "rodata", item["rodata_section_bytes"],
++              "stack", item["stack_bytes"])
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/platformio.ini b/platformio.ini
+index 8166b556c9c4f037260c83ff67dc73c55ba5b592..9cdb1929e44725164c9f235b6f5264ba00b2353b 100644
+--- a/platformio.ini
++++ b/platformio.ini
+@@ -110,3 +110,24 @@ extends = env:cyd-serial-ota-amber003
+ build_flags =
+   ${env:cyd-serial-ota-amber003.build_flags}
+   -DVISIONS_PR_SCENES_028_036=1
++
++; Offline, opt-in exact Radiance hot-path candidate; never the default image.
++[env:cyd-serial-ota-pr-scenes-radexact]
++extends = env:cyd-serial-ota-pr-scenes-028-036
++build_flags =
++  ${env:cyd-serial-ota-pr-scenes-028-036.build_flags}
++  -DVISIONS_RADIANCE_EXACT_HOTPATH=1
++
++; Exact reconstruction-map alternative for the native/ET_REL A/B only.
++[env:cyd-serial-ota-pr-scenes-radexact-map]
++extends = env:cyd-serial-ota-pr-scenes-028-036
++build_flags =
++  ${env:cyd-serial-ota-pr-scenes-028-036.build_flags}
++  -DVISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP=1
++
++; Combined exact candidate for the full target build and later physical A/B.
++[env:cyd-serial-ota-pr-scenes-radexact-combined]
++extends = env:cyd-serial-ota-pr-scenes-radexact
++build_flags =
++  ${env:cyd-serial-ota-pr-scenes-radexact.build_flags}
++  -DVISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP=1
+diff --git a/src/population/population.cpp b/src/population/population.cpp
+index 1021456342ab56d7cc3df12064a4fef956a0824b..2baac92ee9db7cbcf96faa2b53932645af7b0698 100644
+--- a/src/population/population.cpp
++++ b/src/population/population.cpp
+@@ -19,6 +19,11 @@
+ #endif
+ 
+ namespace visions { namespace population {
++#if defined(VISIONS_RADIANCE_EXACT_HOTPATH) || defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
++constexpr size_t RadianceArenaBytes=99584;
++#else
++constexpr size_t RadianceArenaBytes=99328;
++#endif
+ const SceneInfo kInfo[SceneCount] = {
+   {"gate", "GATE", "Polar tunnel", "Perspective tunnel with cached quadrant geometry and three procedural materials", "Travel", "Twist", {"Ember vault", "Circuit throat", "Liquid aperture"}, 76800, 0x47415445u},
+   {"ashfire", "ASHFIRE", "Cellular heat", "Wind-driven stochastic heat diffusion with smooth reconstruction", "Fuel", "Crosswind", {"Furnace", "Spirit flames", "Solar corona"}, 19360, 0x41534846u},
+@@ -98,9 +103,9 @@ const SceneInfo kInfo[SceneCount] = {
+   ,{"nimbus-skies", "NIMBUS SKIES", "Layered cloud landscapes", "Animated cloud layers, alpine peaks and atmospheric depth", "Travel speed", "Eye height", {"Silver Cloudsea", "Sunset Anvil", "Boreal Cirrus"}, 100864, 0x4e494d53u}
+   ,{"nimbus-climes", "FLOATING CLIMES", "Layered cloud landscapes", "Cloudbound archipelagos, storm basins and rolling green hills", "Travel speed", "Eye height", {"Skyglass Archipelago", "Thunderhead Basin", "Emerald Stratus"}, 100864, 0x4e494d43u}
+   ,{"nimbus-expeditions", "CLOUD EXPEDITIONS", "Layered cloud landscapes", "Continuous descents through moving cloud decks and canyon terrain", "Travel speed", "Eye height", {"Veilfall Gorge", "Tempest Run", "Sunlit Cloudpass"}, 100864, 0x4e494d45u}
+-  ,{"radiance-polar", "POLAR RADIANCE", "Emissive voxel landscapes", "Folded auroral curtains above islands, dunes and alpine terrain", "Travel speed", "Eye height", {"Verdigris Aurora", "Magenta Veil", "Polar Crown"}, 99328, 0x52414450u}
+-  ,{"radiance-nebula", "NEBULAR REALMS", "Emissive voxel landscapes", "Luminous plumes, nebular bands and glowing estuary mist", "Travel speed", "Eye height", {"Helium Gardens", "Violet Nebula", "Stellar Estuary"}, 99328, 0x5241444eu}
+-  ,{"radiance-expeditions", "RADIANT EXPEDITIONS", "Emissive voxel landscapes", "Continuous descents through auroral, electrical and amber light fields", "Travel speed", "Eye height", {"Aurora Chasm", "Ionfall Run", "Amberlight Descent"}, 99328, 0x52414445u}
++  ,{"radiance-polar", "POLAR RADIANCE", "Emissive voxel landscapes", "Folded auroral curtains above islands, dunes and alpine terrain", "Travel speed", "Eye height", {"Verdigris Aurora", "Magenta Veil", "Polar Crown"}, RadianceArenaBytes, 0x52414450u}
++  ,{"radiance-nebula", "NEBULAR REALMS", "Emissive voxel landscapes", "Luminous plumes, nebular bands and glowing estuary mist", "Travel speed", "Eye height", {"Helium Gardens", "Violet Nebula", "Stellar Estuary"}, RadianceArenaBytes, 0x5241444eu}
++  ,{"radiance-expeditions", "RADIANT EXPEDITIONS", "Emissive voxel landscapes", "Continuous descents through auroral, electrical and amber light fields", "Travel speed", "Eye height", {"Aurora Chasm", "Ionfall Run", "Amberlight Descent"}, RadianceArenaBytes, 0x52414445u}
+ #endif
+ };
+ const SceneInfo& kOceanInfo = kInfo[OceanIndex];
+diff --git a/src/population/radiance_voxel.cpp b/src/population/radiance_voxel.cpp
+index 24cb1c5e670ef99bd889d68418facc9733578de9..5f53b8e3e34bca953cb838b7a5cc924defd3ccbd 100644
+--- a/src/population/radiance_voxel.cpp
++++ b/src/population/radiance_voxel.cpp
+@@ -9,6 +9,13 @@ namespace {
+ constexpr int Side=64,Mask=63,Cells=4096,QMask=32767,Pixels=kWidth*kHeight;
+ constexpr int CW=64,CH=40,Cache=CW*CH,Depth=168,Layers=4;
+ constexpr int distances[Layers]={18,38,72,124};
++#if defined(VISIONS_RADIANCE_EXACT_HOTPATH)
++#define VISIONS_RADIANCE_EXACT_DEPTH_CLASS 1
++#define VISIONS_RADIANCE_EXACT_PREPARE_RAYS 1
++#endif
++#if defined(VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP)
++#define VISIONS_RADIANCE_EXACT_RECONSTRUCT_ROW_LUT 1
++#endif
+ struct RGB { uint8_t r,g,b; };
+ struct Theme { RGB sky0,sky1,water,soil,rock,plant,cloud0,cloud1; int horizon,focal,margin; };
+ constexpr Theme themes[]={
+@@ -45,6 +52,35 @@ uint8_t reconstruct(const uint8_t* field,int x,int y){
+  auto channel=[&](unsigned shift){const int p=int((a>>shift)&15u),q=int((b>>shift)&15u),r=int((c>>shift)&15u),s=int((d>>shift)&15u);return unsigned(((p*(5-fx)+q*fx)*(6-fy)+(r*(5-fx)+s*fx)*fy+15)/30);};
+  return uint8_t(channel(4)*16u+channel(0));
+ }
++#if defined(VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP)
++struct ReconstructX { uint8_t left,right,fx; };
++ReconstructX reconstructX(int x){
++ const int u=clamp(x-2,0,(CW-1)*5),left=u/5,fx=u%5;
++ // At fx==0 the right sample has zero weight; otherwise left is at most 62.
++ return {uint8_t(left),uint8_t(left+(fx!=0)),uint8_t(fx)};
++}
++#if defined(VISIONS_RADIANCE_EXACT_RECONSTRUCT_ROW_LUT)
++// The 64-aligned row base leaves the low three bits for fy (0..5).
++constexpr std::array<uint16_t,kHeight> reconstructRows(){
++ std::array<uint16_t,kHeight> rows{};
++ for(int y=0;y<kHeight;++y){const int v=y<3?0:y-3>=(CH-1)*6?(CH-1)*6:y-3;rows[unsigned(y)]=uint16_t((v/6)*CW|(v%6));}
++ return rows;
++}
++constexpr auto reconstructionRows=reconstructRows();
++#endif
++uint8_t reconstructMapped(const uint8_t* field,const ReconstructX& x,int y){
++ int base,fy;
++#if defined(VISIONS_RADIANCE_EXACT_RECONSTRUCT_ROW_LUT)
++ const unsigned packed=reconstructionRows[unsigned(y)];base=int(packed&~7u);fy=int(packed&7u);
++#else
++ const int v=clamp(y-3,0,(CH-1)*6);base=(v/6)*CW;fy=v%6;
++#endif
++ const int next=base+(base<(CH-1)*CW?CW:0),fx=x.fx,c0=5-fx,c1=fx,f0=6-fy,f1=fy;
++ const unsigned a=field[base+x.left],b=field[base+x.right],c=field[next+x.left],d=field[next+x.right];
++ auto channel=[&](unsigned shift){const int p=int((a>>shift)&15u),q=int((b>>shift)&15u),r=int((c>>shift)&15u),s=int((d>>shift)&15u);return unsigned(((p*c0+q*c1)*f0+(r*c0+s*c1)*f1+15)/30);};
++ return uint8_t(channel(4)*16u+channel(0));
++}
++#endif
+ uint8_t composite(uint8_t ground,uint8_t light){
+  const unsigned a=std::min(7u,(unsigned(light>>4)+1u)/2u),b=std::min(7u,(unsigned(light&15u)+1u)/2u);
+  if(!a&&!b)return ground;
+@@ -57,6 +93,9 @@ uint16_t add565(uint16_t a,uint16_t b){const unsigned r=std::min(31u,unsigned(a>
+ class Radiance final:public Scene {
+  const unsigned family_;unsigned world_=0;uint32_t seed_=0,frame_=0;
+  int x_=0,y_=0,eye_=0,yaw_=0,horizon_=-1;
++#if defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
++ int16_t *prepare_rx_=nullptr,*prepare_ry_=nullptr;
++#endif
+  uint8_t *height_=nullptr,*material_=nullptr,*density_=nullptr,*cloud_=nullptr,*image_=nullptr;
+  uint16_t colors_[161]{},sky_[kHeight]{},emission_[64]{};
+  const Theme& theme()const{return themes[world_];}
+@@ -120,23 +159,66 @@ class Radiance final:public Scene {
+  }
+  void prepare(){const int hor=horizon(),focal=theme().focal,dx=sine(uint32_t(yaw_)+16384u),dy=sine(uint32_t(yaw_));
+   for(int y=0;y<kHeight;++y)sky_[y]=pack(blend(theme().sky0,theme().sky1,clamp(y*255/std::max(1,hor),0,255)));
+-  for(int row=0;row<CH;++row)for(int col=0;col<CW;++col){const int px=col*5+2,py=row*6+3,rx=(dx-dy*(px-kWidth/2)/190)/128,ry=(dy+dx*(px-kWidth/2)/190)/128;const unsigned i=unsigned(row*CW+col);uint8_t prefix=0;
++#if defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
++  // These rays depend on column and yaw only; retain row-major cache writes below.
++  for(int col=0;col<CW;++col){const int px=col*5+2,offset=px-kWidth/2;prepare_rx_[col]=int16_t((dx-dy*offset/190)/128);prepare_ry_[col]=int16_t((dy+dx*offset/190)/128);}
++#endif
++  for(int row=0;row<CH;++row)for(int col=0;col<CW;++col){const int py=row*6+3;const unsigned i=unsigned(row*CW+col);uint8_t prefix=0;
++#if defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
++   const int rx=prepare_rx_[col],ry=prepare_ry_[col];
++#else
++   const int px=col*5+2,rx=(dx-dy*(px-kWidth/2)/190)/128,ry=(dy+dx*(px-kWidth/2)/190)/128;
++#endif
+    for(unsigned l=0;l<Layers;++l){const int z=distances[l],h=eye_-(py-hor)*z/focal;
+     const uint8_t light=glow(uint32_t(x_+rx*z),uint32_t(y_+ry*z),h,l);prefix=accumulate(prefix,light>>4,light&15u);cloud_[l*Cache+i]=prefix;}
+   }
+  }
+  void columns(unsigned begin,unsigned end,bool parallel){const int dx=sine(uint32_t(yaw_)+16384u),dy=sine(uint32_t(yaw_)),hor=horizon(),focal=theme().focal;
+   for(unsigned w=begin;w<end;++w){const int x=int(voxelColumn(w,parallel,false)),rx=(dx-dy*(x-kWidth/2)/190)/128,ry=(dy+dx*(x-kWidth/2)/190)/128;
+-   uint32_t sx=uint32_t(x_+rx*2),sy=uint32_t(y_+ry*2);int ceiling=kHeight;uint8_t depth[kHeight];std::fill(depth,depth+kHeight,uint8_t(255));
++#if defined(VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP)
++   const auto reconstruct_x=reconstructX(x);
++#endif
++   uint32_t sx=uint32_t(x_+rx*2),sy=uint32_t(y_+ry*2);int ceiling=kHeight;uint8_t depth[kHeight];
++#if defined(VISIONS_RADIANCE_EXACT_DEPTH_CLASS)
++   std::fill(depth,depth+kHeight,uint8_t(Layers));
++#else
++   std::fill(depth,depth+kHeight,uint8_t(255));
++#endif
+    for(int z=2;z<=Depth&&ceiling>0;++z){const unsigned wx=(sx>>9)&Mask,wy=(sy>>9)&Mask,i=wy*Side+wx;sx+=uint32_t(rx);sy+=uint32_t(ry);const int h=height_[i],n=(eye_-h)*focal;
+     if(!voxelVisible(n,z,ceiling-hor))continue;
+     const int top=std::max(0,hor+voxelDivideByDepth(n,unsigned(z),reciprocal[unsigned(z)]));const unsigned m=material_[i];int shade=2+(h-int(height_[wy*Side+((wx+1)&Mask)]))/4-(h-int(height_[((wy+1)&Mask)*Side+wx]))/6;
+     if(m==0)shade+=osc(wx*3100u+wy*1700u+frame_*41u,1);
+     shade=clamp(voxelFog(clamp(shade,1,3),0,clamp((z-34)*2,0,224)),0,3);
+-    const int code=1+int(m)*4+shade;for(int y=ceiling-1;y>=top;--y){depth[y]=uint8_t(z);image_[y*kWidth+x]=uint8_t(y==top?std::min(1+int(m)*4+3,code+1):code);}ceiling=top;
++    const int code=1+int(m)*4+shade;
++#if defined(VISIONS_RADIANCE_EXACT_DEPTH_CLASS)
++    // Classify a visible depth once, then reuse that layer count for its pixels.
++    const uint8_t layer_count=uint8_t(prefixCount(unsigned(z)));
++#endif
++    for(int y=ceiling-1;y>=top;--y){
++#if defined(VISIONS_RADIANCE_EXACT_DEPTH_CLASS)
++     depth[y]=layer_count;
++#else
++     depth[y]=uint8_t(z);
++#endif
++     image_[y*kWidth+x]=uint8_t(y==top?std::min(1+int(m)*4+3,code+1):code);
++    }
++    ceiling=top;
+    }
+    for(int y=ceiling-1;y>=0;--y)image_[y*kWidth+x]=0;
+-   for(int y=0;y<kHeight;++y){const unsigned n=prefixCount(depth[y]);if(n){auto& code=image_[y*kWidth+x];code=composite(code,reconstruct(cloud_+(n-1)*Cache,x,y));}}
++   for(int y=0;y<kHeight;++y){
++#if defined(VISIONS_RADIANCE_EXACT_DEPTH_CLASS)
++    const unsigned n=depth[y];
++#else
++    const unsigned n=prefixCount(depth[y]);
++#endif
++    if(n){auto& code=image_[y*kWidth+x];
++#if defined(VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP)
++     code=composite(code,reconstructMapped(cloud_+(n-1)*Cache,reconstruct_x,y));
++#else
++     code=composite(code,reconstruct(cloud_+(n-1)*Cache,x,y));
++#endif
++    }
++   }
+   }
+  }
+  void project(ComputeExecutor* worker){prepare();if(!worker){columns(0,kWidth,false);return;}worker->forRows(kWidth,[](void* p,unsigned a,unsigned b){static_cast<Radiance*>(p)->columns(a,b,true);},this);}
+@@ -144,7 +226,15 @@ class Radiance final:public Scene {
+  explicit Radiance(unsigned family):family_(family){}
+  const SceneInfo& info()const override{return kInfo[RadiancePolarIndex+family_];}
+  bool supportsParallelUpdate()const override{return true;}
+- bool init(Arena& a,uint32_t seed,unsigned preset)override{height_=a.array<uint8_t>(Cells);material_=a.array<uint8_t>(Cells);density_=a.array<uint8_t>(Cells);cloud_=a.array<uint8_t>(Cache*Layers);image_=a.array<uint8_t>(Pixels);if(!height_||!material_||!density_||!cloud_||!image_)return false;
++ bool init(Arena& a,uint32_t seed,unsigned preset)override{height_=a.array<uint8_t>(Cells);material_=a.array<uint8_t>(Cells);density_=a.array<uint8_t>(Cells);cloud_=a.array<uint8_t>(Cache*Layers);image_=a.array<uint8_t>(Pixels);
++#if defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
++  prepare_rx_=a.array<int16_t>(CW);prepare_ry_=a.array<int16_t>(CW);
++#endif
++  if(!height_||!material_||!density_||!cloud_||!image_
++#if defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
++   ||!prepare_rx_||!prepare_ry_
++#endif
++  )return false;
+   world_=family_*3+preset%3;seed_=seed?seed:info().default_seed;frame_=0;horizon_=-1;x_=9*256;y_=center(x_);eye_=desiredEye(x_,0.5f);yaw_=clamp((center(x_+256)-center(x_-256))*18,-5000,5000);terrain();buildColors();project(nullptr);return !a.failed();}
+  // Frame/camera state advance every time; cloud-depth caches and native image
+  // are render products and can be rebuilt once after a hidden update group.
+@@ -165,7 +255,11 @@ class Radiance final:public Scene {
+  void audit(RadianceAudit& a)const{unsigned active=0,dual=0;bool valid=true;for(int i=0;i<Cache;++i){unsigned prev=0;for(unsigned l=0;l<Layers;++l){const unsigned v=cloud_[l*Cache+i];valid=valid&&(v>>4)>=(prev>>4)&&(v&15u)>=(prev&15u);prev=v;}active+=prev!=0;dual+=(prev>>4)&&(prev&15u);}a={x_,y_,eye_,height_[column(x_,y_)],frame_,active,dual,valid};}
+ #endif
+ };
++#if defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
++static_assert(Cells*3+Cache*Layers+Pixels+sizeof(int16_t)*CW*2==99584,"arena accounting");
++#else
+ static_assert(Cells*3+Cache*Layers+Pixels==99328,"arena accounting");
++#endif
+ static_assert(sizeof(Radiance)<1152,"bounded scene object");
+ }
+ Scene* makeRadiancePolar(){return new(std::nothrow)Radiance(0);}
+@@ -176,6 +270,9 @@ bool radianceOracle(){
+  for(unsigned p=0;p<256;++p)for(unsigned a=0;a<16;++a)for(unsigned b=0;b<16;++b){const unsigned hi=std::min(15u,p/16+a),lo=std::min(15u,p%16+b);if(accumulate(uint8_t(p),a,b)!=hi*16+lo)return false;}
+  for(unsigned d=0;d<256;++d){unsigned n=0;for(int z:distances)n+=unsigned(z)<d;if(prefixCount(d)!=n)return false;}
+  std::array<uint8_t,Cache> field{};for(unsigned value:{0u,1u,16u,127u,255u}){field.fill(uint8_t(value));for(int y=0;y<kHeight;++y)for(int x=0;x<kWidth;++x)if(reconstruct(field.data(),x,y)!=value)return false;}
++#if defined(VISIONS_RADIANCE_EXACT_RECONSTRUCT_MAP)
++ for(unsigned mode=0;mode<3;++mode){for(unsigned i=0;i<Cache;++i)field[i]=uint8_t(mode==0?i*37u+11u:mode==1?mix(i*0x9e3779b9u)&255u:((i/CW)^i)&255u);for(int y=0;y<kHeight;++y)for(int x=0;x<kWidth;++x)if(reconstructMapped(field.data(),reconstructX(x),y)!=reconstruct(field.data(),x,y))return false;}
++#endif
+  for(unsigned g=0;g<=16;++g)for(unsigned l=0;l<256;++l){const unsigned out=composite(uint8_t(g),uint8_t(l));if(!l&&out!=g)return false;if(g&&(out<1||out>160||(out-1)%16!=(g-1)%16))return false;if(!g&&l&&out<193)return false;}
+  return true;
+ }
+diff --git a/tests/population/test_radiance_voxel.cpp b/tests/population/test_radiance_voxel.cpp
+index 10871b7636a23668dd8ae29afe2a24a33502c1f2..6f71f406dc1d8e67ce4f1ba156f6fc259e05748e 100644
+--- a/tests/population/test_radiance_voxel.cpp
++++ b/tests/population/test_radiance_voxel.cpp
+@@ -11,7 +11,12 @@
+ using namespace visions;
+ using namespace visions::population;
+ namespace {
+-constexpr size_t Bytes=99328,Cells=4096,Cache=2560,EmissionOffset=Cells*3,ImageOffset=EmissionOffset+Cache*4;
++#if defined(VISIONS_RADIANCE_EXACT_HOTPATH) || defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
++constexpr size_t Bytes=99584;
++#else
++constexpr size_t Bytes=99328;
++#endif
++constexpr size_t Cells=4096,Cache=2560,EmissionOffset=Cells*3,ImageOffset=EmissionOffset+Cache*4;
+ void require(bool ok,const char* why){if(!ok){std::fprintf(stderr,"FAIL %s\n",why);std::exit(1);}}
+ struct Instance {
+  std::vector<uint32_t> words;Arena arena;std::unique_ptr<Scene> scene;

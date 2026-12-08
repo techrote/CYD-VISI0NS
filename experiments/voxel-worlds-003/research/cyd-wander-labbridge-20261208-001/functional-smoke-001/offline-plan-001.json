@@ -1,0 +1,72 @@
+{
+  "adapter_path": "C:\\Users\\_\\AppData\\Local\\Temp\\cyd-wander-review-e376edd06ef5416a61dbdeb195a496d0c8812784\\tools\\wander_ota_adapter.py",
+  "adapter_sha256": "efc508fd497faf7774316e39b556e4d18e35f3aef3a8d6484f34c41ff5adf3a2",
+  "app_bytes": 517904,
+  "app_sha256": "e2d5cc0e370d939a4efab598c142299080282b870c2dfe2b911e8114afef9d41",
+  "authorized_commit_token": "COMMIT WANDER b4:a6:4a:7a:fd:a8 b097e71334616b286b76ee65664813a01b61c620629316a98a3bfc03fc59ff01 e2d5cc0e370d939a4efab598c142299080282b870c2dfe2b911e8114afef9d41",
+  "bounded_game_sequence": [
+    "fresh Title: c,c,c (New Journey dialogue, Help, Explore), with bounded 250 ms no-TX waits",
+    "w for 2 seconds, then r for 2 seconds; query software status and check frames, position, heap, touch-ready, and zero input drops",
+    "w to stop, then verify position stable during a 400 ms no-TX interval",
+    "m then m for source-defined Explore/Pause/Explore controls",
+    "j then t to exercise source-defined Journal and Atlas opening inputs; no serial Back exists",
+    "require a successful normal save event from New Journey/menu; send s once only if no successful save was observed",
+    "send b once through the same open connection and verify A6 App0 VALID with adapter return guard"
+  ],
+  "firmware_inputs_sha256": "7d04d1b12a5f9d7e7c20986e43f1624e220e779602feb7c3e66bc3f379d8ac25",
+  "fresh_save_gate": [
+    "before LAB_READY, require UART diagnostics save0 NOT_FOUND then save1 NOT_FOUND",
+    "reject any save event before LAB_READY",
+    "query initial software status and require fresh region-0 zero-progress state",
+    "if any save-state evidence is missing or inconsistent, send no game keys and return with b"
+  ],
+  "helper_sha256": "5d60035a401a90318204ccd1fb0374bc3493d9f90e80192a0ce2dae0faec82de",
+  "historical_rollback": {
+    "closed_utc": "2026-12-08T20:11:21Z",
+    "image_state": 2,
+    "mac": "b4:a6:4a:7a:fd:a8",
+    "outcome": "rts_rollback_pass",
+    "receipt": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wander-labbridge-20261208-001\\trial-rts-001\\session.json",
+    "running_offset": 65536,
+    "scope": "historical evidence only; capture still requires a new live App0 status and HELLO gate",
+    "source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b"
+  },
+  "important_limits": [
+    "WANDER software status has no current-screen field; no UI screen appearance or visual correctness claim.",
+    "Game status has no request_id; each query is ordered and single-owner on the same UART.",
+    "Position/frame/heap checks prove software progression only; physical touch, route completeness, optical FPS, and full gameplay are not qualified.",
+    "The diagnostic proves both save slots absent at this boot only. No erase or factory reset is issued.",
+    "NVS writes occur only through ordinary game autosave/one explicit fallback save; A6 App0 and its partition table are not written."
+  ],
+  "manifest_sha256": "84ec877b27412858e013eb01e7f8696ea38a5f3226a2647ead9e13940955990c",
+  "outcome": "OFFLINE_PLAN_PASS_NO_PORT_OPENED",
+  "package_path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\cyd-wander-labbridge-20261208-001\\package\\CYD-WANDER-LABBRIDGE-d485ece6d0f9.zip",
+  "package_zip_sha256": "b097e71334616b286b76ee65664813a01b61c620629316a98a3bfc03fc59ff01",
+  "physical": false,
+  "port_opened": false,
+  "required_live_preflight": [
+    "validate exact package/current clean TempWANDER source and all firmware input hashes before COM open",
+    "open COM28 once with DTR=False and RTS=False",
+    "check current A6 App0 status and VALID slot through the unchanged adapter guard",
+    "check HELLO target MAC, board, inactive App1 offset/capacity, and running A6 source/tree",
+    "reuse this exact AuditPort from upload through LAB_READY, game commands, and b rollback"
+  ],
+  "resident_guard": {
+    "app0_offset": 65536,
+    "embedded_image_sha256": "66a2d27215486c49320d4580208126d073acfeebd3d916f71e20ecc4141d5299",
+    "image_state": "VALID",
+    "source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+    "source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b"
+  },
+  "schema": 1,
+  "serial_module_imported": false,
+  "source_commit": "d485ece6d0f942a752d712ecd4e0cf71bb5cd8ce",
+  "source_root": "C:\\Users\\_\\AppData\\Local\\Temp\\cyd-wander-review-e376edd06ef5416a61dbdeb195a496d0c8812784",
+  "source_tree_sha256": "50f10c50898569dca4d2c6a7ac63dcdccf126f99bb9744584a9438968819be77",
+  "target_mac": "b4:a6:4a:7a:fd:a8",
+  "target_slot": {
+    "capacity": 1572864,
+    "offset": 1638400,
+    "partition": "app1"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "outcome": "NEW_BOARD_INITIAL_QUALIFICATION_PASS",
+  "expected_mac": "b4:a6:4a:7a:fd:a8",
+  "owner_authorization": "Authorize installation and startup qualification",
+  "source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+  "app_sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da",
+  "running_selected_offset": 1638400,
+  "image_state": 2,
+  "raw_first_frame_self_test_pass": true,
+  "resident_update_without_buttons": true,
+  "physical_owner_image_acceptance": {
+    "status": "PASS",
+    "owner_quote": "Image and animation look amazing.",
+    "recorded_utc": "2026-12-08T18:17:13.358788+00:00"
+  },
+  "performance": "NOT_MEASURED_ON_THIS_BOARD",
+  "inputs": {
+    "intake-001.json": {
+      "bytes": 1602,
+      "sha256": "9dfc44eee7a365e34013fe69b5b5a5f913bb88888f855475c24978e17569398e"
+    },
+    "bootstrap-preparation-001.json": {
+      "bytes": 1140,
+      "sha256": "4665ff3b8017b1283472b0cb49fe778b93818237d56780886936599e710ae61c"
+    },
+    "install-002/receipt.json": {
+      "bytes": 7935,
+      "sha256": "8c41433ec750c49c4adc233e5c6f14a646e7e86d4244999f661515b628514b73"
+    },
+    "startup-001/receipt.json": {
+      "bytes": 15541,
+      "sha256": "b8e9b1c829f59e3bc10ab8db30055dafd24c8f9e3833f35424611a81010114b5"
+    },
+    "resident-qualification-001/receipt.json": {
+      "bytes": 12636,
+      "sha256": "063810de1e4efa69da16662718055dac033ce661b8efd72999edcae97794ee6e"
+    },
+    "audition-001/receipt.json": {
+      "bytes": 68006,
+      "sha256": "41606949501eb92340aefb905f3b04552548d82d388942ef8ff81c4dd479a474"
+    },
+    "offline-admission-tests-002.log": {
+      "bytes": 1858,
+      "sha256": "272c220364ac08f9517fa86fd6fa9edd03d8ddc305dd93c683d765a68292bbd7"
+    }
+  }
+}

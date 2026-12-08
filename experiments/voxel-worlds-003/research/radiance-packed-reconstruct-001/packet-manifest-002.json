@@ -1,0 +1,25 @@
+{
+  "base_checksums_sha256": "0f4c275235f87ffea10aaa777e37e3f57a91f977a914cc4cd486809556ed95b7",
+  "base_manifest_sha256": "1178ffd3e2218a06e3f19c97f8e61a5b093ceaebe94a665c52feed224be5a214",
+  "base_source_commit": "0b630a1f5b3614f489b61b36ed2f841cf809f811",
+  "base_source_tree": "8bdf009e4a7efb632ff14a937f343f4ddf824f49",
+  "corrections": [
+    "native timing range column is seven independent process runs, not three",
+    "Git tree 8bdf009e... differs from firmware-input fingerprint 9b46c192..."
+  ],
+  "created_utc": "2026-12-08T21:36:21.487694+00:00",
+  "errata_file": {
+    "bytes": 1205,
+    "path": "README-ERRATA-001.md",
+    "sha256": "0f99f09dbe523e6a45a2730afff87ba8761c92563080e133af0ca6e20f2e6ef7"
+  },
+  "kind": "additive erratum; original packet preserved",
+  "manifest_generator": {
+    "bytes": 2521,
+    "path": "add_errata_manifest.py",
+    "sha256": "8cf3856dbabf85061f2b0b38916f52bb807994bfc089ec59109dff3025c6dd4f"
+  },
+  "revision": 2,
+  "schema": 1,
+  "scope": "documentation only; original code, generated source, measurements, binaries, and checksums unchanged"
+}

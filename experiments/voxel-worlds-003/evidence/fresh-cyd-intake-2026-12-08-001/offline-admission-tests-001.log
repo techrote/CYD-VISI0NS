@@ -1,0 +1,15 @@
+test_auth_flag_without_execute_rejected_before_rom (test_bootstrap_admission.AdmissionTests.test_auth_flag_without_execute_rejected_before_rom) ... ok
+test_exact_prepared_package_and_private_backup_pass (test_bootstrap_admission.AdmissionTests.test_exact_prepared_package_and_private_backup_pass) ... ok
+test_execute_without_owner_flag_rejected_before_rom (test_bootstrap_admission.AdmissionTests.test_execute_without_owner_flag_rejected_before_rom) ... ok
+test_hardware_guards_survive_python_optimization (test_bootstrap_admission.AdmissionTests.test_hardware_guards_survive_python_optimization) ... ok
+test_wrong_backup_hash_rejected (test_bootstrap_admission.AdmissionTests.test_wrong_backup_hash_rejected) ... ok
+test_wrong_board_rejected (test_bootstrap_admission.AdmissionTests.test_wrong_board_rejected) ... ok
+test_wrong_factory_table_hash_rejected (test_bootstrap_admission.AdmissionTests.test_wrong_factory_table_hash_rejected) ... ok
+test_wrong_immutable_image_hash_rejected (test_bootstrap_admission.AdmissionTests.test_wrong_immutable_image_hash_rejected) ... ok
+test_wrong_source_commit_rejected (test_bootstrap_admission.AdmissionTests.test_wrong_source_commit_rejected) ... ok
+test_wrong_source_tree_rejected (test_bootstrap_admission.AdmissionTests.test_wrong_source_tree_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.522s
+
+OK

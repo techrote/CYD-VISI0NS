@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "scope": "Closed-run evidence only; phase labels follow physical A1/B1/B2/A2 installation order",
+  "expected_abba_phases": ["A1", "B1", "B2", "A2"],
+  "deadline_us": 83333,
+  "runs": [
+    {"phase": "A1", "run_id": "stellar-baseline-a1-002", "path": "../../stellar-baseline-a1-002"},
+    {"phase": "A1", "run_id": "stellar-repeat-baseline-a1-001", "path": "../../stellar-repeat-baseline-a1-001"},
+    {"phase": "A1", "run_id": "matrix-baseline-a1-001", "path": "../../matrix-baseline-a1-001"},
+    {"phase": "B1", "run_id": "stellar-combined-b1-001", "path": "../../stellar-combined-b1-001"},
+    {"phase": "B1", "run_id": "stellar-repeat-combined-b1-001", "path": "../../stellar-repeat-combined-b1-001"},
+    {"phase": "B1", "run_id": "matrix-combined-b1-001", "path": "../../matrix-combined-b1-001"},
+    {"phase": "B2", "run_id": "stellar-repeat-combined-b2-001", "path": "../../stellar-repeat-combined-b2-001"},
+    {"phase": "B2", "run_id": "matrix-combined-b2-001", "path": "../../matrix-combined-b2-001"},
+    {"phase": "A2", "run_id": "stellar-baseline-a2-001", "path": "../../stellar-baseline-a2-001"},
+    {"phase": "A2", "run_id": "stellar-repeat-baseline-a2-001", "path": "../../stellar-repeat-baseline-a2-001"},
+    {"phase": "A2", "run_id": "matrix-baseline-a2-001", "path": "../../matrix-baseline-a2-001"}
+  ]
+}

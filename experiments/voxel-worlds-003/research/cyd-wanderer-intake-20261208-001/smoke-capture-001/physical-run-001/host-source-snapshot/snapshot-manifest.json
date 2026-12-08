@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source_run": "physical-run-001",
+  "preserved_before_audit_fix": true,
+  "files": [
+    {
+      "file": "smoke_capture.py",
+      "bytes": 44758,
+      "sha256": "23f191297edfc3f9e7697d1ea21be580f7ddd588e0d40e7bc3dc90df130c805d"
+    },
+    {
+      "file": "test_smoke_capture.py",
+      "bytes": 4590,
+      "sha256": "dcfe7ee609f8e8b7d397c7934a9acc7220fe6da5b819a15b82f63fb03d43f51b"
+    },
+    {
+      "file": "live-status-fixture.json",
+      "bytes": 4060,
+      "sha256": "0865417b649fbd97f7cbe2c28fa718aba0c309ee531a08262353d34fd2fb79ad"
+    },
+    {
+      "file": "offline-plan-001.json",
+      "bytes": 5085,
+      "sha256": "bba6ae3c88a1cd13d35a8b9c3513dbe587deb9a92fd708cc2de990d5d54abea4"
+    }
+  ]
+}

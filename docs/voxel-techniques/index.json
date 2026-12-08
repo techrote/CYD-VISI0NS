@@ -26,6 +26,26 @@
       ]
     },
     {
+      "path": "docs/voxel-techniques/RADIANCE-EXACT-001.md",
+      "tags": [
+        "radiance",
+        "exact",
+        "prepared-ray",
+        "depth-class",
+        "bilinear",
+        "packed-lane",
+        "ABBA",
+        "10FPS",
+        "12FPS",
+        "new-board"
+      ],
+      "questions": [
+        "How did exact Radiance preparation and interpolation reduce target frame time?",
+        "How are packed nibble channels reconstructed without cross-lane carry?",
+        "Which gains are physically qualified and which remain host-only?"
+      ]
+    },
+    {
       "path": "docs/voxel-techniques/KERNELS.md",
       "tags": [
         "LX6",
@@ -179,7 +199,7 @@
       ],
       "all_samples_12fps_pass": 4608,
       "all_samples_28fps_pass": 0,
-      "scope": "Fixed-work attribution: cache→math compute0, same worker alias compute0→1. All final software pairs exact; both repeats improve every complete tail. Not ordinary scheduler or optical qualification."
+      "scope": "Fixed-work attribution: cache\u2192math compute0, same worker alias compute0\u21921. All final software pairs exact; both repeats improve every complete tail. Not ordinary scheduler or optical qualification."
     }
   },
   "baseline_measured_checkpoint": {

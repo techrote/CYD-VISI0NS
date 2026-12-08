@@ -1,0 +1,380 @@
+{
+  "scope": "Independent Root matrix-only recomputation from closed raw-capture result records",
+  "phase_cases": {
+    "A1": [
+      {
+        "scene": "radiance-polar",
+        "preset": 0,
+        "p50_us": 87085,
+        "max_us": 88156,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "5b1d8df879484cf5",
+        "state_hash": "b87d694f5260ac1a"
+      },
+      {
+        "scene": "radiance-polar",
+        "preset": 1,
+        "p50_us": 88001,
+        "max_us": 88121,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "396b00248d3f39f7",
+        "state_hash": "2b81b47eb24b98d4"
+      },
+      {
+        "scene": "radiance-polar",
+        "preset": 2,
+        "p50_us": 84975,
+        "max_us": 85133,
+        "misses_10fps": 0,
+        "misses_12fps": 95,
+        "frame_hash": "76ad8895349faabc",
+        "state_hash": "713f3961c2b7902e"
+      },
+      {
+        "scene": "radiance-nebula",
+        "preset": 0,
+        "p50_us": 86003,
+        "max_us": 86204,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "15f65045fcbf915c",
+        "state_hash": "e10f09a5b4783503"
+      },
+      {
+        "scene": "radiance-nebula",
+        "preset": 1,
+        "p50_us": 89005,
+        "max_us": 89113,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "df6796d6bdf65579",
+        "state_hash": "57405323f48c3fd2"
+      },
+      {
+        "scene": "radiance-nebula",
+        "preset": 2,
+        "p50_us": 91999,
+        "max_us": 92136,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "6449716b59519b82",
+        "state_hash": "363df4fd9c674da7"
+      },
+      {
+        "scene": "radiance-expeditions",
+        "preset": 0,
+        "p50_us": 89974,
+        "max_us": 90116,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "1b631548bd30a6ba",
+        "state_hash": "0dcd8d699d2b7e60"
+      },
+      {
+        "scene": "radiance-expeditions",
+        "preset": 1,
+        "p50_us": 91078,
+        "max_us": 92146,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "9882a59b9433f734",
+        "state_hash": "6d70756851c45eaf"
+      },
+      {
+        "scene": "radiance-expeditions",
+        "preset": 2,
+        "p50_us": 90008,
+        "max_us": 90198,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "d0f62fdbab2bacb8",
+        "state_hash": "c427ec6800b44c28"
+      }
+    ],
+    "B1": [
+      {
+        "scene": "radiance-polar",
+        "preset": 0,
+        "p50_us": 83078,
+        "max_us": 84153,
+        "misses_10fps": 0,
+        "misses_12fps": 43,
+        "frame_hash": "5b1d8df879484cf5",
+        "state_hash": "b87d694f5260ac1a"
+      },
+      {
+        "scene": "radiance-polar",
+        "preset": 1,
+        "p50_us": 84000,
+        "max_us": 84134,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "396b00248d3f39f7",
+        "state_hash": "2b81b47eb24b98d4"
+      },
+      {
+        "scene": "radiance-polar",
+        "preset": 2,
+        "p50_us": 80000,
+        "max_us": 80167,
+        "misses_10fps": 0,
+        "misses_12fps": 0,
+        "frame_hash": "76ad8895349faabc",
+        "state_hash": "713f3961c2b7902e"
+      },
+      {
+        "scene": "radiance-nebula",
+        "preset": 0,
+        "p50_us": 81081,
+        "max_us": 82201,
+        "misses_10fps": 0,
+        "misses_12fps": 0,
+        "frame_hash": "15f65045fcbf915c",
+        "state_hash": "e10f09a5b4783503"
+      },
+      {
+        "scene": "radiance-nebula",
+        "preset": 1,
+        "p50_us": 84008,
+        "max_us": 85043,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "df6796d6bdf65579",
+        "state_hash": "57405323f48c3fd2"
+      },
+      {
+        "scene": "radiance-nebula",
+        "preset": 2,
+        "p50_us": 88999,
+        "max_us": 89154,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "6449716b59519b82",
+        "state_hash": "363df4fd9c674da7"
+      },
+      {
+        "scene": "radiance-expeditions",
+        "preset": 0,
+        "p50_us": 85070,
+        "max_us": 86096,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "1b631548bd30a6ba",
+        "state_hash": "0dcd8d699d2b7e60"
+      },
+      {
+        "scene": "radiance-expeditions",
+        "preset": 1,
+        "p50_us": 87066,
+        "max_us": 88174,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "9882a59b9433f734",
+        "state_hash": "6d70756851c45eaf"
+      },
+      {
+        "scene": "radiance-expeditions",
+        "preset": 2,
+        "p50_us": 86002,
+        "max_us": 86206,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "d0f62fdbab2bacb8",
+        "state_hash": "c427ec6800b44c28"
+      }
+    ],
+    "B2": [
+      {
+        "scene": "radiance-polar",
+        "preset": 0,
+        "p50_us": 83078,
+        "max_us": 84153,
+        "misses_10fps": 0,
+        "misses_12fps": 43,
+        "frame_hash": "5b1d8df879484cf5",
+        "state_hash": "b87d694f5260ac1a"
+      },
+      {
+        "scene": "radiance-polar",
+        "preset": 1,
+        "p50_us": 84000,
+        "max_us": 84134,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "396b00248d3f39f7",
+        "state_hash": "2b81b47eb24b98d4"
+      },
+      {
+        "scene": "radiance-polar",
+        "preset": 2,
+        "p50_us": 80000,
+        "max_us": 80167,
+        "misses_10fps": 0,
+        "misses_12fps": 0,
+        "frame_hash": "76ad8895349faabc",
+        "state_hash": "713f3961c2b7902e"
+      },
+      {
+        "scene": "radiance-nebula",
+        "preset": 0,
+        "p50_us": 81059,
+        "max_us": 82137,
+        "misses_10fps": 0,
+        "misses_12fps": 0,
+        "frame_hash": "15f65045fcbf915c",
+        "state_hash": "e10f09a5b4783503"
+      },
+      {
+        "scene": "radiance-nebula",
+        "preset": 1,
+        "p50_us": 84006,
+        "max_us": 85043,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "df6796d6bdf65579",
+        "state_hash": "57405323f48c3fd2"
+      },
+      {
+        "scene": "radiance-nebula",
+        "preset": 2,
+        "p50_us": 88993,
+        "max_us": 89138,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "6449716b59519b82",
+        "state_hash": "363df4fd9c674da7"
+      },
+      {
+        "scene": "radiance-expeditions",
+        "preset": 0,
+        "p50_us": 85070,
+        "max_us": 86096,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "1b631548bd30a6ba",
+        "state_hash": "0dcd8d699d2b7e60"
+      },
+      {
+        "scene": "radiance-expeditions",
+        "preset": 1,
+        "p50_us": 87066,
+        "max_us": 88178,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "9882a59b9433f734",
+        "state_hash": "6d70756851c45eaf"
+      },
+      {
+        "scene": "radiance-expeditions",
+        "preset": 2,
+        "p50_us": 86000,
+        "max_us": 86210,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "d0f62fdbab2bacb8",
+        "state_hash": "c427ec6800b44c28"
+      }
+    ],
+    "A2": [
+      {
+        "scene": "radiance-polar",
+        "preset": 0,
+        "p50_us": 87085,
+        "max_us": 88150,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "5b1d8df879484cf5",
+        "state_hash": "b87d694f5260ac1a"
+      },
+      {
+        "scene": "radiance-polar",
+        "preset": 1,
+        "p50_us": 88001,
+        "max_us": 88121,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "396b00248d3f39f7",
+        "state_hash": "2b81b47eb24b98d4"
+      },
+      {
+        "scene": "radiance-polar",
+        "preset": 2,
+        "p50_us": 84975,
+        "max_us": 85134,
+        "misses_10fps": 0,
+        "misses_12fps": 95,
+        "frame_hash": "76ad8895349faabc",
+        "state_hash": "713f3961c2b7902e"
+      },
+      {
+        "scene": "radiance-nebula",
+        "preset": 0,
+        "p50_us": 86001,
+        "max_us": 86203,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "15f65045fcbf915c",
+        "state_hash": "e10f09a5b4783503"
+      },
+      {
+        "scene": "radiance-nebula",
+        "preset": 1,
+        "p50_us": 89002,
+        "max_us": 89103,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "df6796d6bdf65579",
+        "state_hash": "57405323f48c3fd2"
+      },
+      {
+        "scene": "radiance-nebula",
+        "preset": 2,
+        "p50_us": 91998,
+        "max_us": 92136,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "6449716b59519b82",
+        "state_hash": "363df4fd9c674da7"
+      },
+      {
+        "scene": "radiance-expeditions",
+        "preset": 0,
+        "p50_us": 89971,
+        "max_us": 90126,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "1b631548bd30a6ba",
+        "state_hash": "0dcd8d699d2b7e60"
+      },
+      {
+        "scene": "radiance-expeditions",
+        "preset": 1,
+        "p50_us": 91078,
+        "max_us": 92146,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "9882a59b9433f734",
+        "state_hash": "6d70756851c45eaf"
+      },
+      {
+        "scene": "radiance-expeditions",
+        "preset": 2,
+        "p50_us": 90008,
+        "max_us": 90198,
+        "misses_10fps": 0,
+        "misses_12fps": 96,
+        "frame_hash": "d0f62fdbab2bacb8",
+        "state_hash": "c427ec6800b44c28"
+      }
+    ]
+  },
+  "matrix_endpoints_across_phases": "PASS",
+  "input_results_sha256": {
+    "A1": "930c169646e2fc54462114c4915dd2b022832a2b7fb3952b8c290b7ae212b4fc",
+    "B1": "998758280f20c79cc478a4636446ebaff4f72921141ac404f0ea75b02eb52e44",
+    "B2": "da9bcc3af79884e4eeeb5166cb560712198dd1d9ed4fc16bd08723fd4c8cbfcd",
+    "A2": "5dacc80cd7767e6b14593cdf264df630c4f23380dd27c6f18c7f97cc88c7332d"
+  }
+}
