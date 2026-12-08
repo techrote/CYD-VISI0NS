@@ -183,6 +183,46 @@ class Radiance final:public Scene {
   const int weight=layer==0?3:layer==3?2:4;
   return accumulate(0,unsigned(clamp(a*weight/4,0,10)),unsigned(clamp(b*weight/4,0,10)));
  }
+#if defined(VISIONS_RADIANCE_GLOW_PRECALC)
+ // These values depend on column/layer/frame, never on cache row. Keep only
+ // four contexts on the owner's stack; no persistent field buffer is added.
+ struct GlowColumn { uint32_t phase;int16_t base,density,filament,striation,pulse; };
+ static_assert(sizeof(GlowColumn)<=16,"glow column scratch budget");
+ GlowColumn prepareGlowColumn(uint32_t wx,uint32_t wy)const{
+  const unsigned x=(wx>>8)&127u,y=(wy>>8)&127u;
+  const unsigned driftX=(wx+frame_*13u)>>9,driftY=(wy-frame_*9u)>>9;
+  const int n=density_[(driftY&Mask)*Side+(driftX&Mask)];
+  const uint32_t phase=x*512u+y*1024u+frame_*91u;
+  const int fold=osc(x*1024u+frame_*57u,10000)+osc(y*512u-frame_*43u,6000);
+  const int filament=255-std::abs(sine(phase+uint32_t(fold)))/128;
+  const bool striated=world_==0||world_==1||world_==2||world_==6||world_==7;
+  const int striation=striated?osc(x*4096u+y*2048u+frame_*131u,22):0;
+  const int pulse=world_==7?2+osc(frame_*283u+x*8192u,2):0;
+  return {phase,int16_t(datum(x)),int16_t(n),int16_t(filament),int16_t(striation),int16_t(pulse)};
+ }
+ uint8_t glowPrepared(const GlowColumn& g,int height,unsigned layer)const{
+  const int h=height-g.base;
+  if(h<3||h>186)return 0;
+  const int n=g.density,filament=g.filament;const uint32_t phase=g.phase;
+  int a=0,b=0;
+  if(world_==0||world_==1||world_==2||world_==6||world_==7){
+   const int centerHeight=world_==2?111:world_==7?62:84;
+   const int envelope=std::max(0,70-std::abs(h-centerHeight));
+   const int ridge=std::max(0,filament-(world_==7?198:160));
+   a=ridge*envelope*std::max(24,n+g.striation)/110000;
+   b=std::max(0,filament-126)*std::max(0,62-std::abs(h-centerHeight-35))*std::max(32,255-n)/170000;
+   if(world_==7){a=a*g.pulse;b+=std::max(0,filament-229)*envelope/240;}
+  }else if(world_==3){
+   const int envelope=std::max(0,63-std::abs(h-65));a=std::max(0,n-111)*envelope/770;b=std::max(0,filament-184)*std::max(0,72-std::abs(h-42))/810;
+  }else if(world_==4){
+   const int envelope=std::max(0,96-std::abs(h-103));a=std::max(0,n+osc(phase+unsigned(h)*512u,48)-115)*envelope/940;b=std::max(0,146-n+osc(phase-unsigned(h)*768u,39))*envelope/1170;
+  }else{
+   const int envelope=std::max(0,49-std::abs(h-(world_==5?31:48)));a=std::max(0,n-85)*envelope/570;b=std::max(0,filament-132)*std::max(0,58-std::abs(h-60))/840;
+  }
+  const int weight=layer==0?3:layer==3?2:4;
+  return accumulate(0,unsigned(clamp(a*weight/4,0,10)),unsigned(clamp(b*weight/4,0,10)));
+ }
+#endif
  void buildColors(){const auto& t=theme();const RGB base[]={t.water,t.soil,t.rock,t.plant};
   for(unsigned m=0;m<4;++m)for(unsigned shade=0;shade<4;++shade){const RGB lit=blend(blend(base[m],RGB{4,8,17},105),base[m],int(shade)*75);
    colors_[1+m*4+shade]=pack(lit);
@@ -196,6 +236,23 @@ class Radiance final:public Scene {
   // These rays depend on column and yaw only; retain row-major cache writes below.
   for(int col=0;col<CW;++col){const int px=col*5+2,offset=px-kWidth/2;prepare_rx_[col]=int16_t((dx-dy*offset/190)/128);prepare_ry_[col]=int16_t((dy+dx*offset/190)/128);}
 #endif
+#if defined(VISIONS_RADIANCE_GLOW_PRECALC)
+  // Per-cell prefixes are independent. Transpose preparation only, keeping
+  // every cell's four saturating contributions in the original layer order.
+  for(int col=0;col<CW;++col){
+#if defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
+   const int rx=prepare_rx_[col],ry=prepare_ry_[col];
+#else
+   const int px=col*5+2,rx=(dx-dy*(px-kWidth/2)/190)/128,ry=(dy+dx*(px-kWidth/2)/190)/128;
+#endif
+   GlowColumn contexts[Layers];
+   for(unsigned l=0;l<Layers;++l){const int z=distances[l];contexts[l]=prepareGlowColumn(uint32_t(x_+rx*z),uint32_t(y_+ry*z));}
+   for(int row=0;row<CH;++row){const int py=row*6+3;const unsigned i=unsigned(row*CW+col);uint8_t prefix=0;
+    for(unsigned l=0;l<Layers;++l){const int z=distances[l],h=eye_-(py-hor)*z/focal;
+     const uint8_t light=glowPrepared(contexts[l],h,l);prefix=accumulate(prefix,light>>4,light&15u);cloud_[l*Cache+i]=prefix;}
+   }
+  }
+#else
   for(int row=0;row<CH;++row)for(int col=0;col<CW;++col){const int py=row*6+3;const unsigned i=unsigned(row*CW+col);uint8_t prefix=0;
 #if defined(VISIONS_RADIANCE_EXACT_PREPARE_RAYS)
    const int rx=prepare_rx_[col],ry=prepare_ry_[col];
@@ -205,6 +262,7 @@ class Radiance final:public Scene {
    for(unsigned l=0;l<Layers;++l){const int z=distances[l],h=eye_-(py-hor)*z/focal;
     const uint8_t light=glow(uint32_t(x_+rx*z),uint32_t(y_+ry*z),h,l);prefix=accumulate(prefix,light>>4,light&15u);cloud_[l*Cache+i]=prefix;}
   }
+#endif
  }
  void columns(unsigned begin,unsigned end,bool parallel){const int dx=sine(uint32_t(yaw_)+16384u),dy=sine(uint32_t(yaw_)),hor=horizon(),focal=theme().focal;
   for(unsigned w=begin;w<end;++w){const int x=int(voxelColumn(w,parallel,false)),rx=(dx-dy*(x-kWidth/2)/190)/128,ry=(dy+dx*(x-kWidth/2)/190)/128;
