@@ -1,0 +1,522 @@
+{
+  "scope": "Post-install pinned esptool Python source inventory; read-only",
+  "recorded_utc": "2026-12-08T18:14:18.006175+00:00",
+  "tool_root": "C:\\Users\\_\\.platformio\\packages\\tool-esptoolpy",
+  "entry_version": "4.11.0",
+  "python": "3.13.16 (tags/v3.13.16:cbc944f, Sep 30 2026, 19:17:50) [MSC v.1944 64 bit (AMD64)]",
+  "python_path": "C:\\Users\\_\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "files": {
+    "ci/download_flasher_stubs.py": {
+      "bytes": 3061,
+      "sha256": "6a168a2b8a9a224b2b53d60e0d32d996dbbbb5cfa2efd4d91d8018e4b0adfebf"
+    },
+    "ci/patch_dev_release.py": {
+      "bytes": 997,
+      "sha256": "b42c29161a4910aaab7ba0278ad732520f4d6a189b40df3e45f67c27e9a2c6b0"
+    },
+    "esp_rfc2217_server/__init__.py": {
+      "bytes": 4559,
+      "sha256": "29b1ca912c5410baf58be132676fb56254def2dc16f6bc0f4e810ddc86c44222"
+    },
+    "esp_rfc2217_server/__main__.py": {
+      "bytes": 272,
+      "sha256": "7dc5a2468e2a7fdc9380caafd28f07fd38909c13193b920e3b699034da2cac8c"
+    },
+    "esp_rfc2217_server/esp_port_manager.py": {
+      "bytes": 3750,
+      "sha256": "b63202267a69433002de84cc10e13bb5b62f6f0a2546d5642999f4c217730902"
+    },
+    "esp_rfc2217_server/redirector.py": {
+      "bytes": 3121,
+      "sha256": "ce8c7cead9c45d2e5c7692c7ea4ef0965d656319cee94cf0c6fa739291aa5d66"
+    },
+    "esp_rfc2217_server.py": {
+      "bytes": 2046,
+      "sha256": "dbc1035b91212dad59ed2831207533596663628e5dceb7936a34e38897272fd3"
+    },
+    "espefuse/__init__.py": {
+      "bytes": 12343,
+      "sha256": "3f3d105b897e6d4a88191839326a52b7a7e4c0ccc80375b17a74823cb1ef70c6"
+    },
+    "espefuse/__main__.py": {
+      "bytes": 184,
+      "sha256": "b745013241faba62664ccc2ac7ef96779efc3ed87f72331d495b39b3b905c36c"
+    },
+    "espefuse/efuse/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "espefuse/efuse/base_fields.py": {
+      "bytes": 37267,
+      "sha256": "be5edc7ccadefe6ae7d5002509aef5d9a5f720e81466814cbdc4c99ff109aed8"
+    },
+    "espefuse/efuse/base_operations.py": {
+      "bytes": 36047,
+      "sha256": "2075dfecf81cf6070be67b2852560911adfd0baac0a013b67b0bce65b170e1d6"
+    },
+    "espefuse/efuse/csv_table_parser.py": {
+      "bytes": 9713,
+      "sha256": "d17300ea34f578ae0cdc6a3b0c7edce1e64d3586a56ccf063d9ec9b9e607a12f"
+    },
+    "espefuse/efuse/emulate_efuse_controller_base.py": {
+      "bytes": 8706,
+      "sha256": "bd4cb80ff5104995d39bba5b85a9d7cf90035cb773d5f047730bf4025efa5a5e"
+    },
+    "espefuse/efuse/esp32/__init__.py": {
+      "bytes": 116,
+      "sha256": "94a5906114b9af4185359f2591736f1d143517dff4ece691f1d4b5fed09d0f37"
+    },
+    "espefuse/efuse/esp32/emulate_efuse_controller.py": {
+      "bytes": 5206,
+      "sha256": "6b1855a6d0f86b330b91332b1c648db4d6786751d26fad1b582b27c41a2cdd22"
+    },
+    "espefuse/efuse/esp32/fields.py": {
+      "bytes": 17341,
+      "sha256": "ff4b54791b0f63415d1cc5a9818b17b38b999128104d8463e64ac3edb5432b16"
+    },
+    "espefuse/efuse/esp32/mem_definition.py": {
+      "bytes": 6233,
+      "sha256": "601c25ffd6a9b1d39e9ac8e80285b534def3452144932dc196675c98f7be5214"
+    },
+    "espefuse/efuse/esp32/operations.py": {
+      "bytes": 12619,
+      "sha256": "02259c2302dcd68047f013453d6ada6ef75781801c7f5c21e0b479186e7e08c1"
+    },
+    "espefuse/efuse/esp32c2/__init__.py": {
+      "bytes": 116,
+      "sha256": "94a5906114b9af4185359f2591736f1d143517dff4ece691f1d4b5fed09d0f37"
+    },
+    "espefuse/efuse/esp32c2/emulate_efuse_controller.py": {
+      "bytes": 5051,
+      "sha256": "5a6e37c7fbdbbe03161b9ebf32607eea35f3b9bed9fe36c715c36bdfc0c02175"
+    },
+    "espefuse/efuse/esp32c2/fields.py": {
+      "bytes": 14882,
+      "sha256": "a8534eba5ec67ee4fcab40c40a1f62b70272e453c4671b81893a16577200d2d4"
+    },
+    "espefuse/efuse/esp32c2/mem_definition.py": {
+      "bytes": 5584,
+      "sha256": "2e754c358c6454efe929617010a5539aa785df9a0858636ce00b3472cf2d24e6"
+    },
+    "espefuse/efuse/esp32c2/operations.py": {
+      "bytes": 11933,
+      "sha256": "f4a4bf28f1384d5d04a3d5b356ce11d7c084bbad2a101383f0b9da80d47928bd"
+    },
+    "espefuse/efuse/esp32c3/__init__.py": {
+      "bytes": 116,
+      "sha256": "94a5906114b9af4185359f2591736f1d143517dff4ece691f1d4b5fed09d0f37"
+    },
+    "espefuse/efuse/esp32c3/emulate_efuse_controller.py": {
+      "bytes": 3067,
+      "sha256": "62bc2e24c078c7a60d4f9e299571c19a2ba3d6b85b72554b41d2f7ccfc6775b1"
+    },
+    "espefuse/efuse/esp32c3/fields.py": {
+      "bytes": 18255,
+      "sha256": "6cb12cef86988bcade311696bdeb69038c70eee25d5df2d5636743aae16433da"
+    },
+    "espefuse/efuse/esp32c3/mem_definition.py": {
+      "bytes": 7519,
+      "sha256": "7fdab1ad4ae4c5fe2344afae1d41337d0c27dacce7129b4c8201bb1742016f79"
+    },
+    "espefuse/efuse/esp32c3/operations.py": {
+      "bytes": 13789,
+      "sha256": "8b2d5dc457547768075a7ad41de1d90bbcde0c72437052dc42dbb66f799f2bb3"
+    },
+    "espefuse/efuse/esp32c5/__init__.py": {
+      "bytes": 116,
+      "sha256": "94a5906114b9af4185359f2591736f1d143517dff4ece691f1d4b5fed09d0f37"
+    },
+    "espefuse/efuse/esp32c5/emulate_efuse_controller.py": {
+      "bytes": 3062,
+      "sha256": "3fa21b415e3fea0f7e0b56f993407b9ec8a643a55132c17c346e2767e13b6d28"
+    },
+    "espefuse/efuse/esp32c5/fields.py": {
+      "bytes": 20306,
+      "sha256": "53cd389676cba2622857e500b949b6e2b0a29bfc71e22572fea79171aa7e4dcc"
+    },
+    "espefuse/efuse/esp32c5/mem_definition.py": {
+      "bytes": 6646,
+      "sha256": "23e06fa679ab741641dfd5ff546d1a0df207ff452080a1a897372a93e4f97a57"
+    },
+    "espefuse/efuse/esp32c5/operations.py": {
+      "bytes": 13218,
+      "sha256": "f7562ad0e2808af06cd04cb44f8b11084ffbaec365dafc70d30e5077da994c95"
+    },
+    "espefuse/efuse/esp32c5beta3/__init__.py": {
+      "bytes": 116,
+      "sha256": "94a5906114b9af4185359f2591736f1d143517dff4ece691f1d4b5fed09d0f37"
+    },
+    "espefuse/efuse/esp32c5beta3/emulate_efuse_controller.py": {
+      "bytes": 3075,
+      "sha256": "66e0eabed0f55b7cb8866e8acd79051fdb33e85336f5a37baa5f976da0628548"
+    },
+    "espefuse/efuse/esp32c5beta3/fields.py": {
+      "bytes": 18894,
+      "sha256": "1e715720e6e6e2cd6a03352d190dd9e888f082a4b2a1375ff1265fac276ad195"
+    },
+    "espefuse/efuse/esp32c5beta3/mem_definition.py": {
+      "bytes": 6652,
+      "sha256": "748b59d0cf0b040dda424ae361a423a5f98d3f1a07849b0886997514274af2dc"
+    },
+    "espefuse/efuse/esp32c5beta3/operations.py": {
+      "bytes": 13542,
+      "sha256": "4ba047c9a3d78e4deb6c7748e40b132a81d5baa88e884ea5d429dfeaed7e74cc"
+    },
+    "espefuse/efuse/esp32c6/__init__.py": {
+      "bytes": 116,
+      "sha256": "94a5906114b9af4185359f2591736f1d143517dff4ece691f1d4b5fed09d0f37"
+    },
+    "espefuse/efuse/esp32c6/emulate_efuse_controller.py": {
+      "bytes": 3062,
+      "sha256": "062688db88ca4e2c0cc0ce73ae2f7ac1bddf84bfefba9ee77e02d505bf4b00ac"
+    },
+    "espefuse/efuse/esp32c6/fields.py": {
+      "bytes": 19615,
+      "sha256": "21cc719f9686864138c12db1fba8e6a495c7a2afacb15d046289c1b6fc3267ec"
+    },
+    "espefuse/efuse/esp32c6/mem_definition.py": {
+      "bytes": 6646,
+      "sha256": "8f53652031453746b36f6234c2fd1f626ca199ff4da48bfc90a80e4fc63518d9"
+    },
+    "espefuse/efuse/esp32c6/operations.py": {
+      "bytes": 14407,
+      "sha256": "fef485a2f34442eaa7c4e4b7ca200e2e81a20d5ddead410122e30e74bfd6dffa"
+    },
+    "espefuse/efuse/esp32c61/__init__.py": {
+      "bytes": 116,
+      "sha256": "94a5906114b9af4185359f2591736f1d143517dff4ece691f1d4b5fed09d0f37"
+    },
+    "espefuse/efuse/esp32c61/emulate_efuse_controller.py": {
+      "bytes": 3064,
+      "sha256": "5ae39c0d679ab37235782c85a61946629aa5034f139d91e3f4447d611f9e9c07"
+    },
+    "espefuse/efuse/esp32c61/fields.py": {
+      "bytes": 18485,
+      "sha256": "260883eed2effcac947598edd7677939e32f741dd32c9e548bc00e90b28dadd2"
+    },
+    "espefuse/efuse/esp32c61/mem_definition.py": {
+      "bytes": 6339,
+      "sha256": "09c62c3f3500c6884c12adfafcc2562012873763f1e353158e11ecd57ea0d047"
+    },
+    "espefuse/efuse/esp32c61/operations.py": {
+      "bytes": 13229,
+      "sha256": "a84c81443dd673f0c4db7a14274af6f614644974e62593296e16ae33c08c0e67"
+    },
+    "espefuse/efuse/esp32h2/__init__.py": {
+      "bytes": 116,
+      "sha256": "94a5906114b9af4185359f2591736f1d143517dff4ece691f1d4b5fed09d0f37"
+    },
+    "espefuse/efuse/esp32h2/emulate_efuse_controller.py": {
+      "bytes": 3039,
+      "sha256": "0dee5e39976667f28d7e31fffa8304c56872c113e26de0e4bf0c1f9fe674631b"
+    },
+    "espefuse/efuse/esp32h2/fields.py": {
+      "bytes": 18690,
+      "sha256": "83b5c1f0ce4d30b1af0055f68ccddb10ef748c194e354d31513f6fe4625cab0a"
+    },
+    "espefuse/efuse/esp32h2/mem_definition.py": {
+      "bytes": 6727,
+      "sha256": "e6277095827525b24427e7311992a53903c24c817d08f95d14537e4dd5d8550d"
+    },
+    "espefuse/efuse/esp32h2/operations.py": {
+      "bytes": 14963,
+      "sha256": "d3eaa0dcffe4c56cec366bbcd174a97a610dda10e10d35490bb4374099d6d417"
+    },
+    "espefuse/efuse/esp32h21/__init__.py": {
+      "bytes": 116,
+      "sha256": "94a5906114b9af4185359f2591736f1d143517dff4ece691f1d4b5fed09d0f37"
+    },
+    "espefuse/efuse/esp32h21/emulate_efuse_controller.py": {
+      "bytes": 3041,
+      "sha256": "fd3afe34bb4777840ee0e1cb7da1bbd0d1156470d1486f6b68914e4e1b6331fe"
+    },
+    "espefuse/efuse/esp32h21/fields.py": {
+      "bytes": 18006,
+      "sha256": "9ebb2416b712dcccb3b808817d1c6cf480b0f756de18f00fe87d79a79ebf122d"
+    },
+    "espefuse/efuse/esp32h21/mem_definition.py": {
+      "bytes": 6647,
+      "sha256": "54412051b973ca9b7e73203f38d265d69a7728773bdd4bea261697423936ee55"
+    },
+    "espefuse/efuse/esp32h21/operations.py": {
+      "bytes": 13505,
+      "sha256": "cf17caad749c5f638e61995c5ea75366394b5e93f0c5ed158a82dc1a5d98d378"
+    },
+    "espefuse/efuse/esp32h2beta1/__init__.py": {
+      "bytes": 116,
+      "sha256": "94a5906114b9af4185359f2591736f1d143517dff4ece691f1d4b5fed09d0f37"
+    },
+    "espefuse/efuse/esp32h2beta1/emulate_efuse_controller.py": {
+      "bytes": 3074,
+      "sha256": "0bd4be3289404eac517f0efd048de23d63cbf2ee5f4fd24e27822653725c48b7"
+    },
+    "espefuse/efuse/esp32h2beta1/fields.py": {
+      "bytes": 18856,
+      "sha256": "da644a16f44bf92d7217e237f568fbf216cc67521fd8ea31f7740a4df4285057"
+    },
+    "espefuse/efuse/esp32h2beta1/mem_definition.py": {
+      "bytes": 6393,
+      "sha256": "63a04e739fd368f85c4a611a5cd9d34d491364e74667640593286c73f3ebf010"
+    },
+    "espefuse/efuse/esp32h2beta1/operations.py": {
+      "bytes": 14442,
+      "sha256": "82f4a619bde109d8328eb1ce8b019a9d435dfee0f0cec72223abaa3cf1b33d18"
+    },
+    "espefuse/efuse/esp32h4/__init__.py": {
+      "bytes": 116,
+      "sha256": "94a5906114b9af4185359f2591736f1d143517dff4ece691f1d4b5fed09d0f37"
+    },
+    "espefuse/efuse/esp32h4/emulate_efuse_controller.py": {
+      "bytes": 3039,
+      "sha256": "dd09a0600eaec61738c46a79f752e5077210c58d9e747e263ef9970bc7775524"
+    },
+    "espefuse/efuse/esp32h4/fields.py": {
+      "bytes": 18350,
+      "sha256": "7215ad2cba189e9a4794357a684a36682bc85021f501f145b566b6565e4f1fb8"
+    },
+    "espefuse/efuse/esp32h4/mem_definition.py": {
+      "bytes": 6719,
+      "sha256": "2fec700c8512d54460f7a7949c5b6946749c994004631bb17bd9a09d31d9c76c"
+    },
+    "espefuse/efuse/esp32h4/operations.py": {
+      "bytes": 12782,
+      "sha256": "bd427b98841307ae35ec52deeffeff9e1d876208ccdb249da69762bfd8d00a6a"
+    },
+    "espefuse/efuse/esp32p4/__init__.py": {
+      "bytes": 116,
+      "sha256": "94a5906114b9af4185359f2591736f1d143517dff4ece691f1d4b5fed09d0f37"
+    },
+    "espefuse/efuse/esp32p4/emulate_efuse_controller.py": {
+      "bytes": 3062,
+      "sha256": "b7fb6a8cec5e3ea45cf46e34be36ee7768fe7375a7c3ff3f490145a24eddd0e0"
+    },
+    "espefuse/efuse/esp32p4/fields.py": {
+      "bytes": 24077,
+      "sha256": "d2a67a49d7e709eb2eadaecbcf28a0187ee798170ef9e67da6b997aa928616dc"
+    },
+    "espefuse/efuse/esp32p4/mem_definition.py": {
+      "bytes": 7378,
+      "sha256": "2ef730df4e34e71b168e75f67e22e47020be704bad2d1cec049a1f54f34540c9"
+    },
+    "espefuse/efuse/esp32p4/operations.py": {
+      "bytes": 13228,
+      "sha256": "b8016625c0b8fff08a7680eef7fcc3594979aa77fe6c1a91b3195ec6fc01ab33"
+    },
+    "espefuse/efuse/esp32s2/__init__.py": {
+      "bytes": 116,
+      "sha256": "94a5906114b9af4185359f2591736f1d143517dff4ece691f1d4b5fed09d0f37"
+    },
+    "espefuse/efuse/esp32s2/emulate_efuse_controller.py": {
+      "bytes": 3073,
+      "sha256": "cd055e0513511786a5e2a0d8c0c4953b9f5b700b7c698ff07d0dc97f8d07a31f"
+    },
+    "espefuse/efuse/esp32s2/fields.py": {
+      "bytes": 20062,
+      "sha256": "9397ff84f22f42e5c8460d033d50bea12ab8bfdce1edc23a31f2da8a747b8d62"
+    },
+    "espefuse/efuse/esp32s2/mem_definition.py": {
+      "bytes": 8108,
+      "sha256": "e326f639c36aede2347c8b0df05893b8ab6a77d8dee754221b67578f7defa057"
+    },
+    "espefuse/efuse/esp32s2/operations.py": {
+      "bytes": 16248,
+      "sha256": "c1a3cd0c1f6b56894b0e3e40abe4f58fb3f7b7335e8b634e7606c391ec1f7c29"
+    },
+    "espefuse/efuse/esp32s3/__init__.py": {
+      "bytes": 116,
+      "sha256": "94a5906114b9af4185359f2591736f1d143517dff4ece691f1d4b5fed09d0f37"
+    },
+    "espefuse/efuse/esp32s3/emulate_efuse_controller.py": {
+      "bytes": 3067,
+      "sha256": "318cfd02e34c9c4df27f1b58ccd4b6262866d1990144726ef31fb6b7c4c886aa"
+    },
+    "espefuse/efuse/esp32s3/fields.py": {
+      "bytes": 20592,
+      "sha256": "277f6738ef7e5ef89570a1882770fd0e75132249a8f58ccec584c65caa4a3c37"
+    },
+    "espefuse/efuse/esp32s3/mem_definition.py": {
+      "bytes": 7010,
+      "sha256": "67c591e12d3ac06bc9ff3672e49f7826451fc873029f47b76fa4fd963c838d6e"
+    },
+    "espefuse/efuse/esp32s3/operations.py": {
+      "bytes": 16187,
+      "sha256": "ff1e89c7ed6edec536c6a55b2ce7043eab3c5970be8a49db37d987288f21248c"
+    },
+    "espefuse/efuse/esp32s3beta2/__init__.py": {
+      "bytes": 116,
+      "sha256": "94a5906114b9af4185359f2591736f1d143517dff4ece691f1d4b5fed09d0f37"
+    },
+    "espefuse/efuse/esp32s3beta2/emulate_efuse_controller.py": {
+      "bytes": 3081,
+      "sha256": "84a15c95df067c252fb1f1da06836306a16663b060c9e8d9e497471d8f7323c8"
+    },
+    "espefuse/efuse/esp32s3beta2/fields.py": {
+      "bytes": 20085,
+      "sha256": "2f1419c12007ec8b6a1b1a17eb7e49e46bba50baa4eed0259a6f6b1980c96744"
+    },
+    "espefuse/efuse/esp32s3beta2/mem_definition.py": {
+      "bytes": 6778,
+      "sha256": "4bba889b91903fa1b2a23f02fea710bacf5b6941c93a8f5eac575e114356caa7"
+    },
+    "espefuse/efuse/esp32s3beta2/operations.py": {
+      "bytes": 18523,
+      "sha256": "905e051369686994fad1d176dbbd9612fd1db2d7305e47057cf40a2499e443d9"
+    },
+    "espefuse/efuse/mem_definition_base.py": {
+      "bytes": 8436,
+      "sha256": "2021a0df6c71361d945039153d8d89e86f120d9c08b6604cd56324bf2342eefb"
+    },
+    "espefuse/efuse/util.py": {
+      "bytes": 1416,
+      "sha256": "a985ada0aa21b7ec10fe2e9dd7e694ed5329bef6475de9156fe247cdc26be65e"
+    },
+    "espefuse.py": {
+      "bytes": 1407,
+      "sha256": "28c595e8313eecab3deea8d91efef9448d5ebc70d3e634e23749a970d7da1887"
+    },
+    "espsecure/__init__.py": {
+      "bytes": 68334,
+      "sha256": "fcf5041f014bd6a6ba3e012177a42fd7f6456c0e2bf10f05a3eede376c5ca421"
+    },
+    "espsecure/__main__.py": {
+      "bytes": 186,
+      "sha256": "ddeede56e0b7bc1e369533af5469f8c104dbecdf5f0c7ddbb01002775a909cc4"
+    },
+    "espsecure/esp_hsm_sign/__init__.py": {
+      "bytes": 5796,
+      "sha256": "6994519dda250aecc9cc3306587577770a793c7b19b40ab75723456b8eff5a4e"
+    },
+    "espsecure/esp_hsm_sign/exceptions.py": {
+      "bytes": 1956,
+      "sha256": "dd4e2c96f2c1be66ecaeb8f9ea045c777704fabc31477a153d4eaf3fe355e641"
+    },
+    "espsecure.py": {
+      "bytes": 1412,
+      "sha256": "3cf5074df8905a1db30665614c256c0c309fcc608b174610446fbd41e28cf93c"
+    },
+    "esptool/__init__.py": {
+      "bytes": 47413,
+      "sha256": "2f86a15ae953549d01ee2c32247f107a70ac9f9da8f144dcf9bdbdeed2049b28"
+    },
+    "esptool/__main__.py": {
+      "bytes": 246,
+      "sha256": "3e7e2e7a93b3d5e0327a19b89af6687af633dd186d7afe84916b5418aea2a06b"
+    },
+    "esptool/bin_image.py": {
+      "bytes": 55545,
+      "sha256": "bd150606f530073465c7e98363dc83f02de76121a504ffebadf4370b22140481"
+    },
+    "esptool/cmds.py": {
+      "bytes": 60484,
+      "sha256": "3471115b836b24dacb08534d613067c1e2535cb3c312e36e7749d24747939372"
+    },
+    "esptool/config.py": {
+      "bytes": 3166,
+      "sha256": "bfeacfaa457a10866d816385622427987a45b480d255ce1f10a41aba64f7ab07"
+    },
+    "esptool/loader.py": {
+      "bytes": 72038,
+      "sha256": "260c1463f05718c8ff04c1e532a0355004b3411993607418042f274e1df725bf"
+    },
+    "esptool/reset.py": {
+      "bytes": 6891,
+      "sha256": "410334df7cb09cafc01efa8d32acb1903bbc5ba6f03df3a0b39823c433b0edef"
+    },
+    "esptool/targets/__init__.py": {
+      "bytes": 1248,
+      "sha256": "ad255cbc22c70f8ba5f52d88d33a59275403fc841b62ac15dcb7d0e3019f4eb5"
+    },
+    "esptool/targets/esp32.py": {
+      "bytes": 16609,
+      "sha256": "32b5e7f8b3e971705f57bb9cdf54e847eefd96e2168baa6120d3643beb224bb5"
+    },
+    "esptool/targets/esp32c2.py": {
+      "bytes": 6679,
+      "sha256": "a68a3b4d9732ff35d2c43ca5b1da06e97798614ac982ab9bd4379329a1aa6d40"
+    },
+    "esptool/targets/esp32c3.py": {
+      "bytes": 10610,
+      "sha256": "0bc66c372babd9d33c883b0f08ba40568ab97fd661b259c1ec79c95093b146aa"
+    },
+    "esptool/targets/esp32c5.py": {
+      "bytes": 8027,
+      "sha256": "13fb992dd0dcaa3382d8434592c31fae32f7b08f6c420f6ab854508b2c73a54c"
+    },
+    "esptool/targets/esp32c5beta3.py": {
+      "bytes": 4088,
+      "sha256": "c32e10467de0ae3a00ba697ca35deb2b71ea202696728429c32f511a79e81992"
+    },
+    "esptool/targets/esp32c6.py": {
+      "bytes": 8526,
+      "sha256": "bdf9a873bfc8efc9b747dd0d6068794bbc83eae3e7439ce1013a53b830e534ee"
+    },
+    "esptool/targets/esp32c61.py": {
+      "bytes": 4890,
+      "sha256": "67eef69b583641dbc00206a8ee4ac58ab9f4089d7780cb53821af493b4bc56a9"
+    },
+    "esptool/targets/esp32c6beta.py": {
+      "bytes": 742,
+      "sha256": "38fee302133144f41a46597765496555b968de575c56c7af436562158f550e55"
+    },
+    "esptool/targets/esp32h2.py": {
+      "bytes": 3817,
+      "sha256": "c6d5b0ca33585766ee996cf493779e85f2a0b890362bcc0129d17f765adb0dc5"
+    },
+    "esptool/targets/esp32h21.py": {
+      "bytes": 3552,
+      "sha256": "9adae6b673ca6d54e32d17c6800f82e7b232dd132ff75ade35c39dd0ccef4c9a"
+    },
+    "esptool/targets/esp32h2beta1.py": {
+      "bytes": 5671,
+      "sha256": "4aa774c34fcfab325c0ea2e833962c3f1b6df74338d5f7d0dccb64ddf4ed60f3"
+    },
+    "esptool/targets/esp32h2beta2.py": {
+      "bytes": 1314,
+      "sha256": "02f33803ab6581a3b37a6458cafa159314626ef17281a1527719308fbd279781"
+    },
+    "esptool/targets/esp32h4.py": {
+      "bytes": 7102,
+      "sha256": "b17e11d9589c2cef0f1248ce49697994f7c26dc89c8d79824bf2f4289bc465f4"
+    },
+    "esptool/targets/esp32p4.py": {
+      "bytes": 13936,
+      "sha256": "f73e83feedf605d087e07969bd9e615c75aa2684e0e3a3be75a355d4d5883c11"
+    },
+    "esptool/targets/esp32s2.py": {
+      "bytes": 12063,
+      "sha256": "ca57b0dd31cfb8c0ba3420ce785f5cf665740d70cf7e0f63569afaaf149266da"
+    },
+    "esptool/targets/esp32s3.py": {
+      "bytes": 15302,
+      "sha256": "2629fdde0f4ea7d0d56011e83506cf49a161aec219f1901ef38b119f3c2c421f"
+    },
+    "esptool/targets/esp32s3beta2.py": {
+      "bytes": 1033,
+      "sha256": "5ac8d911668c45786c9e6b87d1ed264d0460745b1e2261e3ae41e5bf619df192"
+    },
+    "esptool/targets/esp8266.py": {
+      "bytes": 6305,
+      "sha256": "5f8464bda77bf08506add07ff2d01a8e62dbeccf1d0bacb5c65e187ad081b52f"
+    },
+    "esptool/uf2_writer.py": {
+      "bytes": 2999,
+      "sha256": "7d56647d3a0d79fb1d684d2d52aa2679e762c00bd08946d6577e5608b498bde6"
+    },
+    "esptool/util.py": {
+      "bytes": 6647,
+      "sha256": "65fc59e4db77d24d42f3536bde1120093571aacaaf8505c529720d6d94266056"
+    },
+    "esptool.py": {
+      "bytes": 1402,
+      "sha256": "7e6833367b891629474c7717eb1689178377c1b13be286016ef72ee2c4e269a9"
+    },
+    "package-postinstall.py": {
+      "bytes": 2445,
+      "sha256": "67c8562d36cf4e9d38a35db753e67b46a8c67977e53d96f73195f21dc215e08f"
+    },
+    "setup.py": {
+      "bytes": 542,
+      "sha256": "64f4cbb04a0c1b8e6b3b9ab6ec08159357a01640b3c7a3e08898582a887d035e"
+    }
+  }
+}

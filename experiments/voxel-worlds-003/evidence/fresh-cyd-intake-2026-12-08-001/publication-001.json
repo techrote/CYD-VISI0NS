@@ -1,0 +1,268 @@
+{
+  "outcome": "PASS",
+  "scope": "Closed new-board onboarding packet and current documentation; active agent outputs excluded",
+  "checked_utc": "2026-12-08T18:19:40.484138+00:00",
+  "head_before": "7d96aab883f8aaeba5d810d106bd869bf471f91e",
+  "branch": "lab/fresh-cyd-20261208-001",
+  "installed_source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+  "firmware_input_tree": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+  "staged_count_before_receipt": 64,
+  "files": {
+    "README.md": {
+      "bytes": 17991,
+      "sha256": "eb48dadc8576de43d19f9758ef43468fea34282818c0ce1e87200f9c9e6d2ddc"
+    },
+    "docs/CURRENT-STATE.md": {
+      "bytes": 27666,
+      "sha256": "5842e3a518779dfc13a97721d3daad438e4f561612fdf204a44d6e6a36053be4"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/README.md": {
+      "bytes": 6500,
+      "sha256": "c3c2f7b28945a7d635a534eae60b7ba6cbc6768c0c87b5aa2ffbf1c261eca517"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/audition-001/receipt.json": {
+      "bytes": 68006,
+      "sha256": "41606949501eb92340aefb905f3b04552548d82d388942ef8ff81c4dd479a474"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/audition-001/uart.jsonl": {
+      "bytes": 86673,
+      "sha256": "6a6250e7a726abae2f741050301076316d4e662fd2a1fc5f43cb034fdb05c5ea"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/audition.py": {
+      "bytes": 4162,
+      "sha256": "b96018c2876ff413125a9b191e31a3dde63e9926d792fc40f12acbb33d12ea1a"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/bootstrap-plan-001.json": {
+      "bytes": 1347,
+      "sha256": "feb8afd1501ba0fb481f25d69ba5f4cb5a3a89d703e7008bed50f10a8a290b61"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/bootstrap-plan-002.json": {
+      "bytes": 1679,
+      "sha256": "ef868773287b0244fa1a511cd33b627c294f14296e9351029e9a8bebe49fe168"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/bootstrap-plan-optimized-python-001.json": {
+      "bytes": 1347,
+      "sha256": "feb8afd1501ba0fb481f25d69ba5f4cb5a3a89d703e7008bed50f10a8a290b61"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/bootstrap-preparation-001.json": {
+      "bytes": 1140,
+      "sha256": "4665ff3b8017b1283472b0cb49fe778b93818237d56780886936599e710ae61c"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/bootstrap-source244-001/README.md": {
+      "bytes": 1150,
+      "sha256": "d784787fe7e9c1a3576d788ee0e871d74d54b838f7811d9e047b111cf8664050"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/bootstrap-source244-001/firmware/boot_app0.bin": {
+      "bytes": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/bootstrap-source244-001/firmware/bootloader.bin": {
+      "bytes": 17536,
+      "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/bootstrap-source244-001/firmware/firmware.bin": {
+      "bytes": 986112,
+      "sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/bootstrap-source244-001/firmware/partitions.bin": {
+      "bytes": 3072,
+      "sha256": "ab7a19ebb0ea19e684687802f2d8f199225a270c6b7dd72d73e8a8876f382e73"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/bootstrap-source244-001/manifest.json": {
+      "bytes": 3183,
+      "sha256": "be3a1a2e7b11b23f0a3e027cae9205cbefd0184b6acf83b871ab62d42215c6b5"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/bootstrap-source244-001/original-manifest.json": {
+      "bytes": 2752,
+      "sha256": "b3350dcc1765e7486d5c9459d0c348020b6289b5bb590382b62555649e2ba6a0"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/bootstrap-source244-001/ota-app-only/firmware/firmware.bin": {
+      "bytes": 986112,
+      "sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/bootstrap-source244-001/ota-app-only/manifest.json": {
+      "bytes": 2258,
+      "sha256": "322e5e2199ae74f768356f1f4cce8dc2d98fc843ea2ad6b8b5fe039ab8d1927a"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/bootstrap-source244-001/partitions-dual-ota.csv": {
+      "bytes": 208,
+      "sha256": "79b5ddf11d975662d8a7a3ceb4297bcd7d3afeca04caed09cce293d781929f73"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/bootstrap.py": {
+      "bytes": 8001,
+      "sha256": "5edabccb995a4b624fa9cb84d9027aee6c621a5b0d4ffdc0640161c0dab18592"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/esptool-source-inventory-001.json": {
+      "bytes": 20222,
+      "sha256": "aee6e19b735292594c2bc94f803a4f48f7717ed7bebf330d19189765c6021b13"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/handover-before-intake.md": {
+      "bytes": 52026,
+      "sha256": "dac082cef48071ec45bee81f180c8e280254090fe9a63e1c6dc56e0c5be50d37"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-001/00-read_mac.log": {
+      "bytes": 495,
+      "sha256": "7c56d796f0420be7b4bfb2df944827bfa728127c1c5acdf75c6db63c900b69ba"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-001/01-flash_id.log": {
+      "bytes": 575,
+      "sha256": "26ea35f617d500708bbf05aac87deb2c7ef2d1b5b7260b0a2799b3f41b0ff12f"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-001/02-read_flash.log": {
+      "bytes": 591,
+      "sha256": "59fdfaf548f66d845649f6f6892f670ccec2942d2dff4cd31a4f1c73947fdfd6"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-001/factory-table-before-write.bin": {
+      "bytes": 4096,
+      "sha256": "8edc409c4d09a6ac4cb2b3029ad9aaf2edcd2c5e0e89137861b1018a7d21ee15"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-001/receipt.json": {
+      "bytes": 4112,
+      "sha256": "e255ae76d521913ce8aef99aebd3852cf6dacadf13568b9291b466a50bf7628b"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-001/staged/boot_app0.bin": {
+      "bytes": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-001/staged/bootloader.bin": {
+      "bytes": 17536,
+      "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-001/staged/firmware.bin": {
+      "bytes": 986112,
+      "sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-001/staged/partitions.bin": {
+      "bytes": 3072,
+      "sha256": "ab7a19ebb0ea19e684687802f2d8f199225a270c6b7dd72d73e8a8876f382e73"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-002/00-read_mac.log": {
+      "bytes": 495,
+      "sha256": "7c56d796f0420be7b4bfb2df944827bfa728127c1c5acdf75c6db63c900b69ba"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-002/01-flash_id.log": {
+      "bytes": 576,
+      "sha256": "53ffa8c3f1d66984f6223a38b9273ae92db4cdc036ba9cb6bed77159ec5852c1"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-002/02-read_flash.log": {
+      "bytes": 592,
+      "sha256": "7e068e1ad7f88010a08874c2b1e5ca615c5f996fcce9803ea41fd535b46a5946"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-002/03-read_flash.log": {
+      "bytes": 594,
+      "sha256": "d342f01579ee4ca4c65d773a8725a9c934b3cc54467844a902cf09eaa0485bff"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-002/04-read_mac.log": {
+      "bytes": 496,
+      "sha256": "25a400946b1d81a5a8817cce80050b80febee58ab4b6241b108f35da1d572521"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-002/05-write_flash.log": {
+      "bytes": 2730,
+      "sha256": "41457bb48b5cf7429100d000aeb785f17b96da566140470a1c1bd53f012caa8c"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-002/06-verify_flash.log": {
+      "bytes": 1470,
+      "sha256": "7e1bb3a1dfd286adb09ca987adeaeaccb30ae920cca3c525ab2de0a42f1ddf2b"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-002/factory-table-after-confirmation.bin": {
+      "bytes": 4096,
+      "sha256": "8edc409c4d09a6ac4cb2b3029ad9aaf2edcd2c5e0e89137861b1018a7d21ee15"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-002/factory-table-before-write.bin": {
+      "bytes": 4096,
+      "sha256": "8edc409c4d09a6ac4cb2b3029ad9aaf2edcd2c5e0e89137861b1018a7d21ee15"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-002/receipt.json": {
+      "bytes": 7935,
+      "sha256": "8c41433ec750c49c4adc233e5c6f14a646e7e86d4244999f661515b628514b73"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-002/staged/boot_app0.bin": {
+      "bytes": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-002/staged/bootloader.bin": {
+      "bytes": 17536,
+      "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-002/staged/firmware.bin": {
+      "bytes": 986112,
+      "sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/install-002/staged/partitions.bin": {
+      "bytes": 3072,
+      "sha256": "ab7a19ebb0ea19e684687802f2d8f199225a270c6b7dd72d73e8a8876f382e73"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/intake-001.json": {
+      "bytes": 1602,
+      "sha256": "9dfc44eee7a365e34013fe69b5b5a5f913bb88888f855475c24978e17569398e"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/offline-admission-tests-001.log": {
+      "bytes": 1420,
+      "sha256": "2e9601752d75238dff08b4469fbacc99a9aafa391320c2b97c9e318463095a34"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/offline-admission-tests-002.log": {
+      "bytes": 1858,
+      "sha256": "272c220364ac08f9517fa86fd6fa9edd03d8ddc305dd93c683d765a68292bbd7"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/onboarding-summary-001.json": {
+      "bytes": 1742,
+      "sha256": "af0ce4a9f152c14eebb9a2894522376f63b2e8cccace8d30c49dd33ecc8b693b"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/original-partition-table.bin": {
+      "bytes": 4096,
+      "sha256": "8edc409c4d09a6ac4cb2b3029ad9aaf2edcd2c5e0e89137861b1018a7d21ee15"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/prepare_bootstrap.py": {
+      "bytes": 5328,
+      "sha256": "391cd8d8d681eb5432e542ea176b5f4155c42dd27bcdfdf5b30dfa4118661756"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/qualify_onboarding.py": {
+      "bytes": 3143,
+      "sha256": "b605c36eb2251c46423f6c3c3081248a9efb1125c94c0b33386616d9bf4660cb"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/record-validation-001.json": {
+      "bytes": 8127,
+      "sha256": "98de2c34f76b1665d23abe334afe19302cc324041b2396594375044065e099da"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/record-validation-002.json": {
+      "bytes": 462,
+      "sha256": "9089c62f72739cdc31ef1a2b413b22191148604406089638f4431f567a95ece1"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/resident-qualification-001/01-preflight.uart.jsonl": {
+      "bytes": 4863,
+      "sha256": "a83d51770833e0d7fc63ea094ccf5c9a05008b38a3c8c0d84178c01d0453d742"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/resident-qualification-001/02-normal-commit-retained-first-frame.uart.jsonl": {
+      "bytes": 3612533,
+      "sha256": "56bc659ff0c8e7bde8aec7c7bd45962b69b2ebee2488e1c1182c709b7dc6e141"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/resident-qualification-001/receipt.json": {
+      "bytes": 12636,
+      "sha256": "063810de1e4efa69da16662718055dac033ce661b8efd72999edcae97794ee6e"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/rom-flash-identification-001.log": {
+      "bytes": 517,
+      "sha256": "83a70f74aa27cf1d38450fd7a57b0aefb380517103354d64b196707921641d9f"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/startup-001/receipt.json": {
+      "bytes": 15541,
+      "sha256": "b8e9b1c829f59e3bc10ab8db30055dafd24c8f9e3833f35424611a81010114b5"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/startup-001/uart.jsonl": {
+      "bytes": 15451,
+      "sha256": "ccd90e34ce0fa8d347686692d5a5b4063ccca0914e54baef4000c6de77784ea0"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/startup.py": {
+      "bytes": 3918,
+      "sha256": "7dfd3c755307e37df914e69d97e30456a3dc1844e5468652d09b59970479c32d"
+    },
+    "experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/test_bootstrap_admission.py": {
+      "bytes": 3467,
+      "sha256": "599ff72ba53a6b748cc538b5a4e370482f13797ad6bdd2afdc14faaa72c710b6"
+    },
+    "experiments/voxel-worlds-003/serial-ota-prototype/LUNA-HANDOVER.md": {
+      "bytes": 52452,
+      "sha256": "6101db55acb94ba98ed60bf7b1eea94dad03472e168b063d077a1d4a429ad439"
+    }
+  }
+}

@@ -1,18 +1,55 @@
 # Luna handover: voxel graphics and physical testing
 
-## Current resumption pointer — PAUSED 2026-12-05
+## Current resumption pointer — 8 December 2026
 
-Owner requested comprehensive recording and a stop before reboot. All physical runs are closed, COM28 released, and no testing should resume automatically. Read [the reboot checkpoint](../evidence/reboot-checkpoint-2026-12-05-001/README.md) and [current board record](../../../docs/CURRENT-STATE.md) first.
+The owner has resumed the graphics epic and added testing/support for
+https://github.com/techrote/CYD-WANDER and
+https://github.com/techrote/CYD-WANDERER. Remote agents may update those
+repositories intermittently: pin each tested head and return independent
+source-bound findings, without disturbing their working branches.
 
-Installed source 244194ff7912/tree ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b, app a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da, 986112 B, selected/running0x10000 VALID, first-frame PASS. No reflash is needed. Mission COM28/MAC b8:bb:11:82:b2:24; root is sole hardware owner; open serial with DTR=RTS=false. New subagents use Luna/max, offline only.
+**New mission specimen:** COM28/MAC `b4:a6:4a:7a:fd:a8`, classic ESP32-D0WD-V3
+rev3.1,4MiB flash. The previous MAC `b8:bb:11:82:b2:24` is a different board;
+its December5 performance evidence is historical, not new-board qualification.
+Root alone owns serial/hardware; newly delegated agents use Luna/max offline.
+Current branch: `lab/fresh-cyd-20261208-001`, forked from7d96aab to preserve
+source244 while the prior lab branch has advanced remotely. Do not overwrite
+its mainline/Prism reconciliation.
 
-The installed source 244 image passes **32 ABBA cohorts / 3,072 measured frames** across eight baseline-selected representatives. Equal N4 complete-interval P50 falls **47.87–65.30%**. All modes retain the same 504-step native final image/state endpoint. This is a same-image fixed-work comparison; the new all 72 ordinary playback is deferred.
+The owner explicitly authorized installation and startup qualification.
+[Fresh-board evidence](../evidence/fresh-cyd-intake-2026-12-08-001/README.md)
+retains the private factory-backup identity, observed factory table, scoped
+new-MAC package,13 offline admission tests, reviewed installer, verified four
+ROM writes, initial software-reset liveness and normal resident commit.
+The standard old-layout migration guard was not weakened.
 
-Original baseline144 cohorts/13824 samples/all 144 finalpairs PASS; new candidate smoke2+fixed32/3264 samples/all 34 finalpairs PASS. Exact source fingerprints, raw UART, native pixels, freezes, analyses and negative attempts are retained. Final runtime is AuroraFjords p0/palette2, batch1/prepare1/compute1/parallel1, window16/cap30/benchsteps1/HUDoff/damageoff, params(.5,.5)/horizonauto/unpaused and advancing. Power-on still defaults to Amber003 worker/batchoff.
+Installed app: clean source `244194ff7912dbb7edfe845def887e81677a584f`, tree
+`ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b`,
+986112 B SHA256
+`a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da`.
+New-board resident commit captured `ota_self_test.pass=true` with allocation,
+LCD-frame,touch-ready,serial-drain checks; selected/running `0x190000` VALID.
+The verified original app remains in0x10000; do not claim both slots have
+VALID metadata. Current audition is Aurora Fjords/atlas-celestial P0/palette2,
+batch1/prepare1/compute1/parallel1/window16/cap30,HUDoff/damageoff,
+params(.5,.5),horizonauto,unpaused and advancing. COM28 is closed between tests.
+Owner accepted the physical image/animation (“Image and animation look amazing.”).
+Physical touch/optical timing remains separate from software status.
 
-On owner resume: non-reset full status/OTA preflight first, then run `ordinary-enabled` through evidence/pr-scenes-batch-comparison001/run_frozen_capture.py with fresh output/freeze directories. Use the installed app-only package and retained install in evidence/pr-scenes-batch-integration001. Generate actual-final-step native references only after capture closes, using out/pr-scenes-batch-native001/Release/visions.exe; then strict analyze and peer replay. This native executable records dirty=true from unrelated host changes; target inputs remain clean and full commit/tree mustmatch. Existing `smoke-oracles-001` and `smoke-run-001` are immutable negative evidence. Do not reuse their paths. Native source 7d evaluator must remain untouched.
+Ordinary app updates use the fresh-board app-only package and explicit new MAC,
+with DTR=RTS=false before opening and one owner. Resident no-BOOT/RESET update
+is physically demonstrated. The existing default packager and historical
+benchmark rigs still pin the old MAC. Use new-board-scoped adapters/packages;
+do not globally replace old identity or reinterpret old receipts. The source
+fingerprint stays unchanged; host manifest rebinding did not rebuild firmware.
 
-Full72 ordinary batching, optional ordinary ABBA, routes/motion, optical cadence, endurance and finite async displayed overlap are deferred. Keep Draft/HOLD PR29; donor PRs and main were not merged during this lane. The pre-wrap operational pointer is preserved in [handover-before-wrap.md](../evidence/reboot-checkpoint-2026-12-05-001/handover-before-wrap.md). All operational statements below are historical and superseded.
+Next: finish new-board baseline adapter review/native references and physically
+measure a bounded representative baseline; inspect/pin current CYD-WANDER and
+CYD-WANDERER heads/builds, then prepare independent safe qualification plans.
+Do not install an external app that removes the resident receiver without
+first documenting the return path. Longer all72 ordinary batch-enabled tests,
+route/motion/optical/endurance and finite async display remain distinct work.
+Historical paragraphs below identify the board/image named at that checkpoint.
 
 
 ## Historical checkpoint archive — superseded operational pointers

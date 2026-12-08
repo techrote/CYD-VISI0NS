@@ -5,7 +5,22 @@ handovers and evidence directories describe their own source/image
 checkpoints. A repository merge or a new host build does not change the
 firmware on a physical board.
 
-## Current image and owner-requested pause — 2026-12-05
+## New mission board — 8 December 2026
+
+COM28 now contains **MAC `b4:a6:4a:7a:fd:a8`**, a separately identified
+classic ESP32-D0WD-V3 rev3.1 with4MiB flash. Owner-authorized bootstrap and a
+normal resident update pass: exact source244194f/appa6bd72…d380da, retained
+first-frame self-test, selected/running0x190000 VALID and animated Aurora Fjords.
+The old MAC and December5 measurements below belong to the previous specimen.
+[New-board intake and source/backup/install evidence](../experiments/voxel-worlds-003/evidence/fresh-cyd-intake-2026-12-08-001/README.md)
+is authoritative for this change. No new-board FPS claim is made by onboarding.
+
+The active epic now also supports physical testing of CYD-WANDER and
+CYD-WANDERER as remote agents iterate. Preserve tested commits and separate
+board/firmware evidence. Current no-BOOT resident updates are verified on this
+board; old-MAC benchmark helpers remain unchanged.
+
+## Historical image and reboot pause — 2026-12-05
 
 Physical testing is closed for the computer reboot. COM28 is released. The mission CYD/MAC `b8:bb:11:82:b2:24` runs clean source `244194ff7912dbb7edfe845def887e81677a584f`, input tree `ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b`, app SHA256 `a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da`. The 986,112 B app is selected/running VALID at0x10000, with retained first-frame PASS. Linked program/static RAM985753/42876 B; slot headroom586752 B. CPU 240/LCD 40 MHz, native 320×240, noPSRAM, appO3/dependenciesO2. Native64/64 and target builds pass; all 209 inputs and all8 linked overrides are audited. [Exact integration](../experiments/voxel-worlds-003/evidence/pr-scenes-batch-integration001/README.md).
 
