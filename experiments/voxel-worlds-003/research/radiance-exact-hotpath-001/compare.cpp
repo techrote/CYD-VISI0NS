@@ -69,7 +69,8 @@ void comparePair(Instance& baseline,Instance& candidate,const Palette& palette,P
  require(a==b,"complete native RGB565 frame parity");
  baseline.guard();candidate.guard();
  record<<families[family]<<','<<preset<<','<<seed_index<<','<<parallel<<','<<phase<<','<<ordinal<<','
-  <<ra.frame<<','<<hex(ah)<<','<<hex(baseline.scene->stateHash())<<','<<baseline.arena.used()<<','<<candidate.arena.used()<<'\n';
+  <<ra.frame<<','<<hex(ah)<<','<<hex(ch)<<','<<hex(baseline.scene->stateHash())<<','
+  <<hex(candidate.scene->stateHash())<<','<<baseline.arena.used()<<','<<candidate.arena.used()<<'\n';
  ++compared;
 }
 FrameContext contextAt(unsigned n,ComputeExecutor* compute){const auto i=inputAt(n);FrameContext f{};f.frame=n+1;f.params=i.params;f.horizon_row=i.horizon;f.compute=compute;return f;}
@@ -101,7 +102,7 @@ int main(int argc,char** argv){
  require(population::radianceOracle(),"candidate exact arithmetic oracle");
  display::NativeRows worker;require(worker.begin(),"native compute worker startup");
  std::ofstream record(argv[1],std::ios::trunc);require(bool(record),"open evidence CSV");
- record<<"family,preset,seed_index,compute,phase,ordinal,frame,baseline_rgb565_hash,candidate_rgb565_hash,baseline_arena_bytes,candidate_arena_bytes\n";
+ record<<"family,preset,seed_index,compute,phase,ordinal,frame,baseline_rgb565_hash,candidate_rgb565_hash,baseline_state_hash,candidate_state_hash,baseline_arena_bytes,candidate_arena_bytes\n";
  unsigned compared=0;
  for(unsigned family=0;family<3;++family)for(unsigned preset=0;preset<3;++preset)for(unsigned seed_index=0;seed_index<2;++seed_index)for(unsigned parallel=0;parallel<2;++parallel)
   cohort(family,preset,seed_index,parallel!=0,worker,record,compared);

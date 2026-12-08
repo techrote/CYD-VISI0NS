@@ -88,7 +88,7 @@ constexpr bool packedReconstructionWeightsValid(){
  return true;
 }
 static_assert(packedReconstructionWeightsValid(),"packed reconstruction coefficients must sum to 30");
-static_assert(15u*30u+15u<(1u<<9),"rounded nibble-channel sum must not carry between packed lanes");
+static_assert(15u*30u+15u<(1u<<16),"rounded nibble-channel sum must not carry between 16-bit packed lanes");
 #endif
 uint8_t reconstructMapped(const uint8_t* field,const ReconstructX& x,int y){
  int base,fy;
@@ -101,11 +101,11 @@ uint8_t reconstructMapped(const uint8_t* field,const ReconstructX& x,int y){
  const unsigned a=field[base+x.left],b=field[base+x.right],c=field[next+x.left],d=field[next+x.right];
 #if defined(VISIONS_RADIANCE_PACKED_RECONSTRUCT)
  const auto& w=packedReconstructionWeights[unsigned(fx)*6u+unsigned(fy)];
- const unsigned pa=(((a>>4)&15u)<<9)|(a&15u),pb=(((b>>4)&15u)<<9)|(b&15u);
- const unsigned pc=(((c>>4)&15u)<<9)|(c&15u),pd=(((d>>4)&15u)<<9)|(d&15u);
- // Each 9-bit lane is at most 15*30+15 = 465, so the low-lane sum cannot carry.
- const unsigned sum=pa*w.a+pb*w.b+pc*w.c+pd*w.d+((15u<<9)|15u);
- const unsigned high=((sum>>9)&0x1ffu)/30u,low=(sum&0x1ffu)/30u;
+ const uint32_t pa=(((a>>4)&15u)<<16)|(a&15u),pb=(((b>>4)&15u)<<16)|(b&15u);
+ const uint32_t pc=(((c>>4)&15u)<<16)|(c&15u),pd=(((d>>4)&15u)<<16)|(d&15u);
+ // Each 16-bit lane is at most 15*30+15 = 465, so the low-lane sum cannot carry.
+ const uint32_t sum=pa*w.a+pb*w.b+pc*w.c+pd*w.d+((15u<<16)|15u);
+ const unsigned high=((sum>>16)&0xffffu)/30u,low=(sum&0xffffu)/30u;
  return uint8_t(high*16u+low);
 #else
  const int c0=5-fx,c1=fx,f0=6-fy,f1=fy;
