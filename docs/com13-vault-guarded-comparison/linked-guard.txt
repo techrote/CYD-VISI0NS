@@ -1,0 +1,11 @@
+3f402778 d visions_com13_report_nvs_sha256::hex
+4017bb14 T __wrap_nvs_flash_init
+40154cc8 T initArduino
+400df8f4 T visions_com13_report_nvs_sha256
+40154cdf:	26e365        	call8	4017bb14 <__wrap_nvs_flash_init>
+40154d26:	08ab25        	call8	4015d7d8 <esp_partition_erase_range>
+40154e2c:	26ce65        	call8	4017bb14 <__wrap_nvs_flash_init>
+4017bb14 <__wrap_nvs_flash_init>:
+4017bb14:	004136        	entry	a1, 32
+4017bb17:	020c      	movi.n	a2, 0
+4017bb19:	f01d      	retw.n

@@ -1,0 +1,17 @@
+{
+  "source_commit": "b5271a652c80dd8f44f04100ce1e496241a8c3b3",
+  "source_tree": "10df2583464de7bc797f9ac27cbdbe86b27d5a86",
+  "adaptation": "exact archived 38 guard patch; bench-only, expected dirty marker",
+  "firmware_marker": "VISIONS_BUILD:b5271a652c80:dirty",
+  "bench_input_fingerprint_external": "92e033aa511b20bf6eeee9eb6a5f01c5d723408579fe0eeefb60fc043a884b64",
+  "patch_sha256": "1fd68bbee3ec6d3836c1b52dadbc6dd5144e0f0aaf1a297836f5cfeaca5f9b89",
+  "artifacts": {
+    "firmware.bin": "3ab5b34fab72af35f02e010a23d7ae218e5309131dc479332b6249047febb4ba",
+    "partitions.bin": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+    "bootloader.bin": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+    "boot_app0.bin": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+  },
+  "bytes": 964432,
+  "known_38_rollback": "ce6b1af35e7c6ed2369f8e8fa919abe5f6213551df0ada7863764708c1b2f92b",
+  "board_touched": false
+}

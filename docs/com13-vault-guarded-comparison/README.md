@@ -1,0 +1,9 @@
+# VISI0NS COM13 comparison packet
+
+Software bench packet. Not the stock PR #40 firmware, not a distribution for other devices. No flash action occurred preparing this package. The exact guarded PR #38 application that ran on COM13 is the rollback. The whole earlier Roofed slot remains preserved separately on DevRig. Candidate and rollback contain application images only; do not use this packet to program a table, bootloader, selector, or NVS. Expected preserved hashes are reference values in the manifest. Obtain specific COM13 packet approval and if manual entry is necessary use a single verified session. Read exact current #38 and a NVS digest before writing. Confirm all protected regions and exact application after the write and use the read-only guard probe after both boot and benchmarks. Keep any per-board NVS digest and real device identities out of public reports.
+
+## Comparison
+- Test current guarded #38 first if it remains live, and collect an independent after-round if restoring. Default-smoke FPS is not the performance baseline.
+- Match `scene vault-depths`, each preset 0/1/2, HUD, seeded reset, cap, strip count and transport. Test both serial (`parallel 0`, `compute 0`) and intended opt-in (`parallel 1`, `compute 1`) tuples on each image. Confirm accepted controls via status. No mid-run touch or serial commands.
+- Export finite raw `bench` records. Compare first-tick/seed settings, scene/state evidence and full software image hash at matching end ticks, then frame/presentation percentiles, raster/worker/join, service gaps and reported input/telemetry drops. A software frame hash is not optical LCD proof. If timing or state disagree, keep both captures and do not infer production readiness.
+- To rebuild `git apply com13-layout.patch` at the manifest commit and `pio run -e cyd-com13-bench` with its pinned toolchain. The deliberate dirty marker identifies a layout-bound derivative. Application and layout digests are separate.
