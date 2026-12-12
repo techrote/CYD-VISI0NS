@@ -1,0 +1,19 @@
+test_bad_restore (test_receipts.TestGuardReceipt.test_bad_restore) ... ok
+test_cross_window_substitution (test_receipts.TestGuardReceipt.test_cross_window_substitution) ... ok
+test_interrupted (test_receipts.TestGuardReceipt.test_interrupted) ... ok
+test_mismatched_frame (test_receipts.TestGuardReceipt.test_mismatched_frame) ... ok
+test_mixed_clock (test_receipts.TestGuardReceipt.test_mixed_clock) ... ok
+test_p95_missing (test_receipts.TestGuardReceipt.test_p95_missing) ... ok
+test_partial (test_receipts.TestGuardReceipt.test_partial) ... ok
+test_published_positive (test_receipts.TestGuardReceipt.test_published_positive) ... ok
+test_stale_extra_clock_line (test_receipts.TestGuardReceipt.test_stale_extra_clock_line) ... ok
+test_stale_fx_in_oracle (test_receipts.TestGuardReceipt.test_stale_fx_in_oracle) ... ok
+test_stale_source (test_receipts.TestGuardReceipt.test_stale_source) ... ok
+test_unexpected_requalification (test_receipts.TestGuardReceipt.test_unexpected_requalification) ... ok
+test_wrong_transport (test_receipts.TestGuardReceipt.test_wrong_transport) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.002s
+
+OK
+Boot-scope reuse, 90 s rollover expiry, interruption, failed return, reboot and historic timeout passed

@@ -1,0 +1,91 @@
+{
+  "verified": [
+    {
+      "id": 104,
+      "label": "retro32-ultraviolet-cross-current",
+      "hash": "4f8f794d",
+      "intervals_us": [
+        [
+          30766,
+          30773
+        ],
+        [
+          15405,
+          15410
+        ],
+        [
+          30766,
+          30773
+        ]
+      ]
+    },
+    {
+      "id": 105,
+      "label": "retro32-pixel-rainbow",
+      "hash": "19cab2b6",
+      "intervals_us": [
+        [
+          30766,
+          30772
+        ],
+        [
+          15405,
+          15409
+        ],
+        [
+          30766,
+          30772
+        ]
+      ]
+    }
+  ],
+  "excluded_ids": [
+    17,
+    104,
+    105,
+    133,
+    135
+  ],
+  "next": [
+    {
+      "id": 108,
+      "fx": "retro32-bitplane-loom",
+      "historical_p95_us": 30774
+    },
+    {
+      "id": 109,
+      "fx": "retro32-cobalt-stair-raster",
+      "historical_p95_us": 30774
+    },
+    {
+      "id": 110,
+      "fx": "retro32-acid-honeycomb",
+      "historical_p95_us": 30774
+    },
+    {
+      "id": 112,
+      "fx": "retro32-aqua-interference",
+      "historical_p95_us": 30774
+    },
+    {
+      "id": 113,
+      "fx": "retro32-rose-phase-raster",
+      "historical_p95_us": 30774
+    },
+    {
+      "id": 115,
+      "fx": "retro32-violet-zipper",
+      "historical_p95_us": 30774
+    },
+    {
+      "id": 117,
+      "fx": "retro32-forest-steps",
+      "historical_p95_us": 30774
+    },
+    {
+      "id": 118,
+      "fx": "retro32-crimson-xray",
+      "historical_p95_us": 30774
+    }
+  ]
+}
