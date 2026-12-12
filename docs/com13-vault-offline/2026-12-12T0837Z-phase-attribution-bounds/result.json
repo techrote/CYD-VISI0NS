@@ -1,0 +1,61 @@
+{
+  "mixed_synthetic": {
+    "totals_us": {
+      "sample_to_sim_end": 95000,
+      "simulation_end_to_display_return": 94000,
+      "display_return_to_loop_tail": 24000,
+      "tail_to_next_loop_enter": 11800,
+      "enter_to_sample": 200
+    },
+    "sample_pairs": [
+      {
+        "gap_us": 110000,
+        "predicted_clamp_us": 10000,
+        "max_phase_share_us": 54000,
+        "provably_within_phase_lower_bounds_us": {
+          "sample_to_sim_end": 0,
+          "simulation_end_to_display_return": 0,
+          "display_return_to_loop_tail": 0,
+          "tail_to_next_loop_enter": 0,
+          "enter_to_sample": 0
+        }
+      },
+      {
+        "gap_us": 115000,
+        "predicted_clamp_us": 15000,
+        "max_phase_share_us": 46000,
+        "provably_within_phase_lower_bounds_us": {
+          "sample_to_sim_end": 0,
+          "simulation_end_to_display_return": 0,
+          "display_return_to_loop_tail": 0,
+          "tail_to_next_loop_enter": 0,
+          "enter_to_sample": 0
+        }
+      }
+    ]
+  },
+  "dominant_synthetic": {
+    "totals_us": {
+      "sample_to_sim_end": 109000,
+      "simulation_end_to_display_return": 200,
+      "display_return_to_loop_tail": 200,
+      "tail_to_next_loop_enter": 500,
+      "enter_to_sample": 100
+    },
+    "sample_pairs": [
+      {
+        "gap_us": 110000,
+        "predicted_clamp_us": 10000,
+        "max_phase_share_us": 109000,
+        "provably_within_phase_lower_bounds_us": {
+          "sample_to_sim_end": 9000,
+          "simulation_end_to_display_return": 0,
+          "display_return_to_loop_tail": 0,
+          "tail_to_next_loop_enter": 0,
+          "enter_to_sample": 0
+        }
+      }
+    ]
+  },
+  "rejected_bad_records": 5
+}
