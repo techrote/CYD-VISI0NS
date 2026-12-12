@@ -1,0 +1,12 @@
+case,result,synthetic_p95_us
+normal,complete,15410
+out of arrival order,complete,15410
+drop,invalid-coverage-or-image,
+wrong hash,invalid-coverage-or-image,
+wrong offered,invalid-coverage-or-image,
+missing complete,missing-pair,
+duplicate completion,duplicate,
+stale epoch,stale-epoch,
+stale phase,stale-phase,
+wrong slot,mispaired,
+future timestamp overlaps fence,fence-overlap,
