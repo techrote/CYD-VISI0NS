@@ -1,0 +1,35 @@
+{
+  "app": "3ab5b34fab72af35f02e010a23d7ae218e5309131dc479332b6249047febb4ba",
+  "source": "b5271a652c80",
+  "observed": 8.502,
+  "scene": "vault-depths",
+  "paused": false,
+  "strip_rows": 8,
+  "transport": "stream",
+  "fixed_tuple_same": true,
+  "guard_match": true,
+  "counters": {
+    "touch_ready": [
+      true,
+      true
+    ],
+    "dropped_steps": [
+      327753,
+      327843
+    ],
+    "clamped_simulation_us": [
+      14675942420,
+      14680180416
+    ],
+    "input_drops": [
+      0,
+      0
+    ],
+    "telemetry_drops": [
+      0,
+      0
+    ]
+  },
+  "notes": [],
+  "malformed": 0
+}
