@@ -1,0 +1,6 @@
+case,elapsed_us,executed,dropped,clamped_us,remainder_us
+steady,1000020,60,0,0,0
+only clamp difference,6000000,240,119,0,16547
+more raw delay, same reported drops,9600000,240,119,3600000,16547
+serial-heavy outlier,1160000,57,2,160000,16647
+same total wall, smaller iterations,1160000,69,0,0,9977
