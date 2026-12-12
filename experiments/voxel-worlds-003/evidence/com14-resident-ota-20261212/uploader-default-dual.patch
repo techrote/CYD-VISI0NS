@@ -1,0 +1,11 @@
+--- uploader.py (qualified baseline)
++++ uploader.py (COM14 host copy)
+@@ slot declaration @@
+-    if manifest.get("ota_slot_bytes") != 0x180000:
+-        raise ValueError("app-only package does not declare the 1.5 MiB OTA slot capacity")
++    if manifest.get("ota_slot_bytes") not in (0x140000, 0x180000):
++        raise ValueError("app-only package does not declare a supported OTA slot capacity")
+@@ after board identity check @@
++        slots={0x140000:(0x10000,0x150000),0x180000:(0x10000,0x190000)}
++        if slot_capacity != manifest["ota_slot_bytes"] or slot_offset not in slots[slot_capacity]:
++            raise ProtocolError("resident slot capacity or address disagrees with the board-bound package")
