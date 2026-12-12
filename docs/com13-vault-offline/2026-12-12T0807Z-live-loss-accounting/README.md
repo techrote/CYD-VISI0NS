@@ -1,0 +1,7 @@
+# COM13 uncapped Vault: separate the two loss counters
+
+Host analysis of the existing [exact guarded-#40 receipt](https://github.com/techrote/CYD-VISI0NS/blob/b46020799db7a4d3aaff1b39e4168f51b09c4fc7/docs/com13-vault-guarded-comparison/2026-12-12T0722Z-uncapped-vault/receipt.json); no board or new firmware access. All four status samples agree on scene, runtime source, clock, renderer flags and no presentation cap. [Source-order model](https://github.com/techrote/CYD-VISI0NS/commit/943dc92eb5ae23b5f3364c1a0a430d0f2a8f1f34) identifies disjoint accounting stages: wall delta discarded above 100 ms before accumulating, and whole 16,667 µs quanta discarded after the capped catch-up loop.
+
+Reported increase: 4.874559 s pre-accumulator clamp + 112 × 16,667 µs post-step discard = 6.741263 s, about 64.3% of the 10.482312 s host sample span. Each of the three subintervals independently reports 63.97–64.72%. The nominal 3.741049 s remainder is not an exact measurement of simulation progress; host sample endpoints differ from firmware sample times and pending accumulator can change. No inference of render-only causality. A present cap change alone cannot fix this uncapped run. Keep both counters and add the staged, disjoint phase capture next, rather than hiding loss by raising the clamp.
+
+[Reducer](account.py) and [result](loss.json). Reproduce with `python3 account.py receipt.json` on the pinned input. Not a new physical test; no COM13 action, no profiler installed, no settings changes.
