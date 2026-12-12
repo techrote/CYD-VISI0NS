@@ -62,6 +62,14 @@ InputSample input_queue[24];unsigned input_head=0,input_tail=0;
 InputSample last_input;
 char command[160];unsigned command_size=0;bool command_overflow=false,command_invalid=false;
 bool drainTelemetry();
+#if defined(VISIONS_LCD_CLOCK_TRIAL)
+namespace trial = board::lcd_trial;
+trial::Guard lcd_clock;
+void restoreLcdClock(const char* reason);
+unsigned lcdHz(){return lcd.writeClock();}
+#else
+constexpr unsigned lcdHz(){return VISIONS_LCD_HZ;}
+#endif
 #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
 const char* const kFirmwareBuildMarker = kBuildIdentity;
 #endif
@@ -127,6 +135,9 @@ void startSerialOta() {
   if(bench!=BenchState::Idle){
     telemetry.line("{\"type\":\"busy\",\"message\":\"benchmark active; stop it before serial OTA\"}");return;
   }
+#if defined(VISIONS_LCD_CLOCK_TRIAL)
+  if(lcd_clock.active())restoreLcdClock("ota");
+#endif
   if(!drainTelemetry()){
     telemetry.line("{\"type\":\"error\",\"message\":\"UART drain failed; serial OTA not started\"}");return;
   }
@@ -165,7 +176,7 @@ void status() {
     "\"parallel\":%s,\"compute\":%s,\"strip_rows\":%u,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u,\"touch_ready\":%s,"
     "\"dropped_steps\":%u,\"clamped_simulation_us\":%llu,\"input_drops\":%u,\"telemetry_drops\":%u,"
     "\"transition_us\":%u,\"cpu_sampler\":%s,\"cpu_ticks\":[%u,%u,%u,%u]}",
-    request_id,VISIONS_SOURCE_SHA,VISIONS_SOURCE_DIRTY?"true":"false",kBuildIdentity,ready&&app&&app->scene()?"true":"false",failure_reason,ESP.getChipModel(),mac,static_cast<unsigned>(ESP.getChipCores()),ESP.getCpuFreqMHz(),ESP.getFlashChipSpeed(),ESP.getFlashChipSize(),ESP.getPsramSize(),VISIONS_LCD_HZ,
+    request_id,VISIONS_SOURCE_SHA,VISIONS_SOURCE_DIRTY?"true":"false",kBuildIdentity,ready&&app&&app->scene()?"true":"false",failure_reason,ESP.getChipModel(),mac,static_cast<unsigned>(ESP.getChipCores()),ESP.getCpuFreqMHz(),ESP.getFlashChipSpeed(),ESP.getFlashChipSize(),ESP.getPsramSize(),lcdHz(),
     app&&app->scene()?app->scene()->info().id:"none",app?app->preset():0,app?app->modelName():"default",app?app->paletteIndex():0,app?app->seed():0,app?app->frame():0,
     params.x,params.y,app?app->horizonRow():-1,app&&app->paused()?"true":"false",app&&app->hud()?"true":"false",
     static_cast<unsigned>(arena_capacity),app?static_cast<unsigned>(app->arenaUsed()):0,static_cast<unsigned>(2*kWidth*kMaxRows*sizeof(uint16_t)),heapFree(),
@@ -221,6 +232,93 @@ void cancelGestures() {
   if(app)app->cancelInput();
 }
 void invalidateDisplay(){pipeline.invalidate();presentation_damage.invalidate();}
+#if defined(VISIONS_LCD_CLOCK_TRIAL)
+void changeLcdClock(unsigned hz){lcd.setWriteClock(hz);invalidateDisplay();}
+
+void restoreLcdClock(const char* reason){
+  lcd_clock.restore();changeLcdClock(trial::kReferenceHz);
+  // Never report a mixed-clock benchmark as a valid cohort.
+  const bool discarded=bench!=BenchState::Idle;
+  if(discarded){bench=BenchState::Idle;app->setPaused(bench_previous_pause);}
+  cancelGestures();accumulator_us=0;previous_loop_us=esp_timer_get_time();
+  telemetry.line("{\"type\":\"lcd_clock\",\"lcd_hz\":%u,\"reason\":\"%s\",\"discarded_bench\":%s}",
+    lcdHz(),reason,discarded?"true":"false");
+}
+
+uint32_t lcdGramErrors(unsigned phase,uint32_t& write_us){
+  constexpr int rows=8;
+  static_assert(kHeight%rows==0&&rows<=kMaxRows);
+  const uint32_t began=micros();
+  // The stock window/DMA sink owns byte swapping and SPI completion.
+  if(!sink.beginFrame())return trial::kNotRun;
+  for(int y=0;y<kHeight;y+=rows){
+    for(int r=0;r<rows;++r)for(int x=0;x<kWidth;++x)
+      strips[0][r*kWidth+x]=trial::pattern(x,y+r,phase);
+    if(!sink.submit({0,y,kWidth,rows},strips[0])||!sink.wait()){
+      sink.endFrame();return trial::kNotRun;
+    }
+  }
+  sink.endFrame();write_us=micros()-began;
+  // In pinned LovyanGFX, uint16_t readRect with swapBytes(true) returns
+  // native RGB565. Read only at the fixed conservative 4 MHz bus read clock.
+  uint32_t errors=0;
+  lcd.setSwapBytes(true);
+  for(int y=0;y<kHeight;++y){
+    for(int x=0;x<kWidth;++x)strips[0][x]=uint16_t(~trial::pattern(x,y,phase));
+    lcd.readRect(0,y,kWidth,1,strips[0]);
+    for(int x=0;x<kWidth;++x)errors+=strips[0][x]!=trial::pattern(x,y,phase);
+    if((y&15)==15){telemetry.service();delay(1);}
+  }
+  lcd.setSwapBytes(false);
+  return errors;
+}
+
+void probeLcdClock(){
+  trial::Probe probe;
+  lcd_clock.restore();changeLcdClock(trial::kReferenceHz);
+  for(unsigned p=0;p<trial::kPatterns;++p)
+    probe.reference_errors[p]=lcdGramErrors(p,probe.reference_us[p]);
+  if(trial::Probe::exact(probe.reference_errors)){
+    changeLcdClock(trial::kFastHz);
+    for(unsigned p=0;p<trial::kPatterns;++p)
+      probe.fast_errors[p]=lcdGramErrors(p+trial::kPatterns,probe.fast_us[p]);
+  }
+  changeLcdClock(trial::kReferenceHz);
+  probe.return_errors=lcdGramErrors(6,probe.return_us);
+  lcd_clock.record(probe,millis());
+  cancelGestures();accumulator_us=0;previous_loop_us=esp_timer_get_time();
+  telemetry.line("{\"type\":\"lcd_gram_probe\",\"pass\":%s,\"active_hz\":%u,\"read_hz\":%u,\"pixels_per_pattern\":76800,\"reference_errors\":[%u,%u,%u],\"fast_errors\":[%u,%u,%u],\"return_errors\":%u,\"reference_pattern_write_us\":[%u,%u,%u],\"fast_pattern_write_us\":[%u,%u,%u],\"return_pattern_write_us\":%u}",
+    probe.passed()?"true":"false",lcdHz(),trial::kReadHz,
+    probe.reference_errors[0],probe.reference_errors[1],probe.reference_errors[2],
+    probe.fast_errors[0],probe.fast_errors[1],probe.fast_errors[2],probe.return_errors,
+    probe.reference_us[0],probe.reference_us[1],probe.reference_us[2],
+    probe.fast_us[0],probe.fast_us[1],probe.fast_us[2],probe.return_us);
+}
+
+bool lcdClockCommand(std::string_view cmd){
+  if(cmd!="lcd status"&&cmd!="lcd probe"&&cmd!="lcd 40"&&cmd!="lcd 80")return false;
+  if(!ready||!app||!app->scene()){
+    telemetry.line("{\"type\":\"error\",\"message\":\"LCD trial unavailable\",\"lcd_hz\":%u}",lcdHz());return true;
+  }
+  const uint32_t now=millis();
+  if(cmd=="lcd status"){
+    telemetry.line("{\"type\":\"lcd_clock\",\"lcd_hz\":%u,\"qualified\":%s,\"lease_ms_remaining\":%u}",
+      lcdHz(),lcd_clock.qualified(now)?"true":"false",lcd_clock.remaining(now));return true;
+  }
+  if(cmd=="lcd 40"&&lcd_clock.active()){restoreLcdClock("manual");return true;}
+  if(bench!=BenchState::Idle){
+    telemetry.line("{\"type\":\"busy\",\"message\":\"stop benchmark before changing LCD clock\",\"lcd_hz\":%u}",lcdHz());return true;
+  }
+  if(cmd=="lcd 40"){restoreLcdClock("manual");return true;}
+  if(cmd=="lcd probe"){probeLcdClock();return true;}
+  if(!lcd_clock.enable(now)){
+    telemetry.line("{\"type\":\"error\",\"message\":\"run lcd probe and get an exact pass first; active lease cannot be extended\",\"lcd_hz\":%u}",lcdHz());return true;
+  }
+  changeLcdClock(trial::kFastHz);
+  telemetry.line("{\"type\":\"lcd_clock\",\"lcd_hz\":%u,\"lease_ms_remaining\":%u}",
+    lcdHz(),trial::kLeaseMs);return true;
+}
+#endif
 bool configurePipeline(unsigned rows,bool damage) {
   display::Config config;config.mode=damage?display::Mode::Damage:rows==1?display::Mode::Scanline:display::Mode::Strips;config.strip_rows=rows;
   if(!pipeline.configure(config,strips[0],strips[1],kWidth*kMaxRows)){fail("Pipeline configuration failed");return false;}
@@ -245,8 +343,8 @@ void startBench(unsigned count) {
   bench_external_commands=0;
   bench=BenchState::Warmup;
   cancelGestures();
-  telemetry.line("{\"type\":\"bench_begin\",\"request_id\":%u,\"source\":\"%s\",\"scene\":\"%s\",\"preset\":%u,\"model\":\"%s\",\"palette\":%u,\"seed\":%u,\"x\":%.6f,\"y\":%.6f,\"horizon_override_row\":%d,\"hud\":%s,\"samples\":%u,\"warmup\":30,\"simulation\":\"one-fixed-step-per-present\",\"dt\":0.016666667,\"strip_rows\":%u,\"parallel\":%s,\"compute\":%s,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u}",
-    bench_request_id,VISIONS_SOURCE_SHA,app->scene()->info().id,app->preset(),app->modelName(),app->paletteIndex(),app->seed(),params.x,params.y,app->horizonRow(),app->hud()?"true":"false",count,pipeline.config().strip_rows,parallel?"true":"false",compute_enabled?"true":"false",stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps);
+  telemetry.line("{\"type\":\"bench_begin\",\"request_id\":%u,\"source\":\"%s\",\"scene\":\"%s\",\"preset\":%u,\"model\":\"%s\",\"palette\":%u,\"seed\":%u,\"x\":%.6f,\"y\":%.6f,\"horizon_override_row\":%d,\"hud\":%s,\"samples\":%u,\"warmup\":30,\"simulation\":\"one-fixed-step-per-present\",\"dt\":0.016666667,\"strip_rows\":%u,\"parallel\":%s,\"compute\":%s,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u,\"lcd_hz\":%u}",
+    bench_request_id,VISIONS_SOURCE_SHA,app->scene()->info().id,app->preset(),app->modelName(),app->paletteIndex(),app->seed(),params.x,params.y,app->horizonRow(),app->hud()?"true":"false",count,pipeline.config().strip_rows,parallel?"true":"false",compute_enabled?"true":"false",stream_transport?"stream":"window",damage_enabled?"true":"false",cap_fps,lcdHz());
 }
 bool drainTelemetry() {
   // Serial has no software TX buffer. Fitting service writes enter the FIFO;
@@ -297,6 +395,9 @@ void runKernels(unsigned repetitions) {
   cancelGestures();status();
 }
 void commandLine(std::string_view text) {
+#if defined(VISIONS_LCD_CLOCK_TRIAL)
+  if(lcdClockCommand(text))return;
+#endif
 #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
   if(text=="upload 1"){startSerialOta();return;}
   if(text=="reboot 1"){
@@ -311,7 +412,11 @@ void commandLine(std::string_view text) {
   if(parsed.kind==CommandKind::Status){status();return;}
   if(parsed.kind==CommandKind::Help){
 #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
-    telemetry.line("{\"type\":\"help\",\"request_id\":%u,\"commands\":\"status | scene ID | preset 0..2 | palette 0..7 | params X Y | horizon auto|32..144 | pause 0/1 | hud 0/1 | reset | next | previous | cap 0..60 | pipeline 1/4/8/16 | parallel 0/1 | compute 0/1 | model default/q15/float/maccormack/first-order | transport window/stream | damage 0/1 | bench 1..128 | kernels 3..101 | stop | upload 1 | reboot 1\"}",request_id);return;
+    telemetry.line("{\"type\":\"help\",\"request_id\":%u,\"commands\":\"status | scene ID | preset 0..2 | palette 0..7 | params X Y | horizon auto|32..144 | pause 0/1 | hud 0/1 | reset | next | previous | cap 0..60 | pipeline 1/4/8/16 | parallel 0/1 | compute 0/1 | model default/q15/float/maccormack/first-order | transport window/stream | damage 0/1 | bench 1..128 | kernels 3..101 | stop | upload 1 | reboot 1"
+#if defined(VISIONS_LCD_CLOCK_TRIAL)
+      " | lcd status | lcd probe | lcd 40 | lcd 80"
+#endif
+      "\"}",request_id);return;
 #else
     telemetry.line("{\"type\":\"help\",\"request_id\":%u,\"commands\":\"status | scene ID | preset 0..2 | palette 0..7 | params X Y | horizon auto|32..144 | pause 0/1 | hud 0/1 | reset | next | previous | cap 0..60 | pipeline 1/4/8/16 | parallel 0/1 | compute 0/1 | model default/q15/float/maccormack/first-order | transport window/stream | damage 0/1 | bench 1..128 | kernels 3..101 | stop\"}",request_id);return;
 #endif
@@ -482,6 +587,9 @@ void loop() {
     }
     delay(1);return;
   }
+#endif
+#if defined(VISIONS_LCD_CLOCK_TRIAL)
+  if(lcd_clock.expired(millis()))restoreLcdClock("lease-expired");
 #endif
   serialInput();
 #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)

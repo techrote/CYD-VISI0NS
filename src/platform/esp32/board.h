@@ -4,6 +4,10 @@
 #include <LovyanGFX.hpp>
 #include <XPT2046_Touchscreen.h>
 #include "visions/app.h"
+#if defined(VISIONS_LCD_CLOCK_TRIAL)
+#include "lcd_clock_trial.h"
+static_assert(VISIONS_LCD_HZ == visions::board::lcd_trial::kReferenceHz);
+#endif
 
 namespace visions::board {
 // Factual pin/orientation configuration follows the MIT-licensed Diviner HAL;
@@ -13,6 +17,9 @@ class Display final : public lgfx::LGFX_Device {
   Display() {
     auto b=bus_.config();
     b.spi_host=SPI2_HOST;b.spi_mode=0;b.freq_write=VISIONS_LCD_HZ;b.freq_read=8000000;
+#if defined(VISIONS_LCD_CLOCK_TRIAL)
+    b.freq_read=lcd_trial::kReadHz;
+#endif
     b.spi_3wire=false;b.use_lock=true;b.dma_channel=SPI_DMA_CH_AUTO;
     b.pin_sclk=14;b.pin_mosi=13;b.pin_miso=12;b.pin_dc=2;
     bus_.config(b);panel_.setBus(&bus_);
@@ -20,6 +27,10 @@ class Display final : public lgfx::LGFX_Device {
     p.invert=true;p.bus_shared=false;
     panel_.config(p);setPanel(&panel_);
   }
+#if defined(VISIONS_LCD_CLOCK_TRIAL)
+  unsigned writeClock() const { return bus_.getClock(); }
+  void setWriteClock(unsigned hz) { waitDMA();bus_.setClock(hz); }
+#endif
  private:
   lgfx::Bus_SPI bus_;
   lgfx::Panel_ILI9341_2 panel_;
