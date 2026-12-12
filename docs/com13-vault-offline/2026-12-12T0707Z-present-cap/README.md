@@ -1,0 +1,7 @@
+# COM13 Vault: present caps alone can discard simulation steps
+
+[Guarded #40 source](https://github.com/techrote/CYD-VISI0NS/blob/b5271a652c80dd8f44f04100ce1e496241a8c3b3/src/platform/esp32/main.cpp#L507-L524), blob `eee12bfde32f8326e4d15f09114ad1a706099106`. Accumulation and the 100 ms elapsed clamp happen *before* capped loop early return. Catch-up (max four 16,667 µs steps) and whole-step discard happen only on admitted presentations. Repeated early returns therefore create a second pathway to discard independent of expensive rendering.
+
+[Source-order model](cap-model.py), [synthetic output](cap.csv). At 12 seconds with synthetic 1 ms loop time, uncapped and 20 cap discard zero, 15 cap discards 3 due to loop quantization, 12 cap discards 147, 10 cap discards 239; elapsed clamp stays zero. With 160 ms loops capped at 20 or uncapped, both discard 149 and clamp 4.5 s. Model explicitly accounts for remaining carry including pending capped loops. No physical FPS, loop period, installed settings or scene attribution inferred from these fixtures.
+
+Next test card: read actual cap and mode from authenticated status before interpreting live counters. Record both clamp and discard, cap setting, presentation interval, app source and reset/scene transition status. If actual cap was 0 and unchanged through the sample, exclude the *configured cap* explanation but continue to investigate work/service timing. Do not apply a cap or modify UART or firmware for this helper. Fixed-step benchmark still isn't a control for live wall-time loss.
