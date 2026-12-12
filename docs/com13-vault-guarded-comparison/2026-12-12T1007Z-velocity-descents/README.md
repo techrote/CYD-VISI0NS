@@ -1,0 +1,9 @@
+# Velocity Descents: exact software-only COM13 handoff
+
+Guarded #40 source `b5271a652c80dd8f44f04100ce1e496241a8c3b3`, archived directly from that Git object. This is a different retained effect from Kinetic Machina and Pulse Biomes. **No DevRig, serial, firmware change, emulator acceptance or optical result.**
+
+Select `vault-velocity-descents`, default preset 0, seed **1448105540**, palette 0, x/y .5, HUD off. Run 30 warmups and 48 fixed steps per tuple. The host harness compares each raster to a row-by-row image and confirms unchanged simulation state across four rotated raster choices, separately with compute off/on. 384 × 76,800 exact pixels, 48 invariant sample-level state/frame pairs. Final state `00b7e53cff498aae`; final image `dd40035293dd3c73`. Internal arena 101,376 B; the two scratch strips are 10,240 B at 8 rows or 20,480 B at 16, with 30 or 15 submits.
+
+Host median simulation 1079.5 → 642 µs with separate compute worker. Host scheduling noise makes raster thread timing a poor hardware proxy; the delayed RAM sink checks buffer custody, not SPI. Use this scene to see whether a different compute-heavy effect repeats the independent compute win. Hold stream/8 and 40 MHz fixed, verify the packet/settings on the existing guarded application, compare compute off/on with raster unchanged first, and restore the prior tuple. Do not repeat the 8/16 strip trial without a reason; no recommendation to flash.
+
+Build in the exact tree with GCC 14.2.0: `g++ -O3 -std=c++17 -fno-fast-math -ffp-contract=off -pthread -Iinclude matrix.cpp $(find src/{app,kernels,kernel_scenes,population,display} -name '*.cpp' | grep -v esp32) -o matrix`. Run `./matrix --scene vault-velocity-descents --compute 0 >c0.csv` and repeat for `1`/c1.csv. `python reduce.py` regenerates the [summary](summary.json). Frame oracles depend on the seed, parameters, warm-ups and exact step sequence.

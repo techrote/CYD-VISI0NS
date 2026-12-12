@@ -1,0 +1,82 @@
+{
+  "samples_per_config": 48,
+  "warmups": 30,
+  "hash_final": [
+    "00b7e53cff498aae",
+    "dd40035293dd3c73"
+  ],
+  "configs": {
+    "0/16/serial": {
+      "simulation_us": 1079.5,
+      "present_us": 105.5,
+      "join_us": 0.0,
+      "wait_us": 4.0,
+      "submissions": 15.0,
+      "arena_bytes": 101376.0,
+      "scratch_bytes": 20480.0
+    },
+    "0/16/two-host-threads": {
+      "simulation_us": 1079.5,
+      "present_us": 327.0,
+      "join_us": 165.0,
+      "wait_us": 5.5,
+      "submissions": 15.0,
+      "arena_bytes": 101376.0,
+      "scratch_bytes": 20480.0
+    },
+    "0/8/serial": {
+      "simulation_us": 1079.5,
+      "present_us": 109.5,
+      "join_us": 0.0,
+      "wait_us": 4.0,
+      "submissions": 30.0,
+      "arena_bytes": 101376.0,
+      "scratch_bytes": 10240.0
+    },
+    "0/8/two-host-threads": {
+      "simulation_us": 1079.5,
+      "present_us": 576.0,
+      "join_us": 330.0,
+      "wait_us": 5.5,
+      "submissions": 30.0,
+      "arena_bytes": 101376.0,
+      "scratch_bytes": 10240.0
+    },
+    "1/16/serial": {
+      "simulation_us": 642.0,
+      "present_us": 106.0,
+      "join_us": 0.0,
+      "wait_us": 4.0,
+      "submissions": 15.0,
+      "arena_bytes": 101376.0,
+      "scratch_bytes": 20480.0
+    },
+    "1/16/two-host-threads": {
+      "simulation_us": 642.0,
+      "present_us": 390.5,
+      "join_us": 192.5,
+      "wait_us": 5.0,
+      "submissions": 15.0,
+      "arena_bytes": 101376.0,
+      "scratch_bytes": 20480.0
+    },
+    "1/8/serial": {
+      "simulation_us": 642.0,
+      "present_us": 109.0,
+      "join_us": 0.0,
+      "wait_us": 4.0,
+      "submissions": 30.0,
+      "arena_bytes": 101376.0,
+      "scratch_bytes": 10240.0
+    },
+    "1/8/two-host-threads": {
+      "simulation_us": 642.0,
+      "present_us": 662.5,
+      "join_us": 376.0,
+      "wait_us": 6.0,
+      "submissions": 30.0,
+      "arena_bytes": 101376.0,
+      "scratch_bytes": 10240.0
+    }
+  }
+}
