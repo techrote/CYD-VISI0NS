@@ -1,0 +1,60 @@
+{
+  "source_commit": "e17f005369fea167f882cbb3eb4d90b88bc69881",
+  "source_tree_sha256": "310aee94b9f3b7efa89dcdaaf8eca1fa66339222aa837888968939bf0b052a4e",
+  "app_bytes": 413664,
+  "app_sha256": "0f83b0655dbf884e6fe776180d82ee48b22151b6e65eceeb971a1d6bc90a63b9",
+  "port": "COM14",
+  "identity": {
+    "identity": "VISIONS_BUILD:e17f005369fe:clean:310aee94b9f3b7efa89dcdaaf8eca1fa66339222aa837888968939bf0b052a4e",
+    "commit": "e17f005369fea167f882cbb3eb4d90b88bc69881",
+    "running_offset": "65536",
+    "ota_state": "2",
+    "state_result": "0",
+    "qualification_scope": "boot"
+  },
+  "rollback": {
+    "exact": "1",
+    "offset": "1376256",
+    "size": "933328"
+  },
+  "boot_state": {
+    "write_hz": "40000000",
+    "qualified": "0",
+    "lease_ms": "0",
+    "dual_rows": "0",
+    "rows": "16",
+    "pipe": "1",
+    "transfer": "stream"
+  },
+  "initial_boot_probe": {
+    "pass": "1",
+    "read_hz": "4000000",
+    "write_hz": "40000000",
+    "reference": "0/0/0",
+    "fast": "0/0/0",
+    "return": "0",
+    "ref_us": "36472/36424/36424",
+    "fast_us": "21214/21070/21070",
+    "return_us": "36425"
+  },
+  "first_80": {
+    "write_hz": "80000000",
+    "lease_ms": "90000"
+  },
+  "reused_without_probe": {
+    "write_hz": "80000000",
+    "lease_ms": "90000"
+  },
+  "last": {
+    "write_hz": "80000000",
+    "qualified": "1",
+    "lease_ms": "89983",
+    "dual_rows": "0",
+    "rows": "16",
+    "pipe": "1",
+    "transfer": "stream"
+  },
+  "previous_app0_backup_verified": true,
+  "app1_changed": false,
+  "boot_clock_hz": 40000000
+}
