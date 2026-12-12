@@ -1,0 +1,71 @@
+{
+  "device": "COM14",
+  "source": "e17f005369fea167f882cbb3eb4d90b88bc69881",
+  "id": 115,
+  "dual": false,
+  "qualification_reused": true,
+  "probe": null,
+  "complete": true,
+  "restored": {
+    "write_hz": "40000000",
+    "qualified": "1",
+    "lease_ms": "0",
+    "dual_rows": "0",
+    "rows": "16",
+    "pipe": "1",
+    "transfer": "stream"
+  },
+  "rows": [
+    {
+      "mhz": 40,
+      "fx": "retro32-violet-zipper",
+      "n": 120,
+      "p50_us": 30766,
+      "p95_us": 30772,
+      "frame17": "8b855bc7",
+      "receipts": [
+        "BENCH_CLOCK,write_hz=40000000,dual_rows=0",
+        "BEGIN,BENCH32,scenes=1,rows=16,samples=40,repetitions=3,warmups=3,frame_timing=render_plus_dma_submit_pipelined,interval_timing=task_yield,target_p95_us=31250,transfer=stream,pipe=1",
+        "BENCH_RESULT,target=32,id=115,name=retro32-violet-zipper,render_p50_us=30761,render_p95_us=30767,interval_p50_us=30766,interval_p95_us=30772,fps_p50_x100=3250,fps_p95_x100=3249,target_pass_p95=1",
+        "BENCH_HEAP,free=242628,largest=110580,min_free=236812,integrity=1",
+        "BENCH_ORACLE,scene=115,frame17=8b855bc7",
+        "END,BENCH32",
+        "RETRO_EXACTNESS,scene=115,serial4=8b855bc7,runtime=8b855bc7,pass=1"
+      ]
+    },
+    {
+      "mhz": 80,
+      "fx": "retro32-violet-zipper",
+      "n": 120,
+      "p50_us": 15405,
+      "p95_us": 15410,
+      "frame17": "8b855bc7",
+      "receipts": [
+        "BENCH_CLOCK,write_hz=80000000,dual_rows=0",
+        "BEGIN,BENCH32,scenes=1,rows=16,samples=40,repetitions=3,warmups=3,frame_timing=render_plus_dma_submit_pipelined,interval_timing=task_yield,target_p95_us=31250,transfer=stream,pipe=1",
+        "BENCH_RESULT,target=32,id=115,name=retro32-violet-zipper,render_p50_us=15400,render_p95_us=15403,interval_p50_us=15405,interval_p95_us=15410,fps_p50_x100=6491,fps_p95_x100=6489,target_pass_p95=1",
+        "BENCH_HEAP,free=242628,largest=110580,min_free=236812,integrity=1",
+        "BENCH_ORACLE,scene=115,frame17=8b855bc7",
+        "END,BENCH32",
+        "RETRO_EXACTNESS,scene=115,serial4=8b855bc7,runtime=8b855bc7,pass=1"
+      ]
+    },
+    {
+      "mhz": 40,
+      "fx": "retro32-violet-zipper",
+      "n": 120,
+      "p50_us": 30766,
+      "p95_us": 30772,
+      "frame17": "8b855bc7",
+      "receipts": [
+        "BENCH_CLOCK,write_hz=40000000,dual_rows=0",
+        "BEGIN,BENCH32,scenes=1,rows=16,samples=40,repetitions=3,warmups=3,frame_timing=render_plus_dma_submit_pipelined,interval_timing=task_yield,target_p95_us=31250,transfer=stream,pipe=1",
+        "BENCH_RESULT,target=32,id=115,name=retro32-violet-zipper,render_p50_us=30761,render_p95_us=30767,interval_p50_us=30766,interval_p95_us=30772,fps_p50_x100=3250,fps_p95_x100=3249,target_pass_p95=1",
+        "BENCH_HEAP,free=242628,largest=110580,min_free=236812,integrity=1",
+        "BENCH_ORACLE,scene=115,frame17=8b855bc7",
+        "END,BENCH32",
+        "RETRO_EXACTNESS,scene=115,serial4=8b855bc7,runtime=8b855bc7,pass=1"
+      ]
+    }
+  ]
+}
