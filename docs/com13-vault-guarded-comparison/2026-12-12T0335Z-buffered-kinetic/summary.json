@@ -1,0 +1,390 @@
+{
+  "source": "b5271a652c80",
+  "app": "3ab5b34fab72af35f02e010a23d7ae218e5309131dc479332b6249047febb4ba",
+  "notes": [
+    {
+      "retry_query": "guard nvs",
+      "attempt": 1
+    }
+  ],
+  "complete": true,
+  "restored": true,
+  "nvs_unchanged": true,
+  "malformed_lines": 1,
+  "initial": {
+    "source": "b5271a652c80",
+    "source_dirty": true,
+    "build_identity": "VISIONS_BUILD:b5271a652c80:dirty",
+    "lcd_hz": 40000000,
+    "scene": "vault-depths",
+    "preset": 0,
+    "model": "default",
+    "seed": 1447842884,
+    "palette": 0,
+    "x": 0.69279,
+    "y": 0.33054,
+    "horizon_override_row": -1,
+    "paused": false,
+    "hud": false,
+    "parallel": true,
+    "compute": true,
+    "strip_rows": 8,
+    "transport": "stream",
+    "damage": false,
+    "cap_fps": 0,
+    "touch_ready": true,
+    "input_drops": 0,
+    "telemetry_drops": 0
+  },
+  "final": {
+    "source": "b5271a652c80",
+    "source_dirty": true,
+    "build_identity": "VISIONS_BUILD:b5271a652c80:dirty",
+    "lcd_hz": 40000000,
+    "scene": "vault-depths",
+    "preset": 0,
+    "model": "default",
+    "seed": 1447842884,
+    "palette": 0,
+    "x": 0.69279,
+    "y": 0.33054,
+    "horizon_override_row": -1,
+    "paused": false,
+    "hud": false,
+    "parallel": true,
+    "compute": true,
+    "strip_rows": 8,
+    "transport": "stream",
+    "damage": false,
+    "cap_fps": 0,
+    "touch_ready": true,
+    "input_drops": 0,
+    "telemetry_drops": 0
+  },
+  "windows": [
+    {
+      "parallel": 0,
+      "compute": 0,
+      "stats": {
+        "interval_us": {
+          "p50": 128451,
+          "p95": 137278
+        },
+        "sim_us": {
+          "p50": 92154.5,
+          "p95": 101340
+        },
+        "raster_us": {
+          "p50": 13316.5,
+          "p95": 13901
+        },
+        "present_us": {
+          "p50": 34544.5,
+          "p95": 34612
+        },
+        "join_us": {
+          "p50": 0,
+          "p95": 0
+        },
+        "wait_us": {
+          "p50": 17174,
+          "p95": 17640
+        },
+        "service_gap_us": {
+          "p50": 1127,
+          "p95": 1127
+        }
+      },
+      "begin": {
+        "type": "bench_begin",
+        "request_id": 0,
+        "source": "b5271a652c80",
+        "scene": "vault-kinetic-machina",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1447842891,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "samples": 48,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "end": {
+        "type": "bench_end",
+        "request_id": 0,
+        "samples": 48,
+        "state_hash": "290b07c676553cb4",
+        "frame_hash": "0faea9f446bc0c8b",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          21347679,
+          17796701,
+          21347679,
+          21044176
+        ],
+        "cpu_end": [
+          21353816,
+          17796701,
+          21353816,
+          21050226
+        ]
+      }
+    },
+    {
+      "parallel": 0,
+      "compute": 1,
+      "stats": {
+        "interval_us": {
+          "p50": 83096,
+          "p95": 87473
+        },
+        "sim_us": {
+          "p50": 46981.5,
+          "p95": 51698
+        },
+        "raster_us": {
+          "p50": 13314.5,
+          "p95": 13922
+        },
+        "present_us": {
+          "p50": 34536,
+          "p95": 34604
+        },
+        "join_us": {
+          "p50": 0,
+          "p95": 0
+        },
+        "wait_us": {
+          "p50": 17164,
+          "p95": 17666
+        },
+        "service_gap_us": {
+          "p50": 1127,
+          "p95": 1127
+        }
+      },
+      "begin": {
+        "type": "bench_begin",
+        "request_id": 0,
+        "source": "b5271a652c80",
+        "scene": "vault-kinetic-machina",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1447842891,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "samples": 48,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": false,
+        "compute": true,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "end": {
+        "type": "bench_end",
+        "request_id": 0,
+        "samples": 48,
+        "state_hash": "290b07c676553cb4",
+        "frame_hash": "0faea9f446bc0c8b",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          21359304,
+          17798216,
+          21359304,
+          21053745
+        ],
+        "cpu_end": [
+          21363279,
+          17800426,
+          21363279,
+          21057615
+        ]
+      }
+    },
+    {
+      "parallel": 1,
+      "compute": 1,
+      "stats": {
+        "interval_us": {
+          "p50": 82875,
+          "p95": 87507
+        },
+        "sim_us": {
+          "p50": 46968.5,
+          "p95": 51690
+        },
+        "raster_us": {
+          "p50": 7503,
+          "p95": 7792
+        },
+        "present_us": {
+          "p50": 34254.5,
+          "p95": 34287
+        },
+        "join_us": {
+          "p50": 630.5,
+          "p95": 673
+        },
+        "wait_us": {
+          "p50": 22708,
+          "p95": 22949
+        },
+        "service_gap_us": {
+          "p50": 1126,
+          "p95": 1127
+        }
+      },
+      "begin": {
+        "type": "bench_begin",
+        "request_id": 0,
+        "source": "b5271a652c80",
+        "scene": "vault-kinetic-machina",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1447842891,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "samples": 48,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": true,
+        "compute": true,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "end": {
+        "type": "bench_end",
+        "request_id": 0,
+        "samples": 48,
+        "state_hash": "290b07c676553cb4",
+        "frame_hash": "0faea9f446bc0c8b",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          21368736,
+          17802296,
+          21368736,
+          21061121
+        ],
+        "cpu_end": [
+          21372704,
+          17804861,
+          21372704,
+          21064975
+        ]
+      }
+    },
+    {
+      "parallel": 1,
+      "compute": 0,
+      "stats": {
+        "interval_us": {
+          "p50": 127592.5,
+          "p95": 136892
+        },
+        "sim_us": {
+          "p50": 92171,
+          "p95": 101358
+        },
+        "raster_us": {
+          "p50": 7513.5,
+          "p95": 7812
+        },
+        "present_us": {
+          "p50": 34255.5,
+          "p95": 34294
+        },
+        "join_us": {
+          "p50": 626.5,
+          "p95": 676
+        },
+        "wait_us": {
+          "p50": 22695,
+          "p95": 22944
+        },
+        "service_gap_us": {
+          "p50": 1126,
+          "p95": 1127
+        }
+      },
+      "begin": {
+        "type": "bench_begin",
+        "request_id": 0,
+        "source": "b5271a652c80",
+        "scene": "vault-kinetic-machina",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1447842891,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "samples": 48,
+        "warmup": 30,
+        "simulation": "one-fixed-step-per-present",
+        "dt": 0.016666667,
+        "strip_rows": 8,
+        "parallel": true,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0
+      },
+      "end": {
+        "type": "bench_end",
+        "request_id": 0,
+        "samples": 48,
+        "state_hash": "290b07c676553cb4",
+        "frame_hash": "0faea9f446bc0c8b",
+        "frame_hash_scope": "post-window-software-raster",
+        "telemetry_drops": 0,
+        "external_commands": 0,
+        "cpu_sampler": true,
+        "cpu_begin": [
+          21379661,
+          17805287,
+          21379661,
+          21069971
+        ],
+        "cpu_end": [
+          21385783,
+          17805622,
+          21385784,
+          21076013
+        ]
+      }
+    }
+  ]
+}
