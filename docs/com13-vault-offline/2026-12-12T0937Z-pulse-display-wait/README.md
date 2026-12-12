@@ -1,0 +1,7 @@
+# COM13 Pulse Biomes · isolate display wait from raster labor
+
+Source is the exact [physical 192-sample receipt](https://github.com/techrote/CYD-VISI0NS/commit/5c80bcec463710edd73f746ed48ce0e00e879fc8) at 40 MHz stream/8, guarded #40. This is offline analysis of four existing physical windows, not a second bench. Consider only matching compute pairs and recompute per-window medians from raw rows. Gate for exact hash pair and tuple; changing rows would be a different run and is deliberately rejected.
+
+A 320×240 RGB565 full frame has a 30.720 ms payload-only wire floor. Present p50 remains 34.18–34.36 ms for all four windows. Raster parallelism saves about 4.89 ms of reported raster time, replacing it with about 4.73 ms of wait, while the reported median frame interval changes by at most 0.084 ms. Raster and wait do not necessarily sum to frame cost: use the summed-per-row diagnostic and the independent present/interval counters rather than adding medians across phases as if disjoint. Raw service-gap p95 was 1.127 ms in each tracer window, not physical touch latency.
+
+Next useful transport comparator: keep compute ON and raster mode fixed, then run only a previously unmeasured strip/cross-frame ownership path on a truly transfer- or service-limited scene. Do not repeat the completed #40 Kinetic matrix or the new Pulse Biomes 2×2 merely to recover these deltas. A new firmware build requires separate approval.
