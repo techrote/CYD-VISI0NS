@@ -1,0 +1,4360 @@
+{
+  "source_commit": "31d39fdc0f3d1c61e686e21576e0639e90e7f2df",
+  "capture_started_utc": "2026-12-12T01:53:19.214195+00:00",
+  "historic_candidate": "retro-catalog-candidate-002 O3, stream/16/PIPE1, 40MHz; measured COM28",
+  "historic_exact_availability": {
+    "retro32-shattered-halo": {
+      "legacy_p95_us": 30773,
+      "resident_selectable": false,
+      "response": "unknown scene"
+    },
+    "retro32-redshift": {
+      "legacy_p95_us": 30774,
+      "resident_selectable": false,
+      "response": "unknown scene"
+    },
+    "aurora-sweep": {
+      "legacy_p95_us": 30774,
+      "resident_selectable": false,
+      "response": "unknown scene"
+    },
+    "hq32-neon-hexagons": {
+      "legacy_p95_us": 30769,
+      "resident_selectable": false,
+      "response": "unknown scene"
+    }
+  },
+  "scout": [
+    {
+      "scene": "glyphfall",
+      "n": 24,
+      "mhz": 40,
+      "renderer": "serial rows",
+      "phase": "scout",
+      "stats": {
+        "interval_us": {
+          "p50": 48998,
+          "p95": 49020,
+          "max": 49042,
+          "min": 48897
+        },
+        "present_us": {
+          "p50": 47782.5,
+          "p95": 47924,
+          "max": 47938,
+          "min": 47626
+        },
+        "wait_us": {
+          "p50": 2074,
+          "p95": 2085,
+          "max": 2086,
+          "min": 1991
+        },
+        "raster_us": {
+          "p50": 42167.5,
+          "p95": 42282,
+          "max": 42288,
+          "min": 42076
+        },
+        "compose_us": {
+          "p50": 71,
+          "p95": 80,
+          "max": 80,
+          "min": 68
+        },
+        "sim_us": {
+          "p50": 37,
+          "p95": 37,
+          "max": 37,
+          "min": 37
+        },
+        "main_render_us": {
+          "p50": 42094.5,
+          "p95": 42212,
+          "max": 42217,
+          "min": 42004
+        },
+        "worker_render_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "join_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "transfer_ownership_us": {
+          "p50": 44937,
+          "p95": 44984,
+          "max": 44990,
+          "min": 44818
+        },
+        "service_gap_us": {
+          "p50": 3344,
+          "p95": 3445,
+          "max": 3449,
+          "min": 3298
+        },
+        "heap_free": {
+          "p50": 132364,
+          "p95": 132364,
+          "max": 132364,
+          "min": 132364
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 20.409,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "glyphfall",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1196185936,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": false,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 40000000
+      },
+      "hashes": {
+        "state_hash": "a81a91f82fb90883",
+        "frame_hash": "c5328aa3cafc364c"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        48231,
+        7,
+        48232,
+        47487
+      ],
+      "cpu_end": [
+        49407,
+        7,
+        49407,
+        48630
+      ],
+      "interval_us_witnesses": [
+        48897,
+        49042,
+        48994,
+        48963,
+        49005,
+        49020,
+        48958,
+        49004,
+        49000,
+        48949,
+        49011,
+        48986,
+        48959,
+        48996,
+        49007,
+        48960,
+        48992,
+        49012,
+        48959,
+        49020,
+        49013,
+        48973,
+        49013,
+        49008
+      ]
+    },
+    {
+      "scene": "kaleido",
+      "n": 24,
+      "mhz": 40,
+      "renderer": "serial rows",
+      "phase": "scout",
+      "stats": {
+        "interval_us": {
+          "p50": 35000,
+          "p95": 35000,
+          "max": 35000,
+          "min": 34923
+        },
+        "present_us": {
+          "p50": 33853,
+          "p95": 33855,
+          "max": 33855,
+          "min": 33847
+        },
+        "wait_us": {
+          "p50": 24128.5,
+          "p95": 24159,
+          "max": 24160,
+          "min": 24098
+        },
+        "raster_us": {
+          "p50": 6291.5,
+          "p95": 6313,
+          "max": 6323,
+          "min": 6263
+        },
+        "compose_us": {
+          "p50": 66,
+          "p95": 70,
+          "max": 70,
+          "min": 61
+        },
+        "sim_us": {
+          "p50": 112,
+          "p95": 112,
+          "max": 120,
+          "min": 112
+        },
+        "main_render_us": {
+          "p50": 6229.5,
+          "p95": 6254,
+          "max": 6259,
+          "min": 6201
+        },
+        "worker_render_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "join_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "transfer_ownership_us": {
+          "p50": 33379.5,
+          "p95": 33384,
+          "max": 33385,
+          "min": 33373
+        },
+        "service_gap_us": {
+          "p50": 2232,
+          "p95": 2232,
+          "max": 2232,
+          "min": 2232
+        },
+        "heap_free": {
+          "p50": 132352,
+          "p95": 132352,
+          "max": 132352,
+          "min": 132352
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 28.571,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "kaleido",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1262570565,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": false,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 40000000
+      },
+      "hashes": {
+        "state_hash": "269b2d940f262fec",
+        "frame_hash": "7e6d8d871c967b73"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        51982,
+        7,
+        51983,
+        50275
+      ],
+      "cpu_end": [
+        52822,
+        7,
+        52823,
+        51091
+      ],
+      "interval_us_witnesses": [
+        34923,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000
+      ]
+    },
+    {
+      "scene": "plasma",
+      "n": 24,
+      "mhz": 40,
+      "renderer": "serial rows",
+      "phase": "scout",
+      "stats": {
+        "interval_us": {
+          "p50": 65999,
+          "p95": 66027,
+          "max": 66046,
+          "min": 65961
+        },
+        "present_us": {
+          "p50": 64552,
+          "p95": 64618,
+          "max": 64629,
+          "min": 64509
+        },
+        "wait_us": {
+          "p50": 2024,
+          "p95": 2074,
+          "max": 2074,
+          "min": 1973
+        },
+        "raster_us": {
+          "p50": 58479.5,
+          "p95": 58546,
+          "max": 58548,
+          "min": 58444
+        },
+        "compose_us": {
+          "p50": 130,
+          "p95": 133,
+          "max": 133,
+          "min": 128
+        },
+        "sim_us": {
+          "p50": 144,
+          "p95": 146,
+          "max": 154,
+          "min": 138
+        },
+        "main_render_us": {
+          "p50": 58418.5,
+          "p95": 58481,
+          "max": 58483,
+          "min": 58381
+        },
+        "worker_render_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "join_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "transfer_ownership_us": {
+          "p50": 60468.5,
+          "p95": 60541,
+          "max": 60549,
+          "min": 60432
+        },
+        "service_gap_us": {
+          "p50": 4249.5,
+          "p95": 4261,
+          "max": 4261,
+          "min": 4236
+        },
+        "heap_free": {
+          "p50": 132336,
+          "p95": 132336,
+          "max": 132336,
+          "min": 132336
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 15.152,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "plasma",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1347174739,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": false,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 40000000
+      },
+      "hashes": {
+        "state_hash": "ca313a5948143046",
+        "frame_hash": "f6709879f1f85148"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        56580,
+        7,
+        56580,
+        53895
+      ],
+      "cpu_end": [
+        58164,
+        7,
+        58164,
+        55431
+      ],
+      "interval_us_witnesses": [
+        65961,
+        66046,
+        65990,
+        65992,
+        66019,
+        65989,
+        66004,
+        65998,
+        66007,
+        65982,
+        66017,
+        65991,
+        66012,
+        65996,
+        66017,
+        65994,
+        66027,
+        66000,
+        66017,
+        65997,
+        66018,
+        65995,
+        66016,
+        65985
+      ]
+    },
+    {
+      "scene": "organism",
+      "n": 24,
+      "mhz": 40,
+      "renderer": "serial rows",
+      "phase": "scout",
+      "stats": {
+        "interval_us": {
+          "p50": 43991,
+          "p95": 44079,
+          "max": 44081,
+          "min": 43914
+        },
+        "present_us": {
+          "p50": 39477.5,
+          "p95": 39524,
+          "max": 39526,
+          "min": 39443
+        },
+        "wait_us": {
+          "p50": 2076,
+          "p95": 2077,
+          "max": 2078,
+          "min": 2074
+        },
+        "raster_us": {
+          "p50": 33931,
+          "p95": 33946,
+          "max": 33953,
+          "min": 33911
+        },
+        "compose_us": {
+          "p50": 84,
+          "p95": 86,
+          "max": 87,
+          "min": 80
+        },
+        "sim_us": {
+          "p50": 2788,
+          "p95": 2798,
+          "max": 2800,
+          "min": 2768
+        },
+        "main_render_us": {
+          "p50": 33880,
+          "p95": 33899,
+          "max": 33901,
+          "min": 33861
+        },
+        "worker_render_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "join_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "transfer_ownership_us": {
+          "p50": 36994.5,
+          "p95": 37070,
+          "max": 37072,
+          "min": 36904
+        },
+        "service_gap_us": {
+          "p50": 2596,
+          "p95": 2624,
+          "max": 2632,
+          "min": 2585
+        },
+        "heap_free": {
+          "p50": 132332,
+          "p95": 132332,
+          "max": 132332,
+          "min": 132332
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 22.732,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "organism",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1330792257,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": false,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 40000000
+      },
+      "hashes": {
+        "state_hash": "a78c4521fb67f37b",
+        "frame_hash": "86d774f00313b855"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        61569,
+        8,
+        61569,
+        57889
+      ],
+      "cpu_end": [
+        62625,
+        8,
+        62625,
+        58897
+      ],
+      "interval_us_witnesses": [
+        44000,
+        43957,
+        44035,
+        43949,
+        44043,
+        43963,
+        44047,
+        43936,
+        44070,
+        43954,
+        44046,
+        43954,
+        44079,
+        43914,
+        44081,
+        43922,
+        44068,
+        43937,
+        44072,
+        43934,
+        44074,
+        43930,
+        44007,
+        43982
+      ]
+    },
+    {
+      "scene": "gate",
+      "n": 24,
+      "mhz": 40,
+      "renderer": "serial rows",
+      "phase": "scout",
+      "stats": {
+        "interval_us": {
+          "p50": 74000,
+          "p95": 74008,
+          "max": 74012,
+          "min": 73942
+        },
+        "present_us": {
+          "p50": 72144,
+          "p95": 72158,
+          "max": 72163,
+          "min": 72136
+        },
+        "wait_us": {
+          "p50": 2079,
+          "p95": 2082,
+          "max": 2082,
+          "min": 2077
+        },
+        "raster_us": {
+          "p50": 66400,
+          "p95": 66415,
+          "max": 66418,
+          "min": 66389
+        },
+        "compose_us": {
+          "p50": 66,
+          "p95": 70,
+          "max": 71,
+          "min": 62
+        },
+        "sim_us": {
+          "p50": 38,
+          "p95": 38,
+          "max": 38,
+          "min": 38
+        },
+        "main_render_us": {
+          "p50": 66343,
+          "p95": 66362,
+          "max": 66362,
+          "min": 66329
+        },
+        "worker_render_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "join_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "transfer_ownership_us": {
+          "p50": 67580,
+          "p95": 67593,
+          "max": 67596,
+          "min": 67566
+        },
+        "service_gap_us": {
+          "p50": 4739,
+          "p95": 4740,
+          "max": 4740,
+          "min": 4737
+        },
+        "heap_free": {
+          "p50": 132352,
+          "p95": 132352,
+          "max": 132352,
+          "min": 132352
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 13.514,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "gate",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1195463749,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": false,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 40000000
+      },
+      "hashes": {
+        "state_hash": "0e31c25931b35b70",
+        "frame_hash": "80ada7745b2fcf6a"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        66519,
+        10,
+        66519,
+        61836
+      ],
+      "cpu_end": [
+        68295,
+        10,
+        68295,
+        63564
+      ],
+      "interval_us_witnesses": [
+        73942,
+        73985,
+        73986,
+        74005,
+        74002,
+        74005,
+        74006,
+        74008,
+        73988,
+        73994,
+        73992,
+        74007,
+        73995,
+        74001,
+        73996,
+        74002,
+        73999,
+        74008,
+        74000,
+        74012,
+        74002,
+        73999,
+        73987,
+        74000
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "scene": "kaleido",
+      "n": 64,
+      "mhz": 40,
+      "renderer": "serial rows",
+      "phase": "baseline",
+      "stats": {
+        "interval_us": {
+          "p50": 35000,
+          "p95": 35000,
+          "max": 35010,
+          "min": 34923
+        },
+        "present_us": {
+          "p50": 33853,
+          "p95": 33855,
+          "max": 33861,
+          "min": 33843
+        },
+        "wait_us": {
+          "p50": 24120.5,
+          "p95": 24143,
+          "max": 24158,
+          "min": 24020
+        },
+        "raster_us": {
+          "p50": 6301.5,
+          "p95": 6326,
+          "max": 6401,
+          "min": 6264
+        },
+        "compose_us": {
+          "p50": 66,
+          "p95": 69,
+          "max": 70,
+          "min": 62
+        },
+        "sim_us": {
+          "p50": 112,
+          "p95": 112,
+          "max": 124,
+          "min": 112
+        },
+        "main_render_us": {
+          "p50": 6239,
+          "p95": 6266,
+          "max": 6338,
+          "min": 6203
+        },
+        "worker_render_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "join_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "transfer_ownership_us": {
+          "p50": 33380,
+          "p95": 33384,
+          "max": 33384,
+          "min": 33372
+        },
+        "service_gap_us": {
+          "p50": 2232,
+          "p95": 2232,
+          "max": 2233,
+          "min": 2232
+        },
+        "heap_free": {
+          "p50": 132364,
+          "p95": 132364,
+          "max": 132364,
+          "min": 132364
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 28.571,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "kaleido",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1262570565,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": false,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 40000000
+      },
+      "hashes": {
+        "state_hash": "1271e4eee249c9a9",
+        "frame_hash": "000221fc45959762"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        71146,
+        10,
+        71147,
+        65478
+      ],
+      "cpu_end": [
+        73386,
+        10,
+        73387,
+        67654
+      ],
+      "uncontrolled_run": false,
+      "interval_us_witnesses": [
+        34923,
+        35010,
+        34990,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000
+      ]
+    },
+    {
+      "scene": "kaleido",
+      "n": 64,
+      "mhz": 80,
+      "renderer": "serial rows",
+      "phase": "trial",
+      "stats": {
+        "interval_us": {
+          "p50": 19996,
+          "p95": 20080,
+          "max": 20080,
+          "min": 19854
+        },
+        "present_us": {
+          "p50": 18407,
+          "p95": 18482,
+          "max": 18483,
+          "min": 18399
+        },
+        "wait_us": {
+          "p50": 8848,
+          "p95": 8879,
+          "max": 8887,
+          "min": 8740
+        },
+        "raster_us": {
+          "p50": 6274.5,
+          "p95": 6301,
+          "max": 6376,
+          "min": 6238
+        },
+        "compose_us": {
+          "p50": 66,
+          "p95": 71,
+          "max": 79,
+          "min": 61
+        },
+        "sim_us": {
+          "p50": 110,
+          "p95": 112,
+          "max": 120,
+          "min": 108
+        },
+        "main_render_us": {
+          "p50": 6223,
+          "p95": 6250,
+          "max": 6326,
+          "min": 6184
+        },
+        "worker_render_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "join_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "transfer_ownership_us": {
+          "p50": 18018,
+          "p95": 18022,
+          "max": 18034,
+          "min": 18015
+        },
+        "service_gap_us": {
+          "p50": 1208,
+          "p95": 1212,
+          "max": 1212,
+          "min": 1207
+        },
+        "heap_free": {
+          "p50": 132352,
+          "p95": 132352,
+          "max": 132352,
+          "min": 132352
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 50.01,
+      "target_32fps_p95": true,
+      "target_32fps_every_interval": true,
+      "settings": {
+        "scene": "kaleido",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1262570565,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": false,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 80000000
+      },
+      "hashes": {
+        "state_hash": "1271e4eee249c9a9",
+        "frame_hash": "000221fc45959762"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        76838,
+        10,
+        76838,
+        68514
+      ],
+      "cpu_end": [
+        78118,
+        10,
+        78118,
+        69666
+      ],
+      "uncontrolled_run": false,
+      "interval_us_witnesses": [
+        19854,
+        20007,
+        20060,
+        19925,
+        19995,
+        20080,
+        19925,
+        19995,
+        20080,
+        19925,
+        19995,
+        20080,
+        19925,
+        19996,
+        20079,
+        19925,
+        19995,
+        20080,
+        19925,
+        19996,
+        20079,
+        19925,
+        19996,
+        20079,
+        19925,
+        19995,
+        20080,
+        19925,
+        19996,
+        20079,
+        19925,
+        19996,
+        20079,
+        19925,
+        19996,
+        20079,
+        19926,
+        19995,
+        20079,
+        19925,
+        19996,
+        20079,
+        19925,
+        19996,
+        20079,
+        19925,
+        19996,
+        20079,
+        19925,
+        19996,
+        20079,
+        19925,
+        19996,
+        20079,
+        19925,
+        19996,
+        20079,
+        19925,
+        19995,
+        20080,
+        19925,
+        19995,
+        20080,
+        19925
+      ]
+    },
+    {
+      "scene": "kaleido",
+      "n": 64,
+      "mhz": 40,
+      "renderer": "serial rows",
+      "phase": "return",
+      "stats": {
+        "interval_us": {
+          "p50": 35000,
+          "p95": 35000,
+          "max": 35000,
+          "min": 34924
+        },
+        "present_us": {
+          "p50": 33849,
+          "p95": 33849,
+          "max": 33859,
+          "min": 33845
+        },
+        "wait_us": {
+          "p50": 24113.5,
+          "p95": 24139,
+          "max": 24156,
+          "min": 24010
+        },
+        "raster_us": {
+          "p50": 6303,
+          "p95": 6330,
+          "max": 6401,
+          "min": 6264
+        },
+        "compose_us": {
+          "p50": 66,
+          "p95": 69,
+          "max": 70,
+          "min": 60
+        },
+        "sim_us": {
+          "p50": 110,
+          "p95": 112,
+          "max": 120,
+          "min": 108
+        },
+        "main_render_us": {
+          "p50": 6240.5,
+          "p95": 6266,
+          "max": 6337,
+          "min": 6201
+        },
+        "worker_render_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "join_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "transfer_ownership_us": {
+          "p50": 33380,
+          "p95": 33383,
+          "max": 33389,
+          "min": 33375
+        },
+        "service_gap_us": {
+          "p50": 2232,
+          "p95": 2232,
+          "max": 2233,
+          "min": 2232
+        },
+        "heap_free": {
+          "p50": 132364,
+          "p95": 132364,
+          "max": 132364,
+          "min": 132364
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 28.571,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "kaleido",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1262570565,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": false,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 40000000
+      },
+      "hashes": {
+        "state_hash": "1271e4eee249c9a9",
+        "frame_hash": "000221fc45959762"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        82008,
+        10,
+        82009,
+        71003
+      ],
+      "cpu_end": [
+        84248,
+        10,
+        84249,
+        73179
+      ],
+      "uncontrolled_run": false,
+      "interval_us_witnesses": [
+        34924,
+        35000,
+        34990,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000
+      ]
+    },
+    {
+      "scene": "kaleido",
+      "n": 64,
+      "mhz": 40,
+      "renderer": "dual-core rows",
+      "phase": "baseline",
+      "stats": {
+        "interval_us": {
+          "p50": 34999,
+          "p95": 35017,
+          "max": 35017,
+          "min": 34924
+        },
+        "present_us": {
+          "p50": 33751,
+          "p95": 33760,
+          "max": 33767,
+          "min": 33747
+        },
+        "wait_us": {
+          "p50": 26464.5,
+          "p95": 26499,
+          "max": 26517,
+          "min": 26393
+        },
+        "raster_us": {
+          "p50": 3808.5,
+          "p95": 3843,
+          "max": 3883,
+          "min": 3740
+        },
+        "compose_us": {
+          "p50": 66,
+          "p95": 69,
+          "max": 73,
+          "min": 60
+        },
+        "sim_us": {
+          "p50": 116,
+          "p95": 116,
+          "max": 128,
+          "min": 116
+        },
+        "main_render_us": {
+          "p50": 3235,
+          "p95": 3259,
+          "max": 3267,
+          "min": 3188
+        },
+        "worker_render_us": {
+          "p50": 3109,
+          "p95": 3135,
+          "max": 3183,
+          "min": 3057
+        },
+        "join_us": {
+          "p50": 286,
+          "p95": 345,
+          "max": 351,
+          "min": 237
+        },
+        "transfer_ownership_us": {
+          "p50": 33378,
+          "p95": 33379,
+          "max": 33390,
+          "min": 33376
+        },
+        "service_gap_us": {
+          "p50": 2232,
+          "p95": 2232,
+          "max": 2232,
+          "min": 2232
+        },
+        "heap_free": {
+          "p50": 127792,
+          "p95": 127792,
+          "max": 127792,
+          "min": 127792
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 28.572,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "kaleido",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1262570565,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": true,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 40000000
+      },
+      "hashes": {
+        "state_hash": "1271e4eee249c9a9",
+        "frame_hash": "000221fc45959762"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        88328,
+        163,
+        88329,
+        74672
+      ],
+      "cpu_end": [
+        90568,
+        459,
+        90569,
+        76847
+      ],
+      "uncontrolled_run": false,
+      "interval_us_witnesses": [
+        34924,
+        34989,
+        34988,
+        34992,
+        35017,
+        34983,
+        35008,
+        35001,
+        34999,
+        34992,
+        35017,
+        34983,
+        35017,
+        34983,
+        35017,
+        34992,
+        34999,
+        34992,
+        35008,
+        35001,
+        35008,
+        34983,
+        35008,
+        34992,
+        35008,
+        34992,
+        35017,
+        34985,
+        35008,
+        34999,
+        35001,
+        34990,
+        35017,
+        34983,
+        35010,
+        34990,
+        35010,
+        34992,
+        35008,
+        34999,
+        34999,
+        35001,
+        35008,
+        34992,
+        34999,
+        35001,
+        34999,
+        34992,
+        35017,
+        34983,
+        35017,
+        34983,
+        35008,
+        34992,
+        35008,
+        35001,
+        34999,
+        35001,
+        34999,
+        35001,
+        34999,
+        34992,
+        35008,
+        35001
+      ]
+    },
+    {
+      "scene": "kaleido",
+      "n": 64,
+      "mhz": 80,
+      "renderer": "dual-core rows",
+      "phase": "trial",
+      "stats": {
+        "interval_us": {
+          "p50": 19996,
+          "p95": 20083,
+          "max": 20083,
+          "min": 19907
+        },
+        "present_us": {
+          "p50": 18328.5,
+          "p95": 18402,
+          "max": 18411,
+          "min": 18319
+        },
+        "wait_us": {
+          "p50": 11190.5,
+          "p95": 11228,
+          "max": 11238,
+          "min": 11102
+        },
+        "raster_us": {
+          "p50": 3797.5,
+          "p95": 3819,
+          "max": 3840,
+          "min": 3746
+        },
+        "compose_us": {
+          "p50": 65,
+          "p95": 70,
+          "max": 72,
+          "min": 62
+        },
+        "sim_us": {
+          "p50": 110,
+          "p95": 112,
+          "max": 120,
+          "min": 108
+        },
+        "main_render_us": {
+          "p50": 3226.5,
+          "p95": 3249,
+          "max": 3252,
+          "min": 3189
+        },
+        "worker_render_us": {
+          "p50": 3119.5,
+          "p95": 3151,
+          "max": 3192,
+          "min": 3070
+        },
+        "join_us": {
+          "p50": 292.5,
+          "p95": 330,
+          "max": 342,
+          "min": 250
+        },
+        "transfer_ownership_us": {
+          "p50": 18022,
+          "p95": 18026,
+          "max": 18042,
+          "min": 18018
+        },
+        "service_gap_us": {
+          "p50": 1208,
+          "p95": 1212,
+          "max": 1212,
+          "min": 1207
+        },
+        "heap_free": {
+          "p50": 127792,
+          "p95": 127792,
+          "max": 127792,
+          "min": 127792
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 50.01,
+      "target_32fps_p95": true,
+      "target_32fps_every_interval": true,
+      "settings": {
+        "scene": "kaleido",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1262570565,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": true,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 80000000
+      },
+      "hashes": {
+        "state_hash": "1271e4eee249c9a9",
+        "frame_hash": "000221fc45959762"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        94046,
+        642,
+        94046,
+        77689
+      ],
+      "cpu_end": [
+        95326,
+        928,
+        95326,
+        78797
+      ],
+      "uncontrolled_run": false,
+      "interval_us_witnesses": [
+        19907,
+        20010,
+        20063,
+        19921,
+        20005,
+        20083,
+        19921,
+        19987,
+        20017,
+        19987,
+        19996,
+        20083,
+        19930,
+        19996,
+        20074,
+        19921,
+        19996,
+        20083,
+        19921,
+        19996,
+        20008,
+        20005,
+        19996,
+        20074,
+        19921,
+        19996,
+        20008,
+        20005,
+        19989,
+        20083,
+        19919,
+        19998,
+        20008,
+        19996,
+        19994,
+        20083,
+        19923,
+        19996,
+        20008,
+        19996,
+        20003,
+        20074,
+        19923,
+        20003,
+        20074,
+        19930,
+        19987,
+        20017,
+        19987,
+        19996,
+        20017,
+        19996,
+        19996,
+        20074,
+        19930,
+        19996,
+        20074,
+        19921,
+        20005,
+        20074,
+        19921,
+        19996,
+        20008,
+        20005
+      ]
+    },
+    {
+      "scene": "kaleido",
+      "n": 64,
+      "mhz": 40,
+      "renderer": "dual-core rows",
+      "phase": "return",
+      "stats": {
+        "interval_us": {
+          "p50": 35000,
+          "p95": 35009,
+          "max": 35016,
+          "min": 34901
+        },
+        "present_us": {
+          "p50": 33751,
+          "p95": 33760,
+          "max": 33771,
+          "min": 33747
+        },
+        "wait_us": {
+          "p50": 26469.5,
+          "p95": 26503,
+          "max": 26505,
+          "min": 26397
+        },
+        "raster_us": {
+          "p50": 3798,
+          "p95": 3832,
+          "max": 3881,
+          "min": 3761
+        },
+        "compose_us": {
+          "p50": 66,
+          "p95": 70,
+          "max": 73,
+          "min": 61
+        },
+        "sim_us": {
+          "p50": 114,
+          "p95": 116,
+          "max": 124,
+          "min": 112
+        },
+        "main_render_us": {
+          "p50": 3239,
+          "p95": 3256,
+          "max": 3263,
+          "min": 3201
+        },
+        "worker_render_us": {
+          "p50": 3113,
+          "p95": 3146,
+          "max": 3183,
+          "min": 3066
+        },
+        "join_us": {
+          "p50": 284,
+          "p95": 328,
+          "max": 372,
+          "min": 238
+        },
+        "transfer_ownership_us": {
+          "p50": 33376,
+          "p95": 33378,
+          "max": 33394,
+          "min": 33372
+        },
+        "service_gap_us": {
+          "p50": 2232,
+          "p95": 2232,
+          "max": 2233,
+          "min": 2232
+        },
+        "heap_free": {
+          "p50": 127792,
+          "p95": 127792,
+          "max": 127792,
+          "min": 127792
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 28.571,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "kaleido",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1262570565,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": true,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 40000000
+      },
+      "hashes": {
+        "state_hash": "1271e4eee249c9a9",
+        "frame_hash": "000221fc45959762"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        99249,
+        1093,
+        99250,
+        80105
+      ],
+      "cpu_end": [
+        101489,
+        1384,
+        101490,
+        82279
+      ],
+      "uncontrolled_run": false,
+      "interval_us_witnesses": [
+        34901,
+        35016,
+        34989,
+        34991,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35009,
+        34991,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35009,
+        35000,
+        34993,
+        35000,
+        35000,
+        35007,
+        34993,
+        35000,
+        35000,
+        34998,
+        35002,
+        35000,
+        35000,
+        34998,
+        35000,
+        35009,
+        34991,
+        35009,
+        35000,
+        34991,
+        35009,
+        35000,
+        34991,
+        35009,
+        35000,
+        34991,
+        35000,
+        35000,
+        35000,
+        35009,
+        34991,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000,
+        35000
+      ]
+    },
+    {
+      "scene": "organism",
+      "n": 64,
+      "mhz": 40,
+      "renderer": "serial rows",
+      "phase": "baseline",
+      "stats": {
+        "interval_us": {
+          "p50": 44003.5,
+          "p95": 44083,
+          "max": 44110,
+          "min": 43875
+        },
+        "present_us": {
+          "p50": 39529.5,
+          "p95": 39596,
+          "max": 39604,
+          "min": 39447
+        },
+        "wait_us": {
+          "p50": 2076,
+          "p95": 2077,
+          "max": 2077,
+          "min": 2072
+        },
+        "raster_us": {
+          "p50": 33955.5,
+          "p95": 34000,
+          "max": 34008,
+          "min": 33908
+        },
+        "compose_us": {
+          "p50": 85,
+          "p95": 88,
+          "max": 91,
+          "min": 80
+        },
+        "sim_us": {
+          "p50": 2795.5,
+          "p95": 2800,
+          "max": 2803,
+          "min": 2768
+        },
+        "main_render_us": {
+          "p50": 33902,
+          "p95": 33946,
+          "max": 33955,
+          "min": 33841
+        },
+        "worker_render_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "join_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "transfer_ownership_us": {
+          "p50": 37027,
+          "p95": 37134,
+          "max": 37145,
+          "min": 36925
+        },
+        "service_gap_us": {
+          "p50": 2605.5,
+          "p95": 2629,
+          "max": 2638,
+          "min": 2584
+        },
+        "heap_free": {
+          "p50": 127760,
+          "p95": 127760,
+          "max": 127760,
+          "min": 127760
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 22.725,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "organism",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1330792257,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": false,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 40000000
+      },
+      "hashes": {
+        "state_hash": "8fd21d949c21cd1d",
+        "frame_hash": "8fec8304593496c5"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        106745,
+        1575,
+        106745,
+        84916
+      ],
+      "cpu_end": [
+        109561,
+        1575,
+        109561,
+        87604
+      ],
+      "uncontrolled_run": false,
+      "interval_us_witnesses": [
+        43875,
+        44083,
+        43907,
+        44066,
+        43927,
+        44076,
+        43927,
+        44060,
+        43945,
+        44079,
+        43921,
+        44081,
+        43947,
+        44050,
+        43948,
+        44053,
+        43933,
+        44071,
+        43943,
+        44060,
+        43949,
+        44056,
+        43882,
+        44110,
+        43953,
+        44058,
+        43943,
+        44058,
+        43946,
+        44055,
+        43924,
+        44061,
+        43963,
+        44063,
+        43913,
+        44087,
+        43955,
+        44049,
+        43942,
+        44056,
+        43935,
+        44070,
+        43941,
+        44069,
+        43904,
+        44086,
+        43953,
+        44064,
+        43920,
+        44082,
+        43935,
+        44069,
+        43943,
+        44060,
+        43923,
+        44079,
+        43950,
+        44052,
+        43949,
+        44055,
+        43957,
+        44044,
+        43939,
+        44061
+      ]
+    },
+    {
+      "scene": "organism",
+      "n": 64,
+      "mhz": 80,
+      "renderer": "serial rows",
+      "phase": "trial",
+      "stats": {
+        "interval_us": {
+          "p50": 42991.5,
+          "p95": 43074,
+          "max": 43096,
+          "min": 42921
+        },
+        "present_us": {
+          "p50": 38500.5,
+          "p95": 38566,
+          "max": 38575,
+          "min": 38435
+        },
+        "wait_us": {
+          "p50": 1051,
+          "p95": 1053,
+          "max": 1053,
+          "min": 1046
+        },
+        "raster_us": {
+          "p50": 33974.5,
+          "p95": 34020,
+          "max": 34028,
+          "min": 33929
+        },
+        "compose_us": {
+          "p50": 83,
+          "p95": 85,
+          "max": 86,
+          "min": 80
+        },
+        "sim_us": {
+          "p50": 2782,
+          "p95": 2799,
+          "max": 2800,
+          "min": 2768
+        },
+        "main_render_us": {
+          "p50": 33924,
+          "p95": 33967,
+          "max": 33984,
+          "min": 33876
+        },
+        "worker_render_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "join_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "transfer_ownership_us": {
+          "p50": 36018.5,
+          "p95": 36120,
+          "max": 36135,
+          "min": 35895
+        },
+        "service_gap_us": {
+          "p50": 2595.5,
+          "p95": 2616,
+          "max": 2628,
+          "min": 2584
+        },
+        "heap_free": {
+          "p50": 127760,
+          "p95": 127760,
+          "max": 127760,
+          "min": 127760
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 23.26,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "organism",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1330792257,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": false,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 80000000
+      },
+      "hashes": {
+        "state_hash": "8fd21d949c21cd1d",
+        "frame_hash": "8fec8304593496c5"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        113924,
+        1576,
+        113924,
+        89396
+      ],
+      "cpu_end": [
+        116676,
+        1576,
+        116676,
+        92020
+      ],
+      "uncontrolled_run": false,
+      "interval_us_witnesses": [
+        43005,
+        42966,
+        43016,
+        42955,
+        43039,
+        42963,
+        43044,
+        42942,
+        43065,
+        42956,
+        43044,
+        42957,
+        43069,
+        42921,
+        43080,
+        42922,
+        43065,
+        42949,
+        43065,
+        42944,
+        43060,
+        42944,
+        42991,
+        42992,
+        43081,
+        42936,
+        43056,
+        42940,
+        43074,
+        42929,
+        43050,
+        42934,
+        43096,
+        42932,
+        43044,
+        42958,
+        43069,
+        42935,
+        43066,
+        42934,
+        43050,
+        42954,
+        43049,
+        42956,
+        43024,
+        42972,
+        43063,
+        42946,
+        43048,
+        42954,
+        43055,
+        42948,
+        43065,
+        42943,
+        43045,
+        42956,
+        43068,
+        42931,
+        43071,
+        42944,
+        43064,
+        42940,
+        43047,
+        42942
+      ]
+    },
+    {
+      "scene": "organism",
+      "n": 64,
+      "mhz": 40,
+      "renderer": "serial rows",
+      "phase": "return",
+      "stats": {
+        "interval_us": {
+          "p50": 43994,
+          "p95": 44085,
+          "max": 44098,
+          "min": 43914
+        },
+        "present_us": {
+          "p50": 39515,
+          "p95": 39586,
+          "max": 39590,
+          "min": 39439
+        },
+        "wait_us": {
+          "p50": 2076,
+          "p95": 2077,
+          "max": 2078,
+          "min": 2072
+        },
+        "raster_us": {
+          "p50": 33963.5,
+          "p95": 34011,
+          "max": 34026,
+          "min": 33918
+        },
+        "compose_us": {
+          "p50": 83,
+          "p95": 87,
+          "max": 87,
+          "min": 80
+        },
+        "sim_us": {
+          "p50": 2788,
+          "p95": 2794,
+          "max": 2795,
+          "min": 2756
+        },
+        "main_render_us": {
+          "p50": 33912.5,
+          "p95": 33961,
+          "max": 33976,
+          "min": 33867
+        },
+        "worker_render_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "join_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "transfer_ownership_us": {
+          "p50": 37027,
+          "p95": 37124,
+          "max": 37144,
+          "min": 36912
+        },
+        "service_gap_us": {
+          "p50": 2597,
+          "p95": 2620,
+          "max": 2637,
+          "min": 2584
+        },
+        "heap_free": {
+          "p50": 127760,
+          "p95": 127760,
+          "max": 127760,
+          "min": 127760
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 22.73,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "organism",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1330792257,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": false,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 40000000
+      },
+      "hashes": {
+        "state_hash": "8fd21d949c21cd1d",
+        "frame_hash": "8fec8304593496c5"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        121063,
+        1577,
+        121063,
+        93832
+      ],
+      "cpu_end": [
+        123879,
+        1577,
+        123879,
+        96520
+      ],
+      "uncontrolled_run": false,
+      "interval_us_witnesses": [
+        44013,
+        43953,
+        44032,
+        43959,
+        44034,
+        43966,
+        44041,
+        43934,
+        44074,
+        43954,
+        44046,
+        43954,
+        44072,
+        43914,
+        44087,
+        43924,
+        44062,
+        43945,
+        44070,
+        43934,
+        44069,
+        43935,
+        44003,
+        43985,
+        44085,
+        43925,
+        44068,
+        43926,
+        44087,
+        43920,
+        44060,
+        43929,
+        44098,
+        43926,
+        44052,
+        43951,
+        44075,
+        43928,
+        44077,
+        43923,
+        44058,
+        43952,
+        44051,
+        43953,
+        44028,
+        43966,
+        44073,
+        43937,
+        44047,
+        43954,
+        44062,
+        43941,
+        44070,
+        43940,
+        44052,
+        43941,
+        44078,
+        43923,
+        44078,
+        43940,
+        44062,
+        43944,
+        44051,
+        43936
+      ]
+    },
+    {
+      "scene": "organism",
+      "n": 64,
+      "mhz": 40,
+      "renderer": "dual-core rows",
+      "phase": "baseline",
+      "stats": {
+        "interval_us": {
+          "p50": 38995.5,
+          "p95": 39212,
+          "max": 39226,
+          "min": 38758
+        },
+        "present_us": {
+          "p50": 34756.5,
+          "p95": 34962,
+          "max": 34967,
+          "min": 34746
+        },
+        "wait_us": {
+          "p50": 13452,
+          "p95": 13533,
+          "max": 13544,
+          "min": 13391
+        },
+        "raster_us": {
+          "p50": 17751.5,
+          "p95": 17809,
+          "max": 17839,
+          "min": 17710
+        },
+        "compose_us": {
+          "p50": 85.5,
+          "p95": 90,
+          "max": 91,
+          "min": 80
+        },
+        "sim_us": {
+          "p50": 2811.5,
+          "p95": 2819,
+          "max": 2820,
+          "min": 2772
+        },
+        "main_render_us": {
+          "p50": 17157,
+          "p95": 17191,
+          "max": 17209,
+          "min": 17134
+        },
+        "worker_render_us": {
+          "p50": 17103,
+          "p95": 17147,
+          "max": 17151,
+          "min": 17054
+        },
+        "join_us": {
+          "p50": 292.5,
+          "p95": 340,
+          "max": 348,
+          "min": 257
+        },
+        "transfer_ownership_us": {
+          "p50": 33439.5,
+          "p95": 33446,
+          "max": 33448,
+          "min": 33434
+        },
+        "service_gap_us": {
+          "p50": 2236,
+          "p95": 2240,
+          "max": 2240,
+          "min": 2235
+        },
+        "heap_free": {
+          "p50": 127760,
+          "p95": 127760,
+          "max": 127760,
+          "min": 127760
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 25.644,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "organism",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1330792257,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": true,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 40000000
+      },
+      "hashes": {
+        "state_hash": "8fd21d949c21cd1d",
+        "frame_hash": "8fec8304593496c5"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        128299,
+        2237,
+        128299,
+        98339
+      ],
+      "cpu_end": [
+        130795,
+        3327,
+        130795,
+        100707
+      ],
+      "uncontrolled_run": false,
+      "interval_us_witnesses": [
+        38913,
+        39226,
+        38784,
+        38984,
+        39195,
+        38814,
+        38988,
+        39194,
+        38820,
+        38995,
+        39209,
+        38795,
+        38996,
+        39208,
+        38805,
+        38987,
+        39208,
+        38801,
+        38989,
+        39210,
+        38797,
+        38996,
+        39150,
+        38849,
+        39001,
+        39208,
+        38791,
+        39000,
+        39212,
+        38793,
+        38986,
+        39194,
+        38822,
+        38987,
+        39195,
+        38805,
+        39010,
+        39204,
+        38792,
+        38991,
+        39217,
+        38792,
+        39000,
+        39209,
+        38758,
+        39026,
+        39219,
+        38807,
+        38981,
+        39208,
+        38792,
+        39000,
+        39212,
+        38797,
+        38985,
+        39202,
+        38806,
+        38998,
+        39212,
+        38788,
+        39016,
+        39192,
+        38792,
+        38999
+      ]
+    },
+    {
+      "scene": "organism",
+      "n": 64,
+      "mhz": 80,
+      "renderer": "dual-core rows",
+      "phase": "trial",
+      "stats": {
+        "interval_us": {
+          "p50": 27000,
+          "p95": 27021,
+          "max": 27039,
+          "min": 26049
+        },
+        "present_us": {
+          "p50": 22363,
+          "p95": 22404,
+          "max": 22428,
+          "min": 22297
+        },
+        "wait_us": {
+          "p50": 1084,
+          "p95": 1091,
+          "max": 1096,
+          "min": 1081
+        },
+        "raster_us": {
+          "p50": 17795.5,
+          "p95": 17832,
+          "max": 17855,
+          "min": 17758
+        },
+        "compose_us": {
+          "p50": 79.5,
+          "p95": 89,
+          "max": 97,
+          "min": 72
+        },
+        "sim_us": {
+          "p50": 2798.5,
+          "p95": 2815,
+          "max": 2816,
+          "min": 2776
+        },
+        "main_render_us": {
+          "p50": 17150,
+          "p95": 17186,
+          "max": 17215,
+          "min": 17126
+        },
+        "worker_render_us": {
+          "p50": 17111.5,
+          "p95": 17143,
+          "max": 17165,
+          "min": 17081
+        },
+        "join_us": {
+          "p50": 334,
+          "p95": 355,
+          "max": 361,
+          "min": 307
+        },
+        "transfer_ownership_us": {
+          "p50": 20936,
+          "p95": 20972,
+          "max": 20986,
+          "min": 20895
+        },
+        "service_gap_us": {
+          "p50": 1543.5,
+          "p95": 1557,
+          "max": 1568,
+          "min": 1517
+        },
+        "heap_free": {
+          "p50": 127760,
+          "p95": 127760,
+          "max": 127760,
+          "min": 127760
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 37.037,
+      "target_32fps_p95": true,
+      "target_32fps_every_interval": true,
+      "settings": {
+        "scene": "organism",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1330792257,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": true,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 80000000
+      },
+      "hashes": {
+        "state_hash": "8fd21d949c21cd1d",
+        "frame_hash": "8fec8304593496c5"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        134690,
+        3985,
+        134690,
+        101993
+      ],
+      "cpu_end": [
+        136415,
+        5074,
+        136415,
+        103591
+      ],
+      "uncontrolled_run": false,
+      "interval_us_witnesses": [
+        26934,
+        27013,
+        26980,
+        27009,
+        26984,
+        27018,
+        26987,
+        27008,
+        27011,
+        27029,
+        26971,
+        27000,
+        27000,
+        26994,
+        27006,
+        26994,
+        27000,
+        27011,
+        27001,
+        27005,
+        26997,
+        27032,
+        26868,
+        26086,
+        27000,
+        27000,
+        27006,
+        26999,
+        27007,
+        26988,
+        26988,
+        27009,
+        27039,
+        26980,
+        26984,
+        27021,
+        26996,
+        27000,
+        27004,
+        26996,
+        26995,
+        27009,
+        26996,
+        27009,
+        26941,
+        26049,
+        27000,
+        27011,
+        26942,
+        26052,
+        27000,
+        27000,
+        27020,
+        27017,
+        26993,
+        27017,
+        26963,
+        26999,
+        27005,
+        27011,
+        26999,
+        27003,
+        26979,
+        26994
+      ]
+    },
+    {
+      "scene": "organism",
+      "n": 64,
+      "mhz": 40,
+      "renderer": "dual-core rows",
+      "phase": "return",
+      "stats": {
+        "interval_us": {
+          "p50": 38993,
+          "p95": 39198,
+          "max": 39232,
+          "min": 38758
+        },
+        "present_us": {
+          "p50": 34755,
+          "p95": 34946,
+          "max": 34974,
+          "min": 34727
+        },
+        "wait_us": {
+          "p50": 13452.5,
+          "p95": 13528,
+          "max": 13534,
+          "min": 13386
+        },
+        "raster_us": {
+          "p50": 17754,
+          "p95": 17810,
+          "max": 17835,
+          "min": 17688
+        },
+        "compose_us": {
+          "p50": 86,
+          "p95": 94,
+          "max": 96,
+          "min": 79
+        },
+        "sim_us": {
+          "p50": 2798.5,
+          "p95": 2815,
+          "max": 2816,
+          "min": 2776
+        },
+        "main_render_us": {
+          "p50": 17160,
+          "p95": 17194,
+          "max": 17199,
+          "min": 17129
+        },
+        "worker_render_us": {
+          "p50": 17113.5,
+          "p95": 17144,
+          "max": 17158,
+          "min": 17072
+        },
+        "join_us": {
+          "p50": 291.5,
+          "p95": 340,
+          "max": 358,
+          "min": 264
+        },
+        "transfer_ownership_us": {
+          "p50": 33437,
+          "p95": 33445,
+          "max": 33461,
+          "min": 33427
+        },
+        "service_gap_us": {
+          "p50": 2236,
+          "p95": 2240,
+          "max": 2240,
+          "min": 2235
+        },
+        "heap_free": {
+          "p50": 127760,
+          "p95": 127760,
+          "max": 127760,
+          "min": 127760
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 25.646,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "organism",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1330792257,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": true,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 40000000
+      },
+      "hashes": {
+        "state_hash": "8fd21d949c21cd1d",
+        "frame_hash": "8fec8304593496c5"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        140726,
+        5766,
+        140726,
+        105270
+      ],
+      "cpu_end": [
+        143222,
+        6876,
+        143222,
+        107638
+      ],
+      "uncontrolled_run": false,
+      "interval_us_witnesses": [
+        38918,
+        39232,
+        38786,
+        38982,
+        39187,
+        38820,
+        38993,
+        39181,
+        38835,
+        38988,
+        39183,
+        38821,
+        39008,
+        39175,
+        38827,
+        38980,
+        39189,
+        38818,
+        38999,
+        39196,
+        38811,
+        38992,
+        39129,
+        38880,
+        38995,
+        39184,
+        38827,
+        38980,
+        39198,
+        38807,
+        38992,
+        39186,
+        38837,
+        38985,
+        39175,
+        38815,
+        39018,
+        39181,
+        38813,
+        38993,
+        39189,
+        38813,
+        39007,
+        39193,
+        38758,
+        39040,
+        39198,
+        38802,
+        39006,
+        39196,
+        38796,
+        38997,
+        39206,
+        38809,
+        38991,
+        39192,
+        38820,
+        38983,
+        39207,
+        38794,
+        39010,
+        39195,
+        38798,
+        39002
+      ]
+    },
+    {
+      "scene": "glyphfall",
+      "n": 64,
+      "mhz": 40,
+      "renderer": "serial rows",
+      "phase": "baseline",
+      "stats": {
+        "interval_us": {
+          "p50": 49000,
+          "p95": 49101,
+          "max": 49111,
+          "min": 48780
+        },
+        "present_us": {
+          "p50": 47702.5,
+          "p95": 47900,
+          "max": 47949,
+          "min": 47531
+        },
+        "wait_us": {
+          "p50": 2076,
+          "p95": 2085,
+          "max": 2090,
+          "min": 1990
+        },
+        "raster_us": {
+          "p50": 42080,
+          "p95": 42259,
+          "max": 42282,
+          "min": 42016
+        },
+        "compose_us": {
+          "p50": 75,
+          "p95": 83,
+          "max": 85,
+          "min": 72
+        },
+        "sim_us": {
+          "p50": 37,
+          "p95": 37,
+          "max": 37,
+          "min": 37
+        },
+        "main_render_us": {
+          "p50": 42007.5,
+          "p95": 42192,
+          "max": 42213,
+          "min": 41947
+        },
+        "worker_render_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "join_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "transfer_ownership_us": {
+          "p50": 44822,
+          "p95": 44968,
+          "max": 44987,
+          "min": 44576
+        },
+        "service_gap_us": {
+          "p50": 3337,
+          "p95": 3449,
+          "max": 3465,
+          "min": 3297
+        },
+        "heap_free": {
+          "p50": 127792,
+          "p95": 127792,
+          "max": 127792,
+          "min": 127792
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 20.408,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "glyphfall",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1196185936,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": false,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 40000000
+      },
+      "hashes": {
+        "state_hash": "840e1e6c0f3fce09",
+        "frame_hash": "13d879ed61a960b5"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        148147,
+        7176,
+        148148,
+        109915
+      ],
+      "cpu_end": [
+        151283,
+        7176,
+        151283,
+        112936
+      ],
+      "uncontrolled_run": false,
+      "interval_us_witnesses": [
+        48900,
+        49057,
+        48974,
+        48968,
+        49005,
+        49015,
+        48963,
+        49001,
+        49003,
+        48949,
+        49002,
+        48995,
+        48958,
+        48993,
+        48999,
+        48967,
+        48993,
+        49011,
+        48964,
+        49013,
+        49014,
+        48980,
+        49009,
+        49007,
+        48962,
+        49012,
+        49022,
+        48963,
+        49028,
+        49027,
+        48977,
+        49008,
+        49026,
+        48954,
+        49025,
+        48986,
+        48951,
+        49019,
+        49017,
+        48973,
+        49014,
+        49008,
+        48975,
+        48988,
+        48996,
+        48969,
+        49009,
+        49024,
+        48967,
+        48990,
+        49031,
+        48976,
+        48998,
+        49020,
+        48972,
+        49027,
+        49101,
+        48799,
+        49111,
+        49094,
+        48780,
+        49106,
+        49105,
+        48784
+      ]
+    },
+    {
+      "scene": "glyphfall",
+      "n": 64,
+      "mhz": 80,
+      "renderer": "serial rows",
+      "phase": "trial",
+      "stats": {
+        "interval_us": {
+          "p50": 47999,
+          "p95": 48030,
+          "max": 48047,
+          "min": 47910
+        },
+        "present_us": {
+          "p50": 46682,
+          "p95": 46890,
+          "max": 46930,
+          "min": 46501
+        },
+        "wait_us": {
+          "p50": 1053,
+          "p95": 1061,
+          "max": 1068,
+          "min": 965
+        },
+        "raster_us": {
+          "p50": 42082,
+          "p95": 42257,
+          "max": 42282,
+          "min": 42016
+        },
+        "compose_us": {
+          "p50": 71,
+          "p95": 80,
+          "max": 82,
+          "min": 68
+        },
+        "sim_us": {
+          "p50": 34,
+          "p95": 38,
+          "max": 38,
+          "min": 29
+        },
+        "main_render_us": {
+          "p50": 42010,
+          "p95": 42185,
+          "max": 42200,
+          "min": 41949
+        },
+        "worker_render_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "join_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "transfer_ownership_us": {
+          "p50": 43805,
+          "p95": 43952,
+          "max": 43978,
+          "min": 43556
+        },
+        "service_gap_us": {
+          "p50": 3339,
+          "p95": 3449,
+          "max": 3465,
+          "min": 3300
+        },
+        "heap_free": {
+          "p50": 127792,
+          "p95": 127792,
+          "max": 127792,
+          "min": 127792
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 20.834,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "glyphfall",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1196185936,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": false,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 80000000
+      },
+      "hashes": {
+        "state_hash": "840e1e6c0f3fce09",
+        "frame_hash": "13d879ed61a960b5"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        155637,
+        7177,
+        155638,
+        114727
+      ],
+      "cpu_end": [
+        158709,
+        7177,
+        158709,
+        117683
+      ],
+      "uncontrolled_run": false,
+      "interval_us_witnesses": [
+        47910,
+        48047,
+        47966,
+        47995,
+        47989,
+        48011,
+        47970,
+        48004,
+        47966,
+        48000,
+        47987,
+        47977,
+        47960,
+        47991,
+        48003,
+        47974,
+        47979,
+        48020,
+        47956,
+        48024,
+        48003,
+        47983,
+        48005,
+        48016,
+        47951,
+        48020,
+        48016,
+        47964,
+        48030,
+        48033,
+        47963,
+        48019,
+        48021,
+        47960,
+        48019,
+        47998,
+        47941,
+        48024,
+        48013,
+        47972,
+        48018,
+        48013,
+        47958,
+        47996,
+        47993,
+        47972,
+        48013,
+        48025,
+        47954,
+        48010,
+        48019,
+        47983,
+        47996,
+        48025,
+        47953,
+        48037,
+        48011,
+        47984,
+        48011,
+        48016,
+        47947,
+        48027,
+        48010,
+        47966
+      ]
+    },
+    {
+      "scene": "glyphfall",
+      "n": 64,
+      "mhz": 40,
+      "renderer": "serial rows",
+      "phase": "return",
+      "stats": {
+        "interval_us": {
+          "p50": 49003,
+          "p95": 49102,
+          "max": 49118,
+          "min": 48779
+        },
+        "present_us": {
+          "p50": 47702.5,
+          "p95": 47900,
+          "max": 47938,
+          "min": 47527
+        },
+        "wait_us": {
+          "p50": 2076,
+          "p95": 2084,
+          "max": 2089,
+          "min": 1987
+        },
+        "raster_us": {
+          "p50": 42080,
+          "p95": 42257,
+          "max": 42275,
+          "min": 42014
+        },
+        "compose_us": {
+          "p50": 71,
+          "p95": 78,
+          "max": 83,
+          "min": 69
+        },
+        "sim_us": {
+          "p50": 34,
+          "p95": 38,
+          "max": 38,
+          "min": 29
+        },
+        "main_render_us": {
+          "p50": 42010,
+          "p95": 42192,
+          "max": 42203,
+          "min": 41951
+        },
+        "worker_render_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "join_us": {
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "min": 0
+        },
+        "transfer_ownership_us": {
+          "p50": 44829.5,
+          "p95": 44974,
+          "max": 44992,
+          "min": 44582
+        },
+        "service_gap_us": {
+          "p50": 3336.5,
+          "p95": 3449,
+          "max": 3465,
+          "min": 3298
+        },
+        "heap_free": {
+          "p50": 127792,
+          "p95": 127792,
+          "max": 127792,
+          "min": 127792
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 20.407,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "glyphfall",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1196185936,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": false,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 40000000
+      },
+      "hashes": {
+        "state_hash": "840e1e6c0f3fce09",
+        "frame_hash": "13d879ed61a960b5"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        163091,
+        7177,
+        163092,
+        119504
+      ],
+      "cpu_end": [
+        166227,
+        7177,
+        166227,
+        122525
+      ],
+      "uncontrolled_run": false,
+      "interval_us_witnesses": [
+        48899,
+        49044,
+        48994,
+        48958,
+        49013,
+        49005,
+        48964,
+        48996,
+        49013,
+        48939,
+        49021,
+        48975,
+        48974,
+        48979,
+        49017,
+        48956,
+        49000,
+        49004,
+        48967,
+        49013,
+        49021,
+        48965,
+        49018,
+        49002,
+        48965,
+        49002,
+        49037,
+        48945,
+        49050,
+        49019,
+        48967,
+        49009,
+        49039,
+        48947,
+        49030,
+        48977,
+        48960,
+        49020,
+        49013,
+        48962,
+        49028,
+        49004,
+        48976,
+        48984,
+        49005,
+        48956,
+        49030,
+        49005,
+        48973,
+        48991,
+        49035,
+        48961,
+        49014,
+        49012,
+        48974,
+        49023,
+        49107,
+        48797,
+        49118,
+        49083,
+        48788,
+        49102,
+        49107,
+        48779
+      ]
+    },
+    {
+      "scene": "glyphfall",
+      "n": 64,
+      "mhz": 40,
+      "renderer": "dual-core rows",
+      "phase": "baseline",
+      "stats": {
+        "interval_us": {
+          "p50": 36000,
+          "p95": 36010,
+          "max": 37011,
+          "min": 35909
+        },
+        "present_us": {
+          "p50": 34958.5,
+          "p95": 34981,
+          "max": 34987,
+          "min": 34900
+        },
+        "wait_us": {
+          "p50": 8549,
+          "p95": 8642,
+          "max": 8656,
+          "min": 8462
+        },
+        "raster_us": {
+          "p50": 22836.5,
+          "p95": 22940,
+          "max": 22946,
+          "min": 22775
+        },
+        "compose_us": {
+          "p50": 71.5,
+          "p95": 79,
+          "max": 85,
+          "min": 68
+        },
+        "sim_us": {
+          "p50": 38,
+          "p95": 38,
+          "max": 38,
+          "min": 37
+        },
+        "main_render_us": {
+          "p50": 21152,
+          "p95": 21243,
+          "max": 21275,
+          "min": 21096
+        },
+        "worker_render_us": {
+          "p50": 21148,
+          "p95": 21254,
+          "max": 21279,
+          "min": 21061
+        },
+        "join_us": {
+          "p50": 1418,
+          "p95": 1501,
+          "max": 1515,
+          "min": 1357
+        },
+        "transfer_ownership_us": {
+          "p50": 33381,
+          "p95": 33389,
+          "max": 33404,
+          "min": 33369
+        },
+        "service_gap_us": {
+          "p50": 2240,
+          "p95": 2240,
+          "max": 2240,
+          "min": 2232
+        },
+        "heap_free": {
+          "p50": 127792,
+          "p95": 127792,
+          "max": 127792,
+          "min": 127792
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 27.778,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "glyphfall",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1196185936,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": true,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 40000000
+      },
+      "hashes": {
+        "state_hash": "840e1e6c0f3fce09",
+        "frame_hash": "13d879ed61a960b5"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        170364,
+        8032,
+        170365,
+        124089
+      ],
+      "cpu_end": [
+        172669,
+        9424,
+        172670,
+        126329
+      ],
+      "uncontrolled_run": false,
+      "interval_us_witnesses": [
+        35909,
+        37011,
+        35994,
+        36000,
+        35982,
+        36002,
+        35999,
+        35994,
+        36001,
+        35996,
+        36001,
+        35995,
+        35989,
+        35990,
+        36000,
+        35990,
+        35993,
+        35998,
+        35994,
+        35995,
+        36000,
+        36004,
+        36002,
+        36004,
+        36010,
+        36000,
+        36000,
+        36001,
+        36003,
+        36000,
+        36005,
+        36006,
+        35999,
+        36000,
+        36001,
+        36000,
+        36004,
+        36012,
+        36000,
+        36004,
+        36003,
+        36000,
+        36005,
+        36000,
+        36014,
+        35999,
+        36001,
+        36000,
+        36000,
+        36000,
+        36001,
+        36000,
+        36000,
+        36001,
+        36001,
+        36001,
+        36000,
+        36000,
+        36000,
+        36000,
+        36000,
+        35999,
+        35999,
+        35998
+      ]
+    },
+    {
+      "scene": "glyphfall",
+      "n": 64,
+      "mhz": 80,
+      "renderer": "dual-core rows",
+      "phase": "trial",
+      "stats": {
+        "interval_us": {
+          "p50": 29000,
+          "p95": 29043,
+          "max": 29084,
+          "min": 28924
+        },
+        "present_us": {
+          "p50": 27332.5,
+          "p95": 27417,
+          "max": 27480,
+          "min": 27208
+        },
+        "wait_us": {
+          "p50": 1086,
+          "p95": 1089,
+          "max": 1094,
+          "min": 1007
+        },
+        "raster_us": {
+          "p50": 22805.5,
+          "p95": 22893,
+          "max": 22922,
+          "min": 22741
+        },
+        "compose_us": {
+          "p50": 71,
+          "p95": 75,
+          "max": 81,
+          "min": 69
+        },
+        "sim_us": {
+          "p50": 34,
+          "p95": 38,
+          "max": 38,
+          "min": 30
+        },
+        "main_render_us": {
+          "p50": 21142,
+          "p95": 21248,
+          "max": 21263,
+          "min": 21088
+        },
+        "worker_render_us": {
+          "p50": 21164,
+          "p95": 21249,
+          "max": 21283,
+          "min": 21054
+        },
+        "join_us": {
+          "p50": 1403.5,
+          "p95": 1464,
+          "max": 1506,
+          "min": 1319
+        },
+        "transfer_ownership_us": {
+          "p50": 25752,
+          "p95": 25850,
+          "max": 25887,
+          "min": 25599
+        },
+        "service_gap_us": {
+          "p50": 1917,
+          "p95": 1943,
+          "max": 1959,
+          "min": 1874
+        },
+        "heap_free": {
+          "p50": 127792,
+          "p95": 127792,
+          "max": 127792,
+          "min": 127792
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 34.483,
+      "target_32fps_p95": true,
+      "target_32fps_every_interval": true,
+      "settings": {
+        "scene": "glyphfall",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1196185936,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": true,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 80000000
+      },
+      "hashes": {
+        "state_hash": "840e1e6c0f3fce09",
+        "frame_hash": "13d879ed61a960b5"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        176466,
+        10315,
+        176466,
+        127481
+      ],
+      "cpu_end": [
+        178322,
+        11707,
+        178322,
+        129106
+      ],
+      "uncontrolled_run": false,
+      "interval_us_witnesses": [
+        28930,
+        29043,
+        28937,
+        29000,
+        28995,
+        29006,
+        28996,
+        28924,
+        29011,
+        28979,
+        29033,
+        28988,
+        28954,
+        28996,
+        28993,
+        29027,
+        29010,
+        28971,
+        29004,
+        28979,
+        29056,
+        29020,
+        28985,
+        28998,
+        29011,
+        29023,
+        29025,
+        28948,
+        29012,
+        28999,
+        29041,
+        28988,
+        28987,
+        28976,
+        29000,
+        29006,
+        28973,
+        28954,
+        28988,
+        29010,
+        29031,
+        29013,
+        28965,
+        28991,
+        29031,
+        29028,
+        29012,
+        28961,
+        29084,
+        28931,
+        29015,
+        28969,
+        28983,
+        29015,
+        29007,
+        28981,
+        29014,
+        29016,
+        29006,
+        28971,
+        28981,
+        29035,
+        29015,
+        29055
+      ]
+    },
+    {
+      "scene": "glyphfall",
+      "n": 64,
+      "mhz": 40,
+      "renderer": "dual-core rows",
+      "phase": "return",
+      "stats": {
+        "interval_us": {
+          "p50": 35999,
+          "p95": 36016,
+          "max": 37015,
+          "min": 35901
+        },
+        "present_us": {
+          "p50": 34947,
+          "p95": 34973,
+          "max": 34979,
+          "min": 34895
+        },
+        "wait_us": {
+          "p50": 8554.5,
+          "p95": 8643,
+          "max": 8652,
+          "min": 8464
+        },
+        "raster_us": {
+          "p50": 22831,
+          "p95": 22942,
+          "max": 22948,
+          "min": 22766
+        },
+        "compose_us": {
+          "p50": 71,
+          "p95": 76,
+          "max": 80,
+          "min": 69
+        },
+        "sim_us": {
+          "p50": 34,
+          "p95": 38,
+          "max": 38,
+          "min": 29
+        },
+        "main_render_us": {
+          "p50": 21151.5,
+          "p95": 21253,
+          "max": 21276,
+          "min": 21097
+        },
+        "worker_render_us": {
+          "p50": 21149,
+          "p95": 21253,
+          "max": 21277,
+          "min": 21061
+        },
+        "join_us": {
+          "p50": 1413.5,
+          "p95": 1496,
+          "max": 1514,
+          "min": 1366
+        },
+        "transfer_ownership_us": {
+          "p50": 33379,
+          "p95": 33382,
+          "max": 33398,
+          "min": 33369
+        },
+        "service_gap_us": {
+          "p50": 2240,
+          "p95": 2240,
+          "max": 2240,
+          "min": 2232
+        },
+        "heap_free": {
+          "p50": 127792,
+          "p95": 127792,
+          "max": 127792,
+          "min": 127792
+        },
+        "largest_block": {
+          "p50": 86004,
+          "p95": 86004,
+          "max": 86004,
+          "min": 86004
+        }
+      },
+      "fps": 27.779,
+      "target_32fps_p95": false,
+      "target_32fps_every_interval": false,
+      "settings": {
+        "scene": "glyphfall",
+        "preset": 0,
+        "model": "default",
+        "palette": 0,
+        "seed": 1196185936,
+        "x": 0.5,
+        "y": 0.5,
+        "horizon_override_row": -1,
+        "hud": false,
+        "strip_rows": 16,
+        "parallel": true,
+        "compute": false,
+        "transport": "stream",
+        "damage": false,
+        "cap_fps": 0,
+        "lcd_hz": 40000000
+      },
+      "hashes": {
+        "state_hash": "840e1e6c0f3fce09",
+        "frame_hash": "13d879ed61a960b5"
+      },
+      "telemetry_drops": 0,
+      "external_commands": 0,
+      "cpu_begin": [
+        182341,
+        12591,
+        182342,
+        130518
+      ],
+      "cpu_end": [
+        184646,
+        13972,
+        184647,
+        132758
+      ],
+      "uncontrolled_run": false,
+      "interval_us_witnesses": [
+        35901,
+        37015,
+        35990,
+        36008,
+        35974,
+        36018,
+        35982,
+        36011,
+        35984,
+        36005,
+        35993,
+        36003,
+        35988,
+        35999,
+        35998,
+        35994,
+        35986,
+        36003,
+        35992,
+        35995,
+        35996,
+        36014,
+        35999,
+        36003,
+        36002,
+        36007,
+        35997,
+        36012,
+        35996,
+        36004,
+        36000,
+        36006,
+        35994,
+        36006,
+        35993,
+        36008,
+        35996,
+        36011,
+        35993,
+        36011,
+        35996,
+        36016,
+        35989,
+        36017,
+        35996,
+        36008,
+        35992,
+        36008,
+        35993,
+        36008,
+        35993,
+        36008,
+        35992,
+        36008,
+        35994,
+        36009,
+        35992,
+        36008,
+        35992,
+        36007,
+        35992,
+        36007,
+        35992,
+        36004
+      ]
+    }
+  ],
+  "restore": {
+    "after": {
+      "scene": "gate",
+      "preset": 0,
+      "model": "default",
+      "palette": 0,
+      "seed": 1195463749,
+      "x": 0.5,
+      "y": 0.5,
+      "horizon_override_row": -1,
+      "paused": false,
+      "hud": true,
+      "strip_rows": 8,
+      "parallel": false,
+      "compute": false,
+      "transport": "window",
+      "damage": false,
+      "cap_fps": 30,
+      "lcd_hz": 40000000
+    },
+    "ota_after": {
+      "running_offset": 1376256,
+      "selected_offset": 1376256,
+      "inactive_offset": 65536,
+      "slot_bytes": 1310720,
+      "image_state": 2,
+      "state_result": 0
+    },
+    "verified": true
+  },
+  "initial": {
+    "scene": "gate",
+    "preset": 0,
+    "model": "default",
+    "palette": 0,
+    "seed": 1195463749,
+    "x": 0.5,
+    "y": 0.5,
+    "horizon_override_row": -1,
+    "paused": false,
+    "hud": true,
+    "strip_rows": 8,
+    "parallel": false,
+    "compute": false,
+    "transport": "window",
+    "damage": false,
+    "cap_fps": 30,
+    "lcd_hz": 40000000
+  },
+  "ota_initial": {
+    "running_offset": 1376256,
+    "selected_offset": 1376256,
+    "inactive_offset": 65536,
+    "slot_bytes": 1310720,
+    "image_state": 2,
+    "state_result": 0
+  },
+  "probe": {
+    "type": "lcd_gram_probe",
+    "pass": true,
+    "active_hz": 40000000,
+    "read_hz": 4000000,
+    "pixels_per_pattern": 76800,
+    "reference_errors": [
+      0,
+      0,
+      0
+    ],
+    "fast_errors": [
+      0,
+      0,
+      0
+    ],
+    "return_errors": 0,
+    "reference_pattern_write_us": [
+      38466,
+      38398,
+      38386
+    ],
+    "fast_pattern_write_us": [
+      23196,
+      23004,
+      23004
+    ],
+    "return_pattern_write_us": 38413
+  },
+  "cohort_kind": "resident lightweight proxies only; exact historic candidate never executed",
+  "comparison_scenes": [
+    "kaleido",
+    "organism",
+    "glyphfall"
+  ],
+  "capture_ended_utc": "2026-12-12T01:55:48.446321+00:00",
+  "physical_raw_sha256": "595fdedf84d48ac357ee0ce617aa93db70643bbd1d1a9354ecd6fb637051fccc",
+  "valid_physical_samples": 1272
+}
