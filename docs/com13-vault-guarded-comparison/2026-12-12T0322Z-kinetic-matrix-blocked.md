@@ -1,0 +1,7 @@
+# COM13 · Kinetic 2×2 attempt blocked by serial acknowledgement timeout
+
+03:22 UTC slot. Exact guarded #40 runtime was authenticated against the previously read back `b5271a652c80` image, COM13 only, no reset/flash/clock change. The first preflight compared against the wrong scene’s seed and stopped before commands; fixed by using the exact Vault Depths witness, not by relaxing seed verification. The corrected attempt loaded Kinetic for the planned 48-frame 2×2, but serial status timed out during the first flag change, before **any benchmark window**. No numbers or hardware pass are claimed.
+
+Independent recovery restored the original Vault Depths preset/seed, camera parameters, flags, stream/8, 40 MHz, and all other captured persistent/transient status fields (except live animation phase). A fresh read confirmed the complete status tuple, zero input and telemetry drops, and a read-only NVS digest equal to the exact saved preflight digest. Serial released. No private digest or device identity enclosed.
+
+**Next:** use a byte-buffered complete-line parser and a separately verified status check when a command acknowledgment goes missing. Verify the small case with the scene temporarily paused between control writes, then unpause for its benchmark window and restore after. The hardware comparison remains #40, not a #39 flash. [Offline 2×2 test card](https://github.com/techrote/CYD-VISI0NS/blob/1dbe4b95a8d7db4d19c754fb51a96f3781bcd533/docs/com13-vault-offline/2026-12-12T0252Z-kinetic-matrix/README.md).
