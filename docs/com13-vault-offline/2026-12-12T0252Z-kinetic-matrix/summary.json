@@ -1,0 +1,60 @@
+{
+  "host_only": true,
+  "matched_groups": 8,
+  "matched_ticks_per_group": 48,
+  "final": [
+    "78",
+    "290b07c676553cb4",
+    "0faea9f446bc0c8b"
+  ],
+  "median_us": {
+    "pr39-c0/serial": {
+      "simulation_us": 849.0,
+      "present_us": 111.5,
+      "raster_us": 106.5,
+      "join_us": 0.0
+    },
+    "pr39-c0/two-host-threads": {
+      "simulation_us": 849.0,
+      "present_us": 532.0,
+      "raster_us": 525.0,
+      "join_us": 301.5
+    },
+    "pr39-c1/serial": {
+      "simulation_us": 453.5,
+      "present_us": 110.0,
+      "raster_us": 104.0,
+      "join_us": 0.0
+    },
+    "pr39-c1/two-host-threads": {
+      "simulation_us": 453.5,
+      "present_us": 477.5,
+      "raster_us": 470.5,
+      "join_us": 282.5
+    },
+    "pr40-c0/serial": {
+      "simulation_us": 892.0,
+      "present_us": 112.5,
+      "raster_us": 106.0,
+      "join_us": 0.0
+    },
+    "pr40-c0/two-host-threads": {
+      "simulation_us": 892.0,
+      "present_us": 514.0,
+      "raster_us": 500.0,
+      "join_us": 294.0
+    },
+    "pr40-c1/serial": {
+      "simulation_us": 530.0,
+      "present_us": 110.0,
+      "raster_us": 103.0,
+      "join_us": 0.0
+    },
+    "pr40-c1/two-host-threads": {
+      "simulation_us": 530.0,
+      "present_us": 507.5,
+      "raster_us": 499.5,
+      "join_us": 300.5
+    }
+  }
+}
