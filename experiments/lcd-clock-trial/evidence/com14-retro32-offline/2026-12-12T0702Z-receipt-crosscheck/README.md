@@ -1,0 +1,7 @@
+# Retro32 #112: cross-check raw receipt to published summary
+
+[Physical input fixture](https://github.com/techrote/CYD-VISI0NS/blob/2eb1ad46bb3b931a1e4a0ba3ca5dea5346def91d/experiments/lcd-clock-trial/evidence/com14-retro32-fx112-20261212T0647Z/bench.json), Git blob `b7d00759c5aa7e83103eb5a45b87edfc627d0e52`; COM14 exact worker e17f005369fea167f882cbb3eb4d90b88bc69881. The existing clock lease is unchanged; this is an offline trust check after a capture, not a worker patch.
+
+[Audit](audit.py) validates raw command order, actual emitted clocks/core, matching workload, heap marker, physical sample counts, outer-vs-inner p50/p95 and pinned oracle, plus the runner's restoration report. Real #112 passed all three phases; [10 mutations](test.py) were rejected, including a label alone claiming 80 while firmware reports 40, stale scene even with right hash, wrong final lease and duplicate fields. [Output](test.txt). To reproduce, copy the pinned fixture to actual.json and run `python test.py`. Outer summary can still misrepresent a fabricated entire transcript; no signatures, live lease evidence or optical data are claimed.
+
+Use hardware #113 next with oracle 8aa6c62e from the prior host check; then #115 with 8b855bc7. Reuse per-power qualification, no new probe or board access here. The parser is intentionally specimen-bound; parameterize the scene and oracle from pinned intake before using it on later examples.

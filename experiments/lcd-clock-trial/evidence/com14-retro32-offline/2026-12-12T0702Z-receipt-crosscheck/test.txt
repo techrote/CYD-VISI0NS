@@ -1,0 +1,11 @@
+PASS: 3 exact workload receipts; 360 firmware intervals; restored 40 MHz
+missing end REJECTED incomplete transcript
+stale scene REJECTED frame oracle
+wrong runtime hash REJECTED frame oracle
+silent 40 MHz fallback REJECTED observed clock/core
+uncleared lease REJECTED restoration not witnessed
+copied wrong sample count REJECTED sample count
+cached wrong p95 REJECTED interval summary
+inadvertent dual routing REJECTED observed clock/core
+duplicate field REJECTED duplicate field
+restoration absent REJECTED 'restored'
