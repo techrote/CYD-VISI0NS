@@ -1,6 +1,7 @@
 // Included in the authenticated Retro Catalog #18 transport harness only.
 namespace trial = visions::board::lcd_trial;
-trial::Guard retro_clock;
+// Keep a successful exact probe for this power session on the dedicated worker.
+trial::Guard retro_clock{true};
 bool retro_dual = false;
 TaskHandle_t retro_worker = nullptr;
 SemaphoreHandle_t retro_done = nullptr;
@@ -154,6 +155,14 @@ uint32_t retroRuntimeHash(unsigned scene, uint32_t tick) {
     return hash;
 }
 bool retroTrialCommand(char* line) {
+    if (strcasecmp(line,"RETRO STATUS")==0) {
+        const auto* p=esp_ota_get_running_partition();
+        esp_ota_img_states_t state=ESP_OTA_IMG_UNDEFINED;
+        const auto rc=p?esp_ota_get_state_partition(p,&state):ESP_ERR_INVALID_STATE;
+        Serial.printf("RETRO_STATUS,identity=%s,commit=%s,running_offset=%u,ota_state=%u,state_result=%d,qualification_scope=boot\n",
+            kRetroBuild,kRetroFullSha,p?unsigned(p->address):0,unsigned(state),int(rc));
+        return true;
+    }
     if (strcasecmp(line,"LCD PROBE")==0) {retroClockProbe();return true;}
     if (strcasecmp(line,"LCD 40")==0) {
         retro_clock.restore();retroSetClock(trial::kReferenceHz);

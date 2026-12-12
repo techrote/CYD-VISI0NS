@@ -28,8 +28,9 @@ struct Probe {
 };
 
 struct Guard {
+  explicit constexpr Guard(bool boot_scope=false):boot_scope_(boot_scope){}
   void record(const Probe& probe,uint32_t now) { passed_=probe.passed();tested_at_=now; }
-  bool qualified(uint32_t now)const { return passed_&&uint32_t(now-tested_at_)<kGateMs; }
+  bool qualified(uint32_t now)const { return passed_&&(boot_scope_||uint32_t(now-tested_at_)<kGateMs); }
   bool enable(uint32_t now) {
     if(!qualified(now)||fast_)return false;
     fast_=true;enabled_at_=now;return true;
@@ -41,6 +42,7 @@ struct Guard {
  private:
   uint32_t tested_at_=0,enabled_at_=0;
   bool passed_=false,fast_=false;
+ const bool boot_scope_;
 };
 
 constexpr uint16_t pattern(unsigned x,unsigned y,unsigned phase) {
