@@ -1,0 +1,1347 @@
+{
+  "scope": "Fresh Main host execution of hash-verified shipped references; no board access",
+  "source_archives": [
+    {
+      "arm": "compact",
+      "inputs": 209,
+      "tree": "848d8cdc45356fea210b2ea8966281b30fab08eb4ef290d53af5fb6b55c8de8c",
+      "archive_sha256": "180e2dce6cb6e86c42ca2294ac050f37bed66365afbdd8760a71fd7da51337e1",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "inputs": 210,
+      "tree": "e4bf87547eb00d336dc088415f75d0972de63a2f899cd119f9396022edc1fd09",
+      "archive_sha256": "df7f23d05dbf34a092a60c3a5ce50c111bfa5713f1291854d995e02d5fd88636",
+      "outcome": "PASS"
+    }
+  ],
+  "worlds_endpoints": [
+    {
+      "arm": "compact",
+      "scene": "expedition",
+      "preset": 0,
+      "step": 126,
+      "state_hash": "1629110a09ca6db7",
+      "frame_hash": "cec47d7b12ed19ee",
+      "rgb565le_sha256": "2ba285017da9d2eb54ecf8f11d68467a72d7ac1df1f5c932e42a86b2d441389b",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "expedition",
+      "preset": 0,
+      "step": 361,
+      "state_hash": "3e7a24dbf9a106f9",
+      "frame_hash": "3425e153cc554422",
+      "rgb565le_sha256": "6f30f8c4ed4570bb3d819828c8ed4441f3e6895da5fc39de4db27b794c03fb61",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "expedition",
+      "preset": 0,
+      "step": 497,
+      "state_hash": "df091a53139b7f9c",
+      "frame_hash": "0179aa96466d9658",
+      "rgb565le_sha256": "f48d42f302dccb200ac1c16e9ee3c14e5178b56fd16981aa7c49348699fc54fb",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "expedition",
+      "preset": 1,
+      "step": 126,
+      "state_hash": "92f418bbcb125729",
+      "frame_hash": "ed8c2a07e047edc4",
+      "rgb565le_sha256": "165fd40aad04c0ea58882cb56cbdea29234e73a0a7dc7657a0c3157cfaaa9f81",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "expedition",
+      "preset": 1,
+      "step": 351,
+      "state_hash": "1e4507d703299823",
+      "frame_hash": "cd99bd67bc9ddaae",
+      "rgb565le_sha256": "fe117804e800e594a952669e751512ee47a58b97214e84746390c2884ced3856",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "expedition",
+      "preset": 1,
+      "step": 497,
+      "state_hash": "8d709bed893f9c2d",
+      "frame_hash": "4aaef66def3f6a4f",
+      "rgb565le_sha256": "aff6bc6dbc34d3cb3d66f9eb3241d3e76fe15bae5935155ca2539835b171fd9d",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "expedition",
+      "preset": 2,
+      "step": 126,
+      "state_hash": "209c59b88d84df89",
+      "frame_hash": "ee5c71108f27ec08",
+      "rgb565le_sha256": "5614338a3d7befcbc5389a36b08701242fb130df24c07c10e7edbf137212d331",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "expedition",
+      "preset": 2,
+      "step": 378,
+      "state_hash": "79d86a6994f56b9d",
+      "frame_hash": "844c19afdef81646",
+      "rgb565le_sha256": "3c7ed885846a8b1ce8482380a6b1967d189348581061c3cdc7512279bd4b756c",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "expedition",
+      "preset": 2,
+      "step": 498,
+      "state_hash": "85b97f7b270924dc",
+      "frame_hash": "f6f0014910f9ebaa",
+      "rgb565le_sha256": "9bb2772249f2bb2c1714fee7fb8fa909c1e901e0fa126befc3779c14aaa81c18",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "expedition",
+      "preset": 2,
+      "step": 504,
+      "state_hash": "90312057dadc157f",
+      "frame_hash": "978c0c526b0ac547",
+      "rgb565le_sha256": "10eb094ef61e948faf16bcfb7eadf3c49ebca37c5ac0549a1bdb4a42751f1415",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "renaissance",
+      "preset": 0,
+      "step": 126,
+      "state_hash": "79ed59e50fdaa0d1",
+      "frame_hash": "9f96f6426ae8d95c",
+      "rgb565le_sha256": "53a96f0f6b3084ff4aa33852ad373cfb91b7c8f59245879d2abeadd112e1ff99",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "renaissance",
+      "preset": 0,
+      "step": 377,
+      "state_hash": "a644b4baccd54702",
+      "frame_hash": "143a3532160e6276",
+      "rgb565le_sha256": "a58b9fdbc64087b7879bb3ebf8a12e81a2ef173aed112b7bc169eb20fcad5a3e",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "renaissance",
+      "preset": 0,
+      "step": 498,
+      "state_hash": "072bcd6ad6ac8481",
+      "frame_hash": "293136290261cdce",
+      "rgb565le_sha256": "72f8679b679db773e817a00173c32e8d34aeccd036d791e9ba333bf3450de72e",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "renaissance",
+      "preset": 0,
+      "step": 504,
+      "state_hash": "605b6cfd82b5c455",
+      "frame_hash": "da035c2b9def42f1",
+      "rgb565le_sha256": "539c2443c6132f21ac0fd9862cc0260bf9deb79336ced0e5706933cd70b81f80",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "renaissance",
+      "preset": 1,
+      "step": 126,
+      "state_hash": "638195c0e5f63fdf",
+      "frame_hash": "855b5e93dd6dde6e",
+      "rgb565le_sha256": "796e2220709249d0d0b227f3e010834b74b19b36581f957d356415e56dbc3da8",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "renaissance",
+      "preset": 1,
+      "step": 337,
+      "state_hash": "4ce346ae01470d43",
+      "frame_hash": "931367532cf4146a",
+      "rgb565le_sha256": "7aea2beadde6e00616cb92b3c56ad3e44f68e29ec9f833d8feb484eb42abe132",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "renaissance",
+      "preset": 1,
+      "step": 497,
+      "state_hash": "94dd4aff862d71c4",
+      "frame_hash": "90a18cccb4b4281f",
+      "rgb565le_sha256": "24d08d1c82401586c6db102d52e10c242c7fd4d930ca90a1a8383511410ff53c",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "renaissance",
+      "preset": 2,
+      "step": 126,
+      "state_hash": "828fc5e636f987e5",
+      "frame_hash": "c99ff3b00ca12716",
+      "rgb565le_sha256": "bc3cbdbe8caaedd5dce1bb4a3f15027f9cf0a2c52810f3c3bac908f5b5c78ab0",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "renaissance",
+      "preset": 2,
+      "step": 353,
+      "state_hash": "f5abb75be3ca1c7f",
+      "frame_hash": "80ad5af051e906bb",
+      "rgb565le_sha256": "1dcc9f401d5a18b9e90ccbb62b2dba091b9cdf788bd64f897c6e462f4447d704",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "renaissance",
+      "preset": 2,
+      "step": 497,
+      "state_hash": "16e0e9fbca201339",
+      "frame_hash": "a435b94f3a9e0503",
+      "rgb565le_sha256": "0630b46ae1bd3926b1004d01025819423a369191c18e84f34aebea7b7bfbc7ee",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "voxelworld",
+      "preset": 0,
+      "step": 126,
+      "state_hash": "b9252e5cb89ca30b",
+      "frame_hash": "19cc785a0fc25d39",
+      "rgb565le_sha256": "a5e19a95c301fc76c2d4424bc1faf37407609c0a8138e640eaa2514c79f9404b",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "voxelworld",
+      "preset": 0,
+      "step": 332,
+      "state_hash": "ae479c2176d7992f",
+      "frame_hash": "64814fe2ae47fe93",
+      "rgb565le_sha256": "b7fb8df4c1c0e1a5fd44e9d65529791981be0fefeffcc82054d0a72aa9149f75",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "voxelworld",
+      "preset": 0,
+      "step": 497,
+      "state_hash": "8bffbf1bcf81de02",
+      "frame_hash": "8d9bd5c256059959",
+      "rgb565le_sha256": "b6a07ed872186071539fba52f474a091a75d6397f6d538e50be70f6c0aa6c8d8",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "voxelworld",
+      "preset": 1,
+      "step": 126,
+      "state_hash": "107d3d8345fa2873",
+      "frame_hash": "9c3034a89a9cd653",
+      "rgb565le_sha256": "de23744303ca6bb21a24650ef40c608fea5a47aa90401d7ba7cf41a08dd1bfc3",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "voxelworld",
+      "preset": 1,
+      "step": 351,
+      "state_hash": "470d6334b54f64c4",
+      "frame_hash": "20c087068fe9b419",
+      "rgb565le_sha256": "91187ef5b142e2acbda27d345cb48733b54d2de56a1c99d225bbdee6e48f4e49",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "voxelworld",
+      "preset": 1,
+      "step": 497,
+      "state_hash": "6ec1ffc17e6bfa88",
+      "frame_hash": "ecef3ccfaa0131b1",
+      "rgb565le_sha256": "47b34181094a28b3d273feb1204b0e8c7537afc29e576bed29ef09d88e3588d8",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "voxelworld",
+      "preset": 2,
+      "step": 126,
+      "state_hash": "149fda56cb381678",
+      "frame_hash": "2083e5102a6b95f7",
+      "rgb565le_sha256": "5367d1ece715b77a951bd3ccdc19e007c9d3d9eeca5d6fc4d1b4fcf277e6140d",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "voxelworld",
+      "preset": 2,
+      "step": 306,
+      "state_hash": "c039e04ebdff32f8",
+      "frame_hash": "c1b07e68947f209c",
+      "rgb565le_sha256": "83f5a7d68fb590db573f014cc0f220a08497f3faacf2b2ca978f0aa6349d145b",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "voxelworld",
+      "preset": 2,
+      "step": 435,
+      "state_hash": "ed1ff1af3b2dbe6b",
+      "frame_hash": "8cdbf88372e4e886",
+      "rgb565le_sha256": "f94f362c5d780db5a7c2b4fbb71d472b671e7bd81a93fe81b73e9cc825645def",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "voxelworld",
+      "preset": 2,
+      "step": 444,
+      "state_hash": "aa7fce6695c55f60",
+      "frame_hash": "2354bd9f7c261e1c",
+      "rgb565le_sha256": "44c10c864187518d93e715d3ceafac723d448f56d8c50336a4d486de59d12f4e",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "voxelworld",
+      "preset": 2,
+      "step": 446,
+      "state_hash": "d19e8bb632a0a2a3",
+      "frame_hash": "bf89ac6e50c25889",
+      "rgb565le_sha256": "db9b2c3fd767cb8f68410b3071016ae3ff0e782cb959994d7c952205a1a3b610",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "compact",
+      "scene": "voxelworld",
+      "preset": 2,
+      "step": 504,
+      "state_hash": "7bf5bb18b1ddab98",
+      "frame_hash": "cfd061b74509e8f1",
+      "rgb565le_sha256": "571f09b99ed60c183af79d291a8bfa82e5b7b024696c8658999c9654f916f670",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "expedition",
+      "preset": 0,
+      "step": 126,
+      "state_hash": "1629110a09ca6db7",
+      "frame_hash": "cec47d7b12ed19ee",
+      "rgb565le_sha256": "2ba285017da9d2eb54ecf8f11d68467a72d7ac1df1f5c932e42a86b2d441389b",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "expedition",
+      "preset": 0,
+      "step": 361,
+      "state_hash": "3e7a24dbf9a106f9",
+      "frame_hash": "3425e153cc554422",
+      "rgb565le_sha256": "6f30f8c4ed4570bb3d819828c8ed4441f3e6895da5fc39de4db27b794c03fb61",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "expedition",
+      "preset": 0,
+      "step": 497,
+      "state_hash": "df091a53139b7f9c",
+      "frame_hash": "0179aa96466d9658",
+      "rgb565le_sha256": "f48d42f302dccb200ac1c16e9ee3c14e5178b56fd16981aa7c49348699fc54fb",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "expedition",
+      "preset": 1,
+      "step": 126,
+      "state_hash": "92f418bbcb125729",
+      "frame_hash": "ed8c2a07e047edc4",
+      "rgb565le_sha256": "165fd40aad04c0ea58882cb56cbdea29234e73a0a7dc7657a0c3157cfaaa9f81",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "expedition",
+      "preset": 1,
+      "step": 351,
+      "state_hash": "1e4507d703299823",
+      "frame_hash": "cd99bd67bc9ddaae",
+      "rgb565le_sha256": "fe117804e800e594a952669e751512ee47a58b97214e84746390c2884ced3856",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "expedition",
+      "preset": 1,
+      "step": 497,
+      "state_hash": "8d709bed893f9c2d",
+      "frame_hash": "4aaef66def3f6a4f",
+      "rgb565le_sha256": "aff6bc6dbc34d3cb3d66f9eb3241d3e76fe15bae5935155ca2539835b171fd9d",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "expedition",
+      "preset": 2,
+      "step": 126,
+      "state_hash": "209c59b88d84df89",
+      "frame_hash": "ee5c71108f27ec08",
+      "rgb565le_sha256": "5614338a3d7befcbc5389a36b08701242fb130df24c07c10e7edbf137212d331",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "expedition",
+      "preset": 2,
+      "step": 378,
+      "state_hash": "79d86a6994f56b9d",
+      "frame_hash": "844c19afdef81646",
+      "rgb565le_sha256": "3c7ed885846a8b1ce8482380a6b1967d189348581061c3cdc7512279bd4b756c",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "expedition",
+      "preset": 2,
+      "step": 498,
+      "state_hash": "85b97f7b270924dc",
+      "frame_hash": "f6f0014910f9ebaa",
+      "rgb565le_sha256": "9bb2772249f2bb2c1714fee7fb8fa909c1e901e0fa126befc3779c14aaa81c18",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "expedition",
+      "preset": 2,
+      "step": 504,
+      "state_hash": "90312057dadc157f",
+      "frame_hash": "978c0c526b0ac547",
+      "rgb565le_sha256": "10eb094ef61e948faf16bcfb7eadf3c49ebca37c5ac0549a1bdb4a42751f1415",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "renaissance",
+      "preset": 0,
+      "step": 126,
+      "state_hash": "79ed59e50fdaa0d1",
+      "frame_hash": "9f96f6426ae8d95c",
+      "rgb565le_sha256": "53a96f0f6b3084ff4aa33852ad373cfb91b7c8f59245879d2abeadd112e1ff99",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "renaissance",
+      "preset": 0,
+      "step": 377,
+      "state_hash": "a644b4baccd54702",
+      "frame_hash": "143a3532160e6276",
+      "rgb565le_sha256": "a58b9fdbc64087b7879bb3ebf8a12e81a2ef173aed112b7bc169eb20fcad5a3e",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "renaissance",
+      "preset": 0,
+      "step": 498,
+      "state_hash": "072bcd6ad6ac8481",
+      "frame_hash": "293136290261cdce",
+      "rgb565le_sha256": "72f8679b679db773e817a00173c32e8d34aeccd036d791e9ba333bf3450de72e",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "renaissance",
+      "preset": 0,
+      "step": 504,
+      "state_hash": "605b6cfd82b5c455",
+      "frame_hash": "da035c2b9def42f1",
+      "rgb565le_sha256": "539c2443c6132f21ac0fd9862cc0260bf9deb79336ced0e5706933cd70b81f80",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "renaissance",
+      "preset": 1,
+      "step": 126,
+      "state_hash": "638195c0e5f63fdf",
+      "frame_hash": "855b5e93dd6dde6e",
+      "rgb565le_sha256": "796e2220709249d0d0b227f3e010834b74b19b36581f957d356415e56dbc3da8",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "renaissance",
+      "preset": 1,
+      "step": 337,
+      "state_hash": "4ce346ae01470d43",
+      "frame_hash": "931367532cf4146a",
+      "rgb565le_sha256": "7aea2beadde6e00616cb92b3c56ad3e44f68e29ec9f833d8feb484eb42abe132",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "renaissance",
+      "preset": 1,
+      "step": 497,
+      "state_hash": "94dd4aff862d71c4",
+      "frame_hash": "90a18cccb4b4281f",
+      "rgb565le_sha256": "24d08d1c82401586c6db102d52e10c242c7fd4d930ca90a1a8383511410ff53c",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "renaissance",
+      "preset": 2,
+      "step": 126,
+      "state_hash": "828fc5e636f987e5",
+      "frame_hash": "c99ff3b00ca12716",
+      "rgb565le_sha256": "bc3cbdbe8caaedd5dce1bb4a3f15027f9cf0a2c52810f3c3bac908f5b5c78ab0",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "renaissance",
+      "preset": 2,
+      "step": 353,
+      "state_hash": "f5abb75be3ca1c7f",
+      "frame_hash": "80ad5af051e906bb",
+      "rgb565le_sha256": "1dcc9f401d5a18b9e90ccbb62b2dba091b9cdf788bd64f897c6e462f4447d704",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "renaissance",
+      "preset": 2,
+      "step": 497,
+      "state_hash": "16e0e9fbca201339",
+      "frame_hash": "a435b94f3a9e0503",
+      "rgb565le_sha256": "0630b46ae1bd3926b1004d01025819423a369191c18e84f34aebea7b7bfbc7ee",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "voxelworld",
+      "preset": 0,
+      "step": 126,
+      "state_hash": "b9252e5cb89ca30b",
+      "frame_hash": "19cc785a0fc25d39",
+      "rgb565le_sha256": "a5e19a95c301fc76c2d4424bc1faf37407609c0a8138e640eaa2514c79f9404b",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "voxelworld",
+      "preset": 0,
+      "step": 332,
+      "state_hash": "ae479c2176d7992f",
+      "frame_hash": "64814fe2ae47fe93",
+      "rgb565le_sha256": "b7fb8df4c1c0e1a5fd44e9d65529791981be0fefeffcc82054d0a72aa9149f75",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "voxelworld",
+      "preset": 0,
+      "step": 497,
+      "state_hash": "8bffbf1bcf81de02",
+      "frame_hash": "8d9bd5c256059959",
+      "rgb565le_sha256": "b6a07ed872186071539fba52f474a091a75d6397f6d538e50be70f6c0aa6c8d8",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "voxelworld",
+      "preset": 1,
+      "step": 126,
+      "state_hash": "107d3d8345fa2873",
+      "frame_hash": "9c3034a89a9cd653",
+      "rgb565le_sha256": "de23744303ca6bb21a24650ef40c608fea5a47aa90401d7ba7cf41a08dd1bfc3",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "voxelworld",
+      "preset": 1,
+      "step": 351,
+      "state_hash": "470d6334b54f64c4",
+      "frame_hash": "20c087068fe9b419",
+      "rgb565le_sha256": "91187ef5b142e2acbda27d345cb48733b54d2de56a1c99d225bbdee6e48f4e49",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "voxelworld",
+      "preset": 1,
+      "step": 497,
+      "state_hash": "6ec1ffc17e6bfa88",
+      "frame_hash": "ecef3ccfaa0131b1",
+      "rgb565le_sha256": "47b34181094a28b3d273feb1204b0e8c7537afc29e576bed29ef09d88e3588d8",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "voxelworld",
+      "preset": 2,
+      "step": 126,
+      "state_hash": "149fda56cb381678",
+      "frame_hash": "2083e5102a6b95f7",
+      "rgb565le_sha256": "5367d1ece715b77a951bd3ccdc19e007c9d3d9eeca5d6fc4d1b4fcf277e6140d",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "voxelworld",
+      "preset": 2,
+      "step": 306,
+      "state_hash": "c039e04ebdff32f8",
+      "frame_hash": "c1b07e68947f209c",
+      "rgb565le_sha256": "83f5a7d68fb590db573f014cc0f220a08497f3faacf2b2ca978f0aa6349d145b",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "voxelworld",
+      "preset": 2,
+      "step": 435,
+      "state_hash": "ed1ff1af3b2dbe6b",
+      "frame_hash": "8cdbf88372e4e886",
+      "rgb565le_sha256": "f94f362c5d780db5a7c2b4fbb71d472b671e7bd81a93fe81b73e9cc825645def",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "voxelworld",
+      "preset": 2,
+      "step": 444,
+      "state_hash": "aa7fce6695c55f60",
+      "frame_hash": "2354bd9f7c261e1c",
+      "rgb565le_sha256": "44c10c864187518d93e715d3ceafac723d448f56d8c50336a4d486de59d12f4e",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "voxelworld",
+      "preset": 2,
+      "step": 446,
+      "state_hash": "d19e8bb632a0a2a3",
+      "frame_hash": "bf89ac6e50c25889",
+      "rgb565le_sha256": "db9b2c3fd767cb8f68410b3071016ae3ff0e782cb959994d7c952205a1a3b610",
+      "outcome": "PASS"
+    },
+    {
+      "arm": "phase",
+      "scene": "voxelworld",
+      "preset": 2,
+      "step": 504,
+      "state_hash": "7bf5bb18b1ddab98",
+      "frame_hash": "cfd061b74509e8f1",
+      "rgb565le_sha256": "571f09b99ed60c183af79d291a8bfa82e5b7b024696c8658999c9654f916f670",
+      "outcome": "PASS"
+    }
+  ],
+  "receipt_checks": [
+    {
+      "path": "worlds-compact-phase-target-physical-001/b1/install/receipt.json",
+      "sha256": "6ab52885bc2ec701d61c3229127db2060774c86b430dab340dcf7effaa6fde0a",
+      "outcome": "PASS"
+    },
+    {
+      "path": "worlds-compact-phase-target-physical-001/b1/return/restoration.json",
+      "sha256": "876a09f9447cc2c7dd6d8329b30b9fbb55c2f546beb9572426ac8f3a34bfe582",
+      "outcome": "PASS"
+    },
+    {
+      "path": "worlds-compact-phase-target-physical-001/b1/fixed4/results.json",
+      "sha256": "cbe9942064b57bd5fb8b3bb407a929fc1e15da389ecd707fb0ace531d09eb4eb",
+      "image_sha256": "8991dda33a729dbcfaf18af756e5b6d3345b37902d816a6fbcef832c1af35a0e",
+      "board": "b4:a6:4a:7a:fd:a8",
+      "samples": 288,
+      "outcome": "PASS"
+    },
+    {
+      "path": "worlds-compact-phase-target-physical-001/b1/trace/results.json",
+      "sha256": "1cecde664bd2d73d61ee94181141e106840888881f1a94b39b99b8e91b3083d2",
+      "image_sha256": "8991dda33a729dbcfaf18af756e5b6d3345b37902d816a6fbcef832c1af35a0e",
+      "board": "b4:a6:4a:7a:fd:a8",
+      "samples": 288,
+      "outcome": "PASS"
+    },
+    {
+      "path": "worlds-compact-phase-target-physical-001/c1/install/receipt.json",
+      "sha256": "9cbd4fdee20a715a349b78258703b36c2221b3897f5f2c9070960e31bdc9a79e",
+      "outcome": "PASS"
+    },
+    {
+      "path": "worlds-compact-phase-target-physical-001/c1/return/restoration.json",
+      "sha256": "314be342387bad1e48bdd181bd30e5565003a45a9770b9e5171d9d7da2ae9eb4",
+      "outcome": "PASS"
+    },
+    {
+      "path": "worlds-compact-phase-target-physical-001/c1/fixed4/results.json",
+      "sha256": "3aefd41a70360f0389178874f216dfa6f747e91e169b34fc04f81c950c5cab19",
+      "image_sha256": "d1ede046444c53b0a591ccad133bb2a429e2fb26df6963e20a00005724a7384b",
+      "board": "b4:a6:4a:7a:fd:a8",
+      "samples": 288,
+      "outcome": "PASS"
+    },
+    {
+      "path": "worlds-compact-phase-target-physical-001/c1/trace/results.json",
+      "sha256": "036284387a6b1c4015ec4f6439333b69dc674d00e5e82157dd363a85917ae06a",
+      "image_sha256": "d1ede046444c53b0a591ccad133bb2a429e2fb26df6963e20a00005724a7384b",
+      "board": "b4:a6:4a:7a:fd:a8",
+      "samples": 288,
+      "outcome": "PASS"
+    },
+    {
+      "path": "worlds-compact-phase-target-physical-001/c2/install/receipt.json",
+      "sha256": "729c899533a914a187bde36c2681ece26105f23a5335c00a06326eb5b5f7b75b",
+      "outcome": "PASS"
+    },
+    {
+      "path": "worlds-compact-phase-target-physical-001/c2/return/restoration.json",
+      "sha256": "1fe8b1937fbba4d03d338247382cb3fe3c06cc94435b3b1517a777586c58d173",
+      "outcome": "PASS"
+    },
+    {
+      "path": "worlds-compact-phase-target-physical-001/c2/fixed4/results.json",
+      "sha256": "e1dcbf0f831f26dd10f62ceaf42857edca9c55673de7c37488e3d4865a071245",
+      "image_sha256": "d1ede046444c53b0a591ccad133bb2a429e2fb26df6963e20a00005724a7384b",
+      "board": "b4:a6:4a:7a:fd:a8",
+      "samples": 288,
+      "outcome": "PASS"
+    },
+    {
+      "path": "worlds-compact-phase-target-physical-001/c2/trace/results.json",
+      "sha256": "cac7cfe85c6cbe00cdc8ce3dd31c50df641096dc64a24d23aa8b3c3cf6852e81",
+      "image_sha256": "d1ede046444c53b0a591ccad133bb2a429e2fb26df6963e20a00005724a7384b",
+      "board": "b4:a6:4a:7a:fd:a8",
+      "samples": 288,
+      "outcome": "PASS"
+    },
+    {
+      "path": "worlds-compact-phase-target-physical-001/b2/install/receipt.json",
+      "sha256": "d9ca1365ef936b42fdecef8c59758ac18f43de5a153406b15325480810c3e904",
+      "outcome": "PASS"
+    },
+    {
+      "path": "worlds-compact-phase-target-physical-001/b2/return/restoration.json",
+      "sha256": "462343ddcbbc3e9e79d8c52b8a45d5473f916e2a95bad5fff58cdf8ebca487e7",
+      "outcome": "PASS"
+    },
+    {
+      "path": "worlds-compact-phase-target-physical-001/b2/fixed4/results.json",
+      "sha256": "5572bfc5ec00cd419c121d7e4023a5e7ddcf3e491be29f9c248bfa3038c258a7",
+      "image_sha256": "8991dda33a729dbcfaf18af756e5b6d3345b37902d816a6fbcef832c1af35a0e",
+      "board": "b4:a6:4a:7a:fd:a8",
+      "samples": 288,
+      "outcome": "PASS"
+    },
+    {
+      "path": "worlds-compact-phase-target-physical-001/b2/trace/results.json",
+      "sha256": "478f9eff887dba04bb73535caecc0598f36b934ef601ea59639d1bb81bfffdb8",
+      "image_sha256": "8991dda33a729dbcfaf18af756e5b6d3345b37902d816a6fbcef832c1af35a0e",
+      "board": "b4:a6:4a:7a:fd:a8",
+      "samples": 288,
+      "outcome": "PASS"
+    }
+  ],
+  "radiance_original_frames_verified": 9,
+  "hardware": "NOT-RUN",
+  "radiance_shipped_executable_sha256": "bea0bc79c52bad1f9b550e4b49cd4bbf321677c73a90cb6c4911692919142d2b",
+  "radiance_replays": [
+    {
+      "scene": "radiance-polar",
+      "preset": 0,
+      "compute": 0,
+      "steps": 126,
+      "frame_hash": "5b1d8df879484cf5",
+      "state_hash": "b87d694f5260ac1a",
+      "rgb565le_sha256": "dbecb83fedce7af2997f6f70bd799decf62bc4ce145bb9c7411ff3de14a8ff61",
+      "outcome": "PASS"
+    },
+    {
+      "scene": "radiance-polar",
+      "preset": 0,
+      "compute": 1,
+      "steps": 126,
+      "frame_hash": "5b1d8df879484cf5",
+      "state_hash": "b87d694f5260ac1a",
+      "rgb565le_sha256": "dbecb83fedce7af2997f6f70bd799decf62bc4ce145bb9c7411ff3de14a8ff61",
+      "outcome": "PASS"
+    },
+    {
+      "scene": "radiance-polar",
+      "preset": 1,
+      "compute": 0,
+      "steps": 126,
+      "frame_hash": "396b00248d3f39f7",
+      "state_hash": "2b81b47eb24b98d4",
+      "rgb565le_sha256": "9acd258400f47c4ed5bb613fd9a0645d24bfd07769196122e29de534bb0b23dd",
+      "outcome": "PASS"
+    },
+    {
+      "scene": "radiance-polar",
+      "preset": 1,
+      "compute": 1,
+      "steps": 126,
+      "frame_hash": "396b00248d3f39f7",
+      "state_hash": "2b81b47eb24b98d4",
+      "rgb565le_sha256": "9acd258400f47c4ed5bb613fd9a0645d24bfd07769196122e29de534bb0b23dd",
+      "outcome": "PASS"
+    },
+    {
+      "scene": "radiance-polar",
+      "preset": 2,
+      "compute": 0,
+      "steps": 126,
+      "frame_hash": "76ad8895349faabc",
+      "state_hash": "713f3961c2b7902e",
+      "rgb565le_sha256": "e356ced38b9c301daa89069fc13cc8ef59bd4be13f7ed0b228b4300a209f6d80",
+      "outcome": "PASS"
+    },
+    {
+      "scene": "radiance-polar",
+      "preset": 2,
+      "compute": 1,
+      "steps": 126,
+      "frame_hash": "76ad8895349faabc",
+      "state_hash": "713f3961c2b7902e",
+      "rgb565le_sha256": "e356ced38b9c301daa89069fc13cc8ef59bd4be13f7ed0b228b4300a209f6d80",
+      "outcome": "PASS"
+    },
+    {
+      "scene": "radiance-nebula",
+      "preset": 0,
+      "compute": 0,
+      "steps": 126,
+      "frame_hash": "15f65045fcbf915c",
+      "state_hash": "e10f09a5b4783503",
+      "rgb565le_sha256": "4fe2eb3b8e32acece9ec3c0fb46f48a8c45ebab9e301c155934d704d3c92e517",
+      "outcome": "PASS"
+    },
+    {
+      "scene": "radiance-nebula",
+      "preset": 0,
+      "compute": 1,
+      "steps": 126,
+      "frame_hash": "15f65045fcbf915c",
+      "state_hash": "e10f09a5b4783503",
+      "rgb565le_sha256": "4fe2eb3b8e32acece9ec3c0fb46f48a8c45ebab9e301c155934d704d3c92e517",
+      "outcome": "PASS"
+    },
+    {
+      "scene": "radiance-nebula",
+      "preset": 1,
+      "compute": 0,
+      "steps": 126,
+      "frame_hash": "df6796d6bdf65579",
+      "state_hash": "57405323f48c3fd2",
+      "rgb565le_sha256": "397fa6990ff1b0af886587e8c2859171f28b2b524a7ea0225aacc79662e0b81c",
+      "outcome": "PASS"
+    },
+    {
+      "scene": "radiance-nebula",
+      "preset": 1,
+      "compute": 1,
+      "steps": 126,
+      "frame_hash": "df6796d6bdf65579",
+      "state_hash": "57405323f48c3fd2",
+      "rgb565le_sha256": "397fa6990ff1b0af886587e8c2859171f28b2b524a7ea0225aacc79662e0b81c",
+      "outcome": "PASS"
+    },
+    {
+      "scene": "radiance-nebula",
+      "preset": 2,
+      "compute": 0,
+      "steps": 126,
+      "frame_hash": "6449716b59519b82",
+      "state_hash": "363df4fd9c674da7",
+      "rgb565le_sha256": "8c0ea03f80ae8891bc0f22450a6775ace4110a42464fe663172c54ba72b69e21",
+      "outcome": "PASS"
+    },
+    {
+      "scene": "radiance-nebula",
+      "preset": 2,
+      "compute": 1,
+      "steps": 126,
+      "frame_hash": "6449716b59519b82",
+      "state_hash": "363df4fd9c674da7",
+      "rgb565le_sha256": "8c0ea03f80ae8891bc0f22450a6775ace4110a42464fe663172c54ba72b69e21",
+      "outcome": "PASS"
+    },
+    {
+      "scene": "radiance-expeditions",
+      "preset": 0,
+      "compute": 0,
+      "steps": 126,
+      "frame_hash": "1b631548bd30a6ba",
+      "state_hash": "0dcd8d699d2b7e60",
+      "rgb565le_sha256": "bc1659a3550973d84b8271d6b8694dc3f335b085920a917d3493df187bc00102",
+      "outcome": "PASS"
+    },
+    {
+      "scene": "radiance-expeditions",
+      "preset": 0,
+      "compute": 1,
+      "steps": 126,
+      "frame_hash": "1b631548bd30a6ba",
+      "state_hash": "0dcd8d699d2b7e60",
+      "rgb565le_sha256": "bc1659a3550973d84b8271d6b8694dc3f335b085920a917d3493df187bc00102",
+      "outcome": "PASS"
+    },
+    {
+      "scene": "radiance-expeditions",
+      "preset": 1,
+      "compute": 0,
+      "steps": 126,
+      "frame_hash": "9882a59b9433f734",
+      "state_hash": "6d70756851c45eaf",
+      "rgb565le_sha256": "600953a24482cf8e36586a2496f374c40aeb21935794a7a47189336622721346",
+      "outcome": "PASS"
+    },
+    {
+      "scene": "radiance-expeditions",
+      "preset": 1,
+      "compute": 1,
+      "steps": 126,
+      "frame_hash": "9882a59b9433f734",
+      "state_hash": "6d70756851c45eaf",
+      "rgb565le_sha256": "600953a24482cf8e36586a2496f374c40aeb21935794a7a47189336622721346",
+      "outcome": "PASS"
+    },
+    {
+      "scene": "radiance-expeditions",
+      "preset": 2,
+      "compute": 0,
+      "steps": 126,
+      "frame_hash": "d0f62fdbab2bacb8",
+      "state_hash": "c427ec6800b44c28",
+      "rgb565le_sha256": "864b8e5967313c34a8b329e4dc83857a838c91a8d724b256252014902576a4f0",
+      "outcome": "PASS"
+    },
+    {
+      "scene": "radiance-expeditions",
+      "preset": 2,
+      "compute": 1,
+      "steps": 126,
+      "frame_hash": "d0f62fdbab2bacb8",
+      "state_hash": "c427ec6800b44c28",
+      "rgb565le_sha256": "864b8e5967313c34a8b329e4dc83857a838c91a8d724b256252014902576a4f0",
+      "outcome": "PASS"
+    }
+  ],
+  "worlds_campaign_endpoint_replays": [
+    {
+      "leg": "b1",
+      "arm": "compact",
+      "workload": "fixed4",
+      "scene": "expedition",
+      "preset": 2,
+      "steps": 504,
+      "uart_sha256": "5cb2f4ed5913061d6150f89ff1207862b5694e88ae129ee893d8c6d2bd5deec0",
+      "state_hash": "90312057dadc157f",
+      "frame_hash": "978c0c526b0ac547",
+      "rgb565le_sha256": "10eb094ef61e948faf16bcfb7eadf3c49ebca37c5ac0549a1bdb4a42751f1415",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "b1",
+      "arm": "compact",
+      "workload": "fixed4",
+      "scene": "renaissance",
+      "preset": 0,
+      "steps": 504,
+      "uart_sha256": "5cb2f4ed5913061d6150f89ff1207862b5694e88ae129ee893d8c6d2bd5deec0",
+      "state_hash": "605b6cfd82b5c455",
+      "frame_hash": "da035c2b9def42f1",
+      "rgb565le_sha256": "539c2443c6132f21ac0fd9862cc0260bf9deb79336ced0e5706933cd70b81f80",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "b1",
+      "arm": "compact",
+      "workload": "fixed4",
+      "scene": "voxelworld",
+      "preset": 2,
+      "steps": 504,
+      "uart_sha256": "5cb2f4ed5913061d6150f89ff1207862b5694e88ae129ee893d8c6d2bd5deec0",
+      "state_hash": "7bf5bb18b1ddab98",
+      "frame_hash": "cfd061b74509e8f1",
+      "rgb565le_sha256": "571f09b99ed60c183af79d291a8bfa82e5b7b024696c8658999c9654f916f670",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "b1",
+      "arm": "compact",
+      "workload": "trace",
+      "scene": "expedition",
+      "preset": 2,
+      "steps": 378,
+      "uart_sha256": "15959d42174e3c5f855f6acab3afedbad429ba6ed52fb0b09af140625c15389d",
+      "state_hash": "79d86a6994f56b9d",
+      "frame_hash": "844c19afdef81646",
+      "rgb565le_sha256": "3c7ed885846a8b1ce8482380a6b1967d189348581061c3cdc7512279bd4b756c",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "b1",
+      "arm": "compact",
+      "workload": "trace",
+      "scene": "renaissance",
+      "preset": 0,
+      "steps": 377,
+      "uart_sha256": "15959d42174e3c5f855f6acab3afedbad429ba6ed52fb0b09af140625c15389d",
+      "state_hash": "a644b4baccd54702",
+      "frame_hash": "143a3532160e6276",
+      "rgb565le_sha256": "a58b9fdbc64087b7879bb3ebf8a12e81a2ef173aed112b7bc169eb20fcad5a3e",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "b1",
+      "arm": "compact",
+      "workload": "trace",
+      "scene": "voxelworld",
+      "preset": 2,
+      "steps": 306,
+      "uart_sha256": "15959d42174e3c5f855f6acab3afedbad429ba6ed52fb0b09af140625c15389d",
+      "state_hash": "c039e04ebdff32f8",
+      "frame_hash": "c1b07e68947f209c",
+      "rgb565le_sha256": "83f5a7d68fb590db573f014cc0f220a08497f3faacf2b2ca978f0aa6349d145b",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "c1",
+      "arm": "phase",
+      "workload": "fixed4",
+      "scene": "expedition",
+      "preset": 2,
+      "steps": 504,
+      "uart_sha256": "1548e741ff3b5cfbb7497be0eadee39f6d3c5ea6567eb9a358aecd31e77d0d6a",
+      "state_hash": "90312057dadc157f",
+      "frame_hash": "978c0c526b0ac547",
+      "rgb565le_sha256": "10eb094ef61e948faf16bcfb7eadf3c49ebca37c5ac0549a1bdb4a42751f1415",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "c1",
+      "arm": "phase",
+      "workload": "fixed4",
+      "scene": "renaissance",
+      "preset": 0,
+      "steps": 504,
+      "uart_sha256": "1548e741ff3b5cfbb7497be0eadee39f6d3c5ea6567eb9a358aecd31e77d0d6a",
+      "state_hash": "605b6cfd82b5c455",
+      "frame_hash": "da035c2b9def42f1",
+      "rgb565le_sha256": "539c2443c6132f21ac0fd9862cc0260bf9deb79336ced0e5706933cd70b81f80",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "c1",
+      "arm": "phase",
+      "workload": "fixed4",
+      "scene": "voxelworld",
+      "preset": 2,
+      "steps": 504,
+      "uart_sha256": "1548e741ff3b5cfbb7497be0eadee39f6d3c5ea6567eb9a358aecd31e77d0d6a",
+      "state_hash": "7bf5bb18b1ddab98",
+      "frame_hash": "cfd061b74509e8f1",
+      "rgb565le_sha256": "571f09b99ed60c183af79d291a8bfa82e5b7b024696c8658999c9654f916f670",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "c1",
+      "arm": "phase",
+      "workload": "trace",
+      "scene": "expedition",
+      "preset": 2,
+      "steps": 374,
+      "uart_sha256": "9edf7ed1a2d20455c7c8df28f10ba6fada22ac9fa2ed88369fa451686b0748f5",
+      "state_hash": "2367e27757dd0599",
+      "frame_hash": "f3600984d958b39b",
+      "rgb565le_sha256": "1dae2d3b39028ee4437b484ed39750c057627346972084b4fc0998d0c1229947",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "c1",
+      "arm": "phase",
+      "workload": "trace",
+      "scene": "renaissance",
+      "preset": 0,
+      "steps": 375,
+      "uart_sha256": "9edf7ed1a2d20455c7c8df28f10ba6fada22ac9fa2ed88369fa451686b0748f5",
+      "state_hash": "f82baf6de404354f",
+      "frame_hash": "38b5ffb9c98cf1f9",
+      "rgb565le_sha256": "4eb33827ddd79b2c5a3b775ec30adb888fb87cc34a4e311831989d7a6283576f",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "c1",
+      "arm": "phase",
+      "workload": "trace",
+      "scene": "voxelworld",
+      "preset": 2,
+      "steps": 306,
+      "uart_sha256": "9edf7ed1a2d20455c7c8df28f10ba6fada22ac9fa2ed88369fa451686b0748f5",
+      "state_hash": "c039e04ebdff32f8",
+      "frame_hash": "c1b07e68947f209c",
+      "rgb565le_sha256": "83f5a7d68fb590db573f014cc0f220a08497f3faacf2b2ca978f0aa6349d145b",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "c2",
+      "arm": "phase",
+      "workload": "fixed4",
+      "scene": "expedition",
+      "preset": 2,
+      "steps": 504,
+      "uart_sha256": "0f64da777aaac623f6110a93194de84d7b54a0ccea3430389dd167168ce491c2",
+      "state_hash": "90312057dadc157f",
+      "frame_hash": "978c0c526b0ac547",
+      "rgb565le_sha256": "10eb094ef61e948faf16bcfb7eadf3c49ebca37c5ac0549a1bdb4a42751f1415",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "c2",
+      "arm": "phase",
+      "workload": "fixed4",
+      "scene": "renaissance",
+      "preset": 0,
+      "steps": 504,
+      "uart_sha256": "0f64da777aaac623f6110a93194de84d7b54a0ccea3430389dd167168ce491c2",
+      "state_hash": "605b6cfd82b5c455",
+      "frame_hash": "da035c2b9def42f1",
+      "rgb565le_sha256": "539c2443c6132f21ac0fd9862cc0260bf9deb79336ced0e5706933cd70b81f80",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "c2",
+      "arm": "phase",
+      "workload": "fixed4",
+      "scene": "voxelworld",
+      "preset": 2,
+      "steps": 504,
+      "uart_sha256": "0f64da777aaac623f6110a93194de84d7b54a0ccea3430389dd167168ce491c2",
+      "state_hash": "7bf5bb18b1ddab98",
+      "frame_hash": "cfd061b74509e8f1",
+      "rgb565le_sha256": "571f09b99ed60c183af79d291a8bfa82e5b7b024696c8658999c9654f916f670",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "c2",
+      "arm": "phase",
+      "workload": "trace",
+      "scene": "expedition",
+      "preset": 2,
+      "steps": 374,
+      "uart_sha256": "0643c1084c06625a12fbda6b3423e4dbe0635dc1213647dd62f81500cf49ffbc",
+      "state_hash": "2367e27757dd0599",
+      "frame_hash": "f3600984d958b39b",
+      "rgb565le_sha256": "1dae2d3b39028ee4437b484ed39750c057627346972084b4fc0998d0c1229947",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "c2",
+      "arm": "phase",
+      "workload": "trace",
+      "scene": "renaissance",
+      "preset": 0,
+      "steps": 375,
+      "uart_sha256": "0643c1084c06625a12fbda6b3423e4dbe0635dc1213647dd62f81500cf49ffbc",
+      "state_hash": "f82baf6de404354f",
+      "frame_hash": "38b5ffb9c98cf1f9",
+      "rgb565le_sha256": "4eb33827ddd79b2c5a3b775ec30adb888fb87cc34a4e311831989d7a6283576f",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "c2",
+      "arm": "phase",
+      "workload": "trace",
+      "scene": "voxelworld",
+      "preset": 2,
+      "steps": 306,
+      "uart_sha256": "0643c1084c06625a12fbda6b3423e4dbe0635dc1213647dd62f81500cf49ffbc",
+      "state_hash": "c039e04ebdff32f8",
+      "frame_hash": "c1b07e68947f209c",
+      "rgb565le_sha256": "83f5a7d68fb590db573f014cc0f220a08497f3faacf2b2ca978f0aa6349d145b",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "b2",
+      "arm": "compact",
+      "workload": "fixed4",
+      "scene": "expedition",
+      "preset": 2,
+      "steps": 504,
+      "uart_sha256": "169deb1065690be700e89f5a01c3cfbb026d0c52ece021575e4f0e5ecd4c053c",
+      "state_hash": "90312057dadc157f",
+      "frame_hash": "978c0c526b0ac547",
+      "rgb565le_sha256": "10eb094ef61e948faf16bcfb7eadf3c49ebca37c5ac0549a1bdb4a42751f1415",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "b2",
+      "arm": "compact",
+      "workload": "fixed4",
+      "scene": "renaissance",
+      "preset": 0,
+      "steps": 504,
+      "uart_sha256": "169deb1065690be700e89f5a01c3cfbb026d0c52ece021575e4f0e5ecd4c053c",
+      "state_hash": "605b6cfd82b5c455",
+      "frame_hash": "da035c2b9def42f1",
+      "rgb565le_sha256": "539c2443c6132f21ac0fd9862cc0260bf9deb79336ced0e5706933cd70b81f80",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "b2",
+      "arm": "compact",
+      "workload": "fixed4",
+      "scene": "voxelworld",
+      "preset": 2,
+      "steps": 504,
+      "uart_sha256": "169deb1065690be700e89f5a01c3cfbb026d0c52ece021575e4f0e5ecd4c053c",
+      "state_hash": "7bf5bb18b1ddab98",
+      "frame_hash": "cfd061b74509e8f1",
+      "rgb565le_sha256": "571f09b99ed60c183af79d291a8bfa82e5b7b024696c8658999c9654f916f670",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "b2",
+      "arm": "compact",
+      "workload": "trace",
+      "scene": "expedition",
+      "preset": 2,
+      "steps": 378,
+      "uart_sha256": "addefd7811fdb85e889b838d1b91e7900f2fa9f73f6023a99d8836729222c743",
+      "state_hash": "79d86a6994f56b9d",
+      "frame_hash": "844c19afdef81646",
+      "rgb565le_sha256": "3c7ed885846a8b1ce8482380a6b1967d189348581061c3cdc7512279bd4b756c",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "b2",
+      "arm": "compact",
+      "workload": "trace",
+      "scene": "renaissance",
+      "preset": 0,
+      "steps": 377,
+      "uart_sha256": "addefd7811fdb85e889b838d1b91e7900f2fa9f73f6023a99d8836729222c743",
+      "state_hash": "a644b4baccd54702",
+      "frame_hash": "143a3532160e6276",
+      "rgb565le_sha256": "a58b9fdbc64087b7879bb3ebf8a12e81a2ef173aed112b7bc169eb20fcad5a3e",
+      "outcome": "PASS"
+    },
+    {
+      "leg": "b2",
+      "arm": "compact",
+      "workload": "trace",
+      "scene": "voxelworld",
+      "preset": 2,
+      "steps": 306,
+      "uart_sha256": "addefd7811fdb85e889b838d1b91e7900f2fa9f73f6023a99d8836729222c743",
+      "state_hash": "c039e04ebdff32f8",
+      "frame_hash": "c1b07e68947f209c",
+      "rgb565le_sha256": "83f5a7d68fb590db573f014cc0f220a08497f3faacf2b2ca978f0aa6349d145b",
+      "outcome": "PASS"
+    }
+  ],
+  "radiance_raw_aggregate_replay": {
+    "outcome": "PASS",
+    "equal_to_original": true,
+    "cohorts": 51,
+    "intervals": 4896,
+    "endpoint_mismatches": 0
+  },
+  "worlds_raw_uart_replay": [
+    {
+      "leg": "b1",
+      "arm": "compact",
+      "mode": "fixed4",
+      "cohorts": 3,
+      "samples": 288,
+      "outcome": "PASS",
+      "exact_equal_to_original": true
+    },
+    {
+      "leg": "b1",
+      "arm": "compact",
+      "mode": "trace",
+      "cohorts": 3,
+      "samples": 288,
+      "outcome": "PASS",
+      "exact_equal_to_original": true
+    },
+    {
+      "leg": "c1",
+      "arm": "phase",
+      "mode": "fixed4",
+      "cohorts": 3,
+      "samples": 288,
+      "outcome": "PASS",
+      "exact_equal_to_original": true
+    },
+    {
+      "leg": "c1",
+      "arm": "phase",
+      "mode": "trace",
+      "cohorts": 3,
+      "samples": 288,
+      "outcome": "PASS",
+      "exact_equal_to_original": true
+    },
+    {
+      "leg": "c2",
+      "arm": "phase",
+      "mode": "fixed4",
+      "cohorts": 3,
+      "samples": 288,
+      "outcome": "PASS",
+      "exact_equal_to_original": true
+    },
+    {
+      "leg": "c2",
+      "arm": "phase",
+      "mode": "trace",
+      "cohorts": 3,
+      "samples": 288,
+      "outcome": "PASS",
+      "exact_equal_to_original": true
+    },
+    {
+      "leg": "b2",
+      "arm": "compact",
+      "mode": "fixed4",
+      "cohorts": 3,
+      "samples": 288,
+      "outcome": "PASS",
+      "exact_equal_to_original": true
+    },
+    {
+      "leg": "b2",
+      "arm": "compact",
+      "mode": "trace",
+      "cohorts": 3,
+      "samples": 288,
+      "outcome": "PASS",
+      "exact_equal_to_original": true
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "outcome": "PASS",
+  "probes": 12,
+  "unique_tags": 12,
+  "checks": [
+    {
+      "leg": "b1",
+      "stage": "precondition",
+      "expected_arm": "a6",
+      "tag": 1036607489,
+      "status_uart_sha256": "aa198b3dd349f88255cd74924e43d1ec7127327c3f05dd7836154038559679f7",
+      "raw_bytes": 4977,
+      "replay": "PASS",
+      "tool_output": ""
+    },
+    {
+      "leg": "b1",
+      "stage": "return-before",
+      "expected_arm": "compact",
+      "tag": 1036607664,
+      "status_uart_sha256": "042dce70bc808f15a90b8dbddfeaf5cc57e8fc26d809d4afffa788f4ef501e56",
+      "raw_bytes": 4935,
+      "replay": "PASS",
+      "tool_output": ""
+    },
+    {
+      "leg": "b1",
+      "stage": "return-after",
+      "expected_arm": "a6",
+      "tag": 1036607669,
+      "status_uart_sha256": "830c20be681310a2a01553319042bfd0f1439359ccfd3bdea3b6cd49838177f8",
+      "raw_bytes": 4957,
+      "replay": "PASS",
+      "tool_output": ""
+    },
+    {
+      "leg": "c1",
+      "stage": "precondition",
+      "expected_arm": "a6",
+      "tag": 1036608001,
+      "status_uart_sha256": "a0695dc16c8dd7affefe1d6a276d8d2bb5e5b57adc7abf8dafa93e2aa11d55a7",
+      "raw_bytes": 4957,
+      "replay": "PASS",
+      "tool_output": ""
+    },
+    {
+      "leg": "c1",
+      "stage": "return-before",
+      "expected_arm": "phase",
+      "tag": 1036608176,
+      "status_uart_sha256": "333429dd7f422648d0e1ea6a0621073bc77b873ccd69b82ddac86564e29edc86",
+      "raw_bytes": 4935,
+      "replay": "PASS",
+      "tool_output": ""
+    },
+    {
+      "leg": "c1",
+      "stage": "return-after",
+      "expected_arm": "a6",
+      "tag": 1036608181,
+      "status_uart_sha256": "a877bd5c711e1096258ee423914e7e68d6080fc6c607435e861d7eae64f9340c",
+      "raw_bytes": 4955,
+      "replay": "PASS",
+      "tool_output": ""
+    },
+    {
+      "leg": "c2",
+      "stage": "precondition",
+      "expected_arm": "a6",
+      "tag": 1036608513,
+      "status_uart_sha256": "8c752f680f5951e284fda5599e9567786eac629495dcd9ca96f64143565ba51f",
+      "raw_bytes": 4955,
+      "replay": "PASS",
+      "tool_output": ""
+    },
+    {
+      "leg": "c2",
+      "stage": "return-before",
+      "expected_arm": "phase",
+      "tag": 1036608688,
+      "status_uart_sha256": "f5cd59058e8f814cf751c03af12c4c32e0d5460344ecf797b9a3e39003df8cfb",
+      "raw_bytes": 4935,
+      "replay": "PASS",
+      "tool_output": ""
+    },
+    {
+      "leg": "c2",
+      "stage": "return-after",
+      "expected_arm": "a6",
+      "tag": 1036608693,
+      "status_uart_sha256": "ef1e82cd57caa3961eec2ceb4ea5fd7af56a1852b01ebc6522404ca9eef3fa9f",
+      "raw_bytes": 4955,
+      "replay": "PASS",
+      "tool_output": ""
+    },
+    {
+      "leg": "b2",
+      "stage": "precondition",
+      "expected_arm": "a6",
+      "tag": 1036609025,
+      "status_uart_sha256": "e905e9221abb79f64fa34c4e859028fa24d1551121efdccd5f4d3b0aacfc0a71",
+      "raw_bytes": 4957,
+      "replay": "PASS",
+      "tool_output": ""
+    },
+    {
+      "leg": "b2",
+      "stage": "return-before",
+      "expected_arm": "compact",
+      "tag": 1036609200,
+      "status_uart_sha256": "e3e7087a76f1af456369573fa4cd258e57e5e27bf4317f0c960ee9e2f7c22976",
+      "raw_bytes": 4935,
+      "replay": "PASS",
+      "tool_output": ""
+    },
+    {
+      "leg": "b2",
+      "stage": "return-after",
+      "expected_arm": "a6",
+      "tag": 1036609205,
+      "status_uart_sha256": "79b94ada263a65e0cc8e868035711af4492ac97c9eeb79935f69b2d919e6fee0",
+      "raw_bytes": 4957,
+      "replay": "PASS",
+      "tool_output": ""
+    }
+  ],
+  "note": "Includes the precondition and return-start probes omitted from campaign.py --audit."
+}

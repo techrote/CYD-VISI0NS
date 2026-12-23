@@ -1,18 +1,20 @@
 # CYD-VISI0NS FX atlas
 
 [Recovered Radiance / Worlds evidence](../reconciliation/MAIN-20261223.md)
-is available on this review ref. It adds no new visual entries or measured FPS
-to the historical atlas below. Matching raw representative frames remain on
-Main; the nine-scene proposals are UNBUILT. [Roof Atlas receipts](https://github.com/techrote/CYD-WANDERER/blob/docs/renderer-evidence-reconciliation-20261213/docs/ROOF-ATLAS-EVIDENCE.md)
-belong to CYD-WANDERER and describe separate host, COM14 and COM13 runs.
+now includes [six original native reference views](../reconciliation/main-originals/README.md),
+source/build pins, retention hashes and fresh host replay receipts. These are
+supplemental references outside the historical 1,992-entry inventory. They do
+not add hardware FPS claims. The nine-scene proposals remain UNBUILT.
+[Roof Atlas receipts](https://github.com/techrote/CYD-WANDERER/pull/23) describe
+separate host, COM14 and COM13 runs.
 
-A source-linked catalogue of native-resolution 320×240 CYD effects. Original evidence files stay in their evidence packages; this atlas links to them and records hashes. Contact sheets are scaled lossy WebP quality 90; native frame PNGs remain lossless source views. Family pages embed each selected source frame at its original resolution.
+A source-linked catalogue of native-resolution 320Ã—240 CYD effects. Original evidence files stay in their evidence packages; this atlas links to them and records hashes. Contact sheets are scaled lossy WebP quality 90; native frame PNGs remain lossless source views. Family pages embed each selected source frame at its original resolution.
 
 ## Coverage
 
 Recent voxel references are in the [Stormglass prototype index](../../experiments/voxel-worlds-003/prototype-stormglass-v2x/INDEX.md).
 The [l/m/n native oracle gallery](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/README.md)
-has individual native PNG/raw frames for seven IDs × three presets. These
+has individual native PNG/raw frames for seven IDs Ã— three presets. These
 experimental references are outside the historical 1,992-entry inventory below.
 [Physical comparisons](../../experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md)
 state their software-hash and timing scope.
