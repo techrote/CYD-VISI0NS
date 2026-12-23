@@ -1,5 +1,10 @@
 # CYD-VISI0NS
 
+[Main recovery and report inventory, 23 December 2026](docs/reconciliation/MAIN-20261223.md):
+separate review branch based on Stormglass #29, preserving Prism/Amber.
+Radiance and Worlds historical hardware reports are source/image-bound;
+the nine-scene proposals are UNBUILT. This branch has not been flashed.
+
 **A graphics laboratory and visual instrument for the classic ESP32 CYD.**
 
 Native procedural fields, optical illusions, packed bitplane composition,

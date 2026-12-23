@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "run_id": "87dd6772a4cb482c919ca438dbbf95ce",
+  "nonce": 253078,
+  "outcome": "COMPLETE_A6_VALID",
+  "predecessor_sha256": "5505bafac7785b08de518a1b755d21bb16ff95fa742c7a128c5ec0d6ad387802",
+  "legs": [
+    {
+      "label": "b1",
+      "arm": "compact",
+      "base_tag": 1036607488,
+      "state": "A6_RESTORED_VALID",
+      "install_receipt_sha256": "6ab52885bc2ec701d61c3229127db2060774c86b430dab340dcf7effaa6fde0a",
+      "return_sha256": "876a09f9447cc2c7dd6d8329b30b9fbb55c2f546beb9572426ac8f3a34bfe582"
+    },
+    {
+      "label": "c1",
+      "arm": "phase",
+      "base_tag": 1036608000,
+      "state": "A6_RESTORED_VALID",
+      "install_receipt_sha256": "9cbd4fdee20a715a349b78258703b36c2221b3897f5f2c9070960e31bdc9a79e",
+      "return_sha256": "314be342387bad1e48bdd181bd30e5565003a45a9770b9e5171d9d7da2ae9eb4"
+    },
+    {
+      "label": "c2",
+      "arm": "phase",
+      "base_tag": 1036608512,
+      "state": "A6_RESTORED_VALID",
+      "install_receipt_sha256": "729c899533a914a187bde36c2681ece26105f23a5335c00a06326eb5b5f7b75b",
+      "return_sha256": "1fe8b1937fbba4d03d338247382cb3fe3c06cc94435b3b1517a777586c58d173"
+    },
+    {
+      "label": "b2",
+      "arm": "compact",
+      "base_tag": 1036609024,
+      "state": "A6_RESTORED_VALID",
+      "install_receipt_sha256": "d9ca1365ef936b42fdecef8c59758ac18f43de5a153406b15325480810c3e904",
+      "return_sha256": "462343ddcbbc3e9e79d8c52b8a45d5473f916e2a95bad5fff58cdf8ebca487e7"
+    }
+  ],
+  "capture_summary": [
+    {
+      "arm": "compact",
+      "workload": "fixed4",
+      "samples": 288,
+      "hard_floor_misses": 0,
+      "median_aim_passes": 3,
+      "cohorts": 3,
+      "uart_sha256": "5cb2f4ed5913061d6150f89ff1207862b5694e88ae129ee893d8c6d2bd5deec0",
+      "install_receipt_sha256": "6ab52885bc2ec701d61c3229127db2060774c86b430dab340dcf7effaa6fde0a"
+    },
+    {
+      "arm": "compact",
+      "workload": "trace",
+      "samples": 288,
+      "hard_floor_misses": 0,
+      "median_aim_passes": 3,
+      "cohorts": 3,
+      "uart_sha256": "15959d42174e3c5f855f6acab3afedbad429ba6ed52fb0b09af140625c15389d",
+      "install_receipt_sha256": "6ab52885bc2ec701d61c3229127db2060774c86b430dab340dcf7effaa6fde0a"
+    },
+    {
+      "arm": "phase",
+      "workload": "fixed4",
+      "samples": 288,
+      "hard_floor_misses": 0,
+      "median_aim_passes": 3,
+      "cohorts": 3,
+      "uart_sha256": "1548e741ff3b5cfbb7497be0eadee39f6d3c5ea6567eb9a358aecd31e77d0d6a",
+      "install_receipt_sha256": "9cbd4fdee20a715a349b78258703b36c2221b3897f5f2c9070960e31bdc9a79e"
+    },
+    {
+      "arm": "phase",
+      "workload": "trace",
+      "samples": 288,
+      "hard_floor_misses": 0,
+      "median_aim_passes": 3,
+      "cohorts": 3,
+      "uart_sha256": "9edf7ed1a2d20455c7c8df28f10ba6fada22ac9fa2ed88369fa451686b0748f5",
+      "install_receipt_sha256": "9cbd4fdee20a715a349b78258703b36c2221b3897f5f2c9070960e31bdc9a79e"
+    },
+    {
+      "arm": "phase",
+      "workload": "fixed4",
+      "samples": 288,
+      "hard_floor_misses": 0,
+      "median_aim_passes": 3,
+      "cohorts": 3,
+      "uart_sha256": "0f64da777aaac623f6110a93194de84d7b54a0ccea3430389dd167168ce491c2",
+      "install_receipt_sha256": "729c899533a914a187bde36c2681ece26105f23a5335c00a06326eb5b5f7b75b"
+    },
+    {
+      "arm": "phase",
+      "workload": "trace",
+      "samples": 288,
+      "hard_floor_misses": 0,
+      "median_aim_passes": 3,
+      "cohorts": 3,
+      "uart_sha256": "0643c1084c06625a12fbda6b3423e4dbe0635dc1213647dd62f81500cf49ffbc",
+      "install_receipt_sha256": "729c899533a914a187bde36c2681ece26105f23a5335c00a06326eb5b5f7b75b"
+    },
+    {
+      "arm": "compact",
+      "workload": "fixed4",
+      "samples": 288,
+      "hard_floor_misses": 0,
+      "median_aim_passes": 3,
+      "cohorts": 3,
+      "uart_sha256": "169deb1065690be700e89f5a01c3cfbb026d0c52ece021575e4f0e5ecd4c053c",
+      "install_receipt_sha256": "d9ca1365ef936b42fdecef8c59758ac18f43de5a153406b15325480810c3e904"
+    },
+    {
+      "arm": "compact",
+      "workload": "trace",
+      "samples": 288,
+      "hard_floor_misses": 0,
+      "median_aim_passes": 3,
+      "cohorts": 3,
+      "uart_sha256": "addefd7811fdb85e889b838d1b91e7900f2fa9f73f6023a99d8836729222c743",
+      "install_receipt_sha256": "d9ca1365ef936b42fdecef8c59758ac18f43de5a153406b15325480810c3e904"
+    }
+  ],
+  "samples": 2304,
+  "hard_floor_misses": 0,
+  "median_aim_passes": 24,
+  "cohorts": 24
+}

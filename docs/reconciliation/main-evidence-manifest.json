@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "donor": "Main curated handoff",
+  "donor_head": "a46a895efeae2d02a403dcf4ffd0883e4450b692",
+  "core_patch_base": "7d96aab883f8aaeba5d810d106bd869bf471f91e",
+  "core_patch_sha256": "1e3795307ae70384105823da44759a4fa489576a211fe694f582266f8fd4b8c5",
+  "records": [
+    {
+      "path": "experiments/voxel-worlds-003/evidence/worlds-compact-phase-target-physical-001/analysis.json",
+      "donor_sha256": "16f63afd72e029522b34b3ba48da7a3526c2aa1eb5f44e1afc1463f9112512ef",
+      "donor_bytes": 5789,
+      "publication": "verbatim"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/worlds-compact-phase-target-physical-001/campaign.json",
+      "donor_sha256": "3be3a487a93fa57bb1763c40b1b71719d3edd5470968a41464a30f1645632638",
+      "donor_bytes": 4423,
+      "publication": "verbatim"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/worlds-compact-phase-target-physical-001/paired-summary.csv",
+      "donor_sha256": "bd87df79dbcb6b4d0958cf6afa672dc1a76e1e86f702082cb98c84b980d44487",
+      "donor_bytes": 1648,
+      "publication": "verbatim"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/worlds-compact-phase-target-physical-001/README.md",
+      "donor_sha256": "e5b7cace66a0a0f31d83773164113517acb3ffacf872836818f0a2a2ca14b39c",
+      "donor_bytes": 6920,
+      "publication": "edited to remove unavailable hyperlinks"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/radiance-exact-physical-20261208-001/packages/baseline/manifest.json",
+      "donor_sha256": "8c6c553e6fe4eab8e5aba0bcc158fd02af6e05bb32b3a3463bc57e3b3cfdb407",
+      "donor_bytes": 1688,
+      "publication": "verbatim"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/radiance-exact-physical-20261208-001/packages/combined/manifest.json",
+      "donor_sha256": "2ddf033885dd7ae30d11720fd602c0525ad50919a234331d0a26c02e333ec93b",
+      "donor_bytes": 1796,
+      "publication": "verbatim"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/radiance-exact-physical-20261208-001/analysis/abba-fixed-n1-001/final-report.md",
+      "donor_sha256": "df541b487137854f80b3bfbc85c498015caf798d4a6ac59b817141eb52ce621f",
+      "donor_bytes": 7360,
+      "publication": "edited to remove unavailable hyperlinks"
+    }
+  ]
+}

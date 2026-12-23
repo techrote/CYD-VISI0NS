@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "PASS_SCOPED_OFFLINE_REVIEW",
+  "physical": "NOT-RUN",
+  "source_base": "7ef683d33c76ad155d4369bd24be71c4c85c3fe0",
+  "source_files_sha256": {
+    "src/population/radiance_voxel.cpp": "f87c5e6086d06e33bc3ac89faf092abae0993ee4450e9fc852babc918c6076d3",
+    "src/population/worlds.cpp": "5ce39e7d8f6eff82323ac47db93a10a44d913fd50a7d4c1bbd4054cbc67e1dc0"
+  },
+  "native": {
+    "compiler": "MSVC 19.44.35228.0 x64",
+    "build": "Release; CMake Visual Studio 17 2022",
+    "baseline_gate_tests": 97,
+    "baseline_gate_result": "PASS",
+    "opt_in_tests": 11,
+    "opt_in_result": "PASS",
+    "opt_in_defines": [
+      "VISIONS_RADIANCE_GLOW_PRECALC=1",
+      "VISIONS_RADIANCE_RECONSTRUCT_Y_LOOKUP=1",
+      "VISIONS_CLOUDSEA_INCREMENTAL_PHASES=1"
+    ],
+    "scope": "Radiance, Prism, Amber, Stormglass and Worlds native regressions; opt-in scope Radiance/Worlds"
+  },
+  "target": {
+    "environment": "cyd",
+    "result": "PASS_BUILD_ONLY",
+    "optimization": "O2",
+    "app_bytes": 943056,
+    "app_sha256": "445006924a145f1f76f2e5159f5443d62867eb963047eccb913c53e00eddcd95",
+    "program_bytes": 942689,
+    "static_ram_bytes": 41380,
+    "flashed": false,
+    "published_binary": false
+  },
+  "preserved_paths": [
+    "src/population/prism_voxel.cpp",
+    "src/population/amber003.cpp",
+    "src/population/population.cpp",
+    "CMakeLists.txt"
+  ],
+  "limitations": [
+    "No new physical timing or optical qualification",
+    "Target build is ordinary cyd, not historical O3 resident image",
+    "No sanitizer run in this Windows check",
+    "Original raw campaign replay inputs remain on Main"
+  ]
+}

@@ -36,13 +36,32 @@ int osc(uint32_t p,int a){return sine(p)*a/32768;}
 // Per-depth prefixes carry two independent saturating 4-bit channels.
 uint8_t accumulate(uint8_t prefix,unsigned a,unsigned b){return uint8_t(std::min(15u,unsigned(prefix>>4)+a)*16u+std::min(15u,unsigned(prefix&15u)+b));}
 unsigned prefixCount(unsigned terrainDepth){return unsigned(terrainDepth>18)+unsigned(terrainDepth>38)+unsigned(terrainDepth>72)+unsigned(terrainDepth>124);}
-uint8_t reconstruct(const uint8_t* field,int x,int y){
- const int u=clamp(x-2,0,(CW-1)*5),v=clamp(y-3,0,(CH-1)*6),ix=u/5,iy=v/6,fx=u%5,fy=v%6;
- const int nx=std::min(ix+1,CW-1),ny=std::min(iy+1,CH-1);
+struct ReconstructionColumn { int ix,nx,fx; };
+ReconstructionColumn reconstructionColumn(int x){const int u=clamp(x-2,0,(CW-1)*5),ix=u/5;return {ix,std::min(ix+1,CW-1),u%5};}
+#if defined(VISIONS_RADIANCE_RECONSTRUCT_Y_LOOKUP)
+// One packed 16-bit row/fraction entry per screen y. The map is immutable
+// static data: it adds 480 bytes to read-only storage, with no heap or stack
+// table allocation. The low three bits hold fy; the remaining bits hold iy.
+constexpr std::array<uint16_t,kHeight> reconstructionYRows=[] {
+ std::array<uint16_t,kHeight> rows{};
+ for(int y=0;y<kHeight;++y){int v=y-3;if(v<0)v=0;if(v>(CH-1)*6)v=(CH-1)*6;rows[unsigned(y)]=uint16_t(((v/6)<<3)|(v%6));}
+ return rows;
+}();
+static_assert(sizeof(reconstructionYRows)==size_t(kHeight)*sizeof(uint16_t),"packed y-row map layout");
+#endif
+uint8_t reconstruct(const uint8_t* field,const ReconstructionColumn& column,int y){
+#if defined(VISIONS_RADIANCE_RECONSTRUCT_Y_LOOKUP)
+ const unsigned row=reconstructionYRows[unsigned(y)];
+ const int iy=int(row>>3),fy=int(row&7u);
+#else
+ const int v=clamp(y-3,0,(CH-1)*6),iy=v/6,fy=v%6;
+#endif
+ const int ix=column.ix,nx=column.nx,fx=column.fx,ny=std::min(iy+1,CH-1);
  const unsigned a=field[iy*CW+ix],b=field[iy*CW+nx],c=field[ny*CW+ix],d=field[ny*CW+nx];
  auto channel=[&](unsigned shift){const int p=int((a>>shift)&15u),q=int((b>>shift)&15u),r=int((c>>shift)&15u),s=int((d>>shift)&15u);return unsigned(((p*(5-fx)+q*fx)*(6-fy)+(r*(5-fx)+s*fx)*fy+15)/30);};
  return uint8_t(channel(4)*16u+channel(0));
 }
+uint8_t reconstruct(const uint8_t* field,int x,int y){return reconstruct(field,reconstructionColumn(x),y);}
 uint8_t composite(uint8_t ground,uint8_t light){
  const unsigned a=std::min(7u,(unsigned(light>>4)+1u)/2u),b=std::min(7u,(unsigned(light&15u)+1u)/2u);
  if(!a&&!b)return ground;
@@ -109,6 +128,46 @@ class Radiance final:public Scene {
   const int weight=layer==0?3:layer==3?2:4;
   return accumulate(0,unsigned(clamp(a*weight/4,0,10)),unsigned(clamp(b*weight/4,0,10)));
  }
+#if defined(VISIONS_RADIANCE_GLOW_PRECALC)
+ // Glow's world-space terms are row invariant. Keep four bounded contexts on
+ // the prepare stack and evaluate the original height-dependent terms per row.
+ struct GlowColumn { uint32_t phase;int16_t base,density,filament,striation,pulse; };
+ static_assert(sizeof(GlowColumn)<=16,"glow column scratch budget");
+ GlowColumn prepareGlowColumn(uint32_t wx,uint32_t wy)const{
+  const unsigned x=(wx>>8)&127u,y=(wy>>8)&127u;
+  const unsigned driftX=(wx+frame_*13u)>>9,driftY=(wy-frame_*9u)>>9;
+  const int n=density_[(driftY&Mask)*Side+(driftX&Mask)];
+  const uint32_t phase=x*512u+y*1024u+frame_*91u;
+  const int fold=osc(x*1024u+frame_*57u,10000)+osc(y*512u-frame_*43u,6000);
+  const int filament=255-std::abs(sine(phase+uint32_t(fold)))/128;
+  const bool striated=world_==0||world_==1||world_==2||world_==6||world_==7;
+  const int striation=striated?osc(x*4096u+y*2048u+frame_*131u,22):0;
+  const int pulse=world_==7?2+osc(frame_*283u+x*8192u,2):0;
+  return {phase,int16_t(datum(x)),int16_t(n),int16_t(filament),int16_t(striation),int16_t(pulse)};
+ }
+ uint8_t glowPrepared(const GlowColumn& g,int height,unsigned layer)const{
+  const int h=height-g.base;
+  if(h<3||h>186)return 0;
+  const int n=g.density,filament=g.filament;const uint32_t phase=g.phase;
+  int a=0,b=0;
+  if(world_==0||world_==1||world_==2||world_==6||world_==7){
+   const int centerHeight=world_==2?111:world_==7?62:84;
+   const int envelope=std::max(0,70-std::abs(h-centerHeight));
+   const int ridge=std::max(0,filament-(world_==7?198:160));
+   a=ridge*envelope*std::max(24,n+g.striation)/110000;
+   b=std::max(0,filament-126)*std::max(0,62-std::abs(h-centerHeight-35))*std::max(32,255-n)/170000;
+   if(world_==7){a=a*g.pulse;b+=std::max(0,filament-229)*envelope/240;}
+  }else if(world_==3){
+   const int envelope=std::max(0,63-std::abs(h-65));a=std::max(0,n-111)*envelope/770;b=std::max(0,filament-184)*std::max(0,72-std::abs(h-42))/810;
+  }else if(world_==4){
+   const int envelope=std::max(0,96-std::abs(h-103));a=std::max(0,n+osc(phase+unsigned(h)*512u,48)-115)*envelope/940;b=std::max(0,146-n+osc(phase-unsigned(h)*768u,39))*envelope/1170;
+  }else{
+   const int envelope=std::max(0,49-std::abs(h-(world_==5?31:48)));a=std::max(0,n-85)*envelope/570;b=std::max(0,filament-132)*std::max(0,58-std::abs(h-60))/840;
+  }
+  const int weight=layer==0?3:layer==3?2:4;
+  return accumulate(0,unsigned(clamp(a*weight/4,0,10)),unsigned(clamp(b*weight/4,0,10)));
+ }
+#endif
  void buildColors(){const auto& t=theme();const RGB base[]={t.water,t.soil,t.rock,t.plant};
   for(unsigned m=0;m<4;++m)for(unsigned shade=0;shade<4;++shade){const RGB lit=blend(blend(base[m],RGB{4,8,17},105),base[m],int(shade)*75);
    colors_[1+m*4+shade]=pack(lit);
@@ -118,25 +177,43 @@ class Radiance final:public Scene {
  }
  void prepare(){const int hor=horizon(),focal=theme().focal,dx=sine(uint32_t(yaw_)+16384u),dy=sine(uint32_t(yaw_));
   for(int y=0;y<kHeight;++y)sky_[y]=pack(blend(theme().sky0,theme().sky1,clamp(y*255/std::max(1,hor),0,255)));
-  for(int row=0;row<CH;++row)for(int col=0;col<CW;++col){const int px=col*5+2,py=row*6+3,rx=(dx-dy*(px-kWidth/2)/190)/128,ry=(dy+dx*(px-kWidth/2)/190)/128;const unsigned i=unsigned(row*CW+col);uint8_t prefix=0;
-   for(unsigned l=0;l<Layers;++l){const int z=distances[l],h=eye_-(py-hor)*z/focal;
-    const uint8_t light=glow(uint32_t(x_+rx*z),uint32_t(y_+ry*z),h,l);prefix=accumulate(prefix,light>>4,light&15u);cloud_[l*Cache+i]=prefix;}
-  }
- }
- void columns(unsigned begin,unsigned end,bool parallel){const int dx=sine(uint32_t(yaw_)+16384u),dy=sine(uint32_t(yaw_)),hor=horizon(),focal=theme().focal;
-  for(unsigned w=begin;w<end;++w){const int x=int(voxelColumn(w,parallel,false)),rx=(dx-dy*(x-kWidth/2)/190)/128,ry=(dy+dx*(x-kWidth/2)/190)/128;
-   uint32_t sx=uint32_t(x_+rx*2),sy=uint32_t(y_+ry*2);int ceiling=kHeight;uint8_t depth[kHeight];std::fill(depth,depth+kHeight,uint8_t(255));
-   for(int z=2;z<=Depth&&ceiling>0;++z){const unsigned wx=(sx>>9)&Mask,wy=(sy>>9)&Mask,i=wy*Side+wx;sx+=uint32_t(rx);sy+=uint32_t(ry);const int h=height_[i],n=(eye_-h)*focal;
-    if(!voxelVisible(n,z,ceiling-hor))continue;
-    const int top=std::max(0,hor+voxelDivideByDepth(n,unsigned(z),reciprocal[unsigned(z)]));const unsigned m=material_[i];int shade=2+(h-int(height_[wy*Side+((wx+1)&Mask)]))/4-(h-int(height_[((wy+1)&Mask)*Side+wx]))/6;
-    if(m==0)shade+=osc(wx*3100u+wy*1700u+frame_*41u,1);
-    shade=clamp(voxelFog(clamp(shade,1,3),0,clamp((z-34)*2,0,224)),0,3);
-    const int code=1+int(m)*4+shade;for(int y=ceiling-1;y>=top;--y){depth[y]=uint8_t(z);image_[y*kWidth+x]=uint8_t(y==top?std::min(1+int(m)*4+3,code+1):code);}ceiling=top;
+#if defined(VISIONS_RADIANCE_GLOW_PRECALC)
+  // Transpose the row-invariant glow inputs and retain the exact projected-
+  // height expression; only its inexpensive arithmetic is repeated per column.
+  for(int col=0;col<CW;++col){
+   const int px=col*5+2,rx=(dx-dy*(px-kWidth/2)/190)/128,ry=(dy+dx*(px-kWidth/2)/190)/128;
+   GlowColumn contexts[Layers];
+   for(unsigned l=0;l<Layers;++l){const int z=distances[l];contexts[l]=prepareGlowColumn(uint32_t(x_+rx*z),uint32_t(y_+ry*z));}
+   for(int row=0;row<CH;++row){const int py=row*6+3;const unsigned i=unsigned(row*CW+col);uint8_t prefix=0;
+    for(unsigned l=0;l<Layers;++l){const int z=distances[l],h=eye_-(py-hor)*z/focal;
+     const uint8_t light=glowPrepared(contexts[l],h,l);prefix=accumulate(prefix,light>>4,light&15u);cloud_[l*Cache+i]=prefix;}
    }
-   for(int y=ceiling-1;y>=0;--y)image_[y*kWidth+x]=0;
-   for(int y=0;y<kHeight;++y){const unsigned n=prefixCount(depth[y]);if(n){auto& code=image_[y*kWidth+x];code=composite(code,reconstruct(cloud_+(n-1)*Cache,x,y));}}
   }
+#else
+  for(int row=0;row<CH;++row){const int py=row*6+3;int projectedHeight[Layers];
+   for(unsigned l=0;l<Layers;++l){const int z=distances[l];projectedHeight[l]=eye_-(py-hor)*z/focal;}
+   for(int col=0;col<CW;++col){const int px=col*5+2,rx=(dx-dy*(px-kWidth/2)/190)/128,ry=(dy+dx*(px-kWidth/2)/190)/128;const unsigned i=unsigned(row*CW+col);uint8_t prefix=0;
+   for(unsigned l=0;l<Layers;++l){const int z=distances[l],h=projectedHeight[l];
+    const uint8_t light=glow(uint32_t(x_+rx*z),uint32_t(y_+ry*z),h,l);prefix=accumulate(prefix,light>>4,light&15u);cloud_[l*Cache+i]=prefix;}
+   }
+  }
+#endif
  }
+  void columns(unsigned begin,unsigned end,bool parallel){const int dx=sine(uint32_t(yaw_)+16384u),dy=sine(uint32_t(yaw_)),hor=horizon(),focal=theme().focal;
+   for(unsigned w=begin;w<end;++w){const int x=int(voxelColumn(w,parallel,false)),rx=(dx-dy*(x-kWidth/2)/190)/128,ry=(dy+dx*(x-kWidth/2)/190)/128;const ReconstructionColumn sampleX=reconstructionColumn(x);
+    uint32_t sx=uint32_t(x_+rx*2),sy=uint32_t(y_+ry*2);int ceiling=kHeight;
+    for(int z=2;z<=Depth&&ceiling>0;++z){const unsigned wx=(sx>>9)&Mask,wy=(sy>>9)&Mask,i=wy*Side+wx;sx+=uint32_t(rx);sy+=uint32_t(ry);const int h=height_[i],n=(eye_-h)*focal;
+     if(!voxelVisible(n,z,ceiling-hor))continue;
+     const int top=std::max(0,hor+voxelDivideByDepth(n,unsigned(z),reciprocal[unsigned(z)]));const unsigned m=material_[i],prefixes=prefixCount(unsigned(z));const uint8_t* cloudField=prefixes?cloud_+(prefixes-1u)*Cache:nullptr;int shade=2+(h-int(height_[wy*Side+((wx+1)&Mask)]))/4-(h-int(height_[((wy+1)&Mask)*Side+wx]))/6;
+     if(m==0)shade+=osc(wx*3100u+wy*1700u+frame_*41u,1);
+     shade=clamp(voxelFog(clamp(shade,1,3),0,clamp((z-34)*2,0,224)),0,3);
+     const int code=1+int(m)*4+shade;
+     if(prefixes){for(int y=ceiling-1;y>=top;--y){const uint8_t terrain=uint8_t(y==top?std::min(1+int(m)*4+3,code+1):code);image_[y*kWidth+x]=composite(terrain,reconstruct(cloudField,sampleX,y));}}
+     else{for(int y=ceiling-1;y>=top;--y)image_[y*kWidth+x]=uint8_t(y==top?std::min(1+int(m)*4+3,code+1):code);}ceiling=top;
+    }
+    const uint8_t* skyField=cloud_+(Layers-1)*Cache;for(int y=ceiling-1;y>=0;--y)image_[y*kWidth+x]=composite(0,reconstruct(skyField,sampleX,y));
+   }
+  }
  void project(ComputeExecutor* worker){prepare();if(!worker){columns(0,kWidth,false);return;}worker->forRows(kWidth,[](void* p,unsigned a,unsigned b){static_cast<Radiance*>(p)->columns(a,b,true);},this);}
  public:
  explicit Radiance(unsigned family):family_(family){}
@@ -173,7 +250,9 @@ Scene* makeRadianceExpeditions(){return new(std::nothrow)Radiance(2);}
 bool radianceOracle(){
  for(unsigned p=0;p<256;++p)for(unsigned a=0;a<16;++a)for(unsigned b=0;b<16;++b){const unsigned hi=std::min(15u,p/16+a),lo=std::min(15u,p%16+b);if(accumulate(uint8_t(p),a,b)!=hi*16+lo)return false;}
  for(unsigned d=0;d<256;++d){unsigned n=0;for(int z:distances)n+=unsigned(z)<d;if(prefixCount(d)!=n)return false;}
- std::array<uint8_t,Cache> field{};for(unsigned value:{0u,1u,16u,127u,255u}){field.fill(uint8_t(value));for(int y=0;y<kHeight;++y)for(int x=0;x<kWidth;++x)if(reconstruct(field.data(),x,y)!=value)return false;}
+  auto referenceReconstruct=[](const uint8_t* field,int x,int y){const int u=clamp(x-2,0,(CW-1)*5),v=clamp(y-3,0,(CH-1)*6),ix=u/5,iy=v/6,fx=u%5,fy=v%6;const int nx=std::min(ix+1,CW-1),ny=std::min(iy+1,CH-1);const unsigned a=field[iy*CW+ix],b=field[iy*CW+nx],c=field[ny*CW+ix],d=field[ny*CW+nx];auto channel=[&](unsigned shift){const int p=int((a>>shift)&15u),q=int((b>>shift)&15u),r=int((c>>shift)&15u),s=int((d>>shift)&15u);return unsigned(((p*(5-fx)+q*fx)*(6-fy)+(r*(5-fx)+s*fx)*fy+15)/30);};return uint8_t(channel(4)*16u+channel(0));};
+  std::array<uint8_t,Cache> field{};for(unsigned value:{0u,1u,16u,127u,255u}){field.fill(uint8_t(value));for(int y=0;y<kHeight;++y)for(int x=0;x<kWidth;++x)if(reconstruct(field.data(),x,y)!=value)return false;}
+  for(unsigned mode=0;mode<5;++mode){for(unsigned i=0;i<Cache;++i){const unsigned x=i%CW,y=i/CW;uint32_t v=0;switch(mode){case 0:v=x*13u+y*3u;break;case 1:v=x*4u+y*7u;break;case 2:v=((x^y)&1u)?0xf0u:0x0fu;break;case 3:v=(x==0||x==CW-1||y==0||y==CH-1)?0xffu:0u;break;default:v=mix(0x52454358u+i)&255u;break;}field[i]=uint8_t(v);}for(int y=0;y<kHeight;++y)for(int x=0;x<kWidth;++x){const uint8_t expected=referenceReconstruct(field.data(),x,y);if(reconstruct(field.data(),x,y)!=expected||reconstruct(field.data(),reconstructionColumn(x),y)!=expected)return false;}}
  for(unsigned g=0;g<=16;++g)for(unsigned l=0;l<256;++l){const unsigned out=composite(uint8_t(g),uint8_t(l));if(!l&&out!=g)return false;if(g&&(out<1||out>160||(out-1)%16!=(g-1)%16))return false;if(!g&&l&&out<193)return false;}
  return true;
 }

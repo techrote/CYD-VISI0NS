@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "outcome": "PASS",
+  "campaign_run_id": "87dd6772a4cb482c919ca438dbbf95ce",
+  "samples": 2304,
+  "cohorts": 24,
+  "hard_floor_misses": 0,
+  "median_aim_passes": 24,
+  "cohort_summary": "cohort-summary.csv",
+  "paired_summary": "paired-summary.csv",
+  "results": [
+    {
+      "mode": "fixed4",
+      "scene": "expedition",
+      "preset": 2,
+      "compact_b1_b2_p50_us": [
+        51000.0,
+        51001.5
+      ],
+      "phase_c1_c2_p50_us": [
+        50004.0,
+        50003.5
+      ],
+      "compact_mean_p50_us": 51000.75,
+      "phase_mean_p50_us": 50003.75,
+      "p50_change_us": -997.0,
+      "p50_speedup_percent": 1.9548732126488335,
+      "compact_mean_sim_us": 16287.0,
+      "phase_mean_sim_us": 16012.5,
+      "simulation_speedup_percent": 1.6853932584269662,
+      "compact_mean_p95_us": 51043.5,
+      "phase_mean_p95_us": 50967.0,
+      "compact_mean_p99_us": 51106.0,
+      "phase_mean_p99_us": 51049.5,
+      "compact_mean_raster_us": 13105.0,
+      "phase_mean_raster_us": 13115.5,
+      "compact_worst_max_us": 51108,
+      "phase_worst_max_us": 51050,
+      "all_pass_hard_floor": true,
+      "all_pass_median_aim": true
+    },
+    {
+      "mode": "fixed4",
+      "scene": "renaissance",
+      "preset": 0,
+      "compact_b1_b2_p50_us": [
+        50000.0,
+        50004.0
+      ],
+      "phase_c1_c2_p50_us": [
+        50000.0,
+        50000.0
+      ],
+      "compact_mean_p50_us": 50002.0,
+      "phase_mean_p50_us": 50000.0,
+      "p50_change_us": -2.0,
+      "p50_speedup_percent": 0.003999840006399744,
+      "compact_mean_sim_us": 15868.5,
+      "phase_mean_sim_us": 15718.5,
+      "simulation_speedup_percent": 0.9452689290103035,
+      "compact_mean_p95_us": 51019.0,
+      "phase_mean_p95_us": 50049.0,
+      "compact_mean_p99_us": 51073.5,
+      "phase_mean_p99_us": 50312.5,
+      "compact_mean_raster_us": 12124.5,
+      "phase_mean_raster_us": 12160.75,
+      "compact_worst_max_us": 51075,
+      "phase_worst_max_us": 50313,
+      "all_pass_hard_floor": true,
+      "all_pass_median_aim": true
+    },
+    {
+      "mode": "fixed4",
+      "scene": "voxelworld",
+      "preset": 2,
+      "compact_b1_b2_p50_us": [
+        40192.5,
+        40192.5
+      ],
+      "phase_c1_c2_p50_us": [
+        40767.0,
+        40767.0
+      ],
+      "compact_mean_p50_us": 40192.5,
+      "phase_mean_p50_us": 40767.0,
+      "p50_change_us": 574.5,
+      "p50_speedup_percent": -1.4293711513342042,
+      "compact_mean_sim_us": 7147.0,
+      "phase_mean_sim_us": 7375.25,
+      "simulation_speedup_percent": -3.193647684343081,
+      "compact_mean_p95_us": 41929.0,
+      "phase_mean_p95_us": 42000.5,
+      "compact_mean_p99_us": 42187.5,
+      "phase_mean_p99_us": 42181.5,
+      "compact_mean_raster_us": 5640.25,
+      "phase_mean_raster_us": 5627.0,
+      "compact_worst_max_us": 42190,
+      "phase_worst_max_us": 42182,
+      "all_pass_hard_floor": true,
+      "all_pass_median_aim": true
+    },
+    {
+      "mode": "trace",
+      "scene": "expedition",
+      "preset": 2,
+      "compact_b1_b2_p50_us": [
+        50998.5,
+        50999.0
+      ],
+      "phase_c1_c2_p50_us": [
+        50000.5,
+        50002.0
+      ],
+      "compact_mean_p50_us": 50998.75,
+      "phase_mean_p50_us": 50001.25,
+      "p50_change_us": -997.5,
+      "p50_speedup_percent": 1.9559302924091277,
+      "compact_mean_sim_us": 16282.75,
+      "phase_mean_sim_us": 15976.75,
+      "simulation_speedup_percent": 1.879289432067679,
+      "compact_mean_p95_us": 51028.0,
+      "phase_mean_p95_us": 50032.5,
+      "compact_mean_p99_us": 51038.0,
+      "phase_mean_p99_us": 50202.5,
+      "compact_mean_raster_us": 13104.5,
+      "phase_mean_raster_us": 13121.0,
+      "compact_worst_max_us": 51038,
+      "phase_worst_max_us": 50215,
+      "all_pass_hard_floor": true,
+      "all_pass_median_aim": true
+    },
+    {
+      "mode": "trace",
+      "scene": "renaissance",
+      "preset": 0,
+      "compact_b1_b2_p50_us": [
+        50006.0,
+        50005.0
+      ],
+      "phase_c1_c2_p50_us": [
+        49999.0,
+        49999.0
+      ],
+      "compact_mean_p50_us": 50005.5,
+      "phase_mean_p50_us": 49999.0,
+      "p50_change_us": -6.5,
+      "p50_speedup_percent": 0.012998570157282698,
+      "compact_mean_sim_us": 16018.25,
+      "phase_mean_sim_us": 15868.5,
+      "simulation_speedup_percent": 0.934871162580182,
+      "compact_mean_p95_us": 51034.0,
+      "phase_mean_p95_us": 50094.0,
+      "compact_mean_p99_us": 51077.0,
+      "phase_mean_p99_us": 51071.0,
+      "compact_mean_raster_us": 12198.0,
+      "phase_mean_raster_us": 12205.5,
+      "compact_worst_max_us": 51077,
+      "phase_worst_max_us": 51072,
+      "all_pass_hard_floor": true,
+      "all_pass_median_aim": true
+    },
+    {
+      "mode": "trace",
+      "scene": "voxelworld",
+      "preset": 2,
+      "compact_b1_b2_p50_us": [
+        40906.5,
+        40906.0
+      ],
+      "phase_c1_c2_p50_us": [
+        40941.5,
+        40940.0
+      ],
+      "compact_mean_p50_us": 40906.25,
+      "phase_mean_p50_us": 40940.75,
+      "p50_change_us": 34.5,
+      "p50_speedup_percent": -0.08433919022154317,
+      "compact_mean_sim_us": 7633.25,
+      "phase_mean_sim_us": 7871.5,
+      "simulation_speedup_percent": -3.1212131136802803,
+      "compact_mean_p95_us": 42067.0,
+      "phase_mean_p95_us": 42073.0,
+      "compact_mean_p99_us": 42134.5,
+      "phase_mean_p99_us": 42152.0,
+      "compact_mean_raster_us": 5666.25,
+      "phase_mean_raster_us": 5639.5,
+      "compact_worst_max_us": 42135,
+      "phase_worst_max_us": 42152,
+      "all_pass_hard_floor": true,
+      "all_pass_median_aim": true
+    }
+  ]
+}

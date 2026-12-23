@@ -732,8 +732,26 @@ class Worlds final : public Scene {
   void renderSpan(int x, int y, int count, uint16_t* dst, const RenderContext& r) const override {
     const int sun_x = preset_ == 2 ? 73 + sine(angle_ / 3u) / 2200 : 225 + sine(angle_ / 2u) / 1650;
     const int sun_y = preset_ == 2 ? 25 + sine(angle_) / 5200 : 34 + sine(angle_) / 4200;
+#if defined(VISIONS_CLOUDSEA_INCREMENTAL_PHASES)
+    // The cloud field uses two affine horizontal phases. Seed each span once,
+    // then advance in exact uint32 phase steps for each pixel. This preserves
+    // the original modulo-2^32 phase arithmetic and signed warp/4 truncation.
+    const bool cloud_row = preset_ == 0 && y > 45 && y < 154;
+    uint32_t cloud_warp_phase = 0, cloud_carrier_phase = 0;
+    if (cloud_row) {
+      cloud_warp_phase = uint32_t(-y * 520) + frame_ * 13u + uint32_t(x * 12);
+      cloud_carrier_phase = uint32_t(y * 300) + frame_ * 19u + uint32_t(x * 36);
+    }
+#endif
     for (int k = 0; k < count; ++k) {
       const int px = x + k;
+#if defined(VISIONS_CLOUDSEA_INCREMENTAL_PHASES)
+      const uint32_t pixel_warp_phase = cloud_warp_phase;
+      const uint32_t pixel_carrier_phase = cloud_carrier_phase;
+      // Advance for every pixel, including terrain-masked pixels which take
+      // the early continue below. Sky visibility must not alter the x phase.
+      if (cloud_row) { cloud_warp_phase += 12u; cloud_carrier_phase += 36u; }
+#endif
       const unsigned ground = image_[y * kWidth + px];
       if (ground) { dst[k] = r.palette[ground]; continue; }
       unsigned sky_index = preset_ == 2 ? unsigned(5 + std::min(y, 100) / 4) : unsigned(9 + std::min(y, 120) / 3);
@@ -752,9 +770,15 @@ class Worlds final : public Scene {
         // An anisotropic, two-scale field reads as broad cloud strata rather
         // than isolated blobs. It is evaluated only where terrain left sky
         // visible, so island silhouettes remain a natural foreground mask.
+#if defined(VISIONS_CLOUDSEA_INCREMENTAL_PHASES)
+        const int warp = sine(pixel_warp_phase);
+        const uint32_t carrier_phase = pixel_carrier_phase + uint32_t(warp / 4);
+        cloud_amount = sine(carrier_phase) + warp / 2;
+#else
         const int warp = sine(uint32_t(px * 12 - y * 520) + frame_ * 13u);
         const uint32_t carrier_phase = uint32_t(px * 36 + y * 300) + frame_ * 19u + uint32_t(warp / 4);
         cloud_amount = sine(carrier_phase) + warp / 2;
+#endif
       }
       uint16_t color = r.palette[sky_index];
       if (preset_ == 0 && y > 45 && y < 154 && cloud_amount > -20000) {

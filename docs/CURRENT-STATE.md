@@ -1,5 +1,10 @@
 # Current recorded state
 
+[Main recovery and report inventory, 23 December 2026](reconciliation/MAIN-20261223.md):
+separate review branch based on Stormglass #29, preserving Prism/Amber.
+Radiance and Worlds historical hardware reports are source/image-bound;
+the nine-scene proposals are UNBUILT. This branch has not been flashed.
+
 This is the canonical operational summary, refreshed 2026-12-05. Historical
 handovers and evidence directories describe their own source/image
 checkpoints. A repository merge or a new host build does not change the
