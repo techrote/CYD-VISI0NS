@@ -119,18 +119,21 @@ void input() {
   tap(255,43);require(app.preset()==2,"preset right boundary");
   const unsigned palette=app.paletteIndex();
   tap(79,196,8,6);require(app.paletteIndex()==(palette+1)%kPaletteCount,"wobbly palette tap");
+  tap(35,180,0,20);require(app.paletteIndex()==(palette+2)%kPaletteCount,"raised palette and vertical drift");
+  tap(35,180,0,21);require(app.paletteIndex()==(palette+2)%kPaletteCount,"vertical swipe cancelled");
+  tap(35,179);require(!app.hud(),"viewport above footer");app.setHud(true);
   const bool paused=app.paused();
-  tap(80,196);require(app.paused()!=paused,"expanded pause hit");
+  tap(80,180);require(app.paused()!=paused,"expanded pause hit");
   const auto params=app.parameters();
   tap(159,196,15);require(app.paused()!=paused && app.parameters().x==params.x,"button swipe cancelled");
-  app.setPaused(false);app.step();tap(160,196);require(app.frame()==0,"expanded reset hit");
-  tap(240,196);require(!app.hud(),"expanded hide hit");
+  app.setPaused(false);app.step();tap(160,180);require(app.frame()==0,"expanded reset hit");
+  tap(240,180);require(!app.hud(),"expanded hide hit");
   app.input({true,true,40,20,1500});app.input({true,true,50,20,1550});
   app.input({true,false,0,0,1600});require(!app.hud()&&app.parameters().x<0.2f,"hidden HUD drag");
   app.setHud(true);
-  for(int y:{43,44,195,196}) {
+  for(int y:{43,44,179,180}) {
     row.fill(0);app.overlaySpan(0,y,320,row.data());
-    require((row.front()!=0)==(y==43||y==196),"touch and HUD extents agree");
+    require((row.front()!=0)==(y==43||y==180),"touch and HUD extents agree");
   }
 }
 void horizonControls() {

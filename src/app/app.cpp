@@ -104,8 +104,11 @@ void App::input(const InputSample& s) {
     // A small wobble on a button should not discard the tap. Anchor the
     // action to the first contact and cancel a swipe, even if it returns.
     const bool button = hud_ && inControls(touch_start_y_);
-    const int tolerance = button ? 14 : 8;
-    if(std::abs(x-touch_start_x_)+std::abs(y-touch_start_y_)>tolerance) touch_drag_=true;
+    const int dx=std::abs(x-touch_start_x_), dy=std::abs(y-touch_start_y_);
+    // Give the bottom edge extra vertical slack without allowing wider swipes.
+    const bool footer = button && touch_start_y_>=kHeight-kFooterHeight;
+    const int tolerance = footer ? 20 : (button ? 14 : 8);
+    if(dx+dy>tolerance || (footer && dx>14)) touch_drag_=true;
     if(touch_drag_ && !button) {
       setParameters(static_cast<float>(x)/(kWidth-1),static_cast<float>(kHeight-1-y)/(kHeight-1));
     }
@@ -116,11 +119,11 @@ void App::input(const InputSample& s) {
   if(touch_drag_) return;
   if(s.time_ms-touch_start_ms_>=650) { action(Action::Pause); return; }
   if(!hud_) { hud_=true; return; }
-  if(touch_start_y_<kBarHeight) {
+  if(touch_start_y_<kHeaderHeight) {
     if(touch_start_x_<kArrowWidth) action(Action::Previous);
     else if(touch_start_x_>=kWidth-kArrowWidth) action(Action::Next);
     else action(Action::Preset);
-  } else if(touch_start_y_>=kHeight-kBarHeight) {
+  } else if(touch_start_y_>=kHeight-kFooterHeight) {
     const int button=touch_start_x_/kFooterWidth;
     action(button==0?Action::Palette:button==1?Action::Pause:button==2?Action::Reset:Action::Hud);
   } else hud_=false;
