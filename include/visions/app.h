@@ -63,6 +63,12 @@ class App {
   const char* error() const { return error_; }
   void overlaySpan(int x, int y, int count, uint16_t* pixels) const;
  private:
+  static constexpr int kBarHeight = 44;
+  static constexpr int kArrowWidth = 64;
+  static constexpr int kFooterWidth = kWidth / 4;
+  static constexpr bool inControls(int y) {
+    return y < kBarHeight || y >= kHeight - kBarHeight;
+  }
   Scene* scene_ = nullptr;
   ComputeExecutor* compute_=nullptr; // nonowning; executor must outlive updates.
   Arena arena_;

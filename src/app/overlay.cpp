@@ -41,20 +41,25 @@ void textSpan(int span_x,int y,int n,uint16_t* out,int tx,int ty,const char* tex
 }
 void App::overlaySpan(int x,int y,int count,uint16_t* out) const {
   if(!hud_||!scene_) return;
-  if(y<34||y>=kHeight-30) {
+  if(inControls(y)) {
     for(int i=0;i<count;++i) out[i]=rgb565(8,13,22);
-    if(y==33||y==kHeight-30) for(int i=0;i<count;++i) out[i]=rgb565(49,73,92);
+    for(int i=0;i<count;++i) {
+      const int px=x+i;
+      const bool divider = y<kBarHeight ? (px==kArrowWidth || px==kWidth-kArrowWidth)
+                                         : (px>0 && px%kFooterWidth==0);
+      if(divider || y==kBarHeight-1 || y==kHeight-kBarHeight) out[i]=rgb565(49,73,92);
+    }
   } else return;
   const uint16_t white=rgb565(218,234,238),accent=rgb565(80,220,200),muted=rgb565(128,154,168);
-  textSpan(x,y,count,out,15,12,"<",accent);
-  textSpan(x,y,count,out,300,12,">",accent);
+  textSpan(x,y,count,out,kArrowWidth/2-3,18,"<",accent);
+  textSpan(x,y,count,out,kWidth-kArrowWidth/2-3,18,">",accent);
   const char* name=model_==SceneModel::Float?"MORPHOGEN FP32":model_==SceneModel::FirstOrder?"FLUID FIRST-ORDER":scene_->info().name;
-  textSpan(x,y,count,out,(kWidth-static_cast<int>(std::strlen(name))*6)/2,5,name,white);
+  textSpan(x,y,count,out,(kWidth-static_cast<int>(std::strlen(name))*6)/2,10,name,white);
   const char* preset_name=scene_->info().presets[preset_];
-  textSpan(x,y,count,out,(kWidth-static_cast<int>(std::strlen(preset_name))*6)/2,20,preset_name,muted);
-  textSpan(x,y,count,out,17,kHeight-20,"PALETTE",accent);
-  textSpan(x,y,count,out,100,kHeight-20,paused_?"PLAY":"PAUSE",white);
-  textSpan(x,y,count,out,183,kHeight-20,"RESET",white);
-  textSpan(x,y,count,out,267,kHeight-20,"HIDE",muted);
+  textSpan(x,y,count,out,(kWidth-static_cast<int>(std::strlen(preset_name))*6)/2,25,preset_name,muted);
+  textSpan(x,y,count,out,19,kHeight-kBarHeight/2-4,"PALETTE",accent);
+  textSpan(x,y,count,out,105,kHeight-kBarHeight/2-4,paused_?"PLAY":"PAUSE",white);
+  textSpan(x,y,count,out,185,kHeight-kBarHeight/2-4,"RESET",white);
+  textSpan(x,y,count,out,268,kHeight-kBarHeight/2-4,"HIDE",muted);
 }
 } // namespace visions
