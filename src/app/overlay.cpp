@@ -41,23 +41,23 @@ void textSpan(int span_x,int y,int n,uint16_t* out,int tx,int ty,const char* tex
 }
 void App::overlaySpan(int x,int y,int count,uint16_t* out) const {
   if(!hud_||!scene_) return;
-  if(inControls(y)) {
+  if(inHudBand(y)) {
     for(int i=0;i<count;++i) out[i]=rgb565(8,13,22);
     for(int i=0;i<count;++i) {
       const int px=x+i;
-      const bool divider = y<kHeaderHeight ? (px==kArrowWidth || px==kWidth-kArrowWidth)
+      const bool divider = y<kHeaderInk ? (px==kArrowWidth || px==kWidth-kArrowWidth)
                                          : (px>0 && px%kFooterWidth==0);
-      if(divider || y==kHeaderHeight-1 || y==kHeight-kFooterHeight) out[i]=rgb565(49,73,92);
+      if(divider || y==kHeaderInk-1 || y==kHeight-kFooterInk) out[i]=rgb565(49,73,92);
     }
   } else return;
   const uint16_t white=rgb565(218,234,238),accent=rgb565(80,220,200),muted=rgb565(128,154,168);
-  textSpan(x,y,count,out,kArrowWidth/2-3,18,"<",accent);
-  textSpan(x,y,count,out,kWidth-kArrowWidth/2-3,18,">",accent);
+  textSpan(x,y,count,out,kArrowWidth/2-3,(kHeaderInk-kGlyphHeight)/2,"<",accent);
+  textSpan(x,y,count,out,kWidth-kArrowWidth/2-3,(kHeaderInk-kGlyphHeight)/2,">",accent);
   const char* name=model_==SceneModel::Float?"MORPHOGEN FP32":model_==SceneModel::FirstOrder?"FLUID FIRST-ORDER":scene_->info().name;
-  textSpan(x,y,count,out,(kWidth-static_cast<int>(std::strlen(name))*6)/2,10,name,white);
+  textSpan(x,y,count,out,(kWidth-static_cast<int>(std::strlen(name))*6)/2,kHudMargin,name,white);
   const char* preset_name=scene_->info().presets[preset_];
-  textSpan(x,y,count,out,(kWidth-static_cast<int>(std::strlen(preset_name))*6)/2,25,preset_name,muted);
-  constexpr int footerTextY = kHeight-kFooterHeight+19; // Aim above the bezel.
+  textSpan(x,y,count,out,(kWidth-static_cast<int>(std::strlen(preset_name))*6)/2,kHudMargin+kGlyphHeight+kLineGap,preset_name,muted);
+  constexpr int footerTextY = kHeight-kFooterInk+kHudMargin;
   textSpan(x,y,count,out,19,footerTextY,"PALETTE",accent);
   textSpan(x,y,count,out,105,footerTextY,paused_?"PLAY":"PAUSE",white);
   textSpan(x,y,count,out,185,footerTextY,"RESET",white);

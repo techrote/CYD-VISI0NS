@@ -109,7 +109,8 @@ void App::input(const InputSample& s) {
     const bool footer = button && touch_start_y_>=kHeight-kFooterHeight;
     const int tolerance = footer ? 20 : (button ? 14 : 8);
     if(dx+dy>tolerance || (footer && dx>14)) touch_drag_=true;
-    if(touch_drag_ && !button) {
+    // A drag starting on visible scenery still controls the scene.
+    if(touch_drag_ && (!hud_ || !inHudBand(touch_start_y_))) {
       setParameters(static_cast<float>(x)/(kWidth-1),static_cast<float>(kHeight-1-y)/(kHeight-1));
     }
     return;

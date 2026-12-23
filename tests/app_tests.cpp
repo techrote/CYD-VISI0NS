@@ -125,15 +125,18 @@ void input() {
   const bool paused=app.paused();
   tap(80,180);require(app.paused()!=paused,"expanded pause hit");
   const auto params=app.parameters();
-  tap(159,196,15);require(app.paused()!=paused && app.parameters().x==params.x,"button swipe cancelled");
+  tap(159,232,15);require(app.paused()!=paused && app.parameters().x==params.x,"button swipe cancelled");
+  tap(120,196,50);require(app.paused()!=paused && app.parameters().x>0.5f,"footer extension drag");
+  tap(120,35,-50);require(app.preset()==2 && app.parameters().x<0.3f,"header extension drag");
   app.setPaused(false);app.step();tap(160,180);require(app.frame()==0,"expanded reset hit");
   tap(240,180);require(!app.hud(),"expanded hide hit");
   app.input({true,true,40,20,1500});app.input({true,true,50,20,1550});
   app.input({true,false,0,0,1600});require(!app.hud()&&app.parameters().x<0.2f,"hidden HUD drag");
   app.setHud(true);
-  for(int y:{43,44,179,180}) {
+  for(int y=0;y<kHeight;++y) {
     row.fill(0);app.overlaySpan(0,y,320,row.data());
-    require((row.front()!=0)==(y==43||y==180),"touch and HUD extents agree");
+    if(y<22 || y>=227) require(row.front()!=0,"thin HUD band");
+    else for(auto pixel:row) require(pixel==0,"overlay overwrote scene in expanded tap area");
   }
 }
 void horizonControls() {
