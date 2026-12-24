@@ -52,11 +52,11 @@ jobs:
       - name: Build gated Amber comparison regression
         run: |
           cmake -S . -B build-amber -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DVISIONS_SANITIZERS=ON -DVISIONS_STORMGLASS_LMN_EXPERIMENT=ON -DVISIONS_AMBER003_EXPERIMENT=ON
-          cmake --build build-amber --parallel 4 --target amber003_integration_tests amber003_boot_tests stormglass_lmn_tests
+          cmake --build build-amber --parallel 4 --target amber003_integration_tests amber003_boot_tests stormglass_lmn_tests visions_tests
       - name: Test gated Amber comparison regression
         run: |
           result=0
-          ctest --test-dir build-amber --output-on-failure -R '^(amber003_.*|stormglass_lmn_integration)$' || result=$?
+          ctest --test-dir build-amber --output-on-failure -R '^(amber003_.*|stormglass_lmn_integration|app_qualification)$' || result=$?
           cp build-amber/Testing/Temporary/LastTest.log build/amber003-LastTest.log
           exit "$result"
         env:
