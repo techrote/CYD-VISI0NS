@@ -38,7 +38,6 @@ uint8_t accumulate(uint8_t prefix,unsigned a,unsigned b){return uint8_t(std::min
 unsigned prefixCount(unsigned terrainDepth){return unsigned(terrainDepth>18)+unsigned(terrainDepth>38)+unsigned(terrainDepth>72)+unsigned(terrainDepth>124);}
 struct ReconstructionColumn { int ix,nx,fx; };
 ReconstructionColumn reconstructionColumn(int x){const int u=clamp(x-2,0,(CW-1)*5),ix=u/5;return {ix,std::min(ix+1,CW-1),u%5};}
-#if defined(VISIONS_RADIANCE_RECONSTRUCT_Y_LOOKUP)
 // One packed 16-bit row/fraction entry per screen y. The map is immutable
 // static data: it adds 480 bytes to read-only storage, with no heap or stack
 // table allocation. The low three bits hold fy; the remaining bits hold iy.
@@ -48,18 +47,19 @@ constexpr std::array<uint16_t,kHeight> reconstructionYRows=[] {
  return rows;
 }();
 static_assert(sizeof(reconstructionYRows)==size_t(kHeight)*sizeof(uint16_t),"packed y-row map layout");
-#endif
 uint8_t reconstruct(const uint8_t* field,const ReconstructionColumn& column,int y){
-#if defined(VISIONS_RADIANCE_RECONSTRUCT_Y_LOOKUP)
  const unsigned row=reconstructionYRows[unsigned(y)];
  const int iy=int(row>>3),fy=int(row&7u);
-#else
- const int v=clamp(y-3,0,(CH-1)*6),iy=v/6,fy=v%6;
-#endif
  const int ix=column.ix,nx=column.nx,fx=column.fx,ny=std::min(iy+1,CH-1);
  const unsigned a=field[iy*CW+ix],b=field[iy*CW+nx],c=field[ny*CW+ix],d=field[ny*CW+nx];
- auto channel=[&](unsigned shift){const int p=int((a>>shift)&15u),q=int((b>>shift)&15u),r=int((c>>shift)&15u),s=int((d>>shift)&15u);return unsigned(((p*(5-fx)+q*fx)*(6-fy)+(r*(5-fx)+s*fx)*fy+15)/30);};
- return uint8_t(channel(4)*16u+channel(0));
+ // Two nine-bit lanes hold the independent weighted sums. A channel
+ // peaks at 15*5*6 + 15 = 465, so rounding cannot carry into its neighbor.
+ constexpr unsigned stride=512u;
+ auto lanes=[](unsigned v){return (v&15u)+((v>>4)<<9);};
+ const unsigned upper=lanes(a)*(5-fx)+lanes(b)*fx;
+ const unsigned lower=lanes(c)*(5-fx)+lanes(d)*fx;
+ const unsigned sum=upper*(6-fy)+lower*fy+15u*(stride+1u);
+ return uint8_t(((sum>>9)/30u)*16u+(sum&(stride-1u))/30u);
 }
 uint8_t reconstruct(const uint8_t* field,int x,int y){return reconstruct(field,reconstructionColumn(x),y);}
 constexpr uint8_t compositeReference(uint8_t ground,uint8_t light){
@@ -114,34 +114,6 @@ class Radiance final:public Scene {
   }
  }
  // Four finite depth samples of time-varying world-space emissive density.
- uint8_t glow(uint32_t wx,uint32_t wy,int height,unsigned layer)const{
-  const unsigned x=(wx>>8)&127u,y=(wy>>8)&127u;const int h=height-datum(x);
-  if(h<3||h>186)return 0;
-  const unsigned driftX=(wx+frame_*13u)>>9,driftY=(wy-frame_*9u)>>9;
-  const int n=density_[(driftY&Mask)*Side+(driftX&Mask)];
-  const uint32_t phase=x*512u+y*1024u+frame_*91u;
-  const int fold=osc(x*1024u+frame_*57u,10000)+osc(y*512u-frame_*43u,6000);
-  const int filament=255-std::abs(sine(phase+uint32_t(fold)))/128;
-  int a=0,b=0;
-  if(world_==0||world_==1||world_==2||world_==6||world_==7){
-   const int centerHeight=world_==2?111:world_==7?62:84;
-   const int envelope=std::max(0,70-std::abs(h-centerHeight));
-   const int ridge=std::max(0,filament-(world_==7?198:160));
-   const int striation=osc(x*4096u+y*2048u+frame_*131u,22);
-   a=ridge*envelope*std::max(24,n+striation)/110000;
-   b=std::max(0,filament-126)*std::max(0,62-std::abs(h-centerHeight-35))*std::max(32,255-n)/170000;
-   if(world_==7){const int pulse=2+osc(frame_*283u+x*8192u,2);a=a*pulse;b+=std::max(0,filament-229)*envelope/240;}
-  }else if(world_==3){
-   const int envelope=std::max(0,63-std::abs(h-65));a=std::max(0,n-111)*envelope/770;b=std::max(0,filament-184)*std::max(0,72-std::abs(h-42))/810;
-  }else if(world_==4){
-   const int envelope=std::max(0,96-std::abs(h-103));a=std::max(0,n+osc(phase+unsigned(h)*512u,48)-115)*envelope/940;b=std::max(0,146-n+osc(phase-unsigned(h)*768u,39))*envelope/1170;
-  }else{
-   const int envelope=std::max(0,49-std::abs(h-(world_==5?31:48)));a=std::max(0,n-85)*envelope/570;b=std::max(0,filament-132)*std::max(0,58-std::abs(h-60))/840;
-  }
-  const int weight=layer==0?3:layer==3?2:4;
-  return accumulate(0,unsigned(clamp(a*weight/4,0,10)),unsigned(clamp(b*weight/4,0,10)));
- }
-#if defined(VISIONS_RADIANCE_GLOW_PRECALC)
  // Glow's world-space terms are row invariant. Keep four bounded contexts on
  // the prepare stack and evaluate the original height-dependent terms per row.
  struct GlowColumn { uint32_t phase;int16_t base,density,filament,striation,pulse; };
@@ -180,7 +152,6 @@ class Radiance final:public Scene {
   const int weight=layer==0?3:layer==3?2:4;
   return accumulate(0,unsigned(clamp(a*weight/4,0,10)),unsigned(clamp(b*weight/4,0,10)));
  }
-#endif
  void buildColors(){const auto& t=theme();const RGB base[]={t.water,t.soil,t.rock,t.plant};
   for(unsigned m=0;m<4;++m)for(unsigned shade=0;shade<4;++shade){const RGB lit=blend(blend(base[m],RGB{4,8,17},105),base[m],int(shade)*75);
    colors_[1+m*4+shade]=pack(lit);
@@ -188,29 +159,44 @@ class Radiance final:public Scene {
   }
   for(unsigned a=0;a<8;++a)for(unsigned b=0;b<8;++b)emission_[a*8+b]=pack(addLight(RGB{0,0,0},t.cloud0,t.cloud1,a,b));
  }
- void prepare(){const int hor=horizon(),focal=theme().focal,dx=sine(uint32_t(yaw_)+16384u),dy=sine(uint32_t(yaw_));
-  for(int y=0;y<kHeight;++y)sky_[y]=pack(blend(theme().sky0,theme().sky1,clamp(y*255/std::max(1,hor),0,255)));
-#if defined(VISIONS_RADIANCE_GLOW_PRECALC)
-  // Transpose the row-invariant glow inputs and retain the exact projected-
-  // height expression; only its inexpensive arithmetic is repeated per column.
-  for(int col=0;col<CW;++col){
+ struct LightPass {
+  Radiance* scene;
+  int dx,dy;
+  int16_t heights[CH][Layers];
+ };
+ static void prepareColumns(void* context,unsigned begin,unsigned end){
+  const auto& pass=*static_cast<const LightPass*>(context);
+  auto& scene=*pass.scene;
+  const int dx=pass.dx,dy=pass.dy;
+  for(int col=int(begin);col<int(end);++col){
    const int px=col*5+2,rx=(dx-dy*(px-kWidth/2)/190)/128,ry=(dy+dx*(px-kWidth/2)/190)/128;
    GlowColumn contexts[Layers];
-   for(unsigned l=0;l<Layers;++l){const int z=distances[l];contexts[l]=prepareGlowColumn(uint32_t(x_+rx*z),uint32_t(y_+ry*z));}
-   for(int row=0;row<CH;++row){const int py=row*6+3;const unsigned i=unsigned(row*CW+col);uint8_t prefix=0;
-    for(unsigned l=0;l<Layers;++l){const int z=distances[l],h=eye_-(py-hor)*z/focal;
-     const uint8_t light=glowPrepared(contexts[l],h,l);prefix=accumulate(prefix,light>>4,light&15u);cloud_[l*Cache+i]=prefix;}
+   for(unsigned l=0;l<Layers;++l){
+    const int z=distances[l];
+    contexts[l]=scene.prepareGlowColumn(uint32_t(scene.x_+rx*z),uint32_t(scene.y_+ry*z));
+   }
+   for(int row=0;row<CH;++row){
+    const unsigned i=unsigned(row*CW+col);
+    uint8_t prefix=0;
+    for(unsigned l=0;l<Layers;++l){
+     const uint8_t light=scene.glowPrepared(contexts[l],pass.heights[row][l],l);
+     prefix=accumulate(prefix,light>>4,light&15u);
+     scene.cloud_[l*Cache+i]=prefix;
+    }
    }
   }
-#else
-  for(int row=0;row<CH;++row){const int py=row*6+3;int projectedHeight[Layers];
-   for(unsigned l=0;l<Layers;++l){const int z=distances[l];projectedHeight[l]=eye_-(py-hor)*z/focal;}
-   for(int col=0;col<CW;++col){const int px=col*5+2,rx=(dx-dy*(px-kWidth/2)/190)/128,ry=(dy+dx*(px-kWidth/2)/190)/128;const unsigned i=unsigned(row*CW+col);uint8_t prefix=0;
-   for(unsigned l=0;l<Layers;++l){const int z=distances[l],h=projectedHeight[l];
-    const uint8_t light=glow(uint32_t(x_+rx*z),uint32_t(y_+ry*z),h,l);prefix=accumulate(prefix,light>>4,light&15u);cloud_[l*Cache+i]=prefix;}
-   }
-  }
-#endif
+ }
+ void prepare(ComputeExecutor* worker){
+  const int hor=horizon(),focal=theme().focal;
+  for(int y=0;y<kHeight;++y)sky_[y]=pack(blend(theme().sky0,theme().sky1,clamp(y*255/std::max(1,hor),0,255)));
+  LightPass pass{this,sine(uint32_t(yaw_)+16384u),sine(uint32_t(yaw_)),{}};
+  for(int row=0;row<CH;++row)
+   for(unsigned l=0;l<Layers;++l)
+    pass.heights[row][l]=int16_t(eye_-(row*6+3-hor)*distances[l]/focal);
+  // Both passes join before returning. Reconstruction reads neighboring
+  // columns, so all four prefix planes must be complete first.
+  if(worker)worker->forRows(CW,prepareColumns,&pass);
+  else prepareColumns(&pass,0,CW);
  }
   void columns(unsigned begin,unsigned end,bool parallel){const int dx=sine(uint32_t(yaw_)+16384u),dy=sine(uint32_t(yaw_)),hor=horizon(),focal=theme().focal;
    for(unsigned w=begin;w<end;++w){const int x=int(voxelColumn(w,parallel,false)),rx=(dx-dy*(x-kWidth/2)/190)/128,ry=(dy+dx*(x-kWidth/2)/190)/128;const ReconstructionColumn sampleX=reconstructionColumn(x);
@@ -227,7 +213,7 @@ class Radiance final:public Scene {
     const uint8_t* skyField=cloud_+(Layers-1)*Cache;for(int y=ceiling-1;y>=0;--y)image_[y*kWidth+x]=composite(0,reconstruct(skyField,sampleX,y));
    }
   }
- void project(ComputeExecutor* worker){prepare();if(!worker){columns(0,kWidth,false);return;}worker->forRows(kWidth,[](void* p,unsigned a,unsigned b){static_cast<Radiance*>(p)->columns(a,b,true);},this);}
+ void project(ComputeExecutor* worker){prepare(worker);if(!worker){columns(0,kWidth,false);return;}worker->forRows(kWidth,[](void* p,unsigned a,unsigned b){static_cast<Radiance*>(p)->columns(a,b,true);},this);}
  public:
  explicit Radiance(unsigned family):family_(family){}
  const SceneInfo& info()const override{return kInfo[RadiancePolarIndex+family_];}
