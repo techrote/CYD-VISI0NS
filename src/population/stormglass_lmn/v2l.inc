@@ -105,6 +105,7 @@ class StormglassV2l final : public Scene {
     horizon_ = kDefaultHorizon;
     horizon_override_ = -1;
     max_height_ = 0;
+    turn_=0;
     buildWorld();
     updateYaw();
     project(nullptr);
@@ -116,9 +117,8 @@ class StormglassV2l final : public Scene {
     horizon_ = effectiveHorizon(f.horizon_row);
     const unsigned speed = unsigned(unit(f.params.x) * 255.0f + 0.5f);
     camera_y_q8_ = (camera_y_q8_ + 30u + speed * 76u / 255u) & kWorldMaskQ8;
-    camera_x_q8_ = uint32_t(centerlineQ8(camera_y_q8_)) & kWorldMaskQ8;
     eye_ = 40 + int(unit(f.params.y) * 42.0f + 0.5f);
-    updateYaw();
+    steer(f.steering);
     frame_ = f.frame;
     if (frame_ == 0u) frame_ = 1u;
     resetStats();
@@ -134,9 +134,8 @@ class StormglassV2l final : public Scene {
       horizon_ = effectiveHorizon(f.horizon_row);
       const unsigned speed = unsigned(unit(f.params.x) * 255.0f + 0.5f);
       camera_y_q8_ = (camera_y_q8_ + 30u + speed * 76u / 255u) & kWorldMaskQ8;
-      camera_x_q8_ = uint32_t(centerlineQ8(camera_y_q8_)) & kWorldMaskQ8;
       eye_ = 40 + int(unit(f.params.y) * 42.0f + 0.5f);
-      updateYaw();
+      steer(f.steering);
       frame_ = f.frame;
       if (frame_ == 0u) frame_ = 1u;
 
@@ -215,13 +214,23 @@ class StormglassV2l final : public Scene {
     if (stats_) *stats_ = V2lProjectionStats{};
   }
 
+  int turn_=0;
+  void steer(int dx) {
+    // Screen right points toward decreasing world X. Limit travel to
+    // two cells either side of the river and ease back on release.
+    const int amount=std::clamp(std::abs(dx)-8,0,96);
+    const int target=(dx<0 ? amount : -amount)*48;
+    turn_+=std::clamp(target-turn_,-384,384);
+    camera_x_q8_=uint32_t(centerlineQ8(camera_y_q8_)+turn_/9)&kWorldMaskQ8;
+    updateYaw();
+  }
   void updateYaw() {
     const int tangent = centerlineQ8(camera_y_q8_ + 256u) -
                         centerlineQ8(camera_y_q8_ - 256u);
     const int yaw_shift = std::max(-5200, std::min(5200, tangent * 16));
     // projectColumns uses (sin(yaw), cos(yaw)). The route advances
     // along +Y and the centerline derivative supplies the X component.
-    yaw_ = uint32_t(yaw_shift);
+    yaw_ = uint32_t(yaw_shift+turn_);
   }
 
   void storeMaterial(unsigned index, unsigned material) {

@@ -36,7 +36,7 @@ class App {
   void step();
   unsigned stepBatch(unsigned count); // 0..4 fixed steps; invalid counts do not advance.
   void input(const InputSample& sample);
-  void cancelInput() { touch_down_=false; touch_drag_=false; }
+  void cancelInput() { touch_down_=false; touch_drag_=false; steering_=0; }
   void setParameters(float x, float y);
   bool setHorizonRow(int row);
   void setPaused(bool paused) { paused_ = paused; }
@@ -84,6 +84,7 @@ class App {
   ComputeExecutor* compute_=nullptr; // nonowning; executor must outlive updates.
   Arena arena_;
   Palette palette_{};
+  int16_t steering_=0;
   Parameters params_{};
   int16_t horizon_row_ = -1;
   size_t index_ = 0;
