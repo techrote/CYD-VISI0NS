@@ -52,6 +52,7 @@ struct FrameContext {
   Parameters params;
   int16_t horizon_row = -1; // -1 keeps this scene's default framing.
   ComputeExecutor* compute=nullptr; // optional; most engines use their serial model unchanged.
+  int16_t steering = 0; // Signed horizontal drag in pixels, relative to contact.
 };
 struct RenderContext {
   const Palette& palette;
