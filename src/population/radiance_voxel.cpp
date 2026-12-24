@@ -62,13 +62,26 @@ uint8_t reconstruct(const uint8_t* field,const ReconstructionColumn& column,int 
  return uint8_t(channel(4)*16u+channel(0));
 }
 uint8_t reconstruct(const uint8_t* field,int x,int y){return reconstruct(field,reconstructionColumn(x),y);}
-uint8_t composite(uint8_t ground,uint8_t light){
+constexpr uint8_t compositeReference(uint8_t ground,uint8_t light){
  const unsigned a=std::min(7u,(unsigned(light>>4)+1u)/2u),b=std::min(7u,(unsigned(light&15u)+1u)/2u);
  if(!a&&!b)return ground;
  if(!ground)return uint8_t(192+a*8+b);
  const unsigned hue=a>2*b?0u:b>2*a?2u:1u,tier=(std::max(a,b)+1u)/3u;
  return uint8_t(ground+16u*(1u+hue*3u+std::min(2u,tier)));
 }
+// The material contribution is additive for all nonzero ground codes.
+// Cache the two possible light responses, keeping the frame arena unchanged.
+constexpr std::array<uint8_t,256> lightTable(bool sky){
+ std::array<uint8_t,256> table{};
+ for(unsigned i=0;i<table.size();++i)
+  table[i]=sky?compositeReference(0,uint8_t(i)):uint8_t(compositeReference(1,uint8_t(i))-1);
+ return table;
+}
+constexpr auto skyCodes=lightTable(true), terrainOffsets=lightTable(false);
+uint8_t composite(uint8_t ground,uint8_t light){
+ return ground?uint8_t(ground+terrainOffsets[light]):skyCodes[light];
+}
+
 RGB addLight(RGB base,RGB a,RGB b,unsigned x,unsigned y){return {uint8_t(std::min(255u,unsigned(base.r)+(a.r*x+b.r*y)/10)),uint8_t(std::min(255u,unsigned(base.g)+(a.g*x+b.g*y)/10)),uint8_t(std::min(255u,unsigned(base.b)+(a.b*x+b.b*y)/10))};}
 uint16_t add565(uint16_t a,uint16_t b){const unsigned r=std::min(31u,unsigned(a>>11)+unsigned(b>>11)),g=std::min(63u,unsigned((a>>5)&63u)+unsigned((b>>5)&63u)),v=std::min(31u,unsigned(a&31u)+unsigned(b&31u));return uint16_t((r<<11)|(g<<5)|v);}
 class Radiance final:public Scene {
@@ -253,7 +266,7 @@ bool radianceOracle(){
   auto referenceReconstruct=[](const uint8_t* field,int x,int y){const int u=clamp(x-2,0,(CW-1)*5),v=clamp(y-3,0,(CH-1)*6),ix=u/5,iy=v/6,fx=u%5,fy=v%6;const int nx=std::min(ix+1,CW-1),ny=std::min(iy+1,CH-1);const unsigned a=field[iy*CW+ix],b=field[iy*CW+nx],c=field[ny*CW+ix],d=field[ny*CW+nx];auto channel=[&](unsigned shift){const int p=int((a>>shift)&15u),q=int((b>>shift)&15u),r=int((c>>shift)&15u),s=int((d>>shift)&15u);return unsigned(((p*(5-fx)+q*fx)*(6-fy)+(r*(5-fx)+s*fx)*fy+15)/30);};return uint8_t(channel(4)*16u+channel(0));};
   std::array<uint8_t,Cache> field{};for(unsigned value:{0u,1u,16u,127u,255u}){field.fill(uint8_t(value));for(int y=0;y<kHeight;++y)for(int x=0;x<kWidth;++x)if(reconstruct(field.data(),x,y)!=value)return false;}
   for(unsigned mode=0;mode<5;++mode){for(unsigned i=0;i<Cache;++i){const unsigned x=i%CW,y=i/CW;uint32_t v=0;switch(mode){case 0:v=x*13u+y*3u;break;case 1:v=x*4u+y*7u;break;case 2:v=((x^y)&1u)?0xf0u:0x0fu;break;case 3:v=(x==0||x==CW-1||y==0||y==CH-1)?0xffu:0u;break;default:v=mix(0x52454358u+i)&255u;break;}field[i]=uint8_t(v);}for(int y=0;y<kHeight;++y)for(int x=0;x<kWidth;++x){const uint8_t expected=referenceReconstruct(field.data(),x,y);if(reconstruct(field.data(),x,y)!=expected||reconstruct(field.data(),reconstructionColumn(x),y)!=expected)return false;}}
- for(unsigned g=0;g<=16;++g)for(unsigned l=0;l<256;++l){const unsigned out=composite(uint8_t(g),uint8_t(l));if(!l&&out!=g)return false;if(g&&(out<1||out>160||(out-1)%16!=(g-1)%16))return false;if(!g&&l&&out<193)return false;}
+ for(unsigned g=0;g<=16;++g)for(unsigned l=0;l<256;++l){const unsigned out=composite(uint8_t(g),uint8_t(l));if(out!=compositeReference(uint8_t(g),uint8_t(l)))return false;if(!l&&out!=g)return false;if(g&&(out<1||out>160||(out-1)%16!=(g-1)%16))return false;if(!g&&l&&out<193)return false;}
  return true;
 }
 bool inspectRadiance(const Scene& s,RadianceAudit& a){if(&s.info()!=&kInfo[RadiancePolarIndex]&& &s.info()!=&kInfo[RadianceNebulaIndex]&& &s.info()!=&kInfo[RadianceExpeditionsIndex])return false;static_cast<const Radiance&>(s).audit(a);return true;}
