@@ -115,8 +115,16 @@ void App::input(const InputSample& s) {
   const int x=std::clamp(s.x,0,kWidth-1), y=std::clamp(s.y,0,kHeight-1);
   if(s.down) {
     if(!touch_down_) { touch_down_=true; touch_drag_=false; touch_start_x_=x; touch_start_y_=y; touch_start_ms_=s.time_ms; }
-    if(std::abs(x-touch_start_x_)+std::abs(y-touch_start_y_)>8) touch_drag_=true;
-    if(touch_drag_ && (!hud_ || touch_start_y_>=34) && (!hud_ || touch_start_y_<kHeight-30)) {
+    // A small wobble on a button should not discard the tap. Anchor the
+    // action to the first contact and cancel a swipe, even if it returns.
+    const bool button = hud_ && inControls(touch_start_y_);
+    const int dx=std::abs(x-touch_start_x_), dy=std::abs(y-touch_start_y_);
+    // Give the bottom edge extra vertical slack without allowing wider swipes.
+    const bool footer = button && touch_start_y_>=kHeight-kFooterHeight;
+    const int tolerance = footer ? 20 : (button ? 14 : 8);
+    if(dx+dy>tolerance || (footer && dx>14)) touch_drag_=true;
+    // A drag starting on visible scenery still controls the scene.
+    if(touch_drag_ && (!hud_ || !inHudBand(touch_start_y_))) {
       setParameters(static_cast<float>(x)/(kWidth-1),static_cast<float>(kHeight-1-y)/(kHeight-1));
     }
     return;
@@ -126,12 +134,12 @@ void App::input(const InputSample& s) {
   if(touch_drag_) return;
   if(s.time_ms-touch_start_ms_>=650) { action(Action::Pause); return; }
   if(!hud_) { hud_=true; return; }
-  if(touch_start_y_<34) {
-    if(touch_start_x_<48) action(Action::Previous);
-    else if(touch_start_x_>=kWidth-48) action(Action::Next);
+  if(touch_start_y_<kHeaderHeight) {
+    if(touch_start_x_<kArrowWidth) action(Action::Previous);
+    else if(touch_start_x_>=kWidth-kArrowWidth) action(Action::Next);
     else action(Action::Preset);
-  } else if(touch_start_y_>=kHeight-30) {
-    const int button=touch_start_x_/80;
+  } else if(touch_start_y_>=kHeight-kFooterHeight) {
+    const int button=touch_start_x_/kFooterWidth;
     action(button==0?Action::Palette:button==1?Action::Pause:button==2?Action::Reset:Action::Hud);
   } else hud_=false;
 }

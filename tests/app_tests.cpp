@@ -108,6 +108,36 @@ void input() {
   app.input({true,true,100,100,500});app.input({true,false,100,100,1200});require(app.paused(),"long press pause");
   app.setPalette(100);require(app.paletteIndex()<kPaletteCount,"palette bounds");
   app.setHud(true);std::array<uint16_t,320> row{};app.overlaySpan(0,0,320,row.data());require(row.front()!=0,"HUD rendering");
+  auto tap=[&](int x,int y,int dx=0,int dy=0) {
+    app.input({true,true,x,y,1300});
+    app.input({true,true,x+dx,y+dy,1340});
+    app.input({true,false,0,0,1390});
+  };
+  tap(63,43);require(app.index()==before,"expanded previous corner");
+  tap(256,43);require(app.index()==before+1,"expanded next corner");
+  tap(64,43);require(app.preset()==1,"preset left boundary");
+  tap(255,43);require(app.preset()==2,"preset right boundary");
+  const unsigned palette=app.paletteIndex();
+  tap(79,196,8,6);require(app.paletteIndex()==(palette+1)%kPaletteCount,"wobbly palette tap");
+  tap(35,180,0,20);require(app.paletteIndex()==(palette+2)%kPaletteCount,"raised palette and vertical drift");
+  tap(35,180,0,21);require(app.paletteIndex()==(palette+2)%kPaletteCount,"vertical swipe cancelled");
+  tap(35,179);require(!app.hud(),"viewport above footer");app.setHud(true);
+  const bool paused=app.paused();
+  tap(80,180);require(app.paused()!=paused,"expanded pause hit");
+  const auto params=app.parameters();
+  tap(159,232,15);require(app.paused()!=paused && app.parameters().x==params.x,"button swipe cancelled");
+  tap(120,196,50);require(app.paused()!=paused && app.parameters().x>0.5f,"footer extension drag");
+  tap(120,35,-50);require(app.preset()==2 && app.parameters().x<0.3f,"header extension drag");
+  app.setPaused(false);app.step();tap(160,180);require(app.frame()==0,"expanded reset hit");
+  tap(240,180);require(!app.hud(),"expanded hide hit");
+  app.input({true,true,40,20,1500});app.input({true,true,50,20,1550});
+  app.input({true,false,0,0,1600});require(!app.hud()&&app.parameters().x<0.2f,"hidden HUD drag");
+  app.setHud(true);
+  for(int y=0;y<kHeight;++y) {
+    row.fill(0);app.overlaySpan(0,y,320,row.data());
+    if(y<22 || y>=227) require(row.front()!=0,"thin HUD band");
+    else for(auto pixel:row) require(pixel==0,"overlay overwrote scene in expanded tap area");
+  }
 }
 void horizonControls() {
   require(findScene("voxel")>=0&&findScene("voxelworld")>=0&&findScene("tidelock")>=0&&

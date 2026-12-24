@@ -1,3 +1,5 @@
+# **[complete FX atlas](docs/fx-atlas/README.md)**
+
 # CYD-VISI0NS
 
 **A graphics laboratory and visual instrument for the classic ESP32 CYD.**
