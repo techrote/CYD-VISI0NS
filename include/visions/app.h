@@ -63,6 +63,22 @@ class App {
   const char* error() const { return error_; }
   void overlaySpan(int x, int y, int count, uint16_t* pixels) const;
  private:
+  // Only paint the text bands. Tap targets extend into the scene.
+  static constexpr int kHudMargin = 3;
+  static constexpr int kGlyphHeight = 7;
+  static constexpr int kLineGap = 2;
+  static constexpr int kHeaderInk = 2*kHudMargin + 2*kGlyphHeight + kLineGap;
+  static constexpr int kFooterInk = 2*kHudMargin + kGlyphHeight;
+  static constexpr bool inHudBand(int y) {
+    return y < kHeaderInk || y >= kHeight - kFooterInk;
+  }
+  static constexpr int kHeaderHeight = 44;
+  static constexpr int kFooterHeight = 60;
+  static constexpr int kArrowWidth = 64;
+  static constexpr int kFooterWidth = kWidth / 4;
+  static constexpr bool inControls(int y) {
+    return y < kHeaderHeight || y >= kHeight - kFooterHeight;
+  }
   Scene* scene_ = nullptr;
   ComputeExecutor* compute_=nullptr; // nonowning; executor must outlive updates.
   Arena arena_;
