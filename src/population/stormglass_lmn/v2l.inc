@@ -219,7 +219,9 @@ class StormglassV2l final : public Scene {
     const int tangent = centerlineQ8(camera_y_q8_ + 256u) -
                         centerlineQ8(camera_y_q8_ - 256u);
     const int yaw_shift = std::max(-5200, std::min(5200, tangent * 16));
-    yaw_ = uint32_t(16384 - yaw_shift);
+    // projectColumns uses (sin(yaw), cos(yaw)). The route advances
+    // along +Y and the centerline derivative supplies the X component.
+    yaw_ = uint32_t(yaw_shift);
   }
 
   void storeMaterial(unsigned index, unsigned material) {
