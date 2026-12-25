@@ -1,0 +1,16 @@
+{
+  "repo": "techrote/CYD-VISI0NS",
+  "number": 30,
+  "url": "https://github.com/techrote/CYD-VISI0NS/pull/30",
+  "title": "[DRAFT/HOLD] STRATA-EXPANSION-001 — nine native cavern, skywork and frontier worlds",
+  "body": "Stacked experimental successor to PR #28 at exact parent `63206301349cf8a177858f4bbf87ba3475f703fa`. Nine additional native 320×240 effects across Subterranean Atlas, Skyworks and Frontier Atlas. The dual-envelope renderer introduces overhead geometry within the existing 101,376-byte arena, with no changes to earlier scene sources or LCD settings. Local Release route, arena, ceiling topology/coverage and exact serial/parallel tests passed (36,864 steps, 1,728 frame comparisons, 1,536,066 signed visibility comparisons); locally tested code/test blobs verified before publication. Hosted full qualification pending. No physical hardware access, flashing, promotion or merge. See experiments/strata-expansion-001/README.md.",
+  "head": "renaissance/strata-expansion-001",
+  "head_sha": "1d16bd7cd9af8682eb2338d37fbd5afc1f67e002",
+  "base": "renaissance/atlas-expansion-001",
+  "base_sha": "63206301349cf8a177858f4bbf87ba3475f703fa",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "mergeable": true,
+  "local_ref": "refs/remotes/origin/pr-review-30"
+}

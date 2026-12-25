@@ -1,0 +1,14 @@
+Target compile-only check: Stormglass v2k
+Target: classic ESP32 / Xtensa LX6
+Compiler: xtensa-esp32-elf-g++ 8.4.0 (crosstool-NG esp-2021r2-patch5)
+Compiler path: C:\Users\_\.platformio\packages\toolchain-xtensa-esp32\bin\xtensa-esp32-elf-g++.exe
+
+Command 1:
+xtensa-esp32-elf-g++ -std=gnu++17 -O2 -DVISIONS_ESP32=1 -DLGFX_USE_V1 -I include -I src/population -fsyntax-only experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/src/stormglass_v2k.cpp
+Exit code: 0 (PASS)
+
+Command 2, conversion warning audit:
+xtensa-esp32-elf-g++ -std=gnu++17 -O2 -Wall -Wextra -Wconversion -Werror=conversion -DVISIONS_ESP32=1 -DLGFX_USE_V1 -I include -I src/population -fsyntax-only experiments/voxel-worlds-003/prototype-stormglass-v2x/v2k/src/stormglass_v2k.cpp
+Exit code: 0 (PASS; no warnings)
+
+Scope: syntax-only translation-unit checks. No target object, linked firmware, flash report, board access, or FPS measurement was produced.

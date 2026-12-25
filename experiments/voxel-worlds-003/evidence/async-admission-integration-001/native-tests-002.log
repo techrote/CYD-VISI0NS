@@ -1,0 +1,38 @@
+Internal ctest changing into directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/out/async-admission-native-001
+Test project C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/out/async-admission-native-001
+      Start  1: app_qualification
+ 1/16 Test  #1: app_qualification ................   Passed    8.26 sec
+      Start  2: command_protocol
+ 2/16 Test  #2: command_protocol .................   Passed    0.40 sec
+      Start  3: display_pipeline
+ 3/16 Test  #3: display_pipeline .................   Passed    0.19 sec
+      Start  4: display_allocations
+ 4/16 Test  #4: display_allocations ..............   Passed    0.12 sec
+      Start  8: stormglass_lmn_integration
+ 5/16 Test  #8: stormglass_lmn_integration .......   Passed    1.35 sec
+      Start  9: amber003_integration
+ 6/16 Test  #9: amber003_integration .............   Passed    7.13 sec
+      Start 10: amber003_boot_normal
+ 7/16 Test #10: amber003_boot_normal .............   Passed    0.07 sec
+      Start 11: amber003_boot_worker-fail
+ 8/16 Test #11: amber003_boot_worker-fail ........   Passed    0.02 sec
+      Start 12: amber003_boot_heap-fail
+ 9/16 Test #12: amber003_boot_heap-fail ..........   Passed    0.02 sec
+      Start 21: display_esp32_adapter_model
+10/16 Test #21: display_esp32_adapter_model ......   Passed    0.51 sec
+      Start 23: serial_ota_receiver_native
+11/16 Test #23: serial_ota_receiver_native .......   Passed    0.02 sec
+      Start 24: compute_render_integration
+12/16 Test #24: compute_render_integration .......   Passed    8.14 sec
+      Start 25: firmware_source_normal
+13/16 Test #25: firmware_source_normal ...........   Passed    1.74 sec
+      Start 26: firmware_source_lcd-fail
+14/16 Test #26: firmware_source_lcd-fail .........   Passed    0.03 sec
+      Start 27: firmware_source_heap-fail
+15/16 Test #27: firmware_source_heap-fail ........   Passed    0.03 sec
+      Start 28: firmware_source_touch-fail
+16/16 Test #28: firmware_source_touch-fail .......   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 16
+
+Total Test time (real) =  28.09 sec

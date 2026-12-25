@@ -1,0 +1,13 @@
+study,preset,reference_scene,candidate_scene,reference_compute,candidate_compute,bench_steps,cap_fps,interval_p50_reference_us,interval_p50_candidate_us,candidate_minus_reference_p50_us,reference_to_candidate_reduction_percent,sim_p50_reference_us,sim_p50_candidate_us,supplied_steps_reference,supplied_steps_candidate
+cache-to-math,0,amber003-cache,amber003-math,0,0,1,0,55004,52000,-3004,5.461420987564535,21718,18584,192,192
+cache-to-math,0,amber003-cache,amber003-math,0,0,4,0,54993,51958,-3035,5.518884221628206,21593,18358,768,768
+cache-to-math,1,amber003-cache,amber003-math,0,0,1,0,55104,52140,-2964,5.378919860627174,21930,18881,192,192
+cache-to-math,1,amber003-cache,amber003-math,0,0,4,0,55032,52041,-2991,5.435019624945481,21760,18638,768,768
+cache-to-math,2,amber003-cache,amber003-math,0,0,1,0,54984,52004,-2980,5.419758475192782,21732,18835,192,192
+cache-to-math,2,amber003-cache,amber003-math,0,0,4,0,54971,51903,-3068,5.5811245929672015,21498,18532,768,768
+worker-compute,0,amber003-worker,amber003-worker,0,1,1,0,52000,43926,-8074,15.526923076923072,18584,10180,192,192
+worker-compute,0,amber003-worker,amber003-worker,0,1,4,0,51958,43288,-8670,16.686554524808493,18358,10010,768,768
+worker-compute,1,amber003-worker,amber003-worker,0,1,1,0,52136,43982,-8154,15.639864968543804,18881,10326,192,192
+worker-compute,1,amber003-worker,amber003-worker,0,1,4,0,52041,43824,-8217,15.789473684210531,18638,10171,768,768
+worker-compute,2,amber003-worker,amber003-worker,0,1,1,0,52004,43966,-8038,15.456503345896467,18835,10255,192,192
+worker-compute,2,amber003-worker,amber003-worker,0,1,4,0,51903,43701,-8202,15.80255476562048,18532,10075,768,768

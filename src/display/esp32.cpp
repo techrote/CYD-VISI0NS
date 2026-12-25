@@ -4,6 +4,17 @@
 #include <esp_timer.h>
 
 namespace visions::display {
+namespace {
+bool sameRect(Rect a, Rect b) {
+  return a.x==b.x && a.y==b.y && a.width==b.width && a.height==b.height;
+}
+bool borrowedOverlap(const uint16_t* a, size_t na, const uint16_t* b, size_t nb) {
+  if (!a || !b) return false;
+  const uintptr_t aa=reinterpret_cast<uintptr_t>(a), bb=reinterpret_cast<uintptr_t>(b);
+  return aa<=bb ? bb-aa<na*sizeof(uint16_t) : aa-bb<nb*sizeof(uint16_t);
+}
+}
+
 uint64_t esp32Micros(void*) { return static_cast<uint64_t>(esp_timer_get_time()); }
 
 bool LovyanSink::beginFrame() {
@@ -13,15 +24,29 @@ bool LovyanSink::beginFrame() {
   return true;
 }
 
+
+bool LovyanSink::prepare(Rect rect, uint16_t* pixels) {
+  const Rect valid=clipped(rect);
+  const size_t count=static_cast<size_t>(rect.width>0 ? rect.width : 0)*(rect.height>0 ? rect.height : 0);
+  if (!active_ || prepared_pixels_ || !pixels || (reinterpret_cast<uintptr_t>(pixels)&3u) ||
+      !lgfx::heap_capable_dma(pixels) || !sameRect(valid,rect) || !count ||
+      borrowedOverlap(pixels,count,pending_pixels_,pending_count_)) return false;
+
+  swapRgb565Scalar(pixels,count);
+  prepared_pixels_=pixels; prepared_rect_=rect;
+  return true;
+}
+
 bool LovyanSink::submit(Rect rect, uint16_t* pixels) {
   const Rect valid = clipped(rect);
   if (!active_ || pending_ || !pixels || (reinterpret_cast<uintptr_t>(pixels) & 3u) || !lgfx::heap_capable_dma(pixels) ||
       valid.x != rect.x || valid.y != rect.y || valid.width != rect.width || valid.height != rect.height ||
       rect.width <= 0 || rect.height <= 0) return false;
   const size_t count = static_cast<size_t>(rect.width) * rect.height;
-  // Native RGB565 -> SPI byte order. Ownership is already transferred to this
-  // adapter; the pipeline will render into the other buffer during DMA.
-  swapRgb565Scalar(pixels,count);
+  if (prepared_pixels_ && (prepared_pixels_!=pixels || !sameRect(prepared_rect_,rect))) return false;
+  if (!prepared_pixels_) swapRgb565Scalar(pixels,count);
+  prepared_pixels_=nullptr;
+  pending_pixels_=pixels; pending_count_=count;
   lcd_.pushImageDMA(rect.x, rect.y, rect.width, rect.height,
                    reinterpret_cast<const lgfx::swap565_t*>(pixels));
   pending_ = true;
@@ -29,12 +54,13 @@ bool LovyanSink::submit(Rect rect, uint16_t* pixels) {
 }
 
 bool LovyanSink::wait() {
-  if (pending_) { lcd_.waitDMA(); pending_ = false; }
+  if (pending_) { lcd_.waitDMA(); pending_ = false; pending_pixels_=nullptr; pending_count_=0; }
   return true; // LovyanGFX exposes completion but no transfer-error result here.
 }
 
 void LovyanSink::endFrame() {
   wait();
+  prepared_pixels_=nullptr;
   if (active_) { lcd_.endWrite(); active_ = false; }
 }
 
@@ -47,12 +73,28 @@ bool LovyanStreamSink::beginFrame() {
   return true;
 }
 
+
+bool LovyanStreamSink::prepare(Rect rect, uint16_t* pixels) {
+  const Rect valid=clipped(rect);
+  const size_t count=static_cast<size_t>(rect.width>0 ? rect.width : 0)*(rect.height>0 ? rect.height : 0);
+  if (!active_ || prepared_pixels_ || !pixels || (reinterpret_cast<uintptr_t>(pixels)&3u) ||
+      !lgfx::heap_capable_dma(pixels) || !sameRect(valid,rect) || !count ||
+      borrowedOverlap(pixels,count,pending_pixels_,pending_count_)) return false;
+  if (rect.x!=0 || rect.width!=kWidth || rect.y!=next_y_) return false;
+  swapRgb565Scalar(pixels,count);
+  prepared_pixels_=pixels; prepared_rect_=rect;
+  return true;
+}
+
 bool LovyanStreamSink::submit(Rect rect, uint16_t* pixels) {
   if (!active_ || pending_ || !pixels || (reinterpret_cast<uintptr_t>(pixels) & 3u) || !lgfx::heap_capable_dma(pixels) ||
       rect.x != 0 || rect.width != kWidth || rect.y != next_y_ || rect.height <= 0 || rect.height > kHeight - next_y_)
     return false;
   const size_t count = static_cast<size_t>(rect.width) * rect.height;
-  swapRgb565Scalar(pixels,count);
+  if (prepared_pixels_ && (prepared_pixels_!=pixels || !sameRect(prepared_rect_,rect))) return false;
+  if (!prepared_pixels_) swapRgb565Scalar(pixels,count);
+  prepared_pixels_=nullptr;
+  pending_pixels_=pixels; pending_count_=count;
   lcd_.writePixelsDMA(reinterpret_cast<const lgfx::swap565_t*>(pixels), static_cast<int32_t>(count));
   next_y_ += rect.height;
   pending_ = true;
@@ -60,12 +102,13 @@ bool LovyanStreamSink::submit(Rect rect, uint16_t* pixels) {
 }
 
 bool LovyanStreamSink::wait() {
-  if (pending_) { lcd_.waitDMA(); pending_ = false; }
+  if (pending_) { lcd_.waitDMA(); pending_ = false; pending_pixels_=nullptr; pending_count_=0; }
   return true;
 }
 
 void LovyanStreamSink::endFrame() {
   wait();
+  prepared_pixels_=nullptr;
   if (active_) { lcd_.endWrite(); active_ = false; }
 }
 

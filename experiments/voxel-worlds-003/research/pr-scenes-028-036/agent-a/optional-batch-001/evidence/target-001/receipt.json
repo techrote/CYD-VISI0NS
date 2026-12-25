@@ -1,0 +1,85 @@
+{
+  "scope": "Classic ESP32 GCC8.4 optional exact-batch candidate O3 translation-unit/ET_REL proof only; no full app link or hardware execution",
+  "compiler_sha256": "adaee963c4ff7607c44a30edf2e906bef99e9be6e204f1da5d0608aebe098c14",
+  "compiler_version": "xtensa-esp32-elf-g++.exe (crosstool-NG esp-2021r2-patch5) 8.4.0\nCopyright (C) 2018 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "results": [
+    {
+      "pr": 28,
+      "family": "atlas",
+      "argv": [
+        "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+        "-std=gnu++17",
+        "-O3",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-fstack-usage",
+        "-MD",
+        "-DARDUINO=10819",
+        "-I",
+        "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\batch-candidate-001\\include",
+        "-c",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\evidence\\target-001\\atlas_probe.cpp",
+        "-o",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\evidence\\target-001\\atlas.o"
+      ],
+      "source_sha256": "a62bb92ef965d9a9e75fa35f597af374b53aab564a777c89150142df317357ea",
+      "object_sha256": "5581b9c85961219bc0ee445dae3d5841b3b3d94fa3c1d27f2dde23d90422cf12",
+      "object_bytes": 888,
+      "object_alignment": 4,
+      "frame_context_bytes": 28,
+      "arena_bytes": 101376
+    },
+    {
+      "pr": 30,
+      "family": "strata",
+      "argv": [
+        "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+        "-std=gnu++17",
+        "-O3",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-fstack-usage",
+        "-MD",
+        "-DARDUINO=10819",
+        "-I",
+        "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\batch-candidate-001\\include",
+        "-c",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\evidence\\target-001\\strata_probe.cpp",
+        "-o",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\evidence\\target-001\\strata.o"
+      ],
+      "source_sha256": "32a827269c7559f312129fd9b2a5f807438d1c7b703750a90992b60e018617fd",
+      "object_sha256": "34dbb8102b523375f4d853fb3344c314ce5cc05fdbdd1fcda5276395d8ea2106",
+      "object_bytes": 888,
+      "object_alignment": 4,
+      "frame_context_bytes": 28,
+      "arena_bytes": 101376
+    },
+    {
+      "pr": 31,
+      "family": "volume",
+      "argv": [
+        "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+        "-std=gnu++17",
+        "-O3",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-fstack-usage",
+        "-MD",
+        "-DARDUINO=10819",
+        "-I",
+        "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\batch-candidate-001\\include",
+        "-c",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\evidence\\target-001\\volume_probe.cpp",
+        "-o",
+        "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\evidence\\target-001\\volume.o"
+      ],
+      "source_sha256": "ece92ca477ea25e55456c8d07621a2b67f8a09086bafb3e0abc9d4edba2f1fd3",
+      "object_sha256": "2d9895a15d83ad224707f7002bea8470f0b7860a7e51b58a94b5c0698f796c87",
+      "object_bytes": 1044,
+      "object_alignment": 4,
+      "frame_context_bytes": 28,
+      "arena_bytes": 101376
+    }
+  ]
+}

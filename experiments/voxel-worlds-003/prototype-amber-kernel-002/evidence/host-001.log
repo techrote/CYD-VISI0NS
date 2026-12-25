@@ -1,0 +1,22 @@
+generated private candidate; donor unchanged
+test_amber.cpp
+stormglass_v2m.cpp
+amber002.cpp
+sine.cpp
+palette.cpp
+Generating Code...
+specialized signed stepper exact quotient cases=2609376 PASS
+preset=0 seed=00000000 route=640 state=17968211904492818656 rgb565=15978620598857773735 full_exact=PASS
+preset=0 seed=414d4252 route=640 state=17968211904492818656 rgb565=15978620598857773735 full_exact=PASS
+preset=0 seed=11223344 route=640 state=463221056648046517 rgb565=6295397213085149242 full_exact=PASS
+preset=1 seed=00000000 route=640 state=11694605274044281136 rgb565=9205702456042743692 full_exact=PASS
+preset=1 seed=414d4252 route=640 state=11694605274044281136 rgb565=9205702456042743692 full_exact=PASS
+preset=1 seed=11223344 route=640 state=5373878322779198580 rgb565=7728475749034918935 full_exact=PASS
+preset=2 seed=00000000 route=640 state=8259419967929668663 rgb565=150762243055537729 full_exact=PASS
+preset=2 seed=414d4252 route=640 state=8259419967929668663 rgb565=150762243055537729 full_exact=PASS
+preset=2 seed=11223344 route=640 state=12383636577361006342 rgb565=14244073081877087488 full_exact=PASS
+HOST_ONLY mode=0 cumulative_update_ns=2397623800 cumulative_raster_ns=216635000
+HOST_ONLY mode=1 cumulative_update_ns=2247075000 cumulative_raster_ns=137855400
+HOST_ONLY mode=2 cumulative_update_ns=1923919000 cumulative_raster_ns=133393700
+HOST_ONLY mode=3 cumulative_update_ns=2041337900 cumulative_raster_ns=105328600
+PASS: 738 complete native tiled RGB565 frames x3 candidates; 17307 per-update state comparisons; three presets/seeds, eight palettes, pace/eye endpoints, horizons auto/32/144/80, route640; short arenas refused. hardware NOT-RUN

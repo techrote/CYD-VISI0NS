@@ -1,0 +1,24 @@
+{
+  "outcome": "PASS",
+  "scope": "Offline only; no serial instance",
+  "checks": [
+    "incomplete deliberate flags rejected",
+    "incomplete deliberate flags rejected",
+    "incomplete deliberate flags rejected",
+    "explicit flags admitted offline",
+    "real two-record baseline accepted",
+    "wrong mac rejected",
+    "wrong build_identity rejected",
+    "old environment rejected before UART",
+    "new clean package and full embedded marker accepted"
+  ],
+  "candidate": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\candidate-image-001\\ota-app-only",
+    "source_commit": "7d9446cfb691287efe4ccadb7727d6bf0a9dd15c",
+    "source_tree_sha256": "718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410",
+    "source_dirty": false,
+    "image_sha256": "0e0c5e7d3d7263d8d329994496f3971fbfe13d6c3ccb7a8b5b1c5d111390fde4",
+    "image_bytes": 972032,
+    "manifest_sha256": "ea9ab4cad25727dc4bc17abe1162e3435eb486298479ecaa4921fc8175119d48"
+  }
+}

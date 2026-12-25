@@ -1,0 +1,63 @@
+{
+  "scope": "Read-only lineage for strict package, board, install, UART and native-oracle contracts reused by the batch comparison controller",
+  "contract_helpers": [
+    {
+      "path": "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/pr_rig.py",
+      "sha256": "fc5d9175e4f5653f4f7d610f7d1c36bba68cd7716cde356eb6a1e9bb52739ac4",
+      "reuse": "environment flags, clean full-marker package, board/full-marker/VALID identity, resource checks, status quartet, native manifest/artifact checks, exact native endpoint comparison"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/batch_rig.py",
+      "sha256": "7ca182e9680928fd7a64829fc56e6a0f32961a90dcd8f9490cbcdb08868bb578",
+      "reuse": "strict raw UART command order, no timed-window TX, exact status quartets, native image/RGB565 checks, percentile summaries"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/campaign.py",
+      "sha256": "8d82c27405ff1868d0850603c10264cd60ddcdc4fc32a4db87f5fbd7dede3b55",
+      "reuse": "strict app-only package, physical board identity, VALID image and retained-install receipt verification"
+    },
+    {
+      "path": "tools/source_tree_fingerprint.py",
+      "sha256": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f",
+      "reuse": "read-only source-tree fingerprint before and after a run"
+    }
+  ],
+  "catalog": {
+    "path": "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/catalog.json",
+    "sha256": "f18ddc1e3a92b04696c4ef0a4ed0d09761d1beb51666a7d4f1adb39e3973c225",
+    "scope": "reviewed 72-preset catalog"
+  },
+  "optional_batch_patch_inputs": [
+    {
+      "scope": "PR28/30/31 exact batch projection",
+      "path": "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/tip36-exact-batch.patch",
+      "sha256": "0e47efd98304dd9c07efa2abc99f82719ce2a722862adbef40e03e41d68dad80"
+    },
+    {
+      "scope": "PR32/33/34/35/36 dynamic batch projection",
+      "path": "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/dynamic-batch.patch",
+      "sha256": "7c94c7718ef93963b7f021f80b6ce881db7c83ff00a397db956767ac7ad866e2"
+    }
+  ],
+  "baseline_exclusion": {
+    "source_commit": "7d9446cfb691287efe4ccadb7727d6bf0a9dd15c",
+    "source_tree_sha256": "718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410",
+    "image_sha256": "0e0c5e7d3d7263d8d329994496f3971fbfe13d6c3ccb7a8b5b1c5d111390fde4",
+    "rule": "offline plans may omit a package or inspect the baseline; physical candidate capture requires both source commit and source tree to differ from this baseline"
+  },
+  "root_approved_physical_candidate": {
+    "source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+    "source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+    "source_dirty": false,
+    "image_sha256": "bound by the eventual candidate package manifest",
+    "admission_rule": "physical package and current clean firmware worktree must both match this exact source commit/tree"
+  },
+  "adaptations": [
+    "one fixed N4 smoke pair, both ending at 504 App steps",
+    "eight PR representatives selected explicitly from the closed fixed-N1 baseline; fixed attribution uses N4 ABBA",
+    "ordinary candidate modes use cap 30 and fresh actual-endpoint native references bound to the closed capture",
+    "physical candidate source admission rejects the 7d9446 baseline commit and tree",
+    "host source snapshot and post-run byte/mtime/source-tree stability check"
+  ],
+  "hardware_accessed_during_preparation": false
+}

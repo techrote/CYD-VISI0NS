@@ -1,0 +1,28 @@
+{
+  "scope": "Exact recovery in NEW archive only; no active rig/raw/capture/hardware edits",
+  "original_expected_smoke_sha256": {
+    "capture.py": "f79971beb8890ced3da5aa6697c2182b4c57c529b95d7d0afe1abb6bad71bf30",
+    "pr_rig.py": "71eedd6a9d16381e66ade8c9166e0fc3ee181975003926c70a801d2baa4b9967"
+  },
+  "recovered_sha256": {
+    "capture.py": "f79971beb8890ced3da5aa6697c2182b4c57c529b95d7d0afe1abb6bad71bf30",
+    "pr_rig.py": "71eedd6a9d16381e66ade8c9166e0fc3ee181975003926c70a801d2baa4b9967"
+  },
+  "current_publication_sha256": {
+    "capture.py": "f6d315fbfcb159fcf193b7de8e247da9f3aa8bfc3ed3ee1c6da8442611a98c15",
+    "pr_rig.py": "fc5d9175e4f5653f4f7d610f7d1c36bba68cd7716cde356eb6a1e9bb52739ac4"
+  },
+  "active_mtime_ns_observed": {
+    "capture.py": 1796470534413409000,
+    "pr_rig.py": 1796470534410897400
+  },
+  "independent_capture_recipe": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-c\\build_rig.py",
+    "sha256": "c8db65676f92e79d8643eae8cc436f0b51d53e93db2888cffe0ef9584295badf",
+    "output_sha256": "f79971beb8890ced3da5aa6697c2182b4c57c529b95d7d0afe1abb6bad71bf30",
+    "byte_identical": true
+  },
+  "edits": "11:35:34: short-write guard, input-drop config guard, progress text, terminal offline-failure label, docstring; no plan/timed/cohort/native/firmware change.",
+  "fixed_loaded_source_scope": "Root reports fixed started11:35:12 before11:35:34 edit; started_utc is created after imports. Root must bind saved start facts. finally toolhashes read completion-time current files, not loaded-source proof.",
+  "instruction": "Preserve all old raw/results/toolhash fields; attach explicit addendum for loaded-vs-recorded source hashes."
+}

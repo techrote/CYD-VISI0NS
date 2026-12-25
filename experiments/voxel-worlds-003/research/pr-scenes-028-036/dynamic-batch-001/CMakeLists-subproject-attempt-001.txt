@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.20)
+project(dynamic_batch_exact LANGUAGES CXX)
+if(NOT DEFINED SOURCE_ROOT)
+  message(FATAL_ERROR "Pass -DSOURCE_ROOT=<isolated source worktree>")
+endif()
+set(VISIONS_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(VISIONS_PR_SCENES_028_036 ON CACHE BOOL "" FORCE)
+add_subdirectory("${SOURCE_ROOT}" visions-source)
+add_executable(dynamic_batch_exact
+  test_dynamic_batch.cpp
+  reference_kinetic.cpp
+  reference_aether.cpp
+  reference_hydro.cpp
+  reference_nimbus.cpp
+  reference_radiance.cpp)
+target_link_libraries(dynamic_batch_exact PRIVATE visions_core)
+if(MSVC)
+  target_compile_options(dynamic_batch_exact PRIVATE /W4 /fp:precise)
+else()
+  target_compile_options(dynamic_batch_exact PRIVATE -Wall -Wextra -Wpedantic -fno-fast-math -ffp-contract=off)
+endif()

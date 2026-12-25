@@ -1,0 +1,7 @@
+400d580c T visions::display::LovyanSink::prepare(visions::display::Rect, unsigned short*)
+400d5c00 T visions::display::LovyanSink::submit(visions::display::Rect, unsigned short*)
+400d59f4 T visions::display::LovyanStreamSink::prepare(visions::display::Rect, unsigned short*)
+400d4830 T visions::display::LovyanStreamSink::submit(visions::display::Rect, unsigned short*)
+400d5e2c T visions::display::Pipeline::present(visions::Scene const&, visions::RenderContext const&, visions::display::Sink&, visions::display::RowExecutor&, visions::display::FrameStats&, visions::display::Clock, visions::display::SpanCompositor const*, visions::display::ServiceHook, visions::display::Rect const*, unsigned int)
+400f610c T visions::display::swapRgb565Scalar(unsigned short*, unsigned int)
+PASS: six required candidate methods retained in target ELF; hardware NOT-RUN

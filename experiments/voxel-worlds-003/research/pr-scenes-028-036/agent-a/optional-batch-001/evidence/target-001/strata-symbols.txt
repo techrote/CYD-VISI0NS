@@ -1,0 +1,28 @@
+         U operator delete(void*, unsigned int)
+000003a8 t _ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$16
+00001d7c t visions::population::(anonymous namespace)::Strata::updateBatch(visions::FrameContext const*, unsigned int)
+00001cb8 t visions::population::(anonymous namespace)::Strata::setHorizonRow(short, visions::Parameters const&)
+0000261c t visions::population::(anonymous namespace)::Strata::init(visions::Arena&, unsigned int, unsigned int)
+00002208 t visions::population::(anonymous namespace)::Strata::update(visions::FrameContext const&)
+00000ef4 t _ZN7visions10population12_GLOBAL__N_16Strata7projectEPNS_15ComputeExecutorE$part$9
+00000398 t visions::population::(anonymous namespace)::Strata::~Strata()
+00000390 t visions::population::(anonymous namespace)::Strata::~Strata()
+00000390 t visions::population::(anonymous namespace)::Strata::~Strata()
+00000054 r visions::population::(anonymous namespace)::reciprocal
+000001a8 r visions::population::(anonymous namespace)::themes
+00004050 T visions::population::makeStrataDepths()
+000040f0 T visions::population::makeStrataFrontier()
+000040a0 T visions::population::makeStrataSkyworks()
+         U visions::population::kInfo
+         U visions::population::kSine
+00001938 t visions::population::(anonymous namespace)::Strata::renderSpan(int, int, int, unsigned short*, visions::RenderContext const&) const
+0000001c t visions::population::(anonymous namespace)::Strata::supportsParallelUpdate() const
+00000000 t visions::population::(anonymous namespace)::Strata::info() const
+00000024 t visions::population::(anonymous namespace)::Strata::stateHash() const
+00000000 W visions::Scene::contentBounds(visions::ContentBounds&) const
+         U operator new(unsigned int, std::nothrow_t const&)
+         U std::nothrow
+00000020 r vtable for visions::population::(anonymous namespace)::Strata
+000004bc t visions::population::(anonymous namespace)::Strata::project(visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)
+         U memset
+00000000 R review_resources

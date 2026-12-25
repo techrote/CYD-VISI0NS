@@ -1,0 +1,95 @@
+0000004c t visions::population::(anonymous namespace)::AmberShear::updateBatch(visions::FrameContext const*, unsigned int)
+00000038 t visions::population::(anonymous namespace)::AmberShear::setHorizonRow(short, visions::Parameters const&)
+00000080 t visions::population::(anonymous namespace)::AmberShear::init(visions::Arena&, unsigned int, unsigned int)
+0000004c t visions::population::(anonymous namespace)::AmberShear::update(visions::FrameContext const&)
+00000004 t visions::population::(anonymous namespace)::AmberShear::~AmberShear()
+00000000 t visions::population::(anonymous namespace)::AmberShear::~AmberShear()
+00000000 t visions::population::(anonymous namespace)::AmberShear::~AmberShear()
+00000000 r visions::population::(anonymous namespace)::kReciprocals
+00000000 r visions::population::(anonymous namespace)::kInfo
+00000010 T visions::population::makeDoubleIndexKernelUnused()
+00000000 R visions::population::kSine
+00000000 t visions::double_index::(anonymous namespace)::FrontScene::init(visions::Arena&, unsigned int, unsigned int)
+00000000 t visions::double_index::(anonymous namespace)::FrontScene::update(visions::FrameContext const&)
+00000004 t visions::double_index::(anonymous namespace)::FrontScene::~FrontScene()
+00000000 t visions::double_index::(anonymous namespace)::FrontScene::~FrontScene()
+00000000 t visions::double_index::(anonymous namespace)::FrontScene::~FrontScene()
+00000010 t visions::double_index::(anonymous namespace)::snapshotHash(unsigned char const*, visions::double_index::(anonymous namespace)::Slot const&)
+0000001c t visions::double_index::(anonymous namespace)::span(visions::double_index::StorageSpan, unsigned int)
+00000064 T visions::double_index::Engine::beginSplit(visions::double_index::StorageSpan, visions::double_index::StorageSpan, unsigned int, unsigned int, visions::Palette const&, visions::Parameters, short, visions::double_index::Hook, visions::double_index::ProducerStrategy, bool)
+00000004 T visions::double_index::Engine::objectBytes()
+00000064 W visions::double_index::Engine::Impl::loop()
+00000094 W visions::double_index::Engine::Impl::world(unsigned int, unsigned int, visions::Palette const&, visions::Parameters, short)
+00000008 W visions::double_index::Engine::Impl::~Impl()
+00000008 W visions::double_index::Engine::Impl::~Impl()
+00000000 n visions::double_index::Engine::Impl::~Impl()
+00000014 T visions::double_index::Engine::stop()
+00000068 T visions::double_index::Engine::begin(void*, unsigned int, unsigned int, unsigned int, visions::Palette const&, visions::Parameters, short, visions::double_index::Hook, visions::double_index::ProducerStrategy, bool)
+00000014 T visions::double_index::Engine::drain()
+00000024 T visions::double_index::Engine::reset(unsigned int, unsigned int, visions::Palette const&, visions::Parameters, short)
+00000014 T visions::double_index::Engine::cancel()
+00000028 T visions::double_index::Engine::submit(visions::FrameContext const*, unsigned int, visions::Palette const&)
+00000018 T visions::double_index::Engine::present(visions::display::Pipeline&, visions::display::Sink&, visions::display::SerialRows&, visions::display::FrameStats&, visions::display::Clock, visions::display::ServiceHook)
+0000000c T visions::double_index::Engine::promote()
+00000014 T visions::double_index::Engine::waitReady()
+00000014 T visions::double_index::Engine::~Engine()
+00000014 T visions::double_index::Engine::~Engine()
+00000008 W visions::double_index::platform::Mutex::lock()
+00000008 W visions::double_index::platform::Mutex::unlock()
+00000030 W visions::double_index::Engine::Impl* visions::double_index::platform::create<visions::double_index::Engine::Impl>()
+0000000c W visions::double_index::platform::Worker::trampoline(void*)
+00000004 W visions::double_index::platform::Worker::observeStack()
+00000004 W visions::double_index::platform::Worker::join()
+00000010 W visions::double_index::platform::Worker::start(void (*)(void*), void*)
+00000004 W visions::double_index::platform::Condition::notify_all()
+00000000 W visions::Scene::updateBatch(visions::FrameContext const*, unsigned int)
+00000000 W visions::Scene::setHorizonRow(short, visions::Parameters const&)
+00000004 T visions::display::SerialRows::render(visions::Scene const&, visions::RenderContext const&, visions::display::Rect, unsigned short*, visions::display::Clock)
+00000004 W visions::display::SerialRows::~SerialRows()
+00000000 W visions::display::SerialRows::~SerialRows()
+00000000 W visions::display::SerialRows::~SerialRows()
+00000000 n visions::display::SerialRows::~SerialRows()
+00000000 W visions::display::Sink::prepare(visions::display::Rect, unsigned short*)
+00000000 T visions::display::clipped(visions::display::Rect)
+00000008 T visions::display::modeName(visions::display::Mode)
+00000014 T visions::display::Pipeline::present(visions::Scene const&, visions::RenderContext const&, visions::display::Sink&, visions::display::RowExecutor&, visions::display::FrameStats&, visions::display::Clock, visions::display::SpanCompositor const*, visions::display::ServiceHook, visions::display::Rect const*, unsigned int)
+0000000c T visions::display::Pipeline::configure(visions::display::Config, unsigned short*, unsigned short*, unsigned int, unsigned short*, unsigned int)
+00000008 t visions::population::(anonymous namespace)::AmberShear::renderSpan(int, int, int, unsigned short*, visions::RenderContext const&) const
+00000004 t visions::population::(anonymous namespace)::AmberShear::info() const
+00000014 t visions::population::(anonymous namespace)::AmberShear::stateHash() const
+00000008 t visions::double_index::(anonymous namespace)::FrontScene::renderSpan(int, int, int, unsigned short*, visions::RenderContext const&) const
+00000004 t visions::double_index::(anonymous namespace)::FrontScene::info() const
+00000004 t visions::double_index::(anonymous namespace)::FrontScene::stateHash() const
+00000024 T visions::double_index::Engine::producerInfo(bool) const
+00000014 T visions::double_index::Engine::stats() const
+00000014 T visions::double_index::Engine::frontInfo(bool) const
+00000000 W visions::Scene::contentBounds(visions::ContentBounds&) const
+00000000 W visions::Scene::supportsParallelUpdate() const
+00000000 r vtable for visions::population::(anonymous namespace)::AmberShear
+00000000 r vtable for visions::double_index::(anonymous namespace)::FrontScene
+00000000 V vtable for visions::display::SerialRows
+00000004 t visions::double_index::Engine::beginSplit(visions::double_index::StorageSpan, visions::double_index::StorageSpan, unsigned int, unsigned int, visions::Palette const&, visions::Parameters, short, visions::double_index::Hook, visions::double_index::ProducerStrategy, bool)::{lambda(void*)#1}::_FUN(void*)
+00000010 t visions::display::Pipeline::present(visions::Scene const&, visions::RenderContext const&, visions::display::Sink&, visions::display::RowExecutor&, visions::display::FrameStats&, visions::display::Clock, visions::display::SpanCompositor const*, visions::display::ServiceHook, visions::display::Rect const*, unsigned int)::{lambda(visions::display::Rect, bool)#3}::operator()(visions::display::Rect, bool) const
+00000000 r visions::double_index::(anonymous namespace)::FrontScene::info() const::i
+00000000 r CSWTCH$37
+00000000 R lab_sizes
+00000000 D root_begin
+00000000 D root_cancel
+00000000 D root_drain
+00000000 D root_front
+00000000 D root_impl_loop
+00000000 D root_mutex_lock
+00000000 D root_mutex_unlock
+00000000 D root_notify
+00000000 D root_present
+00000000 D root_producer
+00000000 D root_promote
+00000000 D root_ready
+00000000 D root_reset
+00000000 D root_split
+00000000 D root_stats
+00000000 D root_stop
+00000000 D root_submit
+00000000 D root_worker_hwm
+00000000 D root_worker_join
+00000000 D root_worker_start

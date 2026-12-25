@@ -1,0 +1,3817 @@
+{
+  "status": "PASS",
+  "scope": "Per-function stack audit after moving timing arrays into existing Arena; independently compiled frames and rebuilt local ELF agree for named paths",
+  "physical": "NOT-RUN",
+  "compiler": "xtensa-esp32-elf-g++ (crosstool-NG esp-2021r2-patch5) 8.4.0",
+  "metadata_sha256": "7590455d1598d58d473d7624dce0d2fd4d477f79aa8a93f4455ed5ca1dc157d7",
+  "source_sha256": {
+    "/home/agent/.platformio/packages/framework-arduinoespressif32/cores/esp32/main.cpp": "130ee85dbf77f5343ce3b7a4f9b9355316fb293105603af8cd70ebbcaff5d9ff",
+    "include/visions/app.h": "c6b530e8fce45ca84fd0fc5fea0eec6ab03b8c87c8f048d928da3e43f729250f",
+    "include/visions/build.h": "b3df4645ee2b713e24c492f876a4b9d7fdc1246a5879f432faeb0614754c9191",
+    "include/visions/command.h": "d698d106b2ebdbeee79c811c8c4eb246fd9a06f23edbb5d9b98525e5957a0875",
+    "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+    "include/visions/display/byte_order.h": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5",
+    "include/visions/display/damage.h": "56b89b341ac1c19142da83175db652625638b2872909d7a9a2d36abbda03c2ac",
+    "include/visions/display/esp32.h": "fd5b22dada00cd0314133c0a3b3a57276af23e0e39f8275195bb5ec01fcc199f",
+    "include/visions/display/native_rows.h": "fc0769db0a863c03dd07db6a301260fb82712401df07a2662ed1053997480a3c",
+    "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
+    "include/visions/kernels/benchmark.h": "52d29c3e2e14ead94aeca8852b3de49c6866585ded0966f0d2073bb033916bdb",
+    "include/visions/kernels/fractal.h": "b7ff041999e49a6b14af61c9825f512f727fb224f8fa59a384897e8a3c05de6f",
+    "include/visions/kernels/math.h": "a5ac32d2c6f583aa5d15c968aa80c87a19c02fd5e55a78f78502079984b28e5e",
+    "include/visions/population/cellular.h": "4f55539207ca01fc8ec30ec638cbf64c220414a5751e551d415169443e98e1b9",
+    "include/visions/population/chemotaxis.h": "2dede8fb26ee373c8bb36192338dc00923578f3008202d54091b8d3c445fe82b",
+    "include/visions/population/common.h": "bc7504d3bf04c6217bb23ecbfe018536b5ba655d410c0a300f38ca3e2225f634",
+    "include/visions/population/fluid.h": "0f4ad40a283646ae74504ea81989c896a970f27dddc7092910e8c8763b0c4c29",
+    "include/visions/population/morphogen_raster.h": "04fce674076fe7ac54c6ccce1da79446da96032dd7ee15e144138ec6c453579a",
+    "include/visions/population/reaction_diffusion.h": "b9a3f94b5f7b1f87da4128a3eba861611e2201a9329fa346adcb8216d4921a29",
+    "include/visions/presentation.h": "003eae40ab6fb66bc39a986b070ab7316da8f43e034a05ad56f266837813ef4f",
+    "include/visions/scene.h": "fadd57f4d1bea70f2ef516ad45d172550b4fa2c9b660ee73c4176bfcc4ce880b",
+    "platformio.ini": "b4243851cf551e7658d86f8888e591d65527e2accc652d23365f92812176d283",
+    "src/app/app.cpp": "65c54934a736c540c8d6d06ab49e62feb838aadea04e8a9fb0a98061eb5b8086",
+    "src/app/command.cpp": "38cf7a19bd67f749a9c6d160e286bce4142fe0de6cc01ca9378cff71cb87184b",
+    "src/app/overlay.cpp": "3370726253e2885a7974f1cb92a2d6f5cdb069bce68c529b56f64c33ee10c02b",
+    "src/app/palette.cpp": "bc55aaf08f07e9af1049ac0cd9c23b49491bc490c607a6ac125f0e4b3047f21b",
+    "src/app/presentation.cpp": "b00c9cf5bffdb40f8c36a973f546efa6f9d15e6dbbb998a2e82f05540b767c8d",
+    "src/display/byte_order.cpp": "bdd712c5c579dbccbec42b26b6bfcd8d7a85684ff60baf2c53ca2d0b20d8e5a9",
+    "src/display/damage.cpp": "6f98e0fa06b1e4c4b6b84880c3bad8e01a30f64942434fc3532e30eb41febe35",
+    "src/display/esp32.cpp": "e8e91123d28ccaadc99278f3d0a66936ea855584f83db27aa3e247cbcdf7eba0",
+    "src/display/native_rows.cpp": "ee3b46b31fede70970f10543970081181932da7911fac231f773bc3e680076f5",
+    "src/display/pipeline.cpp": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb",
+    "src/kernel_scenes/fractal.cpp": "6130420c20c46f987105acb9c983d0cbd112f48356a8c7bf1916de1767529936",
+    "src/kernel_scenes/interference.cpp": "077ae62ce6ff9eeb91879ba02bb50cd659f8eeb20a9ea960b9376b3d192f3b0a",
+    "src/kernel_scenes/plasma.cpp": "6489769abdc4983d50ffb642c374b897d79cfdc7f2eebbed9e41ff325107e7dc",
+    "src/kernel_scenes/registry.cpp": "c1ecd5ee30120a8c085dca02bdb3d1cf3eb5306eb1f0fb1a3a6b186e7231514d",
+    "src/kernel_scenes/spectral.cpp": "4babf3f59bb388163485979f648d85096eee78313120f2786f25716cdad0547d",
+    "src/kernel_scenes/warp.cpp": "5c1e6041a213f216fbf4683ff9f14a527cb1093cb7d0d0c2b3611c7fdca45f6f",
+    "src/kernels/benchmark.cpp": "d534d1cb26a50b2a8a40071c254f71fad19d8e0c54055fcaca9dc0998a1e6842",
+    "src/kernels/fractal.cpp": "636d839635ce699e4f49dc09b0decdd3fb2e13bad6db63acc6be9cc0665f3dc7",
+    "src/kernels/math.cpp": "3f186687fd4a6123eea3623257d91a3a26d42cb12b8340a48c1f8e1adef7026a",
+    "src/kernels/sine_table.cpp": "787ae41b86d4de43ee8c25121eb08c1c5f2b5e5ce2bb217f5ff171df373cceb9",
+    "src/platform/esp32/board.h": "e16beda06aa8fe66cca2bb7c53ce88fb876ad8568d7c7b8c695b798877fc7d20",
+    "src/platform/esp32/main.cpp": "5f5fbe5b64ca76dbf29365eeaf84e1f1e040354c953d81ae0f13b5ab28e4b1c7",
+    "src/platform/esp32/profiler.cpp": "5518a4499628f3e760f9a66cc05a7b7674227f7495da407dcb17160a30d3481e",
+    "src/platform/esp32/profiler.h": "058d4cde781e6e0b69f500d72d992d14497fa6d8dba83c960371010d1ecfbc52",
+    "src/platform/esp32/telemetry.h": "17b2f5d56903dcaa1a2d06a334d252961cc89849c58137efe42723a73a9a7bec",
+    "src/population/ashfire.cpp": "02f96ee428459f5d5b44722a265353d220c3eda77ae2bb099a7ab2ad1e16b3dd",
+    "src/population/attractor.cpp": "8f2a395ed69fea67479d85c4ab7835d1b33091f85b9294c69ed67e613495aef1",
+    "src/population/excitable.cpp": "0900c48abd0ea0031470929687afc9c39ab28e28beb0ba46cad9881d5f0b3724",
+    "src/population/feedback.cpp": "5cf5d638ea1574616adab3365018cf9bd259f4292e425020f251d4a8e8619dea",
+    "src/population/flowfield.cpp": "b41de473ea45f32c31946441a1b8164edc3bf890745baeb70f0c4a10f1118568",
+    "src/population/fluid.cpp": "d5a46efcd451a8e2ab3cfaae8a3f8b0ac37e6b9ed95e4663e638ec6cfcbd1ce6",
+    "src/population/fluid_kernels.cpp": "34d476d0a1439f1f4c95a82bbd1ba4d1f80cd612af5a9815a4b43c78239b3952",
+    "src/population/gate.cpp": "c6198ad07913e44af621abecbb610e253ebc59efcf8f42859b54201a3b5bfbaf",
+    "src/population/glyphfall.cpp": "a2879d79c288c45c5bdf30cccfe402958f19052f83ca4817c960fb728e01cc79",
+    "src/population/kaleido.cpp": "1a68d3faac5995e9d84125ac6ca09da60fa2c78bb3562d0cb98ae6241270c7e1",
+    "src/population/morphogen.cpp": "21754f9946a206525c506013ab6dffd987fb2f53215bfc2cf589db3664a2ba3d",
+    "src/population/morphogen_raster.cpp": "d42113dc328643765274715ccfc4db32379c28b7e16de0cbf51c440e66ff34ec",
+    "src/population/organism.cpp": "e1ed27aa01ab0d865934d871b615f7567917451d8ad20daa682aa7454481bccd",
+    "src/population/population.cpp": "8ac333b6b9d4ab8a09403b7ae2e74bc163640b12d3d1912a04a67cd7447cc7fd",
+    "src/population/reticulum.cpp": "4f6af28ff3602446ca4516f046a7c6e31d8b16b0229195651806bede745fc042",
+    "src/population/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+    "src/population/voxel.cpp": "4f338d73aa44eb39db3f8c8b30487d3ea37e568517dee6ea9a2f0427bc4faaaf",
+    "tools/pio_version.py": "9743c84d1e5464b7654bbcd58901448c3102fb511bbd783007624929522cdb66",
+    ".pio/libdeps/cyd/LovyanGFX/src/lgfx/v1/Panel.hpp": "fc3850f675f6fb09c9b1aafc45ad5903c1fc0a1d10a60ab39e288d7968a3d4a3",
+    ".pio/libdeps/cyd/LovyanGFX/src/lgfx/v1/misc/colortype.hpp": "f436d81152c145ae97e287c3e3685601b21b9081fc6a4a2fe4638f52f2e9ea25",
+    ".pio/libdeps/cyd/LovyanGFX/src/lgfx/v1/panel/Panel_LCD.inl": "16bcc2f1db1f305fd9394d56f48a898f12d951c585e9a79fcc10bb361610652c",
+    ".pio/libdeps/cyd/LovyanGFX/src/lgfx/v1/platforms/esp32/Bus_SPI.inl": "ebf7742821f4904444e443c0f969ba6d84c0aa3c9f9c0a5508d2083a505443ae",
+    "/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/dio_qspi/include/sdkconfig.h": "0c59411564977afd6dd8f0175d018309608c95c0d1a3ad34d02bd93ab67bde3d"
+  },
+  "elf_sha256": "6b74b9b52f07491ce3ac2329754d9001c4608383e0cc0aef5582301b0c9c0e3c",
+  "source_and_elf_unchanged_during_audit": true,
+  "compile_command_template": [
+    "/home/agent/.platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf-g++",
+    "-std=gnu++17",
+    "-Wno-frame-address",
+    "-fexceptions",
+    "-fno-rtti",
+    "-ffile-prefix-map=/workspace/scratch/0bcd10f6045a/CYD-VISI0NS=/visions",
+    "-fdebug-prefix-map=/workspace/scratch/0bcd10f6045a/CYD-VISI0NS=/visions",
+    "-ffile-prefix-map=/home/agent/.platformio=/platformio",
+    "-fdebug-prefix-map=/home/agent/.platformio=/platformio",
+    "-O2",
+    "-mlongcalls",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-Wno-error=unused-function",
+    "-Wno-error=unused-variable",
+    "-Wno-error=deprecated-declarations",
+    "-Wno-unused-parameter",
+    "-Wno-sign-compare",
+    "-ggdb",
+    "-freorder-blocks",
+    "-Wwrite-strings",
+    "-fstack-protector",
+    "-fstrict-volatile-bitfields",
+    "-Wno-error=unused-but-set-variable",
+    "-fno-jump-tables",
+    "-fno-tree-switch-conversion",
+    "-MMD",
+    "-fstack-usage",
+    "-DVISIONS_SOURCE_SHA=\"075ae24b4abe\"",
+    "-DVISIONS_SOURCE_DIRTY=1",
+    "-DVISIONS_SOURCE_STATE=\"dirty\"",
+    "-DPLATFORMIO=60118",
+    "-DARDUINO_ESP32_DEV",
+    "-DVISIONS_ESP32=1",
+    "-DLGFX_USE_V1",
+    "-DVISIONS_LCD_HZ=40000000",
+    "-DVISIONS_DEFAULT_STRIP_ROWS=8",
+    "-DHAVE_CONFIG_H",
+    "-DMBEDTLS_CONFIG_FILE=\"mbedtls/esp_config.h\"",
+    "-DUNITY_INCLUDE_CONFIG_H",
+    "-DWITH_POSIX",
+    "-D_GNU_SOURCE",
+    "-DIDF_VER=\"v4.4.7-dirty\"",
+    "-DESP_PLATFORM",
+    "-D_POSIX_READER_WRITER_LOCKS",
+    "-DARDUINO_ARCH_ESP32",
+    "-DESP32",
+    "-DF_CPU=240000000L",
+    "-DARDUINO=10812",
+    "-DARDUINO_VARIANT=\"esp32\"",
+    "-DARDUINO_BOARD=\"Espressif ESP32 Dev Module\"",
+    "-DARDUINO_PARTITION_partitions",
+    "-I/workspace/scratch/0bcd10f6045a/CYD-VISI0NS/include",
+    "-I/workspace/scratch/0bcd10f6045a/CYD-VISI0NS/src",
+    "-I/workspace/scratch/0bcd10f6045a/CYD-VISI0NS/.pio/libdeps/cyd/XPT2046_Touchscreen",
+    "-I/workspace/scratch/0bcd10f6045a/CYD-VISI0NS/.pio/libdeps/cyd/LovyanGFX/src",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/libraries/SPI/src",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/newlib/platform_include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/esp_additions/freertos",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/port/xtensa/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/esp_additions",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_hw_support/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_hw_support/include/soc",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_hw_support/include/soc/esp32",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_hw_support/port/esp32",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_hw_support/port/esp32/private_include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/heap/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/log/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/include/apps",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/include/apps/sntp",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/lwip/src/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/port/esp32/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/lwip/port/esp32/include/arch",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/soc/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/soc/esp32",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/soc/esp32/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/esp32/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/hal/platform_port/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_rom/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_rom/include/esp32",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_rom/esp32",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_common/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_system/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_system/port/soc",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_system/port/public_compat",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp32/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/xtensa/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/xtensa/esp32/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/esp32/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_pm/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_ringbuf/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/efuse/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/efuse/esp32/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/vfs/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_wifi/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_event/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_netif/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_eth/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/tcpip_adapter/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_phy/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_phy/esp32/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_ipc/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/app_trace/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_timer/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/mbedtls/port/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/mbedtls/mbedtls/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/mbedtls/esp_crt_bundle/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/app_update/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/spi_flash/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bootloader_support/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/nvs_flash/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/pthread/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_gdbstub/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_gdbstub/xtensa",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_gdbstub/esp32",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espcoredump/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espcoredump/include/port/xtensa",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/wpa_supplicant/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/wpa_supplicant/port/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/wpa_supplicant/esp_supplicant/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/ieee802154/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/console",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/asio/asio/asio/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/asio/port/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bt/common/osi/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bt/include/esp32/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bt/common/api/include/api",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bt/common/btc/profile/esp/blufi/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bt/common/btc/profile/esp/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bt/host/bluedroid/api/include/api",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bt/esp_ble_mesh/mesh_common/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bt/esp_ble_mesh/mesh_common/tinycrypt/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bt/esp_ble_mesh/mesh_core",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bt/esp_ble_mesh/mesh_core/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bt/esp_ble_mesh/mesh_core/storage",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bt/esp_ble_mesh/btc/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bt/esp_ble_mesh/mesh_models/common/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bt/esp_ble_mesh/mesh_models/client/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bt/esp_ble_mesh/mesh_models/server/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bt/esp_ble_mesh/api/core/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bt/esp_ble_mesh/api/models/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/bt/esp_ble_mesh/api",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/cbor/port/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/unity/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/unity/unity/src",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/cmock/CMock/src",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/coap/port/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/coap/libcoap/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/nghttp/port/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/nghttp/nghttp2/lib/includes",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp-tls",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp-tls/esp-tls-crypto",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_adc_cal/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_hid/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/tcp_transport/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_http_client/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_http_server/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_https_ota/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_https_server/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_lcd/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_lcd/interface",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/protobuf-c/protobuf-c",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/protocomm/include/common",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/protocomm/include/security",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/protocomm/include/transports",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/mdns/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_local_ctrl/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/sdmmc/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_serial_slave_link/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_websocket_client/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/expat/expat/expat/lib",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/expat/port/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/wear_levelling/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/fatfs/diskio",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/fatfs/vfs",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/fatfs/src",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freemodbus/freemodbus/common/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/idf_test/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/idf_test/include/esp32",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/jsmn/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/json/cJSON",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/libsodium/libsodium/src/libsodium/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/libsodium/port_include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/mqtt/esp-mqtt/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/openssl/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/perfmon/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/spiffs/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/ulp/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/wifi_provisioning/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/rmaker_common/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_diagnostics/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/rtc_store/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_insights/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/json_parser/upstream/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/json_parser/upstream",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/json_generator/upstream",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_schedule/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp_secure_cert_mgr/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_rainmaker/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/gpio_button/button/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/qrcode/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/ws2812_led",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_littlefs/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp-dl/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp-dl/include/tool",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp-dl/include/typedef",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp-dl/include/image",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp-dl/include/math",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp-dl/include/nn",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp-dl/include/layer",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp-dl/include/detect",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp-dl/include/model_zoo",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp32-camera/driver/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp32-camera/conversions/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/dotprod/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/support/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/support/mem/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/windows/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/windows/hann/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/windows/blackman/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/windows/blackman_harris/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/windows/blackman_nuttall/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/windows/nuttall/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/windows/flat_top/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/iir/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/fir/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/math/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/math/add/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/math/sub/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/math/mul/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/math/addc/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/math/mulc/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/math/sqrt/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/matrix/mul/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/matrix/add/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/matrix/addc/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/matrix/mulc/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/matrix/sub/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/matrix/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/fft/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/dct/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/conv/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/common/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/matrix/mul/test/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/kalman/ekf/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/espressif__esp-dsp/modules/kalman/ekf_imu13states/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/fb_gfx/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/dio_qspi/include",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/cores/esp32",
+    "-I/home/agent/.platformio/packages/framework-arduinoespressif32/variants/esp32",
+    "-c",
+    "SOURCE",
+    "-o",
+    "OBJECT"
+  ],
+  "translation_units": [
+    {
+      "source": "src/app/app.cpp",
+      "object": "unit-00.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-00.su"
+    },
+    {
+      "source": "src/app/command.cpp",
+      "object": "unit-01.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-01.su"
+    },
+    {
+      "source": "src/app/overlay.cpp",
+      "object": "unit-02.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-02.su"
+    },
+    {
+      "source": "src/app/palette.cpp",
+      "object": "unit-03.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-03.su"
+    },
+    {
+      "source": "src/app/presentation.cpp",
+      "object": "unit-04.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-04.su"
+    },
+    {
+      "source": "src/display/byte_order.cpp",
+      "object": "unit-05.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-05.su"
+    },
+    {
+      "source": "src/display/damage.cpp",
+      "object": "unit-06.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-06.su"
+    },
+    {
+      "source": "src/display/esp32.cpp",
+      "object": "unit-07.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-07.su"
+    },
+    {
+      "source": "src/display/native_rows.cpp",
+      "object": "unit-08.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-08.su"
+    },
+    {
+      "source": "src/display/pipeline.cpp",
+      "object": "unit-09.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-09.su"
+    },
+    {
+      "source": "src/kernel_scenes/fractal.cpp",
+      "object": "unit-10.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-10.su"
+    },
+    {
+      "source": "src/kernel_scenes/interference.cpp",
+      "object": "unit-11.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-11.su"
+    },
+    {
+      "source": "src/kernel_scenes/plasma.cpp",
+      "object": "unit-12.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-12.su"
+    },
+    {
+      "source": "src/kernel_scenes/registry.cpp",
+      "object": "unit-13.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-13.su"
+    },
+    {
+      "source": "src/kernel_scenes/spectral.cpp",
+      "object": "unit-14.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-14.su"
+    },
+    {
+      "source": "src/kernel_scenes/warp.cpp",
+      "object": "unit-15.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-15.su"
+    },
+    {
+      "source": "src/kernels/benchmark.cpp",
+      "object": "unit-16.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-16.su"
+    },
+    {
+      "source": "src/kernels/fractal.cpp",
+      "object": "unit-17.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-17.su"
+    },
+    {
+      "source": "src/kernels/math.cpp",
+      "object": "unit-18.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-18.su"
+    },
+    {
+      "source": "src/kernels/sine_table.cpp",
+      "object": "unit-19.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-19.su"
+    },
+    {
+      "source": "src/platform/esp32/main.cpp",
+      "object": "unit-20.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-20.su"
+    },
+    {
+      "source": "src/platform/esp32/profiler.cpp",
+      "object": "unit-21.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-21.su"
+    },
+    {
+      "source": "src/population/ashfire.cpp",
+      "object": "unit-22.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-22.su"
+    },
+    {
+      "source": "src/population/attractor.cpp",
+      "object": "unit-23.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-23.su"
+    },
+    {
+      "source": "src/population/excitable.cpp",
+      "object": "unit-24.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-24.su"
+    },
+    {
+      "source": "src/population/feedback.cpp",
+      "object": "unit-25.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-25.su"
+    },
+    {
+      "source": "src/population/flowfield.cpp",
+      "object": "unit-26.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-26.su"
+    },
+    {
+      "source": "src/population/fluid.cpp",
+      "object": "unit-27.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-27.su"
+    },
+    {
+      "source": "src/population/fluid_kernels.cpp",
+      "object": "unit-28.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-28.su"
+    },
+    {
+      "source": "src/population/gate.cpp",
+      "object": "unit-29.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-29.su"
+    },
+    {
+      "source": "src/population/glyphfall.cpp",
+      "object": "unit-30.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-30.su"
+    },
+    {
+      "source": "src/population/kaleido.cpp",
+      "object": "unit-31.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-31.su"
+    },
+    {
+      "source": "src/population/morphogen.cpp",
+      "object": "unit-32.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-32.su"
+    },
+    {
+      "source": "src/population/morphogen_raster.cpp",
+      "object": "unit-33.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-33.su"
+    },
+    {
+      "source": "src/population/organism.cpp",
+      "object": "unit-34.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-34.su"
+    },
+    {
+      "source": "src/population/population.cpp",
+      "object": "unit-35.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-35.su"
+    },
+    {
+      "source": "src/population/reticulum.cpp",
+      "object": "unit-36.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-36.su"
+    },
+    {
+      "source": "src/population/sine.cpp",
+      "object": "unit-37.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-37.su"
+    },
+    {
+      "source": "src/population/voxel.cpp",
+      "object": "unit-38.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-38.su"
+    },
+    {
+      "source": "/home/agent/.platformio/packages/framework-arduinoespressif32/cores/esp32/main.cpp",
+      "object": "unit-39.o",
+      "returncode": 0,
+      "output": "",
+      "stack_file": "unit-39.su"
+    }
+  ],
+  "compiler_frames": [
+    {
+      "translation_unit": "src/app/app.cpp",
+      "location_function": "app.cpp:9:8:size_t visions::sceneCount()",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/app.cpp",
+      "location_function": "app.cpp:12:18:const visions::SceneInfo& visions::sceneInfo(size_t)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/app.cpp",
+      "location_function": "app.cpp:18:8:visions::Scene* visions::createScene(size_t)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/app.cpp",
+      "location_function": "app.cpp:22:5:int visions::findScene(const char*)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/app.cpp",
+      "location_function": "app.cpp:27:1:visions::App::~App()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/app.cpp",
+      "location_function": "app.cpp:28:6:void visions::App::release()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/app.cpp",
+      "location_function": "app.cpp:29:6:bool visions::App::select(size_t, unsigned int, uint32_t, visions::SceneModel)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/app.cpp",
+      "location_function": "app.cpp:53:13:const char* visions::App::modelName() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/app.cpp",
+      "location_function": "app.cpp:58:6:bool visions::App::action(visions::Action)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/app.cpp",
+      "location_function": "app.cpp:79:6:void visions::App::setPalette(unsigned int)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/app.cpp",
+      "location_function": "app.cpp:80:6:void visions::App::setParameters(float, float)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/app.cpp",
+      "location_function": "app.cpp:83:6:void visions::App::step()",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/app.cpp",
+      "location_function": "app.cpp:91:6:void visions::App::input(const visions::InputSample&)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/command.cpp",
+      "location_function": "command.cpp:19:6:bool visions::{anonymous}::parameter(std::string_view, float&)",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/command.cpp",
+      "location_function": "char_traits.h:316:7:static constexpr std::size_t std::char_traits<char>::length(const char_type*)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/command.cpp",
+      "location_function": "string_view:442:5:constexpr bool std::operator==(std::basic_string_view<_CharT, _Traits>, std::__detail::__idt<std::basic_string_view<_CharT, _Traits> >) [with _CharT = char; _Traits = std::char_traits<char>]",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/command.cpp",
+      "location_function": "string_view:436:5:constexpr bool std::operator==(std::basic_string_view<_CharT, _Traits>, std::basic_string_view<_CharT, _Traits>) [with _CharT = char; _Traits = std::char_traits<char>]",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/command.cpp",
+      "location_function": "command.cpp:61:6:bool visions::parseCommand(std::string_view, visions::Command&, const char*&)",
+      "frame_bytes": 208,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/overlay.cpp",
+      "location_function": "overlay.cpp:32:6:void visions::{anonymous}::textSpan(int, int, int, uint16_t*, int, int, const char*, uint16_t)",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/overlay.cpp",
+      "location_function": "overlay.cpp:42:6:void visions::App::overlaySpan(int, int, int, uint16_t*) const",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/palette.cpp",
+      "location_function": "palette.cpp:19:13:const char* visions::paletteName(unsigned int)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/palette.cpp",
+      "location_function": "palette.cpp:20:6:void visions::makePalette(unsigned int, visions::Palette&)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/presentation.cpp",
+      "location_function": "scene.h:83:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/presentation.cpp",
+      "location_function": "presentation.cpp:4:26:visions::PresentationDamage::List visions::PresentationDamage::prepare(const visions::App&)",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/app/presentation.cpp",
+      "location_function": "presentation.cpp:25:6:void visions::PresentationDamage::commit()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/byte_order.cpp",
+      "location_function": "byte_order.cpp:5:6:void visions::display::swapRgb565Scalar(uint16_t*, size_t)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/byte_order.cpp",
+      "location_function": "byte_order.cpp:8:6:void visions::display::swapRgb565Pairs(uint16_t*, size_t)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/damage.cpp",
+      "location_function": "damage.cpp:14:6:bool visions::display::TileDamage::marked(unsigned int, unsigned int) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/damage.cpp",
+      "location_function": "damage.cpp:5:6:void visions::display::TileDamage::markAll()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/damage.cpp",
+      "location_function": "damage.cpp:10:6:bool visions::display::TileDamage::empty() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/damage.cpp",
+      "location_function": "damage.cpp:14:6:bool visions::display::TileDamage::marked(unsigned int, unsigned int) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/damage.cpp",
+      "location_function": "damage.cpp:19:6:void visions::display::TileDamage::mark(visions::display::Rect)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/damage.cpp",
+      "location_function": "damage.cpp:28:6:visions::display::Rect visions::display::TileDamage::bounds() const",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/damage.cpp",
+      "location_function": "damage.cpp:36:6:bool visions::display::TileDamage::rectangles(visions::display::Rect*, size_t, size_t&, bool&) const",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "pixelcopy.hpp:167:21:static uint32_t lgfx::v1::pixelcopy_t::copy_rgb_fast(void*, uint32_t, uint32_t, lgfx::v1::pixelcopy_t*) [with TDst = lgfx::v1::bgr888_t; TSrc = lgfx::v1::swap565_t]",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "pixelcopy.hpp:167:21:static uint32_t lgfx::v1::pixelcopy_t::copy_rgb_fast(void*, uint32_t, uint32_t, lgfx::v1::pixelcopy_t*) [with TDst = lgfx::v1::bgr666_t; TSrc = lgfx::v1::swap565_t]",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "pixelcopy.hpp:167:21:static uint32_t lgfx::v1::pixelcopy_t::copy_rgb_fast(void*, uint32_t, uint32_t, lgfx::v1::pixelcopy_t*) [with TDst = lgfx::v1::argb8888_t; TSrc = lgfx::v1::swap565_t]",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "pixelcopy.hpp:167:21:static uint32_t lgfx::v1::pixelcopy_t::copy_rgb_fast(void*, uint32_t, uint32_t, lgfx::v1::pixelcopy_t*) [with TDst = lgfx::v1::rgb565_t; TSrc = lgfx::v1::swap565_t]",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "pixelcopy.hpp:167:21:static uint32_t lgfx::v1::pixelcopy_t::copy_rgb_fast(void*, uint32_t, uint32_t, lgfx::v1::pixelcopy_t*) [with TDst = lgfx::v1::rgb332_t; TSrc = lgfx::v1::swap565_t]",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "pixelcopy.hpp:167:21:static uint32_t lgfx::v1::pixelcopy_t::copy_rgb_fast(void*, uint32_t, uint32_t, lgfx::v1::pixelcopy_t*) [with TDst = lgfx::v1::grayscale_t; TSrc = lgfx::v1::swap565_t]",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.h:35:7:visions::display::LovyanStreamSink::~LovyanStreamSink()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.h:16:7:visions::display::LovyanSink::~LovyanSink()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.cpp:50:6:virtual bool visions::display::LovyanStreamSink::submit(visions::display::Rect, uint16_t*)",
+      "frame_bytes": 160,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.cpp:16:6:virtual bool visions::display::LovyanSink::submit(visions::display::Rect, uint16_t*)",
+      "frame_bytes": 176,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "pixelcopy.hpp:167:21:static uint32_t lgfx::v1::pixelcopy_t::copy_rgb_fast(void*, uint32_t, uint32_t, lgfx::v1::pixelcopy_t*) [with TDst = lgfx::v1::swap565_t; TSrc = lgfx::v1::swap565_t]",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.cpp:128:13:virtual visions::display::RenderTimes visions::display::Esp32Rows::render(const visions::Scene&, const visions::RenderContext&, visions::display::Rect, uint16_t*, visions::display::Clock)",
+      "frame_bytes": 176,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.h:35:7:virtual visions::display::LovyanStreamSink::~LovyanStreamSink()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.h:16:7:virtual visions::display::LovyanSink::~LovyanSink()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.cpp:36:6:virtual void visions::display::LovyanSink::endFrame()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.cpp:149:6:virtual void visions::display::Esp32Rows::forRows(unsigned int, visions::ComputeExecutor::Function, void*)",
+      "frame_bytes": 96,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.h:65:8:virtual void visions::display::Esp32Rows::_ZThn4_N7visions7display9Esp32Rows7forRowsEjPFvPvjjES2_(unsigned int, visions::ComputeExecutor::Function, void*)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.cpp:41:6:virtual bool visions::display::LovyanStreamSink::beginFrame()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.cpp:62:6:virtual bool visions::display::LovyanStreamSink::wait()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.cpp:31:6:virtual bool visions::display::LovyanSink::wait()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.cpp:9:6:virtual bool visions::display::LovyanSink::beginFrame()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.cpp:67:6:virtual void visions::display::LovyanStreamSink::endFrame()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.cpp:7:10:uint64_t visions::display::esp32Micros(void*)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.cpp:72:6:bool visions::display::Esp32Rows::begin(unsigned int, unsigned int, int)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.cpp:89:6:void visions::display::Esp32Rows::end()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.h:56:3:visions::display::Esp32Rows::~Esp32Rows()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.h:56:3:virtual visions::display::Esp32Rows::~Esp32Rows()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.h:56:3:virtual void visions::display::Esp32Rows::_ZThn4_N7visions7display9Esp32RowsD0Ev()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.h:56:3:virtual void visions::display::Esp32Rows::_ZThn4_N7visions7display9Esp32RowsD1Ev()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.cpp:100:10:unsigned int visions::display::Esp32Rows::stackHighWaterBytes() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.cpp:106:6:void visions::display::Esp32Rows::loop()",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/esp32.cpp",
+      "location_function": "esp32.cpp:105:6:static void visions::display::Esp32Rows::run(void*)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/pipeline.cpp",
+      "location_function": "pipeline.cpp:37:13:virtual visions::display::RenderTimes visions::display::SerialRows::render(const visions::Scene&, const visions::RenderContext&, visions::display::Rect, uint16_t*, visions::display::Clock)",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/pipeline.cpp",
+      "location_function": "pipeline.h:44:7:visions::display::SerialRows::~SerialRows()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/pipeline.cpp",
+      "location_function": "pipeline.h:44:7:virtual visions::display::SerialRows::~SerialRows()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/pipeline.cpp",
+      "location_function": "pipeline.cpp:121:43:visions::display::Pipeline::present(const visions::Scene&, const visions::RenderContext&, visions::display::Sink&, visions::display::RowExecutor&, visions::display::FrameStats&, visions::display::Clock, const visions::display::SpanCompositor*, visions::display::ServiceHook, const visions::display::Rect*, size_t)::<lambda(visions::display::Rect, bool)>",
+      "frame_bytes": 160,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/pipeline.cpp",
+      "location_function": "pipeline.cpp:17:6:visions::display::Rect visions::display::clipped(visions::display::Rect)",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/pipeline.cpp",
+      "location_function": "pipeline.cpp:27:13:const char* visions::display::modeName(visions::display::Mode)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/pipeline.cpp",
+      "location_function": "pipeline.cpp:45:6:bool visions::display::Pipeline::configure(visions::display::Config, uint16_t*, uint16_t*, size_t, uint16_t*, size_t)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/display/pipeline.cpp",
+      "location_function": "pipeline.cpp:84:6:bool visions::display::Pipeline::present(const visions::Scene&, const visions::RenderContext&, visions::display::Sink&, visions::display::RowExecutor&, visions::display::FrameStats&, visions::display::Clock, const visions::display::SpanCompositor*, visions::display::ServiceHook, const visions::display::Rect*, size_t)",
+      "frame_bytes": 272,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/fractal.cpp",
+      "location_function": "scene.h:83:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/fractal.cpp",
+      "location_function": "scene.h:84:16:virtual bool visions::Scene::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/fractal.cpp",
+      "location_function": "fractal.cpp:7:20:virtual const visions::SceneInfo& visions::kernel_scenes::Fractal::info() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/fractal.cpp",
+      "location_function": "fractal.cpp:48:12:virtual uint64_t visions::kernel_scenes::Fractal::stateHash() const",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/fractal.cpp",
+      "location_function": "fractal.cpp:4:7:visions::kernel_scenes::Fractal::~Fractal()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/fractal.cpp",
+      "location_function": "fractal.cpp:4:7:virtual visions::kernel_scenes::Fractal::~Fractal()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/fractal.cpp",
+      "location_function": "fractal.cpp:20:8:virtual void visions::kernel_scenes::Fractal::update(const visions::FrameContext&)",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/fractal.cpp",
+      "location_function": "fractal.cpp:35:8:virtual void visions::kernel_scenes::Fractal::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+      "frame_bytes": 96,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/fractal.cpp",
+      "location_function": "fractal.cpp:8:8:virtual bool visions::kernel_scenes::Fractal::init(visions::Arena&, uint32_t, unsigned int)",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/fractal.cpp",
+      "location_function": "fractal.cpp:90:8:visions::Scene* visions::kernel_scenes::makeFractal()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/interference.cpp",
+      "location_function": "scene.h:83:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/interference.cpp",
+      "location_function": "scene.h:84:16:virtual bool visions::Scene::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/interference.cpp",
+      "location_function": "interference.cpp:6:20:virtual const visions::SceneInfo& visions::kernel_scenes::Interference::info() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/interference.cpp",
+      "location_function": "interference.cpp:64:8:virtual void visions::kernel_scenes::Interference::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/interference.cpp",
+      "location_function": "interference.cpp:73:12:virtual uint64_t visions::kernel_scenes::Interference::stateHash() const",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/interference.cpp",
+      "location_function": "interference.cpp:3:7:visions::kernel_scenes::Interference::~Interference()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/interference.cpp",
+      "location_function": "interference.cpp:3:7:virtual visions::kernel_scenes::Interference::~Interference()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/interference.cpp",
+      "location_function": "interference.cpp:34:8:virtual void visions::kernel_scenes::Interference::update(const visions::FrameContext&)",
+      "frame_bytes": 96,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/interference.cpp",
+      "location_function": "interference.cpp:7:8:virtual bool visions::kernel_scenes::Interference::init(visions::Arena&, uint32_t, unsigned int)",
+      "frame_bytes": 128,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/interference.cpp",
+      "location_function": "interference.cpp:88:8:visions::Scene* visions::kernel_scenes::makeInterference()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/plasma.cpp",
+      "location_function": "scene.h:83:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/plasma.cpp",
+      "location_function": "scene.h:84:16:virtual bool visions::Scene::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/plasma.cpp",
+      "location_function": "plasma.cpp:5:20:virtual const visions::SceneInfo& visions::kernel_scenes::Plasma::info() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/plasma.cpp",
+      "location_function": "plasma.cpp:35:8:virtual void visions::kernel_scenes::Plasma::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/plasma.cpp",
+      "location_function": "plasma.cpp:56:12:virtual uint64_t visions::kernel_scenes::Plasma::stateHash() const",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/plasma.cpp",
+      "location_function": "plasma.cpp:3:7:visions::kernel_scenes::Plasma::~Plasma()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/plasma.cpp",
+      "location_function": "plasma.cpp:3:7:virtual visions::kernel_scenes::Plasma::~Plasma()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/plasma.cpp",
+      "location_function": "plasma.cpp:20:8:virtual void visions::kernel_scenes::Plasma::update(const visions::FrameContext&)",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/plasma.cpp",
+      "location_function": "plasma.cpp:6:8:virtual bool visions::kernel_scenes::Plasma::init(visions::Arena&, uint32_t, unsigned int)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/plasma.cpp",
+      "location_function": "plasma.cpp:71:8:visions::Scene* visions::kernel_scenes::makePlasma()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/registry.cpp",
+      "location_function": "registry.cpp:17:18:const visions::SceneInfo* visions::kernelSceneInfo(size_t&)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/registry.cpp",
+      "location_function": "registry.cpp:18:8:visions::Scene* visions::createKernelScene(size_t)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/spectral.cpp",
+      "location_function": "scene.h:83:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/spectral.cpp",
+      "location_function": "scene.h:84:16:virtual bool visions::Scene::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/spectral.cpp",
+      "location_function": "spectral.cpp:6:20:virtual const visions::SceneInfo& visions::kernel_scenes::Spectral::info() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/spectral.cpp",
+      "location_function": "spectral.cpp:56:12:virtual uint64_t visions::kernel_scenes::Spectral::stateHash() const",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/spectral.cpp",
+      "location_function": "spectral.cpp:3:7:visions::kernel_scenes::Spectral::~Spectral()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/spectral.cpp",
+      "location_function": "spectral.cpp:37:8:virtual void visions::kernel_scenes::Spectral::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/spectral.cpp",
+      "location_function": "spectral.cpp:3:7:virtual visions::kernel_scenes::Spectral::~Spectral()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/spectral.cpp",
+      "location_function": "spectral.cpp:17:8:virtual void visions::kernel_scenes::Spectral::update(const visions::FrameContext&)",
+      "frame_bytes": 96,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/spectral.cpp",
+      "location_function": "spectral.cpp:7:8:virtual bool visions::kernel_scenes::Spectral::init(visions::Arena&, uint32_t, unsigned int)",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/spectral.cpp",
+      "location_function": "spectral.cpp:71:8:visions::Scene* visions::kernel_scenes::makeSpectral()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/warp.cpp",
+      "location_function": "scene.h:83:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/warp.cpp",
+      "location_function": "scene.h:84:16:virtual bool visions::Scene::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/warp.cpp",
+      "location_function": "warp.cpp:5:20:virtual const visions::SceneInfo& visions::kernel_scenes::Warp::info() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/warp.cpp",
+      "location_function": "warp.cpp:24:8:virtual void visions::kernel_scenes::Warp::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/warp.cpp",
+      "location_function": "warp.cpp:46:12:virtual uint64_t visions::kernel_scenes::Warp::stateHash() const",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/warp.cpp",
+      "location_function": "warp.cpp:3:7:visions::kernel_scenes::Warp::~Warp()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/warp.cpp",
+      "location_function": "warp.cpp:15:8:virtual void visions::kernel_scenes::Warp::update(const visions::FrameContext&)",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/warp.cpp",
+      "location_function": "warp.cpp:3:7:virtual visions::kernel_scenes::Warp::~Warp()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/warp.cpp",
+      "location_function": "warp.cpp:6:8:virtual bool visions::kernel_scenes::Warp::init(visions::Arena&, uint32_t, unsigned int)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernel_scenes/warp.cpp",
+      "location_function": "warp.cpp:60:8:visions::Scene* visions::kernel_scenes::makeWarp()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/benchmark.cpp",
+      "location_function": "benchmark.cpp:103:6:void visions::kernels::{anonymous}::resetParticles(visions::kernels::{anonymous}::Workspace&)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/benchmark.cpp",
+      "location_function": "benchmark.cpp:154:10:uint64_t visions::kernels::{anonymous}::outputHash(const visions::kernels::{anonymous}::Workspace&, visions::kernels::{anonymous}::Case)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/benchmark.cpp",
+      "location_function": "benchmark.cpp:87:6:void visions::kernels::{anonymous}::fieldSeparable(visions::kernels::{anonymous}::Workspace&)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/benchmark.cpp",
+      "location_function": "benchmark.cpp:95:6:void visions::kernels::{anonymous}::seedInput(visions::kernels::{anonymous}::Workspace&, visions::kernels::{anonymous}::Case)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/benchmark.cpp",
+      "location_function": "benchmark.cpp:78:6:void visions::kernels::{anonymous}::fieldDirect(visions::kernels::{anonymous}::Workspace&)",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/benchmark.cpp",
+      "location_function": "benchmark.cpp:114:6:void visions::kernels::{anonymous}::execute(visions::kernels::{anonymous}::Workspace&, visions::kernels::{anonymous}::Case)",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/benchmark.cpp",
+      "location_function": "benchmark.cpp:110:6:void visions::kernels::{anonymous}::resetIteration(visions::kernels::{anonymous}::Workspace&, visions::kernels::{anonymous}::Case)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/benchmark.cpp",
+      "location_function": "stl_algo.h:1840:5:void std::__insertion_sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = long long unsigned int*; _Compare = __gnu_cxx::__ops::_Iter_less_iter]",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/benchmark.cpp",
+      "location_function": "stl_heap.h:214:5:void std::__adjust_heap(_RandomAccessIterator, _Distance, _Distance, _Tp, _Compare) [with _RandomAccessIterator = long long unsigned int*; _Distance = int; _Tp = long long unsigned int; _Compare = __gnu_cxx::__ops::_Iter_less_iter]",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/benchmark.cpp",
+      "location_function": "stl_algo.h:1940:5:void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = long long unsigned int*; _Size = int; _Compare = __gnu_cxx::__ops::_Iter_less_iter]",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/benchmark.cpp",
+      "location_function": "benchmark.cpp:166:6:bool visions::kernels::runBenchmark(visions::Arena&, const visions::kernels::BenchmarkCallbacks&, unsigned int)",
+      "frame_bytes": 256,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/fractal.cpp",
+      "location_function": "fractal.cpp:27:9:int16_t visions::kernels::escapeCorrectionQ8(float)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:128:17:unsigned int visions::kernels::neighbours(const uint8_t*, int, int, int, int)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:6:10:uint32_t visions::kernels::phaseFromTurns(double)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:12:6:void visions::kernels::sineLineReference(int16_t*, size_t, uint32_t, uint32_t)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:16:6:void visions::kernels::sineLineLookup(int16_t*, size_t, uint32_t, uint32_t)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:19:6:void visions::kernels::sineLineBranchless(int16_t*, size_t, uint32_t, uint32_t)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:22:6:void visions::kernels::sineLineUnrolled(int16_t*, size_t, uint32_t, uint32_t)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:32:6:void visions::kernels::Rotation::reset(uint32_t, uint32_t)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:38:7:float visions::kernels::Rotation::next()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:45:10:uint16_t visions::kernels::scale565Reference(uint16_t, unsigned int)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:51:10:uint16_t visions::kernels::blend565(uint16_t, uint16_t, unsigned int)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:58:10:uint16_t visions::kernels::blend565Packed(uint16_t, uint16_t, unsigned int)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:70:6:void visions::kernels::decay565Reference(const uint16_t*, uint16_t*, size_t, unsigned int)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:73:6:void visions::kernels::decay565Packed(const uint16_t*, uint16_t*, size_t, unsigned int)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:76:9:uint8_t visions::kernels::bilinear8(const uint8_t*, int, int, int, int)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:86:9:uint8_t visions::kernels::bilinear8Reference(const uint8_t*, int, int, int, int)",
+      "frame_bytes": 96,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:96:6:void visions::kernels::paletteExpand(const uint8_t*, uint16_t*, size_t, const uint16_t*)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:99:6:void visions::kernels::diffuse8Reference(const uint8_t*, uint8_t*, int, int)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:109:6:void visions::kernels::diffuse8Rows(const uint8_t*, uint8_t*, int, int)",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:136:6:void visions::kernels::life8Reference(const uint8_t*, uint8_t*, int, int)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:142:6:void visions::kernels::life8Rows(const uint8_t*, uint8_t*, int, int)",
+      "frame_bytes": 96,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:170:6:void visions::kernels::lifePacked32(const uint32_t*, uint32_t*, int, int)",
+      "frame_bytes": 96,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:192:6:void visions::kernels::packLife32(const uint8_t*, uint32_t*, int, int)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:200:6:void visions::kernels::unpackLife32(const uint32_t*, uint8_t*, int, int)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:205:6:void visions::kernels::advectAoS(visions::kernels::Particle*, size_t, float)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/kernels/math.cpp",
+      "location_function": "math.cpp:208:6:void visions::kernels::advectSoA(float*, float*, const float*, const float*, size_t, float)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "Print.h:80:17:virtual int Print::availableForWrite()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "Print.h:112:18:virtual void Print::flush()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "Panel_Device.hpp:143:10:virtual bool lgfx::v1::Panel_Device::isReadable() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "Panel_Device.hpp:144:10:virtual bool lgfx::v1::Panel_Device::isBusShared() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "Panel_Device.hpp:206:28:virtual lgfx::v1::Panel_Device::fastread_dir_t lgfx::v1::Panel_Device::get_fastread_dir() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "LGFXBase.hpp:1011:23:virtual RGBColor* lgfx::v1::LGFXBase::getPalette_impl() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "Panel_LCD.hpp:41:10:virtual void lgfx::v1::Panel_LCD::waitDisplay()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "Panel_LCD.hpp:42:10:virtual bool lgfx::v1::Panel_LCD::displayBusy()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "Panel_LCD.hpp:85:21:virtual uint8_t lgfx::v1::Panel_LCD::getMadCtl(uint8_t) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "Panel_LCD.hpp:137:21:virtual uint8_t lgfx::v1::Panel_LCD::getColMod(uint8_t) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "Panel_LCD.hpp:140:18:virtual void lgfx::v1::Panel_LCD::setColorDepth_impl(lgfx::v1::color_depth_t)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "Panel_ILI9341.hpp:119:20:virtual const uint8_t* lgfx::v1::Panel_ILI9341_2::getInitCommands(uint8_t) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "scene.h:84:16:virtual bool visions::Scene::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:48:8:{anonymous}::Overlay::~Overlay()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "Panel_ILI9341.hpp:98:10:lgfx::v1::Panel_ILI9341_2::~Panel_ILI9341_2()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:183:31:static uint64_t {anonymous}::runKernels(unsigned int)::<lambda(void*)>::_FUN(void*)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:125:6:void {anonymous}::cancelGestures()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:49:8:virtual void {anonymous}::Overlay::compose(int, int, int, uint16_t*) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "Panel_ILI9341.hpp:98:10:virtual lgfx::v1::Panel_ILI9341_2::~Panel_ILI9341_2()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:48:8:virtual {anonymous}::Overlay::~Overlay()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:110:6:void {anonymous}::pollTouch()",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "common.hpp:173:13:lgfx::v1::FlipBuffer::~FlipBuffer()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "common.hpp:173:13:virtual lgfx::v1::FlipBuffer::~FlipBuffer()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "LGFXBase.hpp:910:12:virtual size_t lgfx::v1::LGFXBase::write(const uint8_t*, size_t)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "lgfx_filesystem_support.hpp:45:9:lgfx::v1::LGFX_FILESYSTEM_Support<lgfx::v1::LGFXBase>::~LGFX_FILESYSTEM_Support()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "lgfx_filesystem_support.hpp:45:9:virtual lgfx::v1::LGFX_FILESYSTEM_Support<lgfx::v1::LGFXBase>::~LGFX_FILESYSTEM_Support()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "board.h:11:7:visions::board::Display::~Display()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "board.h:11:7:virtual visions::board::Display::~Display()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "LGFXBase.hpp:71:13:lgfx::v1::LGFXBase::~LGFXBase()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "LGFXBase.hpp:71:13:virtual lgfx::v1::LGFXBase::~LGFXBase()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "telemetry.h:29:8:bool visions::board::Telemetry::formatted(const char*, va_list, bool)",
+      "frame_bytes": 1600,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "telemetry.h:12:8:)",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:77:6:void {anonymous}::status()",
+      "frame_bytes": 400,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:136:6:bool {anonymous}::select(size_t, unsigned int, uint32_t, visions::SceneModel)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:72:6:void {anonymous}::fail(const char*)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:131:6:bool {anonymous}::configurePipeline(unsigned int, bool)",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "telemetry.h:15:8:)",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:315:6:void setup()",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "Panel.hpp:150:10:void lgfx::v1::IPanel::effect(uint_fast16_t, uint_fast16_t, uint_fast16_t, uint_fast16_t, TFunc&&) [with TFunc = lgfx::v1::effect_fill_alpha]",
+      "frame_bytes": 224,
+      "qualifier": "dynamic"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "Panel.hpp:144:18:virtual void lgfx::v1::IPanel::writeFillRectAlphaPreclipped(uint_fast16_t, uint_fast16_t, uint_fast16_t, uint_fast16_t, uint32_t)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "Bus_SPI.hpp:64:9:lgfx::v1::Bus_SPI::~Bus_SPI()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "board.h:13:3:visions::board::Display::Display()",
+      "frame_bytes": 96,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "Bus_SPI.hpp:64:9:virtual lgfx::v1::Bus_SPI::~Bus_SPI()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:395:1:cpp)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:395:1:cpp)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:158:6:bool {anonymous}::drainTelemetry()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:189:75:static void {anonymous}::runKernels(unsigned int)::<lambda(void*, const visions::kernels::BenchmarkResult&)>::_FUN(void*, const visions::kernels::BenchmarkResult&)",
+      "frame_bytes": 96,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:184:91:static void {anonymous}::runKernels(unsigned int)::<lambda(void*, const char*, bool, double, double)>::_FUN(void*, const char*, bool, double, double)",
+      "frame_bytes": 96,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:124:6:void {anonymous}::service(void*)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:196:27:static void {anonymous}::runKernels(unsigned int)::<lambda(void*)>::_FUN(void*)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/main.cpp",
+      "location_function": "main.cpp:338:6:void loop()",
+      "frame_bytes": 368,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/profiler.cpp",
+      "location_function": "profiler.cpp:12:16:void visions::board::{anonymous}::tick(unsigned int)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/profiler.cpp",
+      "location_function": "profiler.cpp:19:16:void visions::board::{anonymous}::tick1()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/profiler.cpp",
+      "location_function": "profiler.cpp:18:16:void visions::board::{anonymous}::tick0()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/profiler.cpp",
+      "location_function": "profiler.cpp:21:6:bool visions::board::startCpuSampler()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/platform/esp32/profiler.cpp",
+      "location_function": "profiler.cpp:28:10:visions::board::CpuTicks visions::board::cpuTicks()",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/ashfire.cpp",
+      "location_function": "scene.h:83:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/ashfire.cpp",
+      "location_function": "scene.h:84:16:virtual bool visions::Scene::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/ashfire.cpp",
+      "location_function": "ashfire.cpp:35:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Ashfire::info() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/ashfire.cpp",
+      "location_function": "ashfire.cpp:43:8:virtual void visions::population::{anonymous}::Ashfire::update(const visions::FrameContext&)",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/ashfire.cpp",
+      "location_function": "ashfire.cpp:46:8:virtual void visions::population::{anonymous}::Ashfire::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/ashfire.cpp",
+      "location_function": "ashfire.cpp:53:12:virtual uint64_t visions::population::{anonymous}::Ashfire::stateHash() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/ashfire.cpp",
+      "location_function": "ashfire.cpp:5:7:visions::population::{anonymous}::Ashfire::~Ashfire()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/ashfire.cpp",
+      "location_function": "ashfire.cpp:5:7:virtual visions::population::{anonymous}::Ashfire::~Ashfire()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/ashfire.cpp",
+      "location_function": "ashfire.cpp:36:8:virtual bool visions::population::{anonymous}::Ashfire::init(visions::Arena&, uint32_t, unsigned int)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/ashfire.cpp",
+      "location_function": "ashfire.cpp:58:8:visions::Scene* visions::population::makeAshfire()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/attractor.cpp",
+      "location_function": "scene.h:84:16:virtual bool visions::Scene::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/attractor.cpp",
+      "location_function": "attractor.cpp:33:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Attractor::info() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/attractor.cpp",
+      "location_function": "attractor.cpp:43:8:virtual void visions::population::{anonymous}::Attractor::update(const visions::FrameContext&)",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/attractor.cpp",
+      "location_function": "attractor.cpp:51:8:virtual void visions::population::{anonymous}::Attractor::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/attractor.cpp",
+      "location_function": "attractor.cpp:57:12:virtual uint64_t visions::population::{anonymous}::Attractor::stateHash() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/attractor.cpp",
+      "location_function": "attractor.cpp:62:8:virtual bool visions::population::{anonymous}::Attractor::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/attractor.cpp",
+      "location_function": "attractor.cpp:5:7:visions::population::{anonymous}::Attractor::~Attractor()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/attractor.cpp",
+      "location_function": "attractor.cpp:5:7:virtual visions::population::{anonymous}::Attractor::~Attractor()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/attractor.cpp",
+      "location_function": "attractor.cpp:34:8:virtual bool visions::population::{anonymous}::Attractor::init(visions::Arena&, uint32_t, unsigned int)",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/attractor.cpp",
+      "location_function": "attractor.cpp:70:8:visions::Scene* visions::population::makeAttractor()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/excitable.cpp",
+      "location_function": "scene.h:83:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/excitable.cpp",
+      "location_function": "scene.h:84:16:virtual bool visions::Scene::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/excitable.cpp",
+      "location_function": "excitable.cpp:54:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Excitable::info() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/excitable.cpp",
+      "location_function": "excitable.cpp:92:8:virtual void visions::population::{anonymous}::Excitable::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/excitable.cpp",
+      "location_function": "excitable.cpp:98:12:virtual uint64_t visions::population::{anonymous}::Excitable::stateHash() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/excitable.cpp",
+      "location_function": "excitable.cpp:35:7:visions::population::{anonymous}::Excitable::~Excitable()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/excitable.cpp",
+      "location_function": "excitable.cpp:35:7:virtual visions::population::{anonymous}::Excitable::~Excitable()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/excitable.cpp",
+      "location_function": "excitable.cpp:12:6:void visions::population::excitablePackedStep(const uint8_t*, uint8_t*, int, int, unsigned int, bool)",
+      "frame_bytes": 128,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/excitable.cpp",
+      "location_function": "excitable.cpp:78:8:virtual void visions::population::{anonymous}::Excitable::update(const visions::FrameContext&)",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/excitable.cpp",
+      "location_function": "excitable.cpp:55:8:virtual bool visions::population::{anonymous}::Excitable::init(visions::Arena&, uint32_t, unsigned int)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/excitable.cpp",
+      "location_function": "excitable.cpp:103:8:visions::Scene* visions::population::makeExcitable()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/feedback.cpp",
+      "location_function": "scene.h:83:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/feedback.cpp",
+      "location_function": "scene.h:84:16:virtual bool visions::Scene::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/feedback.cpp",
+      "location_function": "feedback.cpp:64:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Feedback::info() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/feedback.cpp",
+      "location_function": "feedback.cpp:109:12:virtual uint64_t visions::population::{anonymous}::Feedback::stateHash() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/feedback.cpp",
+      "location_function": "feedback.cpp:13:7:visions::population::{anonymous}::Feedback::~Feedback()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/feedback.cpp",
+      "location_function": "feedback.cpp:13:7:virtual visions::population::{anonymous}::Feedback::~Feedback()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/feedback.cpp",
+      "location_function": "feedback.cpp:100:8:virtual void visions::population::{anonymous}::Feedback::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/feedback.cpp",
+      "location_function": "feedback.cpp:73:8:virtual void visions::population::{anonymous}::Feedback::update(const visions::FrameContext&)",
+      "frame_bytes": 160,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/feedback.cpp",
+      "location_function": "feedback.cpp:65:8:virtual bool visions::population::{anonymous}::Feedback::init(visions::Arena&, uint32_t, unsigned int)",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/feedback.cpp",
+      "location_function": "feedback.cpp:114:8:visions::Scene* visions::population::makeFeedback()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/flowfield.cpp",
+      "location_function": "scene.h:83:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/flowfield.cpp",
+      "location_function": "scene.h:84:16:virtual bool visions::Scene::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/flowfield.cpp",
+      "location_function": "flowfield.cpp:34:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Flowfield::info() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/flowfield.cpp",
+      "location_function": "flowfield.cpp:71:8:virtual void visions::population::{anonymous}::Flowfield::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/flowfield.cpp",
+      "location_function": "flowfield.cpp:78:12:virtual uint64_t visions::population::{anonymous}::Flowfield::stateHash() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/flowfield.cpp",
+      "location_function": "flowfield.cpp:5:7:visions::population::{anonymous}::Flowfield::~Flowfield()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/flowfield.cpp",
+      "location_function": "flowfield.cpp:5:7:virtual visions::population::{anonymous}::Flowfield::~Flowfield()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/flowfield.cpp",
+      "location_function": "flowfield.cpp:50:8:virtual void visions::population::{anonymous}::Flowfield::update(const visions::FrameContext&)",
+      "frame_bytes": 128,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/flowfield.cpp",
+      "location_function": "flowfield.cpp:35:8:virtual bool visions::population::{anonymous}::Flowfield::init(visions::Arena&, uint32_t, unsigned int)",
+      "frame_bytes": 128,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/flowfield.cpp",
+      "location_function": "flowfield.cpp:85:8:visions::Scene* visions::population::makeFlowfield()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid.cpp",
+      "location_function": "scene.h:83:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid.cpp",
+      "location_function": "fluid.cpp:16:10:unsigned int visions::population::{anonymous}::sampleImage(const uint8_t*, int, int)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid.cpp",
+      "location_function": "fluid.cpp:61:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Fluid::info() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid.cpp",
+      "location_function": "fluid.cpp:168:8:virtual bool visions::population::{anonymous}::Fluid::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid.cpp",
+      "location_function": "fluid.cpp:169:8:virtual void visions::population::{anonymous}::Fluid::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid.cpp",
+      "location_function": "fluid.cpp:177:12:virtual uint64_t visions::population::{anonymous}::Fluid::stateHash() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid.cpp",
+      "location_function": "fluid.cpp:23:7:visions::population::{anonymous}::Fluid::~Fluid()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid.cpp",
+      "location_function": "fluid.cpp:182:16:virtual visions::population::FluidMetrics visions::population::{anonymous}::Fluid::metrics() const",
+      "frame_bytes": 128,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid.cpp",
+      "location_function": "fluid.cpp:23:7:virtual visions::population::{anonymous}::Fluid::~Fluid()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid.cpp",
+      "location_function": "fluid.cpp:62:8:virtual bool visions::population::{anonymous}::Fluid::init(visions::Arena&, uint32_t, unsigned int)",
+      "frame_bytes": 96,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid.cpp",
+      "location_function": "fluid.cpp:114:8:virtual void visions::population::{anonymous}::Fluid::update(const visions::FrameContext&)",
+      "frame_bytes": 192,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid.cpp",
+      "location_function": "fluid.cpp:202:13:visions::population::FluidScene* visions::population::makeFluid(bool)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid_kernels.cpp",
+      "location_function": "fluid_kernels.cpp:21:25:float visions::population::{anonymous}::sample(const T*, int, int, float, float) [with T = float]",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid_kernels.cpp",
+      "location_function": "fluid_kernels.cpp:21:25:float visions::population::{anonymous}::sample(const T*, int, int, float, float) [with T = unsigned char]",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid_kernels.cpp",
+      "location_function": "fluid_kernels.cpp:11:95:static constexpr void visions::population::{anonymous}::dispatch(visions::ComputeExecutor*, int, Function) [with Function = visions::population::fluidProject(float*, float*, float*, float*, float*, int, int, unsigned int, visions::ComputeExecutor*)::<lambda(unsigned int, unsigned int)>]::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid_kernels.cpp",
+      "location_function": "fluid_kernels.cpp:11:95:static constexpr void visions::population::{anonymous}::dispatch(visions::ComputeExecutor*, int, Function) [with Function = visions::population::fluidDivergence(const float*, const float*, float*, int, int, visions::ComputeExecutor*)::<lambda(unsigned int, unsigned int)>]::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid_kernels.cpp",
+      "location_function": "fluid_kernels.cpp:11:95:static void visions::population::{anonymous}::dispatch(visions::ComputeExecutor*, int, Function) [with Function = visions::population::fluidAdvectDyeCorrected(const uint8_t*, const float*, const float*, uint8_t*, float*, int, int, float, float, visions::ComputeExecutor*)::<lambda(unsigned int, unsigned int)>]::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid_kernels.cpp",
+      "location_function": "fluid_kernels.cpp:11:95:static constexpr void visions::population::{anonymous}::dispatch(visions::ComputeExecutor*, int, Function) [with Function = visions::population::fluidProject(float*, float*, float*, float*, float*, int, int, unsigned int, visions::ComputeExecutor*)::<lambda(unsigned int, unsigned int)>]::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid_kernels.cpp",
+      "location_function": "fluid_kernels.cpp:11:95:static void visions::population::{anonymous}::dispatch(visions::ComputeExecutor*, int, Function) [with Function = visions::population::fluidAdvectDye(const uint8_t*, const float*, const float*, uint8_t*, int, int, float, float, visions::ComputeExecutor*)::<lambda(unsigned int, unsigned int)>]::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid_kernels.cpp",
+      "location_function": "fluid_kernels.cpp:11:95:static void visions::population::{anonymous}::dispatch(visions::ComputeExecutor*, int, Function) [with Function = visions::population::fluidAdvectVelocity(const float*, const float*, float*, float*, int, int, float, float, visions::ComputeExecutor*)::<lambda(unsigned int, unsigned int)>]::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)",
+      "frame_bytes": 112,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid_kernels.cpp",
+      "location_function": "fluid_kernels.cpp:11:95:static void visions::population::{anonymous}::dispatch(visions::ComputeExecutor*, int, Function) [with Function = visions::population::fluidAdvectDyeCorrected(const uint8_t*, const float*, const float*, uint8_t*, float*, int, int, float, float, visions::ComputeExecutor*)::<lambda(unsigned int, unsigned int)>]::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid_kernels.cpp",
+      "location_function": "fluid_kernels.cpp:34:6:void visions::population::fluidAdvectVelocity(const float*, const float*, float*, float*, int, int, float, float, visions::ComputeExecutor*)",
+      "frame_bytes": 176,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid_kernels.cpp",
+      "location_function": "fluid_kernels.cpp:51:6:void visions::population::fluidAdvectDye(const uint8_t*, const float*, const float*, uint8_t*, int, int, float, float, visions::ComputeExecutor*)",
+      "frame_bytes": 96,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid_kernels.cpp",
+      "location_function": "fluid_kernels.cpp:66:6:void visions::population::fluidAdvectDyeCorrected(const uint8_t*, const float*, const float*, uint8_t*, float*, int, int, float, float, visions::ComputeExecutor*)",
+      "frame_bytes": 176,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid_kernels.cpp",
+      "location_function": "fluid_kernels.cpp:101:6:void visions::population::fluidDivergence(const float*, const float*, float*, int, int, visions::ComputeExecutor*)",
+      "frame_bytes": 96,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/fluid_kernels.cpp",
+      "location_function": "fluid_kernels.cpp:112:6:void visions::population::fluidProject(float*, float*, float*, float*, float*, int, int, unsigned int, visions::ComputeExecutor*)",
+      "frame_bytes": 144,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/gate.cpp",
+      "location_function": "scene.h:83:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/gate.cpp",
+      "location_function": "scene.h:84:16:virtual bool visions::Scene::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/gate.cpp",
+      "location_function": "gate.cpp:13:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Gate::info() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/gate.cpp",
+      "location_function": "gate.cpp:32:8:virtual void visions::population::{anonymous}::Gate::update(const visions::FrameContext&)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/gate.cpp",
+      "location_function": "gate.cpp:36:8:virtual void visions::population::{anonymous}::Gate::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/gate.cpp",
+      "location_function": "gate.cpp:67:12:virtual uint64_t visions::population::{anonymous}::Gate::stateHash() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/gate.cpp",
+      "location_function": "gate.cpp:5:7:visions::population::{anonymous}::Gate::~Gate()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/gate.cpp",
+      "location_function": "gate.cpp:5:7:virtual visions::population::{anonymous}::Gate::~Gate()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/gate.cpp",
+      "location_function": "gate.cpp:14:8:virtual bool visions::population::{anonymous}::Gate::init(visions::Arena&, uint32_t, unsigned int)",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/gate.cpp",
+      "location_function": "gate.cpp:73:8:visions::Scene* visions::population::makeGate()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/glyphfall.cpp",
+      "location_function": "scene.h:83:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/glyphfall.cpp",
+      "location_function": "scene.h:84:16:virtual bool visions::Scene::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/glyphfall.cpp",
+      "location_function": "glyphfall.cpp:20:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Glyphfall::info() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/glyphfall.cpp",
+      "location_function": "glyphfall.cpp:35:8:virtual void visions::population::{anonymous}::Glyphfall::update(const visions::FrameContext&)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/glyphfall.cpp",
+      "location_function": "glyphfall.cpp:71:12:virtual uint64_t visions::population::{anonymous}::Glyphfall::stateHash() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/glyphfall.cpp",
+      "location_function": "glyphfall.cpp:6:7:visions::population::{anonymous}::Glyphfall::~Glyphfall()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/glyphfall.cpp",
+      "location_function": "glyphfall.cpp:21:8:virtual bool visions::population::{anonymous}::Glyphfall::init(visions::Arena&, uint32_t, unsigned int)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/glyphfall.cpp",
+      "location_function": "glyphfall.cpp:6:7:virtual visions::population::{anonymous}::Glyphfall::~Glyphfall()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/glyphfall.cpp",
+      "location_function": "glyphfall.cpp:45:8:virtual void visions::population::{anonymous}::Glyphfall::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+      "frame_bytes": 144,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/glyphfall.cpp",
+      "location_function": "glyphfall.cpp:76:8:visions::Scene* visions::population::makeGlyphfall()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/kaleido.cpp",
+      "location_function": "scene.h:84:16:virtual bool visions::Scene::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/kaleido.cpp",
+      "location_function": "kaleido.cpp:45:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Kaleido::info() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/kaleido.cpp",
+      "location_function": "kaleido.cpp:51:8:virtual void visions::population::{anonymous}::Kaleido::update(const visions::FrameContext&)",
+      "frame_bytes": 224,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/kaleido.cpp",
+      "location_function": "kaleido.cpp:54:8:virtual void visions::population::{anonymous}::Kaleido::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/kaleido.cpp",
+      "location_function": "kaleido.cpp:82:12:virtual uint64_t visions::population::{anonymous}::Kaleido::stateHash() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/kaleido.cpp",
+      "location_function": "kaleido.cpp:6:7:visions::population::{anonymous}::Kaleido::~Kaleido()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/kaleido.cpp",
+      "location_function": "kaleido.cpp:6:7:virtual visions::population::{anonymous}::Kaleido::~Kaleido()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/kaleido.cpp",
+      "location_function": "kaleido.cpp:85:8:virtual bool visions::population::{anonymous}::Kaleido::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/kaleido.cpp",
+      "location_function": "kaleido.cpp:46:8:virtual bool visions::population::{anonymous}::Kaleido::init(visions::Arena&, uint32_t, unsigned int)",
+      "frame_bytes": 224,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/kaleido.cpp",
+      "location_function": "kaleido.cpp:104:8:visions::Scene* visions::population::makeKaleido()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "scene.h:83:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "morphogen.cpp:207:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Morphogen::info() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "morphogen.cpp:234:8:virtual bool visions::population::{anonymous}::Morphogen::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "morphogen.cpp:174:7:visions::population::{anonymous}::Morphogen::~Morphogen()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "morphogen.cpp:235:8:virtual void visions::population::{anonymous}::Morphogen::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "morphogen.cpp:174:7:virtual visions::population::{anonymous}::Morphogen::~Morphogen()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "morphogen.cpp:238:12:virtual uint64_t visions::population::{anonymous}::Morphogen::stateHash() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "morphogen.cpp:7:6:void visions::population::grayScottQ12(const uint16_t*, const uint16_t*, uint16_t*, uint16_t*, int, int, int, int, int)",
+      "frame_bytes": 128,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "morphogen.cpp:28:6:void visions::population::grayScottQ15(const uint16_t*, const uint16_t*, uint16_t*, uint16_t*, int, int, int, int, int)",
+      "frame_bytes": 128,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "morphogen.cpp:49:6:void visions::population::grayScottQ15RoundedRows(const uint16_t*, const uint16_t*, uint16_t*, uint16_t*, int, int, int, int, int, unsigned int, unsigned int)",
+      "frame_bytes": 112,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "morphogen.cpp:194:76:static void visions::population::{anonymous}::Morphogen::chemistry(float, float, unsigned int, visions::ComputeExecutor*)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "morphogen.cpp:73:6:void visions::population::grayScottQ15Rounded(const uint16_t*, const uint16_t*, uint16_t*, uint16_t*, int, int, int, int, int)",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "morphogen.cpp:77:6:void visions::population::grayScottFloatRolling(float*, float*, float*, int, int, int, int, int)",
+      "frame_bytes": 128,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "morphogen.cpp:233:8:virtual void visions::population::{anonymous}::Morphogen::update(const visions::FrameContext&)",
+      "frame_bytes": 112,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "morphogen.cpp:111:6:void visions::population::seedMorphogenQ12(uint16_t*, uint16_t*, int, int, uint32_t, unsigned int)",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "morphogen.cpp:140:6:void visions::population::seedMorphogenFloat(float*, float*, int, int, uint32_t, unsigned int)",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "morphogen.cpp:208:8:virtual bool visions::population::{anonymous}::Morphogen::init(visions::Arena&, uint32_t, unsigned int)",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "morphogen.cpp:247:8:visions::Scene* visions::population::makeMorphogen()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen.cpp",
+      "location_function": "morphogen.cpp:248:8:visions::Scene* visions::population::makeMorphogenFloat()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen_raster.cpp",
+      "location_function": "morphogen_raster.cpp:7:10:unsigned int visions::population::{anonymous}::referenceSample(const uint8_t*, int, int)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen_raster.cpp",
+      "location_function": "morphogen_raster.cpp:15:10:uint16_t visions::population::{anonymous}::appearance(unsigned int, int, const visions::Palette&)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen_raster.cpp",
+      "location_function": "morphogen_raster.cpp:53:6:void visions::population::morphogenRasterReference(const uint8_t*, const visions::Palette&, int, int, int, uint16_t*)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/morphogen_raster.cpp",
+      "location_function": "morphogen_raster.cpp:63:6:void visions::population::morphogenRasterRolling(const uint8_t*, const visions::Palette&, int, int, int, uint16_t*)",
+      "frame_bytes": 128,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/organism.cpp",
+      "location_function": "scene.h:84:16:virtual bool visions::Scene::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/organism.cpp",
+      "location_function": "organism.cpp:69:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Organism::info() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/organism.cpp",
+      "location_function": "organism.cpp:97:12:virtual uint64_t visions::population::{anonymous}::Organism::stateHash() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/organism.cpp",
+      "location_function": "organism.cpp:6:7:visions::population::{anonymous}::Organism::~Organism()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/organism.cpp",
+      "location_function": "organism.cpp:6:7:virtual visions::population::{anonymous}::Organism::~Organism()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/organism.cpp",
+      "location_function": "organism.cpp:101:8:virtual bool visions::population::{anonymous}::Organism::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/organism.cpp",
+      "location_function": "organism.cpp:85:8:virtual void visions::population::{anonymous}::Organism::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/organism.cpp",
+      "location_function": "organism.cpp:82:8:virtual void visions::population::{anonymous}::Organism::update(const visions::FrameContext&)",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/organism.cpp",
+      "location_function": "organism.cpp:70:8:virtual bool visions::population::{anonymous}::Organism::init(visions::Arena&, uint32_t, unsigned int)",
+      "frame_bytes": 64,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/organism.cpp",
+      "location_function": "organism.cpp:110:8:visions::Scene* visions::population::makeOrganism()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/population.cpp",
+      "location_function": "population.cpp:21:18:const visions::SceneInfo* visions::populationSceneInfo(size_t&)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/population.cpp",
+      "location_function": "population.cpp:22:8:visions::Scene* visions::createPopulationScene(size_t)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/reticulum.cpp",
+      "location_function": "scene.h:83:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/reticulum.cpp",
+      "location_function": "reticulum.cpp:40:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Reticulum::info() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/reticulum.cpp",
+      "location_function": "reticulum.cpp:103:8:virtual bool visions::population::{anonymous}::Reticulum::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/reticulum.cpp",
+      "location_function": "reticulum.cpp:104:8:virtual void visions::population::{anonymous}::Reticulum::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/reticulum.cpp",
+      "location_function": "reticulum.cpp:110:12:virtual uint64_t visions::population::{anonymous}::Reticulum::stateHash() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/reticulum.cpp",
+      "location_function": "reticulum.cpp:26:7:visions::population::{anonymous}::Reticulum::~Reticulum()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/reticulum.cpp",
+      "location_function": "reticulum.cpp:26:7:virtual visions::population::{anonymous}::Reticulum::~Reticulum()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/reticulum.cpp",
+      "location_function": "reticulum.cpp:9:6:void visions::population::diffuseTrail8Rows(const uint8_t*, uint8_t*, int, int, uint8_t, unsigned int, unsigned int)",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/reticulum.cpp",
+      "location_function": "reticulum.cpp:73:76:static void visions::population::{anonymous}::Reticulum::update(const visions::FrameContext&)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/reticulum.cpp",
+      "location_function": "reticulum.cpp:67:8:virtual void visions::population::{anonymous}::Reticulum::update(const visions::FrameContext&)",
+      "frame_bytes": 128,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/reticulum.cpp",
+      "location_function": "reticulum.cpp:41:8:virtual bool visions::population::{anonymous}::Reticulum::init(visions::Arena&, uint32_t, unsigned int)",
+      "frame_bytes": 112,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/reticulum.cpp",
+      "location_function": "reticulum.cpp:19:6:void visions::population::diffuseTrail8(const uint8_t*, uint8_t*, int, int, uint8_t)",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/reticulum.cpp",
+      "location_function": "reticulum.cpp:117:8:visions::Scene* visions::population::makeReticulum()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/voxel.cpp",
+      "location_function": "scene.h:83:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/voxel.cpp",
+      "location_function": "scene.h:84:16:virtual bool visions::Scene::supportsParallelUpdate() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/voxel.cpp",
+      "location_function": "voxel.cpp:5:10:unsigned int visions::population::{anonymous}::noise(uint32_t, int, int, unsigned int)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/voxel.cpp",
+      "location_function": "voxel.cpp:53:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Voxel::info() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/voxel.cpp",
+      "location_function": "voxel.cpp:80:8:virtual void visions::population::{anonymous}::Voxel::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+      "frame_bytes": 80,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/voxel.cpp",
+      "location_function": "voxel.cpp:95:12:virtual uint64_t visions::population::{anonymous}::Voxel::stateHash() const",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/voxel.cpp",
+      "location_function": "voxel.cpp:15:7:visions::population::{anonymous}::Voxel::~Voxel()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/voxel.cpp",
+      "location_function": "voxel.cpp:74:8:virtual void visions::population::{anonymous}::Voxel::update(const visions::FrameContext&)",
+      "frame_bytes": 128,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/voxel.cpp",
+      "location_function": "voxel.cpp:15:7:virtual visions::population::{anonymous}::Voxel::~Voxel()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/voxel.cpp",
+      "location_function": "voxel.cpp:54:8:virtual bool visions::population::{anonymous}::Voxel::init(visions::Arena&, uint32_t, unsigned int)",
+      "frame_bytes": 96,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "src/population/voxel.cpp",
+      "location_function": "voxel.cpp:101:8:visions::Scene* visions::population::makeVoxel()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "/home/agent/.platformio/packages/framework-arduinoespressif32/cores/esp32/main.cpp",
+      "location_function": "main.cpp:40:6:void loopTask(void*)",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "/home/agent/.platformio/packages/framework-arduinoespressif32/cores/esp32/main.cpp",
+      "location_function": "main.cpp:36:30:size_t getArduinoLoopTaskStackSize()",
+      "frame_bytes": 32,
+      "qualifier": "static"
+    },
+    {
+      "translation_unit": "/home/agent/.platformio/packages/framework-arduinoespressif32/cores/esp32/main.cpp",
+      "location_function": "main.cpp:55:17:void app_main()",
+      "frame_bytes": 48,
+      "qualifier": "static"
+    }
+  ],
+  "limitations": [
+    "Indirect calls need source-level resolution",
+    "Recursion and dynamic stack need separate bounds",
+    "ROM routines, interrupt/RTOS context and library call chains are not a closed bound",
+    "Separate concurrent tasks have separate stacks",
+    "A call-site subtotal is not measured high-water headroom"
+  ],
+  "linked_functions": [
+    {
+      "address": "400d9f48",
+      "function": "visions::display::Esp32Rows::render(visions::Scene const&, visions::RenderContext const&, visions::display::Rect, unsigned short*, visions::display::Clock)",
+      "entry_frame_bytes": 176,
+      "direct_calls": [
+        "visions::display::SerialRows::render(visions::Scene const&, visions::RenderContext const&, visions::display::Rect, unsigned short*, visions::display::Clock)",
+        "xQueueSemaphoreTake",
+        "xTaskGenericNotify"
+      ],
+      "indirect_call_sites": 4
+    },
+    {
+      "address": "400da118",
+      "function": "visions::display::Esp32Rows::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)",
+      "entry_frame_bytes": 96,
+      "direct_calls": [
+        "xQueueSemaphoreTake",
+        "xTaskGenericNotify"
+      ],
+      "indirect_call_sites": 2
+    },
+    {
+      "address": "400da1a8",
+      "function": "non-virtual thunk to visions::display::Esp32Rows::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)",
+      "entry_frame_bytes": 32,
+      "direct_calls": [
+        "visions::display::Esp32Rows::forRows(unsigned int, void (*)(void*, unsigned int, unsigned int), void*)"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400da22c",
+      "function": "visions::display::Esp32Rows::begin(unsigned int, unsigned int, int)",
+      "entry_frame_bytes": 48,
+      "direct_calls": [
+        "vQueueDelete",
+        "xQueueGenericCreate",
+        "xTaskCreatePinnedToCore"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400da2b8",
+      "function": "visions::display::Esp32Rows::end()",
+      "entry_frame_bytes": 32,
+      "direct_calls": [
+        "vQueueDelete",
+        "vTaskDelete",
+        "xQueueSemaphoreTake",
+        "xTaskGenericNotify"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400da2f8",
+      "function": "visions::display::Esp32Rows::~Esp32Rows()",
+      "entry_frame_bytes": 32,
+      "direct_calls": [
+        "visions::display::Esp32Rows::end()"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400da310",
+      "function": "non-virtual thunk to visions::display::Esp32Rows::~Esp32Rows()",
+      "entry_frame_bytes": 32,
+      "direct_calls": [
+        "visions::display::Esp32Rows::end()"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400da328",
+      "function": "visions::display::Esp32Rows::~Esp32Rows()",
+      "entry_frame_bytes": 32,
+      "direct_calls": [
+        "operator delete(void*, unsigned int)",
+        "visions::display::Esp32Rows::end()"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400da348",
+      "function": "non-virtual thunk to visions::display::Esp32Rows::~Esp32Rows()",
+      "entry_frame_bytes": 32,
+      "direct_calls": [
+        "operator delete(void*, unsigned int)",
+        "visions::display::Esp32Rows::end()"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400da368",
+      "function": "visions::display::Esp32Rows::stackHighWaterBytes() const",
+      "entry_frame_bytes": 32,
+      "direct_calls": [
+        "uxTaskGetStackHighWaterMark"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400da37c",
+      "function": "visions::display::Esp32Rows::loop()",
+      "entry_frame_bytes": 48,
+      "direct_calls": [
+        "ulTaskGenericNotifyTake",
+        "vTaskSuspend",
+        "xQueueGenericSend"
+      ],
+      "indirect_call_sites": 4
+    },
+    {
+      "address": "400da44c",
+      "function": "visions::display::Esp32Rows::run(void*)",
+      "entry_frame_bytes": 32,
+      "direct_calls": [
+        "visions::display::Esp32Rows::loop()"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400df178",
+      "function": "_ZSt16__introsort_loopIPyiN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_T1_$isra$20",
+      "entry_frame_bytes": 48,
+      "direct_calls": [
+        "_ZSt16__introsort_loopIPyiN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_T1_$isra$20",
+        "void std::__adjust_heap<unsigned long long*, int, unsigned long long, __gnu_cxx::__ops::_Iter_less_iter>(unsigned long long*, int, int, unsigned long long, __gnu_cxx::__ops::_Iter_less_iter)"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400df32c",
+      "function": "visions::kernels::runBenchmark(visions::Arena&, visions::kernels::BenchmarkCallbacks const&, unsigned int)",
+      "entry_frame_bytes": 256,
+      "direct_calls": [
+        "_ZN7visions7kernels12_GLOBAL__N_111fieldDirectERNS1_9WorkspaceE$isra$6",
+        "_ZSt16__introsort_loopIPyiN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_T1_$isra$20",
+        "memcpy",
+        "memmove",
+        "memset",
+        "sin",
+        "visions::kernels::(anonymous namespace)::execute(visions::kernels::(anonymous namespace)::Workspace&, visions::kernels::(anonymous namespace)::Case)",
+        "visions::kernels::(anonymous namespace)::fieldSeparable(visions::kernels::(anonymous namespace)::Workspace&)",
+        "visions::kernels::(anonymous namespace)::outputHash(visions::kernels::(anonymous namespace)::Workspace const&, visions::kernels::(anonymous namespace)::Case)",
+        "visions::kernels::(anonymous namespace)::resetIteration(visions::kernels::(anonymous namespace)::Workspace&, visions::kernels::(anonymous namespace)::Case)",
+        "visions::kernels::(anonymous namespace)::resetParticles(visions::kernels::(anonymous namespace)::Workspace&)",
+        "visions::kernels::(anonymous namespace)::seedInput(visions::kernels::(anonymous namespace)::Workspace&, visions::kernels::(anonymous namespace)::Case)",
+        "visions::kernels::blend565(unsigned short, unsigned short, unsigned int)",
+        "visions::kernels::unpackLife32(unsigned int const*, unsigned char*, int, int)",
+        "void std::__insertion_sort<unsigned long long*, __gnu_cxx::__ops::_Iter_less_iter>(unsigned long long*, unsigned long long*, __gnu_cxx::__ops::_Iter_less_iter)"
+      ],
+      "indirect_call_sites": 29
+    },
+    {
+      "address": "400e0b20",
+      "function": "(anonymous namespace)::runKernels(unsigned int)::{lambda(void*)#1}::_FUN(void*)",
+      "entry_frame_bytes": 32,
+      "direct_calls": [
+        "esp_timer_get_time"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400e120c",
+      "function": "visions::board::Telemetry::formatted(char const*, __va_list_tag, bool)",
+      "entry_frame_bytes": 1600,
+      "direct_calls": [
+        "__stack_chk_fail",
+        "vsnprintf"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400e12a8",
+      "function": "visions::board::Telemetry::line(char const*, ...)",
+      "entry_frame_bytes": 80,
+      "direct_calls": [
+        "visions::board::Telemetry::formatted(char const*, __va_list_tag, bool)"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400e12d8",
+      "function": "(anonymous namespace)::status()",
+      "entry_frame_bytes": 400,
+      "direct_calls": [
+        "EspClass::getChipCores()",
+        "EspClass::getChipModel()",
+        "EspClass::getFlashChipSize()",
+        "EspClass::getFlashChipSpeed()",
+        "EspClass::getPsramSize()",
+        "__stack_chk_fail",
+        "esp_read_mac",
+        "getCpuFrequencyMhz",
+        "heap_caps_get_allocated_size",
+        "heap_caps_get_free_size",
+        "heap_caps_get_largest_free_block",
+        "heap_caps_get_minimum_free_size",
+        "snprintf",
+        "uxTaskGetStackHighWaterMark",
+        "visions::App::modelName() const",
+        "visions::board::Telemetry::line(char const*, ...)",
+        "visions::board::cpuTicks()",
+        "visions::display::Esp32Rows::stackHighWaterBytes() const"
+      ],
+      "indirect_call_sites": 7
+    },
+    {
+      "address": "400e18d8",
+      "function": "visions::board::Telemetry::tryLine(char const*, ...)",
+      "entry_frame_bytes": 80,
+      "direct_calls": [
+        "visions::board::Telemetry::formatted(char const*, __va_list_tag, bool)"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400e1908",
+      "function": "setup()",
+      "entry_frame_bytes": 64,
+      "direct_calls": [
+        "(anonymous namespace)::fail(char const*)",
+        "(anonymous namespace)::select(unsigned int, unsigned int, unsigned int, visions::SceneModel)",
+        "(anonymous namespace)::status()",
+        "HardwareSerial::begin(unsigned long, unsigned int, signed char, signed char, bool, unsigned long, unsigned char)",
+        "HardwareSerial::setTxBufferSize(unsigned int)",
+        "SPIClass::begin(signed char, signed char, signed char, signed char)",
+        "XPT2046_Touchscreen::begin(SPIClass&)",
+        "__digitalWrite",
+        "__pinMode",
+        "esp_timer_get_time",
+        "heap_caps_malloc",
+        "lgfx::v1::LGFXBase::fillRect(int, int, int, int)",
+        "lgfx::v1::LGFXBase::setColorDepth(lgfx::v1::color_depth_t)",
+        "lgfx::v1::LGFXBase::setRotation(unsigned int)",
+        "lgfx::v1::LGFX_Device::init_impl(bool, bool)",
+        "memset",
+        "operator new(unsigned int, std::nothrow_t const&)",
+        "visions::board::Telemetry::line(char const*, ...)",
+        "visions::board::startCpuSampler()",
+        "visions::display::Pipeline::configure(visions::display::Config, unsigned short*, unsigned short*, unsigned int, unsigned short*, unsigned int)",
+        "visions::findScene(char const*)",
+        "visions::sceneCount()",
+        "visions::sceneInfo(unsigned int)"
+      ],
+      "indirect_call_sites": 2
+    },
+    {
+      "address": "400e1dfc",
+      "function": "(anonymous namespace)::runKernels(unsigned int)::{lambda(void*, visions::kernels::BenchmarkResult const&)#3}::_FUN(void*, visions::kernels::BenchmarkResult const&)",
+      "entry_frame_bytes": 96,
+      "direct_calls": [
+        "(anonymous namespace)::drainTelemetry()",
+        "visions::board::Telemetry::line(char const*, ...)"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400e1e90",
+      "function": "(anonymous namespace)::runKernels(unsigned int)::{lambda(void*, char const*, bool, double, double)#2}::_FUN(void*, char const*, bool, double, double)",
+      "entry_frame_bytes": 96,
+      "direct_calls": [
+        "(anonymous namespace)::drainTelemetry()",
+        "__stack_chk_fail",
+        "snprintf",
+        "visions::board::Telemetry::line(char const*, ...)"
+      ],
+      "indirect_call_sites": 2
+    },
+    {
+      "address": "400e1f88",
+      "function": "(anonymous namespace)::runKernels(unsigned int)::{lambda(void*)#4}::_FUN(void*)",
+      "entry_frame_bytes": 32,
+      "direct_calls": [
+        "HardwareSerial::availableForWrite()",
+        "HardwareSerial::write(unsigned char const*, unsigned int)",
+        "delay"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400e1fd8",
+      "function": "loop()",
+      "entry_frame_bytes": 368,
+      "direct_calls": [
+        "(anonymous namespace)::cancelGestures()",
+        "(anonymous namespace)::configurePipeline(unsigned int, bool)",
+        "(anonymous namespace)::drainTelemetry()",
+        "(anonymous namespace)::fail(char const*)",
+        "(anonymous namespace)::pollTouch()",
+        "(anonymous namespace)::select(unsigned int, unsigned int, unsigned int, visions::SceneModel)",
+        "(anonymous namespace)::status()",
+        "HardwareSerial::available()",
+        "HardwareSerial::availableForWrite()",
+        "HardwareSerial::read()",
+        "HardwareSerial::write(unsigned char const*, unsigned int)",
+        "__digitalRead",
+        "__stack_chk_fail",
+        "delay",
+        "esp_timer_get_time",
+        "heap_caps_get_free_size",
+        "heap_caps_get_largest_free_block",
+        "memset",
+        "millis",
+        "strcmp",
+        "uxTaskPriorityGet",
+        "visions::App::action(visions::Action)",
+        "visions::App::input(visions::InputSample const&)",
+        "visions::App::modelName() const",
+        "visions::App::overlaySpan(int, int, int, unsigned short*) const",
+        "visions::App::release()",
+        "visions::App::setPalette(unsigned int)",
+        "visions::App::setParameters(float, float)",
+        "visions::App::step()",
+        "visions::PresentationDamage::commit()",
+        "visions::PresentationDamage::prepare(visions::App const&)",
+        "visions::board::Telemetry::line(char const*, ...)",
+        "visions::board::Telemetry::tryLine(char const*, ...)",
+        "visions::board::cpuTicks()",
+        "visions::display::Esp32Rows::begin(unsigned int, unsigned int, int)",
+        "visions::display::Pipeline::present(visions::Scene const&, visions::RenderContext const&, visions::display::Sink&, visions::display::RowExecutor&, visions::display::FrameStats&, visions::display::Clock, visions::display::SpanCompositor const*, visions::display::ServiceHook, visions::display::Rect const*, unsigned int)",
+        "visions::findScene(char const*)",
+        "visions::kernels::runBenchmark(visions::Arena&, visions::kernels::BenchmarkCallbacks const&, unsigned int)",
+        "visions::parseCommand(std::basic_string_view<char, std::char_traits<char> >, visions::Command&, char const*&)",
+        "visions::sceneCount()"
+      ],
+      "indirect_call_sites": 9
+    },
+    {
+      "address": "400e7544",
+      "function": "visions::population::(anonymous namespace)::Fluid::info() const",
+      "entry_frame_bytes": 32,
+      "direct_calls": [],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400e754c",
+      "function": "visions::population::(anonymous namespace)::Fluid::renderSpan(int, int, int, unsigned short*, visions::RenderContext const&) const",
+      "entry_frame_bytes": 48,
+      "direct_calls": [
+        "visions::population::(anonymous namespace)::sampleImage(unsigned char const*, int, int)"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400e75f4",
+      "function": "visions::population::(anonymous namespace)::Fluid::stateHash() const",
+      "entry_frame_bytes": 32,
+      "direct_calls": [],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400e7760",
+      "function": "visions::population::(anonymous namespace)::Fluid::metrics() const",
+      "entry_frame_bytes": 128,
+      "direct_calls": [
+        "sqrt"
+      ],
+      "indirect_call_sites": 15
+    },
+    {
+      "address": "400e7a50",
+      "function": "visions::population::(anonymous namespace)::Fluid::~Fluid()",
+      "entry_frame_bytes": 32,
+      "direct_calls": [
+        "operator delete(void*, unsigned int)"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400e7a60",
+      "function": "visions::population::(anonymous namespace)::Fluid::init(visions::Arena&, unsigned int, unsigned int)",
+      "entry_frame_bytes": 96,
+      "direct_calls": [
+        "__divsf3",
+        "memset"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400e88d0",
+      "function": "visions::population::(anonymous namespace)::Fluid::update(visions::FrameContext const&)",
+      "entry_frame_bytes": 192,
+      "direct_calls": [
+        "__divsf3",
+        "visions::population::fluidAdvectDye(unsigned char const*, float const*, float const*, unsigned char*, int, int, float, float, visions::ComputeExecutor*)",
+        "visions::population::fluidAdvectDyeCorrected(unsigned char const*, float const*, float const*, unsigned char*, float*, int, int, float, float, visions::ComputeExecutor*)",
+        "visions::population::fluidAdvectVelocity(float const*, float const*, float*, float*, int, int, float, float, visions::ComputeExecutor*)",
+        "visions::population::fluidProject(float*, float*, float*, float*, float*, int, int, unsigned int, visions::ComputeExecutor*)"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400e9a74",
+      "function": "_ZZN7visions10population12_GLOBAL__N_18dispatchIZNS0_23fluidAdvectDyeCorrectedEPKhPKfS6_PhPfiiffPNS_15ComputeExecutorEEUljjE_EEvSA_iT_ENUlPvjjE_4_FUNESD_jj",
+      "entry_frame_bytes": 80,
+      "direct_calls": [
+        "float visions::population::(anonymous namespace)::sample<unsigned char>(unsigned char const*, int, int, float, float)"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400e9b64",
+      "function": "_ZZN7visions10population12_GLOBAL__N_18dispatchIZNS0_12fluidProjectEPfS3_S3_S3_S3_iijPNS_15ComputeExecutorEEUljjE_EEvS5_iT_ENUlPvjjE_4_FUNES8_jj",
+      "entry_frame_bytes": 64,
+      "direct_calls": [],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400e9c44",
+      "function": "_ZZN7visions10population12_GLOBAL__N_18dispatchIZNS0_14fluidAdvectDyeEPKhPKfS6_PhiiffPNS_15ComputeExecutorEEUljjE_EEvS9_iT_ENUlPvjjE_4_FUNESC_jj",
+      "entry_frame_bytes": 48,
+      "direct_calls": [
+        "float visions::population::(anonymous namespace)::sample<unsigned char>(unsigned char const*, int, int, float, float)"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400e9d18",
+      "function": "_ZZN7visions10population12_GLOBAL__N_18dispatchIZNS0_19fluidAdvectVelocityEPKfS4_PfS5_iiffPNS_15ComputeExecutorEEUljjE_EEvS7_iT_ENUlPvjjE_4_FUNESA_jj",
+      "entry_frame_bytes": 112,
+      "direct_calls": [
+        "float visions::population::(anonymous namespace)::sample<float>(float const*, int, int, float, float)"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400e9ecc",
+      "function": "_ZZN7visions10population12_GLOBAL__N_18dispatchIZNS0_23fluidAdvectDyeCorrectedEPKhPKfS6_PhPfiiffPNS_15ComputeExecutorEEUljjE0_EEvSA_iT_ENUlPvjjE_4_FUNESD_jj",
+      "entry_frame_bytes": 80,
+      "direct_calls": [
+        "float visions::population::(anonymous namespace)::sample<float>(float const*, int, int, float, float)"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400ea09c",
+      "function": "visions::population::fluidAdvectVelocity(float const*, float const*, float*, float*, int, int, float, float, visions::ComputeExecutor*)",
+      "entry_frame_bytes": 176,
+      "direct_calls": [
+        "float visions::population::(anonymous namespace)::sample<float>(float const*, int, int, float, float)"
+      ],
+      "indirect_call_sites": 1
+    },
+    {
+      "address": "400ea2c0",
+      "function": "visions::population::fluidAdvectDye(unsigned char const*, float const*, float const*, unsigned char*, int, int, float, float, visions::ComputeExecutor*)",
+      "entry_frame_bytes": 96,
+      "direct_calls": [
+        "float visions::population::(anonymous namespace)::sample<unsigned char>(unsigned char const*, int, int, float, float)"
+      ],
+      "indirect_call_sites": 1
+    },
+    {
+      "address": "400ea3dc",
+      "function": "visions::population::fluidAdvectDyeCorrected(unsigned char const*, float const*, float const*, unsigned char*, float*, int, int, float, float, visions::ComputeExecutor*)",
+      "entry_frame_bytes": 176,
+      "direct_calls": [
+        "float visions::population::(anonymous namespace)::sample<float>(float const*, int, int, float, float)",
+        "float visions::population::(anonymous namespace)::sample<unsigned char>(unsigned char const*, int, int, float, float)"
+      ],
+      "indirect_call_sites": 2
+    },
+    {
+      "address": "400ea760",
+      "function": "visions::population::fluidProject(float*, float*, float*, float*, float*, int, int, unsigned int, visions::ComputeExecutor*)",
+      "entry_frame_bytes": 144,
+      "direct_calls": [
+        "memcpy"
+      ],
+      "indirect_call_sites": 3
+    },
+    {
+      "address": "400eca70",
+      "function": "visions::population::(anonymous namespace)::Morphogen::renderSpan(int, int, int, unsigned short*, visions::RenderContext const&) const",
+      "entry_frame_bytes": 32,
+      "direct_calls": [
+        "visions::population::morphogenRasterRolling(unsigned char const*, visions::Palette const&, int, int, int, unsigned short*)"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400ecba4",
+      "function": "visions::population::grayScottQ15RoundedRows(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, int, int, int, int, int, unsigned int, unsigned int)",
+      "entry_frame_bytes": 112,
+      "direct_calls": [],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400ece58",
+      "function": "visions::population::(anonymous namespace)::Morphogen::chemistry(float, float, unsigned int, visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)",
+      "entry_frame_bytes": 64,
+      "direct_calls": [
+        "visions::population::grayScottQ15RoundedRows(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, int, int, int, int, int, unsigned int, unsigned int)"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400edf4c",
+      "function": "visions::population::(anonymous namespace)::appearance(unsigned int, int, visions::Palette const&)",
+      "entry_frame_bytes": 32,
+      "direct_calls": [],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400edfc8",
+      "function": "visions::population::morphogenRasterRolling(unsigned char const*, visions::Palette const&, int, int, int, unsigned short*)",
+      "entry_frame_bytes": 128,
+      "direct_calls": [
+        "visions::population::(anonymous namespace)::appearance(unsigned int, int, visions::Palette const&)"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400efaa0",
+      "function": "visions::population::diffuseTrail8Rows(unsigned char const*, unsigned char*, int, int, unsigned char, unsigned int, unsigned int)",
+      "entry_frame_bytes": 80,
+      "direct_calls": [],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400efbb4",
+      "function": "visions::population::(anonymous namespace)::Reticulum::update(visions::FrameContext const&)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)",
+      "entry_frame_bytes": 48,
+      "direct_calls": [
+        "visions::population::diffuseTrail8Rows(unsigned char const*, unsigned char*, int, int, unsigned char, unsigned int, unsigned int)"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "400efbd0",
+      "function": "visions::population::(anonymous namespace)::Reticulum::update(visions::FrameContext const&)",
+      "entry_frame_bytes": 128,
+      "direct_calls": [
+        "visions::population::diffuseTrail8Rows(unsigned char const*, unsigned char*, int, int, unsigned char, unsigned int, unsigned int)"
+      ],
+      "indirect_call_sites": 1
+    },
+    {
+      "address": "400f5924",
+      "function": "loopTask(void*)",
+      "entry_frame_bytes": 32,
+      "direct_calls": [
+        "esp_task_wdt_reset",
+        "loop()",
+        "serialEventRun()",
+        "setup()"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "4010c144",
+      "function": "_svfprintf_r",
+      "entry_frame_bytes": 784,
+      "direct_calls": [
+        "__ssprint_r",
+        "_dtoa_r",
+        "_localeconv_r",
+        "frexp",
+        "get_arg$isra$0"
+      ],
+      "indirect_call_sites": 28
+    },
+    {
+      "address": "401129b0",
+      "function": "_vsnprintf_r",
+      "entry_frame_bytes": 144,
+      "direct_calls": [
+        "_svfprintf_r"
+      ],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "40112a08",
+      "function": "vsnprintf",
+      "entry_frame_bytes": 64,
+      "direct_calls": [
+        "_vsnprintf_r"
+      ],
+      "indirect_call_sites": 1
+    },
+    {
+      "address": "40112bf8",
+      "function": "_dtoa_r",
+      "entry_frame_bytes": 160,
+      "direct_calls": [
+        "_Balloc",
+        "_Bfree",
+        "__d2b",
+        "__hi0bits",
+        "__i2b",
+        "__lshift",
+        "__mcmp",
+        "__mdiff",
+        "__multadd",
+        "__multiply",
+        "__pow5mult",
+        "quorem"
+      ],
+      "indirect_call_sites": 60
+    },
+    {
+      "address": "40113964",
+      "function": "_Balloc",
+      "entry_frame_bytes": 32,
+      "direct_calls": [],
+      "indirect_call_sites": 4
+    },
+    {
+      "address": "40113c3c",
+      "function": "__multiply",
+      "entry_frame_bytes": 48,
+      "direct_calls": [
+        "_Balloc"
+      ],
+      "indirect_call_sites": 1
+    },
+    {
+      "address": "40113d5c",
+      "function": "__pow5mult",
+      "entry_frame_bytes": 32,
+      "direct_calls": [
+        "_Bfree",
+        "__i2b",
+        "__multadd",
+        "__multiply"
+      ],
+      "indirect_call_sites": 2
+    },
+    {
+      "address": "4011c0f8",
+      "function": "visions::population::(anonymous namespace)::Fluid::supportsParallelUpdate() const",
+      "entry_frame_bytes": 32,
+      "direct_calls": [],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "4011c100",
+      "function": "visions::population::(anonymous namespace)::Fluid::~Fluid()",
+      "entry_frame_bytes": 32,
+      "direct_calls": [],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "4011c108",
+      "function": "float visions::population::(anonymous namespace)::sample<float>(float const*, int, int, float, float)",
+      "entry_frame_bytes": 32,
+      "direct_calls": [],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "4011c1bc",
+      "function": "float visions::population::(anonymous namespace)::sample<unsigned char>(unsigned char const*, int, int, float, float)",
+      "entry_frame_bytes": 32,
+      "direct_calls": [],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "4011c270",
+      "function": "_ZZN7visions10population12_GLOBAL__N_18dispatchIZNS0_12fluidProjectEPfS3_S3_S3_S3_iijPNS_15ComputeExecutorEEUljjE0_EEvS5_iT_ENUlPvjjE_4_FUNES8_jj",
+      "entry_frame_bytes": 48,
+      "direct_calls": [],
+      "indirect_call_sites": 0
+    },
+    {
+      "address": "4011c304",
+      "function": "_ZZN7visions10population12_GLOBAL__N_18dispatchIZNS0_15fluidDivergenceEPKfS4_PfiiPNS_15ComputeExecutorEEUljjE_EEvS7_iT_ENUlPvjjE_4_FUNESA_jj",
+      "entry_frame_bytes": 48,
+      "direct_calls": [],
+      "indirect_call_sites": 0
+    }
+  ],
+  "artifact_matching_limit": "The local ELF has its own explicit source identity and digest; this receipt is not silently relabeled as any subsequently published clean firmware artifact.",
+  "linked_elf_source_identity": [
+    "VISIONS_BUILD:3f73f236568d:dirty"
+  ],
+  "named_path_subtotals": {
+    "kernel_format": {
+      "bytes": 3584,
+      "frames": [
+        {
+          "function": "loopTask",
+          "bytes": 32
+        },
+        {
+          "function": "loop (serialInput/commandLine/runKernels inlined)",
+          "bytes": 368
+        },
+        {
+          "function": "kernels::runBenchmark",
+          "bytes": 256
+        },
+        {
+          "function": "kernel check callback",
+          "bytes": 96
+        },
+        {
+          "function": "Telemetry::line",
+          "bytes": 80
+        },
+        {
+          "function": "Telemetry::formatted",
+          "bytes": 1600
+        },
+        {
+          "function": "vsnprintf",
+          "bytes": 64
+        },
+        {
+          "function": "_vsnprintf_r",
+          "bytes": 144
+        },
+        {
+          "function": "_svfprintf_r",
+          "bytes": 784
+        },
+        {
+          "function": "_dtoa_r",
+          "bytes": 160
+        }
+      ]
+    },
+    "status_format": {
+      "bytes": 3632,
+      "frames": [
+        {
+          "function": "loopTask",
+          "bytes": 32
+        },
+        {
+          "function": "loop",
+          "bytes": 368
+        },
+        {
+          "function": "status",
+          "bytes": 400
+        },
+        {
+          "function": "Telemetry::line",
+          "bytes": 80
+        },
+        {
+          "function": "Telemetry::formatted",
+          "bytes": 1600
+        },
+        {
+          "function": "vsnprintf",
+          "bytes": 64
+        },
+        {
+          "function": "_vsnprintf_r",
+          "bytes": 144
+        },
+        {
+          "function": "_svfprintf_r",
+          "bytes": 784
+        },
+        {
+          "function": "_dtoa_r",
+          "bytes": 160
+        }
+      ]
+    },
+    "worker_morphogen_rows": {
+      "bytes": 256,
+      "frames": [
+        {
+          "function": "Esp32Rows::run",
+          "bytes": 32
+        },
+        {
+          "function": "Esp32Rows::loop",
+          "bytes": 48
+        },
+        {
+          "function": "Morphogen row callback",
+          "bytes": 64
+        },
+        {
+          "function": "grayScottQ15RoundedRows",
+          "bytes": 112
+        }
+      ]
+    },
+    "worker_reticulum_rows": {
+      "bytes": 208,
+      "frames": [
+        {
+          "function": "Esp32Rows::run",
+          "bytes": 32
+        },
+        {
+          "function": "Esp32Rows::loop",
+          "bytes": 48
+        },
+        {
+          "function": "Reticulum row callback",
+          "bytes": 48
+        },
+        {
+          "function": "diffuseTrail8Rows",
+          "bytes": 80
+        }
+      ]
+    },
+    "worker_fluid_velocity": {
+      "bytes": 224,
+      "frames": [
+        {
+          "function": "Esp32Rows::run",
+          "bytes": 32
+        },
+        {
+          "function": "Esp32Rows::loop",
+          "bytes": 48
+        },
+        {
+          "function": "Fluid velocity row callback",
+          "bytes": 112
+        },
+        {
+          "function": "sample<float>",
+          "bytes": 32
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "baseline_receipt": "stack-audit-before.json",
+    "runBenchmark_frame_before_bytes": 1856,
+    "runBenchmark_frame_after_bytes": 256,
+    "compiler_frame_reduction_bytes": 1600,
+    "timing_array_payload_bytes": 1616,
+    "arena_used_before_bytes": 56080,
+    "arena_used_after_bytes": 57696,
+    "benchmark_declared_arena_bytes": 65536,
+    "target_existing_arena_reservation_bytes": 84672,
+    "kernel_format_named_subtotal_before_bytes": 5184,
+    "kernel_format_named_subtotal_after_bytes": 3584,
+    "additional_target_arena_reservation_bytes": 0
+  },
+  "task_stack_reservations_bytes": {
+    "arduino_loop": 8192,
+    "display_worker": 4096
+  },
+  "dynamic_entry_note": "Only dynamic compiler report is inherited LovyanGFX IPanel::effect alpha-fill (width-dependent alloca); neither project strip sink invokes it. This inventory is not a closed bound for every library virtual path.",
+  "fluid_compute": {
+    "maccormack_dispatches": 25,
+    "first_order_dispatches": 24,
+    "maximum_row_callback_frame_bytes": 112,
+    "sampling_helper_frame_bytes": 32,
+    "update_caller_frame_bytes": 192,
+    "projection_caller_frame_bytes": 144,
+    "maximum_dispatch_wrapper_caller_frame_bytes": 176,
+    "ownership": "Synchronous per-stage barriers; immutable source planes, disjoint destination rows; swaps and sequential injections outside callbacks"
+  }
+}

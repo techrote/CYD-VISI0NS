@@ -1,0 +1,16 @@
+{
+  "repo": "techrote/CYD-VISI0NS",
+  "number": 34,
+  "url": "https://github.com/techrote/CYD-VISI0NS/pull/34",
+  "title": "[DRAFT/HOLD] HYDROSPHERE-EXPANSION-001 — nine native reflective water worlds",
+  "body": "Stacked experimental successor to #33 at `da539f625b7120abe6fd1323ebb758536d8bdb67`. Adds Mirror Fjords, Sunfire Lagoon, Moonlit Tides, Glass Reef, Kelp Estuary, Bioluminescent Bay, Torrent Gorge, Obsidian Rapids and Celestial Delta. Independent bathymetry, animated surface geometry, slope-offset bottom shading and sampled mirrored land, with three continuous downhill waterways. Native 320×240; 93,184-byte arena (8,192 below inherited ceiling); no PSRAM, full-frame reflection buffer or clock change. Local Release 9/9 dedicated tests PASS, 36,864 steps, 1,728 exact serial/parallel full frames, 16,384 scalar reflected-span comparisons, 576 distinct surface-state samples; all 9 native stills and animations generated. Earlier Kelp reflection failure corrected without weakening the gate. Locally tested code/test/registry/build blobs verified. Hosted Linux/Windows/ESP32/gallery and owner evaluator pending. Approximate sampled reflection and refraction-inspired caustics, not a physical water solver; no physical FPS claim. No hardware/serial access, flash, merge or promotion. See experiments/hydrosphere-expansion-001/README.md.",
+  "head": "renaissance/hydrosphere-expansion-001",
+  "head_sha": "4a9e3046ae5a0edf4e09d3192f1298301ceb6339",
+  "base": "renaissance/aether-expansion-001",
+  "base_sha": "da539f625b7120abe6fd1323ebb758536d8bdb67",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "mergeable": true,
+  "local_ref": "refs/remotes/origin/pr-review-34"
+}

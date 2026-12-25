@@ -1,0 +1,45 @@
+Start testing: Dec 05 07:16 GMT Standard Time
+----------------------------------------------------------
+1/1 Testing: amber003_exact
+1/1 Test: amber003_exact
+Command: "C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-amber-kernel-003/build/Release/amber003_tests.exe"
+Directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-amber-kernel-003/build
+"amber003_exact" start time: Dec 05 07:16 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS specialized quotient cases=2609376
+PASS route preset=0 seed=00000000 compute=0 fixed_steps=640 state=f27d9125c55cf254
+PASS route preset=0 seed=00000000 compute=1 fixed_steps=640 state=f27d9125c55cf254
+PASS route preset=0 seed=414d4252 compute=0 fixed_steps=640 state=f27d9125c55cf254
+PASS route preset=0 seed=414d4252 compute=1 fixed_steps=640 state=f27d9125c55cf254
+PASS route preset=0 seed=11223344 compute=0 fixed_steps=640 state=09a9e49858da7213
+PASS route preset=0 seed=11223344 compute=1 fixed_steps=640 state=09a9e49858da7213
+PASS route preset=0 seed=ffffffff compute=0 fixed_steps=640 state=05b7e536397a08a5
+PASS route preset=0 seed=ffffffff compute=1 fixed_steps=640 state=05b7e536397a08a5
+PASS route preset=1 seed=00000000 compute=0 fixed_steps=640 state=de2ded01ed4a5590
+PASS route preset=1 seed=00000000 compute=1 fixed_steps=640 state=de2ded01ed4a5590
+PASS route preset=1 seed=414d4252 compute=0 fixed_steps=640 state=de2ded01ed4a5590
+PASS route preset=1 seed=414d4252 compute=1 fixed_steps=640 state=de2ded01ed4a5590
+PASS route preset=1 seed=11223344 compute=0 fixed_steps=640 state=2b47adb1e5ea08c8
+PASS route preset=1 seed=11223344 compute=1 fixed_steps=640 state=2b47adb1e5ea08c8
+PASS route preset=1 seed=ffffffff compute=0 fixed_steps=640 state=d62baf1457945d03
+PASS route preset=1 seed=ffffffff compute=1 fixed_steps=640 state=d62baf1457945d03
+PASS route preset=2 seed=00000000 compute=0 fixed_steps=640 state=eeea2eaeac8f8283
+PASS route preset=2 seed=00000000 compute=1 fixed_steps=640 state=eeea2eaeac8f8283
+PASS route preset=2 seed=414d4252 compute=0 fixed_steps=640 state=eeea2eaeac8f8283
+PASS route preset=2 seed=414d4252 compute=1 fixed_steps=640 state=eeea2eaeac8f8283
+PASS route preset=2 seed=11223344 compute=0 fixed_steps=640 state=08c4a4c31a0857dd
+PASS route preset=2 seed=11223344 compute=1 fixed_steps=640 state=08c4a4c31a0857dd
+PASS route preset=2 seed=ffffffff compute=0 fixed_steps=640 state=04e15d88dac47bc2
+PASS route preset=2 seed=ffffffff compute=1 fixed_steps=640 state=04e15d88dac47bc2
+RESOURCE host_reference_object=96 candidate_object=328 job=24 arena=101376 sky=240
+PASS groups=6144 supplied_steps=15360 state_comparisons=26208 full_native_image_comparisons=4800; threepresets/fourseeds/compute0,1/batch1..4/horizonsauto,32,144,80/eightpalettes/immediatecontrols/concurrentpuretilerender/guardedarena/shortrefusal. Hardware NOT-RUN
+<end of output>
+Test time =  16.43 sec
+----------------------------------------------------------
+Test Passed.
+"amber003_exact" end time: Dec 05 07:17 GMT Standard Time
+"amber003_exact" time elapsed: 00:00:16
+----------------------------------------------------------
+
+End testing: Dec 05 07:17 GMT Standard Time

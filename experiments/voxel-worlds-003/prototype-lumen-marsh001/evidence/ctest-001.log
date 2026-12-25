@@ -1,0 +1,25 @@
+Internal ctest changing into directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-lumen-marsh001/build
+UpdateCTestConfiguration  from :C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-lumen-marsh001/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-lumen-marsh001/build/DartConfiguration.tcl
+Test project C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-lumen-marsh001/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: lumen_exact
+
+1: Test command: C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-lumen-marsh001\build\Release\lumen_tests.exe
+1: Working Directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-lumen-marsh001/build
+1: Test timeout computed to be: 300
+1: PASS quotient_and_visibility_cases=7862436
+1: PASS arena_failures=4 native_guarded_worlds=3 route_cells=384 batch_wrap_groups=300 nonfinite_controls=3
+1: PASS exact groups=288 state_pairs=1782 full_RGB565_pairs=918 persistent_worker_calls=720 reverse_partition_calls=288
+1: PASS lumen native exactness/resource bounds; NO TARGET FPS CLAIM
+1/1 Test #1: lumen_exact ......................   Passed    3.44 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   3.45 sec

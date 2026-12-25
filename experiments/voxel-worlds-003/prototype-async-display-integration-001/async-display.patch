@@ -1,0 +1,2647 @@
+diff --git a/platformio.ini b/platformio.ini
+--- a/platformio.ini
++++ b/platformio.ini
+@@ -92,3 +92,14 @@
+   -DVISIONS_ASYNC_ADMISSION_EXPERIMENT=1
+   -DDOUBLE_INDEX_FREERTOS=1
+   -Isrc/platform/esp32/async_admission/private/frozen/include
++
++; Finite fixed-context display experiment; no partition migration or ordinary roster change.
++[env:cyd-serial-ota-async-display]
++extends = env:cyd-serial-ota-amber003
++build_src_flags = -O3 -fstack-usage
++build_flags =
++  ${env:cyd-serial-ota-amber003.build_flags}
++  -DVISIONS_ASYNC_DISPLAY_EXPERIMENT=1
++  -DDOUBLE_INDEX_FREERTOS=1
++  -Isrc/platform/esp32/async_display/private
++  -Isrc/platform/esp32/async_display/private/frozen/include
+diff --git a/src/platform/esp32/async_display/controller.cpp b/src/platform/esp32/async_display/controller.cpp
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/controller.cpp
+@@ -0,0 +1,90 @@
++#if defined(VISIONS_ASYNC_DISPLAY_EXPERIMENT) || defined(VISIONS_ASYNC_DISPLAY_HOST_MODEL)
++#include "controller.h"
++#include <cstring>
++namespace visions::async_display {
++const char* stageName(Stage s){static const char* names[]={"before-release","released","back-allocated","engine-started","demo-complete","engine-stopped","back-freed","idle-grace","restored"};return names[unsigned(s)];}
++bool restore(App& app,const Saved& s,ComputeExecutor* compute){
++ if(!app.select(s.index,s.preset,s.seed,s.model))return false;app.setParameters(s.params.x,s.params.y);app.setPalette(s.palette);
++ if(!app.setHorizonRow(s.horizon))return false;app.scene()->setHorizonRow(s.horizon,app.parameters());
++ app.setComputeExecutor(compute);app.setPaused(s.paused);app.setHud(s.hud);app.cancelInput();return app.healthy()&&app.frame()==0&&std::strcmp(app.scene()->info().id,s.scene)==0;
++}
++namespace {
++class TimedSink final:public display::Sink {
++ public:TimedSink(display::Sink& sink,kd::Clock clock):sink_(sink),clock_(clock){}
++ bool beginFrame()override{waited=false;return sink_.beginFrame();}
++ bool prepare(display::Rect r,uint16_t* p)override{return sink_.prepare(r,p);}
++ bool submit(display::Rect r,uint16_t* p)override{return sink_.submit(r,p);}
++ bool wait()override{const bool okay=sink_.wait();last_wait=clock_.now();waited=true;return okay;}
++ void endFrame()override{sink_.endFrame();}
++ uint64_t last_wait=0;bool waited=false;
++ private:display::Sink& sink_;kd::Clock clock_;
++};
++}
++Result run(App& app,void* primary,size_t capacity,ComputeExecutor* compute,Session& session,display::Sink& sink,uint16_t* first,uint16_t* second,size_t strip_pixels,const Request& request,const Hooks& h,kd::Clock clock){
++ Result r;
++ if(!app.healthy()||!primary||capacity<kPrimaryBytes||session.active()||session.quarantined()||request.presents<1||request.presents>128||(request.steps!=1&&request.steps!=4)||!h.drain||!h.allocate_back||!h.free_back||!h.invalidate||!h.sample||!clock.function){r.outcome="admission-precondition";return r;}
++ const char* id=app.scene()->info().id;if(!id||std::strlen(id)>=sizeof(r.saved.scene)){r.outcome="scene-id-too-long";return r;}
++ auto& s=r.saved;std::memcpy(s.scene,id,std::strlen(id)+1);s.index=app.index();s.preset=app.preset();s.seed=app.seed();s.prior_step=app.frame();s.model=app.model();s.palette=app.paletteIndex();s.params=app.parameters();s.horizon=int16_t(app.horizonRow());s.paused=app.paused();s.hud=app.hud();
++ // Preserve palette bytes before releasing Scene. App is not queried in-loop.
++ const Palette colors=app.palette();
++ auto observe=[&](Stage phase){if(h.observe&&!h.observe(h.context,phase))r.observations_ok=false;};
++ observe(Stage::BeforeRelease);if(!r.observations_ok||!h.drain(h.context)){r.outcome="initial-drain";return r;}
++ app.setPaused(true);app.cancelInput();app.setComputeExecutor(nullptr);app.release();r.released=true;r.arena_quarantined=true;observe(Stage::Released);
++ void* back=nullptr;
++ if(!r.observations_ok)r.outcome="resource-record";
++ else if(!(back=h.allocate_back(h.context,kBackBytes)))r.outcome="back-allocation";
++ else {
++  r.back_allocated=true;observe(Stage::BackAllocated);
++  Start start;start.map_front=primary;start.map_front_bytes=kPrimaryBytes;start.back=back;start.back_bytes=kBackBytes;start.first=first;start.second=second;start.strip_capacity_pixels=strip_pixels;start.seed=r.private_seed;start.preset=s.preset;start.palette=&colors;start.params=s.params;start.horizon=s.horizon;start.strip_rows=16;start.prepare=true;
++  if(!r.observations_ok)r.outcome="resource-record";
++  else if(!session.begin(start))r.outcome="engine-begin";
++  else {
++   r.started=true;observe(Stage::EngineStarted);r.outcome="completed";TimedSink timed(sink,clock);uint64_t previous_completion=0;unsigned context_index=0;
++   if(!r.observations_ok)r.outcome="resource-record";
++   else for(unsigned i=0;i<request.presents;++i){
++    FrameContext contexts[4];for(unsigned n=0;n<request.steps;++n){contexts[n].frame=context_index+n;contexts[n].time_ms=(context_index+n)*1000u/60u;contexts[n].params=s.params;contexts[n].horizon_row=s.horizon;contexts[n].compute=nullptr;}
++    Metric metric;const uint64_t began=clock.now();
++    if(!session.prepare(contexts,request.steps,colors,i+1)){r.outcome="queue-rejected";break;}++r.queued;context_index+=request.steps;
++    const uint64_t after_queue=clock.now();const bool advanced=session.presentAndPromote(timed,metric.frame,clock);const uint64_t completed=clock.now();
++    metric.queue_us=after_queue-began;metric.owner_cycle_us=completed-began;
++    const auto advance=completed-after_queue;
++    if(advance<metric.frame.pipeline.present_us){r.metadata_ok=false;r.outcome="clock-order";break;}
++    metric.advance_outside_present_us=advance-metric.frame.pipeline.present_us;
++    if(metric.frame.completed){
++     ++r.displayed;r.last_displayed_frame=metric.frame.presented_scene_frame;r.last_displayed_sequence=metric.frame.presented_sequence;r.last_displayed_revision=metric.frame.presented_revision;
++     if(!timed.waited||metric.frame.presented_sequence!=i||metric.frame.presented_scene_frame!=i*request.steps||metric.frame.presented_revision!=i){r.metadata_ok=false;r.outcome="display-metadata";break;}
++     metric.display_interval_us=i?timed.last_wait-previous_completion:0;previous_completion=timed.last_wait;
++     if(!h.sample(h.context,i,metric)){r.outcome="sample-record";break;}++r.recorded;
++    }
++    if(!advanced){r.outcome="present-or-advance";break;}
++    if(metric.frame.prepared_sequence!=i+1||metric.frame.prepared_scene_frame!=(i+1)*request.steps||metric.frame.prepared_revision!=i+1){r.metadata_ok=false;r.outcome="prepare-metadata";break;}
++    if(h.yield_frame)h.yield_frame(h.context);
++   }
++   const auto front=session.frontInfo();r.final_prepared_frame=front.scene_frame;r.final_prepared_sequence=front.sequence;observe(Stage::DemoComplete);
++  }
++ }
++ if(session.active()){
++  if(!(h.stop_session?h.stop_session(h.context,session):session.stop())){r.actor=session.stats();r.job_info_valid=true;r.outcome="engine-stop-quarantine";return r;}
++  r.actor=session.stats();r.job_info_valid=true;
++ }
++ r.stopped=true;observe(Stage::EngineStopped);if(back)h.free_back(h.context,back);observe(Stage::BackFreed);
++ if(h.idle_grace)h.idle_grace(h.context);observe(Stage::IdleGrace);r.arena_quarantined=false;
++ r.restored=h.restore?h.restore(h.context,app,s):restore(app,s,compute);if(r.restored)app.setComputeExecutor(compute);
++ if(!r.restored){app.release();app.setPaused(true);app.setComputeExecutor(nullptr);r.outcome="scene-restore";}
++ h.invalidate(h.context);observe(Stage::Restored);
++ r.pass=r.restored&&r.observations_ok&&r.metadata_ok&&r.job_info_valid&&std::strcmp(r.outcome,"completed")==0&&r.displayed==request.presents&&r.recorded==request.presents&&r.queued==request.presents&&r.actor.accepted_jobs==request.presents&&r.actor.completed_jobs==request.presents&&r.actor.completed_contexts==uint64_t(request.presents)*request.steps&&r.actor.promoted_jobs==request.presents&&r.actor.sync_errors==0&&!r.actor.failed&&!r.actor.active&&!r.actor.producer_busy&&!r.actor.presenting;
++ return r;
++}
++bool parse(std::string_view text,Request& out,bool& recognized){
++ recognized=false;std::string_view words[5];unsigned count=0;size_t pos=0;
++ while(pos<text.size()){while(pos<text.size()&&(text[pos]==' '||text[pos]=='\t'))++pos;if(pos==text.size())break;const auto first=pos;while(pos<text.size()&&text[pos]!=' '&&text[pos]!='\t')++pos;if(count<5)words[count]=text.substr(first,pos-first);++count;}
++ const unsigned name=count&&!words[0].empty()&&words[0][0]=='@'?1:0;
++ if(count<=name||words[name]!="asyncdisplay")return false;recognized=true;
++ if(text.size()>159||count!=name+3)return false;for(unsigned char ch:text)if((ch<32&&ch!='\t')||ch>126)return false;
++ auto decimal=[](std::string_view word,uint32_t maximum,uint32_t& value){value=0;if(word.empty())return false;for(char c:word){if(c<'0'||c>'9'||unsigned(c-'0')>maximum||value>(maximum-unsigned(c-'0'))/10)return false;value=value*10+unsigned(c-'0');}return true;};
++ uint32_t id=0,presents=0,steps=0;if(name&&!decimal(words[0].substr(1),UINT32_MAX,id))return false;
++ if(!decimal(words[name+1],128,presents)||!presents||!decimal(words[name+2],4,steps)||(steps!=1&&steps!=4))return false;
++ out={id,unsigned(presents),unsigned(steps)};return true;
++}
++}
++#endif
+diff --git a/src/platform/esp32/async_display/controller.h b/src/platform/esp32/async_display/controller.h
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/controller.h
+@@ -0,0 +1,30 @@
++#pragma once
++#include "session.h"
++#include "visions/app.h"
++#include <string_view>
++namespace visions::async_display {
++constexpr size_t kPrimaryBytes=101376,kBackBytes=76800;
++struct Saved {char scene[48]{};size_t index=0;unsigned preset=0,palette=0;uint32_t seed=0,prior_step=0;SceneModel model=SceneModel::Default;Parameters params{};int16_t horizon=-1;bool paused=false,hud=false;};
++struct Request {uint32_t id=0;unsigned presents=0,steps=0;};
++enum class Stage:uint8_t {BeforeRelease,Released,BackAllocated,EngineStarted,DemoComplete,EngineStopped,BackFreed,IdleGrace,Restored};
++const char* stageName(Stage);
++struct Metric {uint64_t queue_us=0,advance_outside_present_us=0,owner_cycle_us=0,display_interval_us=0;Frame frame{};};
++struct Hooks {
++ void* context=nullptr;bool(*drain)(void*)=nullptr;void*(*allocate_back)(void*,size_t)=nullptr;void(*free_back)(void*,void*)=nullptr;
++ bool(*observe)(void*,Stage)=nullptr;bool(*sample)(void*,unsigned,const Metric&)=nullptr;
++ void(*yield_frame)(void*)=nullptr;void(*idle_grace)(void*)=nullptr;void(*invalidate)(void*)=nullptr;
++ bool(*restore)(void*,App&,const Saved&)=nullptr;
++ bool(*stop_session)(void*,Session&)=nullptr; // host fault injection; true means joined+retired
++};
++struct Result {
++ Saved saved{};di::Stats actor{};const char* outcome="not-started";
++ uint32_t private_seed=0x414d4252u;unsigned displayed=0,recorded=0,queued=0;
++ uint32_t last_displayed_frame=0,final_prepared_frame=0;uint64_t last_displayed_sequence=0,last_displayed_revision=0,final_prepared_sequence=0;
++ bool pass=false,released=false,back_allocated=false,started=false,stopped=false,restored=false,arena_quarantined=false,observations_ok=true,metadata_ok=true,job_info_valid=false;
++};
++bool restore(App&,const Saved&,ComputeExecutor*);
++// One core1 caller owns App/strips/SPI. No normal command/input/OTA callback is
++// serviced inside the loan. Session must persist if joined stop fails.
++Result run(App&,void* primary,size_t capacity,ComputeExecutor*,Session&,display::Sink&,uint16_t* first,uint16_t* second,size_t strip_pixels,const Request&,const Hooks&,kd::Clock);
++bool parse(std::string_view,Request&,bool& recognized);
++}
+diff --git a/src/platform/esp32/async_display/engine.cpp b/src/platform/esp32/async_display/engine.cpp
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/engine.cpp
+@@ -0,0 +1,4 @@
++#if defined(VISIONS_ASYNC_DISPLAY_EXPERIMENT) || defined(VISIONS_ASYNC_DISPLAY_HOST_MODEL)
++#include "double_index.inc"
++
++#endif
+diff --git a/src/platform/esp32/async_display/private/candidate/amber_kernel.inc b/src/platform/esp32/async_display/private/candidate/amber_kernel.inc
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/candidate/amber_kernel.inc
+@@ -0,0 +1,425 @@
++#include "async_display_kernel/population/common.h"
++#include "async_display_kernel/population/signed_quotient_stepper.h"
++#include "async_display_kernel/population/voxel_projection.h"
++#include "../frozen/stormglass_v2m.h"
++
++#include <array>
++#include <algorithm>
++#include <cmath>
++#include <cstring>
++
++namespace async_display_kernel { namespace population {
++#if defined(VISIONS_BATCH_INSTRUMENT)
++extern uint64_t gBatchProjectionCallsM;
++#endif
++namespace {
++
++constexpr unsigned kMapSide = 128u;
++constexpr unsigned kHeightBytes = kMapSide * kMapSide;
++constexpr unsigned kMaterialBytes = kHeightBytes / 2u;
++constexpr unsigned kImageBytes = unsigned(kWidth * kHeight);
++constexpr unsigned kArenaBytes = kHeightBytes + kMaterialBytes + kImageBytes;
++constexpr unsigned kDepthStep = 4u;
++constexpr unsigned kMaxDepth = 168u;
++constexpr unsigned kSamples = kMaxDepth / kDepthStep;
++constexpr int kFocal = 224;
++constexpr int kDefaultHorizon = 76;
++constexpr uint32_t kSeed = 0x414d4252u;
++constexpr uint32_t kWorldMaskQ8 = (kMapSide * 256u) - 1u;
++
++static_assert(kArenaBytes == 101376u, "v2m arena contract changed");
++static_assert(kSamples == 42u, "v2m projection sample count changed");
++static_assert(unsigned(kWidth) * kSamples == 13440u, "v2m projection ceiling changed");
++static_assert((255 - 12) * kFocal < 65536, "v2m reciprocal bound changed");
++
++enum Material : uint8_t { Air = 0, AmberSand = 1, Basalt = 2, Glass = 3, Water = 4 };
++
++constexpr std::array<uint16_t, kMaxDepth + 1u> makeReciprocalTable() {
++  std::array<uint16_t, kMaxDepth + 1u> values{};
++  for (unsigned z = 2; z <= kMaxDepth; ++z)
++    values[z] = uint16_t(65536u / z);
++  return values;
++}
++constexpr auto kReciprocals = makeReciprocalTable();
++
++const SceneInfo kInfo = {
++  "stormglass-v2m", "AMBER SHEAR", "Voxel canyon",
++  "Low flight through fractured ochre shelves and glowing shear seams",
++  "Route pace", "Camera eye height",
++  {"Saffron Divide", "Copper Haze", "Obsidian Glass"},
++  kArenaBytes, kSeed
++};
++
++int wrapDelta(int a, int b) {
++  int d = a - b;
++  if (d > 64) d -= 128;
++  if (d < -64) d += 128;
++  return d;
++}
++
++int centerlineQ8(int yQ8) {
++  const uint32_t phase = uint32_t(yQ8) * 2u;
++  return 64 * 256 + sine(phase) * (5 * 256) / 32768 +
++         sine(phase * 2u + 11700u) * (2 * 256) / 32768;
++}
++
++unsigned terrainNoise(uint32_t seed, unsigned x, unsigned y) {
++  const unsigned coarse = mix(seed ^ ((x / 16u) * 0x9e3779b9u) ^ ((y / 16u) * 0x85ebca6bu));
++  const unsigned fine = mix(seed ^ (x * 0x27d4eb2du) ^ (y * 0x165667b1u));
++  return ((coarse >> 20) & 31u) * 4u + ((fine >> 25) & 7u);
++}
++
++unsigned loadMaterial(const uint8_t* packed, unsigned index) {
++  return (packed[index >> 1] >> ((index & 1u) * 4u)) & 15u;
++}
++
++void storeMaterial(uint8_t* packed, unsigned index, unsigned material) {
++  uint8_t& cell = packed[index >> 1];
++  if (index & 1u) cell = uint8_t((cell & 0x0fu) | ((material & 15u) << 4));
++  else cell = uint8_t((cell & 0xf0u) | (material & 15u));
++}
++
++class AmberShear final : public Scene {
++ public:
++  explicit AmberShear(bool optimized = true)
++#if !defined(ARDUINO)
++      : optimized_(optimized)
++#endif
++  { (void)optimized; }
++
++  void labBindImage(uint8_t* image) { image_=image; }
++  void labCapture(uint32_t& seed,uint32_t& frame,uint32_t& cy,int& cx,uint32_t& angle,
++                  unsigned& preset,int& horizon,int& overrideRow,int& eye)const {
++    seed=seed_;frame=frame_;cy=cameraYQ8_;cx=cameraXQ8_;angle=angle_;
++    preset=preset_;horizon=horizon_;overrideRow=horizonOverride_;eye=cameraEye_;
++  }
++  const SceneInfo& info() const override { return kInfo; }
++  bool init(Arena& arena, uint32_t seed, unsigned preset) override {
++    height_ = arena.array<uint8_t>(kHeightBytes);
++    material_ = arena.array<uint8_t>(kMaterialBytes);
++    image_ = arena.array<uint8_t>(kImageBytes);
++    if (!height_ || !material_ || !image_) return false;
++    seed_ = seed ? seed : kSeed;
++    preset_ = preset % kPresetCount;
++    frame_ = 0;
++    cameraYQ8_ = 18 * 256;
++    cameraXQ8_ = centerlineQ8(int(cameraYQ8_)) & int(kWorldMaskQ8);
++    horizonOverride_ = -1;
++    maxHeight_ = 0;
++    std::memset(material_, 0, kMaterialBytes);
++    buildWorld();
++    angle_ = computeYaw(cameraYQ8_);
++    project(unit(0.5f));
++    return !arena.failed() && arena.used() == kArenaBytes;
++  }
++
++  void setHorizonRow(int16_t row, const Parameters& parameters) override {
++    horizonOverride_ = row;
++    project(parameters.y);
++  }
++
++  void update(const FrameContext& f) override {
++#if !defined(ARDUINO)
++    counts_ = {};
++#endif
++    horizonOverride_ = f.horizon_row;
++    const unsigned pace = unsigned(unit(f.params.x) * 255.0f + 0.5f);
++    const int stepQ8 = 84 + int(pace * 74u / 255u);
++    cameraYQ8_ = (cameraYQ8_ + uint32_t(stepQ8)) & kWorldMaskQ8;
++    cameraXQ8_ = centerlineQ8(int(cameraYQ8_)) & int(kWorldMaskQ8);
++    angle_ = computeYaw(cameraYQ8_);
++    ++frame_;
++    project(f.params.y);
++  }
++
++  void updateBatch(const FrameContext* frames,unsigned count) override {
++    if(!count)return;
++    for(unsigned i=0;i<count;++i) {
++      const auto& f=frames[i];
++  #if !defined(ARDUINO)
++      counts_ = {};
++  #endif
++      horizonOverride_ = f.horizon_row;
++      const unsigned pace = unsigned(unit(f.params.x) * 255.0f + 0.5f);
++      const int stepQ8 = 84 + int(pace * 74u / 255u);
++      cameraYQ8_ = (cameraYQ8_ + uint32_t(stepQ8)) & kWorldMaskQ8;
++      cameraXQ8_ = centerlineQ8(int(cameraYQ8_)) & int(kWorldMaskQ8);
++      angle_ = computeYaw(cameraYQ8_);
++      ++frame_;
++
++
++    }
++    const auto& f=frames[count-1];
++    project(f.params.y);
++  }
++
++  void renderSpan(int x, int y, int count, uint16_t* dst, const RenderContext& render) const override {
++    for (int i = 0; i < count; ++i) {
++      const unsigned code = image_[unsigned(y * kWidth + x + i)];
++      if (code) dst[i] = render.palette[code];
++      else dst[i] = skyColor(x + i, y, render.palette);
++    }
++  }
++
++  uint64_t stateHash() const override {
++    uint64_t h = hashBytes(height_, kHeightBytes);
++    h = hashBytes(material_, kMaterialBytes, h);
++    h = hashBytes(image_, kImageBytes, h);
++    h = hashWord(h, seed_);
++    h = hashWord(h, preset_);
++    h = hashWord(h, frame_);
++    h = hashWord(h, cameraXQ8_);
++    h = hashWord(h, cameraYQ8_);
++    h = hashWord(h, angle_);
++    h = hashWord(h, uint32_t(horizon_));
++    return hashWord(h, uint32_t(horizonOverride_));
++  }
++
++#if !defined(ARDUINO)
++  WorkCounts counts() const { return counts_; }
++#endif
++
++ private:
++  uint8_t* height_ = nullptr;
++  uint8_t* material_ = nullptr;
++  uint8_t* image_ = nullptr;
++  uint32_t seed_ = kSeed;
++  uint32_t frame_ = 0;
++  uint32_t cameraYQ8_ = 0;
++  int cameraXQ8_ = 0;
++  uint32_t angle_ = 0;
++  unsigned preset_ = 0;
++  int horizonOverride_ = -1;
++  int horizon_ = kDefaultHorizon;
++  int cameraEye_ = 56;
++  int maxHeight_ = 0;
++#if !defined(ARDUINO)
++  WorkCounts counts_{};
++#endif
++#if !defined(ARDUINO)
++  bool optimized_ = true;
++#endif
++
++  int computeYaw(uint32_t yQ8) const {
++    const int before = centerlineQ8(int((yQ8 - 512u) & kWorldMaskQ8));
++    const int after = centerlineQ8(int((yQ8 + 512u) & kWorldMaskQ8));
++    const int slope = (after - before) / 4;
++    const int yawShift = std::max(-5200, std::min(5200, slope * 19));
++    return 16384 - yawShift;
++  }
++
++  void buildWorld() {
++    const int riverWidth = preset_ == 1 ? 4 : 3;
++    const int bankWidth = preset_ == 2 ? 9 : 7;
++    for (unsigned y = 0; y < kMapSide; ++y) {
++      const int center = (centerlineQ8(int(y * 256u)) >> 8) & 127;
++      const int bend = (sine(y * 941u + seed_) / 16000);
++      for (unsigned x = 0; x < kMapSide; ++x) {
++        const unsigned i = y * kMapSide + x;
++        const int d = std::abs(wrapDelta(int(x), center + bend));
++        const unsigned n = terrainNoise(seed_, x, y);
++        int h = 0;
++        unsigned mat = Air;
++        if (d <= riverWidth) {
++          h = 14 + int((n >> 4) & 3u);
++          mat = Water;
++        } else if (d <= bankWidth) {
++          h = 20 + int(n / 11u);
++          mat = AmberSand;
++        } else if (d <= 24) {
++          const int tier = (d - bankWidth + int((n >> 5) & 1u)) / 3;
++          h = 36 + tier * (preset_ == 2 ? 13 : 11) + int(n / 8u);
++          h = (h / 5) * 5;
++          mat = (tier % 3 == 0) ? Glass : (tier % 3 == 1 ? AmberSand : Basalt);
++          // Sparse glass seams cross the stratified wall at oblique angles.
++          const unsigned seam = (x * 7u + y * 3u + (seed_ >> 6)) & 63u;
++          if (seam < 3u && d > bankWidth + 2) mat = Glass;
++        } else {
++          h = 178 + int((n >> 2) & 27u);
++          mat = Basalt;
++        }
++        // Paired low ridges shape the route without enclosing the river.
++        if (d > riverWidth + 1 && d < bankWidth + 2 && ((x + 5u * y) & 15u) < 2u)
++          h += 8;
++        height_[i] = uint8_t(std::max(0, std::min(255, h)));
++        storeMaterial(material_, i, mat);
++        maxHeight_ = std::max(maxHeight_, h);
++      }
++    }
++  }
++
++  int horizonForFrame() const {
++    if (horizonOverride_ >= 32 && horizonOverride_ <= 144) return horizonOverride_;
++    return kDefaultHorizon + sine(frame_ * 17u) / 9000;
++  }
++
++  int eyeForParameter(float value) const {
++    const unsigned p = unsigned(unit(value) * 255.0f + 0.5f);
++    return 48 + int(p * 25u / 255u);
++  }
++
++  int materialBase(unsigned mat) const {
++    if (mat == Water) return preset_ == 0 ? 55 : preset_ == 1 ? 93 : 43;
++    if (mat == Glass) return preset_ == 0 ? 202 : preset_ == 1 ? 172 : 223;
++    if (mat == Basalt) return preset_ == 0 ? 53 : preset_ == 1 ? 47 : 61;
++    return preset_ == 0 ? 151 : preset_ == 1 ? 123 : 181;
++  }
++
++  uint16_t skyColor(int x, int y, const Palette& palette) const {
++    const int horizon = horizon_;
++    const int band = std::min(40, y * 42 / std::max(1, horizon));
++    int color = (preset_ == 2 ? 10 : preset_ == 1 ? 18 : 12) + band;
++    const int sunX = 218 + sine(frame_ * 9u) / 10000;
++    const int sunY = std::max(3, horizon - 22);
++    if (std::abs(x - sunX) < 9 && std::abs(y - sunY) < 5) color += 30;
++    return palette[unsigned(std::max(1, std::min(250, color)))];
++  }
++
++  int fogTarget() const {
++    return preset_ == 0 ? 63 : preset_ == 1 ? 83 : 51;
++  }
++
++  void fillSpanReference(int x, int top, int bottom, unsigned depth, int eye,
++                         int numerator, unsigned wx, unsigned wy, unsigned mat,
++                         int base, int fog, int target) {
++    const int rim = mat == Glass ? 16 : mat == Water ? 7 : 11;
++    for (int y = bottom; y > top; --y) {
++#if !defined(ARDUINO)
++      ++counts_.row_diasync_display_kernel;
++#endif
++      const int elevation = eye - ((y - horizon_) * int(depth)) / kFocal;
++      const bool dark = ((elevation + int(wx * 3u + wy)) & 15) < 2;
++      const bool lit = ((elevation + int(wx + wy * 2u + frame_ / 4u)) & 31) < 3;
++      int color = base - (dark ? 21 : 0) + (lit ? 11 : 0);
++#if !defined(ARDUINO)
++      ++counts_.fog_evaluations;
++#endif
++      color = voxelFog(color, target, fog);
++      if (y == top) color += rim;
++      image_[unsigned(y * kWidth + x)] = uint8_t(std::max(1, std::min(255, color)));
++    }
++    const int y = top;
++#if !defined(ARDUINO)
++    ++counts_.row_diasync_display_kernel;
++#endif
++    const int elevation = eye - ((y - horizon_) * int(depth)) / kFocal;
++    const bool dark = ((elevation + int(wx * 3u + wy)) & 15) < 2;
++    const bool lit = ((elevation + int(wx + wy * 2u + frame_ / 4u)) & 31) < 3;
++    int color = base - (dark ? 21 : 0) + (lit ? 11 : 0);
++#if !defined(ARDUINO)
++    ++counts_.fog_evaluations;
++#endif
++    color = voxelFog(color, target, fog) + rim;
++    image_[unsigned(y * kWidth + x)] = uint8_t(std::max(1, std::min(255, color)));
++    (void)numerator;
++  }
++
++  void fillSpanOptimized(int x, int top, int bottom, unsigned depth, int eye,
++                         unsigned wx, unsigned wy, unsigned mat, int base,
++                         int fog, int target) {
++    const int rim = mat == Glass ? 16 : mat == Water ? 7 : 11;
++    // One shade table per span; the hot loop selects among the four results.
++    const int plain = voxelFog(base, target, fog);
++    const int dark = voxelFog(base - 21, target, fog);
++    const int lit = voxelFog(base + 11, target, fog);
++    const int darkLit = voxelFog(base - 10, target, fog);
++#if !defined(ARDUINO)
++    counts_.fog_evaluations += 4;
++    ++counts_.stepper_spans;
++#endif
++    int y = bottom;
++    detail::SignedQuotientStepper elevation(y - horizon_, depth, kFocal);
++    for (; y > top; --y) {
++      const int e = elevation.atEye(eye);
++      const bool isDark = ((e + int(wx * 3u + wy)) & 15) < 2;
++      const bool isLit = ((e + int(wx + wy * 2u + frame_ / 4u)) & 31) < 3;
++      const int color = isDark ? (isLit ? darkLit : dark) : (isLit ? lit : plain);
++      image_[unsigned(y * kWidth + x)] = uint8_t(std::max(1, std::min(255, color)));
++      elevation.descend();
++    }
++    const int e = elevation.atEye(eye);
++    const bool isDark = ((e + int(wx * 3u + wy)) & 15) < 2;
++    const bool isLit = ((e + int(wx + wy * 2u + frame_ / 4u)) & 31) < 3;
++    const int color = isDark ? (isLit ? darkLit : dark) : (isLit ? lit : plain);
++    image_[unsigned(top * kWidth + x)] = uint8_t(std::max(1, std::min(255, color + rim)));
++  }
++
++  void project(float altitude) {
++#if defined(VISIONS_BATCH_INSTRUMENT)
++    ++gBatchProjectionCallsM;
++#endif
++    std::fill(image_, image_ + kImageBytes, uint8_t(0));
++    horizon_ = horizonForFrame();
++    cameraEye_ = eyeForParameter(altitude);
++    const int dirX = sine(angle_ + 16384u);
++    const int dirY = sine(angle_);
++    const int fogTargetValue = fogTarget();
++    const int heightBudget = (maxHeight_ - cameraEye_) * kFocal;
++    for (int x = 0; x < kWidth; ++x) {
++      const int rayX = (dirX - dirY * (x - kWidth / 2) / 224) / 128;
++      const int rayY = (dirY + dirX * (x - kWidth / 2) / 224) / 128;
++      int sx = cameraXQ8_ + rayX * 2;
++      int sy = int(cameraYQ8_) + rayY * 2;
++      int ceiling = kHeight;
++      int lastDepth = int(kMaxDepth);
++      for (unsigned depth = kDepthStep; int(depth) <= lastDepth && ceiling > 0; depth += kDepthStep) {
++        const unsigned wx = unsigned(sx >> 8) & 127u;
++        const unsigned wy = unsigned(sy >> 8) & 127u;
++        sx += rayX;
++        sy += rayY;
++        const unsigned mapI = wy * kMapSide + wx;
++        const int h = height_[mapI];
++        const int numerator = (cameraEye_ - h) * kFocal;
++#if !defined(ARDUINO)
++        ++counts_.projection_visits;
++#endif
++        if (!voxelVisible(numerator, int(depth), ceiling - horizon_)) continue;
++        const unsigned mat = loadMaterial(material_, mapI);
++        if (mat == Air) continue;
++#if !defined(ARDUINO)
++        ++counts_.accepted_spans;
++#endif
++        const int top = std::max(0, horizon_ + voxelDivideByDepth(
++            numerator, depth, kReciprocals[depth]));
++        if (top >= ceiling) continue;
++        const int lightDx = h - height_[wy * kMapSide + ((wx + 1u) & 127u)];
++        const int lightDy = h - height_[((wy + 1u) & 127u) * kMapSide + wx];
++        const int glancing = std::max(-10, std::min(28, 12 + lightDx * 3 - lightDy * 2));
++        const int ripple = mat == Water
++            ? sine(uint32_t(wx * 3100u + wy * 870u) + (frame_ >> 2) * 31u) / 6200 : 0;
++        const int base = materialBase(mat) + glancing + ripple;
++        const int fog = std::min(224, std::max(0, int(depth) - 48) * 2);
++#if !defined(ARDUINO)
++        if (optimized_)
++#endif
++          fillSpanOptimized(x, top, ceiling - 1, depth, cameraEye_, wx, wy, mat,
++                            base, fog, fogTargetValue);
++#if !defined(ARDUINO)
++        else
++          fillSpanReference(x, top, ceiling - 1, depth, cameraEye_, numerator,
++                            wx, wy, mat, base, fog, fogTargetValue);
++#endif
++        ceiling = top;
++        lastDepth = voxelLastDepth(lastDepth, ceiling - horizon_, heightBudget);
++      }
++    }
++  }
++};
++
++static_assert(sizeof(AmberShear) < 4096u, "v2m scene object unexpectedly large");
++
++} // namespace
++
++Scene* makeDoubleIndexKernelUnused() { return new (std::nothrow) AmberShear(true); }
++
++#if !defined(ARDUINO)
++Scene* makeDoubleIndexKernelSlowUnused() { return new (std::nothrow) AmberShear(false); }
++bool readDoubleIndexKernelWork(const Scene* scene, WorkCounts& out) {
++  const auto* typed = dynamic_cast<const AmberShear*>(scene);
++  if (!typed) return false;
++  out = typed->counts();
++  return true;
++}
++#endif
++
++}} // namespace async_display_kernel::population
+diff --git a/src/platform/esp32/async_display/private/double_index.h b/src/platform/esp32/async_display/private/double_index.h
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/double_index.h
+@@ -0,0 +1,65 @@
++#pragma once
++#include "async_display_kernel/display/pipeline.h"
++#include <cstddef>
++#include <cstdint>
++
++namespace async_display_kernel::double_index {
++constexpr size_t kMapBytes=24576;
++constexpr size_t kCacheBytes=76800;
++constexpr size_t kMapFrontBytes=kMapBytes+kCacheBytes;
++constexpr size_t kArenaBytes=kMapBytes+2*kCacheBytes;
++struct StorageSpan {void* memory=nullptr;size_t bytes=0;};
++struct Hook { bool (*before_job)(void*)=nullptr; void* context=nullptr; };
++enum class ProducerStrategy:uint8_t {Sequential,Batched};
++struct FrontInfo {
++  uint64_t generation=0,sequence=0,state_hash=0,context_hash=0;
++  bool state_hash_valid=false,context_hash_valid=false;
++  uint32_t scene_frame=0;
++  unsigned preset=0,contexts=0;
++  int horizon=0;
++};
++struct Stats {
++  uint64_t accepted_jobs=0,completed_jobs=0,cancelled_jobs=0,promoted_jobs=0;
++  uint64_t accepted_contexts=0,completed_contexts=0,overlap_observations=0;
++  bool producer_busy=false,ready=false,presenting=false,failed=false,active=false;
++  bool resetting=false,quiescing=false,stopping=false;
++  ProducerStrategy strategy=ProducerStrategy::Batched;
++  bool context_audit=false;
++  uint32_t sync_errors=0;
++  size_t worker_stack_hwm_bytes=0;
++};
++// Isolated host/FreeRTOS laboratory. One persistent producer, one owner/presenter,
++// one copied job (1..4 contexts), two externally owned indexed caches.
++// No job borrows a ComputeExecutor; non-null FrameContext.compute is rejected.
++class Engine {
++ public:
++  Engine()=default;
++  ~Engine();
++  Engine(const Engine&)=delete;Engine& operator=(const Engine&)=delete;
++  bool begin(void* storage,size_t bytes,uint32_t seed,unsigned preset,
++             const Palette&,Parameters={},int16_t horizon=-1,Hook={},
++             ProducerStrategy=ProducerStrategy::Batched,bool audit_contexts=false);
++  bool beginSplit(StorageSpan map_front,StorageSpan back,uint32_t seed,unsigned preset,
++             const Palette&,Parameters={},int16_t horizon=-1,Hook={},
++             ProducerStrategy=ProducerStrategy::Batched,bool audit_contexts=false);
++  bool submit(const FrameContext*,unsigned count,const Palette&);
++  bool waitReady();
++  bool promote();
++  bool present(display::Pipeline&,display::Sink&,display::SerialRows&,
++               display::FrameStats&,display::Clock={},display::ServiceHook={});
++  // Accepted contexts finish exactly once; cancellation discards publication.
++  // Blocking lifecycle calls from this thread's active presentation reject.
++  bool cancel();
++  bool drain();
++  bool reset(uint32_t seed,unsigned preset,const Palette&,Parameters={},int16_t horizon=-1);
++  bool stop();
++  FrontInfo frontInfo(bool compute_hash=false)const;
++  FrontInfo producerInfo(bool compute_hash=false)const;
++  Stats stats()const;
++  static size_t objectBytes();
++ private:
++  friend struct ResourceProbe;
++  struct Impl;Impl* impl_=nullptr;
++};
++Scene* makeDoubleIndexReference();
++} // namespace async_display_kernel::double_index
+diff --git a/src/platform/esp32/async_display/private/double_index.inc b/src/platform/esp32/async_display/private/double_index.inc
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/double_index.inc
+@@ -0,0 +1,255 @@
++#include "double_index.h"
++#include "platform.h"
++#include "candidate/amber_kernel.inc"
++#include <array>
++#include <cmath>
++#include <exception>
++
++namespace async_display_kernel::population { Scene* makeDoubleIndexReferenceInternal(); }
++namespace async_display_kernel::double_index {
++namespace {
++struct Slot {
++  uint8_t* image=nullptr;
++  Palette palette{};
++  std::array<FrameContext,4> frames{};
++  FrontInfo info{};
++  Parameters params{};
++  uint32_t seed=0,cameraY=0,angle=0;
++  int cameraX=0,horizonOverride=-1,eye=0;
++};
++bool controls(Parameters p,int horizon) {
++  return std::isfinite(p.x)&&std::isfinite(p.y)&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1&&
++    (horizon==-1||(horizon>=32&&horizon<=144));
++}
++bool span(StorageSpan value,size_t minimum){
++  const auto address=reinterpret_cast<uintptr_t>(value.memory);
++  return value.memory&&value.bytes>=minimum&&value.bytes<=UINTPTR_MAX-address&&platform::admitStorage(value.memory,value.bytes);
++}
++bool separate(StorageSpan a,StorageSpan b){
++  const auto first=reinterpret_cast<uintptr_t>(a.memory),second=reinterpret_cast<uintptr_t>(b.memory);
++  return first<=second?a.bytes<=second-first:b.bytes<=first-second;
++}
++uint64_t contextHash(const FrameContext* frames,unsigned count) {
++  uint64_t h=14695981039346656037ull;
++  for(unsigned i=0;i<count;++i) {
++    const auto& f=frames[i];h=hashBytes(&f.frame,sizeof(f.frame),h);h=hashBytes(&f.time_ms,sizeof(f.time_ms),h);
++    h=hashBytes(&f.dt,sizeof(f.dt),h);h=hashBytes(&f.params.x,sizeof(f.params.x),h);
++    h=hashBytes(&f.params.y,sizeof(f.params.y),h);h=hashBytes(&f.horizon_row,sizeof(f.horizon_row),h);
++  }
++  return h;
++}
++uint64_t snapshotHash(const uint8_t* maps,const Slot& s) {
++  using population::hashWord;
++  uint64_t h=hashBytes(maps,kMapBytes);h=hashBytes(s.image,kCacheBytes,h);
++  h=hashWord(h,s.seed);h=hashWord(h,s.info.preset);h=hashWord(h,s.info.scene_frame);
++  h=hashWord(h,uint32_t(s.cameraX));h=hashWord(h,s.cameraY);h=hashWord(h,s.angle);
++  h=hashWord(h,uint32_t(s.info.horizon));return hashWord(h,uint32_t(s.horizonOverride));
++}
++class FrontScene final:public Scene {
++ public:
++  FrontScene(const Slot& slot,const uint8_t* maps):slot_(slot),maps_(maps){}
++  const SceneInfo& info()const override {
++    static const SceneInfo i{"amber-double-front","Amber immutable front","isolated async lab","Frozen indexed snapshot","pace","eye",{"A","B","C"},kArenaBytes,0x414d4252};return i;
++  }
++  bool init(Arena&,uint32_t,unsigned)override{return false;}
++  void update(const FrameContext&)override{}
++  uint64_t stateHash()const override{return snapshotHash(maps_,slot_);}
++  void renderSpan(int x,int y,int count,uint16_t* out,const RenderContext& r)const override {
++    for(int i=0;i<count;++i) {
++      const unsigned code=slot_.image[y*kWidth+x+i];
++      if(code){out[i]=r.palette[code];continue;}
++      const int horizon=slot_.info.horizon;
++      const int band=std::min(40,y*42/std::max(1,horizon));
++      int color=(slot_.info.preset==2?10:slot_.info.preset==1?18:12)+band;
++      const int sunX=218+population::sine(slot_.info.scene_frame*9u)/10000;
++      const int sunY=std::max(3,horizon-22);
++      if(std::abs(x+i-sunX)<9&&std::abs(y-sunY)<5)color+=30;
++      out[i]=r.palette[unsigned(std::max(1,std::min(250,color)))];
++    }
++  }
++ private:const Slot& slot_;const uint8_t* maps_;
++};
++}
++
++struct Engine::Impl {
++  mutable platform::Mutex mutex;
++  platform::Mutex lifecycle;
++  platform::Condition changed;
++  platform::Worker worker;
++  platform::ThreadId presenter{},workerId{},ownerId{};
++  population::AmberShear kernel;
++  uint8_t* storage=nullptr;uint8_t* backStorage=nullptr;
++  Slot slots[2];unsigned front=0,back=1,job=1;
++  Hook hook{};Stats counters{};FrontInfo producerLast{};
++  ProducerStrategy strategy=ProducerStrategy::Batched;bool auditContexts=false;
++  bool active=false,stopping=false,resetting=false,presenting=false,quiescing=false;
++  bool queued=false,writing=false,ready=false,discard=false,failed=false,workerReady=false,frontValid=false;
++  uint64_t nextSequence=1,generation=0;
++
++  void capture(Slot& slot) {
++    kernel.labCapture(slot.seed,slot.info.scene_frame,slot.cameraY,slot.cameraX,slot.angle,
++      slot.info.preset,slot.info.horizon,slot.horizonOverride,slot.eye);
++    slot.info.state_hash=0;slot.info.state_hash_valid=false;
++  }
++  bool world(uint32_t seed,unsigned preset,const Palette& palette,Parameters p,int16_t horizon) {
++    frontValid=false;
++    Arena arena(storage,kMapFrontBytes);if(!kernel.init(arena,seed,preset))return false;
++    kernel.setHorizonRow(horizon,p);
++    slots[0]=Slot{};slots[1]=Slot{};
++    slots[0].image=storage+kMapBytes;slots[1].image=backStorage;
++    front=0;back=1;ready=false;discard=false;nextSequence=1;
++    ++generation;slots[front].info.generation=generation;
++    slots[front].palette=palette;slots[front].params=p;capture(slots[front]);producerLast=slots[front].info;frontValid=true;return true;
++  }
++  bool selfBlocked()const {
++    platform::LockGuard guard(mutex);const auto id=platform::currentThread();
++    return (presenting&&presenter==id)||(active&&workerId==id);
++  }
++  template<class Predicate>bool await(platform::UniqueLock& lock,Predicate predicate){
++    if(changed.wait(lock,predicate))return true;
++    // Exhaustion is an explicit sync failure. Quarantine, then keep owner
++    // storage alive until accepted work/front leases really finish.
++    ++counters.sync_errors;failed=true;stopping=true;discard=true;ready=false;changed.notify_all();
++    while(!predicate()){lock.unlock();platform::pause();lock.lock();}return false;
++  }
++  void loop() {
++    platform::UniqueLock lock(mutex);workerId=platform::currentThread();workerReady=true;changed.notify_all();
++    for(;;) {
++      await(lock,[&]{return queued||stopping;});
++      if(!queued){if(stopping)break;continue;}
++      const unsigned index=job;queued=false;lock.unlock();
++      const bool okay=platform::guarded([&]{
++        if(hook.before_job&&!hook.before_job(hook.context))return false;
++        {
++          Slot& slot=slots[index];kernel.labBindImage(slot.image);
++          if(strategy==ProducerStrategy::Batched)kernel.updateBatch(slot.frames.data(),slot.info.contexts);
++          else for(unsigned i=0;i<slot.info.contexts;++i)kernel.update(slot.frames[i]);
++          capture(slot);
++        }
++        return true;
++      });
++      worker.observeStack();
++      lock.lock();writing=false;
++      if(okay){++counters.completed_jobs;counters.completed_contexts+=slots[index].info.contexts;producerLast=slots[index].info;}
++      else failed=true;
++      if(discard||stopping||failed||!okay){ready=false;if(okay)++counters.cancelled_jobs;}
++      else ready=true;
++      discard=false;changed.notify_all();lock.unlock();platform::afterJob();lock.lock();
++    }
++    changed.notify_all();
++  }
++};
++
++Engine::~Engine(){if(!stop())std::terminate();platform::destroy(impl_);}
++size_t Engine::objectBytes(){return sizeof(Engine)+sizeof(Impl);}
++bool Engine::begin(void* memory,size_t bytes,uint32_t seed,unsigned preset,const Palette& palette,
++                   Parameters params,int16_t horizon,Hook hook,ProducerStrategy strategy,bool audit_contexts) {
++  const auto address=reinterpret_cast<uintptr_t>(memory);
++  if(!memory||bytes<kArenaBytes||bytes>UINTPTR_MAX-address)return false;
++  return beginSplit({memory,kMapFrontBytes},{reinterpret_cast<void*>(address+kMapFrontBytes),bytes-kMapFrontBytes},seed,preset,palette,params,horizon,hook,strategy,audit_contexts);
++}
++bool Engine::beginSplit(StorageSpan primary,StorageSpan back,uint32_t seed,unsigned preset,const Palette& palette,
++                   Parameters params,int16_t horizon,Hook hook,ProducerStrategy strategy,bool audit_contexts) {
++  if(impl_||!platform::beginOnDisplayCore()||!span(primary,kMapFrontBytes)||!span(back,kCacheBytes)||!separate(primary,back)||preset>=3||!controls(params,horizon)||
++     (strategy!=ProducerStrategy::Sequential&&strategy!=ProducerStrategy::Batched))return false;
++  Impl* p=platform::create<Impl>();if(!p)return false;
++  if(!p->mutex.valid()||!p->lifecycle.valid()||!p->changed.valid()){platform::destroy(p);return false;}
++  p->storage=static_cast<uint8_t*>(primary.memory);p->backStorage=static_cast<uint8_t*>(back.memory);p->hook=hook;p->ownerId=platform::currentThread();
++  p->strategy=strategy;p->auditContexts=audit_contexts;
++  p->active=true;
++  if(!p->worker.start([](void* context){static_cast<Impl*>(context)->loop();},p)){platform::destroy(p);return false;}
++  bool okay;{platform::UniqueLock lock(p->mutex);okay=p->await(lock,[&]{return p->workerReady;});}
++  if(!okay){p->worker.join();platform::destroy(p);return false;}
++  // Admit all fallible control/task allocations while the producer is parked,
++  // before rebaking caller-owned map/front bytes. No job can exist yet.
++  {platform::LockGuard lock(p->mutex);okay=p->world(seed,preset,palette,params,horizon);
++    if(!okay){p->stopping=true;p->active=false;p->changed.notify_all();}}
++  if(!okay){p->worker.join();platform::destroy(p);return false;}
++  impl_=p;return true;
++}
++bool Engine::submit(const FrameContext* frames,unsigned count,const Palette& palette) {
++  if(!impl_||!frames||count<1||count>4)return false;
++  for(unsigned i=0;i<count;++i)if(frames[i].compute||!controls(frames[i].params,frames[i].horizon_row)||
++      !std::isfinite(frames[i].dt)||frames[i].dt<0)return false;
++  Impl& p=*impl_;platform::LockGuard lock(p.mutex);
++  if(!p.active||p.stopping||p.resetting||p.quiescing||p.failed||p.writing||p.ready)return false;
++  Slot& slot=p.slots[p.back];slot.palette=palette;slot.params=frames[count-1].params;
++  slot.info.generation=p.generation;slot.info.sequence=p.nextSequence++;slot.info.contexts=count;
++  slot.info.context_hash_valid=p.auditContexts;slot.info.context_hash=p.auditContexts?contextHash(frames,count):0;
++  slot.info.state_hash=0;slot.info.state_hash_valid=false;
++  for(unsigned i=0;i<count;++i)slot.frames[i]=frames[i];
++  p.job=p.back;p.writing=true;p.queued=true;p.discard=false;
++  ++p.counters.accepted_jobs;p.counters.accepted_contexts+=count;p.changed.notify_all();return true;
++}
++bool Engine::waitReady() {
++  if(!impl_||impl_->selfBlocked())return false;Impl& p=*impl_;platform::UniqueLock lock(p.mutex);
++  p.await(lock,[&]{return p.ready||!p.writing||p.failed||!p.active;});return p.ready&&!p.failed&&p.active;
++}
++bool Engine::promote() {
++  if(!impl_)return false;Impl& p=*impl_;platform::LockGuard lock(p.mutex);
++  if(!p.active||p.resetting||p.quiescing||p.stopping||p.failed||p.presenting||!p.ready)return false;
++  std::swap(p.front,p.back);p.ready=false;++p.counters.promoted_jobs;return true;
++}
++bool Engine::present(display::Pipeline& pipeline,display::Sink& sink,display::SerialRows& rows,
++                     display::FrameStats& stats,display::Clock clock,display::ServiceHook service) {
++  if(!impl_)return false;Impl& p=*impl_;unsigned index;
++  {platform::LockGuard lock(p.mutex);
++    if(!platform::displayOwner(p.ownerId)||!p.active||!p.frontValid||p.resetting||p.quiescing||p.stopping||p.failed||p.presenting||p.workerId==platform::currentThread())return false;
++    p.presenting=true;p.presenter=platform::currentThread();index=p.front;
++    if(p.writing)++p.counters.overlap_observations;
++  }
++  // The synchronous pipeline returns only after its final DMA drain, on both
++  // success and boolean I/O failure. No RGB565 borrow survives this call.
++  Slot& slot=p.slots[index];FrontScene scene(slot,p.storage);
++  const RenderContext context{slot.palette,slot.params,int16_t(slot.horizonOverride)};
++  const bool okay=pipeline.present(scene,context,sink,rows,stats,clock,nullptr,service);
++  {platform::LockGuard lock(p.mutex);p.presenting=false;p.presenter={};p.changed.notify_all();}
++  return okay;
++}
++bool Engine::drain() {
++  if(!impl_)return true;if(impl_->selfBlocked())return false;Impl& p=*impl_;
++  platform::LockGuard life(p.lifecycle);platform::UniqueLock lock(p.mutex);
++  p.quiescing=true;p.await(lock,[&]{return !p.writing&&!p.presenting;});p.quiescing=false;return !p.failed;
++}
++bool Engine::cancel() {
++  if(!impl_)return true;if(impl_->selfBlocked())return false;Impl& p=*impl_;
++  platform::LockGuard life(p.lifecycle);platform::UniqueLock lock(p.mutex);
++  p.quiescing=true;
++  if(p.ready){p.ready=false;++p.counters.cancelled_jobs;}
++  if(p.writing)p.discard=true;
++  p.await(lock,[&]{return !p.writing&&!p.presenting;});p.quiescing=false;return !p.failed;
++}
++bool Engine::reset(uint32_t seed,unsigned preset,const Palette& palette,Parameters params,int16_t horizon) {
++  if(!impl_||preset>=3||!controls(params,horizon)||impl_->selfBlocked())return false;Impl& p=*impl_;
++  platform::LockGuard life(p.lifecycle);platform::UniqueLock lock(p.mutex);
++  if(!p.active||p.stopping)return false;p.resetting=true;
++  if(p.writing)p.discard=true;if(p.ready){p.ready=false;++p.counters.cancelled_jobs;}
++  const bool drained=p.await(lock,[&]{return !p.writing&&!p.presenting;});
++  if(!drained||p.stopping){p.resetting=false;p.changed.notify_all();return false;}
++  p.failed=!p.world(seed,preset,palette,params,horizon);p.resetting=false;p.changed.notify_all();return !p.failed;
++}
++bool Engine::stop() {
++  if(!impl_)return true;if(impl_->selfBlocked())return false;Impl& p=*impl_;
++  platform::LockGuard life(p.lifecycle);
++  {platform::UniqueLock lock(p.mutex);p.stopping=true;p.discard=true;
++    if(p.ready){p.ready=false;++p.counters.cancelled_jobs;}p.changed.notify_all();
++    p.await(lock,[&]{return !p.writing&&!p.presenting;});p.active=false;}
++  if(p.worker.joinable())p.worker.join();return true;
++}
++FrontInfo Engine::frontInfo(bool compute_hash)const {
++  if(!impl_)return {};Impl& p=*impl_;platform::LockGuard lock(p.mutex);FrontInfo info=p.slots[p.front].info;
++  if(compute_hash&&p.active&&p.frontValid){info.state_hash=snapshotHash(p.storage,p.slots[p.front]);info.state_hash_valid=true;}return info;
++}
++FrontInfo Engine::producerInfo(bool compute_hash)const {
++  if(!impl_)return {};Impl& p=*impl_;platform::LockGuard lock(p.mutex);FrontInfo info=p.producerLast;
++  if(compute_hash&&p.active&&!p.writing&&!p.failed){info.state_hash=p.kernel.stateHash();info.state_hash_valid=true;}return info;
++}
++Stats Engine::stats()const {
++  if(!impl_)return {};Impl& p=*impl_;platform::LockGuard lock(p.mutex);Stats s=p.counters;
++  s.producer_busy=p.writing;s.ready=p.ready;s.presenting=p.presenting;s.failed=p.failed;s.active=p.active;
++  s.resetting=p.resetting;s.quiescing=p.quiescing;s.stopping=p.stopping;s.strategy=p.strategy;s.context_audit=p.auditContexts;s.worker_stack_hwm_bytes=p.worker.stackHighWater();return s;
++}
++#if !defined(DOUBLE_INDEX_FREERTOS)
++Scene* makeDoubleIndexReference(){return population::makeDoubleIndexReferenceInternal();}
++#endif
++} // namespace async_display_kernel::double_index
+diff --git a/src/platform/esp32/async_display/private/frozen/amber.cpp b/src/platform/esp32/async_display/private/frozen/amber.cpp
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/frozen/amber.cpp
+@@ -0,0 +1,422 @@
++#if defined(VISIONS_ASYNC_DISPLAY_EXPERIMENT) || defined(VISIONS_ASYNC_DISPLAY_HOST_MODEL)
++#include "async_display_kernel/population/common.h"
++#include "async_display_kernel/population/signed_quotient_stepper.h"
++#include "async_display_kernel/population/voxel_projection.h"
++#include "stormglass_v2m.h"
++
++#include <array>
++#include <algorithm>
++#include <cmath>
++#include <cstring>
++
++namespace async_display_kernel { namespace population {
++#if defined(VISIONS_BATCH_INSTRUMENT)
++extern uint64_t gBatchProjectionCallsM;
++#endif
++namespace {
++
++constexpr unsigned kMapSide = 128u;
++constexpr unsigned kHeightBytes = kMapSide * kMapSide;
++constexpr unsigned kMaterialBytes = kHeightBytes / 2u;
++constexpr unsigned kImageBytes = unsigned(kWidth * kHeight);
++constexpr unsigned kArenaBytes = kHeightBytes + kMaterialBytes + kImageBytes;
++constexpr unsigned kDepthStep = 4u;
++constexpr unsigned kMaxDepth = 168u;
++constexpr unsigned kSamples = kMaxDepth / kDepthStep;
++constexpr int kFocal = 224;
++constexpr int kDefaultHorizon = 76;
++constexpr uint32_t kSeed = 0x414d4252u;
++constexpr uint32_t kWorldMaskQ8 = (kMapSide * 256u) - 1u;
++
++static_assert(kArenaBytes == 101376u, "v2m arena contract changed");
++static_assert(kSamples == 42u, "v2m projection sample count changed");
++static_assert(unsigned(kWidth) * kSamples == 13440u, "v2m projection ceiling changed");
++static_assert((255 - 12) * kFocal < 65536, "v2m reciprocal bound changed");
++
++enum Material : uint8_t { Air = 0, AmberSand = 1, Basalt = 2, Glass = 3, Water = 4 };
++
++constexpr std::array<uint16_t, kMaxDepth + 1u> makeReciprocalTable() {
++  std::array<uint16_t, kMaxDepth + 1u> values{};
++  for (unsigned z = 2; z <= kMaxDepth; ++z)
++    values[z] = uint16_t(65536u / z);
++  return values;
++}
++constexpr auto kReciprocals = makeReciprocalTable();
++
++const SceneInfo kInfo = {
++  "stormglass-v2m", "AMBER SHEAR", "Voxel canyon",
++  "Low flight through fractured ochre shelves and glowing shear seams",
++  "Route pace", "Camera eye height",
++  {"Saffron Divide", "Copper Haze", "Obsidian Glass"},
++  kArenaBytes, kSeed
++};
++
++int wrapDelta(int a, int b) {
++  int d = a - b;
++  if (d > 64) d -= 128;
++  if (d < -64) d += 128;
++  return d;
++}
++
++int centerlineQ8(int yQ8) {
++  const uint32_t phase = uint32_t(yQ8) * 2u;
++  return 64 * 256 + sine(phase) * (5 * 256) / 32768 +
++         sine(phase * 2u + 11700u) * (2 * 256) / 32768;
++}
++
++unsigned terrainNoise(uint32_t seed, unsigned x, unsigned y) {
++  const unsigned coarse = mix(seed ^ ((x / 16u) * 0x9e3779b9u) ^ ((y / 16u) * 0x85ebca6bu));
++  const unsigned fine = mix(seed ^ (x * 0x27d4eb2du) ^ (y * 0x165667b1u));
++  return ((coarse >> 20) & 31u) * 4u + ((fine >> 25) & 7u);
++}
++
++unsigned loadMaterial(const uint8_t* packed, unsigned index) {
++  return (packed[index >> 1] >> ((index & 1u) * 4u)) & 15u;
++}
++
++void storeMaterial(uint8_t* packed, unsigned index, unsigned material) {
++  uint8_t& cell = packed[index >> 1];
++  if (index & 1u) cell = uint8_t((cell & 0x0fu) | ((material & 15u) << 4));
++  else cell = uint8_t((cell & 0xf0u) | (material & 15u));
++}
++
++class AmberShear final : public Scene {
++ public:
++  explicit AmberShear(bool optimized = true)
++#if !defined(ARDUINO)
++      : optimized_(optimized)
++#endif
++  { (void)optimized; }
++
++  const SceneInfo& info() const override { return kInfo; }
++  bool init(Arena& arena, uint32_t seed, unsigned preset) override {
++    height_ = arena.array<uint8_t>(kHeightBytes);
++    material_ = arena.array<uint8_t>(kMaterialBytes);
++    image_ = arena.array<uint8_t>(kImageBytes);
++    if (!height_ || !material_ || !image_) return false;
++    seed_ = seed ? seed : kSeed;
++    preset_ = preset % kPresetCount;
++    frame_ = 0;
++    cameraYQ8_ = 18 * 256;
++    cameraXQ8_ = centerlineQ8(int(cameraYQ8_)) & int(kWorldMaskQ8);
++    horizonOverride_ = -1;
++    maxHeight_ = 0;
++    std::memset(material_, 0, kMaterialBytes);
++    buildWorld();
++    angle_ = computeYaw(cameraYQ8_);
++    project(unit(0.5f));
++    return !arena.failed() && arena.used() == kArenaBytes;
++  }
++
++  void setHorizonRow(int16_t row, const Parameters& parameters) override {
++    horizonOverride_ = row;
++    project(parameters.y);
++  }
++
++  void update(const FrameContext& f) override {
++#if !defined(ARDUINO)
++    counts_ = {};
++#endif
++    horizonOverride_ = f.horizon_row;
++    const unsigned pace = unsigned(unit(f.params.x) * 255.0f + 0.5f);
++    const int stepQ8 = 84 + int(pace * 74u / 255u);
++    cameraYQ8_ = (cameraYQ8_ + uint32_t(stepQ8)) & kWorldMaskQ8;
++    cameraXQ8_ = centerlineQ8(int(cameraYQ8_)) & int(kWorldMaskQ8);
++    angle_ = computeYaw(cameraYQ8_);
++    ++frame_;
++    project(f.params.y);
++  }
++
++  void updateBatch(const FrameContext* frames,unsigned count) override {
++    if(!count)return;
++    for(unsigned i=0;i<count;++i) {
++      const auto& f=frames[i];
++  #if !defined(ARDUINO)
++      counts_ = {};
++  #endif
++      horizonOverride_ = f.horizon_row;
++      const unsigned pace = unsigned(unit(f.params.x) * 255.0f + 0.5f);
++      const int stepQ8 = 84 + int(pace * 74u / 255u);
++      cameraYQ8_ = (cameraYQ8_ + uint32_t(stepQ8)) & kWorldMaskQ8;
++      cameraXQ8_ = centerlineQ8(int(cameraYQ8_)) & int(kWorldMaskQ8);
++      angle_ = computeYaw(cameraYQ8_);
++      ++frame_;
++
++
++    }
++    const auto& f=frames[count-1];
++    project(f.params.y);
++  }
++
++  void renderSpan(int x, int y, int count, uint16_t* dst, const RenderContext& render) const override {
++    for (int i = 0; i < count; ++i) {
++      const unsigned code = image_[unsigned(y * kWidth + x + i)];
++      if (code) dst[i] = render.palette[code];
++      else dst[i] = skyColor(x + i, y, render.palette);
++    }
++  }
++
++  uint64_t stateHash() const override {
++    uint64_t h = hashBytes(height_, kHeightBytes);
++    h = hashBytes(material_, kMaterialBytes, h);
++    h = hashBytes(image_, kImageBytes, h);
++    h = hashWord(h, seed_);
++    h = hashWord(h, preset_);
++    h = hashWord(h, frame_);
++    h = hashWord(h, cameraXQ8_);
++    h = hashWord(h, cameraYQ8_);
++    h = hashWord(h, angle_);
++    h = hashWord(h, uint32_t(horizon_));
++    return hashWord(h, uint32_t(horizonOverride_));
++  }
++
++#if !defined(ARDUINO)
++  WorkCounts counts() const { return counts_; }
++#endif
++
++ private:
++  uint8_t* height_ = nullptr;
++  uint8_t* material_ = nullptr;
++  uint8_t* image_ = nullptr;
++  uint32_t seed_ = kSeed;
++  uint32_t frame_ = 0;
++  uint32_t cameraYQ8_ = 0;
++  int cameraXQ8_ = 0;
++  uint32_t angle_ = 0;
++  unsigned preset_ = 0;
++  int horizonOverride_ = -1;
++  int horizon_ = kDefaultHorizon;
++  int cameraEye_ = 56;
++  int maxHeight_ = 0;
++#if !defined(ARDUINO)
++  WorkCounts counts_{};
++#endif
++#if !defined(ARDUINO)
++  bool optimized_ = true;
++#endif
++
++  int computeYaw(uint32_t yQ8) const {
++    const int before = centerlineQ8(int((yQ8 - 512u) & kWorldMaskQ8));
++    const int after = centerlineQ8(int((yQ8 + 512u) & kWorldMaskQ8));
++    const int slope = (after - before) / 4;
++    const int yawShift = std::max(-5200, std::min(5200, slope * 19));
++    return 16384 - yawShift;
++  }
++
++  void buildWorld() {
++    const int riverWidth = preset_ == 1 ? 4 : 3;
++    const int bankWidth = preset_ == 2 ? 9 : 7;
++    for (unsigned y = 0; y < kMapSide; ++y) {
++      const int center = (centerlineQ8(int(y * 256u)) >> 8) & 127;
++      const int bend = (sine(y * 941u + seed_) / 16000);
++      for (unsigned x = 0; x < kMapSide; ++x) {
++        const unsigned i = y * kMapSide + x;
++        const int d = std::abs(wrapDelta(int(x), center + bend));
++        const unsigned n = terrainNoise(seed_, x, y);
++        int h = 0;
++        unsigned mat = Air;
++        if (d <= riverWidth) {
++          h = 14 + int((n >> 4) & 3u);
++          mat = Water;
++        } else if (d <= bankWidth) {
++          h = 20 + int(n / 11u);
++          mat = AmberSand;
++        } else if (d <= 24) {
++          const int tier = (d - bankWidth + int((n >> 5) & 1u)) / 3;
++          h = 36 + tier * (preset_ == 2 ? 13 : 11) + int(n / 8u);
++          h = (h / 5) * 5;
++          mat = (tier % 3 == 0) ? Glass : (tier % 3 == 1 ? AmberSand : Basalt);
++          // Sparse glass seams cross the stratified wall at oblique angles.
++          const unsigned seam = (x * 7u + y * 3u + (seed_ >> 6)) & 63u;
++          if (seam < 3u && d > bankWidth + 2) mat = Glass;
++        } else {
++          h = 178 + int((n >> 2) & 27u);
++          mat = Basalt;
++        }
++        // Paired low ridges shape the route without enclosing the river.
++        if (d > riverWidth + 1 && d < bankWidth + 2 && ((x + 5u * y) & 15u) < 2u)
++          h += 8;
++        height_[i] = uint8_t(std::max(0, std::min(255, h)));
++        storeMaterial(material_, i, mat);
++        maxHeight_ = std::max(maxHeight_, h);
++      }
++    }
++  }
++
++  int horizonForFrame() const {
++    if (horizonOverride_ >= 32 && horizonOverride_ <= 144) return horizonOverride_;
++    return kDefaultHorizon + sine(frame_ * 17u) / 9000;
++  }
++
++  int eyeForParameter(float value) const {
++    const unsigned p = unsigned(unit(value) * 255.0f + 0.5f);
++    return 48 + int(p * 25u / 255u);
++  }
++
++  int materialBase(unsigned mat) const {
++    if (mat == Water) return preset_ == 0 ? 55 : preset_ == 1 ? 93 : 43;
++    if (mat == Glass) return preset_ == 0 ? 202 : preset_ == 1 ? 172 : 223;
++    if (mat == Basalt) return preset_ == 0 ? 53 : preset_ == 1 ? 47 : 61;
++    return preset_ == 0 ? 151 : preset_ == 1 ? 123 : 181;
++  }
++
++  uint16_t skyColor(int x, int y, const Palette& palette) const {
++    const int horizon = horizon_;
++    const int band = std::min(40, y * 42 / std::max(1, horizon));
++    int color = (preset_ == 2 ? 10 : preset_ == 1 ? 18 : 12) + band;
++    const int sunX = 218 + sine(frame_ * 9u) / 10000;
++    const int sunY = std::max(3, horizon - 22);
++    if (std::abs(x - sunX) < 9 && std::abs(y - sunY) < 5) color += 30;
++    return palette[unsigned(std::max(1, std::min(250, color)))];
++  }
++
++  int fogTarget() const {
++    return preset_ == 0 ? 63 : preset_ == 1 ? 83 : 51;
++  }
++
++  void fillSpanReference(int x, int top, int bottom, unsigned depth, int eye,
++                         int numerator, unsigned wx, unsigned wy, unsigned mat,
++                         int base, int fog, int target) {
++    const int rim = mat == Glass ? 16 : mat == Water ? 7 : 11;
++    for (int y = bottom; y > top; --y) {
++#if !defined(ARDUINO)
++      ++counts_.row_diasync_display_kernel;
++#endif
++      const int elevation = eye - ((y - horizon_) * int(depth)) / kFocal;
++      const bool dark = ((elevation + int(wx * 3u + wy)) & 15) < 2;
++      const bool lit = ((elevation + int(wx + wy * 2u + frame_ / 4u)) & 31) < 3;
++      int color = base - (dark ? 21 : 0) + (lit ? 11 : 0);
++#if !defined(ARDUINO)
++      ++counts_.fog_evaluations;
++#endif
++      color = voxelFog(color, target, fog);
++      if (y == top) color += rim;
++      image_[unsigned(y * kWidth + x)] = uint8_t(std::max(1, std::min(255, color)));
++    }
++    const int y = top;
++#if !defined(ARDUINO)
++    ++counts_.row_diasync_display_kernel;
++#endif
++    const int elevation = eye - ((y - horizon_) * int(depth)) / kFocal;
++    const bool dark = ((elevation + int(wx * 3u + wy)) & 15) < 2;
++    const bool lit = ((elevation + int(wx + wy * 2u + frame_ / 4u)) & 31) < 3;
++    int color = base - (dark ? 21 : 0) + (lit ? 11 : 0);
++#if !defined(ARDUINO)
++    ++counts_.fog_evaluations;
++#endif
++    color = voxelFog(color, target, fog) + rim;
++    image_[unsigned(y * kWidth + x)] = uint8_t(std::max(1, std::min(255, color)));
++    (void)numerator;
++  }
++
++  void fillSpanOptimized(int x, int top, int bottom, unsigned depth, int eye,
++                         unsigned wx, unsigned wy, unsigned mat, int base,
++                         int fog, int target) {
++    const int rim = mat == Glass ? 16 : mat == Water ? 7 : 11;
++    // One shade table per span; the hot loop selects among the four results.
++    const int plain = voxelFog(base, target, fog);
++    const int dark = voxelFog(base - 21, target, fog);
++    const int lit = voxelFog(base + 11, target, fog);
++    const int darkLit = voxelFog(base - 10, target, fog);
++#if !defined(ARDUINO)
++    counts_.fog_evaluations += 4;
++    ++counts_.stepper_spans;
++#endif
++    int y = bottom;
++    detail::SignedQuotientStepper elevation(y - horizon_, depth, kFocal);
++    for (; y > top; --y) {
++      const int e = elevation.atEye(eye);
++      const bool isDark = ((e + int(wx * 3u + wy)) & 15) < 2;
++      const bool isLit = ((e + int(wx + wy * 2u + frame_ / 4u)) & 31) < 3;
++      const int color = isDark ? (isLit ? darkLit : dark) : (isLit ? lit : plain);
++      image_[unsigned(y * kWidth + x)] = uint8_t(std::max(1, std::min(255, color)));
++      elevation.descend();
++    }
++    const int e = elevation.atEye(eye);
++    const bool isDark = ((e + int(wx * 3u + wy)) & 15) < 2;
++    const bool isLit = ((e + int(wx + wy * 2u + frame_ / 4u)) & 31) < 3;
++    const int color = isDark ? (isLit ? darkLit : dark) : (isLit ? lit : plain);
++    image_[unsigned(top * kWidth + x)] = uint8_t(std::max(1, std::min(255, color + rim)));
++  }
++
++  void project(float altitude) {
++#if defined(VISIONS_BATCH_INSTRUMENT)
++    ++gBatchProjectionCallsM;
++#endif
++    std::fill(image_, image_ + kImageBytes, uint8_t(0));
++    horizon_ = horizonForFrame();
++    cameraEye_ = eyeForParameter(altitude);
++    const int dirX = sine(angle_ + 16384u);
++    const int dirY = sine(angle_);
++    const int fogTargetValue = fogTarget();
++    const int heightBudget = (maxHeight_ - cameraEye_) * kFocal;
++    for (int x = 0; x < kWidth; ++x) {
++      const int rayX = (dirX - dirY * (x - kWidth / 2) / 224) / 128;
++      const int rayY = (dirY + dirX * (x - kWidth / 2) / 224) / 128;
++      int sx = cameraXQ8_ + rayX * 2;
++      int sy = int(cameraYQ8_) + rayY * 2;
++      int ceiling = kHeight;
++      int lastDepth = int(kMaxDepth);
++      for (unsigned depth = kDepthStep; int(depth) <= lastDepth && ceiling > 0; depth += kDepthStep) {
++        const unsigned wx = unsigned(sx >> 8) & 127u;
++        const unsigned wy = unsigned(sy >> 8) & 127u;
++        sx += rayX;
++        sy += rayY;
++        const unsigned mapI = wy * kMapSide + wx;
++        const int h = height_[mapI];
++        const int numerator = (cameraEye_ - h) * kFocal;
++#if !defined(ARDUINO)
++        ++counts_.projection_visits;
++#endif
++        if (!voxelVisible(numerator, int(depth), ceiling - horizon_)) continue;
++        const unsigned mat = loadMaterial(material_, mapI);
++        if (mat == Air) continue;
++#if !defined(ARDUINO)
++        ++counts_.accepted_spans;
++#endif
++        const int top = std::max(0, horizon_ + voxelDivideByDepth(
++            numerator, depth, kReciprocals[depth]));
++        if (top >= ceiling) continue;
++        const int lightDx = h - height_[wy * kMapSide + ((wx + 1u) & 127u)];
++        const int lightDy = h - height_[((wy + 1u) & 127u) * kMapSide + wx];
++        const int glancing = std::max(-10, std::min(28, 12 + lightDx * 3 - lightDy * 2));
++        const int ripple = mat == Water
++            ? sine(uint32_t(wx * 3100u + wy * 870u) + (frame_ >> 2) * 31u) / 6200 : 0;
++        const int base = materialBase(mat) + glancing + ripple;
++        const int fog = std::min(224, std::max(0, int(depth) - 48) * 2);
++#if !defined(ARDUINO)
++        if (optimized_)
++#endif
++          fillSpanOptimized(x, top, ceiling - 1, depth, cameraEye_, wx, wy, mat,
++                            base, fog, fogTargetValue);
++#if !defined(ARDUINO)
++        else
++          fillSpanReference(x, top, ceiling - 1, depth, cameraEye_, numerator,
++                            wx, wy, mat, base, fog, fogTargetValue);
++#endif
++        ceiling = top;
++        lastDepth = voxelLastDepth(lastDepth, ceiling - horizon_, heightBudget);
++      }
++    }
++  }
++};
++
++static_assert(sizeof(AmberShear) < 4096u, "v2m scene object unexpectedly large");
++
++} // namespace
++
++Scene* makeDoubleIndexReferenceInternal() { return new (std::nothrow) AmberShear(true); }
++
++#if !defined(ARDUINO)
++Scene* makeDoubleIndexReferenceSlowInternal() { return new (std::nothrow) AmberShear(false); }
++bool readDoubleIndexReferenceWork(const Scene* scene, WorkCounts& out) {
++  const auto* typed = dynamic_cast<const AmberShear*>(scene);
++  if (!typed) return false;
++  out = typed->counts();
++  return true;
++}
++#endif
++
++}} // namespace async_display_kernel::population
++
++#endif
+diff --git a/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/app.h b/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/app.h
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/app.h
+@@ -0,0 +1,89 @@
++#pragma once
++#include "async_display_kernel/scene.h"
++#include <cstddef>
++#include <cstdint>
++
++namespace async_display_kernel {
++constexpr size_t kSceneArenaCapacity = 144u * 1024u;
++constexpr unsigned kPaletteCount = 8;
++const char* paletteName(unsigned index);
++void makePalette(unsigned index, Palette& palette);
++size_t sceneCount();
++const SceneInfo& sceneInfo(size_t index);
++Scene* createScene(size_t index);
++int findScene(const char* id);
++
++enum class SceneModel : uint8_t { Default, Float, FirstOrder };
++enum class Action : uint8_t { Previous, Next, Preset, Palette, Pause, Reset, Hud, Model };
++struct InputSample {
++  bool valid = false;
++  bool down = false;
++  int x = 0;
++  int y = 0;
++  uint32_t time_ms = 0;
++};
++
++// App has one scene and one arena; all lifecycle calls require a drained pipeline.
++class App {
++ public:
++  App(void* memory, size_t capacity) : arena_(memory, capacity) {}
++  ~App();
++  App(const App&) = delete;
++  App& operator=(const App&) = delete;
++  bool select(size_t index, unsigned preset = 0, uint32_t seed = 0, SceneModel model = SceneModel::Default);
++  void release();
++  bool action(Action action);
++  void step();
++  unsigned stepBatch(unsigned count); // 0..4 fixed steps; invalid counts do not advance.
++  void input(const InputSample& sample);
++  void cancelInput() { touch_down_=false; touch_drag_=false; }
++  void setParameters(float x, float y);
++  bool setHorizonRow(int row);
++  void setPaused(bool paused) { paused_ = paused; }
++  void setHud(bool visible) { hud_ = visible; }
++  void setPalette(unsigned index);
++  void setComputeExecutor(ComputeExecutor* executor){compute_=executor;}
++  Scene* scene() { return scene_; }
++  const Scene* scene() const { return scene_; }
++  const Palette& palette() const { return palette_; }
++  RenderContext renderContext() const { return {palette_, params_, horizon_row_}; }
++  Parameters parameters() const { return params_; }
++  int horizonRow() const { return horizon_row_; }
++  size_t index() const { return index_; }
++  unsigned preset() const { return preset_; }
++  SceneModel model() const {return model_;}
++  const char* modelName() const;
++  unsigned paletteIndex() const { return palette_index_; }
++  uint32_t seed() const { return seed_; }
++  uint32_t frame() const { return frame_; }
++  uint32_t generation() const { return generation_; }
++  size_t arenaUsed() const { return arena_.used(); }
++  bool paused() const { return paused_; }
++  bool hud() const { return hud_; }
++  bool healthy() const { return scene_ != nullptr && !arena_.failed(); }
++  const char* error() const { return error_; }
++  void overlaySpan(int x, int y, int count, uint16_t* pixels) const;
++ private:
++  Scene* scene_ = nullptr;
++  ComputeExecutor* compute_=nullptr; // nonowning; executor must outlive updates.
++  Arena arena_;
++  Palette palette_{};
++  Parameters params_{};
++  int16_t horizon_row_ = -1;
++  size_t index_ = 0;
++  unsigned preset_ = 0;
++  SceneModel model_=SceneModel::Default;
++  unsigned palette_index_ = 0;
++  uint32_t seed_ = 1;
++  uint32_t frame_ = 0;
++  uint32_t generation_ = 0;
++  bool paused_ = false;
++  bool hud_ = false;
++  bool touch_down_ = false;
++  bool touch_drag_ = false;
++  int touch_start_x_ = 0;
++  int touch_start_y_ = 0;
++  uint32_t touch_start_ms_ = 0;
++  const char* error_ = "";
++};
++} // namespace async_display_kernel
+diff --git a/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/build.h b/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/build.h
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/build.h
+@@ -0,0 +1,25 @@
++#pragma once
++#if defined(VISIONS_CMAKE_BUILD)
++#include "async_display_kernel_generated_build.h"
++#endif
++#ifndef VISIONS_SOURCE_SHA
++#define VISIONS_SOURCE_SHA "unversioned"
++#endif
++#ifndef VISIONS_SOURCE_DIRTY
++#define VISIONS_SOURCE_DIRTY 1
++#endif
++#ifndef VISIONS_SOURCE_STATE
++#define VISIONS_SOURCE_STATE "dirty"
++#endif
++#ifndef VISIONS_SOURCE_TREE_SHA256
++#define VISIONS_SOURCE_TREE_SHA256 "unfingerprinted"
++#endif
++namespace async_display_kernel {
++// Referenced by each executable's identity receipt, so packaging can reject a
++// stale binary even when its surrounding working tree has since been committed.
++#if defined(VISIONS_SERIAL_OTA_EXPERIMENT) || defined(VISIONS_BUILD_HAS_SOURCE_TREE)
++constexpr const char* kBuildIdentity="VISIONS_BUILD:" VISIONS_SOURCE_SHA ":" VISIONS_SOURCE_STATE ":" VISIONS_SOURCE_TREE_SHA256;
++#else
++constexpr const char* kBuildIdentity="VISIONS_BUILD:" VISIONS_SOURCE_SHA ":" VISIONS_SOURCE_STATE;
++#endif
++}
+diff --git a/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/compute.h b/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/compute.h
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/compute.h
+@@ -0,0 +1,16 @@
++#pragma once
++
++namespace async_display_kernel {
++// Optional synchronous work sharing for engines with independent output rows.
++// The callback reads an immutable source state and writes only [begin,end).
++// Every row is visited exactly once; the call returns after all writes finish.
++// No job/context pointer survives the call. Callbacks must not throw, allocate,
++// recurse into this executor, submit display work or mutate shared input.
++// An unavailable worker executes the same complete range on the caller.
++class ComputeExecutor {
++ public:
++  using Function=void (*)(void* context,unsigned begin,unsigned end);
++  virtual ~ComputeExecutor()=default;
++  virtual void forRows(unsigned rows,Function function,void* context)=0;
++};
++} // namespace async_display_kernel
+diff --git a/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/display/pipeline.h b/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/display/pipeline.h
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/display/pipeline.h
+@@ -0,0 +1,139 @@
++#pragma once
++#include "async_display_kernel/scene.h"
++#include <cstddef>
++#include <cstdint>
++
++namespace async_display_kernel::display {
++
++struct Rect { int x = 0; int y = 0; int width = 0; int height = 0; };
++struct Clock {
++  using Function = uint64_t (*)(void*);
++  Function function = nullptr;
++  void* context = nullptr;
++  uint64_t now() const { return function ? function(context) : 0; }
++};
++
++// Exactly one submission may be outstanding. A successful submit borrows the
++// pixels until wait() returns. It may convert byte order IN PLACE. A rejected
++// submit borrows nothing. wait() releases all storage even when reporting an
++// I/O failure. No display API may be called by a second task during a frame.
++class Sink {
++ public:
++  virtual ~Sink() = default;
++  virtual bool beginFrame() = 0;
++  // Optional conversion of a free peer buffer before the preceding DMA drains.
++  // Must not mutate any overlapping outstanding borrow or issue display work.
++  // prepare() does not borrow the buffer; endFrame() discards prepared state.
++  virtual bool prepare(Rect, uint16_t*) { return true; }
++  virtual bool submit(Rect rect, uint16_t* pixels) = 0;
++  virtual bool wait() = 0;
++  virtual void endFrame() = 0;
++};
++
++struct RenderTimes {
++  uint64_t main_us = 0;
++  uint64_t worker_us = 0;
++  uint64_t join_us = 0;
++};
++
++// A render call returns only after ALL writes are complete. No job survives
++// the call. The scene and palette must stay immutable throughout the call.
++class RowExecutor {
++ public:
++  virtual ~RowExecutor() = default;
++  virtual RenderTimes render(const Scene& scene, const RenderContext& context,
++                             Rect rect, uint16_t* pixels, Clock clock) = 0;
++};
++
++class SerialRows final : public RowExecutor {
++ public:
++  RenderTimes render(const Scene&, const RenderContext&, Rect, uint16_t*, Clock) override;
++};
++
++class SpanCompositor {
++ public:
++  virtual ~SpanCompositor() = default;
++  virtual void compose(int x, int y, int count, uint16_t* pixels) const = 0;
++};
++
++struct ServiceHook {
++  using Function = void (*)(void*);
++  Function function = nullptr;
++  void* context = nullptr;
++  // May poll/enqueue input or yield. Must not change scene/palette, submit LCD
++  // work, free buffers, reconfigure the pipeline, or enter another frame.
++};
++
++// Scanline is the blocking, single-buffer reference; all other modes overlap
++// generation with transfer using two buffers.
++enum class Mode : uint8_t { Scanline, Strips, Damage, DirtyTiles };
++struct Config {
++  Mode mode = Mode::Strips;
++  unsigned strip_rows = 8;
++  unsigned tile_width = 16;
++  unsigned tile_height = 16;
++#if defined(VISIONS_PREPARE_BEFORE_WAIT) && VISIONS_PREPARE_BEFORE_WAIT
++  bool prepare_before_wait = true;
++#else
++  bool prepare_before_wait = false;
++#endif
++};
++
++struct FrameStats {
++  uint64_t raster_us = 0;      // wall time inside RowExecutor; includes join.
++  uint64_t main_render_us = 0;
++  uint64_t worker_render_us = 0; // overlaps main_render_us in parallel mode.
++  uint64_t worker_join_us = 0;
++  uint64_t compose_us = 0;
++  uint64_t compare_us = 0;
++  uint64_t prepare_us = 0;     // CPU conversion before prior DMA drain; may overlap it.
++  uint64_t submit_us = 0;      // legacy conversion, or prepared DMA submission.
++  uint64_t wait_us = 0;        // explicit wait call time, not whole DMA duration.
++  uint64_t transfer_ownership_us = 0; // submit entry -> observed release; overlaps raster.
++  uint64_t completion_observed_us = 0; // last wait return, relative to frame start.
++  uint64_t present_us = 0;     // begin through final drain/end; not panel scanout.
++  uint64_t service_us = 0;
++  uint64_t max_service_gap_us = 0; // start-to-start; includes prior hook duration.
++  uint32_t generated_pixels = 0;
++  uint32_t transmitted_pixels = 0;
++  uint32_t submissions = 0;
++  uint32_t skipped_tiles = 0;
++  bool timing_enabled = false;
++  bool completed = false;
++};
++
++// Storage is supplied/admitted by the application. configure performs no
++// allocation. Both buffers have capacity_pixels entries. They must be distinct,
++// non-overlapping and remain alive until the Pipeline's frame has returned.
++// capacity_pixels is even so short SPI writes may safely read a padded word.
++// For blocking Scanline mode only, second may be null (640-byte minimum total).
++// DirtyTiles additionally needs an exact 320*240 RGB565 cache; it is optional,
++// and is never allocated implicitly. No hashes decide whether a tile changed.
++class Pipeline {
++ public:
++  bool configure(Config, uint16_t* first, uint16_t* second, size_t capacity_pixels,
++                 uint16_t* dirty_cache = nullptr, size_t cache_pixels = 0);
++  void invalidate() { cache_valid_ = false; }
++  const Config& config() const { return config_; }
++  size_t scratchBytes() const { return capacity_pixels_ * (buffers_[1] ? 2 : 1) * sizeof(uint16_t); }
++  size_t cacheBytes() const { return cache_ ? static_cast<size_t>(kWidth) * kHeight * sizeof(uint16_t) : 0; }
++  // Damage mode: a null damage pointer means full refresh; a non-null pointer
++  // with count=0 presents no pixels. Rectangles are clipped to the display.
++  // A caller must include every changed pixel, including old/new overlay bounds.
++  bool present(const Scene&, const RenderContext&, Sink&, RowExecutor&, FrameStats&,
++               Clock = {}, const SpanCompositor* = nullptr, ServiceHook = {},
++               const Rect* damage = nullptr, size_t damage_count = 0);
++ private:
++  Config config_;
++  uint16_t* buffers_[2] = {nullptr, nullptr};
++  size_t capacity_pixels_ = 0;
++  uint16_t* cache_ = nullptr;
++  bool configured_ = false;
++  bool cache_valid_ = false;
++  bool active_ = false;
++};
++
++const char* modeName(Mode);
++// Safe clipping uses 64-bit endpoint arithmetic for arbitrary signed inputs.
++Rect clipped(Rect);
++} // namespace async_display_kernel::display
+diff --git a/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/population/common.h b/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/population/common.h
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/population/common.h
+@@ -0,0 +1,96 @@
++#pragma once
++#include "async_display_kernel/scene.h"
++#include <algorithm>
++#include <cmath>
++
++namespace async_display_kernel { namespace population {
++constexpr int kFieldW = 160, kFieldH = 120;
++constexpr float kTau = 6.2831853071795864769f;
++extern const int16_t kSine[256];
++inline int sine(uint32_t phase) {
++  const unsigned i = (phase >> 8) & 255u;
++  const int a = kSine[i], b = kSine[(i + 1u) & 255u];
++  return a + (b - a) * int(phase & 255u) / 256;
++}
++inline int wave(uint32_t phase) { return (sine(phase) + 32768) >> 8; }
++inline int clamp8(int x) { return std::max(0, std::min(255, x)); }
++inline float unit(float x) { return std::isfinite(x) ? std::max(0.0f, std::min(1.0f, x)) : 0.5f; }
++inline uint32_t mix(uint32_t x) { x ^= x >> 16; x *= 0x7feb352du; x ^= x >> 15; x *= 0x846ca68bu; return x ^ (x >> 16); }
++inline uint64_t hashWord(uint64_t h, uint32_t word) {
++  uint8_t bytes[4] = {uint8_t(word), uint8_t(word >> 8), uint8_t(word >> 16), uint8_t(word >> 24)};
++  return hashBytes(bytes, 4, h);
++}
++inline uint16_t dim565(uint16_t c, unsigned intensity) {
++  const unsigned r = ((c >> 11) * intensity + 127) / 255;
++  const unsigned g = (((c >> 5) & 63) * intensity + 127) / 255;
++  const unsigned b = ((c & 31) * intensity + 127) / 255;
++  return uint16_t((r << 11) | (g << 5) | b);
++}
++inline uint16_t mix565(uint16_t a, uint16_t b, unsigned t) {
++  const unsigned it = 256u - t;
++  return uint16_t(((((a >> 11) * it + (b >> 11) * t) >> 8) << 11) |
++                 (((((a >> 5) & 63) * it + ((b >> 5) & 63) * t) >> 8) << 5) |
++                 (((a & 31) * it + (b & 31) * t) >> 8));
++}
++inline unsigned sample2(const uint8_t* field, int x, int y) {
++  const int sx = x >> 1, sy = y >> 1;
++  const int nx = std::min(sx + 1, kFieldW - 1), ny = std::min(sy + 1, kFieldH - 1);
++  unsigned a = field[sy * kFieldW + sx], b = field[ny * kFieldW + sx];
++  if (x & 1) { a = (a + field[sy * kFieldW + nx] + 1) >> 1; b = (b + field[ny * kFieldW + nx] + 1) >> 1; }
++  return (y & 1) ? (a + b + 1) >> 1 : a;
++}
++inline unsigned sample4(const uint8_t* field, int x, int y) {
++  const int sx = x >> 2, sy = y >> 2, nx = std::min(sx + 1, 79), ny = std::min(sy + 1, 59);
++  const int fx = x & 3, fy = y & 3;
++  const int a = field[sy * 80 + sx] * (4 - fx) + field[sy * 80 + nx] * fx;
++  const int b = field[ny * 80 + sx] * (4 - fx) + field[ny * 80 + nx] * fx;
++  return unsigned((a * (4 - fy) + b * fy + 8) >> 4);
++}
++inline void addPoint(uint8_t* field, int x, int y, unsigned value) {
++  if (unsigned(x) < unsigned(kFieldW) && unsigned(y) < unsigned(kFieldH)) {
++    uint8_t& c = field[y * kFieldW + x]; c = uint8_t(std::min(255u, unsigned(c) + value));
++  }
++}
++inline void line(uint8_t* field, int x0, int y0, int x1, int y1, unsigned value) {
++  const int dx = std::abs(x1 - x0), sx = x0 < x1 ? 1 : -1;
++  const int dy = -std::abs(y1 - y0), sy = y0 < y1 ? 1 : -1;
++  int error = dx + dy;
++  for (int guard = 0; guard < 400; ++guard) {
++    addPoint(field, x0, y0, value);
++    if (x0 == x1 && y0 == y1) return;
++    const int e = 2 * error;
++    if (e >= dy) { error += dy; x0 += sx; }
++    if (e <= dx) { error += dx; y0 += sy; }
++  }
++}
++enum SceneIndex : size_t { GateIndex, AshfireIndex, KaleidoIndex, GlyphfallIndex,
++  AttractorIndex, FlowfieldIndex, MorphogenIndex, ExcitableIndex, OrganismIndex,
++  FeedbackIndex, VoxelIndex, ReticulumIndex, FluidIndex, WorldsIndex, TidelockIndex,
++  OceanIndex, CanopyVoxelIndex, RiftVoxelIndex, SolarFluxVoxelIndex,
++  SaltglassDunesVoxelIndex, StormglassVoxelIndex, VerdantSinkVoxelIndex,
++  CitadelVoxelIndex, StormglassV2AIndex, StormglassV2BIndex,
++  RenaissanceIndex, ExpeditionIndex,
++#if defined(VISIONS_STORMGLASS_LMN_EXPERIMENT)
++  StormglassV2LIndex, StormglassV2MIndex, StormglassV2NIndex,
++  StormglassV2NInterleavedIndex, StormglassV2NGrouped4Index,
++  StormglassV2LReferenceIndex, StormglassV2LVisibilityIndex,
++#endif
++  SceneCount };
++extern const SceneInfo kInfo[SceneCount];
++Scene* makeGate(); Scene* makeAshfire(); Scene* makeKaleido(); Scene* makeGlyphfall();
++Scene* makeAttractor(); Scene* makeFlowfield(); Scene* makeMorphogen(); Scene* makeExcitable();
++Scene* makeOrganism(); Scene* makeFeedback(); Scene* makeVoxel(); Scene* makeReticulum();
++Scene* makeWorlds();
++Scene* makeTidelock();
++Scene* makeOcean();
++Scene* makeCanopyVoxel();
++Scene* makeRiftVoxel();
++Scene* makeSolarFluxVoxel();
++Scene* makeSaltglassDunesVoxel();
++Scene* makeStormglassVoxel();
++Scene* makeVerdantSinkVoxel();
++Scene* makeCitadelVoxel();
++Scene* makeStormglassV2A();
++Scene* makeStormglassV2b();
++Scene* makeRenaissance(); Scene* makeExpedition();
++}} // namespace async_display_kernel::population
+diff --git a/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/population/signed_quotient_stepper.h b/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/population/signed_quotient_stepper.h
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/population/signed_quotient_stepper.h
+@@ -0,0 +1,45 @@
++#pragma once
++
++namespace async_display_kernel { namespace population {
++namespace detail {
++
++// Advances the exact C++ signed-truncating quotient of
++// (y - horizon) * step / divisor while y descends by one per output row.
++class SignedQuotientStepper {
++ public:
++  SignedQuotientStepper(int y_minus_horizon, unsigned step, int divisor)
++      : divisor_(divisor),
++        quotient_step_(int(step) / divisor),
++        remainder_step_(int(step) % divisor) {
++    const int numerator = y_minus_horizon * int(step);
++    quotient_ = numerator / divisor_;
++    remainder_ = numerator % divisor_;
++  }
++
++  int atEye(int eye) const { return eye - quotient_; }
++
++  void descend() {
++    quotient_ -= quotient_step_;
++    remainder_ -= remainder_step_;
++    if (remainder_ <= -divisor_) {
++      remainder_ += divisor_;
++      --quotient_;
++    } else if (quotient_ > 0 && remainder_ < 0) {
++      remainder_ += divisor_;
++      --quotient_;
++    } else if (quotient_ < 0 && remainder_ > 0) {
++      remainder_ -= divisor_;
++      ++quotient_;
++    }
++  }
++
++ private:
++  int divisor_;
++  int quotient_step_;
++  int remainder_step_;
++  int quotient_ = 0;
++  int remainder_ = 0;
++};
++
++} // namespace detail
++}} // namespace async_display_kernel::population
+diff --git a/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/population/voxel_projection.h b/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/population/voxel_projection.h
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/population/voxel_projection.h
+@@ -0,0 +1,43 @@
++#pragma once
++namespace async_display_kernel { namespace population {
++// For positive depth and ceiling > 0, max(0,horizon + n/depth) < ceiling
++// iff n < limit*depth (limit > 0), otherwise n <= (limit-1)*depth.
++// C++ signed division truncates toward zero. All callers bound n and depth.
++inline bool voxelVisible(int numerator, int depth, int limit) {
++  return limit > 0 ? numerator < limit * depth
++                   : numerator <= (limit - 1) * depth;
++}
++// Once the remaining skyline is at/below the horizon, the highest map
++// cell gives a conservative last possible visible depth. With signed
++// truncation, visibility requires (max_height-eye)*focal >= (1-limit)*z.
++// Tighten only after accepting a span; never skip a potentially visible cell.
++constexpr int voxelLastDepth(int depth, int limit, int height_budget) {
++  if (limit > 0) return depth;
++  const int slope = 1 - limit;
++  return height_budget >= slope * depth ? depth :
++         height_budget > 0 ? height_budget / slope : 0;
++}
++// Work indices 0..159 and 160..319 belong to the two executor lanes.
++// Both mappings are permutations, and remain correct for arbitrary disjoint
++// subranges. The experimental grouped mapping keeps four adjacent bytes in
++// the same lane at the normal 160-column split; it is not a target speed claim.
++constexpr unsigned voxelColumn(unsigned work, bool interleave, bool grouped) {
++  if (!interleave) return work;
++  const unsigned lane = work >= 160u ? 1u : 0u;
++  const unsigned local = work - lane * 160u;
++  return grouped ? ((local >> 2u) * 8u + (local & 3u) + lane * 4u)
++                 : (local * 2u + lane);
++}
++// reciprocal=floor(65536/depth), 2<=depth<=168 and |n|<65536.
++// Its estimate cannot exceed trunc(|n|/depth) and is at most one below it.
++// Therefore one conditional increment replaces both correction loops.
++constexpr int voxelDivideByDepth(int n, unsigned depth, unsigned reciprocal) {
++  const unsigned magnitude=unsigned(n < 0 ? -n : n);
++  unsigned q=(magnitude*reciprocal)>>16;
++  q += (q+1u)*depth<=magnitude ? 1u : 0u;
++  return n < 0 ? -int(q) : int(q);
++}
++inline int voxelFog(int color, int target, int amount) {
++  return color + (target - color) * amount / 256;
++}
++}} // namespace async_display_kernel::population
+diff --git a/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/scene.h b/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/scene.h
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/frozen/include/async_display_kernel/scene.h
+@@ -0,0 +1,117 @@
++#pragma once
++#include "async_display_kernel/build.h"
++#include "async_display_kernel/compute.h"
++#include <cstddef>
++#include <cstdint>
++#include <cstring>
++#include <new>
++#include <type_traits>
++
++namespace async_display_kernel {
++constexpr int kWidth = 320;
++constexpr int kHeight = 240;
++constexpr unsigned kPresetCount = 3;
++
++// One scene arena, reset only after render workers and display DMA have drained.
++// Scene state is trivial storage; no allocations are permitted inside update/render.
++class Arena {
++ public:
++  Arena(void* memory, size_t capacity) : memory_(static_cast<uint8_t*>(memory)), capacity_(capacity) {}
++  void reset() { used_ = 0; failed_ = false; }
++  void* allocate(size_t bytes, size_t alignment = alignof(std::max_align_t)) {
++    if (!memory_ || alignment == 0 || (alignment & (alignment - 1))) { failed_ = true; return nullptr; }
++    const uintptr_t current = reinterpret_cast<uintptr_t>(memory_) + used_;
++    const size_t padding = (alignment - (current & (alignment - 1))) & (alignment - 1);
++    if (padding > capacity_ - used_ || bytes > capacity_ - used_ - padding) { failed_ = true; return nullptr; }
++    void* result = memory_ + used_ + padding;
++    used_ += padding + bytes;
++    std::memset(result, 0, bytes);
++    return result;
++  }
++  template<class T> T* array(size_t count) {
++    static_assert(std::is_trivial<T>::value, "Arena holds trivial state only");
++    if (count > SIZE_MAX / sizeof(T)) { failed_ = true; return nullptr; }
++    return static_cast<T*>(allocate(count * sizeof(T), alignof(T)));
++  }
++  size_t used() const { return used_; }
++  size_t capacity() const { return capacity_; }
++  bool failed() const { return failed_; }
++ private:
++  uint8_t* memory_;
++  size_t capacity_;
++  size_t used_ = 0;
++  bool failed_ = false;
++};
++
++struct Palette { uint16_t colors[256]; uint16_t operator[](unsigned i) const { return colors[i & 255u]; } };
++struct Parameters { float x = 0.5f; float y = 0.5f; };
++struct FrameContext {
++  uint32_t frame = 0;
++  uint32_t time_ms = 0;
++  float dt = 1.0f / 60.0f;
++  Parameters params;
++  int16_t horizon_row = -1; // -1 keeps this scene's default framing.
++  ComputeExecutor* compute=nullptr; // optional; most engines use their serial model unchanged.
++};
++struct RenderContext {
++  const Palette& palette;
++  Parameters params;
++  int16_t horizon_row = -1; // Optional view override; scenes without horizons ignore it.
++};
++struct ContentBounds { int x=0; int y=0; int width=0; int height=0; };
++struct SceneInfo {
++  const char* id;
++  const char* name;
++  const char* family;
++  const char* description;
++  const char* param_x;
++  const char* param_y;
++  const char* presets[kPresetCount];
++  size_t state_bytes; // arena upper bound, excluding sizeof(scene object).
++  uint32_t default_seed;
++};
++class Scene {
++ public:
++  virtual ~Scene() = default;
++  virtual const SceneInfo& info() const = 0;
++  virtual bool init(Arena& arena, uint32_t seed, unsigned preset) = 0;
++  virtual void update(const FrameContext& frame) = 0;
++  // Synchronous fixed-step group: preserve every supplied simulation context.
++  // Overrides may skip intermediate cache reprojection when simulation never
++  // reads it. No render/state/input observation may occur inside the group.
++  virtual void updateBatch(const FrameContext* frames,unsigned count) {
++    for(unsigned i=0;i<count;++i) update(frames[i]);
++  }
++  // A view-only control change. Camera scenes may rebuild their cached
++  // projection here without advancing simulation; other scenes ignore it.
++  virtual void setHorizonRow(int16_t, const Parameters&) {}
++  // x/count are bounded to [0,320], y to [0,240). Must be pure and thread-safe.
++  // dst is host-endian RGB565. Output ownership belongs to the pipeline.
++  virtual void renderSpan(int x, int y, int count, uint16_t* dst, const RenderContext& render) const = 0;
++  virtual uint64_t stateHash() const = 0;
++  // Optional geometry hook. True promises that every non-background pixel is
++  // inside this conservative rectangle. Outside it the output is spatially and
++  // temporally constant for a fixed palette/lifecycle. The presenter must union
++  // previous/current bounds, and force a full refresh after palette/UI/lifecycle
++  // changes. Most scenes intentionally retain the default full-frame path.
++  virtual bool contentBounds(ContentBounds&) const { return false; }
++  virtual bool supportsParallelUpdate() const { return false; }
++};
++inline uint32_t random32(uint32_t& state) {
++  if (!state) state = 0x6d2b79f5u;
++  state ^= state << 13; state ^= state >> 17; state ^= state << 5; return state;
++}
++inline uint64_t hashBytes(const void* data, size_t n, uint64_t hash = 14695981039346656037ull) {
++  const auto* p = static_cast<const uint8_t*>(data);
++  for (size_t i = 0; i < n; ++i) { hash ^= p[i]; hash *= 1099511628211ull; }
++  return hash;
++}
++inline uint16_t rgb565(unsigned r, unsigned g, unsigned b) {
++  return static_cast<uint16_t>(((r & 248u) << 8) | ((g & 252u) << 3) | (b >> 3));
++}
++// Each workstream exports a stable metadata array and a nothrow scene factory.
++const SceneInfo* populationSceneInfo(size_t& count);
++Scene* createPopulationScene(size_t index);
++const SceneInfo* kernelSceneInfo(size_t& count);
++Scene* createKernelScene(size_t index);
++} // namespace async_display_kernel
+diff --git a/src/platform/esp32/async_display/private/frozen/palette.cpp b/src/platform/esp32/async_display/private/frozen/palette.cpp
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/frozen/palette.cpp
+@@ -0,0 +1,31 @@
++#if defined(VISIONS_ASYNC_DISPLAY_EXPERIMENT) || defined(VISIONS_ASYNC_DISPLAY_HOST_MODEL)
++#include "async_display_kernel/app.h"
++#include <algorithm>
++
++namespace async_display_kernel {
++namespace {
++struct RGB { uint8_t r,g,b; };
++struct Scheme { const char* name; RGB anchors[6]; };
++constexpr Scheme schemes[kPaletteCount] = {
++ {"Ion", {{3,7,19},{29,15,83},{131,30,137},{246,74,90},{255,179,88},{222,255,225}}},
++ {"Ember", {{2,1,10},{44,6,35},{129,18,36},{232,61,21},{255,159,36},{255,247,189}}},
++ {"Tidal", {{1,8,19},{5,32,66},{6,89,116},{13,160,169},{76,219,205},{229,255,230}}},
++ {"Orchid", {{9,3,23},{46,19,81},{100,39,137},{182,79,180},{246,152,192},{255,237,221}}},
++ {"Mineral", {{5,12,21},{16,49,64},{42,100,100},{126,151,123},{213,197,141},{255,246,213}}},
++ {"Solar", {{8,8,24},{47,33,123},{29,126,186},{73,204,155},{240,221,65},{255,249,217}}},
++ {"Noir", {{0,1,4},{16,21,28},{48,59,69},{99,116,127},{164,185,190},{247,255,249}}},
++ {"Verdant", {{1,8,12},{5,44,38},{17,91,56},{86,148,54},{187,201,82},{251,252,203}}}
++};
++}
++const char* paletteName(unsigned i) { return schemes[i%kPaletteCount].name; }
++void makePalette(unsigned index,Palette& p) {
++  const auto& s=schemes[index%kPaletteCount];
++  for(unsigned i=0;i<256;++i) {
++    const unsigned segment=std::min(i/51u,4u), f=i-segment*51u;
++    const auto a=s.anchors[segment],b=s.anchors[segment+1];
++    p.colors[i]=rgb565((a.r*(51-f)+b.r*f+25)/51,(a.g*(51-f)+b.g*f+25)/51,(a.b*(51-f)+b.b*f+25)/51);
++  }
++}
++} // namespace async_display_kernel
++
++#endif
+diff --git a/src/platform/esp32/async_display/private/frozen/pipeline.cpp b/src/platform/esp32/async_display/private/frozen/pipeline.cpp
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/frozen/pipeline.cpp
+@@ -0,0 +1,221 @@
++#if defined(VISIONS_ASYNC_DISPLAY_EXPERIMENT) || defined(VISIONS_ASYNC_DISPLAY_HOST_MODEL)
++#include "async_display_kernel/display/pipeline.h"
++#include <algorithm>
++#include <cstring>
++#include <limits>
++
++namespace async_display_kernel::display {
++namespace {
++uint64_t elapsed(uint64_t start, Clock clock) { return clock.now() - start; }
++bool overlaps(const void* a, size_t bytes_a, const void* b, size_t bytes_b) {
++  const auto aa = reinterpret_cast<uintptr_t>(a);
++  const auto bb = reinterpret_cast<uintptr_t>(b);
++  return aa <= bb ? bb - aa < bytes_a : aa - bb < bytes_b;
++}
++bool empty(Rect r) { return r.width <= 0 || r.height <= 0; }
++}
++
++Rect clipped(Rect r) {
++  if (empty(r)) return {};
++  const int64_t left = std::max<int64_t>(0, r.x);
++  const int64_t top = std::max<int64_t>(0, r.y);
++  const int64_t right = std::min<int64_t>(kWidth, static_cast<int64_t>(r.x) + r.width);
++  const int64_t bottom = std::min<int64_t>(kHeight, static_cast<int64_t>(r.y) + r.height);
++  if (right <= left || bottom <= top) return {};
++  return {static_cast<int>(left), static_cast<int>(top), static_cast<int>(right-left), static_cast<int>(bottom-top)};
++}
++
++const char* modeName(Mode mode) {
++  switch (mode) {
++    case Mode::Scanline: return "scanline";
++    case Mode::Strips: return "strips";
++    case Mode::Damage: return "damage";
++    case Mode::DirtyTiles: return "dirty-tiles-exact";
++  }
++  return "invalid";
++}
++
++RenderTimes SerialRows::render(const Scene& scene, const RenderContext& context,
++                              Rect rect, uint16_t* pixels, Clock clock) {
++  const uint64_t start = clock.now();
++  for (int row = 0; row < rect.height; ++row)
++    scene.renderSpan(rect.x, rect.y + row, rect.width, pixels + row * rect.width, context);
++  return {elapsed(start, clock), 0, 0};
++}
++
++bool Pipeline::configure(Config config, uint16_t* first, uint16_t* second,
++                         size_t capacity_pixels, uint16_t* dirty_cache, size_t cache_pixels) {
++  if (active_) return false;
++  // A failed reconfiguration keeps the prior valid configuration intact.
++  if (!first || (!second && config.mode != Mode::Scanline) || capacity_pixels == 0 || (capacity_pixels & 1u) ||
++      capacity_pixels > std::numeric_limits<size_t>::max() / (2 * sizeof(uint16_t)) ||
++      (reinterpret_cast<uintptr_t>(first) % alignof(uint16_t)) ||
++      (reinterpret_cast<uintptr_t>(second) % alignof(uint16_t))) return false;
++  const size_t bytes = capacity_pixels * sizeof(uint16_t);
++  if (second && overlaps(first, bytes, second, bytes)) return false;
++  size_t needed = 0;
++  switch (config.mode) {
++    case Mode::Scanline: needed = kWidth; break;
++    case Mode::Strips:
++    case Mode::Damage:
++      if (!config.strip_rows || config.strip_rows > 32) return false;
++      needed = static_cast<size_t>(kWidth) * config.strip_rows;
++      break;
++    case Mode::DirtyTiles:
++      if (!config.tile_width || config.tile_width > 64 || !config.tile_height || config.tile_height > 32)
++        return false;
++      needed = static_cast<size_t>(config.tile_width) * config.tile_height;
++      if (!dirty_cache || cache_pixels < static_cast<size_t>(kWidth) * kHeight ||
++          reinterpret_cast<uintptr_t>(dirty_cache) % alignof(uint16_t)) return false;
++      if (overlaps(first, bytes, dirty_cache, static_cast<size_t>(kWidth) * kHeight * sizeof(uint16_t)) ||
++          overlaps(second, bytes, dirty_cache, static_cast<size_t>(kWidth) * kHeight * sizeof(uint16_t))) return false;
++      break;
++    default: return false;
++  }
++  if (needed > capacity_pixels) return false;
++  config_ = config;
++  buffers_[0] = first; buffers_[1] = second;
++  capacity_pixels_ = capacity_pixels;
++  cache_ = config.mode == Mode::DirtyTiles ? dirty_cache : nullptr;
++  cache_valid_ = false;
++  configured_ = true;
++  return true;
++}
++
++bool Pipeline::present(const Scene& scene, const RenderContext& context, Sink& sink,
++                      RowExecutor& rows, FrameStats& stats, Clock clock,
++                      const SpanCompositor* compositor, ServiceHook service,
++                      const Rect* damage, size_t damage_count) {
++  stats = {};
++  stats.timing_enabled = clock.function != nullptr;
++  if (!configured_ || active_ || damage_count > 1024) return false;
++  active_ = true;
++  const uint64_t start = clock.now();
++  uint64_t last_service = start;
++  bool outstanding = false;
++  uint64_t submission_started = 0;
++  unsigned next_buffer = 0;
++  bool ok = sink.beginFrame();
++  if (!ok) { active_ = false; cache_valid_ = false; stats.present_us = elapsed(start, clock); return false; }
++
++  auto serviceOnce = [&]() {
++    if (!service.function) return;
++    const uint64_t now = clock.now();
++    stats.max_service_gap_us = std::max(stats.max_service_gap_us, now - last_service);
++    service.function(service.context);
++    stats.service_us += elapsed(now, clock);
++    // Acquisition opportunities occur at callback entry. Including the prior
++    // callback's own duration avoids hiding a slow input/telemetry service.
++    last_service = now;
++  };
++  auto drain = [&]() {
++    if (!outstanding) return true;
++    const uint64_t t = clock.now();
++    const bool drained = sink.wait();
++    const uint64_t completed = clock.now();
++    stats.wait_us += completed - t;
++    stats.transfer_ownership_us += completed - submission_started;
++    stats.completion_observed_us = completed - start;
++    outstanding = false;
++    return drained;
++  };
++  auto block = [&](Rect rect, bool compare) {
++    uint16_t* pixels = buffers_[next_buffer];
++    const uint64_t t = clock.now();
++    const RenderTimes rt = rows.render(scene, context, rect, pixels, clock);
++    stats.raster_us += elapsed(t, clock);
++    stats.main_render_us += rt.main_us;
++    stats.worker_render_us += rt.worker_us;
++    stats.worker_join_us += rt.join_us;
++    stats.generated_pixels += static_cast<uint32_t>(rect.width * rect.height);
++    if (compositor) {
++      const uint64_t c = clock.now();
++      for (int row = 0; row < rect.height; ++row)
++        compositor->compose(rect.x, rect.y + row, rect.width, pixels + row * rect.width);
++      stats.compose_us += elapsed(c, clock);
++    }
++    bool changed = true;
++    if (compare) {
++      const uint64_t c = clock.now();
++      if (cache_valid_) {
++        changed = false;
++        for (int row = 0; row < rect.height && !changed; ++row)
++          changed = std::memcmp(cache_ + (rect.y + row) * kWidth + rect.x,
++                                pixels + row * rect.width, static_cast<size_t>(rect.width) * sizeof(uint16_t)) != 0;
++      }
++      // Copy before submit: the transfer adapter may swap pixels in place.
++      if (changed)
++        for (int row = 0; row < rect.height; ++row)
++          std::memcpy(cache_ + (rect.y + row) * kWidth + rect.x, pixels + row * rect.width,
++                      static_cast<size_t>(rect.width) * sizeof(uint16_t));
++      stats.compare_us += elapsed(c, clock);
++    }
++    if (changed) {
++      if (config_.prepare_before_wait) {
++        // Cache comparison/copy and composition remain in native byte order.
++        // Only this free peer is converted while DMA owns the other buffer.
++        const uint64_t p = clock.now();
++        const bool prepared = sink.prepare(rect, pixels);
++        stats.prepare_us += elapsed(p, clock);
++        if (!prepared) return false;
++      }
++      // Rendering above overlapped the previous DMA. It touched only its peer
++      // buffer. The old transfer must drain before a new one is accepted.
++      if (!drain()) return false;
++      const uint64_t s = clock.now();
++      const bool accepted = sink.submit(rect, pixels);
++      stats.submit_us += elapsed(s, clock);
++      if (!accepted) return false;
++      outstanding = true;
++      submission_started = s;
++      ++stats.submissions;
++      stats.transmitted_pixels += static_cast<uint32_t>(rect.width * rect.height);
++      if (config_.mode == Mode::Scanline) {
++        // Deliberately preserve a blocking single-row reference. Its memory
++        // and timing behaviour are independently comparable with DMA strips.
++        if (!drain()) return false;
++      } else {
++        next_buffer ^= 1;
++      }
++    } else {
++      ++stats.skipped_tiles;
++    }
++    serviceOnce();
++    return true;
++  };
++  auto strips = [&](Rect region) {
++    region = clipped(region);
++    if (empty(region)) return true;
++    const int strip = config_.mode == Mode::Scanline ? 1 : static_cast<int>(config_.strip_rows);
++    for (int y = region.y; y < region.y + region.height; y += strip) {
++      const Rect part{region.x, y, region.width, std::min(strip, region.y + region.height - y)};
++      if (!block(part, false)) return false;
++    }
++    return true;
++  };
++
++  serviceOnce();
++  if (config_.mode == Mode::DirtyTiles) {
++    const int tw = static_cast<int>(config_.tile_width);
++    const int th = static_cast<int>(config_.tile_height);
++    for (int y = 0; y < kHeight && ok; y += th)
++      for (int x = 0; x < kWidth && ok; x += tw)
++        ok = block({x, y, std::min(tw, kWidth-x), std::min(th, kHeight-y)}, true);
++  } else if (config_.mode == Mode::Damage && damage) {
++    for (size_t i = 0; i < damage_count && ok; ++i) ok = strips(damage[i]);
++  } else {
++    ok = strips({0, 0, kWidth, kHeight});
++  }
++  const bool drained = drain();
++  ok = ok && drained;
++  sink.endFrame();
++  serviceOnce();
++  cache_valid_ = ok && config_.mode == Mode::DirtyTiles;
++  stats.present_us = elapsed(start, clock);
++  stats.completed = ok;
++  active_ = false;
++  return ok;
++}
++} // namespace async_display_kernel::display
++
++#endif
+diff --git a/src/platform/esp32/async_display/private/frozen/sine.cpp b/src/platform/esp32/async_display/private/frozen/sine.cpp
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/frozen/sine.cpp
+@@ -0,0 +1,25 @@
++#if defined(VISIONS_ASYNC_DISPLAY_EXPERIMENT) || defined(VISIONS_ASYNC_DISPLAY_HOST_MODEL)
++#include "async_display_kernel/population/common.h"
++namespace async_display_kernel { namespace population {
++// Generated from sin(2*pi*i/256), rounded to the nearest signed Q15 integer.
++const int16_t kSine[256] = {
++  0, 804, 1608, 2410, 3212, 4011, 4808, 5602, 6393, 7179, 7962, 8739, 9512, 10278, 11039, 11793,
++  12539, 13279, 14010, 14732, 15446, 16151, 16846, 17530, 18204, 18868, 19519, 20159, 20787, 21403, 22005, 22594,
++  23170, 23731, 24279, 24811, 25329, 25832, 26319, 26790, 27245, 27683, 28105, 28510, 28898, 29268, 29621, 29956,
++  30273, 30571, 30852, 31113, 31356, 31580, 31785, 31971, 32137, 32285, 32412, 32521, 32609, 32678, 32728, 32757,
++  32767, 32757, 32728, 32678, 32609, 32521, 32412, 32285, 32137, 31971, 31785, 31580, 31356, 31113, 30852, 30571,
++  30273, 29956, 29621, 29268, 28898, 28510, 28105, 27683, 27245, 26790, 26319, 25832, 25329, 24811, 24279, 23731,
++  23170, 22594, 22005, 21403, 20787, 20159, 19519, 18868, 18204, 17530, 16846, 16151, 15446, 14732, 14010, 13279,
++  12539, 11793, 11039, 10278, 9512, 8739, 7962, 7179, 6393, 5602, 4808, 4011, 3212, 2410, 1608, 804,
++  0, -804, -1608, -2410, -3212, -4011, -4808, -5602, -6393, -7179, -7962, -8739, -9512, -10278, -11039, -11793,
++  -12539, -13279, -14010, -14732, -15446, -16151, -16846, -17530, -18204, -18868, -19519, -20159, -20787, -21403, -22005, -22594,
++  -23170, -23731, -24279, -24811, -25329, -25832, -26319, -26790, -27245, -27683, -28105, -28510, -28898, -29268, -29621, -29956,
++  -30273, -30571, -30852, -31113, -31356, -31580, -31785, -31971, -32137, -32285, -32412, -32521, -32609, -32678, -32728, -32757,
++  -32767, -32757, -32728, -32678, -32609, -32521, -32412, -32285, -32137, -31971, -31785, -31580, -31356, -31113, -30852, -30571,
++  -30273, -29956, -29621, -29268, -28898, -28510, -28105, -27683, -27245, -26790, -26319, -25832, -25329, -24811, -24279, -23731,
++  -23170, -22594, -22005, -21403, -20787, -20159, -19519, -18868, -18204, -17530, -16846, -16151, -15446, -14732, -14010, -13279,
++  -12539, -11793, -11039, -10278, -9512, -8739, -7962, -7179, -6393, -5602, -4808, -4011, -3212, -2410, -1608, -804
++};
++}}
++
++#endif
+diff --git a/src/platform/esp32/async_display/private/frozen/stormglass_v2m.h b/src/platform/esp32/async_display/private/frozen/stormglass_v2m.h
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/frozen/stormglass_v2m.h
+@@ -0,0 +1,22 @@
++#pragma once
++
++#include "async_display_kernel/scene.h"
++#include <cstdint>
++
++namespace async_display_kernel { namespace population {
++
++struct WorkCounts {
++  uint32_t projection_visits = 0;
++  uint32_t accepted_spans = 0;
++  uint32_t row_diasync_display_kernel = 0;
++  uint32_t fog_evaluations = 0;
++  uint32_t stepper_spans = 0;
++};
++
++Scene* makeStormglassV2m();
++#if !defined(ARDUINO)
++Scene* makeStormglassV2mReference();
++bool readStormglassV2mWork(const Scene* scene, WorkCounts& out);
++#endif
++
++}} // namespace async_display_kernel::population
+diff --git a/src/platform/esp32/async_display/private/platform.h b/src/platform/esp32/async_display/private/platform.h
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/platform.h
+@@ -0,0 +1,19 @@
++#pragma once
++#if defined(DOUBLE_INDEX_FREERTOS)
++#include "platform_freertos.h"
++#else
++#include "platform_host.h"
++#endif
++namespace async_display_kernel::double_index::platform {
++class LockGuard {
++ public:explicit LockGuard(Mutex& mutex):mutex_(mutex){mutex_.lock();}~LockGuard(){mutex_.unlock();}
++  LockGuard(const LockGuard&)=delete;
++ private:Mutex& mutex_;
++};
++class UniqueLock {
++ public:explicit UniqueLock(Mutex& mutex):mutex_(mutex){mutex_.lock();}~UniqueLock(){if(owns_)mutex_.unlock();}
++  void lock(){mutex_.lock();owns_=true;}void unlock(){owns_=false;mutex_.unlock();}
++  UniqueLock(const UniqueLock&)=delete;
++ private:Mutex& mutex_;bool owns_=true;
++};
++}
+diff --git a/src/platform/esp32/async_display/private/platform_freertos.h b/src/platform/esp32/async_display/private/platform_freertos.h
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/platform_freertos.h
+@@ -0,0 +1,74 @@
++#pragma once
++#include <atomic>
++#include <cstddef>
++#include <cstdlib>
++#include <new>
++#include "freertos/FreeRTOS.h"
++#include "freertos/semphr.h"
++#include "freertos/task.h"
++#include "esp_heap_caps.h"
++#include "soc/soc_memory_types.h"
++namespace async_display_kernel::double_index::platform {
++using ThreadId=TaskHandle_t;
++constexpr unsigned kProducerStackBytes=8192,kProducerPriority=1,kProducerCore=0,kDisplayCore=1,kWaiterCapacity=4;
++inline ThreadId currentThread(){return xTaskGetCurrentTaskHandle();}
++inline bool beginOnDisplayCore(){return xPortGetCoreID()==kDisplayCore;}
++inline bool displayOwner(ThreadId owner){return beginOnDisplayCore()&&currentThread()==owner;}
++inline bool admitStorage(const void* memory,size_t bytes){const auto* end=static_cast<const uint8_t*>(memory)+bytes-1;
++  return esp_ptr_internal(memory)&&esp_ptr_internal(end)&&esp_ptr_byte_accessible(memory)&&esp_ptr_byte_accessible(end);}
++inline void pause(){vTaskDelay(1);}
++class Mutex {
++ public:Mutex():handle_(xSemaphoreCreateMutexStatic(&storage_)){}
++  Mutex(const Mutex&)=delete;Mutex& operator=(const Mutex&)=delete;
++  ~Mutex(){if(handle_)vSemaphoreDelete(handle_);}bool valid()const{return handle_!=nullptr;}
++  void lock(){if(xSemaphoreTake(handle_,portMAX_DELAY)!=pdTRUE)std::abort();}void unlock(){if(xSemaphoreGive(handle_)!=pdTRUE)std::abort();}
++ private:StaticSemaphore_t storage_{};SemaphoreHandle_t handle_=nullptr;
++};
++// All registration/notification operations run under the same actor data
++// mutex. Each waiter owns a binary semaphore; no notification can be lost
++// between registration and blocking. Reused slots drain stale tokens first.
++class Condition {
++  struct Waiter {StaticSemaphore_t storage{};SemaphoreHandle_t handle=nullptr;bool waiting=false;};
++ public:Condition(){for(auto& waiter:waiters_)waiter.handle=xSemaphoreCreateBinaryStatic(&waiter.storage);}
++  Condition(const Condition&)=delete;Condition& operator=(const Condition&)=delete;
++  ~Condition(){for(auto& waiter:waiters_){if(waiter.waiting)std::abort();if(waiter.handle)vSemaphoreDelete(waiter.handle);}}
++  bool valid()const{for(const auto& w:waiters_)if(!w.handle)return false;return true;}
++  template<class Lock,class Predicate>bool wait(Lock& lock,Predicate predicate){
++    while(!predicate()){
++      Waiter* slot=nullptr;for(auto& w:waiters_)if(!w.waiting){slot=&w;break;}
++      if(!slot)return false; // bounded exhaustion is handled by actor quarantine/drain.
++      while(xSemaphoreTake(slot->handle,0)==pdTRUE){}slot->waiting=true;
++      lock.unlock();const bool woke=xSemaphoreTake(slot->handle,portMAX_DELAY)==pdTRUE;lock.lock();
++      slot->waiting=false;if(!woke)return false;
++    }return true;
++  }
++  void notify_all(){for(auto& waiter:waiters_)if(waiter.waiting)xSemaphoreGive(waiter.handle);}
++  friend struct ConditionTestAccess;
++ private:Waiter waiters_[kWaiterCapacity];
++};
++class Worker {
++ public:using Entry=void(*)(void*);
++  bool start(Entry entry,void* context){entry_=entry;context_=context;complete_.store(false,std::memory_order_relaxed);
++    return xTaskCreatePinnedToCore(trampoline,"amber-producer",kProducerStackBytes,this,kProducerPriority,&handle_,kProducerCore)==pdPASS;}
++  bool joinable()const{return handle_!=nullptr;}
++  void join(){while(!complete_.load(std::memory_order_acquire))vTaskDelay(1);handle_=nullptr;}
++  void observeStack(){stackHighWater_.store(uxTaskGetStackHighWaterMark(nullptr),std::memory_order_relaxed);}
++  size_t stackHighWater()const{return stackHighWater_.load(std::memory_order_relaxed);}
++ private:
++  static void trampoline(void* context){
++    auto* self=static_cast<Worker*>(context);const Entry entry=self->entry_;void* argument=self->context_;
++    auto* const complete=&self->complete_;auto* const hwm=&self->stackHighWater_;
++    entry(argument); // every callback lock/guard is destroyed before completion.
++    hwm->store(uxTaskGetStackHighWaterMark(nullptr),std::memory_order_relaxed);
++    complete->store(true,std::memory_order_release); // FINAL access to owner memory.
++    vTaskDelete(nullptr); // RTOS owns stack/TCB; idle cleanup may happen later.
++    for(;;)vTaskDelay(1); // defensive: never return from a FreeRTOS task.
++  }
++  Entry entry_=nullptr;void* context_=nullptr;TaskHandle_t handle_=nullptr;
++  std::atomic<bool> complete_{false};std::atomic<size_t> stackHighWater_{0};
++};
++inline void afterJob(){vTaskDelay(1);} // permit core0 idle/watchdog service; part of real future cadence.
++template<class F>bool guarded(F function){return function();} // target build disables C++ exceptions.
++template<class T>T* create(){void* memory=heap_caps_aligned_alloc(alignof(T),sizeof(T),MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);return memory?new(memory)T:nullptr;}
++template<class T>void destroy(T* pointer){if(pointer){pointer->~T();heap_caps_free(pointer);}}
++} // namespace
+diff --git a/src/platform/esp32/async_display/private/platform_host.h b/src/platform/esp32/async_display/private/platform_host.h
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/private/platform_host.h
+@@ -0,0 +1,39 @@
++#pragma once
++#include <atomic>
++#include <condition_variable>
++#include <mutex>
++#include <new>
++#include <thread>
++namespace async_display_kernel::double_index::platform {
++using ThreadId=std::thread::id;
++inline ThreadId currentThread(){return std::this_thread::get_id();}
++inline bool beginOnDisplayCore(){return true;}
++inline bool displayOwner(ThreadId){return true;} // host tests deliberately transfer presentation ownership.
++inline bool admitStorage(const void*,size_t){return true;} // mapped allocation ownership is a caller contract.
++inline void pause(){std::this_thread::yield();}
++class Mutex {
++ public:Mutex()=default;Mutex(const Mutex&)=delete;Mutex& operator=(const Mutex&)=delete;
++  void lock(){mutex_.lock();}void unlock(){mutex_.unlock();}bool valid()const{return true;}
++ private:std::mutex mutex_;
++};
++class Condition {
++ public:Condition()=default;Condition(const Condition&)=delete;Condition& operator=(const Condition&)=delete;
++  template<class Lock,class Predicate>bool wait(Lock& lock,Predicate predicate){const bool fail=failWait_;failWait_=false;if(fail&&!predicate())return false;condition_.wait(lock,predicate);return true;}
++  void notify_all(){condition_.notify_all();}bool valid()const{return true;}
++  static void failNextWait(){failWait_=true;}
++ private:std::condition_variable_any condition_;inline static thread_local bool failWait_=false;
++};
++class Worker {
++ public:using Entry=void(*)(void*);
++  bool start(Entry entry,void* context){if(failStart_.exchange(false))return false;
++    try{thread_=std::thread([=]{entry(context);});return true;}catch(...){return false;}}
++  bool joinable()const{return thread_.joinable();}void join(){thread_.join();}
++  void observeStack(){}size_t stackHighWater()const{return 0;}
++  static void failNextStart(){failStart_=true;}
++ private:std::thread thread_;inline static std::atomic<bool> failStart_{false};
++};
++inline void afterJob(){std::this_thread::yield();}
++template<class F>bool guarded(F function){try{return function();}catch(...){return false;}}
++template<class T>T* create(){try{return new(std::nothrow)T;}catch(...){return nullptr;}}
++template<class T>void destroy(T* pointer){delete pointer;}
++} // namespace
+diff --git a/src/platform/esp32/async_display/session.cpp b/src/platform/esp32/async_display/session.cpp
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/session.cpp
+@@ -0,0 +1,64 @@
++#if defined(VISIONS_ASYNC_DISPLAY_EXPERIMENT) || defined(VISIONS_ASYNC_DISPLAY_HOST_MODEL)
++#include "session.h"
++#include <new>
++
++namespace visions::async_display {
++namespace {
++struct Call {bool& flag;explicit Call(bool& value):flag(value){flag=true;}~Call(){flag=false;}};
++kernel::Palette copied(const Palette& palette){kernel::Palette out;for(unsigned i=0;i<256;++i)out.colors[i]=palette.colors[i];return out;}
++bool overlap(const void* a,size_t as,const void* b,size_t bs){
++  const auto x=reinterpret_cast<uintptr_t>(a),y=reinterpret_cast<uintptr_t>(b);
++  return as&&bs&&(x<=y?y-x<as:x-y<bs);
++}
++}
++bool Session::begin(const Start& s,di::Hook hook){
++  if(started_||in_call_||quarantined_||!s.palette||s.preset>=kPresetCount||
++     (s.strip_rows!=4&&s.strip_rows!=8&&s.strip_rows!=16))return false;
++  Call call(in_call_);
++  kd::Config config;config.mode=kd::Mode::Strips;config.strip_rows=s.strip_rows;config.prepare_before_wait=s.prepare;
++  if(!pipeline_.configure(config,s.first,s.second,s.strip_capacity_pixels))return false;
++  const size_t strip_bytes=s.strip_capacity_pixels*sizeof(uint16_t);
++  const uint16_t* strips[2]={s.first,s.second};
++  for(const auto* strip:strips)
++    if(overlap(strip,strip_bytes,s.map_front,s.map_front_bytes)||overlap(strip,strip_bytes,s.back,s.back_bytes))return false;
++  const auto palette=copied(*s.palette);
++  if(!engine_.beginSplit({s.map_front,s.map_front_bytes},{s.back,s.back_bytes},s.seed,s.preset,palette,
++       {s.params.x,s.params.y},s.horizon,hook,di::ProducerStrategy::Batched,false))return false;
++  started_=true;pending_=false;failure_=Failure::None;retired_={};front_revision_=s.control_revision;return true;
++}
++bool Session::prepare(const FrameContext* frames,unsigned count,const Palette& palette,uint64_t revision){
++  if(!started_||pending_||in_call_||quarantined_||failure_!=Failure::None||!frames||count<1||count>4)return false;
++  Call call(in_call_);kernel::FrameContext copy[4];
++  for(unsigned i=0;i<count;++i){if(frames[i].compute)return false;
++    copy[i].frame=frames[i].frame;copy[i].time_ms=frames[i].time_ms;copy[i].dt=frames[i].dt;
++    copy[i].params={frames[i].params.x,frames[i].params.y};copy[i].horizon_row=frames[i].horizon_row;copy[i].compute=nullptr;}
++  const auto colors=copied(palette);
++  if(!engine_.submit(copy,count,colors))return false;
++  pending_=true;pending_revision_=revision;return true;
++}
++bool Session::presentAndPromote(display::Sink& sink,Frame& out,kd::Clock clock,kd::ServiceHook service){
++  if(!started_||!pending_||in_call_||quarantined_||failure_!=Failure::None)return false;
++  Call call(in_call_);out={};const auto before=engine_.frontInfo(false);
++  out.presented_sequence=before.sequence;out.presented_scene_frame=before.scene_frame;out.presented_revision=front_revision_;
++  SinkBridge bridge(sink);
++  out.completed=engine_.present(pipeline_,bridge,rows_,out.pipeline,clock,service);
++  if(!out.completed){failure_=Failure::Present;engine_.cancel();pending_=false;return false;}
++  // engine.present returned after final real Sink wait; only now may front move.
++  if(!engine_.waitReady()){failure_=Failure::Wait;pending_=false;return false;}
++  if(!engine_.promote()){failure_=Failure::Promote;pending_=false;return false;}
++  pending_=false;front_revision_=pending_revision_;const auto next=engine_.frontInfo(false);
++  out.promoted=true;out.prepared_sequence=next.sequence;out.prepared_scene_frame=next.scene_frame;out.prepared_revision=front_revision_;return true;
++}
++bool Session::stop(){
++  if(in_call_||quarantined_)return false;
++  if(!started_)return true;
++  Call call(in_call_);
++  if(!engine_.stop()){quarantined_=true;failure_=Failure::Stop;return false;}
++  retired_=engine_.stats();
++  // Explicitly release Engine's retained Impl before caller can free back or
++  // rebuild App in map/front. RTOS-owned stack/TCB may reclaim later at idle.
++  engine_.~Engine();new(&engine_)di::Engine();started_=false;pending_=false;return true;
++}
++} // namespace visions::async_display
++
++#endif
+diff --git a/src/platform/esp32/async_display/session.h b/src/platform/esp32/async_display/session.h
+new file mode 100644
+--- /dev/null
++++ b/src/platform/esp32/async_display/session.h
+@@ -0,0 +1,67 @@
++#pragma once
++#include "visions/display/pipeline.h"
++#include "double_index.h"
++#include <cstdint>
++
++namespace visions::async_display {
++namespace kernel=async_display_kernel;
++namespace di=kernel::double_index;
++namespace kd=kernel::display;
++
++// Pure fieldwise boundary. No pixel copying, swapping, borrowing or waits added.
++class SinkBridge final:public kd::Sink {
++ public:
++  explicit SinkBridge(display::Sink& target):target_(target){}
++  bool beginFrame()override{return target_.beginFrame();}
++  bool prepare(kd::Rect r,uint16_t* p)override{return target_.prepare({r.x,r.y,r.width,r.height},p);}
++  bool submit(kd::Rect r,uint16_t* p)override{return target_.submit({r.x,r.y,r.width,r.height},p);}
++  bool wait()override{return target_.wait();}
++  void endFrame()override{target_.endFrame();}
++ private:display::Sink& target_;
++};
++
++struct Start {
++  void* map_front=nullptr;size_t map_front_bytes=0;
++  void* back=nullptr;size_t back_bytes=0;
++  uint16_t* first=nullptr;uint16_t* second=nullptr;size_t strip_capacity_pixels=0;
++  uint32_t seed=0;unsigned preset=0;unsigned strip_rows=16;bool prepare=true;
++  const Palette* palette=nullptr;Parameters params{};int16_t horizon=-1;
++  uint64_t control_revision=0;
++};
++struct Frame {
++  bool completed=false,promoted=false;
++  uint64_t presented_sequence=0,prepared_sequence=0;
++  uint64_t presented_revision=0,prepared_revision=0;
++  uint32_t presented_scene_frame=0,prepared_scene_frame=0;
++  kd::FrameStats pipeline{};
++};
++enum class Failure:uint8_t {None,Present,Wait,Promote,Stop};
++
++// One core1 owner/caller; producer uses Engine002's core0 backend on target.
++// Not concurrently callable. Service callbacks may inspect metadata but lifecycle
++// and next-job mutation reject while presentation is active. Caller retains every
++// external span/sink until stop succeeds. Quarantine is deliberately nonrecovering.
++class Session {
++ public:
++  bool begin(const Start&,di::Hook test_only_hook={});
++  bool prepare(const FrameContext*,unsigned,const Palette&,uint64_t control_revision);
++  bool presentAndPromote(display::Sink&,Frame&,kd::Clock={},kd::ServiceHook={});
++  bool stop();
++  bool active()const{return started_;}
++  bool pending()const{return pending_;}
++  bool quarantined()const{return quarantined_;}
++  Failure failure()const{return failure_;}
++  di::Stats stats()const{return started_?engine_.stats():retired_;}
++  // No eager state/image audit in normal presentation or producer work.
++  di::FrontInfo frontInfo()const{return started_?engine_.frontInfo(false):di::FrontInfo{};}
++ private:
++  di::Engine engine_;kd::Pipeline pipeline_;kd::SerialRows rows_;
++  di::Stats retired_{};
++  bool started_=false,pending_=false,in_call_=false,quarantined_=false;
++  Failure failure_=Failure::None;
++  uint64_t front_revision_=0,pending_revision_=0;
++#if !defined(ARDUINO)
++  friend struct TestProbe;
++#endif
++};
++} // namespace visions::async_display
+diff --git a/src/platform/esp32/main.cpp b/src/platform/esp32/main.cpp
+--- a/src/platform/esp32/main.cpp
++++ b/src/platform/esp32/main.cpp
+@@ -30,6 +30,12 @@
+ #include <cstdlib>
+ #include <cstring>
+ #include <cerrno>
++#if defined(VISIONS_ASYNC_DISPLAY_EXPERIMENT)
++#include "async_display/controller.h"
++#if !defined(VISIONS_SERIAL_OTA_EXPERIMENT) && !defined(VISIONS_ASYNC_DISPLAY_HOST_MODEL)
++#error "Finite display requires the preserved resident OTA lane"
++#endif
++#endif
+ #if defined(VISIONS_ASYNC_ADMISSION_EXPERIMENT)
+ #include "async_admission/probe.h"
+ #if !defined(VISIONS_SERIAL_OTA_EXPERIMENT) && !defined(VISIONS_ASYNC_ADMISSION_HOST_MODEL)
+@@ -375,7 +381,69 @@
+ }
+ 
+ #endif
++#if defined(VISIONS_ASYNC_DISPLAY_EXPERIMENT)
++// Gated finite transaction; no normal App/input/OTA service while Scene is lent.
++visions::async_display::Session async_display_session;
++void runAsyncDisplay(const visions::async_display::Request& request){
++ namespace ad=visions::async_display;
++ if(!ready||!app||!app->healthy()||bench!=BenchState::Idle||async_display_session.active()||async_display_session.quarantined()){
++  telemetry.line("{\"type\":\"async_display_reject\",\"request_id\":%u,\"reason\":\"application-not-idle-ready\"}",request.id);return;
++ }
++#if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
++ const auto* running=esp_ota_get_running_partition();const auto* selected=esp_ota_get_boot_partition();esp_ota_img_states_t state=ESP_OTA_IMG_UNDEFINED;
++ if(serial_ota_mode||!first_frame_presented||!touch_ready||!running||!selected||running->address!=selected->address||esp_ota_get_state_partition(running,&state)!=ESP_OK||state!=ESP_OTA_IMG_VALID){
++  telemetry.line("{\"type\":\"async_display_reject\",\"request_id\":%u,\"reason\":\"normal-selected-VALID-first-frame-required\"}",request.id);return;
++ }
++#endif
++ if(!drainTelemetry())return;const auto drops_before=telemetry.dropped();
++ if(!telemetry.tryLine("{\"type\":\"async_display_begin\",\"request_id\":%u,\"source\":\"%s\",\"build_identity\":\"%s\",\"scene\":\"async-amber002\",\"kernel\":\"frozen-Engine002-current-M-not-Amber003\",\"samples\":%u,\"warmup\":0,\"contexts_per_job\":%u,\"private_seed\":1095582290,\"preset\":%u,\"palette\":%u,\"x\":%.6f,\"y\":%.6f,\"horizon_override_row\":%d,\"strip_rows\":16,\"prepare_before_wait\":true,\"raster\":\"serial-owner-core1\",\"producer_core\":0,\"transport\":\"%s\",\"sample_storage_bytes\":%u,\"additional_sample_array\":false,\"clock\":\"esp_timer_get_time-us\",\"interval_scope\":\"owner-cycle;display-final-wait-interval-separate\",\"phase_scope\":\"overlapping;do-not-sum;no-projection-CPU-timer\",\"revision_scope\":\"per-job-fixed-controls\"}",
++ request.id,VISIONS_SOURCE_SHA,kBuildIdentity,request.presents,request.steps,app->preset(),app->paletteIndex(),app->parameters().x,app->parameters().y,app->horizonRow(),stream_transport?"stream":"window",unsigned(sizeof(samples)))||!drainTelemetry())return;
++ cancelGestures();
++ struct ClockReset {~ClockReset(){cancelGestures();accumulator_us=0;previous_loop_us=esp_timer_get_time();last_present_us=0;}} clock_reset;
++ ad::Hooks hooks;
++ hooks.drain=[](void*){return sink.wait()&&stream_sink.wait()&&drainTelemetry();};
++ hooks.allocate_back=[](void*,size_t bytes)->void*{return heap_caps_malloc(bytes,MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);};
++ hooks.free_back=[](void*,void* memory){heap_caps_free(memory);};
++ hooks.observe=[](void*,ad::Stage phase){
++  return telemetry.tryLine("{\"type\":\"async_display_resource\",\"request_id\":%u,\"phase\":\"%s\",\"free_internal8\":%u,\"largest_internal8\":%u,\"minimum_internal8\":%u,\"owner_stack_hwm_bytes\":%u,\"rx_pending_bytes\":%u,\"rtos_reclamation\":\"not-proven\"}",request_id,ad::stageName(phase),heapFree(),heapLargest(),unsigned(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),unsigned(uxTaskGetStackHighWaterMark(nullptr)),unsigned(Serial.available()))&&drainTelemetry();
++ };
++ hooks.sample=[](void*,unsigned i,const ad::Metric& metric){
++  if(i>=kBenchMax)return false;const auto& f=metric.frame;const auto& p=f.pipeline;
++  const uint64_t bounded[]={metric.queue_us,metric.advance_outside_present_us,metric.owner_cycle_us,metric.display_interval_us,p.raster_us,p.submit_us,p.wait_us,p.present_us,p.main_render_us,p.prepare_us,p.transfer_ownership_us,p.completion_observed_us,f.presented_sequence,f.prepared_sequence,f.presented_revision,f.prepared_revision};
++  for(auto value:bounded)if(value>UINT32_MAX)return false;
++  // FIELDWISE borrowed Sample, a distinct schema: serial-only/overlay-free
++  // fields store explicit metadata, never labelled projection/worker CPU time.
++  samples[i]={uint32_t(metric.queue_us),uint32_t(p.raster_us),uint32_t(metric.advance_outside_present_us),uint32_t(p.submit_us),uint32_t(p.wait_us),uint32_t(p.present_us),uint32_t(metric.owner_cycle_us),uint32_t(p.main_render_us),uint32_t(f.presented_sequence),uint32_t(f.prepared_sequence),f.presented_scene_frame,heapFree(),heapLargest(),uint32_t(f.prepared_revision),f.prepared_scene_frame,uint32_t(metric.display_interval_us),uint32_t(p.transfer_ownership_us),uint32_t(p.completion_observed_us),p.generated_pixels,p.transmitted_pixels,p.submissions,uint32_t(f.presented_revision),uint32_t(p.prepare_us)};
++  return true;
++ };
++ hooks.yield_frame=[](void*){delay(1);};hooks.idle_grace=[](void*){delay(20);};
++ hooks.invalidate=[](void*){invalidateDisplay();cancelGestures();accumulator_us=0;previous_loop_us=esp_timer_get_time();last_present_us=0;};
++ auto& selected_sink=stream_transport?static_cast<display::Sink&>(stream_sink):static_cast<display::Sink&>(sink);
++ const auto result=ad::run(*app,arena_memory,arena_capacity,compute_enabled?static_cast<ComputeExecutor*>(&parallel_rows):nullptr,async_display_session,selected_sink,strips[0],strips[1],kWidth*kMaxRows,request,hooks,{display::esp32Micros,nullptr});
++ const unsigned rx_after_loan=Serial.available();
++ if(result.released&&!result.restored){ready=false;failure_reason="Async display synchronous restoration failed";}
++ // Rows emit only after stop/free/restore, or the explicit quarantine outcome.
++ for(unsigned i=0;i<result.recorded;++i){const auto& s=samples[i];
++  if(!telemetry.tryLine("{\"type\":\"async_display_sample\",\"request_id\":%u,\"i\":%u,\"queue_us\":%u,\"raster_us\":%u,\"advance_outside_present_us\":%u,\"submit_us\":%u,\"dma_wait_us\":%u,\"present_us\":%u,\"owner_cycle_us\":%u,\"owner_render_us\":%u,\"presented_sequence\":%u,\"prepared_sequence\":%u,\"presented_frame\":%u,\"prepared_frame\":%u,\"presented_revision\":%u,\"prepared_revision\":%u,\"prepared_valid\":%s,\"display_interval_us\":%u,\"submitted_contexts\":%u,\"heap_free\":%u,\"largest_block\":%u,\"transfer_ownership_us\":%u,\"completion_observed_us\":%u,\"generated_pixels\":%u,\"transmitted_pixels\":%u,\"submissions\":%u,\"prepare_us\":%u}",
++   request.id,i,s.simulation,s.raster,s.compose,s.submit,s.wait,s.present,s.interval,s.main_render,s.worker_render,s.join,s.service_gap,s.service,s.skipped_tiles,s.steps,s.join?"true":"false",s.compare,request.steps,s.free_heap,s.largest_block,s.transfer_ownership,s.completion_observed,s.generated_pixels,s.transmitted_pixels,s.submissions,s.prepare)||!drainTelemetry())return;
++ }
++ const unsigned rx_pending=Serial.available();const bool passed=result.pass&&rx_after_loan==0&&rx_pending==0&&telemetry.dropped()==drops_before;
++ if(!telemetry.tryLine("{\"type\":\"async_display_end\",\"request_id\":%u,\"pass\":%s,\"outcome\":\"%s\",\"displayed\":%u,\"recorded\":%u,\"queued\":%u,\"contexts_per_job\":%u,\"released\":%s,\"back_allocated\":%s,\"started\":%s,\"stopped\":%s,\"restored\":%s,\"arena_quarantined\":%s,\"metadata_ok\":%s,\"observations_ok\":%s,\"job_info_valid\":%s,\"accepted_jobs\":%llu,\"completed_jobs\":%llu,\"completed_contexts\":%llu,\"promoted_jobs\":%llu,\"sync_errors\":%u,\"producer_stack_hwm_bytes\":%u,\"last_displayed_sequence\":%llu,\"last_displayed_frame\":%u,\"last_displayed_revision\":%llu,\"final_prepared_sequence\":%llu,\"final_prepared_frame\":%u,\"final_unshown_verified\":%s,\"prepared_scope\":\"last-promoted-front\",\"saved_scene\":\"%s\",\"restored_step\":%u,\"history\":\"restart-frame0-force-horizon-refresh\",\"telemetry_drops_before\":%u,\"telemetry_drops_end\":%u,\"rx_after_loan\":%u,\"rx_pending_bytes\":%u,\"rtos_reclamation\":\"not-proven\"}",
++  request.id,passed?"true":"false",result.outcome,result.displayed,result.recorded,result.queued,request.steps,result.released?"true":"false",result.back_allocated?"true":"false",result.started?"true":"false",result.stopped?"true":"false",result.restored?"true":"false",result.arena_quarantined?"true":"false",result.metadata_ok?"true":"false",result.observations_ok?"true":"false",result.job_info_valid?"true":"false",static_cast<unsigned long long>(result.actor.accepted_jobs),static_cast<unsigned long long>(result.actor.completed_jobs),static_cast<unsigned long long>(result.actor.completed_contexts),static_cast<unsigned long long>(result.actor.promoted_jobs),result.actor.sync_errors,unsigned(result.actor.worker_stack_hwm_bytes),static_cast<unsigned long long>(result.last_displayed_sequence),result.last_displayed_frame,static_cast<unsigned long long>(result.last_displayed_revision),static_cast<unsigned long long>(result.final_prepared_sequence),result.final_prepared_frame,result.pass?"true":"false",result.saved.scene,app?app->frame():0,drops_before,telemetry.dropped(),rx_after_loan,rx_pending)||!drainTelemetry())return;
++ status();drainTelemetry();
++}
++
++#endif
+ void commandLine(std::string_view text) {
++#if defined(VISIONS_ASYNC_DISPLAY_EXPERIMENT)
++  visions::async_display::Request display_request;bool display_recognized=false;
++  const bool valid_display=visions::async_display::parse(text,display_request,display_recognized);
++  if(display_recognized){
++    if(!valid_display){telemetry.line("{\"type\":\"error\",\"message\":\"expected @ID asyncdisplay COUNT1..128 N1|4\"}");return;}
++    request_id=display_request.id;runAsyncDisplay(display_request);return;
++  }
++#endif
++
+ #if defined(VISIONS_ASYNC_ADMISSION_EXPERIMENT)
+   uint32_t probe_request=0;bool probe_recognized=false;
+   const bool valid_probe=visions::async_admission::parse(text,probe_request,probe_recognized);

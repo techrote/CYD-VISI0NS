@@ -1,0 +1,23 @@
+{
+  "outcome": "PASS",
+  "base_commit": "6802b11316588576eb86d6a4c81a35572256b740",
+  "base_files_verified_against_git": 141,
+  "candidate_files_verified": 146,
+  "changed_or_new_files": [
+    "CMakeLists.txt",
+    "include/visions/population/common.h",
+    "platformio.ini",
+    "src/platform/esp32/main.cpp",
+    "src/population/amber003.cpp",
+    "src/population/amber003/amber003.h",
+    "src/population/amber003/engine.inc",
+    "src/population/population.cpp",
+    "tests/firmware/test_amber003_boot.cpp",
+    "tests/population/test_amber003.cpp",
+    "tests/population/test_stormglass_lmn.cpp"
+  ],
+  "patch_sha256": "a8691e5c1dd8e4c342c8959bd9b128411161c4cbe62d2b48f7ec708c515b1bc0",
+  "engine_byte_identical": true,
+  "header_byte_identical": true,
+  "scope": "Native patch replay only; no shared edits, target link or hardware"
+}

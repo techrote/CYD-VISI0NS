@@ -1,0 +1,12 @@
+scene.h:97:16:virtual bool async_display_kernel::Scene::contentBounds(async_display_kernel::ContentBounds&) const	32	static
+scene.h:98:16:virtual bool async_display_kernel::Scene::supportsParallelUpdate() const	32	static
+amber.cpp:91:20:virtual const async_display_kernel::SceneInfo& async_display_kernel::population::{anonymous}::AmberShear::info() const	32	static
+amber.cpp:159:12:virtual uint64_t async_display_kernel::population::{anonymous}::AmberShear::stateHash() const	32	static
+amber.cpp:151:8:virtual void async_display_kernel::population::{anonymous}::AmberShear::renderSpan(int, int, int, uint16_t*, const async_display_kernel::RenderContext&) const	48	static
+amber.cpp:83:7:async_display_kernel::population::{anonymous}::AmberShear::~AmberShear()	32	static
+amber.cpp:83:7:virtual async_display_kernel::population::{anonymous}::AmberShear::~AmberShear()	32	static
+amber.cpp:130:8:virtual void async_display_kernel::population::{anonymous}::AmberShear::updateBatch(const async_display_kernel::FrameContext*, unsigned int)	176	static
+amber.cpp:111:8:virtual void async_display_kernel::population::{anonymous}::AmberShear::setHorizonRow(int16_t, const async_display_kernel::Parameters&)	160	static
+amber.cpp:116:8:virtual void async_display_kernel::population::{anonymous}::AmberShear::update(const async_display_kernel::FrameContext&)	160	static
+amber.cpp:92:8:virtual bool async_display_kernel::population::{anonymous}::AmberShear::init(async_display_kernel::Arena&, uint32_t, unsigned int)	160	static
+amber.cpp:408:8:async_display_kernel::Scene* async_display_kernel::population::makeDoubleIndexReferenceInternal()	32	static

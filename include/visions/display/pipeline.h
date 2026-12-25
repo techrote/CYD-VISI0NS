@@ -21,6 +21,10 @@ class Sink {
  public:
   virtual ~Sink() = default;
   virtual bool beginFrame() = 0;
+  // Optional conversion of a free peer buffer before the preceding DMA drains.
+  // Must not mutate any overlapping outstanding borrow or issue display work.
+  // prepare() does not borrow the buffer; endFrame() discards prepared state.
+  virtual bool prepare(Rect, uint16_t*) { return true; }
   virtual bool submit(Rect rect, uint16_t* pixels) = 0;
   virtual bool wait() = 0;
   virtual void endFrame() = 0;
@@ -68,6 +72,11 @@ struct Config {
   unsigned strip_rows = 8;
   unsigned tile_width = 16;
   unsigned tile_height = 16;
+#if defined(VISIONS_PREPARE_BEFORE_WAIT) && VISIONS_PREPARE_BEFORE_WAIT
+  bool prepare_before_wait = true;
+#else
+  bool prepare_before_wait = false;
+#endif
 };
 
 struct FrameStats {
@@ -77,7 +86,8 @@ struct FrameStats {
   uint64_t worker_join_us = 0;
   uint64_t compose_us = 0;
   uint64_t compare_us = 0;
-  uint64_t submit_us = 0;      // includes byte-order conversion in target sink.
+  uint64_t prepare_us = 0;     // CPU conversion before prior DMA drain; may overlap it.
+  uint64_t submit_us = 0;      // legacy conversion, or prepared DMA submission.
   uint64_t wait_us = 0;        // explicit wait call time, not whole DMA duration.
   uint64_t transfer_ownership_us = 0; // submit entry -> observed release; overlaps raster.
   uint64_t completion_observed_us = 0; // last wait return, relative to frame start.

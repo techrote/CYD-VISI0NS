@@ -1,0 +1,16 @@
+xtensa-esp32-elf-g++.exe (crosstool-NG esp-2021r2-patch5) 8.4.0
+Copyright (C) 2018 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+   text	   data	    bss	    dec	    hex	filename
+  13817	      0	      0	  13817	   35f9	C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-lumen-marsh001/build/target-002/lumen.o
+    512	      0	      0	    512	    200	C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-lumen-marsh001/build/target-002/sine.o
+
+00000000 00000004 B LumenPointerJobSizeProbe
+00000004 000000da B LumenReciprocalSizeProbe
+000000e0 000000f0 B LumenSkySizeProbe
+00018dd0 0000012c B LumenObjectSizeProbe
+000001d0 00018c00 B LumenArenaSizeProbe
+PASS classic LX6 O3 objects + ABI/stack metadata. No firmware link, runtime, hardware or FPS result.
+

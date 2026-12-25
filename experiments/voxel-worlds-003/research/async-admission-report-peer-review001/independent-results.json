@@ -1,0 +1,237 @@
+{
+  "scope": "OFFLINE peer replay of closed physical evidence; no ports",
+  "bound_files_verified": 22,
+  "sdk_header": {
+    "path": "C:\\Users\\_\\.platformio\\packages\\framework-arduinoespressif32\\tools\\sdk\\esp32\\include\\heap\\include\\esp_heap_caps.h",
+    "bytes": 16244,
+    "sha256": "db03e9981ce2053228fa4e1ed97abe949a30d01531159bfc6d55638c25232dee"
+  },
+  "replay": {
+    "positive_probes": 14,
+    "total_probes": 14,
+    "phase_rows": 126,
+    "settled_rows": 14
+  },
+  "byte_identical_outputs": [
+    {
+      "file": "phase-memory.png",
+      "sha256": "e72aaa73e84660587228a1d5e1f39c065973a15e308e8d7112ea19cebdcdda35"
+    },
+    {
+      "file": "phase-resources.csv",
+      "sha256": "fceb8c673ddcecc5d64bc0824b912d68c0648cd8bae668499cdf6963589931d2"
+    },
+    {
+      "file": "probe-jobs-deltas.csv",
+      "sha256": "3e24f02f81acc0e8796360d9b1c48ffb6ee990a2c004778471e0bf64e0eee231"
+    },
+    {
+      "file": "REPORT.md",
+      "sha256": "9a4da19bcc17bc6d479dc92a296ea437644a03ac64d9a0942962f34db25a94a2"
+    },
+    {
+      "file": "settled-resources.csv",
+      "sha256": "40be8a64776d34273b42ae8d895e9f08830ca71efdf0841589305db4b0c5b32e"
+    }
+  ],
+  "configured_first_phase_gaps": [
+    {
+      "stage": 1,
+      "configured_free": 127196,
+      "first_free": 126996,
+      "difference": -200
+    },
+    {
+      "stage": 3,
+      "configured_free": 126996,
+      "first_free": 126996,
+      "difference": 0
+    },
+    {
+      "stage": 10,
+      "configured_free": 126996,
+      "first_free": 126996,
+      "difference": 0
+    }
+  ],
+  "nominal_request_arithmetic": 87608,
+  "observed_live_loan": 87672,
+  "unexplained_difference": 64,
+  "observations": [
+    {
+      "stage": 1,
+      "probe": 1,
+      "active_free": 39648,
+      "active_largest": 14324,
+      "regional_low_sum": 33816,
+      "observed_live_loan": 87672,
+      "settled_free": 126996,
+      "settled_largest": 86004,
+      "producer_hwm": 7416,
+      "owner_hwm": 3868
+    },
+    {
+      "stage": 3,
+      "probe": 1,
+      "active_free": 39648,
+      "active_largest": 14324,
+      "regional_low_sum": 33816,
+      "observed_live_loan": 87672,
+      "settled_free": 126996,
+      "settled_largest": 86004,
+      "producer_hwm": 7432,
+      "owner_hwm": 3852
+    },
+    {
+      "stage": 3,
+      "probe": 2,
+      "active_free": 39648,
+      "active_largest": 14324,
+      "regional_low_sum": 33816,
+      "observed_live_loan": 87672,
+      "settled_free": 126996,
+      "settled_largest": 86004,
+      "producer_hwm": 7432,
+      "owner_hwm": 3852
+    },
+    {
+      "stage": 3,
+      "probe": 3,
+      "active_free": 39648,
+      "active_largest": 14324,
+      "regional_low_sum": 33816,
+      "observed_live_loan": 87672,
+      "settled_free": 126996,
+      "settled_largest": 86004,
+      "producer_hwm": 7432,
+      "owner_hwm": 3852
+    },
+    {
+      "stage": 10,
+      "probe": 1,
+      "active_free": 39648,
+      "active_largest": 14324,
+      "regional_low_sum": 33816,
+      "observed_live_loan": 87672,
+      "settled_free": 126996,
+      "settled_largest": 86004,
+      "producer_hwm": 7432,
+      "owner_hwm": 3836
+    },
+    {
+      "stage": 10,
+      "probe": 2,
+      "active_free": 39648,
+      "active_largest": 14324,
+      "regional_low_sum": 33816,
+      "observed_live_loan": 87672,
+      "settled_free": 126996,
+      "settled_largest": 86004,
+      "producer_hwm": 7432,
+      "owner_hwm": 3836
+    },
+    {
+      "stage": 10,
+      "probe": 3,
+      "active_free": 39648,
+      "active_largest": 14324,
+      "regional_low_sum": 33816,
+      "observed_live_loan": 87672,
+      "settled_free": 126996,
+      "settled_largest": 86004,
+      "producer_hwm": 7432,
+      "owner_hwm": 3836
+    },
+    {
+      "stage": 10,
+      "probe": 4,
+      "active_free": 39648,
+      "active_largest": 14324,
+      "regional_low_sum": 33816,
+      "observed_live_loan": 87672,
+      "settled_free": 126996,
+      "settled_largest": 86004,
+      "producer_hwm": 7432,
+      "owner_hwm": 3836
+    },
+    {
+      "stage": 10,
+      "probe": 5,
+      "active_free": 39648,
+      "active_largest": 14324,
+      "regional_low_sum": 33816,
+      "observed_live_loan": 87672,
+      "settled_free": 126996,
+      "settled_largest": 86004,
+      "producer_hwm": 7432,
+      "owner_hwm": 3836
+    },
+    {
+      "stage": 10,
+      "probe": 6,
+      "active_free": 39648,
+      "active_largest": 14324,
+      "regional_low_sum": 33816,
+      "observed_live_loan": 87672,
+      "settled_free": 126996,
+      "settled_largest": 86004,
+      "producer_hwm": 7432,
+      "owner_hwm": 3836
+    },
+    {
+      "stage": 10,
+      "probe": 7,
+      "active_free": 39648,
+      "active_largest": 14324,
+      "regional_low_sum": 33816,
+      "observed_live_loan": 87672,
+      "settled_free": 126996,
+      "settled_largest": 86004,
+      "producer_hwm": 7432,
+      "owner_hwm": 3836
+    },
+    {
+      "stage": 10,
+      "probe": 8,
+      "active_free": 39648,
+      "active_largest": 14324,
+      "regional_low_sum": 33816,
+      "observed_live_loan": 87672,
+      "settled_free": 126996,
+      "settled_largest": 86004,
+      "producer_hwm": 7432,
+      "owner_hwm": 3836
+    },
+    {
+      "stage": 10,
+      "probe": 9,
+      "active_free": 39648,
+      "active_largest": 14324,
+      "regional_low_sum": 33816,
+      "observed_live_loan": 87672,
+      "settled_free": 126996,
+      "settled_largest": 86004,
+      "producer_hwm": 7432,
+      "owner_hwm": 3836
+    },
+    {
+      "stage": 10,
+      "probe": 10,
+      "active_free": 39648,
+      "active_largest": 14324,
+      "regional_low_sum": 33816,
+      "observed_live_loan": 87672,
+      "settled_free": 126996,
+      "settled_largest": 86004,
+      "producer_hwm": 7432,
+      "owner_hwm": 3836
+    }
+  ],
+  "synthetic_tests": {
+    "command": [
+      "C:\\Users\\_\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\async-admission-results001\\test_report.py"
+    ],
+    "exit_code": 0
+  }
+}

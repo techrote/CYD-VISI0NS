@@ -1,0 +1,81 @@
+{
+  "scope": "Baseline PR35/36 imports, no required source fix; no hardware",
+  "tip": "594f8a2c6170f828c1e77f1887ea476d6157981c",
+  "nimbus_head": "b0d873fc3867c71d39e6c64fa90b8b879f2df48d",
+  "files": [
+    {
+      "path": "src/population/nimbus_voxel.cpp",
+      "git_blob": "46dc33d62fd31ba56120d800b804b4020a4cf132",
+      "bytes": 14940,
+      "sha256": "3cf32937d2a17735fc9966270f18e46fdcf0e98aafbc8184e6846fa2e737fbbf",
+      "role": "implementation"
+    },
+    {
+      "path": "include/visions/population/nimbus_voxel.h",
+      "git_blob": "9cbe8acb5d68102e3b1d4ee6885652b568a4c79d",
+      "bytes": 290,
+      "sha256": "7a5f313c81d688e2143a8dce4f6e58fc7ac356fb6cc575b1015ad94cf4c0e627",
+      "role": "header"
+    },
+    {
+      "path": "tests/population/test_nimbus_voxel.cpp",
+      "git_blob": "55d36460f180da4db8ead752953f39b757d4ff4b",
+      "bytes": 5251,
+      "sha256": "77a223b4de6c02ad21d645e91711cd8e67b0536e8f1c6f3c862d96a825800392",
+      "role": "dedicated-native-test"
+    },
+    {
+      "path": "experiments/nimbus-expansion-001/README.md",
+      "git_blob": "59ea40b9b78e7dd979710c2b210a13ac2eacd8c2",
+      "bytes": 4193,
+      "sha256": "7da9ac4d034285bb4bee2647d0882e996795792ed6b6504f32c9e93a9942bb63",
+      "role": "historical-donor-guide"
+    },
+    {
+      "path": "src/population/radiance_voxel.cpp",
+      "git_blob": "0546f2f35754e583d5406b5e2a5cc7b64ce9f37e",
+      "bytes": 15744,
+      "sha256": "ffa6823358f2254732aa5f6b0b18897e0f7ab046e800b3fd72b6736e95b2646d",
+      "role": "implementation"
+    },
+    {
+      "path": "include/visions/population/radiance_voxel.h",
+      "git_blob": "48df0937784acd08765cdf9b4ecceb98af5e7c19",
+      "bytes": 291,
+      "sha256": "27d3c3b5bddec67982a01a7229f09b7b14acde9155e09795a55c87a0a1f9aaa7",
+      "role": "header"
+    },
+    {
+      "path": "tests/population/test_radiance_voxel.cpp",
+      "git_blob": "10871b7636a23668dd8ae29afe2a24a33502c1f2",
+      "bytes": 5417,
+      "sha256": "01091b9c6d354719233c9b10e5c6f05a314db500cadd05d30b3ceb7806b990d0",
+      "role": "dedicated-native-test"
+    },
+    {
+      "path": "experiments/radiance-expansion-001/README.md",
+      "git_blob": "3e1f46a04197efe3077077045fbc4c0a375cedb6",
+      "bytes": 2657,
+      "sha256": "86128a19884be658b96d16f312831f083245b9a8c948b85f2c921ca5e51324d6",
+      "role": "historical-donor-guide"
+    }
+  ],
+  "integration_files": [
+    "include/visions/population/common.h",
+    "src/population/population.cpp",
+    "CMakeLists.txt",
+    "tests/population/test_population.cpp",
+    "tests/tools/test_evaluator.py",
+    "tools/evaluate.py",
+    "tools/gallery.py",
+    "tools/voxel_renaissance_gallery.py"
+  ],
+  "compatibility": [
+    "Both already truthfully override supportsParallelUpdate=true",
+    "Keep six family enum indices contiguous in groups of three",
+    "Root existing default Scene::updateBatch fallback is correct but rebuilds discarded projections for N2..4",
+    "Root source helpers voxelVisible/voxelDivideByDepth/voxelFog/voxelColumn already satisfy used contracts",
+    "Do not replace older donor App/Scene/Pipeline or discard gated root scenes"
+  ],
+  "required_fixes": []
+}

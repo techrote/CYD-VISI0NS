@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "source_base_commit": "d37ada07f373afb637caaf85b8f28df4fee2aa23",
+  "overlay": "experiments/voxel-worlds-003/prototype-async-admission-001",
+  "patch_sha256": "9ac9cea1a0e5e8f0957b3957b0c5c98a2e6811ed46a3b0b2cc79a63869949f65",
+  "scope": "Allocation/task lifecycle prerequisite only. Prepared cache is not displayed; no async FPS claim. Optional dedicated environment and command.",
+  "engine_source_inventory": "experiments/voxel-worlds-003/prototype-async-admission-001/engine-inputs.json",
+  "preserved_gates": [
+    "resident-OTA receiver",
+    "deferred Arduino rollback confirmation",
+    "first-frame self-test",
+    "normal selected/running VALID identity"
+  ],
+  "restoration": "Saved scalar controls with explicit fresh frame0 projection; no camera-time continuity",
+  "physical": "PENDING for integrated source"
+}

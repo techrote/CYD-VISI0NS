@@ -1,0 +1,47 @@
+{
+  "outcome": "SOURCE_ADOPTION_PASS_NOT_BUILT_OR_FLASHED",
+  "head_before": "5108192e4d96f3c9f6c24ba5c8770aa0291e8b9e",
+  "original_image_source": "7d9446cfb691287efe4ccadb7727d6bf0a9dd15c",
+  "source_tree_before": "718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410",
+  "source_tree_after": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+  "unchanged_firmware_input_count": 201,
+  "changes": {
+    "src/population/aether_voxel.cpp": {
+      "before": "ac50859838600bb5ad92b1a6054691bd1c21e0d2b378564bcf3cc8039acdfecf",
+      "after": "fba2a32cbe51f38fe7bec894b71de5df77f11dd868b7e656893f8cf9fe8fdda0"
+    },
+    "src/population/atlas_voxel.cpp": {
+      "before": "0ef99f1165b21faf97307015fd64152ba651b8f363a4561cfae54c4056735dd6",
+      "after": "89ef41bc3a8341b6be2f7036d719266c918be30766d3268a41fe4ac91d0eb9b4"
+    },
+    "src/population/hydro_voxel.cpp": {
+      "before": "2f94f16f6fdd5e8334d2f18a176119e1518f7b9807a524fb1758d52bd0b54ac3",
+      "after": "0f451b7f9e0611f41a53fc9f31024da9a3b0c15ddadbe7940b3372510fde3739"
+    },
+    "src/population/kinetic_voxel.cpp": {
+      "before": "04b9712390ceeb09b64960875233b546c4a72cd0513ea121eeee589c3787d7cd",
+      "after": "7971f0751169702680e068741108a68d112dcbe94fcf231c2126b15e382bde03"
+    },
+    "src/population/nimbus_voxel.cpp": {
+      "before": "e0b333f504254b44e74d9bcd7b3a7e89ad74c07e335fb0e6313c825d0e1cfcb3",
+      "after": "25a719478ffcde1f4652c8e616179fdd301110b98363fa1b98e8ed1c6a899c8a"
+    },
+    "src/population/radiance_voxel.cpp": {
+      "before": "c456d7868209344ae947e28f61a0ca20d210055b848f825485120dec9d80145e",
+      "after": "a7513564e3c40fe259e616ce5715c81636f8e5b4e3082bb04e7401ed20cfdba8"
+    },
+    "src/population/strata_voxel.cpp": {
+      "before": "0b309fdfabd83054c24994210467035bf0d4134c4f9275647ca44b41c54eb357",
+      "after": "27e178bc3dbc6a9e31ddc2c66e47c56bbddcc4c389fd9910c9775bde7cdd5ee0"
+    },
+    "src/population/volume_voxel.cpp": {
+      "before": "a900b94c13943e1ff98ab542ca6c9f7df08da84483e34521c98da0c9f0766dc1",
+      "after": "0ae58f7007e7774e3d1278dfbc8b79ec3c2d4cbe9e8cf090cdd2b5cdc30ce749"
+    }
+  },
+  "patches": {
+    "experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\agent-a\\optional-batch-001\\tip36-exact-batch.patch": "0e47efd98304dd9c07efa2abc99f82719ce2a722862adbef40e03e41d68dad80",
+    "experiments\\voxel-worlds-003\\research\\pr-scenes-028-036\\dynamic-batch-001\\dynamic-batch.patch": "7c94c7718ef93963b7f021f80b6ce881db7c83ff00a397db956767ac7ad866e2"
+  },
+  "scope": "All eight cached projections grouped; all per-context simulation preserved; no App/API/roster/pin/clock/partition/dimension change"
+}

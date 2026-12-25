@@ -13,3 +13,48 @@ experiments/artist-packs-001/** -text whitespace=cr-at-eol,-blank-at-eof
 # Preserve exact archived firmware inputs and raw evidence across checkouts.
 experiments/physical-envelope-001/** -text whitespace=cr-at-eol,-blank-at-eof
 experiments/physical-envelope-001/evidence/** whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+# Windows UART/compiler receipts and generated provenance are byte evidence.
+# Preserve their recorded newlines so SHA-256 inventories survive a checkout.
+experiments/voxel-worlds-001/evidence/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+experiments/voxel-worlds-003/evidence/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+experiments/voxel-worlds-003/prototype-stormglass-v2x/**/evidence/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+experiments/voxel-worlds-003/prototype-dma-overlap-002/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+experiments/voxel-worlds-003/prototype-amber-kernel-002/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+experiments/voxel-worlds-003/prototype-amber-kernel-003/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+experiments/voxel-worlds-003/prototype-amber-integration-001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+experiments/voxel-worlds-003/prototype-voxel-double-index-001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+experiments/voxel-worlds-003/prototype-voxel-double-index-002/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+experiments/voxel-worlds-003/prototype-async-admission-001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+experiments/voxel-worlds-003/research/next-voxel-headroom-001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+experiments/voxel-worlds-003/prototype-voxel-update-batch-001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+experiments/voxel-worlds-003/prototype-voxel-update-batch-002/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+experiments/voxel-worlds-003/prototype-voxel-update-batch-002-review/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+experiments/voxel-worlds-003/prototype-native-fingerprint-001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+tests/batch_trace/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+experiments/voxel-worlds-003/prototype-amber-grain-lut-001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+experiments/voxel-worlds-003/research/documentation-completeness-001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+experiments/voxel-worlds-003/research/admission-next-physical-plan-001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+experiments/voxel-worlds-003/research/amber-grain-peer-review001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+experiments/voxel-worlds-003/prototype-async-display-001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+experiments/voxel-worlds-003/research/async-admission-rig-peer-review001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+experiments/voxel-worlds-003/research/async-admission-report-peer-review001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+experiments/voxel-worlds-003/research/async-display-core-peer-review001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+experiments/voxel-worlds-003/research/async-display-root-review001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+experiments/voxel-worlds-003/research/async-display-integration-peer-review001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+experiments/voxel-worlds-003/prototype-async-display-integration-001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+experiments/voxel-worlds-003/prototype-lumen-marsh001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

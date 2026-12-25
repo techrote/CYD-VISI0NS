@@ -1,0 +1,11 @@
+{
+  "outcome": "PASS",
+  "scope": "Publication-only Git attribute correction; no executable input or measured result changed",
+  "original_attribute_bytes": 120,
+  "original_attribute_sha256": "123119b132f7f89494f6fa16fb66838deee03cc09f8a57e78e77746ead7543fa",
+  "published_attribute_bytes": 174,
+  "published_attribute_sha256": "058565f3e6aacd6a4c4130c13d860532c66dd3d8f822a61563c934fcfc633669",
+  "original_inventory": "evidence/provenance-001.json",
+  "original_inventory_reconstruction": "Use the archived original-gitattributes for that one file; all123 other listed files are byte-identical. Original manifest is retained unchanged.",
+  "reason": "Nested *.json text/eolLF rules override parent archive -text and would normalize six CRLF JSON evidence files; staged byte audit rejected before commit."
+}

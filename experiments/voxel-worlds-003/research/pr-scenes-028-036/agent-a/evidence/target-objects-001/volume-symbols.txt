@@ -1,0 +1,26 @@
+         U operator delete(void*, unsigned int)
+0000415c t visions::population::(anonymous namespace)::Volume::setHorizonRow(short, visions::Parameters const&)
+00002a68 t visions::population::(anonymous namespace)::Volume::init(visions::Arena&, unsigned int, unsigned int)
+00000680 t visions::population::(anonymous namespace)::Volume::build()
+00004940 t visions::population::(anonymous namespace)::Volume::update(visions::FrameContext const&)
+00000374 t visions::population::(anonymous namespace)::Volume::~Volume()
+0000036c t visions::population::(anonymous namespace)::Volume::~Volume()
+0000036c t visions::population::(anonymous namespace)::Volume::~Volume()
+0000007c r visions::population::(anonymous namespace)::reciprocal
+000001d0 r visions::population::(anonymous namespace)::themes
+000054e8 T visions::population::makeVolumeLife()
+0000549c T visions::population::makeVolumeRelics()
+00005538 T visions::population::makeVolumeHorizons()
+         U visions::population::kInfo
+         U visions::population::kSine
+00000384 t visions::population::(anonymous namespace)::Volume::renderSpan(int, int, int, unsigned short*, visions::RenderContext const&) const
+0000001c t visions::population::(anonymous namespace)::Volume::supportsParallelUpdate() const
+00000000 t visions::population::(anonymous namespace)::Volume::info() const
+00000024 t visions::population::(anonymous namespace)::Volume::stateHash() const
+00000000 W visions::Scene::contentBounds(visions::ContentBounds&) const
+         U operator new(unsigned int, std::nothrow_t const&)
+         U std::nothrow
+0000004c r vtable for visions::population::(anonymous namespace)::Volume
+00003ad0 t visions::population::(anonymous namespace)::Volume::project(visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)
+         U memset
+00000000 R review_resources

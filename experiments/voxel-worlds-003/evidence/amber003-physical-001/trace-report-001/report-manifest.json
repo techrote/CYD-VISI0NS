@@ -1,0 +1,65 @@
+{
+  "outcome": "VERIFIED_OFFLINE_REPORT",
+  "profile": "trace",
+  "source_package": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\installed-image-001\\ota-app-only",
+    "source_commit": "d37ada07f373afb637caaf85b8f28df4fee2aa23",
+    "source_tree_sha256": "501db7c670e64a313c1cf9c655aed040c8476057d8e8e08def924d14530c6a48",
+    "source_dirty": false,
+    "image_sha256": "1abe1bbb7624fb444f15a450f81ab1736612aa851fed24d5bbfb34816bdd735b",
+    "image_bytes": 803856,
+    "manifest_sha256": "f0bf32e086b109f1d387a42d6f7c3e92eceb9e87410619051c054ee57f58440c"
+  },
+  "analysis_path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-abba-001\\analysis.json",
+  "capture_path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-abba-001",
+  "input_sha256": {
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-abba-001\\analysis.json": "8286f6b2ad2e499909adfea8518f063fab1174434111e636cdc87018a267faff",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-abba-001\\results.json": "278b043fa0f477401b1b8a757cf3f69c8ad526ff3545e915d1664ea046d0300a",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-abba-001\\uart.jsonl": "73cf9e737415e3db9b217c5ed463dda85620f3004ff449da471a469252e6af76",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\installed-image-001\\ota-app-only\\manifest.json": "f0bf32e086b109f1d387a42d6f7c3e92eceb9e87410619051c054ee57f58440c",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\installed-image-001\\ota-app-only\\firmware\\firmware.bin": "1abe1bbb7624fb444f15a450f81ab1736612aa851fed24d5bbfb34816bdd735b",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\install-candidate-001\\receipt.json": "3f5b62fe3e0a99accf7ec231c53758a815812f49b5567be1890d3ccc01c71c07",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-oracles-001\\manifest.json": "85f8dfdaf9575891cd6cf603f4b19756f19dbca077d5948a7cf0f3351a285f91",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-oracles-001\\native-commands.jsonl": "882dbf2ee18e66e027b4ba8d10e1681601236d077aa8e0b372f4b283b98ab3b6",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-oracles-001\\amber003-cache-p0-s1095582290-f410.png": "3ece4639c9a7ad432a7cabda4858587d6bcdbfbd404f51bff8f16e389b73b261",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-oracles-001\\amber003-cache-p0-s1095582290-f410.rgb565le": "adf0d84b317823711483cda6e45e909cba112bfd0af7377bdf49329e2415764b",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-oracles-001\\amber003-math-p0-s1095582290-f386.png": "1d39980f99951066db3cc90e9a06cb6202f9464036ba0a4e917af43ce51df081",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-oracles-001\\amber003-math-p0-s1095582290-f386.rgb565le": "e91f48666e1d66f97d4b99b3350363616019d198188e8aef30030cd818771a9b",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-oracles-001\\amber003-math-p0-s1095582290-f387.png": "234760d98d63d4057f303df46c7df02d902435f0c75886007f8b5d4c3b1615a9",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-oracles-001\\amber003-math-p0-s1095582290-f387.rgb565le": "afedbd25ce8dcb84f37df0353112f5fd31620ae270cb19746529691d08adeb67",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-oracles-001\\amber003-worker-p0-s1095582290-f324.png": "0187ce2979be4c403430cd214232b1dceb8fdd0b5a3ee812d4c208aaaef1c19b",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-oracles-001\\amber003-worker-p0-s1095582290-f324.rgb565le": "42f09432d20fab17f7210e188e536360cd96a491bc4bd6bef85324f2d0e93eae",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-oracles-001\\stormglass-v2m-p0-s1095582290-f407.png": "5c2c44ccec1d363a9f71349b47ca9052a2775b562000adcf000638eda1f083d8",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-oracles-001\\stormglass-v2m-p0-s1095582290-f407.rgb565le": "3390bae774e213258d0c299aacc27df2da8c17faf62bd8d989cb432258a3bd6b",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\report-tools\\report.py": "e7a5a3e7e74e85d1c1d15a190fd06240c49c98e5dae3aeb5cca6ee49879c6cee",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\amber_rig.py": "6bc9d7e4ac5f57edafb5ff10ca59574cdd346b00b829f3a46652c37858b1052a",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\analyze.py": "b0993e850f764d8291adb3ab9d8aadf7dca885064068d92d9a6808b5b0768630",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\stormglass-lmn-physical-001\\campaign.py": "8d82c27405ff1868d0850603c10264cd60ddcdc4fc32a4db87f5fbd7dede3b55",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\stormglass-lmn-physical-001\\host-oracles-001\\generate.py": "ca947d481efe99ac65a8a69247360d98ca63091a824496bde2bc89115a170520"
+  },
+  "installation": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\install-candidate-001\\receipt.json",
+    "sha256": "3f5b62fe3e0a99accf7ec231c53758a815812f49b5567be1890d3ccc01c71c07",
+    "self_test_pass": true
+  },
+  "native_oracles": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\trace-oracles-001\\manifest.json",
+    "sha256": "85f8dfdaf9575891cd6cf603f4b19756f19dbca077d5948a7cf0f3351a285f91"
+  },
+  "reporter_sha256": {
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\report-tools\\report.py": "e7a5a3e7e74e85d1c1d15a190fd06240c49c98e5dae3aeb5cca6ee49879c6cee",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\amber_rig.py": "6bc9d7e4ac5f57edafb5ff10ca59574cdd346b00b829f3a46652c37858b1052a",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\amber003-physical-001\\analyze.py": "b0993e850f764d8291adb3ab9d8aadf7dca885064068d92d9a6808b5b0768630"
+  },
+  "output_sha256": {
+    "cadence.png": "bbbb80d45e18d3c49f39ebd0c58e6440c5b6aea747471c6d62117907be72dbdc",
+    "comparisons.csv": "c6962f45359f172c45fd9cdeac8fe6a9c9af113700af03a94bc2392742c2280d",
+    "groups.csv": "7024647d8059d4e029f0d198dfe7bd26ec4b9ea23bdab8b49a8dc9c39a98121f",
+    "phase-medians.png": "4b80a33c1dab33e6f6b621a72242b3ca65b187627558d3eee0aba5a9d20030a7",
+    "repeat-comparisons.csv": "ac7e0b43819235e2b4f8049e7ebe62b46fed07c3cac967a90a2c679352a7f5ce",
+    "repeats.csv": "65cf5c56170ae2b2c413ced09913372798925da5256fb7a65674ef07211e9791",
+    "REPORT.md": "efdf2585656a666875285e84529452f90f783842c685a99f98cb6019c562fa07",
+    "trace-counters.csv": "fe159db0b89f1c6fe4067b829e95b01d150981d1e49c736e05f7dc1d4afa7702"
+  },
+  "scope": "Closed UART/software/native-oracle evidence; no new hardware execution, optical cadence or endurance claim"
+}

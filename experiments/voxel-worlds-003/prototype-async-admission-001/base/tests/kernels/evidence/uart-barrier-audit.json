@@ -1,0 +1,70 @@
+{
+  "scope": "PINNED_DEPENDENCY_SOURCE_AND_INSTALLED_OBJECT_REVIEW",
+  "hardware_execution": "NOT-RUN",
+  "sdk_version": "4.4.7",
+  "arduino_version": "2.0.17",
+  "framework_package": "4.20017.260907+sha.dcc1105b",
+  "primary_source": {
+    "commit": "38eeba213aa695aabfd6d89aa9f5078dbe5a94c3",
+    "source_url": "https://raw.githubusercontent.com/espressif/esp-idf/38eeba213aa695aabfd6d89aa9f5078dbe5a94c3/components/driver/uart.c",
+    "sha256": "bd3dc562dd597d04ef2702915b2a9e1096483127e008f1e053c6eee4426b6be6"
+  },
+  "source_license": "Apache-2.0",
+  "local_sha256": {
+    "framework/libdriver.a": "2b9e4ab530b315e9795b15e24af471b065ed80e621f5e057b26d58117bf47c29",
+    "extracted/uart.c.obj": "424a5a9d751683eb10d557e21249a68bc8c0ed6f161a6b5ead9178645211f0f0",
+    "framework/HardwareSerial.cpp": "a821505ba8adaa303ec771e881a794808f3814e26c5a63fae0da11431c75c7a9",
+    "framework/esp32-hal-uart.c": "f6d0bad5ac7dd6fb343a8f0ec0450610014bef456eb1e08ba8d0ed6beb278be9",
+    "framework/esp_idf_version.h": "56be0b78266695b3b2a5fd8af5e8661e26e270f7ea35cf0961b9444712c09aaa",
+    "framework/esp_arduino_version.h": "b63e57731a24289b06eb96ded9e481ea719f4cde2ce7c41bd83c7646e0a6fe51"
+  },
+  "functions": {
+    "uart_wait_tx_done": {
+      "disassembly_sha256": "31e5e1b23c2a3f1290098a825867895e3d1f6f3ebf9aba42787ef3547044ba4d",
+      "external_relocations": [
+        "__assert_func",
+        "esp_log_timestamp",
+        "esp_log_write",
+        "esp_rom_delay_us",
+        "vPortExitCritical",
+        "xPortEnterCriticalTimeout",
+        "xQueueGenericSend",
+        "xQueueSemaphoreTake",
+        "xTaskGetTickCount"
+      ]
+    },
+    "uart_get_tx_buffer_free_size": {
+      "disassembly_sha256": "0bc10ce6f8da9edb8345a3ec242f05a6c51d72c496cd80d268b65ef6019feca1",
+      "external_relocations": [
+        "esp_log_timestamp",
+        "esp_log_write"
+      ]
+    },
+    "uart_tx_all$part$6": {
+      "disassembly_sha256": "c87bd2bbb9247898a4edf04d772bbc244f336661be5912bbf93d8eca5961664c",
+      "external_relocations": [
+        ".text.uart_enable_tx_write_fifo",
+        "uart_enable_tx_intr",
+        "uart_hal_tx_break",
+        "vPortExitCritical",
+        "xPortEnterCriticalTimeout",
+        "xQueueGenericSend",
+        "xQueueSemaphoreTake",
+        "xRingbufferGetMaxItemSize",
+        "xRingbufferSend"
+      ]
+    }
+  },
+  "reproduction": [
+    "xtensa-esp32-elf-ar p FRAMEWORK/tools/sdk/esp32/lib/libdriver.a uart.c.obj > uart.c.obj",
+    "xtensa-esp32-elf-objdump -dr uart.c.obj"
+  ],
+  "findings": {
+    "buffered_wait_proves_software_queue_empty": false,
+    "uart_wait_idle_success_object_offsets": "0x104..0x143",
+    "free_size_object_offsets": "0x7c..0x85; configured bytes minus active item remaining bytes",
+    "recommended_driver_tx_buffer_bytes": 0,
+    "recommended_barrier": "drain bounded application ring, then bounded uart_wait_tx_done(UART_NUM_0, ticks), before measurement with no intervening writes",
+    "scope_limit": "No hardware experiment; inspected control flow and API contract, not a claim that early return was physically reproduced."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "scope": "HOST_NATIVE_MOTION_ENTRYPOINT_AND_BASELINE_CHECK",
+  "physical": "NOT-RUN",
+  "pass": true,
+  "unchanged_original_quality_records": 648,
+  "original_cohorts": 81,
+  "full_motion_native_sanitizer_identical": true,
+  "full_motion_source_receipt": "interference-motion-summary.json",
+  "latest_replay_entrypoint_sanitizers": "ASan,UBSan,float-cast-overflow; local LeakSanitizer disabled",
+  "native_binary_sha256": "c29b948c44e93536780a01642a896670ce0dd42da52d911c014886c3d79c1ff1",
+  "sanitized_binary_sha256": "9c019e1cc1cf85f95db201e3b314e1a642c9256113ea18c3301839fe48b2f717",
+  "current_source_sha256": {
+    "tests/kernels/compare_interference.cpp": "58b14c7c3adcec690ccae087faa728b90a993c5bf3ab9eb500dbda74b0eddaf2",
+    "tests/kernels/interference_motion.inc": "a472a4c2f99ada38f3c49bcd1ab6e32e4c49428dfe940d667d7d062381ef17ab"
+  },
+  "replay_command": [
+    "--motion-frame",
+    "1",
+    "0x89abcdef",
+    "1",
+    "1",
+    "4000000013"
+  ],
+  "exact_native_sanitizer_replay_images": {
+    "current-grid3-compensated.pgm": "8c226a3f2935e311e84952aae5c7a7f2f4198f233b813cff5f9601096e61874e",
+    "current-grid4-selected.pgm": "02a88d2164e429918061a837eb5420a9f88bc8173cdc034b67e7f28feab44409",
+    "current-patch4-feather.pgm": "2d1a706bfd9dbd3a17718e4e2d73d388eedbcbeb1ce4e28cb23efe72f1dc1daa",
+    "current-patch4-hard.pgm": "3cee824e572c3cf237a1b0e0338d5931c8ce724fb4890ee4789bc5b3bb60d5d0",
+    "current-reference.pgm": "145b26daf44b7eccc873a02fccf49b93dbf4b9da2a2269803c99135f64442569",
+    "previous-grid3-compensated.pgm": "620694d3cf627ae3b7dcd28c243a2e078e603ca9092bf5dfc55946083170b1b4",
+    "previous-grid4-selected.pgm": "eafa8504a4b6a72771020cd754c0409cdbfe521bd79fba0c54f6d9bce8e737d1",
+    "previous-patch4-feather.pgm": "96c12183c7e3a5f28648f54a4c35aa4a7e66b2497d418e9ef84bcfbd0fc3c488",
+    "previous-patch4-hard.pgm": "597e29b6acd3a58edf463e231f5ad64ade634779afebe91439be4ce00c74ea92",
+    "previous-reference.pgm": "c83d72afd56e360360066777738aacdf3c4124ebca90448f41e1aa43115f9c35"
+  },
+  "animation_qualification": {
+    "summary_sha256": "9a645455c41bfd08a22cefa8a12265aa8c6fd1cea493c9f79439c6f2054d053c",
+    "reporter_sha256": "6d6125f095be296f34ce69121ceb6f187af453ec3d12d279844857c4b845aa0a",
+    "rejection_test_source_sha256": "7b4efe9084317b6c8985f1539e5363b0c8c81573c7e2ecc09696a195f44e9e82",
+    "rejection_tests_passed": 4,
+    "animations": [
+      {
+        "file": "interference-motion-patch4-hard-boundary.gif",
+        "bytes": 789473,
+        "sha256": "5415f0eaeb2058747a02e38a0e5b38d8243b6e687b796fe44c33c35a09c9f79f",
+        "input_frames": 24,
+        "decoded_frames": 24,
+        "total_duration_ms": 2440,
+        "final_input_pause_ms": 600,
+        "decoded_rgb_and_timeline_exact": true
+      },
+      {
+        "file": "interference-motion-patch4-feather-spatial.gif",
+        "bytes": 781380,
+        "sha256": "e67dd95e1fe5e9683284a93e0005450da32d438b833596e6d5560b3bb3238fff",
+        "input_frames": 24,
+        "decoded_frames": 24,
+        "total_duration_ms": 2440,
+        "final_input_pause_ms": 600,
+        "decoded_rgb_and_timeline_exact": true
+      },
+      {
+        "file": "interference-motion-grid3-compensated-temporal.gif",
+        "bytes": 798092,
+        "sha256": "2077b6dc823b0f3f3b57b11071249bab8187a764787d07d06737fd2a45964722",
+        "input_frames": 24,
+        "decoded_frames": 24,
+        "total_duration_ms": 2440,
+        "final_input_pause_ms": 600,
+        "decoded_rgb_and_timeline_exact": true
+      }
+    ]
+  }
+}

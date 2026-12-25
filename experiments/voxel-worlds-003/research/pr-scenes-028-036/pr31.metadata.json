@@ -1,0 +1,16 @@
+{
+  "repo": "techrote/CYD-VISI0NS",
+  "number": 31,
+  "url": "https://github.com/techrote/CYD-VISI0NS/pull/31",
+  "title": "[DRAFT/HOLD] VOLUME-EXPANSION-001 — nine finite packed 3D voxel worlds",
+  "body": "Stacked experimental successor to #30 at `1d16bd7cd9af8682eb2338d37fbd5afc1f67e002`. Nine new native 320x240 effects: Aether Arches, Floating Citadel, Halo Gate, Lantern Forest, Coral Vaults, Bioluminescent Drift, Cobalt Viaduct, Hollow Mountain, Ember Descent. Introduces compact 64x64x32 opaque occupancy with disjoint projected spans and per-column nearest-pixel visibility. Full established 101,376-byte arena, no PSRAM or clock change. Geometry supports finite suspended masses, arches and open cavities. Sampled depth projection, coarse material bands; not a general exact ray tracer. Local route and numerical qualification passed, including 36,864 steps, 1,728 exact serial/parallel full-frame comparisons, 100,000 run reconstruction cases and 16,384 scalar coverage spans. Local renderer/header/test/registry blobs matched at publication. Hosted Linux, Windows, ESP32 build/reconstruction and gallery pending. No hardware/serial access, flash, merge or promotion. See experiments/volume-expansion-001/README.md.",
+  "head": "renaissance/volume-expansion-001",
+  "head_sha": "6f49998d3d5bd9b43ebc9aca3939ca1e71e9710d",
+  "base": "renaissance/strata-expansion-001",
+  "base_sha": "1d16bd7cd9af8682eb2338d37fbd5afc1f67e002",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "mergeable": true,
+  "local_ref": "refs/remotes/origin/pr-review-31"
+}

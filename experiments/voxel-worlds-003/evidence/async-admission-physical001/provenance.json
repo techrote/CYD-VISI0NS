@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "scope": "OFFLINE PRE-INSTALL RIG CHECKPOINT; no physical results",
+  "package": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\async-admission-integration-001\\candidate-image-001\\ota-app-only",
+    "source_commit": "3c8744f8eab50fea86a4654105c34ef2fd539aea",
+    "source_tree_sha256": "5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52",
+    "source_dirty": false,
+    "image_sha256": "7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e",
+    "image_bytes": 847040,
+    "manifest_sha256": "a88b6a5fc70820cda3bb0b1799a830d985696c7092536d07ab183e622ec70d90"
+  },
+  "tests": "offline-tests-006.log:9 groups PASS; synthetic temporary fixtures; no serial objects",
+  "reused_guard_scope": "Package/install guards and sole-Link base are reused unchanged; strict admission reader/audit are new",
+  "physical_admission": "NOT-RUN",
+  "files": {
+    "experiments/voxel-worlds-003/evidence/amber003-physical-001/amber_rig.py": {
+      "bytes": 17401,
+      "sha256": "6bc9d7e4ac5f57edafb5ff10ca59574cdd346b00b829f3a46652c37858b1052a"
+    },
+    "experiments/voxel-worlds-003/evidence/async-admission-integration-001/candidate-image-001/ota-app-only/firmware/firmware.bin": {
+      "bytes": 847040,
+      "sha256": "7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e"
+    },
+    "experiments/voxel-worlds-003/evidence/async-admission-integration-001/candidate-image-001/ota-app-only/manifest.json": {
+      "bytes": 1907,
+      "sha256": "a88b6a5fc70820cda3bb0b1799a830d985696c7092536d07ab183e622ec70d90"
+    },
+    "experiments/voxel-worlds-003/evidence/async-admission-physical001/admission_rig.py": {
+      "bytes": 17407,
+      "sha256": "ecdc15215fa2b86dcd7fccf9a8f660e86a88a1ae46c5fb30e9ac5914210d01ea"
+    },
+    "experiments/voxel-worlds-003/evidence/async-admission-physical001/analyze.py": {
+      "bytes": 2631,
+      "sha256": "ddc1c2bff90375c708c6262946f9a2bc97210e05d6df2e16dc34ee62b1c070dd"
+    },
+    "experiments/voxel-worlds-003/evidence/async-admission-physical001/capture.py": {
+      "bytes": 7229,
+      "sha256": "20ba90d346c2501e013e13a8f88d1e482d3e4db3c0738c8e0e0cb12eacb6b554"
+    },
+    "experiments/voxel-worlds-003/evidence/async-admission-physical001/freeze.py": {
+      "bytes": 3313,
+      "sha256": "4c68f26b5317e37fc3a807e6d95ba38d23f543ea034a80a3fd181f7bc9b59b33"
+    },
+    "experiments/voxel-worlds-003/evidence/async-admission-physical001/offline-plan-001.json": {
+      "bytes": 642,
+      "sha256": "0b24fae85c38950b16d9e9bfa6eecfef87f22a0639d13c9a55dff0a54ec18bb1"
+    },
+    "experiments/voxel-worlds-003/evidence/async-admission-physical001/offline-plan-candidate-001.json": {
+      "bytes": 1232,
+      "sha256": "48933d190de20a1c191ea2904898828c5baf63f27d1280585dd328e0370d8e2f"
+    },
+    "experiments/voxel-worlds-003/evidence/async-admission-physical001/offline-tests-001.log": {
+      "bytes": 5350,
+      "sha256": "b4875da91e93196bcf0552647cc3ff86812b30bdb0fc96ea97e539c5e38c48c7"
+    },
+    "experiments/voxel-worlds-003/evidence/async-admission-physical001/offline-tests-002.log": {
+      "bytes": 904,
+      "sha256": "ced376973cfccd5bebd25b0a94900d5600ba2fef7314645ad9261f3351651dfe"
+    },
+    "experiments/voxel-worlds-003/evidence/async-admission-physical001/offline-tests-003.log": {
+      "bytes": 904,
+      "sha256": "af395e1893bb96a65185ee5a2b9ef0d75d1aed3c179197606609ea6f69bb894c"
+    },
+    "experiments/voxel-worlds-003/evidence/async-admission-physical001/offline-tests-004.log": {
+      "bytes": 1134,
+      "sha256": "b24455787bd08429520a375340b71b1a0723cf34b2efbcfd7f1554908b52e1be"
+    },
+    "experiments/voxel-worlds-003/evidence/async-admission-physical001/offline-tests-005.log": {
+      "bytes": 2299,
+      "sha256": "724cf9e3e80f8c11241c6e5dfd4d1044dc9ddc054e9ad71efca8e93dc89ad4e5"
+    },
+    "experiments/voxel-worlds-003/evidence/async-admission-physical001/offline-tests-006.log": {
+      "bytes": 1374,
+      "sha256": "c69d3d78d192a977d2c101d7da7bec0bcfa7bb5182364d78cdb91d7adefa67a4"
+    },
+    "experiments/voxel-worlds-003/evidence/async-admission-physical001/README.md": {
+      "bytes": 9982,
+      "sha256": "6f0e9a362ed5cdc2c4d44d030a0da27f41deb898a55b5b17a1eb08b4bf06c2b2"
+    },
+    "experiments/voxel-worlds-003/evidence/async-admission-physical001/test_rig.py": {
+      "bytes": 12645,
+      "sha256": "e8c94c81fd84b83b2dd1c2f72f2ca5185b597a2024de99920a8aba1b31d958ca"
+    },
+    "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/campaign.py": {
+      "bytes": 12524,
+      "sha256": "8d82c27405ff1868d0850603c10264cd60ddcdc4fc32a4db87f5fbd7dede3b55"
+    },
+    "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/generate.py": {
+      "bytes": 7077,
+      "sha256": "ca947d481efe99ac65a8a69247360d98ca63091a824496bde2bc89115a170520"
+    },
+    "experiments/voxel-worlds-003/prototype-async-admission-001/evidence/host-007/commands.jsonl": {
+      "bytes": 8236,
+      "sha256": "ec14a64015f58c6945423700f9afd4d59b02ba71d1064e5aee834cca6a75236d"
+    },
+    "experiments/voxel-worlds-003/prototype-async-admission-001/main-adapter.inc": {
+      "bytes": 6235,
+      "sha256": "1fb85aced7e60d88cfd7782f9b22df101347781016798e2e51c9ae49ed4bf770"
+    },
+    "experiments/voxel-worlds-003/research/admission-next-physical-plan-001/inputs.json": {
+      "bytes": 2823,
+      "sha256": "9ef48e032e0c619c07d76b17b1a1de89e75aa8d591b88d4622f797993c4e077d"
+    },
+    "experiments/voxel-worlds-003/research/admission-next-physical-plan-001/README.md": {
+      "bytes": 10759,
+      "sha256": "3cf64251b8e839e929e90b1723b9c9cf8cf3e00bd46e9346bed6a0735d2e5892"
+    },
+    "src/platform/esp32/async_admission/driver.cpp": {
+      "bytes": 2505,
+      "sha256": "995cf249812c6a0a5139c95e914397aabd38a82e435da43e5cec72fd179a034c"
+    },
+    "src/platform/esp32/async_admission/lineage.json": {
+      "bytes": 844,
+      "sha256": "831ec292b70a13a335692be9fee628fcc7f0ae1ebeec64753ada54dc8bf965ec"
+    },
+    "src/platform/esp32/async_admission/private/platform_freertos.h": {
+      "bytes": 4785,
+      "sha256": "d1d78e6ae36cbaf10acd45f46a35ad40d24ff184864d3113f2ff744bc90ac8b7"
+    },
+    "src/platform/esp32/async_admission/probe.cpp": {
+      "bytes": 5354,
+      "sha256": "ae30e6c87e1657881e77ebe5e5494c4377619b96ebd408a533cb6fd0552fc516"
+    },
+    "src/platform/esp32/main.cpp": {
+      "bytes": 49965,
+      "sha256": "5dde4ab2871486815283488d2d273698e9afee64d9f327299c5332d44184fa0e"
+    }
+  },
+  "inventory_sha256": "42713f67f636080388583ab155b0c2bdcce57ba67d3bfc5519fcc47279268e3c"
+}

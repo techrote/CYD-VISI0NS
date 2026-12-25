@@ -1,0 +1,18 @@
+scene.h:97:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const	32	static
+math.cpp:101:20:virtual const visions::SceneInfo& visions::population::{anonymous}::AmberShear003::info() const	32	static
+math.cpp:102:8:virtual bool visions::population::{anonymous}::AmberShear003::supportsParallelUpdate() const	32	static
+math.cpp:166:12:virtual uint64_t visions::population::{anonymous}::AmberShear003::stateHash() const	32	static
+math.cpp:158:8:virtual void visions::population::{anonymous}::AmberShear003::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const	32	static
+math.cpp:97:7:visions::population::{anonymous}::AmberShear003::~AmberShear003()	32	static
+math.cpp:97:7:virtual visions::population::{anonymous}::AmberShear003::~AmberShear003()	32	static
+math.cpp:337:15:static void visions::population::{anonymous}::AmberShear003::projectColumns(void*, unsigned int, unsigned int)	176	static
+math.cpp:124:8:virtual void visions::population::{anonymous}::AmberShear003::setHorizonRow(int16_t, const visions::Parameters&)	176	static
+math.cpp:323:8:void visions::population::{anonymous}::AmberShear003::project(float, visions::ComputeExecutor*)	192	static
+math.cpp:140:8:virtual void visions::population::{anonymous}::AmberShear003::updateBatch(const visions::FrameContext*, unsigned int)	96	static
+math.cpp:129:8:virtual void visions::population::{anonymous}::AmberShear003::update(const visions::FrameContext&)	80	static
+math.cpp:105:8:virtual bool visions::population::{anonymous}::AmberShear003::init(visions::Arena&, uint32_t, unsigned int)	80	static
+math.cpp:385:8:visions::Scene* visions::population::makeGrainReferenceBase(unsigned int)	32	static
+math.cpp:386:8:visions::Scene* visions::population::makeGrainReferenceBaseCache()	32	static
+math.cpp:387:8:visions::Scene* visions::population::makeGrainReferenceBaseMath()	32	static
+math.cpp:388:8:visions::Scene* visions::population::makeGrainReferenceBaseWorker()	32	static
+math.cpp:399:8:visions::Scene* visions::grain::reference(bool)	32	static

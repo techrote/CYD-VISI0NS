@@ -17,6 +17,7 @@ class LovyanSink final : public Sink {
  public:
   explicit LovyanSink(lgfx::LGFX_Device& lcd) : lcd_(lcd) {}
   bool beginFrame() override;
+  bool prepare(Rect rect, uint16_t* pixels) override;
   bool submit(Rect rect, uint16_t* pixels) override;
   bool wait() override;
   void endFrame() override;
@@ -24,6 +25,10 @@ class LovyanSink final : public Sink {
   lgfx::LGFX_Device& lcd_;
   bool active_ = false;
   bool pending_ = false;
+  uint16_t* pending_pixels_ = nullptr;
+  size_t pending_count_ = 0;
+  uint16_t* prepared_pixels_ = nullptr;
+  Rect prepared_rect_;
 };
 
 // Experimental continuous-address alternative: set a fullscreen RAMWR window
@@ -36,6 +41,7 @@ class LovyanStreamSink final : public Sink {
  public:
   explicit LovyanStreamSink(lgfx::LGFX_Device& lcd) : lcd_(lcd) {}
   bool beginFrame() override;
+  bool prepare(Rect rect, uint16_t* pixels) override;
   bool submit(Rect rect, uint16_t* pixels) override;
   bool wait() override;
   void endFrame() override;
@@ -44,6 +50,10 @@ class LovyanStreamSink final : public Sink {
   int next_y_ = 0;
   bool active_ = false;
   bool pending_ = false;
+  uint16_t* pending_pixels_ = nullptr;
+  size_t pending_count_ = 0;
+  uint16_t* prepared_pixels_ = nullptr;
+  Rect prepared_rect_;
 };
 
 // One persistent worker, fixed stack, one outstanding job, no per-frame task or

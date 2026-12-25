@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "evidence": "source format/capacity bound; no UART execution",
+  "physical": "NOT-RUN",
+  "integer_bounds": "full uint32/uint64 decimal widths",
+  "string_bounds": {
+    "source": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source_dirty": "false",
+    "build_identity": "VISIONS_BUILD:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:clean",
+    "chip": "ESP32-PICO-V3-02",
+    "mac": "ff:ff:ff:ff:ff:ff",
+    "scene": "interference",
+    "transport": "window",
+    "model": "first-order",
+    "failure": "Scene resource budget exceeds target limit",
+    "ready": "false",
+    "paused": "false",
+    "hud": "false",
+    "parallel": "false",
+    "compute": "false",
+    "damage": "false",
+    "touch_ready": "false",
+    "cpu_sampler": "false",
+    "compute_supported": "false"
+  },
+  "records": {
+    "status": {
+      "payload_bytes": 1287,
+      "ring_bytes": 1288,
+      "format_sha256": "17cf3aa00a27d10561f877efe88db88957ece2b48a32f2b1d8d7ed56550d98c7"
+    },
+    "touch_status": {
+      "payload_bytes": 272,
+      "ring_bytes": 273,
+      "format_sha256": "fef08efd658a50eb9d557ad7bf131d50f1a09a1f907fb003ed07c474e9d535d2"
+    },
+    "resource_status": {
+      "payload_bytes": 375,
+      "ring_bytes": 376,
+      "format_sha256": "4ab763e41a94680b162c9235b35436271e19238f9518cf2fb7903d2bcf936fb9"
+    },
+    "bench_end": {
+      "payload_bytes": 372,
+      "ring_bytes": 373,
+      "format_sha256": "aee7b6beee394e45e23bf9d8575f12fbbc5b910568b3c1cc3bc5a2d58a10492d"
+    }
+  },
+  "format_buffer_bytes": 1536,
+  "ring_usable_bytes": 4095,
+  "finish_free_greater_than": 3000,
+  "finish_batch_bytes": 2310,
+  "minimum_remaining_ring_bytes": 691,
+  "source_sha256": {
+    "src/platform/esp32/main.cpp": "5f5fbe5b64ca76dbf29365eeaf84e1f1e040354c953d81ae0f13b5ab28e4b1c7",
+    "src/platform/esp32/telemetry.h": "17b2f5d56903dcaa1a2d06a334d252961cc89849c58137efe42723a73a9a7bec",
+    "include/visions/build.h": "b3df4645ee2b713e24c492f876a4b9d7fdc1246a5879f432faeb0614754c9191",
+    "src/population/population.cpp": "8ac333b6b9d4ab8a09403b7ae2e74bc163640b12d3d1912a04a67cd7447cc7fd",
+    "src/kernel_scenes/registry.cpp": "c1ecd5ee30120a8c085dca02bdb3d1cf3eb5306eb1f0fb1a3a6b186e7231514d"
+  }
+}

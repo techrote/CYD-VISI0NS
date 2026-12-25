@@ -1,0 +1,41 @@
+{
+  "schema": "visions.population.raster.qualification.v1",
+  "recorded_utc": "2026-11-30T18:17:42.446045+00:00",
+  "host_compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "flags": [
+    "-std=c++17",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "exact_checked_partitioned_boundary_pixels": 4392096,
+  "default_frame_state_hashes": "UNCHANGED_ALL_36",
+  "sanitizers": "ASan+UBSan PASS; leak detection disabled due host process tracing",
+  "timing_receipt": "raster-benchmark.jsonl",
+  "timing_scope": "Native host wall-time reconstruction only, nine alternating-order groups of twelve frames, no LCD transfer",
+  "target": {
+    "physical": "NOT-RUN",
+    "compile_only": "PASS",
+    "compiler": "xtensa-esp32-elf-g++ 8.4.0",
+    "flags": [
+      "-std=gnu++17",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fstack-usage"
+    ],
+    "reported_own_frame_bytes": {
+      "referenceSample": 32,
+      "appearance": 32,
+      "morphogenRasterReference": 48,
+      "morphogenRasterRolling": 128
+    },
+    "scope": "Compiler static per-function frame report, excludes called function frames and is not measured task stack occupancy"
+  },
+  "source_sha256": {
+    "include/visions/population/morphogen_raster.h": "04fce674076fe7ac54c6ccce1da79446da96032dd7ee15e144138ec6c453579a",
+    "src/population/morphogen_raster.cpp": "d42113dc328643765274715ccfc4db32379c28b7e16de0cbf51c440e66ff34ec",
+    "tests/population/benchmark_raster.cpp": "f1c12045bfd5b8ec3b7f3be0653de27fb4955d97e405928727d64d600e830f27",
+    "tests/population/test_population.cpp": "6cf3ff2c7534f24b4c1d8f31767abad0d1b9faadf051503698030dd9f94da1af"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "outcome": "PASS",
+  "scope": "independent frozen offline rig review; no UART/physical claim",
+  "rig_provenance_sha256": "58d13f723308ed6ae1955d6dcb8175a36372d57cf56e65dc674daa9f1bfa2c5e",
+  "rig_source_sha256": {
+    "admission_rig.py": "ecdc15215fa2b86dcd7fccf9a8f660e86a88a1ae46c5fb30e9ac5914210d01ea",
+    "capture.py": "20ba90d346c2501e013e13a8f88d1e482d3e4db3c0738c8e0e0cb12eacb6b554",
+    "analyze.py": "ddc1c2bff90375c708c6262946f9a2bc97210e05d6df2e16dc34ee62b1c070dd",
+    "test_rig.py": "e8c94c81fd84b83b2dd1c2f72f2ca5185b597a2024de99920a8aba1b31d958ca"
+  },
+  "review_artifacts_sha256": {
+    "frozen-check-001.log": "79957dcde39e0f1e7c3d199d1a7472e622737c83b0013f63b0447f623754fab7",
+    "independent-progression-001.json": "0db3b983d4062b893c61d372c8fe98cdccd706922da7ee8609dfaa1ec3f166a0",
+    "offline-commands-001.jsonl": "c3e0b9f6f1570de96260fc7fac9b8f4fee6ceae56f026143d783e9cdf3f87fa0",
+    "offline-commands-002.jsonl": "dfa11b64badef957a596fa508ba88f5e6b6f46a660f8de5a3023f2e97ccf7542",
+    "offline-tests-001.json": "13d9b85be6fca2ef6026b85a9d9afde73658da1ee01c746290c116bff6e898ba",
+    "offline-tests-002.json": "7fe076295fdf70004cfc5235323421723ae6a8dafae6e6c0df63f564f4eb2035",
+    "README.md": "58ac92f2ff3a1705a0b2ee0f6f02fe74e31b0d5083e0e3a9661408b009d4a982",
+    "source-snapshot.json": "21e8ee58a00915a64fb4609fcef3b207eb382522a6c3fbe22dd692c97aea0b94"
+  }
+}

@@ -1,0 +1,30 @@
+Internal ctest changing into directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/out/voxel-batch-native-001
+Test project C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/out/voxel-batch-native-001
+      Start  1: app_qualification
+ 1/12 Test  #1: app_qualification ................   Passed    5.31 sec
+      Start  2: command_protocol
+ 2/12 Test  #2: command_protocol .................   Passed    0.15 sec
+      Start  3: display_pipeline
+ 3/12 Test  #3: display_pipeline .................   Passed    0.27 sec
+      Start  4: display_allocations
+ 4/12 Test  #4: display_allocations ..............   Passed    0.06 sec
+      Start  8: stormglass_lmn_integration
+ 5/12 Test  #8: stormglass_lmn_integration .......   Passed    1.01 sec
+      Start 17: display_esp32_adapter_model
+ 6/12 Test #17: display_esp32_adapter_model ......   Passed    0.32 sec
+      Start 19: serial_ota_receiver_native
+ 7/12 Test #19: serial_ota_receiver_native .......   Passed    0.23 sec
+      Start 20: compute_render_integration
+ 8/12 Test #20: compute_render_integration .......   Passed    6.42 sec
+      Start 21: firmware_source_normal
+ 9/12 Test #21: firmware_source_normal ...........   Passed    1.08 sec
+      Start 22: firmware_source_lcd-fail
+10/12 Test #22: firmware_source_lcd-fail .........   Passed    0.02 sec
+      Start 23: firmware_source_heap-fail
+11/12 Test #23: firmware_source_heap-fail ........   Passed    0.02 sec
+      Start 24: firmware_source_touch-fail
+12/12 Test #24: firmware_source_touch-fail .......   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 12
+
+Total Test time (real) =  14.93 sec

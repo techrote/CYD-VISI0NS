@@ -1,0 +1,41 @@
+{
+  "outcome": "PASS",
+  "scope": "unchanged firmware/native artifacts plus independently corrected offline bounds proof; physical admission NOT-RUN",
+  "base_commit": "d37ada07f373afb637caaf85b8f28df4fee2aa23",
+  "target_source_tree_sha256": "8b5f19b2f059bb46b55ac2cd0403dd13fa6bff475e65f2c2da7a712cc1f751d2",
+  "checked_counts": {
+    "base": 332,
+    "overlay": 24,
+    "host": 279,
+    "resources": 82,
+    "target_artifacts": 10
+  },
+  "host_inputs_unchanged": 278,
+  "host_input_changes_after_record": {
+    "test_bounds.py": {
+      "recorded_sha256": "ea33d521bba2d15f32770a9a08510c8ca704bbd0b8263a052941283cc9c2d9ad",
+      "current_sha256": "0925276e0c53c49e96fe6533f996eb54798c23208654257d9445f88ef77e81bb",
+      "scope": "offline bounds helper only; not compiled into native/target firmware; independently exercised by bounds004"
+    }
+  },
+  "preserved_historical_bounds_sha256": {
+    "evidence/bounds-002.json": "f7de186c3351ae5b4b4f0d07eaf34da6d2a98ba27f3124b264669977bb9525fd",
+    "evidence/bounds-003.json": "f7de186c3351ae5b4b4f0d07eaf34da6d2a98ba27f3124b264669977bb9525fd"
+  },
+  "supersedes": "only the old 1115-byte end bound; corrected maximum1125 includes %.6f trailing zeros and signed zero",
+  "receipts_sha256": {
+    "base-inputs.json": "6a91321393cec14b27a970d02131e9c8950a7aa06e6fdb87444cc331cf2c7a8d",
+    "overlay-inputs.json": "585ac7dd750cc463c6247b84da3a3fc85e3fa439abe853bc21a2bac0a1e636f8",
+    "engine-inputs.json": "b56867a2657b0e291411e8503f20ad5bbf24eb3da2b59f154b28c30233f74747",
+    "evidence/host-007/results.json": "65c26b55e4956d94fd1eff7345253b1bafd0410e4f44615f86b935f353ef0d7b",
+    "evidence/target-003/results.json": "a529764f3285864062bb9b6d133b493573e4b7a10e5b2b364e9844463dc28676",
+    "evidence/resources-001/results.json": "8f223cf664abd6dbf805d241656ea42eb55bffc1bfb7e5bb476d81396023149b",
+    "evidence/bounds-004.json": "dce651432185aa3f62c555729a4ea374f599e99e48421cef0a4f19029a9a85ff",
+    "evidence/qualification-check-002.json": "7f496db75a6f8ff2d88b11b6eb7055ae21db9dcfab2e5c28984ad790f84ac7cb",
+    "test_bounds.py": "0925276e0c53c49e96fe6533f996eb54798c23208654257d9445f88ef77e81bb",
+    "check_evidence.py": "9ae26166ef7a07bf3220c0dbf20701a9be5d3ef0778a3c08c7e00d8275e56346",
+    "README.md": "f0177ad326deadc7bb305c14e69030651db0f2288d554b3d163d0ab684bcda5a"
+  },
+  "app_sha256": "a4b6e9a26e85cba416a26dbd15665c3b5a83729b91567f76f76df47ab080f080",
+  "patch_sha256": "9ac9cea1a0e5e8f0957b3957b0c5c98a2e6811ed46a3b0b2cc79a63869949f65"
+}

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "package_type": "resident-serial-ota-app-only",
+  "status": "HOLD_BUILD_EVIDENCE_ONLY",
+  "source_commit": "3c8744f8eab50fea86a4654105c34ef2fd539aea",
+  "source_dirty": false,
+  "source_tree_sha256": "5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52",
+  "target_mac": "b8:bb:11:82:b2:24",
+  "qualification_fault": false,
+  "hardware": {
+    "board": "ESP32-2432S028R",
+    "chip": "ESP32",
+    "flash_bytes": 4194304,
+    "requires_psram": false
+  },
+  "build": {
+    "environment": "cyd-serial-ota-async-admission",
+    "optimization": "O3",
+    "dependency_optimization": "O2",
+    "resolved_build_flags": [
+      "-std=gnu++17",
+      "-O2",
+      "-DVISIONS_ESP32=1",
+      "-DLGFX_USE_V1",
+      "-DVISIONS_LCD_HZ=40000000",
+      "-DVISIONS_DEFAULT_STRIP_ROWS=8",
+      "-DVISIONS_SERIAL_OTA_EXPERIMENT=1",
+      "-DVISIONS_DEFAULT_STRIP_ROWS=16",
+      "-DVISIONS_STORMGLASS_LMN_EXPERIMENT=1",
+      "-DVISIONS_AMBER003_EXPERIMENT=1",
+      "-DVISIONS_AMBER003_BOOT_SELF_TEST=1",
+      "-DVISIONS_ASYNC_ADMISSION_EXPERIMENT=1",
+      "-DDOUBLE_INDEX_FREERTOS=1",
+      "-Isrc/platform/esp32/async_admission/private/frozen/include"
+    ],
+    "resolved_build_src_flags": [
+      "-O3"
+    ],
+    "platform": "espressif32 7.1.3",
+    "framework": "Arduino-ESP32 4.20017.260907+sha.dcc1105b",
+    "idf": "v4.4.7",
+    "toolchain": "xtensa-esp32 8.4.0+2021r2-patch5",
+    "rollback_enabled_in_package_sdkconfig": true,
+    "installed_bootloader_readback_verified": false,
+    "physical_qualification": false
+  },
+  "ota_slot_bytes": 1572864,
+  "installation_images": [
+    {
+      "offset": 65536,
+      "file": "firmware/firmware.bin"
+    }
+  ],
+  "files": {
+    "firmware/firmware.bin": {
+      "bytes": 847040,
+      "sha256": "7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e"
+    }
+  }
+}

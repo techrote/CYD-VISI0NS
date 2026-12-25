@@ -1,0 +1,21 @@
+{
+  "scope": "Exact target compiler ELF/map retained for offline symbol/section analysis; never upload this archive",
+  "source_commit": "d37ada07f373afb637caaf85b8f28df4fee2aa23",
+  "source_tree_sha256": "501db7c670e64a313c1cf9c655aed040c8476057d8e8e08def924d14530c6a48",
+  "app_sha256": "1abe1bbb7624fb444f15a450f81ab1736612aa851fed24d5bbfb34816bdd735b",
+  "archive_bytes": 7287785,
+  "archive_sha256": "872c6a2ad354337dd6fee66df5907a71908f13aa3f413890ad2b84762bf012e1",
+  "members": [
+    {
+      "member": "firmware.elf",
+      "bytes": 19012340,
+      "sha256": "1cfb9d14d4bb41f9a3b4bb90e7532f7d1bf8fba05e09d709f1a6f568a46bcd83"
+    },
+    {
+      "member": "firmware.map",
+      "bytes": 12856811,
+      "sha256": "9dd73202c3446a65eeeb69cdfc2a6613eed9cb1558aab90c951cfdc1315ea931"
+    }
+  ],
+  "recipe": "ZIP DEFLATE9, fixed1980-01-01 metadata; member bytes unchanged"
+}

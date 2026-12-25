@@ -1,0 +1,45 @@
+{
+  "utc": "2026-11-30T16:54:16.911808+00:00",
+  "status": "PASS",
+  "physical": "NOT-RUN",
+  "source": "src/platform/esp32/profiler.cpp",
+  "source_sha256": {
+    "src/platform/esp32/profiler.cpp": "5518a4499628f3e760f9a66cc05a7b7674227f7495da407dcb17160a30d3481e"
+  },
+  "compiler_flags": [
+    "-std=gnu++17",
+    "-O2",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-mlongcalls",
+    "-fstack-protector",
+    "-fno-rtti"
+  ],
+  "sdk_include_paths": "Extracted in declared order from the pinned framework tools/platformio-build-esp32.py; classic ESP32 DIO QSPI sdkconfig.",
+  "object_sha256": "27f6757592bdb0eac4c7bb08d4b7adb1f3d99dcac1c738a75bab2f05ac04ed95",
+  "disassembly_sha256": "8dd89c827a7fd18490ee9aa26c94cb18d9b33df7acb855fab829a88aee695fdc",
+  "findings": [
+    "tick, tick0, tick1 and their literal pools compile into .iram1.* sections.",
+    "The 32-bit atomic fetch-add operations compile to inline MEMW/S32C1I loops, with no libatomic call.",
+    "Counters and idle task pointers are .bss; the pinned linker maps ordinary BSS to internal DRAM.",
+    "The sole external tick call is xTaskGetCurrentTaskHandle. The pinned libfreertos archive and sections.ld place its task implementation in IRAM.",
+    "The task getter reads pxCurrentTCB with a short local interrupt mask; its restore call resolves to ROM _xtos_set_intlevel at 0x4000bfdc.",
+    "No allocator, UART, delay, semaphore, blocking task lock or logging call occurs inside the application tick hook.",
+    "CONFIG_FREERTOS_HZ is 1000 in the pinned classic configuration."
+  ],
+  "limitations": [
+    "This is a translation-unit and SDK-linker audit, not a final linked firmware execution or hardware measurement.",
+    "Per-core snapshots are coherent individually but not captured at the exact same instruction.",
+    "Tick attribution estimates whether the interrupted task is idle; it does not measure cycles or separate IRQ execution from tasks.",
+    "Instrumentation overhead and sampling aliasing remain physically unmeasured.",
+    "startCpuSampler is called once during setup; repeat registration is not an exposed runtime operation."
+  ],
+  "sdk_sha256": {
+    "tools/platformio-build-esp32.py": "2a768e34213437e8d729cbffad2644f1dd396a475ee57a9605948e8eae648775",
+    "tools/sdk/esp32/ld/sections.ld": "c80fe0d8a101e4912749d9fcd50d276f90657c439fec92a03c4c8749c831865f",
+    "tools/sdk/esp32/ld/esp32.rom.ld": "0160cb9e14e83de87ad7363bd4977a9dd353b22e868a9bd4474e167ee86e58ec",
+    "tools/sdk/esp32/lib/libfreertos.a": "15140f7fd1edb9b76294a0d9f578599e61e7f21b2c76f6c80410c081e51facfc",
+    "tools/sdk/esp32/dio_qspi/include/sdkconfig.h": "0c59411564977afd6dd8f0175d018309608c95c0d1a3ad34d02bd93ab67bde3d"
+  },
+  "scope": "Source and target-compiled translation-unit audit with pinned SDK linker rules"
+}

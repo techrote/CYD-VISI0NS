@@ -1,0 +1,18 @@
+test_atomic_transient_and_permanent_failure (__main__.RigTests.test_atomic_transient_and_permanent_failure) ... ok
+test_capture_stops_after_uncertain_response_or_receipt_failure (__main__.RigTests.test_capture_stops_after_uncertain_response_or_receipt_failure) ... Final failure receipt unpublished: OSError(22, 'synthetic permanent receipt failure')
+ok
+test_fixed_full_matrix_and_native_final_steps (__main__.RigTests.test_fixed_full_matrix_and_native_final_steps) ... ok
+test_identity_valid_slot_and_native_binding (__main__.RigTests.test_identity_valid_slot_and_native_binding) ... C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\stormglass-lmn-physical-001\host-oracles-001\generate.py:34: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  for r, g, b in image.convert("RGB").getdata())
+ok
+test_interactive_actual_steps_and_accounting (__main__.RigTests.test_interactive_actual_steps_and_accounting) ... ok
+test_plan_counts_and_abba (__main__.RigTests.test_plan_counts_and_abba) ... ok
+test_post_end_quartet_and_final_identity_are_required (__main__.RigTests.test_post_end_quartet_and_final_identity_are_required) ... ok
+test_raw_roundtrip_temporal_order_and_missing_case (__main__.RigTests.test_raw_roundtrip_temporal_order_and_missing_case) ... ok
+test_raw_timed_tx_noise_and_partial_reject (__main__.RigTests.test_raw_timed_tx_noise_and_partial_reject) ... ok
+test_steps_modes_and_hash_mismatches_reject (__main__.RigTests.test_steps_modes_and_hash_mismatches_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.938s
+
+OK

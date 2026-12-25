@@ -1,0 +1,30 @@
+{
+  "records": [
+    {
+      "argv": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe",
+        "--build",
+        "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\build-batch-001",
+        "--config",
+        "Release",
+        "--target",
+        "review_batch",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 13.056081056594849,
+      "log_sha256": "e18fa191d2e2b1e16249ed0f7d63f90864e9300c39c55e213ac170e6453c7102"
+    },
+    {
+      "argv": [
+        "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\build-batch-001\\Release\\review_batch.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 27.104493856430054,
+      "log_sha256": "8477ed1ea236f42ba04ab3bb94cb6f1dd51a08cd1a06781163b7f821afed0c7f"
+    }
+  ],
+  "exe_sha256": "07988e4a0e64faade5d35680959c2f80de185575d7173bf07f81a80caf5c3355",
+  "test_sha256": "213c1b7ff25aeabaefe4f89b2e48a2d46f24a756c5b09fe933212a5518160813"
+}

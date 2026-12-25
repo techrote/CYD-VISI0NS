@@ -1,0 +1,8 @@
+test_prepare.cpp
+pipeline.cpp
+esp32.cpp
+byte_order.cpp
+freertos_mock.cpp
+Generating Code...
+PASS: 120 exact native frames with compositor; both adapters; 1/4/7/8/16/32-row strips; pending-buffer guards; dirty cache/skip; damage; prepare/wait failures and recovery.
+SIMULATED ONLY: 15-strip fixed model legacy=34140 prepared=31340 saved=2800 us; equal conversion CPU work; hardware NOT-RUN.

@@ -1,0 +1,231 @@
+{
+  "scope": "NATIVE HOST SOFTWARE ORACLES; no physical FPS/LCD/optical result",
+  "profile": "fixed",
+  "plan_profile": "fixed-attribution",
+  "plan_repeats": 1,
+  "package_source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+  "package_source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+  "firmware_inputs_dirty": false,
+  "native_source_dirty": true,
+  "native_build_identity": "VISIONS_BUILD:244194ff7912:dirty:ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+  "package_image_sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da",
+  "native_executable": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\out\\pr-scenes-batch-native001\\Release\\visions.exe",
+  "native_executable_sha256": "cb9e28e3d2c65689ae1af07cddade5f33034692f994e42a66e6a630b73184fd4",
+  "generator_sha256": "479aeadd9f5498eea498b50f0051915acca5529509b96d3df2edf8d63f3e8356",
+  "native_commands_sha256": "54a604c2d6a1eac1a487df9525d8047805a2e829225b91234db9d3089a80e24d",
+  "source_lineage_sha256": "8e58d9223a8cb3b6d7f446f852196a51b8ad49220289d884da3a86950756aca1",
+  "optional_batch_patch_inputs": [
+    {
+      "scope": "PR28/30/31 exact batch projection",
+      "path": "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/tip36-exact-batch.patch",
+      "sha256": "0e47efd98304dd9c07efa2abc99f82719ce2a722862adbef40e03e41d68dad80"
+    },
+    {
+      "scope": "PR32/33/34/35/36 dynamic batch projection",
+      "path": "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/dynamic-batch.patch",
+      "sha256": "7c94c7718ef93963b7f021f80b6ce881db7c83ff00a397db956767ac7ad866e2"
+    }
+  ],
+  "helper_sha256": {
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/batch_compare_rig.py": "8657bcb00e7f11e959e1fe184f20976e1cd4425444489126e948a1928a1c09ac",
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/pr_rig.py": "fc5d9175e4f5653f4f7d610f7d1c36bba68cd7716cde356eb6a1e9bb52739ac4",
+    "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/campaign.py": "8d82c27405ff1868d0850603c10264cd60ddcdc4fc32a4db87f5fbd7dede3b55",
+    "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/generate.py": "ca947d481efe99ac65a8a69247360d98ca63091a824496bde2bc89115a170520",
+    "tools/source_tree_fingerprint.py": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f"
+  },
+  "native_dirty_note": "Native executable dirty flag is recorded independently: unrelated host-tree changes may set it; the full native commit/tree marker and clean target firmware fingerprint must still match.",
+  "records": [
+    {
+      "scene": "aether-ecology",
+      "preset": 0,
+      "palette": 7,
+      "seed": 1095062597,
+      "steps": 504,
+      "arena_bytes": 98560,
+      "frame_hash": "3836ac96969d2dbf",
+      "state_hash": "147032680a3b48e9",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "aether-ecology-p0-pal7-s1095062597-f504.png",
+      "rgb565le": "aether-ecology-p0-pal7-s1095062597-f504.rgb565le",
+      "png_sha256": "267c38f47252cdde0a4fd6c586b814878f232b5eecf3cbe359f482a0f767f782",
+      "rgb565le_sha256": "3fa69527df9867a4dfcfb43bdbac7b22a418e3471194fffd80959ea691f6c073"
+    },
+    {
+      "scene": "atlas-biomes",
+      "preset": 0,
+      "palette": 3,
+      "seed": 1096043586,
+      "steps": 504,
+      "arena_bytes": 101376,
+      "frame_hash": "568697c67c45ea2a",
+      "state_hash": "ef3291e1cec3c848",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "atlas-biomes-p0-pal3-s1096043586-f504.png",
+      "rgb565le": "atlas-biomes-p0-pal3-s1096043586-f504.rgb565le",
+      "png_sha256": "7b7499d4876d43e69ac2cb260b28940af461d12e3bb051bc9f816c16ce1f2542",
+      "rgb565le_sha256": "f6215fa9ddf6dd592ae686781fcebfc02062f547ebfd891bbc48d01831d642f9"
+    },
+    {
+      "scene": "hydro-rivers",
+      "preset": 1,
+      "palette": 1,
+      "seed": 1213809746,
+      "steps": 504,
+      "arena_bytes": 93184,
+      "frame_hash": "6acba25deb439e5d",
+      "state_hash": "9a192fce0c0963d9",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "hydro-rivers-p1-pal1-s1213809746-f504.png",
+      "rgb565le": "hydro-rivers-p1-pal1-s1213809746-f504.rgb565le",
+      "png_sha256": "9196836c95270baa498b8de50ab550dcafdd37825f65165d657ad7fe95d5a75f",
+      "rgb565le_sha256": "7008acb86004d896572beed3cd36575b2abef4b1c1a5c509ab1722f3c5893436"
+    },
+    {
+      "scene": "kinetic-life",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1263095372,
+      "steps": 504,
+      "arena_bytes": 101376,
+      "frame_hash": "8af4d0b6051e7734",
+      "state_hash": "872a2fbbd698d923",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "kinetic-life-p2-pal2-s1263095372-f504.png",
+      "rgb565le": "kinetic-life-p2-pal2-s1263095372-f504.rgb565le",
+      "png_sha256": "ad903b3c0b79eb8c2f524ae9c688393c2e07bdf3cdcd764b5ef8408beff0546a",
+      "rgb565le_sha256": "3b041343981c1dda5828e1f9174580a12f9eaadae8959cc3541998eb7db3d570"
+    },
+    {
+      "scene": "nimbus-climes",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1313426755,
+      "steps": 504,
+      "arena_bytes": 100864,
+      "frame_hash": "a690bdb21067af31",
+      "state_hash": "6efcf6eeaac4862f",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "nimbus-climes-p0-pal2-s1313426755-f504.png",
+      "rgb565le": "nimbus-climes-p0-pal2-s1313426755-f504.rgb565le",
+      "png_sha256": "1a0018e60d0e79c09ff05a2b90a1bcb9f70aa45e26c6af1a533f3c47fb098d57",
+      "rgb565le_sha256": "42e89dbe192b5169a8916022d8d013842fa9b4a0c75989821e7962ec0efbc9ca"
+    },
+    {
+      "scene": "radiance-nebula",
+      "preset": 2,
+      "palette": 2,
+      "seed": 1380009038,
+      "steps": 504,
+      "arena_bytes": 99328,
+      "frame_hash": "e6f0952af2484723",
+      "state_hash": "1b1e0524bd3913c5",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "radiance-nebula-p2-pal2-s1380009038-f504.png",
+      "rgb565le": "radiance-nebula-p2-pal2-s1380009038-f504.rgb565le",
+      "png_sha256": "7cdf61b222f2ef17019140b2a18b4ebbe059b44a0ce01a6335c37efec55179e2",
+      "rgb565le_sha256": "6014e1f9801e0e1fed1665338f1904e744c27031391d449df85a8a645578569b"
+    },
+    {
+      "scene": "strata-skyworks",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1398035027,
+      "steps": 504,
+      "arena_bytes": 101376,
+      "frame_hash": "209565d73593f5b7",
+      "state_hash": "196534e53d17f9a1",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "strata-skyworks-p0-pal2-s1398035027-f504.png",
+      "rgb565le": "strata-skyworks-p0-pal2-s1398035027-f504.rgb565le",
+      "png_sha256": "12e9b82aa15311cbe12b935d4922cd0c22a89125d65ab876779a0568b014c3d6",
+      "rgb565le_sha256": "35811f39dd994c80c4f72a9fb6eb104c8db147aaf14a7f052795d50278720b8d"
+    },
+    {
+      "scene": "volume-relics",
+      "preset": 1,
+      "palette": 3,
+      "seed": 1448037458,
+      "steps": 504,
+      "arena_bytes": 101376,
+      "frame_hash": "1ab7c94742b4055c",
+      "state_hash": "ca5c27a3893eea02",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "volume-relics-p1-pal3-s1448037458-f504.png",
+      "rgb565le": "volume-relics-p1-pal3-s1448037458-f504.rgb565le",
+      "png_sha256": "6be7bfbfc7e6faccdc6dc188489898531611f94d6a6f7ab69905ed801d6521e2",
+      "rgb565le_sha256": "cb29bd4d3336d4e86d6e61546228565a437025b4170c716493b5e5f456c036e1"
+    }
+  ]
+}

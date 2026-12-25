@@ -1,0 +1,56 @@
+{
+  "scope": "Closed physical reports replayed offline; no ports; scope limited to finite admission/resources/public frame0",
+  "report_manifest": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\async-admission-results001\\report-003\\manifest.json",
+    "bytes": 7365,
+    "sha256": "b74282da0428b19dbe4c8edb1ab7e27beb1537e6d83d3b73346d98f4320f0536"
+  },
+  "bound_file_count": 22,
+  "checks": {
+    "probes": 14,
+    "contexts": 42,
+    "phases": 126,
+    "settled": 14,
+    "owner_hwm_min": 3836,
+    "producer_hwm_min": 7416,
+    "producer_hwm_max": 7432,
+    "active_free": [
+      39648
+    ],
+    "settled_free": [
+      126996
+    ],
+    "settled_largest": [
+      86004
+    ],
+    "live_loan_free_deltas": [
+      -87672
+    ]
+  },
+  "sdk_header": {
+    "path": "C:\\Users\\_\\.platformio\\packages\\framework-arduinoespressif32\\tools\\sdk\\esp32\\include\\heap\\include\\esp_heap_caps.h",
+    "bytes": 16244,
+    "sha256": "db03e9981ce2053228fa4e1ed97abe949a30d01531159bfc6d55638c25232dee"
+  },
+  "sdk_note": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\async-admission-results001\\SDK-MINIMUM-SCOPE.md",
+    "bytes": 1301,
+    "sha256": "4f0e87e778e7bdac7fc6747faa18e4090ecf6881166419cbdcd19dc10dbde8c7"
+  },
+  "test_log": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\async-admission-results001\\offline-tests-004.log",
+    "bytes": 757,
+    "sha256": "fc3486d30501d0d5fc5c2a502968ec27e8a5ea9ccde23dcd7a900822f256f3eb"
+  },
+  "helper": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\async-admission-results001\\report.py",
+    "bytes": 17996,
+    "sha256": "1888d458892e3b9cc62205d50c6e80965db8dc32173567ab51368ef46a7e0086"
+  },
+  "readme": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\async-admission-results001\\README.md",
+    "bytes": 6176,
+    "sha256": "9b9affeadfe2ae64c8d4868529a6dfd0cc1c1fb1bc1093d44010724e67e4861d"
+  },
+  "chart_inspection": "Viewed final report003 PNG: external legend, title, axes, rotated phase labels and footer are separate; all stages overlap because observed phase values match"
+}

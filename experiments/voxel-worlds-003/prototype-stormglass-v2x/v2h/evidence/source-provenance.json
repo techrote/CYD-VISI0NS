@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "status": "host-only; not firmware or physical qualification",
+  "compiler": "Microsoft C/C++ Optimizing Compiler 19.38.33145.0, x64",
+  "flags": ["/std:c++17", "/O2", "/W4", "/EHsc", "/fp:precise"],
+  "build_command": "tools/build-host.cmd",
+  "preview_command": "tools/run-previews.cmd",
+  "binary": {
+    "path": "build/stormglass_v2h_preview.exe",
+    "sha256": "2CF11E6CF865A6A5063126E84C3BE8F30878A082DC5ACF7A59C4FF5A42DA7BDC"
+  },
+  "inputs": [
+    {
+      "path": "src/stormglass_v2h.cpp",
+      "sha256": "915FC4350F54C708498CAC0487D06A93C7C03AE97884A506833A48E1CE7B67E2"
+    },
+    {
+      "path": "tools/render_preview.cpp",
+      "sha256": "A574FA8362E6D71C36C42B56E356B077B2D503209205768F4E051E178805426F"
+    },
+    {
+      "path": "tools/preview.py",
+      "sha256": "028FA21C0FF84CA500A2ED507A46AD6326F12BD61FBD7B825D7D0CF221179ABD"
+    },
+    {
+      "path": "tools/build-host.cmd",
+      "sha256": "641D8FD0C308ECB4CBD6E357843F35E07281558B1FCDD33E090ACA53BC8493D4"
+    },
+    {
+      "path": "tools/run-previews.cmd",
+      "sha256": "72B4AD24D9D4F8FE8CBF87B8444B60F76B14AD201B2731AD9A3ACC4C472BE99E"
+    },
+    {
+      "path": "../../../../src/population/sine.cpp",
+      "sha256": "829ADE9849C7B5165C9AB5B1F96FF212AE75F068CAF84BA21DA09E9853CAEB10"
+    },
+    {
+      "path": "../../../../src/app/palette.cpp",
+      "sha256": "BC55AAF08F07E9AF1049AC0CD9C23B49491BC490C607A6AC125F0E4B3047F21B"
+    },
+    {
+      "path": "../../../../include/visions/population/common.h",
+      "sha256": "8A247835D4B50349CCF6AC6F0E546549DF26FA49F0ABF95BCB86AC8C637BB963"
+    },
+    {
+      "path": "../../../../include/visions/app.h",
+      "sha256": "B2E67C2CDE2E46B8DA0D230EDA5DC83842C3D6B725D30C20DDD79575A553B2EC"
+    },
+    {
+      "path": "../../../../include/visions/scene.h",
+      "sha256": "3089F9B47F442132580E6FC3DBC5CBE6BB7A4169C964A957236C09B4DF0BF099"
+    }
+  ],
+  "evidence": [
+    "host-build-001.log",
+    "host-replay-001.log",
+    "previews/preview-manifest.json"
+  ]
+}

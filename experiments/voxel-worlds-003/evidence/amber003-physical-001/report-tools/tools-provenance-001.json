@@ -1,0 +1,18 @@
+{
+  "outcome": "SYNTHETIC_TOOL_VALIDATION_ONLY",
+  "physical": "NOT-RUN",
+  "files_sha256": {
+    "README.md": "84ad464df2f45dfdef2c5979a425ea5240129dad26c381dc2738087fe0180c52",
+    "report.py": "e7a5a3e7e74e85d1c1d15a190fd06240c49c98e5dae3aeb5cca6ee49879c6cee",
+    "synthetic-tests-001.log": "64a412cf2c67c5e27b9750c266a6b7188d4078fd2d5a266ba66fcee260fc77d1",
+    "synthetic-tests-002.log": "ab4c1ec0899ae3517494b6f249a4abdce7b38a6abc439464e8ba8461a07199f3",
+    "test_report.py": "135cb82f7d8f7f837b83284068a653f828176dcc9b8484088935a49b0012aa67"
+  },
+  "python": "3.13.16 (tags/v3.13.16:cbc944f, Sep 30 2026, 19:17:50) [MSC v.1944 64 bit (AMD64)]",
+  "dependencies": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.5.5",
+    "Pillow": "13.0.0"
+  },
+  "scope": "Five temporary synthetic test groups; actual raw/cohort audit, replaced package/install/native validators. No new Amber measurement or retained synthetic plot."
+}

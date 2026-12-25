@@ -1,0 +1,2 @@
+The first native configure put the repository under an evidence subdirectory. source_identity then resolved CMAKE_SOURCE_DIR to the evidence directory and could not find cmake/SourceIdentity.cmake; no source object or executable was produced. The harness was changed to use CMAKE_PROJECT_INCLUDE against the isolated source root.
+The first target compiler command used -MF without -MD, so GCC rejected the dependency-file option before compiling. The final command uses -MD -MF.

@@ -1,0 +1,25 @@
+         U operator delete(void*, unsigned int)
+00000d7c 00000176 t visions::population::(anonymous namespace)::Hydro::setHorizonRow(short, visions::Parameters const&)
+00000ef4 00001dc6 t visions::population::(anonymous namespace)::Hydro::init(visions::Arena&, unsigned int, unsigned int)
+00002cbc 000008b6 t visions::population::(anonymous namespace)::Hydro::update(visions::FrameContext const&)
+000003cc 00000684 t visions::population::(anonymous namespace)::Hydro::columns(unsigned int, unsigned int, bool)
+000003bc 0000000e t visions::population::(anonymous namespace)::Hydro::~Hydro()
+000003b4 00000005 t visions::population::(anonymous namespace)::Hydro::~Hydro()
+000003b4 00000005 t visions::population::(anonymous namespace)::Hydro::~Hydro()
+00000050 00000152 r visions::population::(anonymous namespace)::reciprocal
+000001a4 000001b0 r visions::population::(anonymous namespace)::themes
+00003574 0000005f T visions::population::makeHydroMirror()
+00003638 00000063 T visions::population::makeHydroRivers()
+000035d4 00000063 T visions::population::makeHydroShoals()
+         U visions::population::kInfo
+         U visions::population::kSine
+00000a60 0000031b t visions::population::(anonymous namespace)::Hydro::renderSpan(int, int, int, unsigned short*, visions::RenderContext const&) const
+0000001c 00000007 t visions::population::(anonymous namespace)::Hydro::supportsParallelUpdate() const
+00000000 0000001c t visions::population::(anonymous namespace)::Hydro::info() const
+00000024 00000390 t visions::population::(anonymous namespace)::Hydro::stateHash() const
+00000000 00000007 W visions::Scene::contentBounds(visions::ContentBounds&) const
+         U operator new(unsigned int, std::nothrow_t const&)
+         U std::nothrow
+00000020 00000030 r vtable for visions::population::(anonymous namespace)::Hydro
+00000a50 00000010 t visions::population::(anonymous namespace)::Hydro::project(visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)
+         U memset

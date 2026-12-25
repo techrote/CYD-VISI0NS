@@ -1,0 +1,36 @@
+{
+  "outcome": "SOURCE_AND_REPLAY_PASS_WITH_BOUNDS_CORRECTION",
+  "physical": "NOT-RUN",
+  "host_checkpoint": "007",
+  "historical_host_checkpoint": "006",
+  "target_checkpoint": "003",
+  "noncompiled_host_tool_drift": [],
+  "critical_host_source_drift": [],
+  "target_artifact_count": 10,
+  "target_overlay_count": 24,
+  "resource_dependency_count": 82,
+  "target_marker": "VISIONS_BUILD:d37ada07f373:dirty:8b5f19b2f059bb46b55ac2cd0403dd13fa6bff475e65f2c2da7a712cc1f751d2",
+  "model_reruns": [
+    {
+      "executable": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-async-admission-001\\build\\Release\\admission_test.exe",
+      "sha256": "b158922e063919252375d13147ab2a7c91de08c3334303a23356d648ef8dcaaf",
+      "exit": 0
+    },
+    {
+      "executable": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-async-admission-001\\build\\Release\\adapter_test.exe",
+      "sha256": "94ba688a1bac650f2900ed17b589cf3ac808d15950f5b2ba6592acaa7f9bbfef",
+      "exit": 0
+    }
+  ],
+  "original_json_roundtrip_bounds": {
+    "async_probe_begin": 708,
+    "async_probe_resource": 268,
+    "async_probe_end": 1115
+  },
+  "printf_float_width_corrected_bounds": {
+    "async_probe_begin": 708,
+    "async_probe_resource": 268,
+    "async_probe_end": 1123
+  },
+  "scope": "Existing native binaries rerun, receipt/artifact/source hashes checked; no rebuild/target execution/live admission/display/FPS/optical claim"
+}

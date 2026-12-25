@@ -1,0 +1,170 @@
+OFFLINE ONLY: validator/fake-link tests, CLI help, exact-package plan; no serial connection.
+
+COMMAND: C:\Users\_\AppData\Local\Programs\Python\Python313\python.exe experiments\voxel-worlds-003\evidence\dma-prepare-physical-001\playback_smoke.py --help
+EXIT: 0
+usage: playback_smoke.py [-h] --package PACKAGE
+                         --install-receipt INSTALL_RECEIPT [--output OUTPUT]
+                         [--wait-seconds WAIT_SECONDS]
+                         {plan,run}
+
+Normal-playback transitions/liveness only; plan is offline, run owns COM28.
+
+positional arguments:
+  {plan,run}
+
+options:
+  -h, --help            show this help message and exit
+  --package PACKAGE
+  --install-receipt INSTALL_RECEIPT
+  --output OUTPUT
+  --wait-seconds WAIT_SECONDS
+                        No-command playback dwell, 1..10 seconds
+
+COMMAND: C:\Users\_\AppData\Local\Programs\Python\Python313\python.exe experiments\voxel-worlds-003\evidence\dma-prepare-physical-001\test_playback_smoke.py
+EXIT: 1
+test_advancement_rejects_stall_or_configuration_change (__main__.PlaybackSmokeTests.test_advancement_rejects_stall_or_configuration_change) ... ok
+test_fake_success_final_configuration_and_close (__main__.PlaybackSmokeTests.test_fake_success_final_configuration_and_close) ... ERROR
+test_identity_mode_failure_and_counters_reject (__main__.PlaybackSmokeTests.test_identity_mode_failure_and_counters_reject) ... ok
+test_plan_has_nine_all_presets_and_two_transports (__main__.PlaybackSmokeTests.test_plan_has_nine_all_presets_and_two_transports) ... ok
+test_response_ordering_and_correlation (__main__.PlaybackSmokeTests.test_response_ordering_and_correlation) ... ok
+test_uncertain_response_stops_without_restore (__main__.PlaybackSmokeTests.test_uncertain_response_stops_without_restore) ... ERROR
+
+======================================================================
+ERROR: test_fake_success_final_configuration_and_close (__main__.PlaybackSmokeTests.test_fake_success_final_configuration_and_close)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\dma-prepare-physical-001\test_playback_smoke.py", line 91, in test_fake_success_final_configuration_and_close
+    result=self.execute_fake(temp)
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\dma-prepare-physical-001\test_playback_smoke.py", line 87, in execute_fake
+    smoke.run(args,PACKAGE,INSTALL)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\dma-prepare-physical-001\playback_smoke.py", line 111, in run
+    for command,changes in commands:query(command,changes)
+                                    ~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\dma-prepare-physical-001\playback_smoke.py", line 94, in query
+    check_status(bundle,package,mode,expected,previous)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\dma-prepare-physical-001\playback_smoke.py", line 45, in check_status
+    raise ValueError('enabled worker has no positive stack observation')
+ValueError: enabled worker has no positive stack observation
+
+======================================================================
+ERROR: test_uncertain_response_stops_without_restore (__main__.PlaybackSmokeTests.test_uncertain_response_stops_without_restore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\dma-prepare-physical-001\test_playback_smoke.py", line 102, in test_uncertain_response_stops_without_restore
+    with self.assertRaises(TimeoutError):self.execute_fake(temp)
+                                         ~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\dma-prepare-physical-001\test_playback_smoke.py", line 87, in execute_fake
+    smoke.run(args,PACKAGE,INSTALL)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\dma-prepare-physical-001\playback_smoke.py", line 111, in run
+    for command,changes in commands:query(command,changes)
+                                    ~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\dma-prepare-physical-001\playback_smoke.py", line 94, in query
+    check_status(bundle,package,mode,expected,previous)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\dma-prepare-physical-001\playback_smoke.py", line 45, in check_status
+    raise ValueError('enabled worker has no positive stack observation')
+ValueError: enabled worker has no positive stack observation
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.030s
+
+FAILED (errors=2)
+
+COMMAND: C:\Users\_\AppData\Local\Programs\Python\Python313\python.exe experiments\voxel-worlds-003\evidence\dma-prepare-physical-001\playback_smoke.py plan --package experiments\voxel-worlds-003\evidence\dma-prepare-physical-001\installed-image-001\ota-app-only --install-receipt experiments\voxel-worlds-003\evidence\dma-prepare-physical-001\install-candidate-001\receipt.json
+EXIT: 0
+{
+  "scope": "OFFLINE PLAN; no UART access",
+  "package": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\dma-prepare-physical-001\\installed-image-001\\ota-app-only",
+    "source_commit": "49c83777af2ee73328212418652139e9bf46d509",
+    "source_tree_sha256": "ada9e83001b8318247756673571e0166b9e292f9daa20021c9c70983f5028b86",
+    "source_dirty": false,
+    "image_sha256": "a367498ae8ff9e16342eb119681a10369a0ab78a28bfe078b70d154e6fb08bde",
+    "image_bytes": 778800,
+    "manifest_sha256": "5b11ea93100643ac3f5cfd8f94b9a56760816301f78d048ce4f07874fe388c01"
+  },
+  "installation": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\dma-prepare-physical-001\\install-candidate-001\\receipt.json",
+    "sha256": "c1677dfa2225220fb8b42537d486487b2c2998d0f2334b4a8f96d66c30d8e0bb",
+    "self_test_pass": true
+  },
+  "cases": [
+    {
+      "scene": "stormglass-v2l",
+      "preset": 0,
+      "palette": 2,
+      "transport": "window"
+    },
+    {
+      "scene": "stormglass-v2l",
+      "preset": 1,
+      "palette": 2,
+      "transport": "stream"
+    },
+    {
+      "scene": "stormglass-v2l",
+      "preset": 2,
+      "palette": 1,
+      "transport": "window"
+    },
+    {
+      "scene": "stormglass-v2m",
+      "preset": 0,
+      "palette": 1,
+      "transport": "stream"
+    },
+    {
+      "scene": "stormglass-v2m",
+      "preset": 1,
+      "palette": 1,
+      "transport": "window"
+    },
+    {
+      "scene": "stormglass-v2m",
+      "preset": 2,
+      "palette": 1,
+      "transport": "stream"
+    },
+    {
+      "scene": "stormglass-v2n-interleaved",
+      "preset": 0,
+      "palette": 2,
+      "transport": "window"
+    },
+    {
+      "scene": "stormglass-v2n-interleaved",
+      "preset": 1,
+      "palette": 1,
+      "transport": "stream"
+    },
+    {
+      "scene": "stormglass-v2n-interleaved",
+      "preset": 2,
+      "palette": 7,
+      "transport": "window"
+    }
+  ],
+  "prepare_before_wait": true,
+  "cap_fps": 30,
+  "strip_rows": 16,
+  "parallel": true,
+  "compute": true,
+  "hud": false,
+  "damage": false,
+  "params": [
+    0.5,
+    0.5
+  ],
+  "horizon_row": -1,
+  "wait_seconds": 2.0,
+  "final": {
+    "scene": "stormglass-v2n-interleaved",
+    "preset": 0,
+    "palette": 2,
+    "transport": "stream"
+  },
+  "result_scope": "Normal-playback software transition/readiness/step advancement; no FPS, frame-hash, LCD GRAM, optical, touch-contact or endurance claim"
+}

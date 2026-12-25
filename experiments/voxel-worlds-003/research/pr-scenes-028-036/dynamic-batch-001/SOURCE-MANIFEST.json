@@ -1,0 +1,344 @@
+{
+  "objective": "Optional exact final-projection grouping for the five PR32-36 voxel implementations",
+  "base": {
+    "commit": "7d9446cfb691287efe4ccadb7727d6bf0a9dd15c",
+    "git_tree_object": "c68bc4cec1b751dfbadd4e225457f2565002e91b",
+    "source_tree_sha256": "718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410",
+    "tip36_donor": "594f8a2c6170f828c1e77f1887ea476d6157981c"
+  },
+  "candidate": {
+    "worktree": "C:\\cyd-diviner\\CYD-VISI0NS-pr-batch-dynamic-001",
+    "detached": true,
+    "candidate_source_tree_sha256": "1f6355d03f433f252b4ce41704c3e79eb3b2f8897f5cfbc429f72d038472f9fa",
+    "patch_sha256": "7c94c7718ef93963b7f021f80b6ce881db7c83ff00a397db956767ac7ad866e2",
+    "patch_bytes": 12539,
+    "source_files": [
+      {
+        "path": "src/population/kinetic_voxel.cpp",
+        "baseline_sha256": "04b9712390ceeb09b64960875233b546c4a72cd0513ea121eeee589c3787d7cd",
+        "candidate_sha256": "7971f0751169702680e068741108a68d112dcbe94fcf231c2126b15e382bde03",
+        "reference_copy_sha256": "04b9712390ceeb09b64960875233b546c4a72cd0513ea121eeee589c3787d7cd",
+        "reference_exact_baseline": true
+      },
+      {
+        "path": "src/population/aether_voxel.cpp",
+        "baseline_sha256": "ac50859838600bb5ad92b1a6054691bd1c21e0d2b378564bcf3cc8039acdfecf",
+        "candidate_sha256": "fba2a32cbe51f38fe7bec894b71de5df77f11dd868b7e656893f8cf9fe8fdda0",
+        "reference_copy_sha256": "ac50859838600bb5ad92b1a6054691bd1c21e0d2b378564bcf3cc8039acdfecf",
+        "reference_exact_baseline": true
+      },
+      {
+        "path": "src/population/hydro_voxel.cpp",
+        "baseline_sha256": "2f94f16f6fdd5e8334d2f18a176119e1518f7b9807a524fb1758d52bd0b54ac3",
+        "candidate_sha256": "0f451b7f9e0611f41a53fc9f31024da9a3b0c15ddadbe7940b3372510fde3739",
+        "reference_copy_sha256": "2f94f16f6fdd5e8334d2f18a176119e1518f7b9807a524fb1758d52bd0b54ac3",
+        "reference_exact_baseline": true
+      },
+      {
+        "path": "src/population/nimbus_voxel.cpp",
+        "baseline_sha256": "e0b333f504254b44e74d9bcd7b3a7e89ad74c07e335fb0e6313c825d0e1cfcb3",
+        "candidate_sha256": "25a719478ffcde1f4652c8e616179fdd301110b98363fa1b98e8ed1c6a899c8a",
+        "reference_copy_sha256": "e0b333f504254b44e74d9bcd7b3a7e89ad74c07e335fb0e6313c825d0e1cfcb3",
+        "reference_exact_baseline": true
+      },
+      {
+        "path": "src/population/radiance_voxel.cpp",
+        "baseline_sha256": "c456d7868209344ae947e28f61a0ca20d210055b848f825485120dec9d80145e",
+        "candidate_sha256": "a7513564e3c40fe259e616ce5715c81636f8e5b4e3082bb04e7401ed20cfdba8",
+        "reference_copy_sha256": "c456d7868209344ae947e28f61a0ca20d210055b848f825485120dec9d80145e",
+        "reference_exact_baseline": true
+      }
+    ]
+  },
+  "native_oracle": {
+    "compiler": "MSVC 19.38.33130 / VS 2022",
+    "reference_factories": "Five immutable original source copies included in distinct translation units with renamed factories; byte-identical to baseline Git blobs",
+    "dispatch": "Candidate updateBatch invoked through Scene*; reference stepped sequentially by original update",
+    "result": "PASS",
+    "factories": 15,
+    "presets_each": 3,
+    "seeds_each": 3,
+    "counts": "0..4, pattern 0,1,2,3,4 repeated twice per config",
+    "state_pairs": 3710,
+    "full_rgb565_pairs": 1955,
+    "preserved_contexts": 9960,
+    "cache_poison_ranges": 5211,
+    "zero_batches": 270,
+    "route_wraps": {
+      "kinetic/Cosmos": {
+        "contexts": 1452,
+        "wraps": 1,
+        "end_x_q8": 28
+      },
+      "aether/Storm": {
+        "contexts": 1452,
+        "wraps": 1,
+        "end_x_q8": 28
+      },
+      "hydro/Mirror": {
+        "contexts": 1452,
+        "wraps": 1,
+        "end_x_q8": 28
+      },
+      "nimbus/Skies": {
+        "contexts": 1452,
+        "wraps": 1,
+        "end_x_q8": 28
+      },
+      "radiance/Polar": {
+        "contexts": 1452,
+        "wraps": 1,
+        "end_x_q8": 28
+      }
+    },
+    "input_contexts_csv_sha256": "1360d60df411508da6f4cff7c74bf5a40c143114af11f6d761f76697a3b65dde",
+    "input_contexts_csv_bytes": 1158387,
+    "output_hashes_csv_sha256": "13abb3dabd8fbd8d580fefb45b8a383c9e68708ae9ac6f5c07e626014eedc6e6",
+    "output_hashes_csv_bytes": 186389,
+    "per_frame_output_hash": "FNV-1a 64-bit; each record has matching full RGB565 frame and scene-state hash",
+    "executable_sha256": "3a6f62453214df96f7a83c4aa5bf5eda1b7a2270fe580871974d317b1277071d",
+    "test_log_sha256": "dfea721323c4354d9cc61213f26bd89e2d196b1b12043a17367c99e1ea57bffd",
+    "test_input_generator_sha256": "f3a6bfe6b0a627410cb69bdcf4db9fc49c30d9f8b4c4603a18db4cc3ebb6a2ea",
+    "factory_wrapper_sha256": {
+      "reference_aether": "f55368c42aa81b47e5453e6df51d1f89646d838b3b73edbdd3aad5177a12d7e0",
+      "reference_hydro": "648db4386f463e6edaeb6736031891e2c3847e1a1dbd7778ae0d58ad24f0a9ec",
+      "reference_kinetic": "d35f9d49ab1e8d71a75d2878e1c1e96864f3c2d2a231fe2d760b5a55a7a6f21d",
+      "reference_nimbus": "419f9cdd6d9b1856fd406213322e7c068ecb7e61c553916ccd4d6ec1f3745c94",
+      "reference_radiance": "244b4b0c70f1f8ea6c26ec6df8e6453f735768485a251c2d25d9229c2b110870"
+    },
+    "immutable_original_source_sha256": {
+      "aether_voxel.original": "ac50859838600bb5ad92b1a6054691bd1c21e0d2b378564bcf3cc8039acdfecf",
+      "hydro_voxel.original": "2f94f16f6fdd5e8334d2f18a176119e1518f7b9807a524fb1758d52bd0b54ac3",
+      "kinetic_voxel.original": "04b9712390ceeb09b64960875233b546c4a72cd0513ea121eeee589c3787d7cd",
+      "nimbus_voxel.original": "e0b333f504254b44e74d9bcd7b3a7e89ad74c07e335fb0e6313c825d0e1cfcb3",
+      "radiance_voxel.original": "c456d7868209344ae947e28f61a0ca20d210055b848f825485120dec9d80145e"
+    }
+  },
+  "target_et_rel": {
+    "compiler": "Espressif classic ESP32 xtensa-esp32-elf-g++ 8.4.0",
+    "flags": "-std=gnu++17 -O3 -mlongcalls -mtext-section-literals -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit -ffunction-sections -fdata-sections -DARDUINO=1 -DARDUINO_ARCH_ESP32=1 -DVISIONS_PR_SCENES_028_036=1",
+    "scope": "ET_REL object compilation/size only; each original and candidate TU used identical 7d Scene header and compiler flags",
+    "objects": [
+      {
+        "path": "target-001/aether-candidate.o",
+        "sha256": "c62dbf6876173d2e3d748dc4feea2d9d6154cf4a88b58da61a92259a90fcc267",
+        "bytes": 59336,
+        "dependency_manifest_sha256": "9439343492b426034d514d25408d2bff2c96ac4940e28638bc83349d60da5f59"
+      },
+      {
+        "path": "target-001/aether-original.o",
+        "sha256": "e8235bc4a9b652d8836b4203ac7768858a968c2f43f3e55280fb776bcc7853bb",
+        "bytes": 60588,
+        "dependency_manifest_sha256": "0eae413f99abd8ec77bd04811296a06164ef3b478c71c11481a744a5df70706e"
+      },
+      {
+        "path": "target-001/hydro-candidate.o",
+        "sha256": "dd15c2868011bf16d91ebd56092b57df979e0726b2c81d1801ecf39d31db885b",
+        "bytes": 44204,
+        "dependency_manifest_sha256": "31714bfc0a29de5c3cdf19ac0ed54390d71c1382c397cd4b20b6bf1cbe4e0f25"
+      },
+      {
+        "path": "target-001/hydro-original.o",
+        "sha256": "4e3bae050c077efebb914ca62904927666caf2a634a468391f9a8918af3d3123",
+        "bytes": 44832,
+        "dependency_manifest_sha256": "9a36140cb40427aad5a480c6ee6c470e63a8dea263bc3951175442a1ea539b12"
+      },
+      {
+        "path": "target-001/kinetic-candidate.o",
+        "sha256": "57baf43d3a0f122a53377814a3f1834856e4a5ee5da7accd16659e5c8f0ed805",
+        "bytes": 104976,
+        "dependency_manifest_sha256": "e6ad68d0db7bfe4494c0b6800339a5d460e2822c8d9296cff5c69f9f357e0d45"
+      },
+      {
+        "path": "target-001/kinetic-original.o",
+        "sha256": "ff96531f994cd2060ccbec35835607fccb58b11df91eaf40e975a8e342e66cee",
+        "bytes": 105540,
+        "dependency_manifest_sha256": "57afee917847edabee082013b1d34674b60dd4b1736317943f81eff5397371bd"
+      },
+      {
+        "path": "target-001/nimbus-candidate.o",
+        "sha256": "6fa3442866e916b29ceed95ecdd53c1819550ae131739bbb8b235c84a24cdfa4",
+        "bytes": 45836,
+        "dependency_manifest_sha256": "8b2ff3e5ac0860370c33f903db6978f35947d74a1b4b7cd96487dc417d082e35"
+      },
+      {
+        "path": "target-001/nimbus-original.o",
+        "sha256": "65ff369608562e66d0966b3b2e9acb0b69addd6cbb7689187e66003ead834c5b",
+        "bytes": 52220,
+        "dependency_manifest_sha256": "b84e18dd7a41eb13c6e04d813f8c5b7517a3faf593f9f04dacbba892ab8c976c"
+      },
+      {
+        "path": "target-001/radiance-candidate.o",
+        "sha256": "22e45cec0aa5e083fdce23aad0bc36eb369ba4323832f36bce796ca054d0e198",
+        "bytes": 40732,
+        "dependency_manifest_sha256": "c1e9ee3180c5bfd65de3d729186edd93f39a2a19db276c9ddcd134ceb9742eef"
+      },
+      {
+        "path": "target-001/radiance-original.o",
+        "sha256": "1071f3bf4489b39c4b2835208fa26820c912ee21e5466e2f0b5d9bb863c60982",
+        "bytes": 48548,
+        "dependency_manifest_sha256": "48977b9f576242adc1399e02b5e1b732183b3eb74c1b8011765e1d56c1f45a39"
+      }
+    ],
+    "sizes": [
+      {
+        "object": "aether-candidate.o",
+        "text": 21208,
+        "data": 0,
+        "bss": 0,
+        "dec": 21208,
+        "hex": "52d8"
+      },
+      {
+        "object": "aether-original.o",
+        "text": 21245,
+        "data": 0,
+        "bss": 0,
+        "dec": 21245,
+        "hex": "52fd"
+      },
+      {
+        "object": "hydro-candidate.o",
+        "text": 17706,
+        "data": 0,
+        "bss": 0,
+        "dec": 17706,
+        "hex": "452a"
+      },
+      {
+        "object": "hydro-original.o",
+        "text": 17736,
+        "data": 0,
+        "bss": 0,
+        "dec": 17736,
+        "hex": "4548"
+      },
+      {
+        "object": "kinetic-candidate.o",
+        "text": 39371,
+        "data": 0,
+        "bss": 0,
+        "dec": 39371,
+        "hex": "99cb"
+      },
+      {
+        "object": "kinetic-original.o",
+        "text": 39420,
+        "data": 0,
+        "bss": 0,
+        "dec": 39420,
+        "hex": "99fc"
+      },
+      {
+        "object": "nimbus-candidate.o",
+        "text": 16785,
+        "data": 0,
+        "bss": 0,
+        "dec": 16785,
+        "hex": "4191"
+      },
+      {
+        "object": "nimbus-original.o",
+        "text": 19413,
+        "data": 0,
+        "bss": 0,
+        "dec": 19413,
+        "hex": "4bd5"
+      },
+      {
+        "object": "radiance-candidate.o",
+        "text": 13658,
+        "data": 0,
+        "bss": 0,
+        "dec": 13658,
+        "hex": "355a"
+      },
+      {
+        "object": "radiance-original.o",
+        "text": 16765,
+        "data": 0,
+        "bss": 0,
+        "dec": 16765,
+        "hex": "417d"
+      }
+    ],
+    "size_table_sha256": "684f6f1d9418b45cdb3a4f89c1123de2eebbf8191a6d7bf8419e92fbb4bcc36b",
+    "batch_symbols_sha256": "445dfb4da5a45ab1f1cd32832b9ad51841c8ea8eeb36e1ffffbf27cedbe768f9",
+    "build_log_sha256": "a25bfe1c18fbadfad9105420cd21bbc8124f68c19a97aaec0362726ebb4c4907"
+  },
+  "limits": [
+    "No full firmware link, hardware run, FPS, or whole-app size result is claimed.",
+    "No product changes outside the five scene source files are in the patch."
+  ],
+  "reproduction_scripts": {
+    "native": {
+      "path": "build-and-run.ps1",
+      "sha256": "e201ec8e6fa0a3c422031b8e78f5998c191c3f3e56145ae28344212ded3b6534"
+    },
+    "target_et_rel": {
+      "path": "target-001/build.ps1",
+      "sha256": "8cf224076db91b3b5fcf844f6877c78d32194d4f8b90ae3b8f92fcd6b26cd1f5"
+    }
+  },
+  "evidence_artifacts": {
+    "README.md": {
+      "sha256": "76ad8ecbb4ec54943c8a9f8e4b5d113921755e17d3b57b4066122af79f9d7885",
+      "bytes": 5653
+    },
+    "NEGATIVE-ATTEMPTS.md": {
+      "sha256": "38593da23b6aff71a51570abc52d128e63279bfe9cbb4b2e62fb5dcad5471fc8",
+      "bytes": 480
+    },
+    "dynamic-batch.patch": {
+      "sha256": "7c94c7718ef93963b7f021f80b6ce881db7c83ff00a397db956767ac7ad866e2",
+      "bytes": 12539
+    },
+    "native-configure-final.log": {
+      "sha256": "01dccbb5a041221c08a231472e6fb09ffd453a126f194c26afb92135862533b7",
+      "bytes": 242
+    },
+    "native-build-final.log": {
+      "sha256": "6f4c4f4a73c134c373ff7b999c90a9595ee655e1b9147a4faf6f67218ae282fb",
+      "bytes": 630
+    },
+    "native-tests-final.log": {
+      "sha256": "dfea721323c4354d9cc61213f26bd89e2d196b1b12043a17367c99e1ea57bffd",
+      "bytes": 1328
+    },
+    "native-input-contexts.csv": {
+      "sha256": "1360d60df411508da6f4cff7c74bf5a40c143114af11f6d761f76697a3b65dde",
+      "bytes": 1158387
+    },
+    "native-output-hashes.csv": {
+      "sha256": "13abb3dabd8fbd8d580fefb45b8a383c9e68708ae9ac6f5c07e626014eedc6e6",
+      "bytes": 186389
+    },
+    "target-001/size-summary.csv": {
+      "sha256": "d20c5d52aeaf29d05e6ff9ea64e4ed5151a721ef5fe8fdb48b7d85dbdf782b35",
+      "bytes": 439
+    },
+    "target-001/candidate-original-size.csv": {
+      "sha256": "684f6f1d9418b45cdb3a4f89c1123de2eebbf8191a6d7bf8419e92fbb4bcc36b",
+      "bytes": 204
+    },
+    "target-001/batch-symbols.txt": {
+      "sha256": "445dfb4da5a45ab1f1cd32832b9ad51841c8ea8eeb36e1ffffbf27cedbe768f9",
+      "bytes": 694
+    },
+    "target-build-final.log": {
+      "sha256": "a25bfe1c18fbadfad9105420cd21bbc8124f68c19a97aaec0362726ebb4c4907",
+      "bytes": 77031
+    },
+    "peer-review-001.md": {
+      "sha256": "79cab407d385ab85d451e0799ae925ce0eb6c9754f6d0d0ea03afd61f637c19e",
+      "bytes": 1041
+    }
+  },
+  "independent_source_review": {
+    "result": "no blocker",
+    "scope": "five-source patch, semantic dependencies, native oracle, cache poison, route wraps, patch hash and claims",
+    "artifact": "peer-review-001.md",
+    "sha256": "79cab407d385ab85d451e0799ae925ce0eb6c9754f6d0d0ea03afd61f637c19e",
+    "limits": "read-only source/test-gate review; no hardware run"
+  }
+}

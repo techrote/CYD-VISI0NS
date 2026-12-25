@@ -1,0 +1,121 @@
+MSBuild version 17.14.60+43b635718 for .NET Framework
+
+  Checking File Globs
+  1>Checking Build System
+  Building Custom Rule C:/cyd-diviner/CYD-VISI0NS-pr-batch-dynamic-001/CMakeLists.txt
+  Building Custom Rule C:/cyd-diviner/CYD-VISI0NS-pr-batch-dynamic-001/CMakeLists.txt
+  app.cpp
+  command.cpp
+  overlay.cpp
+  palette.cpp
+  presentation.cpp
+  byte_order.cpp
+  damage.cpp
+  native_rows.cpp
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\display\damage.cpp(8,6): warning C4127: conditional expression is constant [C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\build-dynamic-batch-002\visions_core.vcxproj]
+      C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\display\damage.cpp(8,6):
+      consider using 'if constexpr' statement instead
+  
+  pipeline.cpp
+  interference.cpp
+  plasma.cpp
+  registry.cpp
+  spectral.cpp
+  warp.cpp
+  benchmark.cpp
+  math.cpp
+  sine_table.cpp
+  aether_voxel.cpp
+  amber003.cpp
+  ashfire.cpp
+  Generating Code...
+  Compiling...
+  atlas_voxel.cpp
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\atlas_voxel.cpp(301,18): warning C4127: conditional expression is constant [C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\build-dynamic-batch-002\visions_core.vcxproj]
+      C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\atlas_voxel.cpp(301,18):
+      consider using 'if constexpr' statement instead
+      C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\atlas_voxel.cpp(301,18):
+      the template instantiation context (the oldest one first) is
+          C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\atlas_voxel.cpp(322,14):
+          see reference to function template instantiation 'void visions::population::`anonymous-namespace'::Atlas::renderThemedSpan<0>(int,int,int,uint16_t *,const visions::RenderContext &) const' being compiled
+  
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\atlas_voxel.cpp(306,22): warning C4127: conditional expression is constant [C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\build-dynamic-batch-002\visions_core.vcxproj]
+      C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\atlas_voxel.cpp(306,22):
+      consider using 'if constexpr' statement instead
+  
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\atlas_voxel.cpp(313,45): warning C4127: conditional expression is constant [C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\build-dynamic-batch-002\visions_core.vcxproj]
+      C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\atlas_voxel.cpp(313,45):
+      consider using 'if constexpr' statement instead
+  
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\atlas_voxel.cpp(294,67): warning C4127: conditional expression is constant [C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\build-dynamic-batch-002\visions_core.vcxproj]
+      C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\atlas_voxel.cpp(294,67):
+      consider using 'if constexpr' statement instead
+      C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\atlas_voxel.cpp(294,67):
+      the template instantiation context (the oldest one first) is
+          C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\atlas_voxel.cpp(323,14):
+          see reference to function template instantiation 'void visions::population::`anonymous-namespace'::Atlas::renderThemedSpan<1>(int,int,int,uint16_t *,const visions::RenderContext &) const' being compiled
+  
+  attractor.cpp
+  canopy_voxel.cpp
+  citadel_voxel.cpp
+  excitable.cpp
+  feedback.cpp
+  flowfield.cpp
+  fluid.cpp
+  fluid_kernels.cpp
+  gate.cpp
+  glyphfall.cpp
+  hydro_voxel.cpp
+  kaleido.cpp
+  kinetic_voxel.cpp
+  morphogen.cpp
+  morphogen_raster.cpp
+  nimbus_voxel.cpp
+  ocean.cpp
+  organism.cpp
+  population.cpp
+  Generating Code...
+  Compiling...
+  radiance_voxel.cpp
+  reticulum.cpp
+  rift_voxel.cpp
+  saltglass_dunes_voxel.cpp
+  sine.cpp
+  solar_flux_voxel.cpp
+  stormglass_lmn_l.cpp
+  stormglass_lmn_m.cpp
+  stormglass_lmn_n.cpp
+  stormglass_v2a.cpp
+  stormglass_v2b.cpp
+  stormglass_voxel.cpp
+  strata_voxel.cpp
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\strata_voxel.cpp(181,20): warning C4127: conditional expression is constant [C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\build-dynamic-batch-002\visions_core.vcxproj]
+      C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\strata_voxel.cpp(181,20):
+      consider using 'if constexpr' statement instead
+      C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\strata_voxel.cpp(181,20):
+      the template instantiation context (the oldest one first) is
+          C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\strata_voxel.cpp(199,50):
+          see reference to function template instantiation 'void visions::population::`anonymous-namespace'::Strata::columns<false>(unsigned int,unsigned int,bool)' being compiled
+  
+  tidelock.cpp
+  verdant_sink_voxel.cpp
+  volume_voxel.cpp
+  voxel.cpp
+  worlds.cpp
+  Generating Code...
+  fractal.cpp
+  fractal.cpp
+  visions_core.vcxproj -> C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\build-dynamic-batch-002\Release\visions_core.lib
+  Building Custom Rule C:/cyd-diviner/CYD-VISI0NS-pr-batch-dynamic-001/CMakeLists.txt
+  test_dynamic_batch.cpp
+  reference_kinetic.cpp
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\reference_kinetic.cpp(6,10): error C1083: Cannot open include file: 'kinetic_voxel.original.cpp': No such file or directory [C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\build-dynamic-batch-002\dynamic_batch_exact.vcxproj]
+  reference_aether.cpp
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\reference_aether.cpp(6,10): error C1083: Cannot open include file: 'aether_voxel.original.cpp': No such file or directory [C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\build-dynamic-batch-002\dynamic_batch_exact.vcxproj]
+  reference_hydro.cpp
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\reference_hydro.cpp(6,10): error C1083: Cannot open include file: 'hydro_voxel.original.cpp': No such file or directory [C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\build-dynamic-batch-002\dynamic_batch_exact.vcxproj]
+  reference_nimbus.cpp
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\reference_nimbus.cpp(6,10): error C1083: Cannot open include file: 'nimbus_voxel.original.cpp': No such file or directory [C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\build-dynamic-batch-002\dynamic_batch_exact.vcxproj]
+  reference_radiance.cpp
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\reference_radiance.cpp(6,10): error C1083: Cannot open include file: 'radiance_voxel.original.cpp': No such file or directory [C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\build-dynamic-batch-002\dynamic_batch_exact.vcxproj]
+  Generating Code...

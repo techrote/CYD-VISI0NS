@@ -1,0 +1,11 @@
+{
+  "scope": "Read-only fixture correction review; no test execution/hardware",
+  "source": "7d9446c",
+  "unchanged_firmware_tree": "718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410",
+  "tests": {
+    "tests/population/test_amber003.cpp": "74bdb67f26d8ac2cdad5e5cef754893443e45cf855f2d0f201ef87a3f5ecc64f",
+    "tests/population/test_stormglass_lmn.cpp": "333cbee25afb18a0d80499eca14b197d98073d27eae9a2eb7c476ed852e392b5"
+  },
+  "diff_sha256": "558e7afbc272c0cc969a8d58a7bb598767438da2f247d7bb8a00450743f28c97",
+  "verdict": "PASS only compile-gated+24 roster expectations/messages; normal expectations unchanged; no renderer math changed"
+}

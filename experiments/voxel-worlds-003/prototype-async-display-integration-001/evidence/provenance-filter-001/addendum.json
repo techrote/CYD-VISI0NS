@@ -1,0 +1,8 @@
+{
+  "scope": "Inventory metadata only; compiled inputs/tests/image unchanged",
+  "old_helper_sha256": "662e78c88c2b55877c36ef896abdab79a2a23cd80a939228592829bb42565e28",
+  "new_helper_sha256": "770c5a6498426f5f77f960cb01420a26d10f19d3b051398da5a6d2645e1ad25e",
+  "correction": "Ignore build/shadow directories, not filenames. Base ledger already bound build_target.py and build.h.",
+  "prior_inventory": "evidence/provenance-001.json",
+  "reconstruction": "Substitute archived original helper for that one listed file"
+}

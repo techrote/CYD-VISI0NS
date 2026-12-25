@@ -1,0 +1,13 @@
+{
+  "scope": "read-only peer-review source snapshot before physical rig freeze; no hardware execution",
+  "commit": "3c8744f8eab50fea86a4654105c34ef2fd539aea",
+  "inputs_sha256": {
+    "src/platform/esp32/main.cpp": "5dde4ab2871486815283488d2d273698e9afee64d9f327299c5332d44184fa0e",
+    "src/platform/esp32/async_admission/probe.h": "4a7389cdaaaaf9db864f82314524b6717006ee572bd4a0068f5f84ca3c7fbca4",
+    "src/platform/esp32/async_admission/probe.cpp": "ae30e6c87e1657881e77ebe5e5494c4377619b96ebd408a533cb6fd0552fc516",
+    "src/platform/esp32/async_admission/driver.cpp": "995cf249812c6a0a5139c95e914397aabd38a82e435da43e5cec72fd179a034c",
+    "src/platform/esp32/async_admission/lineage.json": "831ec292b70a13a335692be9fee628fcc7f0ae1ebeec64753ada54dc8bf965ec",
+    "src/platform/esp32/telemetry.h": "17b2f5d56903dcaa1a2d06a334d252961cc89849c58137efe42723a73a9a7bec",
+    "tools/source_tree_fingerprint.py": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f"
+  }
+}

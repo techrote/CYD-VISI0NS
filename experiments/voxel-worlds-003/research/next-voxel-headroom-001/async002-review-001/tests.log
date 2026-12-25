@@ -1,0 +1,79 @@
+Internal ctest changing into directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/research/next-voxel-headroom-001/async002-review-001/build
+UpdateCTestConfiguration  from :C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/research/next-voxel-headroom-001/async002-review-001/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/research/next-voxel-headroom-001/async002-review-001/build/DartConfiguration.tcl
+Test project C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/research/next-voxel-headroom-001/async002-review-001/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: immutable_shared_amber_pixels_and_lifetimes
+
+1: Test command: C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\research\next-voxel-headroom-001\async002-review-001\build\Release\immutable_reference_oracle.exe
+1: Working Directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/research/next-voxel-headroom-001/async002-review-001/build
+1: Test timeout computed to be: 180
+1: EXACT storage=contiguous strategy=sequential preset=0 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=contiguous strategy=sequential preset=0 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=contiguous strategy=sequential preset=0 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=contiguous strategy=sequential preset=1 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=contiguous strategy=sequential preset=1 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=contiguous strategy=sequential preset=1 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=contiguous strategy=sequential preset=2 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=contiguous strategy=sequential preset=2 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=contiguous strategy=sequential preset=2 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=contiguous strategy=batched preset=0 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=contiguous strategy=batched preset=0 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=contiguous strategy=batched preset=0 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=contiguous strategy=batched preset=1 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=contiguous strategy=batched preset=1 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=contiguous strategy=batched preset=1 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=contiguous strategy=batched preset=2 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=contiguous strategy=batched preset=2 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=contiguous strategy=batched preset=2 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=split strategy=sequential preset=0 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=split strategy=sequential preset=0 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=split strategy=sequential preset=0 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=split strategy=sequential preset=1 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=split strategy=sequential preset=1 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=split strategy=sequential preset=1 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=split strategy=sequential preset=2 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=split strategy=sequential preset=2 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=split strategy=sequential preset=2 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=split strategy=batched preset=0 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=split strategy=batched preset=0 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=split strategy=batched preset=0 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=split strategy=batched preset=1 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=split strategy=batched preset=1 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=split strategy=batched preset=1 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=split strategy=batched preset=2 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=split strategy=batched preset=2 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: EXACT storage=split strategy=batched preset=2 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+1: SEQUENCE PASS full_RGB565=3564 supplied_contexts=8640 (host oracle, not hardware FPS)
+1: OWNERSHIP PASS producer overlapped immutable front; final RGB565 DMA borrow blocks promotion/scene reset; reentrant lifecycle rejected
+1: LIFETIME PASS cancel retains accepted contexts without publication; producer failure quarantined; reset recovers; stop joins before storage release
+1: FAILURE PASS short allocation before worker; bad controls/borrowed executor rejected; begin/prepare/submit/wait/final-drain failures release all RGB565 borrows; stop accounts ready discard
+1: OWNERSHIP PASS producer overlapped immutable front; final RGB565 DMA borrow blocks promotion/scene reset; reentrant lifecycle rejected
+1: LIFETIME PASS cancel retains accepted contexts without publication; producer failure quarantined; reset recovers; stop joins before storage release
+1: FAILURE PASS short allocation before worker; bad controls/borrowed executor rejected; begin/prepare/submit/wait/final-drain failures release all RGB565 borrows; stop accounts ready discard
+1: ADMISSION PASS8 bad/null/short/overlap/overflow spans rejected before allocation; control/constructor/task-start failures leave no C++ heap leak or worker
+1: QUARANTINE PASS reset cannot relabel failed sync admission as recovery; generation/front preserved, accepted job drained, stop safe
+1: HOST_ONLY primary=101376 back=76800 host_engine_object=2072; no ESP32 allocation/performance claim
+1/2 Test #1: immutable_shared_amber_pixels_and_lifetimes ...   Passed    7.42 sec
+test 2
+    Start 2: actual_freertos_adapter_host_model
+
+2: Test command: C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\research\next-voxel-headroom-001\async002-review-001\build\Release\actual_freertos_adapter_model.exe
+2: Working Directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/research/next-voxel-headroom-001/async002-review-001/build
+2: Test timeout computed to be: 180
+2: SYNC MODEL PASS notify-before-take, stale-token drain and100 waiter reuses
+2: SYNC MODEL PASS spurious notification rechecks predicate under mutex
+2: SYNC MODEL PASS fifth waiter rejects without unlocking/corrupting four live slots
+2: SYNC MODEL PASS start failure/start-before-handle assignment, final owner access, separate deferred task cleanup; HWM is a test sentinel
+2: HOST KERNEL MODEL ONLY: no actual FreeRTOS scheduling, heap admission, stack HWM or physical result
+2/2 Test #2: actual_freertos_adapter_host_model ............   Passed    0.28 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   7.72 sec

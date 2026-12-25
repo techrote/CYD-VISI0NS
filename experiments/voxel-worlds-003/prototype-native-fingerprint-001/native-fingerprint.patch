@@ -1,0 +1,76 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -6,6 +6,10 @@
+ option(VISIONS_SANITIZERS "Enable native ASan/UBSan" OFF)
+ option(VISIONS_BUILD_TESTS "Build qualification tests" ON)
+ option(VISIONS_STORMGLASS_LMN_EXPERIMENT "Register isolated Stormglass v2l/m/n kernel experiments" OFF)
++option(VISIONS_NATIVE_SOURCE_FINGERPRINT "Embed full firmware source-tree identity in native builds" OFF)
++if(VISIONS_NATIVE_SOURCE_FINGERPRINT)
++  find_package(Python3 COMPONENTS Interpreter REQUIRED)
++endif()
+ find_package(Threads REQUIRED)
+ file(GLOB_RECURSE VISIONS_CORE CONFIGURE_DEPENDS
+   src/app/*.cpp src/kernels/*.cpp src/kernel_scenes/*.cpp src/population/*.cpp src/display/*.cpp)
+@@ -24,6 +28,8 @@
+ endif()
+ add_custom_target(source_identity
+   COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_SOURCE_DIR} -DOUTPUT_DIR=${CMAKE_BINARY_DIR}/generated
++    -DVISIONS_NATIVE_SOURCE_FINGERPRINT=${VISIONS_NATIVE_SOURCE_FINGERPRINT}
++    -DVISIONS_NATIVE_PYTHON_EXECUTABLE=${Python3_EXECUTABLE}
+     -P ${CMAKE_SOURCE_DIR}/cmake/SourceIdentity.cmake
+   BYPRODUCTS ${CMAKE_BINARY_DIR}/generated/visions_generated_build.h VERBATIM)
+ add_dependencies(visions_core source_identity)
+--- a/cmake/SourceIdentity.cmake
++++ b/cmake/SourceIdentity.cmake
+@@ -12,8 +12,24 @@
+ if(NOT SOURCE_SHA)
+   set(SOURCE_SHA unversioned)
+ endif()
++set(FINGERPRINT_DEFINITIONS "")
++if(VISIONS_NATIVE_SOURCE_FINGERPRINT)
++  if(NOT VISIONS_NATIVE_PYTHON_EXECUTABLE)
++    message(FATAL_ERROR "Native source fingerprint requires the configured Python interpreter")
++  endif()
++  execute_process(COMMAND "${VISIONS_NATIVE_PYTHON_EXECUTABLE}"
++    "${SOURCE_DIR}/tools/native_source_fingerprint.py" --root "${SOURCE_DIR}"
++    OUTPUT_VARIABLE SOURCE_TREE_SHA256 OUTPUT_STRIP_TRAILING_WHITESPACE
++    ERROR_VARIABLE FINGERPRINT_ERROR RESULT_VARIABLE FINGERPRINT_RESULT)
++  string(LENGTH "${SOURCE_TREE_SHA256}" FINGERPRINT_LENGTH)
++  if(NOT FINGERPRINT_RESULT EQUAL 0 OR NOT FINGERPRINT_LENGTH EQUAL 64 OR
++      NOT SOURCE_TREE_SHA256 MATCHES "^[0-9a-f]+$")
++    message(FATAL_ERROR "Cannot derive native firmware source fingerprint: ${FINGERPRINT_ERROR}")
++  endif()
++  string(APPEND FINGERPRINT_DEFINITIONS "#define VISIONS_SOURCE_TREE_SHA256 \"${SOURCE_TREE_SHA256}\"\n#define VISIONS_BUILD_HAS_SOURCE_TREE 1\n")
++endif()
+ file(MAKE_DIRECTORY "${OUTPUT_DIR}")
+ set(TEMPORARY "${OUTPUT_DIR}/visions_generated_build.h.tmp")
+-file(WRITE "${TEMPORARY}" "#pragma once\n#define VISIONS_SOURCE_SHA \"${SOURCE_SHA}\"\n#define VISIONS_SOURCE_DIRTY ${SOURCE_DIRTY}\n#define VISIONS_SOURCE_STATE \"${SOURCE_STATE}\"\n")
++file(WRITE "${TEMPORARY}" "#pragma once\n#define VISIONS_SOURCE_SHA \"${SOURCE_SHA}\"\n#define VISIONS_SOURCE_DIRTY ${SOURCE_DIRTY}\n#define VISIONS_SOURCE_STATE \"${SOURCE_STATE}\"\n${FINGERPRINT_DEFINITIONS}")
+ execute_process(COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${TEMPORARY}" "${OUTPUT_DIR}/visions_generated_build.h")
+ file(REMOVE "${TEMPORARY}")
+--- a/include/visions/build.h
++++ b/include/visions/build.h
+@@ -17,7 +17,7 @@
+ namespace visions {
+ // Referenced by each executable's identity receipt, so packaging can reject a
+ // stale binary even when its surrounding working tree has since been committed.
+-#if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
++#if defined(VISIONS_SERIAL_OTA_EXPERIMENT) || defined(VISIONS_BUILD_HAS_SOURCE_TREE)
+ constexpr const char* kBuildIdentity="VISIONS_BUILD:" VISIONS_SOURCE_SHA ":" VISIONS_SOURCE_STATE ":" VISIONS_SOURCE_TREE_SHA256;
+ #else
+ constexpr const char* kBuildIdentity="VISIONS_BUILD:" VISIONS_SOURCE_SHA ":" VISIONS_SOURCE_STATE;
+--- /dev/null
++++ b/tools/native_source_fingerprint.py
+@@ -0,0 +1,12 @@
++"""Print the derived firmware-input SHA-256 for an opt-in native build."""
++from pathlib import Path
++import argparse
++from source_tree_fingerprint import source_tree_sha256
++
++def main():
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--root',type=Path,required=True)
++    args=parser.parse_args()
++    print(source_tree_sha256(args.root.resolve()))
++
++if __name__=='__main__':main()

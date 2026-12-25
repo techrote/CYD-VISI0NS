@@ -220,7 +220,36 @@ void models() {
   }
 }
 }
+void lanternSteering() {
+  const int index=findScene("stormglass-v2l");
+  if(index<0)return;
+  std::vector<uint8_t> memory(kSceneArenaCapacity);
+  App app(memory.data(),memory.size());
+  auto drive=[&](int dx,bool batch,bool cancel) {
+    require(app.select(index),"lantern init");
+    app.input({true,true,150,105,10});
+    app.input({true,true,150+dx,106,90});
+    auto advance=[&]() {
+      for(int i=0;i<3;++i) {
+        if(batch)app.stepBatch(4);
+        else for(int j=0;j<4;++j)app.step();
+      }
+    };
+    advance();
+    require(app.parameters().x==.5f && app.parameters().y==.5f,"drag changed pace or eye");
+    const auto held=render(app);
+    if(cancel)app.cancelInput();
+    else app.input({true,false,150+dx,106,120});
+    advance();
+    return std::make_pair(held,render(app));
+  };
+  const auto left=drive(-110,false,false),right=drive(110,true,false),center=drive(0,true,true);
+  require(left.first!=right.first && left.first!=center.first && right.first!=center.first,"turn directions");
+  require(left.second==center.second && right.second==center.second,"release to center");
+  require(left==drive(-110,true,true),"batch and cancellation");
+  require(center==drive(6,false,true),"wobble");
+}
 int main() {
-  try{arenas();lifecycle();input();horizonControls();models();std::cout<<"PASS app qualification checks="<<checks<<'\n';return 0;}
+  try{lanternSteering();arenas();lifecycle();input();horizonControls();models();std::cout<<"PASS app qualification checks="<<checks<<'\n';return 0;}
   catch(const std::exception& e){std::cerr<<"FAIL "<<e.what()<<'\n';return 1;}
 }

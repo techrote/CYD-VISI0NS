@@ -1,0 +1,16 @@
+scene.h:91:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const	32	static
+aether_voxel.cpp:110:7:void visions::population::{anonymous}::Aether::prepare()	80	static
+aether_voxel.cpp:166:19:virtual const visions::SceneInfo& visions::population::{anonymous}::Aether::info() const	32	static
+aether_voxel.cpp:167:7:virtual bool visions::population::{anonymous}::Aether::supportsParallelUpdate() const	32	static
+aether_voxel.cpp:180:11:virtual uint64_t visions::population::{anonymous}::Aether::stateHash() const	32	static
+aether_voxel.cpp:45:7:visions::population::{anonymous}::Aether::~Aether()	32	static
+aether_voxel.cpp:45:7:virtual visions::population::{anonymous}::Aether::~Aether()	32	static
+aether_voxel.cpp:149:7:void visions::population::{anonymous}::Aether::columns(unsigned int, unsigned int, bool)	368	static
+aether_voxel.cpp:163:149:static void visions::population::{anonymous}::Aether::project(visions::ComputeExecutor*)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)	32	static
+aether_voxel.cpp:172:7:virtual void visions::population::{anonymous}::Aether::setHorizonRow(int16_t, const visions::Parameters&)	32	static
+aether_voxel.cpp:173:7:virtual void visions::population::{anonymous}::Aether::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const	128	static
+aether_voxel.cpp:168:7:virtual bool visions::population::{anonymous}::Aether::init(visions::Arena&, uint32_t, unsigned int)	208	static
+aether_voxel.cpp:170:7:virtual void visions::population::{anonymous}::Aether::update(const visions::FrameContext&)	368	static
+aether_voxel.cpp:195:8:visions::Scene* visions::population::makeAetherStorm()	32	static
+aether_voxel.cpp:196:8:visions::Scene* visions::population::makeAetherEcology()	32	static
+aether_voxel.cpp:197:8:visions::Scene* visions::population::makeAetherCosmos()	32	static

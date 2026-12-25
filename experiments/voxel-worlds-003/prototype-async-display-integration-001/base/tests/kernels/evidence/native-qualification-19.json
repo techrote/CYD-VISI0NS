@@ -1,0 +1,107 @@
+{
+  "scope": "HOST_NATIVE_SOURCE_SNAPSHOT",
+  "target_physical": "NOT-RUN",
+  "case_count": 19,
+  "gate_count": 12,
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "source_sha256": {
+    "include/visions/app.h": "d89f4447067c6d7f8a5ddca57e6692f681a642c11db225ac44acee57e4f19660",
+    "include/visions/build.h": "b3df4645ee2b713e24c492f876a4b9d7fdc1246a5879f432faeb0614754c9191",
+    "include/visions/command.h": "65d251ea70b6dd8dc497fc1f89d5e3eb6796e3f4475a79574bcc3a59d8c8e716",
+    "include/visions/display/damage.h": "56b89b341ac1c19142da83175db652625638b2872909d7a9a2d36abbda03c2ac",
+    "include/visions/display/esp32.h": "d13772eb09832f10d834667fbc34c2a3ec403945b6b4180acef0bfe5818d81c0",
+    "include/visions/display/native_rows.h": "949de5db7d8cb2506da407a1e4a64cc4965b661d5545f0ed70d66503f082c665",
+    "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
+    "include/visions/kernels/benchmark.h": "f8be1bd81dc51618be59f1216669e11f238a9979b078c556fc71cacb6870b9d4",
+    "include/visions/kernels/fractal.h": "b7ff041999e49a6b14af61c9825f512f727fb224f8fa59a384897e8a3c05de6f",
+    "include/visions/kernels/math.h": "cbeeabd4fc6be6c9efcece5a66c997abfc0b40b1419ef02bd99de844e8c64071",
+    "include/visions/population/cellular.h": "4f55539207ca01fc8ec30ec638cbf64c220414a5751e551d415169443e98e1b9",
+    "include/visions/population/chemotaxis.h": "e157456a4ad92af56cb455b020af6666c1b35723f1c49fac84ab9a054cc54c14",
+    "include/visions/population/common.h": "a7607ff6fb4c5624f43c3373ee7252fd7eb0ef80f656e049d5257f5b37341e60",
+    "include/visions/population/reaction_diffusion.h": "a8fbea12ae02f1a1dbbca31088d22c5a30190ac1d52fe0b28244f60824cce125",
+    "include/visions/presentation.h": "003eae40ab6fb66bc39a986b070ab7316da8f43e034a05ad56f266837813ef4f",
+    "include/visions/scene.h": "6a87e4e8b208cce46b0ba05c37706fc64cdbfc8239278689b3a9b0ae8d09b7e3",
+    "src/app/palette.cpp": "bc55aaf08f07e9af1049ac0cd9c23b49491bc490c607a6ac125f0e4b3047f21b",
+    "src/kernel_scenes/fractal.cpp": "6130420c20c46f987105acb9c983d0cbd112f48356a8c7bf1916de1767529936",
+    "src/kernel_scenes/interference.cpp": "077ae62ce6ff9eeb91879ba02bb50cd659f8eeb20a9ea960b9376b3d192f3b0a",
+    "src/kernel_scenes/internal.h": "a81606d5a8abd2b7625c8e9f369d6c10ba639fa5ae62602143784c63f872ad2e",
+    "src/kernel_scenes/plasma.cpp": "6489769abdc4983d50ffb642c374b897d79cfdc7f2eebbed9e41ff325107e7dc",
+    "src/kernel_scenes/registry.cpp": "c1ecd5ee30120a8c085dca02bdb3d1cf3eb5306eb1f0fb1a3a6b186e7231514d",
+    "src/kernel_scenes/spectral.cpp": "4babf3f59bb388163485979f648d85096eee78313120f2786f25716cdad0547d",
+    "src/kernel_scenes/warp.cpp": "5c1e6041a213f216fbf4683ff9f14a527cb1093cb7d0d0c2b3611c7fdca45f6f",
+    "src/kernels/benchmark.cpp": "4fcaa559e2f491ff6cb9e65489b067284f28e26cf1132fb11dae7df68df416df",
+    "src/kernels/fractal.cpp": "636d839635ce699e4f49dc09b0decdd3fb2e13bad6db63acc6be9cc0665f3dc7",
+    "src/kernels/math.cpp": "24a6399d1e2b4b6425b0e07ef05d49ef7639aefcf50e1e07f44b40eef6eb63d7",
+    "src/kernels/sine_table.cpp": "787ae41b86d4de43ee8c25121eb08c1c5f2b5e5ce2bb217f5ff171df373cceb9",
+    "src/population/ashfire.cpp": "02f96ee428459f5d5b44722a265353d220c3eda77ae2bb099a7ab2ad1e16b3dd",
+    "src/population/attractor.cpp": "8f2a395ed69fea67479d85c4ab7835d1b33091f85b9294c69ed67e613495aef1",
+    "src/population/excitable.cpp": "0900c48abd0ea0031470929687afc9c39ab28e28beb0ba46cad9881d5f0b3724",
+    "src/population/feedback.cpp": "5cf5d638ea1574616adab3365018cf9bd259f4292e425020f251d4a8e8619dea",
+    "src/population/flowfield.cpp": "b41de473ea45f32c31946441a1b8164edc3bf890745baeb70f0c4a10f1118568",
+    "src/population/gate.cpp": "c6198ad07913e44af621abecbb610e253ebc59efcf8f42859b54201a3b5bfbaf",
+    "src/population/glyphfall.cpp": "a2879d79c288c45c5bdf30cccfe402958f19052f83ca4817c960fb728e01cc79",
+    "src/population/kaleido.cpp": "1a68d3faac5995e9d84125ac6ca09da60fa2c78bb3562d0cb98ae6241270c7e1",
+    "src/population/morphogen.cpp": "0e720a8171d3673d2df76063eac8eeb71f934c167ecc694e66986273e31a7a71",
+    "src/population/organism.cpp": "e1ed27aa01ab0d865934d871b615f7567917451d8ad20daa682aa7454481bccd",
+    "src/population/population.cpp": "21d5f60bfd608bc1e03bb334c82281b96e3dfc35de1814bbf3ff55779c207e52",
+    "src/population/reticulum.cpp": "9904506c927d62d66493fb10e711e17123180a0fefff1f7ebac22d033d225225",
+    "src/population/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+    "src/population/voxel.cpp": "4f338d73aa44eb39db3f8c8b30487d3ea37e568517dee6ea9a2f0427bc4faaaf",
+    "tests/kernels/benchmark_main.cpp": "55e4c4aefb0bdc943c61203263f67d7eb010aa679751962a8247d184346d0d6d",
+    "tests/kernels/preview_main.cpp": "c6d97a0752caf801261a9f6b5d7da2e768fea6bb4fe4f721b7ef2e0b8e0572b9",
+    "tests/kernels/test_kernels.cpp": "32fb5925b846f5276204943d40ae489a7d5ac1f7bb6cebff7f38934b6702b06f"
+  },
+  "common_flags": [
+    "-std=c++17",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Iinclude"
+  ],
+  "inputs": [
+    "tests/kernels/test_kernels.cpp",
+    "src/kernels/*.cpp",
+    "src/kernel_scenes/*.cpp",
+    "src/population/*.cpp"
+  ],
+  "runs": [
+    {
+      "binary_sha256": "5b0661b53e9b202ca40ce27c22bc297df8f8e10d515a7785dc4d1b1374014a79",
+      "log": "native-checks-19.txt",
+      "log_sha256": "acc45441a56fc432782b994b9d6c6fcf276ac60d9dce83717455846d71eb12ef",
+      "summary": "SUMMARY kernel_checks=578 failures=0",
+      "flags": [
+        "-O2",
+        "-Wpedantic"
+      ],
+      "environment": {
+        "VISIONS_KERNEL_REFERENCE_DIR": "REFERENCE_IMAGE_DIR"
+      },
+      "exit_code": 0
+    },
+    {
+      "binary_sha256": "f5508da2288acd8794e633f1ee519d2aede49ef0bbb68925db74a7ec93805235",
+      "log": "sanitizer-checks-19.txt",
+      "log_sha256": "d5b6d979b4ca265de1edbfcd28a61ecbf100ed2ce09ca318ee65ab45e7bacdd6",
+      "summary": "SUMMARY kernel_checks=554 failures=0",
+      "flags": [
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined,float-cast-overflow",
+        "-fno-sanitize-recover=all"
+      ],
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0"
+      },
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Local LeakSanitizer disabled under the process supervisor; ASan/UBSan/float-cast-overflow enabled.",
+    "Source snapshot copied before compilation; later shared edits require independent final-head CI.",
+    "A disk-full preview write and empty sanitizer log were detected; the partial preview was discarded and sanitizer rerun with complete checked output."
+  ]
+}

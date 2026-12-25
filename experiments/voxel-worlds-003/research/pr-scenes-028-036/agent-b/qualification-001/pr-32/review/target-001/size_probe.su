@@ -1,0 +1,21 @@
+scene.h:91:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const	32	static
+kinetic_voxel.cpp:83:8:void visions::population::{anonymous}::Kinetic::stamp(int, int, int, int, unsigned int)	32	static
+kinetic_voxel.cpp:217:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Kinetic::info() const	32	static
+kinetic_voxel.cpp:218:8:virtual bool visions::population::{anonymous}::Kinetic::supportsParallelUpdate() const	32	static
+kinetic_voxel.cpp:231:12:virtual uint64_t visions::population::{anonymous}::Kinetic::stateHash() const	32	static
+kinetic_voxel.cpp:57:7:visions::population::{anonymous}::Kinetic::~Kinetic()	32	static
+kinetic_voxel.cpp:57:7:virtual visions::population::{anonymous}::Kinetic::~Kinetic()	32	static
+kinetic_voxel.cpp:213:189:static void visions::population::{anonymous}::Kinetic::project(visions::ComputeExecutor*)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)	192	static
+kinetic_voxel.cpp:225:8:virtual void visions::population::{anonymous}::Kinetic::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const	128	static
+kinetic_voxel.cpp:105:8:void visions::population::{anonymous}::Kinetic::orb(int, int, int, int, int, unsigned int)	80	static
+kinetic_voxel.cpp:93:8:void visions::population::{anonymous}::Kinetic::line(visions::population::{anonymous}::Vec, visions::population::{anonymous}::Vec, unsigned int, int)	112	static
+kinetic_voxel.cpp:93:8:void visions::population::{anonymous}::Kinetic::line(visions::population::{anonymous}::Vec, visions::population::{anonymous}::Vec, unsigned int, int)	112	static
+kinetic_voxel.cpp:98:8:void visions::population::{anonymous}::Kinetic::ring(int, int, int, int, int, uint32_t, uint32_t, unsigned int, int)	128	static
+kinetic_voxel.cpp:98:8:void visions::population::{anonymous}::Kinetic::ring(int, int, int, int, int, uint32_t, uint32_t, unsigned int, int)	160	static
+kinetic_voxel.cpp:115:8:void visions::population::{anonymous}::Kinetic::dynamic()	496	static
+kinetic_voxel.cpp:224:8:virtual void visions::population::{anonymous}::Kinetic::setHorizonRow(int16_t, const visions::Parameters&)	208	static
+kinetic_voxel.cpp:222:8:virtual void visions::population::{anonymous}::Kinetic::update(const visions::FrameContext&)	192	static
+kinetic_voxel.cpp:219:8:virtual bool visions::population::{anonymous}::Kinetic::init(visions::Arena&, uint32_t, unsigned int)	256	static
+kinetic_voxel.cpp:239:8:visions::Scene* visions::population::makeKineticCosmos()	32	static
+kinetic_voxel.cpp:240:8:visions::Scene* visions::population::makeKineticLife()	32	static
+kinetic_voxel.cpp:241:8:visions::Scene* visions::population::makeKineticMachina()	32	static

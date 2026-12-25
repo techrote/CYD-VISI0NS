@@ -88,6 +88,7 @@ Window runWindow(unsigned count,bool backpressure=false,bool external_status=fal
   const auto& begin=record(lines,"bench_begin");CHECK(field(begin,"request_id")==std::to_string(id));
   CHECK(field(begin,"samples")==std::to_string(count)&&field(begin,"warmup")=="30");
   CHECK(field(begin,"model")==model_before);
+  CHECK(field(begin,"prepare_before_wait")== (pipeline.config().prepare_before_wait?"true":"false"));
   CHECK(bench==BenchState::Warmup&&bench_warmup==30&&bench_count==0&&app->frame()==0&&!app->paused());
   const auto barriers=firmware_model::state().uart_barriers;
   for(unsigned n=0;n<30;++n){tick();CHECK(bench_count==0);CHECK(bench==(n==29?BenchState::Collect:BenchState::Warmup));}
@@ -128,6 +129,41 @@ Window runWindow(unsigned count,bool backpressure=false,bool external_status=fal
   CHECK(field(record(lines,"status"),"request_id")==std::to_string(id));
   return result;
 }
+
+void checkPrepareControls(){
+  CHECK(!pipeline.config().prepare_before_wait); // Live A/B defaults off.
+  CHECK(field(record(issue("status"),"status"),"prepare_before_wait")=="false");
+  const auto generation=app->generation();
+  for(const char* bad:{"prepare","prepare 2","prepare -1","prepare 1 extra"}) {
+    CHECK(countType(issue(bad),"error")==1);CHECK(!pipeline.config().prepare_before_wait);
+  }
+  CHECK(app->generation()==generation);
+  configure("prepare 1");CHECK(pipeline.config().prepare_before_wait);
+  CHECK(field(record(issue("status"),"status"),"prepare_before_wait")=="true");
+  for(const char* control:{"pipeline 4","pipeline 16","damage 1","damage 0","transport stream","transport window","pipeline 8"}) {
+    configure(control);CHECK(pipeline.config().prepare_before_wait);
+  }
+  configure("scene gate");configure("preset 0");configure("palette 2");
+  configure("params 0.5 0.5");configure("hud 0");configure("cap 0");configure("pause 0");
+  configure("prepare 0");const Window legacy=runWindow(4);
+  configure("prepare 1");const Window prepared=runWindow(4);
+  CHECK(legacy.state_hash==prepared.state_hash&&legacy.frame_hash==prepared.frame_hash);
+  CHECK(legacy.transmitted==prepared.transmitted&&prepared.transmitted==4u*320u*240u);
+  for(unsigned phase=0;phase<3;++phase) {
+    const auto begins=issue("bench 3");CHECK(field(record(begins,"bench_begin"),"prepare_before_wait")=="true");
+    const unsigned turns=phase==0?5u:phase==1?31u:33u;
+    for(unsigned n=0;n<turns;++n)tick();
+    CHECK(bench==(phase==0?BenchState::Warmup:phase==1?BenchState::Collect:BenchState::Dump));
+    const auto before=bench_external_commands;
+    const auto denied=issue("prepare 0");
+    CHECK(countType(denied,"busy")==1&&field(record(denied,"busy"),"request_id")==std::to_string(next_request));
+    CHECK(pipeline.config().prepare_before_wait&&bench_external_commands==before+1);
+    CHECK(countType(issue("stop"),"stopped")==1);CHECK(bench==BenchState::Idle&&pipeline.config().prepare_before_wait);
+  }
+  configure("prepare 0");CHECK(!pipeline.config().prepare_before_wait);
+  passed_cases.push_back("live prepare parser/status, persistent pipeline mode, exact same-image A/B and warmup/collect/dump command isolation");
+}
+
 void checkBenchmarks(){
   configure("scene morphogen");configure("preset 1");configure("params 0.5 0.5");configure("palette 2");
   configure("pause 0");configure("parallel 0");configure("compute 0");
@@ -276,7 +312,7 @@ int main(int argc,char** argv){
     CHECK(ready&&app&&app->healthy());CHECK(touch_ready==(mode!="touch-fail"));
     for(unsigned n=0;n<4;++n)tick(40000);
     CHECK(lcd.submissions>0&&!lcd.active&&!lcd.pending);
-    if(mode=="normal"){checkBoard();checkCommands();checkBenchmarks();checkStopsAndGestures();checkModelsAndKernels();}
+    if(mode=="normal"){checkBoard();checkCommands();checkPrepareControls();checkBenchmarks();checkStopsAndGestures();checkModelsAndKernels();}
     else passed_cases.push_back("unavailable touchscreen preserves standalone rendering");
   }
   cleanup();report(argc==3?argv[2]:nullptr,mode);

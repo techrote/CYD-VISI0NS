@@ -1,0 +1,13 @@
+SYNTHETIC OFFLINE ONLY; fake future board/status/heap/self-test and Link; actual package bytes validated, no serial objects.
+test_actual_controller_success_and_offline_replay (__main__.Tests.test_actual_controller_success_and_offline_replay) ... ok
+test_bounded_repeat_progression_and_idle (__main__.Tests.test_bounded_repeat_progression_and_idle) ... ok
+test_negative_restore_and_quarantine_stop_without_more_uart (__main__.Tests.test_negative_restore_and_quarantine_stop_without_more_uart) ... ok
+test_old_package_rejected_and_new_candidate_admitted_offline (__main__.Tests.test_old_package_rejected_and_new_candidate_admitted_offline) ... ok
+test_phase_scalar_job_and_identity_mutations_reject (__main__.Tests.test_phase_scalar_job_and_identity_mutations_reject) ... ok
+test_raw_tx_before_closure_and_no_bench_commands (__main__.Tests.test_raw_tx_before_closure_and_no_bench_commands) ... ok
+test_uncertain_timeout_closes_without_retry_cleanup (__main__.Tests.test_uncertain_timeout_closes_without_retry_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.221s
+
+OK

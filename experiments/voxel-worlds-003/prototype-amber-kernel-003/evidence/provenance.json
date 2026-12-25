@@ -1,0 +1,85 @@
+{
+  "scope": "Isolated current-M exact cache/math/one-worker candidates; native equality plus target object/ABI/stack metadata; hardware NOT-RUN",
+  "worktree_head": "6802b11316588576eb86d6a4c81a35572256b740",
+  "unchanged_shared_firmware_source_tree_sha256": "141fe681bd9f6e523c5728072998ceb5fb9de5349d63db30d355851fdf41145b",
+  "shared_firmware_source_dirty": false,
+  "lineage": {
+    "base_commit": "6802b11316588576eb86d6a4c81a35572256b740",
+    "lineage": "Current M batch API plus reviewed Amber002 variants0/1; no quotient LUT; diagnostics disabled only in candidates",
+    "sha256": {
+      "experiments/voxel-worlds-003/prototype-amber-kernel-003/frozen/v2m.inc": "4a858fa024e537338273f467e1a479043bd06be4d8ce4983e0bee8b3fb2910f8",
+      "experiments/voxel-worlds-003/prototype-amber-kernel-003/frozen/stormglass_v2m.h": "7fa2631dbfeea41a577cb790df094693653cb2eb1f961b6107fe3c37650a9ee9",
+      "experiments/voxel-worlds-003/prototype-amber-kernel-003/reference/amber_reference.cpp": "a4c1556c058f452fff16cfe1e0f747b9c82691b712a08532458f70004c6879d6",
+      "experiments/voxel-worlds-003/prototype-amber-kernel-003/candidate/amber003.cpp": "a4e62de0b1f9459b524f5a35f79b369f1c53e8a6d9403bf524c83fc2a7d06a05",
+      "experiments/voxel-worlds-003/prototype-amber-kernel-002/tools/make_candidate.py": "3457dbd7d69468dc716e582cde9b09b255356ba7b47e7795402112b6af332ef1"
+    }
+  },
+  "files_sha256": {
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/.gitattributes": "641e428936180e06016e5cc28c71ba6dee690437407061c2d051557b40f822cb",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/.gitignore": "0cf256cc9234b415f912f5b0e9f8c9364688466041611047cd3f599c35f4efa6",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/candidate/amber003.cpp": "a4e62de0b1f9459b524f5a35f79b369f1c53e8a6d9403bf524c83fc2a7d06a05",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/CMakeLists.txt": "8989d7b864f4b7a192f48fae990831942579f11d6565a02c596743be814f7614",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/evidence/build-001.log": "b1c6b5e8aabd87c4028989d36117eb6c34fef9bb11ccc63db18969af159e9550",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/evidence/configure-001.log": "2c197ae3d205b9eeb477aa0d687c3a1cd42d4a740fd99e3a4a29c3981ba30c87",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/evidence/execution-001.log": "f5f90d15fcaa8147e5c81730e08c2318b69b9b30fb88b04dfa24e745b0970b21",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/evidence/resources-002.json": "df9f87b54f7fd953e87f7b9357f74e75bc7b73b69ce62698eb503b1f0382e19d",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/evidence/source-inputs.json": "5191ff20797a33f74477efbee255355937a53710f6e7a206d6331435a81dd7bf",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/evidence/target-001.log": "3491377e7e430f4c52ab3ed227f290c4a203716ca7072f0a1d2d896f98a90ba1",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/evidence/target-002.log": "c37aa620354e9b4542eebed3402a37a444bec6b0119bce8f20871543db0bf3be",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/evidence/target-candidate-002.su": "efb5e84fb57beea7d6526307cfd28423afc88e95130a8689d82d14f0aafe3f37",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/evidence/target-reference-002.su": "6e36e1b7584858b282aae37ee88c55976dfd3ca9a14a31f80926369a97d6ffa3",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/evidence/tests-001.log": "01a5938f849a26244cdfb0f24cb4a7ec0c888e50b2c913618a42690e6c0bbf91",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/frozen/stormglass_v2m.h": "7fa2631dbfeea41a577cb790df094693653cb2eb1f961b6107fe3c37650a9ee9",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/frozen/v2m.inc": "4a858fa024e537338273f467e1a479043bd06be4d8ce4983e0bee8b3fb2910f8",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/include/amber003.h": "ac16106c50876dce30af64dfc4f2592df0c8bde0701582a0ffb43330a5e5fde5",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/README.md": "dfa187b4b5412e24a7464c42996a978e7ab1ab0b6bf4a4a9c6bbad264b68b3bc",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/reference/amber_reference.cpp": "a4c1556c058f452fff16cfe1e0f747b9c82691b712a08532458f70004c6879d6",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/target/reference_size_probe.cpp": "672dbd2edc402cc67951b3d0cf26549ce96f3108bdf3ea65eee79d2ddf33d1d2",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/target/size_probe.cpp": "20622819bd2807dcf0323dd8a7d62d92d167d22100d0100ba529b23949558bd9",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/tests/test_amber.cpp": "b5fc3157930ea69d9aadfb1b6544b3af9cbb0af6d0ce669e08a031d4fc966278",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/tools/compile-target.ps1": "75a1d12a80ba0c7923cb11f6f7c3e07c8bc0ac922b4ed1038a151054da08339d",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/tools/make_candidate.py": "1ea7d7a75391524b2c5390c5fe74d9ee3ace0df9a6ae78c298809190fefcd132",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/tools/provenance.py": "1ca615b0a99ffd2c1d2b22ec504b6c5ad428b410ffc096f29cb3a5dfd941b544",
+    "experiments/voxel-worlds-003/prototype-amber-kernel-003/tools/report_resources.py": "0189838229b7938842ae39f080a1f833a2090919718ee03a846be3dc00eb7b10"
+  },
+  "shared_helpers_sha256": {
+    "include/visions/scene.h": "84eb5753f10c362e9380972cc37630265ff5c81a6383d11b6adadc42b5874086",
+    "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+    "include/visions/app.h": "59d52dba50e27d667c717d29910a22f453310b6eb5e218ef1e254212e159e12b",
+    "include/visions/build.h": "f0a06cdeb6b01832979b45da1ba531a201128e91eab29db80150ccd96c56997e",
+    "include/visions/population/common.h": "5553a72604cb7e23da47a031905e9b6e36cd39b58aa93223213bce10c735f327",
+    "include/visions/population/voxel_projection.h": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d",
+    "include/visions/population/signed_quotient_stepper.h": "a64d9bb0465e9cdaf761373df0379cb673dbe611314403380186998fd1ebddfc",
+    "src/population/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+    "src/app/palette.cpp": "bc55aaf08f07e9af1049ac0cd9c23b49491bc490c607a6ac125f0e4b3047f21b"
+  },
+  "built_artifacts": [
+    {
+      "path": "experiments/voxel-worlds-003/prototype-amber-kernel-003/build/Release/amber003_tests.exe",
+      "bytes": 50176,
+      "sha256": "732aa70bf1ef7cd0c09691b9f112e5f1b19660dd6207967f4160994fc3386729"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-amber-kernel-003/build/target/candidate.o",
+      "bytes": 29996,
+      "sha256": "05944475d7133fb0e8dbfe5173a82646f16a5f8a6368e433b7e3bd26617db69b"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-amber-kernel-003/build/target/reference.o",
+      "bytes": 29148,
+      "sha256": "e1bda002ce5f597edbef9296e78be193648ba87b1ddb2965ec6ada0b6dc3c170"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-amber-kernel-003/build/target/size-probe.o",
+      "bytes": 30124,
+      "sha256": "033659daf60a50ae268b25c8cf474e3f97ac17e3e6574bd218495ffb125dc7e1"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-amber-kernel-003/build/target/reference-size-probe.o",
+      "bytes": 29204,
+      "sha256": "7afefd30bc5c011c76bd2857a6ee1bcc5573da2eaabd54bd6a23d98cf560e976"
+    }
+  ],
+  "tree_fingerprint_rule": "SHA256(sorted repository-relative retained path+TAB+fileSHA256+LF); excludes provenance itself and ignored build tree",
+  "tree_fingerprint_sha256": "60ebfdcef6b5378f792d2e0db43f3582dba166f6a98ed95f04e0148084b8a676"
+}

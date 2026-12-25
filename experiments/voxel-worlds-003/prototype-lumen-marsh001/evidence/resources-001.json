@@ -1,0 +1,88 @@
+{
+  "scope": "CLASSIC LX6 OBJECT/ABI + HOST OPERATION EVIDENCE ONLY; physically unqualified",
+  "arena": {
+    "height_bytes": 16384,
+    "packed_material_bytes": 8192,
+    "native_index_bytes": 76800,
+    "total_bytes": 101376
+  },
+  "abi": {
+    "LumenPointerJobSizeProbe": 4,
+    "LumenReciprocalSizeProbe": 218,
+    "LumenSkySizeProbe": 240,
+    "LumenObjectSizeProbe": 300,
+    "LumenArenaSizeProbe": 101376
+  },
+  "native_object_bytes": 328,
+  "target_size_columns": {
+    "lumen_text": 13817,
+    "sine_text": 512,
+    "data": 0,
+    "bss": 0,
+    "meaning": "ET_REL size text includes readonly data; not linked firmware size; size-probe BSS arrays never linked/allocated"
+  },
+  "stacks": [
+    "scene.h:97:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const\t32\tstatic",
+    "lumen_marsh.cpp:45:20:virtual const visions::SceneInfo& visions::population::{anonymous}::LumenMarsh::info() const\t32\tstatic",
+    "lumen_marsh.cpp:46:8:virtual bool visions::population::{anonymous}::LumenMarsh::supportsParallelUpdate() const\t32\tstatic",
+    "lumen_marsh.cpp:66:8:virtual void visions::population::{anonymous}::LumenMarsh::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const\t32\tstatic",
+    "lumen_marsh.cpp:69:12:virtual uint64_t visions::population::{anonymous}::LumenMarsh::stateHash() const\t80\tstatic",
+    "lumen_marsh.cpp:38:7:visions::population::{anonymous}::LumenMarsh::~LumenMarsh()\t32\tstatic",
+    "lumen_marsh.cpp:38:7:virtual visions::population::{anonymous}::LumenMarsh::~LumenMarsh()\t32\tstatic",
+    "lumen_marsh.cpp:61:8:virtual void visions::population::{anonymous}::LumenMarsh::updateBatch(const visions::FrameContext*, unsigned int)\t144\tstatic",
+    "lumen_marsh.cpp:59:8:virtual void visions::population::{anonymous}::LumenMarsh::setHorizonRow(int16_t, const visions::Parameters&)\t160\tstatic",
+    "lumen_marsh.cpp:53:8:virtual bool visions::population::{anonymous}::LumenMarsh::init(visions::Arena&, uint32_t, unsigned int)\t144\tstatic",
+    "lumen_marsh.cpp:203:141:static void visions::population::{anonymous}::LumenMarsh::project(visions::ComputeExecutor*)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)\t128\tstatic",
+    "lumen_marsh.cpp:60:8:virtual void visions::population::{anonymous}::LumenMarsh::update(const visions::FrameContext&)\t160\tstatic",
+    "lumen_marsh.cpp:207:8:visions::Scene* visions::population::makeLumenMarsh(bool, visions::population::LumenWork*)\t32\tstatic",
+    "lumen_marsh.cpp:208:6:bool visions::population::lumenMarshView(const visions::Scene*, visions::population::LumenView&)\t32\tstatic",
+    "lumen_marsh.cpp:209:9:visions::Palette visions::population::lumenMarshPalette(unsigned int)\t64\tstatic"
+  ],
+  "operations": {
+    "cases": 24,
+    "max_depth": 108,
+    "step": 3,
+    "columns": 320,
+    "worst_sample_bound": 11520,
+    "pixels_written": 76800,
+    "observed_samples_min": 8471,
+    "observed_samples_max": 10123,
+    "sample_visits_avoided_percent_min": 1.1463250168577188,
+    "sample_visits_avoided_percent_max": 17.097182080924856,
+    "quotient_calculations_avoided_percent_min": 45.17817371937639,
+    "quotient_calculations_avoided_percent_max": 63.67413294797688,
+    "meaning": "Same final native pixels/state in each compared case; operation reductions are not cycle/FPS measurements"
+  },
+  "files": [
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-lumen-marsh001\\build\\target-002\\lumen.o",
+      "bytes": 36392,
+      "sha256": "2915e484fc7b8c0074bc758bf353f7dea079e6305f44e38c7c8eee0c43934eea"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-lumen-marsh001\\build\\target-002\\sine.o",
+      "bytes": 1464,
+      "sha256": "327e36cbf3014acb233d426c46127107612cf20ca3e240cbde75cfcad34ded49"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-lumen-marsh001\\build\\target-002\\size-probe.o",
+      "bytes": 36580,
+      "sha256": "01cadc00620836273a50f524373035edd0ed3abdef4e1622f93009993bfa6dea"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-lumen-marsh001\\build\\target-002\\lumen.su",
+      "bytes": 1948,
+      "sha256": "4373fa3b9f8f3f52d9900aa0fe73f46ae19dd95fa06cb8664cce1ff149c5702e"
+    },
+    {
+      "path": "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+      "bytes": 973824,
+      "sha256": "adaee963c4ff7607c44a30edf2e906bef99e9be6e204f1da5d0608aebe098c14"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\prototype-lumen-marsh001\\evidence\\workload-001.jsonl",
+      "bytes": 8990,
+      "sha256": "5ccfa757ce6fbc6b2f9f918c085b1d2c93f5354d86ea148bbbf5e4fd4bf3b92f"
+    }
+  ]
+}

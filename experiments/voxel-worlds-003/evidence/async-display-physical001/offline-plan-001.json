@@ -1,0 +1,72 @@
+{
+  "scope": "OFFLINE ONLY; no UART",
+  "environment": "cyd-serial-ota-async-display",
+  "package": null,
+  "stage": "smoke",
+  "transport": "window",
+  "plan": [
+    {
+      "count": 1,
+      "steps": 1,
+      "transport": "window",
+      "ordinal": 0,
+      "repeat": 0
+    }
+  ],
+  "configuration": [
+    [
+      "pause 1",
+      "paused",
+      true
+    ],
+    [
+      "hud 0",
+      "hud",
+      false
+    ],
+    [
+      "cap 30",
+      "cap_fps",
+      30
+    ],
+    [
+      "damage 0",
+      "damage",
+      false
+    ],
+    [
+      "pipeline 16",
+      "strip_rows",
+      16
+    ],
+    [
+      "prepare 1",
+      "prepare_before_wait",
+      true
+    ],
+    [
+      "transport window",
+      "transport",
+      "window"
+    ]
+  ],
+  "phases": [
+    "before-release",
+    "released",
+    "back-allocated",
+    "engine-started",
+    "demo-complete",
+    "engine-stopped",
+    "back-freed",
+    "idle-grace",
+    "restored"
+  ],
+  "warmup": 0,
+  "interval_rule": "COUNT displays/ownercycles, COUNT-1 completion intervals; first0 omitted; N1vs4 different endpoints, not speedup A/B",
+  "unknowns": [
+    "target pixel/hash/GRAM parity",
+    "optical refresh",
+    "RTOS reclamation",
+    "cross-image gain"
+  ]
+}

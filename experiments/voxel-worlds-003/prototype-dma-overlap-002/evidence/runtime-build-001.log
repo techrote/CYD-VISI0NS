@@ -1,0 +1,78 @@
+MSBuild version 17.14.60+43b635718 for .NET Framework
+
+  Checking File Globs
+  1>Checking Build System
+  Building Custom Rule C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-dma-overlap-002/CMakeLists.txt
+  Building Custom Rule C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-dma-overlap-002/CMakeLists.txt
+  app.cpp
+  overlay.cpp
+  palette.cpp
+  presentation.cpp
+  byte_order.cpp
+  damage.cpp
+  native_rows.cpp
+C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\src\display\damage.cpp(8,6): warning C4127: conditional expression is constant [C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-dma-overlap-002\runtime-build\candidate_core.vcxproj]
+      C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\src\display\damage.cpp(8,6):
+      consider using 'if constexpr' statement instead
+  
+  interference.cpp
+  plasma.cpp
+  registry.cpp
+  spectral.cpp
+  warp.cpp
+  benchmark.cpp
+  math.cpp
+  sine_table.cpp
+  ashfire.cpp
+  attractor.cpp
+  canopy_voxel.cpp
+  citadel_voxel.cpp
+  excitable.cpp
+  Generating Code...
+  Compiling...
+  feedback.cpp
+  flowfield.cpp
+  fluid.cpp
+  fluid_kernels.cpp
+  gate.cpp
+  glyphfall.cpp
+  kaleido.cpp
+  morphogen.cpp
+  morphogen_raster.cpp
+  ocean.cpp
+  organism.cpp
+  population.cpp
+  reticulum.cpp
+  rift_voxel.cpp
+  saltglass_dunes_voxel.cpp
+  sine.cpp
+  solar_flux_voxel.cpp
+  stormglass_lmn_l.cpp
+  stormglass_lmn_m.cpp
+  stormglass_lmn_n.cpp
+  Generating Code...
+  Compiling...
+  stormglass_v2a.cpp
+  stormglass_v2b.cpp
+  stormglass_voxel.cpp
+  tidelock.cpp
+  verdant_sink_voxel.cpp
+  voxel.cpp
+  worlds.cpp
+  command.cpp
+  pipeline.cpp
+  Generating Code...
+  fractal.cpp
+  fractal.cpp
+  candidate_core.vcxproj -> C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-dma-overlap-002\runtime-build\Release\candidate_core.lib
+  Building Custom Rule C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-dma-overlap-002/CMakeLists.txt
+  Building Custom Rule C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-dma-overlap-002/CMakeLists.txt
+  test_main.cpp
+  model.cpp
+  command_tests.cpp
+  rtos_model.cpp
+  esp32.cpp
+  command_live_tests.vcxproj -> C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-dma-overlap-002\runtime-build\Release\command_live_tests.exe
+  Generating Code...
+  firmware_live_tests.vcxproj -> C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-dma-overlap-002\runtime-build\Release\firmware_live_tests.exe
+  Building Custom Rule C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-dma-overlap-002/CMakeLists.txt

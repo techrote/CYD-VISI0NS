@@ -49,7 +49,10 @@ constexpr Numeric numeric[]={
   {"cap",CommandKind::Cap,0,60},{"pipeline",CommandKind::Pipeline,1,16},
   {"parallel",CommandKind::Parallel,0,1},{"compute",CommandKind::Compute,0,1},{"bench",CommandKind::Bench,1,128},
   {"kernels",CommandKind::Kernels,3,101},{"hud",CommandKind::Hud,0,1},
-  {"pause",CommandKind::Pause,0,1},{"damage",CommandKind::Damage,0,1}
+  {"pause",CommandKind::Pause,0,1},{"damage",CommandKind::Damage,0,1},
+  {"prepare",CommandKind::Prepare,0,1},
+  {"batch",CommandKind::Batch,0,1},{"benchsteps",CommandKind::BenchSteps,1,4},
+  {"trace",CommandKind::Trace,1,128}
 };
 struct Simple {const char* name;CommandKind kind;};
 constexpr Simple simple[]={

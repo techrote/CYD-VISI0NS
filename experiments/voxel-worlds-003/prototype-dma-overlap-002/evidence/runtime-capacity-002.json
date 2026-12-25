@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "evidence": "source format/capacity bound; no UART execution",
+  "physical": "NOT-RUN",
+  "integer_bounds": "full uint32/uint64 decimal widths",
+  "string_bounds": {
+    "source": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source_tree_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "source_dirty": "false",
+    "build_identity": "VISIONS_BUILD:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:clean:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "chip": "ESP32-PICO-V3-02",
+    "mac": "ff:ff:ff:ff:ff:ff",
+    "scene": "stormglass-v2n-interleaved",
+    "transport": "window",
+    "model": "first-order",
+    "failure": "Scene resource budget exceeds target limit",
+    "ready": "false",
+    "horizon_override_row": "144",
+    "image_state": "-2147483648",
+    "state_result": "-2147483648",
+    "qualification_reject": "false",
+    "paused": "false",
+    "hud": "false",
+    "parallel": "false",
+    "compute": "false",
+    "damage": "false",
+    "prepare_before_wait": "false",
+    "touch_ready": "false",
+    "cpu_sampler": "false",
+    "compute_supported": "false"
+  },
+  "records": {
+    "status": {
+      "payload_bytes": 1421,
+      "ring_bytes": 1422,
+      "format_sha256": "21ea9ab6d6df3d10d2c45932a7222007fb7a4c5124572cfd94cef50c79a8ccd7"
+    },
+    "touch_status": {
+      "payload_bytes": 272,
+      "ring_bytes": 273,
+      "format_sha256": "fef08efd658a50eb9d557ad7bf131d50f1a09a1f907fb003ed07c474e9d535d2"
+    },
+    "resource_status": {
+      "payload_bytes": 389,
+      "ring_bytes": 390,
+      "format_sha256": "4ab763e41a94680b162c9235b35436271e19238f9518cf2fb7903d2bcf936fb9"
+    },
+    "ota_status": {
+      "payload_bytes": 360,
+      "ring_bytes": 361,
+      "format_sha256": "b475f5f3fdba083291bc70dcb45cb041026d8faa90b2738cbcd1a216ab2a9b2c"
+    },
+    "bench_end": {
+      "payload_bytes": 372,
+      "ring_bytes": 373,
+      "format_sha256": "aee7b6beee394e45e23bf9d8575f12fbbc5b910568b3c1cc3bc5a2d58a10492d"
+    }
+  },
+  "format_buffer_bytes": 1536,
+  "ring_usable_bytes": 4095,
+  "finish_free_greater_than": 3000,
+  "finish_batch_bytes": 2819,
+  "minimum_remaining_ring_bytes": 182,
+  "source_sha256": {
+    "experiments\\voxel-worlds-003\\prototype-dma-overlap-002\\runtime-candidate\\src\\platform\\esp32\\main.cpp": "ce2e7e380ce4e966ac0a845a39e6fd17228399f96831c186130c6393e477b869",
+    "src\\platform\\esp32\\telemetry.h": "17b2f5d56903dcaa1a2d06a334d252961cc89849c58137efe42723a73a9a7bec",
+    "include\\visions\\build.h": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7",
+    "src\\population\\population.cpp": "b22185f0bc955e94cc4042eb1027c6be00c66cc6022bc9271c0203c3fe404aea",
+    "src\\kernel_scenes\\registry.cpp": "c1ecd5ee30120a8c085dca02bdb3d1cf3eb5306eb1f0fb1a3a6b186e7231514d"
+  }
+}

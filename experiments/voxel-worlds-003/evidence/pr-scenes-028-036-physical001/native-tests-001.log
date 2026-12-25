@@ -1,0 +1,140 @@
+Internal ctest changing into directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/out/pr-scenes-028-036-native001
+Test project C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/out/pr-scenes-028-036-native001
+      Start  1: app_qualification
+      Start  2: command_protocol
+ 1/63 Test  #2: command_protocol .................   Passed    0.20 sec
+      Start  3: display_pipeline
+ 2/63 Test  #3: display_pipeline .................   Passed    0.18 sec
+      Start  4: display_allocations
+ 3/63 Test  #4: display_allocations ..............   Passed    0.10 sec
+      Start  9: amber003_integration
+ 4/63 Test  #9: amber003_integration .............Exit code 0xc0000409
+***Exception:   0.53 sec
+FAIL Amber integration line38: sceneCount()==42
+
+      Start 10: amber003_boot_normal
+ 5/63 Test #10: amber003_boot_normal .............   Passed    0.09 sec
+      Start 11: amber003_boot_worker-fail
+ 6/63 Test #11: amber003_boot_worker-fail ........   Passed    0.03 sec
+      Start 12: amber003_boot_heap-fail
+ 7/63 Test #12: amber003_boot_heap-fail ..........   Passed    0.03 sec
+      Start 15: atlas_voxel_qualification
+ 8/63 Test #15: atlas_voxel_qualification ........   Passed   17.17 sec
+      Start 16: strata_voxel_qualification
+ 9/63 Test  #1: app_qualification ................   Passed   20.48 sec
+      Start 17: volume_voxel_qualification
+10/63 Test #16: strata_voxel_qualification .......   Passed   19.97 sec
+      Start 18: kinetic_voxel_0
+11/63 Test #18: kinetic_voxel_0 ..................   Passed    3.96 sec
+      Start 19: kinetic_voxel_1
+12/63 Test #19: kinetic_voxel_1 ..................   Passed    4.59 sec
+      Start 20: kinetic_voxel_2
+13/63 Test #20: kinetic_voxel_2 ..................   Passed    4.42 sec
+      Start 21: kinetic_voxel_3
+14/63 Test #21: kinetic_voxel_3 ..................   Passed    5.09 sec
+      Start 22: kinetic_voxel_4
+15/63 Test #22: kinetic_voxel_4 ..................   Passed    5.34 sec
+      Start 23: kinetic_voxel_5
+16/63 Test #23: kinetic_voxel_5 ..................   Passed    5.03 sec
+      Start 24: kinetic_voxel_6
+17/63 Test #24: kinetic_voxel_6 ..................   Passed    4.72 sec
+      Start 25: kinetic_voxel_7
+18/63 Test #17: volume_voxel_qualification .......   Passed   51.90 sec
+      Start 26: kinetic_voxel_8
+19/63 Test #25: kinetic_voxel_7 ..................   Passed    4.56 sec
+      Start 27: aether_voxel_0
+20/63 Test #26: kinetic_voxel_8 ..................   Passed    4.73 sec
+      Start 28: aether_voxel_1
+21/63 Test #27: aether_voxel_0 ...................   Passed    3.16 sec
+      Start 29: aether_voxel_2
+22/63 Test #28: aether_voxel_1 ...................   Passed    4.04 sec
+      Start 30: aether_voxel_3
+23/63 Test #29: aether_voxel_2 ...................   Passed    2.91 sec
+      Start 31: aether_voxel_4
+24/63 Test #30: aether_voxel_3 ...................   Passed    3.35 sec
+      Start 32: aether_voxel_5
+25/63 Test #31: aether_voxel_4 ...................   Passed    3.30 sec
+      Start 33: aether_voxel_6
+26/63 Test #32: aether_voxel_5 ...................   Passed    3.17 sec
+      Start 34: aether_voxel_7
+27/63 Test #33: aether_voxel_6 ...................   Passed    2.64 sec
+      Start 35: aether_voxel_8
+28/63 Test #34: aether_voxel_7 ...................   Passed    3.13 sec
+      Start 36: hydro_voxel_0
+29/63 Test #35: aether_voxel_8 ...................   Passed    2.89 sec
+      Start 37: hydro_voxel_1
+30/63 Test #37: hydro_voxel_1 ....................   Passed    4.00 sec
+      Start 38: hydro_voxel_2
+31/63 Test #36: hydro_voxel_0 ....................   Passed    4.47 sec
+      Start 39: hydro_voxel_3
+32/63 Test #39: hydro_voxel_3 ....................   Passed    5.41 sec
+      Start 40: hydro_voxel_4
+33/63 Test #38: hydro_voxel_2 ....................   Passed    5.94 sec
+      Start 41: hydro_voxel_5
+34/63 Test #41: hydro_voxel_5 ....................   Passed    4.54 sec
+      Start 42: hydro_voxel_6
+35/63 Test #40: hydro_voxel_4 ....................   Passed    5.14 sec
+      Start 43: hydro_voxel_7
+36/63 Test #42: hydro_voxel_6 ....................   Passed   12.49 sec
+      Start 44: hydro_voxel_8
+37/63 Test #43: hydro_voxel_7 ....................   Passed   12.94 sec
+      Start 45: nimbus_voxel_0
+38/63 Test #45: nimbus_voxel_0 ...................   Passed    6.80 sec
+      Start 46: nimbus_voxel_1
+39/63 Test #44: hydro_voxel_8 ....................   Passed    8.98 sec
+      Start 47: nimbus_voxel_2
+40/63 Test #47: nimbus_voxel_2 ...................   Passed    6.43 sec
+      Start 48: nimbus_voxel_3
+41/63 Test #46: nimbus_voxel_1 ...................   Passed    8.14 sec
+      Start 49: nimbus_voxel_4
+42/63 Test #49: nimbus_voxel_4 ...................   Passed    6.88 sec
+      Start 50: nimbus_voxel_5
+43/63 Test #48: nimbus_voxel_3 ...................   Passed    7.69 sec
+      Start 51: nimbus_voxel_6
+44/63 Test #50: nimbus_voxel_5 ...................   Passed    6.39 sec
+      Start 52: nimbus_voxel_7
+45/63 Test #51: nimbus_voxel_6 ...................   Passed    6.32 sec
+      Start 53: nimbus_voxel_8
+46/63 Test #52: nimbus_voxel_7 ...................   Passed    5.69 sec
+      Start 54: radiance_voxel_0
+47/63 Test #53: nimbus_voxel_8 ...................   Passed    6.04 sec
+      Start 55: radiance_voxel_1
+48/63 Test #54: radiance_voxel_0 .................   Passed   10.20 sec
+      Start 56: radiance_voxel_2
+49/63 Test #55: radiance_voxel_1 .................   Passed   10.22 sec
+      Start 57: radiance_voxel_3
+50/63 Test #56: radiance_voxel_2 .................   Passed   10.44 sec
+      Start 58: radiance_voxel_4
+51/63 Test #57: radiance_voxel_3 .................   Passed   11.40 sec
+      Start 59: radiance_voxel_5
+52/63 Test #58: radiance_voxel_4 .................   Passed    9.94 sec
+      Start 60: radiance_voxel_6
+53/63 Test #59: radiance_voxel_5 .................   Passed   12.12 sec
+      Start 61: radiance_voxel_7
+54/63 Test #60: radiance_voxel_6 .................   Passed    9.83 sec
+      Start 62: radiance_voxel_8
+55/63 Test #61: radiance_voxel_7 .................   Passed   10.51 sec
+      Start 69: display_esp32_adapter_model
+56/63 Test #69: display_esp32_adapter_model ......   Passed    0.72 sec
+      Start 71: serial_ota_receiver_native
+57/63 Test #71: serial_ota_receiver_native .......   Passed    0.24 sec
+      Start 72: compute_render_integration
+58/63 Test #62: radiance_voxel_8 .................   Passed    9.86 sec
+      Start 73: firmware_source_normal
+59/63 Test #73: firmware_source_normal ...........   Passed    2.80 sec
+      Start 74: firmware_source_lcd-fail
+60/63 Test #74: firmware_source_lcd-fail .........   Passed    1.11 sec
+      Start 75: firmware_source_heap-fail
+61/63 Test #75: firmware_source_heap-fail ........   Passed    0.26 sec
+      Start 76: firmware_source_touch-fail
+62/63 Test #76: firmware_source_touch-fail .......   Passed    0.11 sec
+63/63 Test #72: compute_render_integration .......   Passed   21.55 sec
+
+98% tests passed, 1 tests failed out of 63
+
+Total Test time (real) = 220.58 sec
+
+The following tests FAILED:
+	  9 - amber003_integration (Exit code 0xc0000409
+)
+Errors while running CTest

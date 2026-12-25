@@ -1,0 +1,13 @@
+{
+  "scope": "Post-checkpoint independent completed DMA physical-evidence review only; no batch source, binary or existing receipt changes",
+  "batch_checkpoint_provenance_sha256": "7f7b97af21d79f4d80dd096296b20bfb37fb1dbc142739928eda916b15ef6dc6",
+  "batch_checkpoint_tree_sha256": "9a1343d7c4ecfbde25845c31a2031f80563982899df6f1214f60e0a71390d785",
+  "reason_for_separate_inventory": "Parent changed repository documentation-validator tool after clean49c8377 batch build; original source fingerprint/checkpoint deliberately preserved",
+  "files_sha256": {
+    "experiments/voxel-worlds-003/prototype-voxel-update-batch-001/PHYSICAL-RESULTS-REVIEW-001.md": "685cd6717be3bfdb302a78ca3966467c1cfcce4cde4f46ec3b89b44b73d2ff5c",
+    "experiments/voxel-worlds-003/prototype-voxel-update-batch-001/tools/review_dma_results.py": "b954ea82f609b09d0e51287a95ce7c66ccd61b62c9e12ae145ba9f4eadd67283",
+    "experiments/voxel-worlds-003/prototype-voxel-update-batch-001/evidence/dma-analysis-independent-001.log": "1998e89ae633ad11fb65074ab0926af9392fb451bdae6d98fdac05625138e8e5",
+    "experiments/voxel-worlds-003/prototype-voxel-update-batch-001/evidence/physical-results-review-001.json": "c8915a6dd3f01b3cb98415929482bea2b6e199b11877b1551902bfafe696fa5b",
+    "experiments/voxel-worlds-003/prototype-voxel-update-batch-001/evidence/physical-results-review-001.log": "26c2094b985d6f676e0c500897aebc3a9833c72c08031f15f3898f0723dc0147"
+  }
+}

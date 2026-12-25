@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Source-matched native 320x240 previews and full-frame host measurements."""
+import argparse
+import csv
+import hashlib
+import json
+import subprocess
+import tempfile
+from pathlib import Path
+from PIL import Image
+
+FAMILIES = {"voxelworld": (2, 1, 0), "tidelock": (2, 6, 4),
+            "renaissance": (2, 6, 7), "expedition": (4, 0, 5)}
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--exe", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    exe, out = args.exe.resolve(), args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    def invoke(*argv):
+        result = subprocess.run([str(exe), *map(str, argv)], check=True, text=True, capture_output=True)
+        return json.loads(result.stdout)
+    catalog = invoke("list")
+    if catalog["source_dirty"]:
+        raise RuntimeError("clean source required")
+    source = catalog["source"]
+    def exact(receipt):
+        if receipt["source"] != source or receipt["source_dirty"]:
+            raise RuntimeError("source mismatch")
+    manifest = {"source": source, "evidence": "native-host-only",
+                "lcd_transfer": "NOT RUN", "scenes": []}
+    for scene in catalog["scenes"]:
+        ident = scene["id"]
+        if ident not in FAMILIES:
+            continue
+        for preset, palette in enumerate(FAMILIES[ident]):
+            stem = f"{ident}-{preset}"
+            common = ["--scene", ident, "--preset", preset, "--palette", palette,
+                      "--seed", scene["seed"], "--x", 0.5, "--y", 0.5]
+            receipts, hashes = [], []
+            with tempfile.TemporaryDirectory(prefix=stem) as td:
+                tmp = Path(td)
+                for compute in (0, 1):
+                    ppm = tmp / f"{compute}.ppm"
+                    receipt = invoke("render", *common, "--compute", compute, "--frames", 240, "--out", ppm)
+                    exact(receipt)
+                    if receipt["arena_bytes"] != 101376:
+                        raise RuntimeError("arena mismatch")
+                    with Image.open(ppm) as im:
+                        if im.size != (320, 240):
+                            raise RuntimeError("unexpected native dimensions")
+                        rgb = im.convert("RGB")
+                        hashes.append(hashlib.sha256(rgb.tobytes()).hexdigest())
+                        if compute == 1:
+                            rgb.save(out / f"{stem}.png")
+                    receipts.append(receipt)
+                if hashes[0] != hashes[1] or any(receipts[0][k] != receipts[1][k] for k in ("state_hash", "frame_hash")):
+                    raise RuntimeError(f"serial/parallel render mismatch: {stem}")
+                cohorts = []
+                for compute in (0, 1):
+                    path = out / f"{stem}-compute{compute}.csv"
+                    receipt = invoke("benchmark", *common, "--compute", compute, "--samples", 96,
+                                     "--warmup", 30, "--out", path)
+                    exact(receipt)
+                    with path.open(newline="") as handle:
+                        rows = list(csv.DictReader(handle))
+                    if len(rows) != 96 or any(r["source"] != source for r in rows):
+                        raise RuntimeError("incomplete benchmark")
+                    cohorts.append({"receipt": receipt, "hashes": [r["frame_hash"] for r in rows]})
+                if cohorts[0]["hashes"] != cohorts[1]["hashes"]:
+                    raise RuntimeError(f"matched benchmark frame mismatch: {stem}")
+                clip = None
+                if ident in ("renaissance", "expedition"):
+                    is_descent = (ident, preset) in (("renaissance", 1), ("expedition", 0))
+                    count, stride = (120, 16) if is_descent else (48, 6)
+                    folder = tmp / "frames"
+                    seq = invoke("sequence", *common, "--compute", 1, "--frames", count,
+                                 "--warmup", 0, "--stride", stride, "--out", folder)
+                    exact(seq)
+                    paths = sorted(folder.glob("*.ppm"))
+                    if len(paths) != count:
+                        raise RuntimeError("incomplete sequence")
+                    frames = []
+                    for path in paths:
+                        with Image.open(path) as im:
+                            if im.size != (320, 240):
+                                raise RuntimeError("sequence dimension mismatch")
+                            frames.append(im.convert("RGB"))
+                    clip = f"{stem}.webp"
+                    durations = [((i+1)*stride*1000)//60-(i*stride*1000)//60 for i in range(count)]
+                    frames[0].save(out / clip, save_all=True, append_images=frames[1:],
+                                   duration=durations, loop=0, lossless=True)
+                manifest["scenes"].append({"id": ident, "preset": preset, "name": scene["presets"][preset],
+                    "native_png": f"{stem}.png", "animation": clip, "rgb_sha256": hashes[0],
+                    "render_receipts": receipts, "benchmark_receipts": [c["receipt"] for c in cohorts]})
+                print(f"PASS {stem}: native exact serial/parallel, 96 matched frames", flush=True)
+    if len(manifest["scenes"]) != 12:
+        raise RuntimeError("missing native voxel presets")
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+if __name__ == "__main__":
+    main()

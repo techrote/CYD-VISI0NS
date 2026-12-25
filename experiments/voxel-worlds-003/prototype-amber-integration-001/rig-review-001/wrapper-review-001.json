@@ -1,0 +1,54 @@
+{
+  "outcome": "PASS",
+  "cases": [
+    {
+      "case": "success",
+      "outcome": "PASS",
+      "helper_commit_calls": 1,
+      "physical": "NOT-RUN"
+    },
+    {
+      "case": "dirty",
+      "outcome": "PASS",
+      "helper_commit_calls": 0,
+      "physical": "NOT-RUN"
+    },
+    {
+      "case": "baseline-mismatch",
+      "outcome": "PASS",
+      "helper_commit_calls": 0,
+      "physical": "NOT-RUN"
+    },
+    {
+      "case": "candidate-mismatch",
+      "outcome": "PASS",
+      "helper_commit_calls": 1,
+      "physical": "NOT-RUN"
+    },
+    {
+      "case": "wrong-scene",
+      "outcome": "PASS",
+      "helper_commit_calls": 1,
+      "physical": "NOT-RUN"
+    },
+    {
+      "case": "compute-off",
+      "outcome": "PASS",
+      "helper_commit_calls": 1,
+      "physical": "NOT-RUN"
+    },
+    {
+      "case": "zero-step",
+      "outcome": "PASS",
+      "helper_commit_calls": 1,
+      "physical": "NOT-RUN"
+    },
+    {
+      "case": "commit-error",
+      "outcome": "PASS",
+      "helper_commit_calls": 1,
+      "physical": "NOT-RUN"
+    }
+  ],
+  "scope": "Actual wrapper with replaced helper and serial module; no serial object instantiated. Retained helper port closure is reviewed statically."
+}

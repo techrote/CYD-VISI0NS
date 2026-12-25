@@ -1,0 +1,21 @@
+PASS kinetic/Cosmos presets=3 seeds=3 counts=0..4 state+RGB565
+PASS kinetic/Life presets=3 seeds=3 counts=0..4 state+RGB565
+PASS kinetic/Machina presets=3 seeds=3 counts=0..4 state+RGB565
+PASS aether/Storm presets=3 seeds=3 counts=0..4 state+RGB565
+PASS aether/Ecology presets=3 seeds=3 counts=0..4 state+RGB565
+PASS aether/Cosmos presets=3 seeds=3 counts=0..4 state+RGB565
+PASS hydro/Mirror presets=3 seeds=3 counts=0..4 state+RGB565
+PASS hydro/Shoals presets=3 seeds=3 counts=0..4 state+RGB565
+PASS hydro/Rivers presets=3 seeds=3 counts=0..4 state+RGB565
+PASS nimbus/Skies presets=3 seeds=3 counts=0..4 state+RGB565
+PASS nimbus/Climes presets=3 seeds=3 counts=0..4 state+RGB565
+PASS nimbus/Expeditions presets=3 seeds=3 counts=0..4 state+RGB565
+PASS radiance/Polar presets=3 seeds=3 counts=0..4 state+RGB565
+PASS radiance/Nebula presets=3 seeds=3 counts=0..4 state+RGB565
+PASS radiance/Expeditions presets=3 seeds=3 counts=0..4 state+RGB565
+ROUTE kinetic/Cosmos contexts=1452 wraps=1 end_x=28
+ROUTE aether/Storm contexts=1452 wraps=1 end_x=28
+ROUTE hydro/Mirror contexts=1452 wraps=1 end_x=28
+ROUTE nimbus/Skies contexts=1452 wraps=1 end_x=28
+ROUTE radiance/Polar contexts=1452 wraps=1 end_x=28
+PASS exact dynamic batch: state_pairs=3710 full_rgb565=1955 contexts=9960 poison_ranges=5211 zero_batches=270

@@ -1,0 +1,83 @@
+Start testing: Dec 05 08:14 GMT Standard Time
+----------------------------------------------------------
+1/5 Testing: amber003_registry
+1/5 Test: amber003_registry
+Command: "C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-amber-integration-001/build-on/Release/amber_integration.exe"
+Directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-amber-integration-001/build-on
+"amber003_registry" start time: Dec 05 08:14 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS Amber registry/App metadata, seeds, capability, arena, pause, controls, pure partial spans and2304 exact batch/state/RGB565 groups
+<end of output>
+Test time =   5.41 sec
+----------------------------------------------------------
+Test Passed.
+"amber003_registry" end time: Dec 05 08:14 GMT Standard Time
+"amber003_registry" time elapsed: 00:00:05
+----------------------------------------------------------
+
+2/5 Testing: lmn_baseline
+2/5 Test: lmn_baseline
+Command: "C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-amber-integration-001/build-on/Release/lmn_baseline.exe"
+Directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-amber-integration-001/build-on
+"lmn_baseline" start time: Dec 05 08:14 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS experimental registry/lifecycle, exact 101376-byte arena, paused horizon, partial-span guards, per-update kernel/schedule parity and 135 full RGB565/state comparisons
+<end of output>
+Test time =   1.23 sec
+----------------------------------------------------------
+Test Passed.
+"lmn_baseline" end time: Dec 05 08:14 GMT Standard Time
+"lmn_baseline" time elapsed: 00:00:01
+----------------------------------------------------------
+
+3/5 Testing: amber003_boot_normal
+3/5 Test: amber003_boot_normal
+Command: "C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-amber-integration-001/build-on/Release/amber_boot.exe" "normal"
+Directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-amber-integration-001/build-on
+"amber003_boot_normal" start time: Dec 05 08:14 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS actual-main Amber worker startup update before ready; first native frame/state exact, no extra arena/buffers; OTA confirmation/receiver unchanged; hardware NOT-RUN
+<end of output>
+Test time =   0.19 sec
+----------------------------------------------------------
+Test Passed.
+"amber003_boot_normal" end time: Dec 05 08:14 GMT Standard Time
+"amber003_boot_normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/5 Testing: amber003_boot_worker-fail
+4/5 Test: amber003_boot_worker-fail
+Command: "C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-amber-integration-001/build-on/Release/amber_boot.exe" "worker-fail"
+Directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-amber-integration-001/build-on
+"amber003_boot_worker-fail" start time: Dec 05 08:14 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS failed startup mode=worker-fail remains not-ready before first display; ordinary target rollback hook preserved, hardware NOT-RUN
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"amber003_boot_worker-fail" end time: Dec 05 08:14 GMT Standard Time
+"amber003_boot_worker-fail" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/5 Testing: amber003_boot_heap-fail
+5/5 Test: amber003_boot_heap-fail
+Command: "C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-amber-integration-001/build-on/Release/amber_boot.exe" "heap-fail"
+Directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-amber-integration-001/build-on
+"amber003_boot_heap-fail" start time: Dec 05 08:14 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS failed startup mode=heap-fail remains not-ready before first display; ordinary target rollback hook preserved, hardware NOT-RUN
+<end of output>
+Test time =   0.19 sec
+----------------------------------------------------------
+Test Passed.
+"amber003_boot_heap-fail" end time: Dec 05 08:14 GMT Standard Time
+"amber003_boot_heap-fail" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 05 08:14 GMT Standard Time

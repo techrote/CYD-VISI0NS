@@ -1,0 +1,71 @@
+{
+  "scope": "Exact-head classic LX6 O3 ET_REL/ABI/static frames only; no full firmware/physical result",
+  "pr": 34,
+  "head": "4a9e3046ae5a0edf4e09d3192f1298301ceb6339",
+  "object_bytes": 1116,
+  "size_output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  15170\t      0\t      0\t  15170\t   3b42\tC:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-34\\review\\target-001\\scene.o\n",
+  "static_frames": [
+    "scene.h:91:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const\t32\tstatic",
+    "hydro_voxel.cpp:140:19:virtual const visions::SceneInfo& visions::population::{anonymous}::Hydro::info() const\t32\tstatic",
+    "hydro_voxel.cpp:141:7:virtual bool visions::population::{anonymous}::Hydro::supportsParallelUpdate() const\t32\tstatic",
+    "hydro_voxel.cpp:152:11:virtual uint64_t visions::population::{anonymous}::Hydro::stateHash() const\t32\tstatic",
+    "hydro_voxel.cpp:43:7:visions::population::{anonymous}::Hydro::~Hydro()\t32\tstatic",
+    "hydro_voxel.cpp:43:7:virtual visions::population::{anonymous}::Hydro::~Hydro()\t32\tstatic",
+    "hydro_voxel.cpp:100:7:void visions::population::{anonymous}::Hydro::columns(unsigned int, unsigned int, bool)\t496\tstatic",
+    "hydro_voxel.cpp:137:253:static void visions::population::{anonymous}::Hydro::project(visions::ComputeExecutor*)::<lambda(void*, unsigned int, unsigned int)>::_FUN(void*, unsigned int, unsigned int)\t32\tstatic",
+    "hydro_voxel.cpp:147:7:virtual void visions::population::{anonymous}::Hydro::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const\t112\tstatic",
+    "hydro_voxel.cpp:146:7:virtual void visions::population::{anonymous}::Hydro::setHorizonRow(int16_t, const visions::Parameters&)\t48\tstatic",
+    "hydro_voxel.cpp:142:7:virtual bool visions::population::{anonymous}::Hydro::init(visions::Arena&, uint32_t, unsigned int)\t400\tstatic",
+    "hydro_voxel.cpp:144:7:virtual void visions::population::{anonymous}::Hydro::update(const visions::FrameContext&)\t272\tstatic",
+    "hydro_voxel.cpp:160:8:visions::Scene* visions::population::makeHydroMirror()\t32\tstatic",
+    "hydro_voxel.cpp:161:8:visions::Scene* visions::population::makeHydroShoals()\t32\tstatic",
+    "hydro_voxel.cpp:162:8:visions::Scene* visions::population::makeHydroRivers()\t32\tstatic"
+  ],
+  "compiler": {
+    "path": "C:\\Users\\_\\.platformio\\packages\\toolchain-xtensa-esp32\\bin\\xtensa-esp32-elf-g++.exe",
+    "bytes": 973824,
+    "sha256": "adaee963c4ff7607c44a30edf2e906bef99e9be6e204f1da5d0608aebe098c14"
+  },
+  "source": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-34\\src\\population\\hydro_voxel.cpp",
+    "bytes": 15058,
+    "sha256": "b825cd83c5748f4e7ba895258fb856e3c973e342c569ece43c86bf29c24e1618"
+  },
+  "files": [
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-34\\review\\target-001\\commands.json",
+      "bytes": 1418,
+      "sha256": "48f8a98d311eeb519434a2926bbb6217abf211479c813b13a5fb0d3fa3609757"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-34\\review\\target-001\\scene.o",
+      "bytes": 32476,
+      "sha256": "ed892134a62e28901cd70091809f9212abe6e8ade571bc8a37328835a19fc989"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-34\\review\\target-001\\scene.su",
+      "bytes": 1775,
+      "sha256": "e98a7d55a66da36743d0f7616d4acb57ef80ffadb5bfe9df8ab7b22a1ba43c61"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-34\\review\\target-001\\size_probe.cpp",
+      "bytes": 201,
+      "sha256": "ff5ce2848f46793c8494e10f1808f80bca78886f10ea43b33e4e2f9078ece52e"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-34\\review\\target-001\\size_probe.o",
+      "bytes": 32512,
+      "sha256": "684fce939036dca96006edbe8c255463b17e091acfe62bb2ef3aa05a9dd19834"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-34\\review\\target-001\\size_probe.su",
+      "bytes": 1775,
+      "sha256": "e98a7d55a66da36743d0f7616d4acb57ef80ffadb5bfe9df8ab7b22a1ba43c61"
+    },
+    {
+      "path": "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-b\\pr-34\\review\\target-001\\symbols.txt",
+      "bytes": 2059,
+      "sha256": "c567c3d9dee6db1aee2264a06f1b914c1e962439f04156c424fef0947dd30425"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+SYNTHETIC OFFLINE ONLY; fake future board/status/heap/self-test and Link; actual package bytes validated, no serial objects.
+test_actual_controller_success_and_offline_replay (__main__.Tests.test_actual_controller_success_and_offline_replay) ... ERROR
+test_negative_restore_and_quarantine_stop_without_more_uart (__main__.Tests.test_negative_restore_and_quarantine_stop_without_more_uart) ... ERROR
+test_old_package_rejected_and_new_candidate_admitted_offline (__main__.Tests.test_old_package_rejected_and_new_candidate_admitted_offline) ... ok
+test_phase_scalar_job_and_identity_mutations_reject (__main__.Tests.test_phase_scalar_job_and_identity_mutations_reject) ... ok
+test_uncertain_timeout_closes_without_retry_cleanup (__main__.Tests.test_uncertain_timeout_closes_without_retry_cleanup) ... ok
+
+======================================================================
+ERROR: test_actual_controller_success_and_offline_replay (__main__.Tests.test_actual_controller_success_and_offline_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\async-admission-physical001\test_rig.py", line 88, in test_actual_controller_success_and_offline_replay
+    root=Path(directory);d=controller(root);self.assertEqual(d['outcome'],'ADMISSION_PASS')
+                           ~~~~~~~~~~^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\async-admission-physical001\test_rig.py", line 83, in controller
+    return capture.run(args,PACKAGE,{'scope':'SYNTHETIC installation fixture'},None)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\async-admission-physical001\capture.py", line 50, in run
+    check=rig.probe(issue('asyncprobe 1'),p,baseline);data['probes'].append(check);save()
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\async-admission-physical001\admission_rig.py", line 95, in probe
+    for r in phases:resource(r)
+                    ~~~~~~~~^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\async-admission-physical001\admission_rig.py", line 72, in resource
+    demand(0<row['largest_internal8']<=row['free_internal8'] and row['minimum_internal8']<=row['free_internal8'] and row['owner_stack_hwm_bytes']>0,'invalid resource bounds')
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\async-admission-physical001\admission_rig.py", line 25, in demand
+    if not value:raise ValueError(message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid resource bounds
+
+======================================================================
+ERROR: test_negative_restore_and_quarantine_stop_without_more_uart (__main__.Tests.test_negative_restore_and_quarantine_stop_without_more_uart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\async-admission-physical001\test_rig.py", line 98, in test_negative_restore_and_quarantine_stop_without_more_uart
+    d=controller(Path(directory),mode);self.assertEqual(d['outcome'],'NEGATIVE_CLOSED')
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\async-admission-physical001\test_rig.py", line 83, in controller
+    return capture.run(args,PACKAGE,{'scope':'SYNTHETIC installation fixture'},None)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\async-admission-physical001\capture.py", line 50, in run
+    check=rig.probe(issue('asyncprobe 1'),p,baseline);data['probes'].append(check);save()
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\async-admission-physical001\admission_rig.py", line 95, in probe
+    for r in phases:resource(r)
+                    ~~~~~~~~^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\async-admission-physical001\admission_rig.py", line 72, in resource
+    demand(0<row['largest_internal8']<=row['free_internal8'] and row['minimum_internal8']<=row['free_internal8'] and row['owner_stack_hwm_bytes']>0,'invalid resource bounds')
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\async-admission-physical001\admission_rig.py", line 25, in demand
+    if not value:raise ValueError(message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid resource bounds
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.158s
+
+FAILED (errors=2)

@@ -1,4 +1,189 @@
-# Luna handover: resume the voxel graphics and physical testing epic
+# Luna handover: voxel graphics and physical testing
+
+## Current resumption pointer — PAUSED 2026-12-05
+
+Owner requested comprehensive recording and a stop before reboot. All physical runs are closed, COM28 released, and no testing should resume automatically. Read [the reboot checkpoint](../evidence/reboot-checkpoint-2026-12-05-001/README.md) and [current board record](../../../docs/CURRENT-STATE.md) first.
+
+Installed source 244194ff7912/tree ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b, app a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da, 986112 B, selected/running0x10000 VALID, first-frame PASS. No reflash is needed. Mission COM28/MAC b8:bb:11:82:b2:24; root is sole hardware owner; open serial with DTR=RTS=false. New subagents use Luna/max, offline only.
+
+The installed source 244 image passes **32 ABBA cohorts / 3,072 measured frames** across eight baseline-selected representatives. Equal N4 complete-interval P50 falls **47.87–65.30%**. All modes retain the same 504-step native final image/state endpoint. This is a same-image fixed-work comparison; the new all 72 ordinary playback is deferred.
+
+Original baseline144 cohorts/13824 samples/all 144 finalpairs PASS; new candidate smoke2+fixed32/3264 samples/all 34 finalpairs PASS. Exact source fingerprints, raw UART, native pixels, freezes, analyses and negative attempts are retained. Final runtime is AuroraFjords p0/palette2, batch1/prepare1/compute1/parallel1, window16/cap30/benchsteps1/HUDoff/damageoff, params(.5,.5)/horizonauto/unpaused and advancing. Power-on still defaults to Amber003 worker/batchoff.
+
+On owner resume: non-reset full status/OTA preflight first, then run `ordinary-enabled` through evidence/pr-scenes-batch-comparison001/run_frozen_capture.py with fresh output/freeze directories. Use the installed app-only package and retained install in evidence/pr-scenes-batch-integration001. Generate actual-final-step native references only after capture closes, using out/pr-scenes-batch-native001/Release/visions.exe; then strict analyze and peer replay. This native executable records dirty=true from unrelated host changes; target inputs remain clean and full commit/tree mustmatch. Existing `smoke-oracles-001` and `smoke-run-001` are immutable negative evidence. Do not reuse their paths. Native source 7d evaluator must remain untouched.
+
+Full72 ordinary batching, optional ordinary ABBA, routes/motion, optical cadence, endurance and finite async displayed overlap are deferred. Keep Draft/HOLD PR29; donor PRs and main were not merged during this lane. The pre-wrap operational pointer is preserved in [handover-before-wrap.md](../evidence/reboot-checkpoint-2026-12-05-001/handover-before-wrap.md). All operational statements below are historical and superseded.
+
+
+## Historical checkpoint archive — superseded operational pointers
+
+Only the pointer above is operational. Everything below is historical, including present-tense installation/serial instructions.
+
+
+### Archived pre-admission resumption pointer
+
+Read [the canonical current board record](../../../docs/CURRENT-STATE.md)
+before the historical tables below. Worktree remains
+`C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001`, now on
+`lab/stormglass-v2ijk-001` (Draft PR #29). Older branch and dirty-source
+descriptions below refer to historical milestones.
+
+LATEST PHYSICAL MILESTONE: 3c8744f8eab50fea86a4654105c34ef2fd539aea admission image IS NOW INSTALLED, tree5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52, app847040 SHA7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e. Captured first-frame PASS and selected/running0x10000 VALID in `evidence/async-admission-integration-001/install-candidate-001/receipt.json`. Full quartet preflight PASS. One quiet probe and then3 repeats are CLOSED/strictPASS in `evidence/async-admission-physical001/{probe-001,repeats-003}` with analyses. Allallocate/job/stop/restoreframe0 pass; actor-activefree39648/largest14324, restoredfree126996/largest86004, producerHWM7416/owner3868. First lazy entry had a200B earlierheapdelta, do notclaimallprebootheapreclaimed. Current Apppausedframe0; COM28closed. Nextrootaction: gated10repeats using repeats-003 prior, then report/publish/resume audition. No asyncpreparedimage isdisplayed andnoFPSgainclaimed. Earlier D37/current/next-image wording below is now historical forinstallation; its measuredtimingresults remainvalidonlyforD37.
+
+The Stormglass v2l/m/n integration uses the explicit
+`VISIONS_STORMGLASS_LMN_EXPERIMENT` gate and resident-OTA environment
+`cyd-serial-ota-stormglass-lmn`: O3 application sources, O2 framework/libraries,
+16-row default strips. Snapshots are under `src/population/stormglass_lmn/`
+so the firmware fingerprint covers them. The ordinary roster is unchanged.
+
+CURRENT: Amber003 is installed, clean source
+`d37ada07f373afb637caaf85b8f28df4fee2aa23`, full tree
+`501db7c670e64a313c1cf9c655aed040c8476057d8e8e08def924d14530c6a48`,
+app803,856 B SHA256 `1abe1bbb7624fb444f15a450f81ab1736612aa851fed24d5bbfb34816bdd735b`,
+linked flash803,493 B/static42,876 B. Resident install in
+`evidence/amber003-physical-001/install-candidate-001/receipt.json` PASS captures
+first-frame self-test and selected/running0x190000 VALID. Four-row preflight
+confirms worker/compute ready, heap127276/largest86004, object308 and step2789.
+Final shared native16/16 PASS, target build PASS, fresh eight-key native
+compute0/1/cross-alias equality PASS. Fixed24 and trace24 are TERMINAL0,
+handles25143/63531 closed. Both strict analyses PASS:48 cohorts/4,608 timed
+presents,48 exact final native pairs. Five actual-step trace keys add to the
+eight fixed keys. Fixed math medians improve5.37/5.38%, worker20.14/21.26%;
+cache-only loses. Ordinary cap0 averages18.371 reference/18.217 cache/19.366
+math/23.080 worker. Every ordinary measured drop/clamp delta is0. All4,608
+intervals pass12FPS; none24/28. Full reports and raw evidence are in
+`evidence/amber003-physical-001/PHYSICAL-RESULTS-001.md` plus fixed-report001
+and trace-report001. D37 complete CI is SUCCESS. Selected-runtime001 confirms
+worker p0/palette1, batch1/prepare1/window16/cap30/HUDoff, same VALID slot;
+COM28 was closed after those profiles. Later selected-runtime002 at09:27:59UTC reconfirms same VALID/ready worker state, step54266, heap127276/largest86004 and zero input/telemetry drops; it also closed COM28. This is a sparse endpoint after intervening cohorts, not an endurance/FPS calculation. Source inputs remain clean/stable at501db7c.
+
+FOLLOW-UP: same-image48-cohort capture3613 is TERMINAL0 and strict/native PASS
+48/4608. Root COM28 owner closed. Arithmetic-only cache→math complete medians
+improve5.38–5.58%; same worker compute0→1 improves15.46–16.69% across all three
+presets,N1/4. Independent replay/arithmetic PASS; generated report is linked from its README. Data is in
+`evidence/amber003-followup-001`:48 cohorts, cache→math compute0 and worker
+compute0→1, all presets0/1/2,N1/4. Its24 fresh native keys already pass on the
+unchanged D37 evaluator. Earlier Amber evidence/prototypes/docs are committed at74ad1ef; preserve that original follow-up64-file provenance checkpoint. Publish this closed follow-up with its independent review and update Draft/HOLD PR29. Next integrate the independently reviewed admission overlay, repeat full source/native/target/OTA gates, then measure actual allocator/task admission before any async display experiment. Offline signed-zero capacity proof is now1472/3292
+(margin109); see CAPACITY-CORRECTION-002.md, no firmware change. No BOOT/RESET or new
+firmware was required. Preserve
+current source while generating image-bound references. The separate
+`prototype-async-admission-001` overlay is compiled/model-tested but NOT
+physically admitted; integrate/install only after its independent review and
+new full source/host/target/OTA gates. Do not confuse its ET_REL/frozen002 or
+shadow build evidence with a running displayed async renderer.
+
+NEXT SOURCE INTEGRATION (not installed): admission overlay001 is applied under `cyd-serial-ota-async-admission`. Root evidence `evidence/async-admission-integration-001/README.md` records shared native16/16, controller67 restores/11 faults, main bounds1476/3296 (margin105), event bounds708/268/1125 PASS. Full target/package nowPASS: clean3c8744f8eab50fea86a4654105c34ef2fd539aea/tree5360b3680b078a676d659f088a297d78ed2b74b7b37c3dd013fed15dca714e52, BIN847040 SHA7bd22c2c8891721c1080e01f7f727580acaa457929cee38e1715d72b6601e51e, static42956/program846677. All168sourcebytes==HEAD; ELF/map/compiler hash retained; postfreeze native16/16 and nine installer guards PASS. Wait for frozen rig/peer-review handoff from `evidence/async-admission-physical001` before use. Nested package and installer are in `evidence/async-admission-integration-001`. OTA/real admission remain pending. D37 stays installed. Preserve its evaluator; new native output is `out/async-admission-native-001`. Root owns source freeze/hardware; separate agent rig/display work needs review.
+
+
+
+
+Only the current resumption pointer above and its linked canonical board record
+identify the present image and next action. The archive below retains each
+older checkpoint's then-current observations and instructions. Its words
+"current", "installed", "now" and "next" refer to that named historical image;
+they do not select firmware, runtime controls, serial ownership or new work.
+Use the current operator guide before hardware actions. Preserve old receipts.
+
+The following paragraphs preserve prior checkpoints. The batching image was
+clean source `6802b11316588576eb86d6a4c81a35572256b740`,
+firmware tree `141fe681bd9f6e523c5728072998ceb5fb9de5349d63db30d355851fdf41145b`,
+BIN 791,568 B SHA-256 `ee50fd49109900ae4a37311a1b57811aaf4f702e4519f55538edd73f2ed5845d`,
+static RAM 42,876 B, selected/running `0x10000` VALID; retained first-frame
+self-test PASS. Exact package, install and fresh native references are in
+[`../evidence/voxel-update-batch-physical-001/`](../evidence/voxel-update-batch-physical-001/README.md).
+Fixed48 is terminal and analyzed PASS: 48 cohorts / 4,608 frames, all final
+native pairs match. N4 complete intervals L58.449→40.001 ms, M116.989→54.985 ms,
+N69.739→42.786 ms (31.56/53.00/38.65% lower); N1 medians unchanged within1 µs.
+Trace24 is also terminal and analyzed PASS, with six dynamically generated
+native references covering its actual final App steps. Ordinary cap-0 average
+FPS L18.74→25.00, M8.55→18.22, N14.25→23.40. Batched measured windows have
+zero drops/clamping, versus M192 drops +1,631,297 µs clamp and N20 drops per
+96-present control. All 72 cohort-final native pairs match. All3,456 batched
+intervals pass12FPS, none of6,912 total samples meets28FPS. Capture handles
+96044/41045 are terminal; COM28 has no owner. Selected-runtime-001 verifies
+interleaved Breakwater p0/palette2/window, batch1+prepare1/cap30/HUDoff, step29922.
+Selected-runtime-002 about16 minutes later confirms step87873, same VALID slot,
+unchanged resources and no increase in cumulative drop/clamp counters; sparse
+liveness only. Focused final native12/12 PASS in native-tests-004.log; preserve
+the overbroad003 run and legacy window-marker refusal, explained in
+NATIVE-VALIDATION-003.md.
+Batch compiled default remains off; benchsteps defaults1. Owner visual/endurance
+qualification remains separate. The completed PHYSICAL-RESULTS-001.md and both
+plots were published in bb529746. The reviewed a869 Amber003 overlay was later
+integrated and installed as identified above. New `install.py` requires explicit --physical --commit,
+checks the actual running baseline before selection and preserves first-frame
+PASS/VALID. Its four-row postinstall preflight checks actual worker capability.
+Async double-index002 remains isolated pending independent review and target
+admission; it contributes no performance claim to these images.
+
+The following paragraphs preserve the previous completed DMA baseline.
+The previous image was the DMA live-control comparison: clean source
+`49c83777af2ee73328212418652139e9bf46d509`, tree
+`ada9e83001b8318247756673571e0166b9e292f9daa20021c9c70983f5028b86`,
+app SHA-256 `a367498ae8ff9e16342eb119681a10369a0ab78a28bfe078b70d154e6fb08bde`,
+778,800 bytes, linked static RAM 42,820 B, running/selected `0x190000` VALID.
+Retained-session install captured first-frame self-test PASS. See
+[`../evidence/dma-prepare-physical-001/`](../evidence/dma-prepare-physical-001/README.md)
+for the exact package, receipt, fresh native references and off/on/on/off rig.
+`prepare 0/1` defaults off and is asserted in status and bench_begin. Its strict
+analysis rejects raw UART cohort reordering as well as saved-plan changes.
+The physical campaign completed 24 cohorts / 2,304 frames, all raw/mode/order/native audits PASS. Complete interval medians improve 2.053–3.058 ms (3.60–7.27%); all six P95/maxima improve. All pass 12 FPS, none 28 FPS. Sampled free heap/largest block 127,552/86,004 B. Keep compiled defaultoff and live `prepare 1` for qualified continued auditions; normal-playback smoke is a separate record. `playback-smoke-002` passes all
+nine scene/preset transitions and final steps 57→209, with no input/telemetry
+loss. Observed dropped steps 336 and clamped time 2,266,897 µs prevent any
+smoothness/FPS conclusion. First smoke001 host receipt-write failure is
+preserved; atomic host-write fix and fresh source/VALID preflight preceded
+smoke002. Final continuing runtime is interleaved Breakwater p0/palette2,
+stream, prepare1, cap30, HUD/damageoff, workers on, horizon auto. Port closed.
+
+The following paragraph records the previous preserved l/m/n baseline, not the
+currently installed image. New baseline physical work is in
+[`../evidence/stormglass-lmn-physical-001/`](../evidence/stormglass-lmn-physical-001/).
+Preflight and four repeated Renaissance/Tidelock preset-0 cohorts confirmed the
+previous clean O3 image, source tree `722deee8…7bae`, VALID in slot `0x190000`.
+The preserved clean l/m/n baseline app was installed: source commit
+`9d3ce64d9933048e745a4977de1d61693929fc56`, tree
+`5411fd31f6cf15d69abb43a873d3582860169853402e55e70c5b992665f32c45`,
+app SHA-256 `86e07ef403fbd50ff064aaab3f3f4f505afc3040d5f81cd68b05303d9576dc72`,
+777,472 bytes, running/selected `0x10000`, VALID. The retained-session
+`install-candidate-001/receipt.json` captures first-frame self-test PASS.
+The exact archived package is `installed-image-001/ota-app-only/` in that
+campaign folder. Primary qualification completed 36 cohorts / 3,456 frames;
+all pass 12 FPS, worst 59.119 ms, no 28 FPS samples. All final software hashes
+match native oracles. Median FPS: l23.71, m17.53, n-serial 18.11. Read the new
+physical report. Kernels-001 is also complete: 24 cohorts / 2,304 frames, raw
+and native audits PASS. Bounded Lantern update is 5.802 ms vs direct8.069 ms with
+the worker; visibility-only is no win. Breakwater interleaved update9.088 ms vs
+serial 18.737 ms, total45.786 ms vs55.115 ms. Current audition: interleaved Breakwater,
+preset 0, palette2, HUDoff, cap30, compute/rasterworkers on, advancing/VALID.
+There is no active COM28 owner after selected-runtime-001 was recorded.
+
+Shared source now includes reviewed batch002 and the opt-in native full-tree
+identity feature; **the installed CYD is now the batch002 image identified above**. Batch002
+adds default-off `batch`, default-one `benchsteps` and a bounded ordinary-loop
+`trace` using the existing sample buffer. Complete shared native tests pass
+12/12; the permanent actual-source regression passes 3/3. The completed physical
+batching results are summarized above. The campaign directory is
+[`../evidence/voxel-update-batch-physical-001/`](../evidence/voxel-update-batch-physical-001/README.md).
+Its baseline preflight identifies the preserved older image; new-image-preflight
+and selected-runtime receipts identify installed batch002. The operator contract,
+strict rig and completed separate fixed/trace captures are there.
+
+Publication checkpoint: `bb529746c993360b18d0c8721614df86a8acaa01` pushed both
+completed profiles, raw evidence, reports, plots and reusable documentation to
+Draft/HOLD PR29. Installed firmware remains source6802/tree141 above.
+Next concrete action: review the isolated `prototype-amber-integration-001`
+patch, then integrate/physically compare the independently qualified Amber003 variants;
+keep double-index 001/002 separate pending FreeRTOS/storage/resource proof.
+The native reference build requires `VISIONS_NATIVE_SOURCE_FINGERPRINT=ON`.
+Amber003 rebases the earlier Amber002 caches/math onto the current batch API
+and adds an exact optional column worker; no quotient LUT is selected. The
+batch001 prototype's earlier retained-method probe is not a complete-app or
+physical result. The rendering reference is
+[docs/voxel-techniques](../../../docs/voxel-techniques/README.md).
+
+After each update record exact package, image/tree hashes, first-frame self-test
+and final VALID slot here and in `docs/CURRENT-STATE.md`. Existing authorization
+covers resident COM28 updates. Subagents never open serial ports.
 
 This is the durable resumption document. Read it after compaction or restart,
 then read the linked evidence. Keep its current-state and next-action sections
@@ -27,7 +212,7 @@ Use three subagents for useful independent scene development, performance
 experiments and cross-review. Luna remains the sole COM28 owner: other agents
 must not open serial ports or flash hardware. Serialize all board operations.
 
-## Current physically verified state: 2026-12-04 — Stormglass v2 O2
+## Historical physical checkpoint: 2026-12-04 — Stormglass v2 O2
 
 | Item | Value |
 |---|---|
@@ -39,7 +224,7 @@ must not open serial ports or flash hardware. Serialize all board operations.
 | App SHA-256 | `0d65a6a28662344d7052d944742bc15d22e73be358cf75c6ae69a24bf91ea132` (669,504 bytes) |
 | Source-tree fingerprint | `0ce3c10c0b5e04fa670dfd4504b71fa00b45d4f6a7b8e73fd951768e31bd7a51` at dirty commit `1671aa12eabf3c48362a38bd02579a01575ad5e7` |
 | Build/package | O2, 240 MHz CPU, 40 MHz LCD; package `out/stormglass-v2-registered-001/ota-app-only/` |
-| Active display state | Stormglass v2a preset0, HUD off, 320×240, stream transport selected after matched A/B |
+| Active display state | Stormglass v2a preset 0, HUD off, 320×240, stream transport selected after matched A/B |
 | Qualification | Window and stream: 36 cohorts / 3,456 samples, three presets × three repeats per scene per path; all met 12 FPS, worst 50,220 µs (19.91 FPS) |
 | Runtime resources | Scene arena 101,376 B; lowest measured free internal heap 126,956 B; largest free block 86,004 B |
 | Startup evidence | Image is selected, VALID and reports ready; one-shot `ota_self_test` was not captured during uploader installation and remains a separate evidence gap |
@@ -93,7 +278,7 @@ Some older prototype documents and generated package READMEs describe their
 pre-qualification state. The current operator guide and physical receipts
 supersede those historical first-install claims. The current app is the
 Stormglass v2 image recorded above. The corrected trio remains a prior physical
-checkpoint, while Saltglass depth72 and depth48/56 remain older historical
+checkpoint, while Saltglass depth 72 and depth 48/56 remain older historical
 images; each report remains bound to its own exact app hash.
 
 ## Routine native application update
@@ -416,7 +601,7 @@ outside firmware fingerprint inputs:
 | Prototype | Design/evidence | Bounds and checks | Qualification |
 |---|---|---|---|
 | [Skyreef / Cloudreef Run](../prototype-skyreef-performance-001/README.md) | v002 broadens floating mesas and adds an air gap above cloud decks; three native motion previews | 101,376 B arena; max 14,080 projection samples/update; deterministic replay, serial/four-thread parity and Xtensa compile checks | Native only; target integration and >28 FPS physical qualification remain open |
-| [Saltglass Dunes](../prototype-saltglass-dunes-001/README.md) | Three-palette salt valley; route fields tile over 128 rows | 101,376 B arena; 11,520 visits at depth72; direct seam captures and serial/four-thread parity | Integrated; at this earlier checkpoint the depth72 O2 image was installed; the original 180-cohort >28 FPS matrix is complete and bound to its earlier image; depth and camera comparisons are complete at the 12 FPS floor |
+| [Saltglass Dunes](../prototype-saltglass-dunes-001/README.md) | Three-palette salt valley; route fields tile over 128 rows | 101,376 B arena; 11,520 visits at depth 72; direct seam captures and serial/four-thread parity | Integrated; at this earlier checkpoint the depth 72 O2 image was installed; the original 180-cohort >28 FPS matrix is complete and bound to its earlier image; depth and camera comparisons are complete at the 12 FPS floor |
 | [Abyssal Archive](../prototype-abyssal-archive/README.md) | Low-camera flooded nave, aisle, piers and broken ribs; three palettes | 101,376 B arena; max 15,764 observed samples; Xtensa `-Os/-O2/-O3` checks | Native only; wrap-adjacent silhouette comparison pending; >28 FPS unproven |
 
 Cross-review recommends Saltglass first, Skyreef second for stronger visual
@@ -514,7 +699,7 @@ parameter controls eye height 27–39. Max draw depth is selected at compile
 time. Three matched O2 images at max depth 48/56/72 were measured with the
 same route, high eye, horizon, transport and pipeline. Their median complete
 frame intervals were 37.010/37.001/37.000 ms; fewer projection visits did not
-materially increase full-frame cadence, so depth72 stays the quality default.
+materially increase full-frame cadence, so depth 72 stays the quality default.
 
 The combined physical camera sweep covers Voxel Worlds, Tidelock, Rift
 Causeway, Canopy, Saltglass and Solar Flux: 99 cohorts / 9,504 samples, pooled
@@ -525,7 +710,7 @@ highest Amber Rift case reached about 55 ms median, still within the 12 FPS
 limit. The physical framing report contains raw UART, hashes, manifests and
 analyzers; there is no LCD GRAM readback.
 
-## Current next action
+## Historical next action — Stormglass v2 O2 (superseded)
 
 At this earlier checkpoint, the three original 12 FPS-floor candidates were
 integrated and physically measured. The corrected scene fix aligns tree sprites

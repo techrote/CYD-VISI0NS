@@ -1,0 +1,601 @@
+compiler=8.4.0
+flags=-std=gnu++17 -O3 -mlongcalls -mtext-section-literals -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit -ffunction-sections -fdata-sections -DARDUINO=1 -DARDUINO_ARCH_ESP32=1 -DVISIONS_PR_SCENES_028_036=1
+COMMAND C:\Users\_\.platformio\packages\toolchain-xtensa-esp32\bin\xtensa-esp32-elf-g++.exe -c -std=gnu++17 -O3 -mlongcalls -mtext-section-literals -MD -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit -ffunction-sections -fdata-sections -DARDUINO=1 -DARDUINO_ARCH_ESP32=1 -DVISIONS_PR_SCENES_028_036=1 -Iinclude -MF C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\kinetic-candidate.d -MT C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\kinetic-candidate.o -o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\kinetic-candidate.o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\kinetic_voxel.cpp
+COMMAND C:\Users\_\.platformio\packages\toolchain-xtensa-esp32\bin\xtensa-esp32-elf-g++.exe -c -std=gnu++17 -O3 -mlongcalls -mtext-section-literals -MD -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit -ffunction-sections -fdata-sections -DARDUINO=1 -DARDUINO_ARCH_ESP32=1 -DVISIONS_PR_SCENES_028_036=1 -Iinclude -MF C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\kinetic-original.d -MT C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\kinetic-original.o -o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\kinetic-original.o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\reference_kinetic.cpp
+COMMAND C:\Users\_\.platformio\packages\toolchain-xtensa-esp32\bin\xtensa-esp32-elf-g++.exe -c -std=gnu++17 -O3 -mlongcalls -mtext-section-literals -MD -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit -ffunction-sections -fdata-sections -DARDUINO=1 -DARDUINO_ARCH_ESP32=1 -DVISIONS_PR_SCENES_028_036=1 -Iinclude -MF C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\aether-candidate.d -MT C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\aether-candidate.o -o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\aether-candidate.o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\aether_voxel.cpp
+COMMAND C:\Users\_\.platformio\packages\toolchain-xtensa-esp32\bin\xtensa-esp32-elf-g++.exe -c -std=gnu++17 -O3 -mlongcalls -mtext-section-literals -MD -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit -ffunction-sections -fdata-sections -DARDUINO=1 -DARDUINO_ARCH_ESP32=1 -DVISIONS_PR_SCENES_028_036=1 -Iinclude -MF C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\aether-original.d -MT C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\aether-original.o -o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\aether-original.o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\reference_aether.cpp
+COMMAND C:\Users\_\.platformio\packages\toolchain-xtensa-esp32\bin\xtensa-esp32-elf-g++.exe -c -std=gnu++17 -O3 -mlongcalls -mtext-section-literals -MD -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit -ffunction-sections -fdata-sections -DARDUINO=1 -DARDUINO_ARCH_ESP32=1 -DVISIONS_PR_SCENES_028_036=1 -Iinclude -MF C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\hydro-candidate.d -MT C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\hydro-candidate.o -o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\hydro-candidate.o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\hydro_voxel.cpp
+COMMAND C:\Users\_\.platformio\packages\toolchain-xtensa-esp32\bin\xtensa-esp32-elf-g++.exe -c -std=gnu++17 -O3 -mlongcalls -mtext-section-literals -MD -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit -ffunction-sections -fdata-sections -DARDUINO=1 -DARDUINO_ARCH_ESP32=1 -DVISIONS_PR_SCENES_028_036=1 -Iinclude -MF C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\hydro-original.d -MT C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\hydro-original.o -o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\hydro-original.o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\reference_hydro.cpp
+COMMAND C:\Users\_\.platformio\packages\toolchain-xtensa-esp32\bin\xtensa-esp32-elf-g++.exe -c -std=gnu++17 -O3 -mlongcalls -mtext-section-literals -MD -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit -ffunction-sections -fdata-sections -DARDUINO=1 -DARDUINO_ARCH_ESP32=1 -DVISIONS_PR_SCENES_028_036=1 -Iinclude -MF C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\nimbus-candidate.d -MT C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\nimbus-candidate.o -o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\nimbus-candidate.o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\nimbus_voxel.cpp
+COMMAND C:\Users\_\.platformio\packages\toolchain-xtensa-esp32\bin\xtensa-esp32-elf-g++.exe -c -std=gnu++17 -O3 -mlongcalls -mtext-section-literals -MD -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit -ffunction-sections -fdata-sections -DARDUINO=1 -DARDUINO_ARCH_ESP32=1 -DVISIONS_PR_SCENES_028_036=1 -Iinclude -MF C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\nimbus-original.d -MT C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\nimbus-original.o -o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\nimbus-original.o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\reference_nimbus.cpp
+COMMAND C:\Users\_\.platformio\packages\toolchain-xtensa-esp32\bin\xtensa-esp32-elf-g++.exe -c -std=gnu++17 -O3 -mlongcalls -mtext-section-literals -MD -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit -ffunction-sections -fdata-sections -DARDUINO=1 -DARDUINO_ARCH_ESP32=1 -DVISIONS_PR_SCENES_028_036=1 -Iinclude -MF C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\radiance-candidate.d -MT C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\radiance-candidate.o -o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\radiance-candidate.o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\src\population\radiance_voxel.cpp
+COMMAND C:\Users\_\.platformio\packages\toolchain-xtensa-esp32\bin\xtensa-esp32-elf-g++.exe -c -std=gnu++17 -O3 -mlongcalls -mtext-section-literals -MD -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit -ffunction-sections -fdata-sections -DARDUINO=1 -DARDUINO_ARCH_ESP32=1 -DVISIONS_PR_SCENES_028_036=1 -Iinclude -MF C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\radiance-original.d -MT C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\radiance-original.o -o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\radiance-original.o C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\reference_radiance.cpp
+SECTION SIZES
+OBJECT aether-candidate.o
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\aether-candidate.o  :
+section                                                                                                       size   addr
+.group                                                                                                          16      0
+.literal._ZN7visions10population12_GLOBAL__N_16Aether7prepareEv                                                  0      0
+.literal._ZNK7visions10population12_GLOBAL__N_16Aether4infoEv                                                    0      0
+.literal._ZNK7visions10population12_GLOBAL__N_16Aether9stateHashEv                                               0      0
+.literal._ZN7visions10population12_GLOBAL__N_16AetherD0Ev                                                        0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Aether5spawnEjb$constprop$20                                      0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Aether7columnsEjjb                                                0      0
+.literal._ZZN7visions10population12_GLOBAL__N_16Aether7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj       0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Aether13setHorizonRowEsRKNS_10ParametersE                         0      0
+.literal._ZNK7visions10population12_GLOBAL__N_16Aether10renderSpanEiiiPtRKNS_13RenderContextE                    0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Aether11updateBatchEPKNS_12FrameContextEj                         0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Aether6updateERKNS_12FrameContextE                                0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Aether4initERNS_5ArenaEjj                                         0      0
+.literal._ZN7visions10population15makeAetherStormEv                                                              0      0
+.literal._ZN7visions10population17makeAetherEcologyEv                                                            0      0
+.literal._ZN7visions10population16makeAetherCosmosEv                                                             0      0
+.text                                                                                                            0      0
+.data                                                                                                            0      0
+.bss                                                                                                             0      0
+.text._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                     7      0
+.text._ZN7visions10population12_GLOBAL__N_16Aether7prepareEv                                                  1439      0
+.rodata._ZN7visions10population12_GLOBAL__N_16Aether7prepareEv                                                  32      0
+.text._ZNK7visions10population12_GLOBAL__N_16Aether4infoEv                                                      32      0
+.text._ZNK7visions10population12_GLOBAL__N_16Aether22supportsParallelUpdateEv                                    7      0
+.text._ZNK7visions10population12_GLOBAL__N_16Aether9stateHashEv                                                896      0
+.text._ZN7visions10population12_GLOBAL__N_16AetherD2Ev                                                           5      0
+.text._ZN7visions10population12_GLOBAL__N_16AetherD0Ev                                                          20      0
+.text._ZN7visions10population12_GLOBAL__N_16Aether5spawnEjb$constprop$20                                      3012      0
+.rodata._ZN7visions10population12_GLOBAL__N_16Aether5spawnEjb$constprop$20                                     128      0
+.text._ZN7visions10population12_GLOBAL__N_16Aether7columnsEjjb                                                1460      0
+.text._ZZN7visions10population12_GLOBAL__N_16Aether7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj         23      0
+.text._ZN7visions10population12_GLOBAL__N_16Aether13setHorizonRowEsRKNS_10ParametersE                           55      0
+.text._ZNK7visions10population12_GLOBAL__N_16Aether10renderSpanEiiiPtRKNS_13RenderContextE                     999      0
+.text._ZN7visions10population12_GLOBAL__N_16Aether11updateBatchEPKNS_12FrameContextEj                         1672      0
+.text._ZN7visions10population12_GLOBAL__N_16Aether6updateERKNS_12FrameContextE                                1612      0
+.text._ZN7visions10population12_GLOBAL__N_16Aether4initERNS_5ArenaEjj                                         8519      0
+.rodata._ZN7visions10population12_GLOBAL__N_16Aether4initERNS_5ArenaEjj                                        160      0
+.text._ZN7visions10population15makeAetherStormEv                                                               136      0
+.text._ZN7visions10population17makeAetherEcologyEv                                                             140      0
+.text._ZN7visions10population16makeAetherCosmosEv                                                              140      0
+.rodata._ZTVN7visions10population12_GLOBAL__N_16AetherE                                                         52      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L10reciprocalE                                                    338      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L6themesE                                                         324      0
+.comment                                                                                                        45      0
+.xtensa.info                                                                                                    56      0
+.xt.lit                                                                                                        120      0
+.xt.prop._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                 36      0
+.xt.prop                                                                                                      7212      0
+Total                                                                                                        28693
+
+
+OBJECT aether-original.o
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\aether-original.o  :
+section                                                                                                       size   addr
+.group                                                                                                          20      0
+.group                                                                                                          16      0
+.literal._ZN7visions10population12_GLOBAL__N_16Aether7prepareEv                                                  0      0
+.literal._ZNK7visions10population12_GLOBAL__N_16Aether4infoEv                                                    0      0
+.literal._ZNK7visions10population12_GLOBAL__N_16Aether9stateHashEv                                               0      0
+.literal._ZN7visions10population12_GLOBAL__N_16AetherD0Ev                                                        0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Aether7columnsEjjb                                                0      0
+.literal._ZZN7visions10population12_GLOBAL__N_16Aether7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj       0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Aether13setHorizonRowEsRKNS_10ParametersE                         0      0
+.literal._ZNK7visions10population12_GLOBAL__N_16Aether10renderSpanEiiiPtRKNS_13RenderContextE                    0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Aether4initERNS_5ArenaEjj                                         0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Aether6updateERKNS_12FrameContextE                                0      0
+.literal._ZN7visions10population24makeAetherStormReferenceEv                                                     0      0
+.literal._ZN7visions10population26makeAetherEcologyReferenceEv                                                   0      0
+.literal._ZN7visions10population25makeAetherCosmosReferenceEv                                                    0      0
+.text                                                                                                            0      0
+.data                                                                                                            0      0
+.bss                                                                                                             0      0
+.text._ZN7visions5Scene11updateBatchEPKNS_12FrameContextEj                                                      38      0
+.text._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                     7      0
+.text._ZN7visions10population12_GLOBAL__N_16Aether7prepareEv                                                  1438      0
+.rodata._ZN7visions10population12_GLOBAL__N_16Aether7prepareEv                                                  32      0
+.text._ZNK7visions10population12_GLOBAL__N_16Aether4infoEv                                                      32      0
+.text._ZNK7visions10population12_GLOBAL__N_16Aether22supportsParallelUpdateEv                                    7      0
+.text._ZNK7visions10population12_GLOBAL__N_16Aether9stateHashEv                                                896      0
+.text._ZN7visions10population12_GLOBAL__N_16AetherD2Ev                                                           5      0
+.text._ZN7visions10population12_GLOBAL__N_16AetherD0Ev                                                          20      0
+.text._ZN7visions10population12_GLOBAL__N_16Aether7columnsEjjb                                                1460      0
+.text._ZZN7visions10population12_GLOBAL__N_16Aether7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj         23      0
+.text._ZN7visions10population12_GLOBAL__N_16Aether13setHorizonRowEsRKNS_10ParametersE                           55      0
+.text._ZNK7visions10population12_GLOBAL__N_16Aether10renderSpanEiiiPtRKNS_13RenderContextE                     999      0
+.text._ZN7visions10population12_GLOBAL__N_16Aether4initERNS_5ArenaEjj                                         8523      0
+.rodata._ZN7visions10population12_GLOBAL__N_16Aether4initERNS_5ArenaEjj                                        160      0
+.text._ZN7visions10population12_GLOBAL__N_16Aether6updateERKNS_12FrameContextE                                6292      0
+.rodata._ZN7visions10population12_GLOBAL__N_16Aether6updateERKNS_12FrameContextE                               128      0
+.text._ZN7visions10population24makeAetherStormReferenceEv                                                      136      0
+.text._ZN7visions10population26makeAetherEcologyReferenceEv                                                    140      0
+.text._ZN7visions10population25makeAetherCosmosReferenceEv                                                     140      0
+.rodata._ZTVN7visions10population12_GLOBAL__N_16AetherE                                                         52      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L10reciprocalE                                                    338      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L6themesE                                                         324      0
+.comment                                                                                                        45      0
+.xtensa.info                                                                                                    56      0
+.xt.lit                                                                                                        104      0
+.xt.prop._ZN7visions5Scene11updateBatchEPKNS_12FrameContextEj                                                   60      0
+.xt.prop._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                 36      0
+.xt.prop                                                                                                      7464      0
+Total                                                                                                        29046
+
+
+OBJECT hydro-candidate.o
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\hydro-candidate.o  :
+section                                                                                                      size   addr
+.group                                                                                                         16      0
+.literal._ZNK7visions10population12_GLOBAL__N_15Hydro4infoEv                                                    0      0
+.literal._ZNK7visions10population12_GLOBAL__N_15Hydro9stateHashEv                                               0      0
+.literal._ZN7visions10population12_GLOBAL__N_15HydroD0Ev                                                        0      0
+.literal._ZN7visions10population12_GLOBAL__N_15Hydro7columnsEjjb                                                0      0
+.literal._ZZN7visions10population12_GLOBAL__N_15Hydro7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj       0      0
+.literal._ZNK7visions10population12_GLOBAL__N_15Hydro10renderSpanEiiiPtRKNS_13RenderContextE                    0      0
+.literal._ZN7visions10population12_GLOBAL__N_15Hydro13setHorizonRowEsRKNS_10ParametersE                         0      0
+.literal._ZN7visions10population12_GLOBAL__N_15Hydro4initERNS_5ArenaEjj                                         0      0
+.literal._ZN7visions10population12_GLOBAL__N_15Hydro11updateBatchEPKNS_12FrameContextEj                         0      0
+.literal._ZN7visions10population12_GLOBAL__N_15Hydro6updateERKNS_12FrameContextE                                0      0
+.literal._ZN7visions10population15makeHydroMirrorEv                                                             0      0
+.literal._ZN7visions10population15makeHydroShoalsEv                                                             0      0
+.literal._ZN7visions10population15makeHydroRiversEv                                                             0      0
+.text                                                                                                           0      0
+.data                                                                                                           0      0
+.bss                                                                                                            0      0
+.text._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                    7      0
+.text._ZNK7visions10population12_GLOBAL__N_15Hydro4infoEv                                                      32      0
+.text._ZNK7visions10population12_GLOBAL__N_15Hydro22supportsParallelUpdateEv                                    7      0
+.text._ZNK7visions10population12_GLOBAL__N_15Hydro9stateHashEv                                                928      0
+.text._ZN7visions10population12_GLOBAL__N_15HydroD2Ev                                                           5      0
+.text._ZN7visions10population12_GLOBAL__N_15HydroD0Ev                                                          20      0
+.text._ZN7visions10population12_GLOBAL__N_15Hydro7columnsEjjb                                                1716      0
+.text._ZZN7visions10population12_GLOBAL__N_15Hydro7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj         23      0
+.text._ZNK7visions10population12_GLOBAL__N_15Hydro10renderSpanEiiiPtRKNS_13RenderContextE                     807      0
+.text._ZN7visions10population12_GLOBAL__N_15Hydro13setHorizonRowEsRKNS_10ParametersE                          386      0
+.text._ZN7visions10population12_GLOBAL__N_15Hydro4initERNS_5ArenaEjj                                         7874      0
+.rodata._ZN7visions10population12_GLOBAL__N_15Hydro4initERNS_5ArenaEjj                                         32      0
+.text._ZN7visions10population12_GLOBAL__N_15Hydro11updateBatchEPKNS_12FrameContextEj                         2338      0
+.text._ZN7visions10population12_GLOBAL__N_15Hydro6updateERKNS_12FrameContextE                                2314      0
+.text._ZN7visions10population15makeHydroMirrorEv                                                              131      0
+.text._ZN7visions10population15makeHydroShoalsEv                                                              132      0
+.text._ZN7visions10population15makeHydroRiversEv                                                              132      0
+.rodata._ZTVN7visions10population12_GLOBAL__N_15HydroE                                                         52      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L10reciprocalE                                                   338      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L6themesE                                                        432      0
+.comment                                                                                                       45      0
+.xtensa.info                                                                                                   56      0
+.xt.lit                                                                                                       104      0
+.xt.prop._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                36      0
+.xt.prop                                                                                                     4896      0
+Total                                                                                                       22859
+
+
+OBJECT hydro-original.o
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\hydro-original.o  :
+section                                                                                                      size   addr
+.group                                                                                                         32      0
+.group                                                                                                         16      0
+.literal._ZNK7visions10population12_GLOBAL__N_15Hydro4infoEv                                                    0      0
+.literal._ZNK7visions10population12_GLOBAL__N_15Hydro9stateHashEv                                               0      0
+.literal._ZN7visions10population12_GLOBAL__N_15HydroD0Ev                                                        0      0
+.literal._ZN7visions10population12_GLOBAL__N_15Hydro7columnsEjjb                                                0      0
+.literal._ZZN7visions10population12_GLOBAL__N_15Hydro7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj       0      0
+.literal._ZNK7visions10population12_GLOBAL__N_15Hydro10renderSpanEiiiPtRKNS_13RenderContextE                    0      0
+.literal._ZN7visions10population12_GLOBAL__N_15Hydro13setHorizonRowEsRKNS_10ParametersE                         0      0
+.literal._ZN7visions10population12_GLOBAL__N_15Hydro4initERNS_5ArenaEjj                                         0      0
+.literal._ZN7visions5Scene11updateBatchEPKNS_12FrameContextEj                                                   0      0
+.literal._ZN7visions10population12_GLOBAL__N_15Hydro6updateERKNS_12FrameContextE                                0      0
+.literal._ZN7visions10population24makeHydroMirrorReferenceEv                                                    0      0
+.literal._ZN7visions10population24makeHydroShoalsReferenceEv                                                    0      0
+.literal._ZN7visions10population24makeHydroRiversReferenceEv                                                    0      0
+.text                                                                                                           0      0
+.data                                                                                                           0      0
+.bss                                                                                                            0      0
+.text._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                    7      0
+.text._ZNK7visions10population12_GLOBAL__N_15Hydro4infoEv                                                      32      0
+.text._ZNK7visions10population12_GLOBAL__N_15Hydro22supportsParallelUpdateEv                                    7      0
+.text._ZNK7visions10population12_GLOBAL__N_15Hydro9stateHashEv                                                928      0
+.text._ZN7visions10population12_GLOBAL__N_15HydroD2Ev                                                           5      0
+.text._ZN7visions10population12_GLOBAL__N_15HydroD0Ev                                                          20      0
+.text._ZN7visions10population12_GLOBAL__N_15Hydro7columnsEjjb                                                1716      0
+.text._ZZN7visions10population12_GLOBAL__N_15Hydro7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj         23      0
+.text._ZNK7visions10population12_GLOBAL__N_15Hydro10renderSpanEiiiPtRKNS_13RenderContextE                     807      0
+.text._ZN7visions10population12_GLOBAL__N_15Hydro13setHorizonRowEsRKNS_10ParametersE                          386      0
+.text._ZN7visions10population12_GLOBAL__N_15Hydro4initERNS_5ArenaEjj                                         7874      0
+.rodata._ZN7visions10population12_GLOBAL__N_15Hydro4initERNS_5ArenaEjj                                         32      0
+.text._ZN7visions5Scene11updateBatchEPKNS_12FrameContextEj                                                   2368      0
+.text._ZN7visions10population12_GLOBAL__N_15Hydro6updateERKNS_12FrameContextE                                2314      0
+.text._ZN7visions10population24makeHydroMirrorReferenceEv                                                     131      0
+.text._ZN7visions10population24makeHydroShoalsReferenceEv                                                     132      0
+.text._ZN7visions10population24makeHydroRiversReferenceEv                                                     132      0
+.rodata._ZTVN7visions10population12_GLOBAL__N_15HydroE                                                         52      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L10reciprocalE                                                   338      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L6themesE                                                        432      0
+.comment                                                                                                       45      0
+.xtensa.info                                                                                                   56      0
+.xt.lit                                                                                                        96      0
+.xt.lit._ZN7visions5Scene11updateBatchEPKNS_12FrameContextEj                                                    8      0
+.xt.prop._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                36      0
+.xt.prop                                                                                                     4116      0
+.xt.prop._ZN7visions5Scene11updateBatchEPKNS_12FrameContextEj                                                 840      0
+Total                                                                                                       22981
+
+
+OBJECT kinetic-candidate.o
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\kinetic-candidate.o  :
+section                                                                                                        size   addr
+.group                                                                                                           16      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic5stampEiiiij                                                0      0
+.literal._ZNK7visions10population12_GLOBAL__N_17Kinetic4infoEv                                                    0      0
+.literal._ZNK7visions10population12_GLOBAL__N_17Kinetic9stateHashEv                                               0      0
+.literal._ZN7visions10population12_GLOBAL__N_17KineticD0Ev                                                        0      0
+.literal._ZZN7visions10population12_GLOBAL__N_17Kinetic7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj       0      0
+.literal._ZNK7visions10population12_GLOBAL__N_17Kinetic10renderSpanEiiiPtRKNS_13RenderContextE                    0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic3orbEiiiiij$constprop$22                                    0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic4lineENS1_3VecES3_ji$constprop$25                           0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic4lineENS1_3VecES3_ji                                        0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic4ringEiiiiijjji$constprop$24                                0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic4ringEiiiiijjji                                             0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic7dynamicEv                                                  0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic6updateERKNS_12FrameContextE                                0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic13setHorizonRowEsRKNS_10ParametersE                         0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic11updateBatchEPKNS_12FrameContextEj                         0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic4initERNS_5ArenaEjj                                         0      0
+.literal._ZN7visions10population17makeKineticCosmosEv                                                             0      0
+.literal._ZN7visions10population15makeKineticLifeEv                                                               0      0
+.literal._ZN7visions10population18makeKineticMachinaEv                                                            0      0
+.text                                                                                                             0      0
+.data                                                                                                             0      0
+.bss                                                                                                              0      0
+.text._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                      7      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic5stampEiiiij                                                 320      0
+.text._ZNK7visions10population12_GLOBAL__N_17Kinetic4infoEv                                                      32      0
+.text._ZNK7visions10population12_GLOBAL__N_17Kinetic22supportsParallelUpdateEv                                    7      0
+.text._ZNK7visions10population12_GLOBAL__N_17Kinetic9stateHashEv                                                896      0
+.text._ZN7visions10population12_GLOBAL__N_17KineticD2Ev                                                           5      0
+.text._ZN7visions10population12_GLOBAL__N_17KineticD0Ev                                                          20      0
+.rodata                                                                                                          40      0
+.text._ZZN7visions10population12_GLOBAL__N_17Kinetic7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj       2345      0
+.text._ZNK7visions10population12_GLOBAL__N_17Kinetic10renderSpanEiiiPtRKNS_13RenderContextE                     732      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic3orbEiiiiij$constprop$22                                     456      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic4lineENS1_3VecES3_ji$constprop$25                           1182      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic4lineENS1_3VecES3_ji                                        1203      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic4ringEiiiiijjji$constprop$24                                1242      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic4ringEiiiiijjji                                             2687      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic7dynamicEv                                                 10308      0
+.rodata._ZN7visions10population12_GLOBAL__N_17Kinetic7dynamicEv                                                  32      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic6updateERKNS_12FrameContextE                                3701      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic13setHorizonRowEsRKNS_10ParametersE                         2733      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic11updateBatchEPKNS_12FrameContextEj                         3746      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic4initERNS_5ArenaEjj                                         6633      0
+.text._ZN7visions10population17makeKineticCosmosEv                                                              108      0
+.text._ZN7visions10population15makeKineticLifeEv                                                                111      0
+.text._ZN7visions10population18makeKineticMachinaEv                                                             111      0
+.rodata.$_58                                                                                                      8      0
+.rodata.$_57                                                                                                      8      0
+.rodata.$_56                                                                                                      8      0
+.rodata.$_55                                                                                                     12      0
+.rodata._ZTVN7visions10population12_GLOBAL__N_17KineticE                                                         52      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L10reciprocalE                                                     338      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L6themesE                                                          288      0
+.comment                                                                                                         45      0
+.xtensa.info                                                                                                     56      0
+.xt.lit                                                                                                         152      0
+.xt.prop._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                  36      0
+.xt.prop                                                                                                      14748      0
+Total                                                                                                         54424
+
+
+OBJECT kinetic-original.o
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\kinetic-original.o  :
+section                                                                                                        size   addr
+.group                                                                                                           32      0
+.group                                                                                                           16      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic5stampEiiiij                                                0      0
+.literal._ZNK7visions10population12_GLOBAL__N_17Kinetic4infoEv                                                    0      0
+.literal._ZNK7visions10population12_GLOBAL__N_17Kinetic9stateHashEv                                               0      0
+.literal._ZN7visions10population12_GLOBAL__N_17KineticD0Ev                                                        0      0
+.literal._ZZN7visions10population12_GLOBAL__N_17Kinetic7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj       0      0
+.literal._ZNK7visions10population12_GLOBAL__N_17Kinetic10renderSpanEiiiPtRKNS_13RenderContextE                    0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic3orbEiiiiij$constprop$27                                    0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic4lineENS1_3VecES3_ji$constprop$25                           0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic4lineENS1_3VecES3_ji                                        0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic4ringEiiiiijjji$constprop$24                                0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic4ringEiiiiijjji                                             0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic7dynamicEv                                                  0      0
+.literal._ZN7visions5Scene11updateBatchEPKNS_12FrameContextEj                                                     0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic13setHorizonRowEsRKNS_10ParametersE                         0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic6updateERKNS_12FrameContextE                                0      0
+.literal._ZN7visions10population12_GLOBAL__N_17Kinetic4initERNS_5ArenaEjj                                         0      0
+.literal._ZN7visions10population26makeKineticCosmosReferenceEv                                                    0      0
+.literal._ZN7visions10population24makeKineticLifeReferenceEv                                                      0      0
+.literal._ZN7visions10population27makeKineticMachinaReferenceEv                                                   0      0
+.text                                                                                                             0      0
+.data                                                                                                             0      0
+.bss                                                                                                              0      0
+.text._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                      7      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic5stampEiiiij                                                 320      0
+.text._ZNK7visions10population12_GLOBAL__N_17Kinetic4infoEv                                                      32      0
+.text._ZNK7visions10population12_GLOBAL__N_17Kinetic22supportsParallelUpdateEv                                    7      0
+.text._ZNK7visions10population12_GLOBAL__N_17Kinetic9stateHashEv                                                896      0
+.text._ZN7visions10population12_GLOBAL__N_17KineticD2Ev                                                           5      0
+.text._ZN7visions10population12_GLOBAL__N_17KineticD0Ev                                                          20      0
+.rodata                                                                                                          40      0
+.text._ZZN7visions10population12_GLOBAL__N_17Kinetic7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj       2345      0
+.text._ZNK7visions10population12_GLOBAL__N_17Kinetic10renderSpanEiiiPtRKNS_13RenderContextE                     732      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic3orbEiiiiij$constprop$27                                     456      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic4lineENS1_3VecES3_ji$constprop$25                           1182      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic4lineENS1_3VecES3_ji                                        1203      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic4ringEiiiiijjji$constprop$24                                1242      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic4ringEiiiiijjji                                             2687      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic7dynamicEv                                                 10308      0
+.rodata._ZN7visions10population12_GLOBAL__N_17Kinetic7dynamicEv                                                  32      0
+.text._ZN7visions5Scene11updateBatchEPKNS_12FrameContextEj                                                     3796      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic13setHorizonRowEsRKNS_10ParametersE                         2736      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic6updateERKNS_12FrameContextE                                3705      0
+.text._ZN7visions10population12_GLOBAL__N_17Kinetic4initERNS_5ArenaEjj                                         6625      0
+.text._ZN7visions10population26makeKineticCosmosReferenceEv                                                     108      0
+.text._ZN7visions10population24makeKineticLifeReferenceEv                                                       111      0
+.text._ZN7visions10population27makeKineticMachinaReferenceEv                                                    111      0
+.rodata.$_58                                                                                                      8      0
+.rodata.$_57                                                                                                      8      0
+.rodata.$_56                                                                                                      8      0
+.rodata.$_55                                                                                                     12      0
+.rodata._ZTVN7visions10population12_GLOBAL__N_17KineticE                                                         52      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L10reciprocalE                                                     338      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L6themesE                                                          288      0
+.comment                                                                                                         45      0
+.xtensa.info                                                                                                     56      0
+.xt.lit                                                                                                         144      0
+.xt.lit._ZN7visions5Scene11updateBatchEPKNS_12FrameContextEj                                                      8      0
+.xt.prop._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                  36      0
+.xt.prop                                                                                                      13236      0
+.xt.prop._ZN7visions5Scene11updateBatchEPKNS_12FrameContextEj                                                  1560      0
+Total                                                                                                         54553
+
+
+OBJECT nimbus-candidate.o
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\nimbus-candidate.o  :
+section                                                                                                       size   addr
+.group                                                                                                          16      0
+.literal._ZN7visions10population12_GLOBAL__N_111reconstructEPKhii                                                0      0
+.literal._ZNK7visions10population12_GLOBAL__N_16Nimbus4infoEv                                                    0      0
+.literal._ZNK7visions10population12_GLOBAL__N_16Nimbus9stateHashEv                                               0      0
+.literal._ZN7visions10population12_GLOBAL__N_16NimbusD0Ev                                                        0      0
+.literal._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$12                                           0      0
+.literal._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$13                                           0      0
+.literal._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$14                                           0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Nimbus7columnsEjjb                                                0      0
+.literal._ZZN7visions10population12_GLOBAL__N_16Nimbus7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj       0      0
+.literal._ZNK7visions10population12_GLOBAL__N_16Nimbus10renderSpanEiiiPtRKNS_13RenderContextE                    0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Nimbus4initERNS_5ArenaEjj                                         0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Nimbus6updateERKNS_12FrameContextE                                0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Nimbus13setHorizonRowEsRKNS_10ParametersE                         0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Nimbus11updateBatchEPKNS_12FrameContextEj                         0      0
+.literal._ZN7visions10population15makeNimbusSkiesEv                                                              0      0
+.literal._ZN7visions10population16makeNimbusClimesEv                                                             0      0
+.literal._ZN7visions10population21makeNimbusExpeditionsEv                                                        0      0
+.text                                                                                                            0      0
+.data                                                                                                            0      0
+.bss                                                                                                             0      0
+.text._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                     7      0
+.text._ZN7visions10population12_GLOBAL__N_111reconstructEPKhii                                                 163      0
+.text._ZNK7visions10population12_GLOBAL__N_16Nimbus4infoEv                                                      32      0
+.text._ZNK7visions10population12_GLOBAL__N_16Nimbus22supportsParallelUpdateEv                                    7      0
+.text._ZNK7visions10population12_GLOBAL__N_16Nimbus9stateHashEv                                                936      0
+.text._ZN7visions10population12_GLOBAL__N_16NimbusD2Ev                                                           5      0
+.text._ZN7visions10population12_GLOBAL__N_16NimbusD0Ev                                                          20      0
+.text._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$12                                            286      0
+.text._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$13                                            286      0
+.text._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$14                                            286      0
+.text._ZN7visions10population12_GLOBAL__N_16Nimbus7columnsEjjb                                                1298      0
+.text._ZZN7visions10population12_GLOBAL__N_16Nimbus7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj         23      0
+.text._ZNK7visions10population12_GLOBAL__N_16Nimbus10renderSpanEiiiPtRKNS_13RenderContextE                     762      0
+.text._ZN7visions10population12_GLOBAL__N_16Nimbus4initERNS_5ArenaEjj                                         5426      0
+.rodata._ZN7visions10population12_GLOBAL__N_16Nimbus4initERNS_5ArenaEjj                                         32      0
+.text._ZN7visions10population12_GLOBAL__N_16Nimbus6updateERKNS_12FrameContextE                                2285      0
+.text._ZN7visions10population12_GLOBAL__N_16Nimbus13setHorizonRowEsRKNS_10ParametersE                         1344      0
+.text._ZN7visions10population12_GLOBAL__N_16Nimbus11updateBatchEPKNS_12FrameContextEj                         2334      0
+.text._ZN7visions10population15makeNimbusSkiesEv                                                               131      0
+.text._ZN7visions10population16makeNimbusClimesEv                                                              132      0
+.text._ZN7visions10population21makeNimbusExpeditionsEv                                                         132      0
+.rodata._ZTVN7visions10population12_GLOBAL__N_16NimbusE                                                         52      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L10reciprocalE                                                    338      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L6themesE                                                         468      0
+.comment                                                                                                        45      0
+.xtensa.info                                                                                                    56      0
+.xt.lit                                                                                                        136      0
+.xt.prop._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                 36      0
+.xt.prop                                                                                                      5268      0
+Total                                                                                                        22342
+
+
+OBJECT nimbus-original.o
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\nimbus-original.o  :
+section                                                                                                       size   addr
+.group                                                                                                          32      0
+.group                                                                                                          16      0
+.literal._ZN7visions10population12_GLOBAL__N_111reconstructEPKhii                                                0      0
+.literal._ZNK7visions10population12_GLOBAL__N_16Nimbus4infoEv                                                    0      0
+.literal._ZNK7visions10population12_GLOBAL__N_16Nimbus9stateHashEv                                               0      0
+.literal._ZN7visions10population12_GLOBAL__N_16NimbusD0Ev                                                        0      0
+.literal._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$11                                           0      0
+.literal._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$12                                           0      0
+.literal._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$13                                           0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Nimbus7columnsEjjb                                                0      0
+.literal._ZZN7visions10population12_GLOBAL__N_16Nimbus7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj       0      0
+.literal._ZNK7visions10population12_GLOBAL__N_16Nimbus10renderSpanEiiiPtRKNS_13RenderContextE                    0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Nimbus4initERNS_5ArenaEjj                                         0      0
+.literal._ZN7visions5Scene11updateBatchEPKNS_12FrameContextEj                                                    0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Nimbus13setHorizonRowEsRKNS_10ParametersE                         0      0
+.literal._ZN7visions10population12_GLOBAL__N_16Nimbus6updateERKNS_12FrameContextE                                0      0
+.literal._ZN7visions10population24makeNimbusSkiesReferenceEv                                                     0      0
+.literal._ZN7visions10population25makeNimbusClimesReferenceEv                                                    0      0
+.literal._ZN7visions10population30makeNimbusExpeditionsReferenceEv                                               0      0
+.text                                                                                                            0      0
+.data                                                                                                            0      0
+.bss                                                                                                             0      0
+.text._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                     7      0
+.text._ZN7visions10population12_GLOBAL__N_111reconstructEPKhii                                                 163      0
+.text._ZNK7visions10population12_GLOBAL__N_16Nimbus4infoEv                                                      32      0
+.text._ZNK7visions10population12_GLOBAL__N_16Nimbus22supportsParallelUpdateEv                                    7      0
+.text._ZNK7visions10population12_GLOBAL__N_16Nimbus9stateHashEv                                                936      0
+.text._ZN7visions10population12_GLOBAL__N_16NimbusD2Ev                                                           5      0
+.text._ZN7visions10population12_GLOBAL__N_16NimbusD0Ev                                                          20      0
+.text._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$11                                            286      0
+.text._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$12                                            286      0
+.text._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$13                                            286      0
+.text._ZN7visions10population12_GLOBAL__N_16Nimbus7columnsEjjb                                                1298      0
+.text._ZZN7visions10population12_GLOBAL__N_16Nimbus7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj         23      0
+.text._ZNK7visions10population12_GLOBAL__N_16Nimbus10renderSpanEiiiPtRKNS_13RenderContextE                     762      0
+.text._ZN7visions10population12_GLOBAL__N_16Nimbus4initERNS_5ArenaEjj                                         5426      0
+.rodata._ZN7visions10population12_GLOBAL__N_16Nimbus4initERNS_5ArenaEjj                                         32      0
+.text._ZN7visions5Scene11updateBatchEPKNS_12FrameContextEj                                                    3682      0
+.text._ZN7visions10population12_GLOBAL__N_16Nimbus13setHorizonRowEsRKNS_10ParametersE                         1344      0
+.text._ZN7visions10population12_GLOBAL__N_16Nimbus6updateERKNS_12FrameContextE                                3565      0
+.text._ZN7visions10population24makeNimbusSkiesReferenceEv                                                      131      0
+.text._ZN7visions10population25makeNimbusClimesReferenceEv                                                     132      0
+.text._ZN7visions10population30makeNimbusExpeditionsReferenceEv                                                132      0
+.rodata._ZTVN7visions10population12_GLOBAL__N_16NimbusE                                                         52      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L10reciprocalE                                                    338      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L6themesE                                                         468      0
+.comment                                                                                                        45      0
+.xtensa.info                                                                                                    56      0
+.xt.lit                                                                                                        128      0
+.xt.lit._ZN7visions5Scene11updateBatchEPKNS_12FrameContextEj                                                     8      0
+.xt.prop._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                 36      0
+.xt.prop                                                                                                      4800      0
+.xt.prop._ZN7visions5Scene11updateBatchEPKNS_12FrameContextEj                                                 1320      0
+Total                                                                                                        25854
+
+
+OBJECT radiance-candidate.o
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\radiance-candidate.o  :
+section                                                                                                         size   addr
+.group                                                                                                            16      0
+.literal._ZN7visions10population12_GLOBAL__N_18Radiance7prepareEv                                                  0      0
+.literal._ZNK7visions10population12_GLOBAL__N_18Radiance4infoEv                                                    0      0
+.literal._ZNK7visions10population12_GLOBAL__N_18Radiance9stateHashEv                                               0      0
+.literal._ZN7visions10population12_GLOBAL__N_18RadianceD0Ev                                                        0      0
+.literal._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$14                                             0      0
+.literal._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$15                                             0      0
+.literal._ZN7visions10population12_GLOBAL__N_18Radiance7columnsEjjb                                                0      0
+.literal._ZZN7visions10population12_GLOBAL__N_18Radiance7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj       0      0
+.literal._ZN7visions10population12_GLOBAL__N_18Radiance13setHorizonRowEsRKNS_10ParametersE                         0      0
+.literal._ZNK7visions10population12_GLOBAL__N_18Radiance10renderSpanEiiiPtRKNS_13RenderContextE                    0      0
+.literal._ZN7visions10population12_GLOBAL__N_18Radiance11updateBatchEPKNS_12FrameContextEj                         0      0
+.literal._ZN7visions10population12_GLOBAL__N_18Radiance6updateERKNS_12FrameContextE                                0      0
+.literal._ZN7visions10population12_GLOBAL__N_18Radiance4initERNS_5ArenaEjj                                         0      0
+.literal._ZN7visions10population17makeRadiancePolarEv                                                              0      0
+.literal._ZN7visions10population18makeRadianceNebulaEv                                                             0      0
+.literal._ZN7visions10population23makeRadianceExpeditionsEv                                                        0      0
+.text                                                                                                              0      0
+.data                                                                                                              0      0
+.bss                                                                                                               0      0
+.text._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                       7      0
+.text._ZN7visions10population12_GLOBAL__N_18Radiance7prepareEv                                                  2030      0
+.text._ZNK7visions10population12_GLOBAL__N_18Radiance4infoEv                                                      32      0
+.text._ZNK7visions10population12_GLOBAL__N_18Radiance22supportsParallelUpdateEv                                    7      0
+.text._ZNK7visions10population12_GLOBAL__N_18Radiance9stateHashEv                                                932      0
+.text._ZN7visions10population12_GLOBAL__N_18RadianceD2Ev                                                           5      0
+.text._ZN7visions10population12_GLOBAL__N_18RadianceD0Ev                                                          20      0
+.text._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$14                                              286      0
+.text._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$15                                              286      0
+.text._ZN7visions10population12_GLOBAL__N_18Radiance7columnsEjjb                                                1594      0
+.text._ZZN7visions10population12_GLOBAL__N_18Radiance7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj         23      0
+.text._ZN7visions10population12_GLOBAL__N_18Radiance13setHorizonRowEsRKNS_10ParametersE                           55      0
+.text._ZNK7visions10population12_GLOBAL__N_18Radiance10renderSpanEiiiPtRKNS_13RenderContextE                     784      0
+.text._ZN7visions10population12_GLOBAL__N_18Radiance11updateBatchEPKNS_12FrameContextEj                         1051      0
+.text._ZN7visions10population12_GLOBAL__N_18Radiance6updateERKNS_12FrameContextE                                 955      0
+.text._ZN7visions10population12_GLOBAL__N_18Radiance4initERNS_5ArenaEjj                                         4437      0
+.rodata._ZN7visions10population12_GLOBAL__N_18Radiance4initERNS_5ArenaEjj                                         24      0
+.text._ZN7visions10population17makeRadiancePolarEv                                                               132      0
+.text._ZN7visions10population18makeRadianceNebulaEv                                                              134      0
+.text._ZN7visions10population23makeRadianceExpeditionsEv                                                         134      0
+.rodata._ZTVN7visions10population12_GLOBAL__N_18RadianceE                                                         52      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L10reciprocalE                                                      338      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L6themesE                                                           324      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L9distancesE                                                         16      0
+.comment                                                                                                          45      0
+.xtensa.info                                                                                                      56      0
+.xt.lit                                                                                                          128      0
+.xt.prop._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                   36      0
+.xt.prop                                                                                                        4752      0
+Total                                                                                                          18691
+
+
+OBJECT radiance-original.o
+C:\cyd-diviner\CYD-VISI0NS-pr-batch-dynamic-001\experiments\voxel-worlds-003\research\pr-scenes-028-036\dynamic-batch-001\target-001\radiance-original.o  :
+section                                                                                                         size   addr
+.group                                                                                                            32      0
+.group                                                                                                            16      0
+.literal._ZN7visions10population12_GLOBAL__N_18Radiance7prepareEv                                                  0      0
+.literal._ZNK7visions10population12_GLOBAL__N_18Radiance4infoEv                                                    0      0
+.literal._ZNK7visions10population12_GLOBAL__N_18Radiance9stateHashEv                                               0      0
+.literal._ZN7visions10population12_GLOBAL__N_18RadianceD0Ev                                                        0      0
+.literal._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$13                                             0      0
+.literal._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$14                                             0      0
+.literal._ZN7visions10population12_GLOBAL__N_18Radiance7columnsEjjb                                                0      0
+.literal._ZZN7visions10population12_GLOBAL__N_18Radiance7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj       0      0
+.literal._ZN7visions10population12_GLOBAL__N_18Radiance13setHorizonRowEsRKNS_10ParametersE                         0      0
+.literal._ZNK7visions10population12_GLOBAL__N_18Radiance10renderSpanEiiiPtRKNS_13RenderContextE                    0      0
+.literal._ZN7visions10population12_GLOBAL__N_18Radiance4initERNS_5ArenaEjj                                         0      0
+.literal._ZN7visions5Scene11updateBatchEPKNS_12FrameContextEj                                                      0      0
+.literal._ZN7visions10population12_GLOBAL__N_18Radiance6updateERKNS_12FrameContextE                                0      0
+.literal._ZN7visions10population26makeRadiancePolarReferenceEv                                                     0      0
+.literal._ZN7visions10population27makeRadianceNebulaReferenceEv                                                    0      0
+.literal._ZN7visions10population32makeRadianceExpeditionsReferenceEv                                               0      0
+.text                                                                                                              0      0
+.data                                                                                                              0      0
+.bss                                                                                                               0      0
+.text._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                       7      0
+.text._ZN7visions10population12_GLOBAL__N_18Radiance7prepareEv                                                  2030      0
+.text._ZNK7visions10population12_GLOBAL__N_18Radiance4infoEv                                                      32      0
+.text._ZNK7visions10population12_GLOBAL__N_18Radiance22supportsParallelUpdateEv                                    7      0
+.text._ZNK7visions10population12_GLOBAL__N_18Radiance9stateHashEv                                                932      0
+.text._ZN7visions10population12_GLOBAL__N_18RadianceD2Ev                                                           5      0
+.text._ZN7visions10population12_GLOBAL__N_18RadianceD0Ev                                                          20      0
+.text._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$13                                              286      0
+.text._ZN7visions10population12_GLOBAL__N_15noiseEjjjj$constprop$14                                              286      0
+.text._ZN7visions10population12_GLOBAL__N_18Radiance7columnsEjjb                                                1594      0
+.text._ZZN7visions10population12_GLOBAL__N_18Radiance7projectEPNS_15ComputeExecutorEENUlPvjjE_4_FUNES5_jj         23      0
+.text._ZN7visions10population12_GLOBAL__N_18Radiance13setHorizonRowEsRKNS_10ParametersE                           55      0
+.text._ZNK7visions10population12_GLOBAL__N_18Radiance10renderSpanEiiiPtRKNS_13RenderContextE                     784      0
+.text._ZN7visions10population12_GLOBAL__N_18Radiance4initERNS_5ArenaEjj                                         4437      0
+.rodata._ZN7visions10population12_GLOBAL__N_18Radiance4initERNS_5ArenaEjj                                         24      0
+.text._ZN7visions5Scene11updateBatchEPKNS_12FrameContextEj                                                      2604      0
+.text._ZN7visions10population12_GLOBAL__N_18Radiance6updateERKNS_12FrameContextE                                2509      0
+.text._ZN7visions10population26makeRadiancePolarReferenceEv                                                      132      0
+.text._ZN7visions10population27makeRadianceNebulaReferenceEv                                                     134      0
+.text._ZN7visions10population32makeRadianceExpeditionsReferenceEv                                                134      0
+.rodata._ZTVN7visions10population12_GLOBAL__N_18RadianceE                                                         52      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L10reciprocalE                                                      338      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L6themesE                                                           324      0
+.rodata._ZN7visions10population12_GLOBAL__N_1L9distancesE                                                         16      0
+.comment                                                                                                          45      0
+.xtensa.info                                                                                                      56      0
+.xt.lit                                                                                                          120      0
+.xt.lit._ZN7visions5Scene11updateBatchEPKNS_12FrameContextEj                                                       8      0
+.xt.prop._ZNK7visions5Scene13contentBoundsERNS_13ContentBoundsE                                                   36      0
+.xt.prop                                                                                                        4920      0
+.xt.prop._ZN7visions5Scene11updateBatchEPKNS_12FrameContextEj                                                   1068      0
+Total                                                                                                          23066
+
+
+UPDATEBATCH SYMBOLS
+OBJECT aether-candidate.o
+
+0000005c t visions::population::(anonymous namespace)::Aether::updateBatch(visions::FrameContext const*, unsigned int)
+
+OBJECT hydro-candidate.o
+
+00000048 t visions::population::(anonymous namespace)::Hydro::updateBatch(visions::FrameContext const*, unsigned int)
+
+OBJECT kinetic-candidate.o
+
+00000054 t visions::population::(anonymous namespace)::Kinetic::updateBatch(visions::FrameContext const*, unsigned int)
+
+OBJECT nimbus-candidate.o
+
+00000044 t visions::population::(anonymous namespace)::Nimbus::updateBatch(visions::FrameContext const*, unsigned int)
+
+OBJECT radiance-candidate.o
+
+00000040 t visions::population::(anonymous namespace)::Radiance::updateBatch(visions::FrameContext const*, unsigned int)
+

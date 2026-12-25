@@ -1,0 +1,25 @@
+   c:	004136        	entry	a1, 32
+   f:	0288      	l32i.n	a8, a2, 0
+  11:	12a8      	l32i.n	a10, a2, 4
+  13:	0008e0        	callx8	a8
+  16:	0a0c      	movi.n	a10, 0
+  18:	fffa81        	l32r	a8, 0 <visions::double_index::platform::Worker::trampoline(void*)-0xc>
+			18: R_XTENSA_SLOT0_OP	.text._ZN7visions12double_index8platform6Worker10trampolineEPv
+			18: R_XTENSA_ASM_EXPAND	uxTaskGetStackHighWaterMark
+  1b:	0008e0        	callx8	a8
+  1e:	0020c0        	memw
+  21:	42a9      	s32i.n	a10, a2, 16
+  23:	0020c0        	memw
+  26:	180c      	movi.n	a8, 1
+  28:	0020c0        	memw
+  2b:	0c4282        	s8i	a8, a2, 12
+  2e:	0a0c      	movi.n	a10, 0
+  30:	fff581        	l32r	a8, 4 <visions::double_index::platform::Worker::trampoline(void*)-0x8>
+			30: R_XTENSA_SLOT0_OP	.text._ZN7visions12double_index8platform6Worker10trampolineEPv+0x4
+			30: R_XTENSA_ASM_EXPAND	vTaskDelete
+  33:	0008e0        	callx8	a8
+  36:	120c      	movi.n	a2, 1
+  38:	02ad      	mov.n	a10, a2
+  3a:	fff381        	l32r	a8, 8 <visions::double_index::platform::Worker::trampoline(void*)-0x4>
+			3a: R_XTENSA_SLOT0_OP	.text._ZN7visions12double_index8platform6Worker10trampolineEPv+0x8
+			3a: R_XTENSA_ASM_EXPAND	vTaskDelay

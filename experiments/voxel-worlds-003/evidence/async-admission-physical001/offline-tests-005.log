@@ -1,0 +1,28 @@
+SYNTHETIC OFFLINE ONLY; fake future board/status/heap/self-test and Link; actual package bytes validated, no serial objects.
+test_actual_controller_success_and_offline_replay (__main__.Tests.test_actual_controller_success_and_offline_replay) ... ok
+test_bounded_repeat_progression_and_idle (__main__.Tests.test_bounded_repeat_progression_and_idle) ... ok
+test_independent_heap_or_fragmentation_trend_stops (__main__.Tests.test_independent_heap_or_fragmentation_trend_stops) ... ok
+test_negative_restore_and_quarantine_stop_without_more_uart (__main__.Tests.test_negative_restore_and_quarantine_stop_without_more_uart) ... ok
+test_old_package_rejected_and_new_candidate_admitted_offline (__main__.Tests.test_old_package_rejected_and_new_candidate_admitted_offline) ... ok
+test_phase_scalar_job_and_identity_mutations_reject (__main__.Tests.test_phase_scalar_job_and_identity_mutations_reject) ... ok
+test_raw_tx_before_closure_and_no_bench_commands (__main__.Tests.test_raw_tx_before_closure_and_no_bench_commands) ... ok
+test_saved_summaries_bound_before_prior_use (__main__.Tests.test_saved_summaries_bound_before_prior_use) ... FAIL
+test_uncertain_timeout_closes_without_retry_cleanup (__main__.Tests.test_uncertain_timeout_closes_without_retry_cleanup) ... ok
+
+======================================================================
+FAIL: test_saved_summaries_bound_before_prior_use (__main__.Tests.test_saved_summaries_bound_before_prior_use)
+----------------------------------------------------------------------
+ValueError: saved/raw body/order mismatch
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\async-admission-physical001\test_rig.py", line 160, in test_saved_summaries_bound_before_prior_use
+    with self.assertRaisesRegex(ValueError,'saved/raw derived mismatch',msg=key):rig.audit(altered,PACKAGE,wire)
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "saved/raw derived mismatch" does not match "saved/raw body/order mismatch" : initial_status
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.783s
+
+FAILED (failures=1)

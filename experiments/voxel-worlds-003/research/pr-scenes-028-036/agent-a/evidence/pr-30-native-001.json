@@ -1,0 +1,39 @@
+[
+  {
+    "argv": [
+      "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe",
+      "--build",
+      "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\build-pr-30-001",
+      "--config",
+      "Release",
+      "--target",
+      "visions",
+      "visions_tests",
+      "command_tests",
+      "population_tests",
+      "strata_voxel_tests",
+      "--parallel",
+      "2"
+    ],
+    "exit_code": 0,
+    "seconds": 46.379610776901245,
+    "log": "pr-30-native-001-0.log",
+    "sha256": "c2e9530e7774e49cb553dc5870ea9a3781f2c118690e70a673e6a2ef5fda5d03"
+  },
+  {
+    "argv": [
+      "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+      "--test-dir",
+      "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\build-pr-30-001",
+      "-C",
+      "Release",
+      "--output-on-failure",
+      "-R",
+      "^(strata_voxel_qualification|population_qualification|app_qualification|command_protocol)$"
+    ],
+    "exit_code": 0,
+    "seconds": 42.68936109542847,
+    "log": "pr-30-native-001-1.log",
+    "sha256": "94aceede44b41e327ac7fcc838c5ca620fff2d02051edc83e2744efe3dd60597"
+  }
+]

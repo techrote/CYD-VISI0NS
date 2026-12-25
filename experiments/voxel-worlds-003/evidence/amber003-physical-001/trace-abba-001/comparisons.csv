@@ -1,0 +1,7 @@
+trial_variant,reference_scene,candidate_scene,bench_steps,cap_fps,interval_p50_reference_us,interval_p50_candidate_us,candidate_minus_reference_p50_us,reference_to_candidate_reduction_percent,sim_p50_reference_us,sim_p50_candidate_us,supplied_steps_reference,supplied_steps_candidate
+amber003-cache,stormglass-v2m,amber003-cache,1,0,54138,54981,843,-1.5571317743544366,20796,21679,626,632
+amber003-cache,stormglass-v2m,amber003-cache,1,30,54111,54976,865,-1.5985659108129546,20797,21680,626,632
+amber003-math,stormglass-v2m,amber003-math,1,0,54138,51879,-2259,4.172669843732679,20796,18442,626,594
+amber003-math,stormglass-v2m,amber003-math,1,30,54111,51883,-2228,4.117462253515924,20797,18442,626,596
+amber003-worker,stormglass-v2m,amber003-worker,1,0,54138,43080,-11058,20.425579075695445,20796,9912,626,498
+amber003-worker,stormglass-v2m,amber003-worker,1,30,54111,43080,-11031,20.38587348228641,20797,9912,626,498

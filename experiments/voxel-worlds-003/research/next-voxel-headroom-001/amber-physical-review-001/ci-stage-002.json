@@ -1,0 +1,548 @@
+{
+  "scope": "Read-only GitHub connector response, intermediate workflow status; no hardware result",
+  "requested_commit": "d37ada07f373afb637caaf85b8f28df4fee2aa23",
+  "repository": "techrote/CYD-VISI0NS",
+  "observed_utc": "2026-12-05 08:35:10 UTC",
+  "workflows": {
+    "workflow_runs": [
+      {
+        "id": 47498948711,
+        "name": "Documentation and FX atlas",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 29,
+        "jobs_url": "https://api.github.com/repos/techrote/CYD-VISI0NS/actions/runs/47498948711/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/CYD-VISI0NS/actions/runs/47498948711/logs",
+        "workflow_id": 440264729
+      },
+      {
+        "id": 47498948727,
+        "name": "Foundation qualification",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_number": 52,
+        "jobs_url": "https://api.github.com/repos/techrote/CYD-VISI0NS/actions/runs/47498948727/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/CYD-VISI0NS/actions/runs/47498948727/logs",
+        "workflow_id": 435929559
+      }
+    ]
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 145608361700,
+        "name": "Native correctness and sanitizers",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47498948727,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run python -m pip install cmake==3.31.6 ninja==1.11.1.4 Pillow==11.1.0",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DVISIONS_SANITIZERS=ON",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run cmake --build build --parallel 4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run ctest --test-dir build --output-on-failure",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Run ctest --test-dir build -V -R \"^voxel_renaissance_\"",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Build shared batch and trace regression",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Test shared batch and trace regression",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Run python -m unittest discover -s tests/tools -v",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Build gated Amber comparison regression",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Test gated Amber comparison regression",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Run python tests/kernels/test_motion_report.py -v",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Run python tools/verify_firmware_model.py build/firmware-normal.json > build/firmware-protocol.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Run build/interference_comparison build/interference-images --no-timing > build/interference-sanitized.jsonl",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Run build/interference_comparison build/interference-motion-images --motion > build/interference-motion-sanitized.jsonl",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Run python tests/display/check_telemetry_capacity.py > build/telemetry-capacity.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          },
+          {
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 37
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 38
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 39
+          }
+        ]
+      },
+      {
+        "id": 145608361961,
+        "name": "Classic ESP32 CYD firmware",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47498948727,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run python -m pip install platformio==6.1.18",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run python -m platformio run -e cyd -j 2",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run python tools/reproducibility.py --reference .pio/build/cyd --out artifacts/reproducibility.json",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run python tools/package.py --firmware .pio/build/cyd --rebuild-proof artifacts/reproducibility.json --out artifacts/cyd",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          }
+        ]
+      },
+      {
+        "id": 145608361975,
+        "name": "Windows native evaluator",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47498948727,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Enable Git long paths for retained evidence filenames",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run python -m pip install cmake==3.31.6",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run cmake -S . -B build -A x64 -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run cmake --build build --config Release --parallel 4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Run ctest --test-dir build -C Release --output-on-failure",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Run python tools/package.py --native build/Release/visions.exe --window-proof build/windows-window.bmp.json --out artifacts/windows",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23
+          }
+        ]
+      },
+      {
+        "id": 145610922808,
+        "name": "Visual gallery and host benchmarks",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 47498948727,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run python -m pip install cmake==3.31.6 ninja==1.11.1.4 Pillow==11.1.0 playwright==1.62.0",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run python -m playwright install --with-deps --only-shell chromium",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 5
+          },
+          {
+            "name": "Run cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release",
+            "status": "pending",
+            "conclusion": null,
+            "number": 6
+          },
+          {
+            "name": "Run cmake --build build --parallel 4",
+            "status": "pending",
+            "conclusion": null,
+            "number": 7
+          },
+          {
+            "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8
+          },
+          {
+            "name": "Run python tools/gallery.py --exe build/visions --out artifacts/gallery",
+            "status": "pending",
+            "conclusion": null,
+            "number": 9
+          },
+          {
+            "name": "Run build/voxel_renaissance_benchmark artifacts/voxel-renaissance-raw.csv artifacts/voxel-renaissance-summary.csv",
+            "status": "pending",
+            "conclusion": null,
+            "number": 10
+          },
+          {
+            "name": "Run python tools/voxel_renaissance_gallery.py --exe build/visions --out artifacts/voxel-renaissance",
+            "status": "pending",
+            "conclusion": null,
+            "number": 11
+          },
+          {
+            "name": "Run python tools/temporal_review.py --gallery artifacts/gallery --out artifacts/temporal",
+            "status": "pending",
+            "conclusion": null,
+            "number": 12
+          },
+          {
+            "name": "Run python tools/check_gallery.py --gallery artifacts/gallery --out artifacts/gallery-browser",
+            "status": "pending",
+            "conclusion": null,
+            "number": 13
+          },
+          {
+            "name": "Run python tests/population/render_comparison.py --exe build/population_morphology --out artifacts/morphology",
+            "status": "pending",
+            "conclusion": null,
+            "number": 14
+          },
+          {
+            "name": "Run python tests/population/render_fluid.py --exe build/population_fluid_tests --out artifacts/fluid",
+            "status": "pending",
+            "conclusion": null,
+            "number": 15
+          },
+          {
+            "name": "Run build/interference_comparison artifacts/interference/images > artifacts/interference-raw.jsonl",
+            "status": "pending",
+            "conclusion": null,
+            "number": 16
+          },
+          {
+            "name": "Run python tests/kernels/report_interference.py --raw artifacts/interference-raw.jsonl --sanitized inputs/native/interference-sanitized.jsonl --images artifacts/interference/images --output artifacts/interference --sanitizer-description \"ASan, UBSan, float-cast-overflow and LeakSanitizer enabled in the current hosted native job\"",
+            "status": "pending",
+            "conclusion": null,
+            "number": 17
+          },
+          {
+            "name": "Run cp inputs/native/interference-sanitized.jsonl artifacts/interference-sanitized.jsonl",
+            "status": "pending",
+            "conclusion": null,
+            "number": 18
+          },
+          {
+            "name": "Run build/interference_comparison build/interference-motion-images --motion > artifacts/interference-motion-raw.jsonl",
+            "status": "pending",
+            "conclusion": null,
+            "number": 19
+          },
+          {
+            "name": "Run python tests/kernels/report_interference_motion.py --raw artifacts/interference-motion-raw.jsonl --sanitized inputs/native/interference-motion-sanitized.jsonl --exe build/interference_comparison --work build/motion-replays --output artifacts/interference-motion --sanitizer-description \"ASan, UBSan, float-cast-overflow and LeakSanitizer enabled in the current hosted native job\"",
+            "status": "pending",
+            "conclusion": null,
+            "number": 20
+          },
+          {
+            "name": "Run cp inputs/native/interference-motion-sanitized.jsonl artifacts/interference-motion-sanitized.jsonl",
+            "status": "pending",
+            "conclusion": null,
+            "number": 21
+          },
+          {
+            "name": "Run build/population_projection --csv artifacts/projection-spectrum.csv > artifacts/projection-spectrum.jsonl",
+            "status": "pending",
+            "conclusion": null,
+            "number": 22
+          },
+          {
+            "name": "Run build/visions benchmark --samples 120 --warmup 30 --out artifacts/host-benchmark.csv > artifacts/host-benchmark.json",
+            "status": "pending",
+            "conclusion": null,
+            "number": 23
+          },
+          {
+            "name": "Run build/display_benchmark > artifacts/display-host.csv",
+            "status": "pending",
+            "conclusion": null,
+            "number": 24
+          },
+          {
+            "name": "Run build/display_benchmark --model > artifacts/display-model.csv",
+            "status": "pending",
+            "conclusion": null,
+            "number": 25
+          },
+          {
+            "name": "Run build/kernel_benchmark > artifacts/kernel-host.jsonl",
+            "status": "pending",
+            "conclusion": null,
+            "number": 26
+          },
+          {
+            "name": "Run build/display_scene_benchmark > artifacts/display-scenes-host.csv",
+            "status": "pending",
+            "conclusion": null,
+            "number": 27
+          },
+          {
+            "name": "Run build/display_compute_benchmark > artifacts/compute-host.csv",
+            "status": "pending",
+            "conclusion": null,
+            "number": 28
+          },
+          {
+            "name": "Run build/population_raster_benchmark > artifacts/morphogen-raster-host.jsonl",
+            "status": "pending",
+            "conclusion": null,
+            "number": 29
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "pending",
+            "conclusion": null,
+            "number": 30
+          },
+          {
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "status": "pending",
+            "conclusion": null,
+            "number": 59
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "pending",
+            "conclusion": null,
+            "number": 60
+          }
+        ]
+      }
+    ]
+  }
+}

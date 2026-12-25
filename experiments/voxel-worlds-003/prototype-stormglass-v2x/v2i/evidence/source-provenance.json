@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "scene": "stormglass-v2i / Thunderhead Cliffs",
+  "status": "host replay and Xtensa translation-unit compile only; no firmware link or physical qualification",
+  "source_input_tree_sha256": "a7e64f21e7c9984c67fa9328de7080ece5de951a0ce7a1ec5940587d4d72f023",
+  "source_inputs": [
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2i/src/stormglass_v2i.cpp",
+      "sha256": "b8b7b7ea81fbc6c47fff6ddea9b85810ecfe02cacc3f51ddfa6109143f153825"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2i/tools/render_preview.cpp",
+      "sha256": "f2d497ff931eb0d9dd319b75f9765d32d1ee938109a4c94e136c790dfaa6bfe6"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2i/tools/preview.py",
+      "sha256": "5e52f849e27d1c59c67e50b1f7f2838cae119927e734fd083183af880b08d373"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2i/tools/build-host.cmd",
+      "sha256": "34867978c503e86456a34d04506397157cbdc659feddbd49ff655da9f5ea3b37"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2i/tools/run-previews.cmd",
+      "sha256": "2bc8672be42bfbc8731054989ef6c4feeb9e9852c74c9d231797da29d5fd326c"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2i/tools/compile-target.cmd",
+      "sha256": "f663b71e013c23278f1073e49d12f21600ec22d562829113fd5b9d7b7c2ef40c"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2i/tools/write-provenance.py",
+      "sha256": "c4b334d41904722f5e87aea6aa9d2dea2118361ccdeebfb173036661a91ac793"
+    },
+    {
+      "path": "src/population/sine.cpp",
+      "sha256": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10"
+    },
+    {
+      "path": "src/app/palette.cpp",
+      "sha256": "bc55aaf08f07e9af1049ac0cd9c23b49491bc490c607a6ac125f0e4b3047f21b"
+    },
+    {
+      "path": "include/visions/population/common.h",
+      "sha256": "8a247835d4b50349ccf6ac6f0e546549df26fa49f0abf95bcb86ac8c637bb963"
+    },
+    {
+      "path": "include/visions/app.h",
+      "sha256": "b2e67c2cde2e46b8da0d230eda5dc83842c3d6b725d30c20ddd79575a553b2ec"
+    },
+    {
+      "path": "include/visions/scene.h",
+      "sha256": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099"
+    }
+  ],
+  "host_build": {
+    "compiler": "Microsoft C/C++ Optimizing Compiler 19.38.33145.0, x64",
+    "flags": [
+      "/std:c++17",
+      "/O2",
+      "/W4",
+      "/EHsc",
+      "/fp:precise"
+    ],
+    "command": "tools/build-host.cmd",
+    "binary": {
+      "path": "build/stormglass_v2i_preview.exe",
+      "sha256": "079505524c09e6295554ccc70b6d850a45cb432ba8a0143b3ddeb8e8ff2605f1",
+      "size_bytes": 302592
+    }
+  },
+  "target_compile_only": {
+    "compiler": "Espressif Xtensa xtensa-esp32-elf-g++ 14.2.0",
+    "flags": [
+      "-std=gnu++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-I include",
+      "-c"
+    ],
+    "command": "tools/compile-target.cmd",
+    "object": {
+      "path": "build/stormglass_v2i_xtensa.o",
+      "sha256": "164f78000232036b72f4747c5eb5c2a639a80460fe8d35d27990c718a0af68b7",
+      "size_bytes": 43980
+    },
+    "gnu_size": {
+      "text": 17446,
+      "data": 0,
+      "bss": 0
+    },
+    "limitation": "translation-unit object only; not linked firmware placement or total image size"
+  },
+  "evidence": [
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2i/evidence/host-build-001.log",
+      "sha256": "dd6e610b0c1699d13488a66bac261984a8401e27d53b02d526fbf2c9faa6e081"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2i/evidence/host-replay-001.log",
+      "sha256": "e979f05ad4dab40ab748919f3e6fdc57001c6bad3229fab54530e3f6acc2c9b3"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2i/evidence/target-compile-001.log",
+      "sha256": "4a013dcf3539cab3df21fae738268683bc774da2cc5e48c70e84661719626a2b"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2i/evidence/previews/preview-manifest.json",
+      "sha256": "194aeb04316ab4df26a7cabe5600146a5269262ec41c32966388dd550724c178"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2i/evidence/previews/stormglass-v2i-contact-sheet.png",
+      "sha256": "bf730a958d5206ab8b78d8eb63cd3fd49886e84ed7aba8f75094477d952d8939"
+    }
+  ]
+}

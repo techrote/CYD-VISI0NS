@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-batch-comparison001\capture.py", line 361, in <module>
+    main()
+    ~~~~^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-batch-comparison001\capture.py", line 357, in main
+    run(args, package, installation, index, native_record)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-batch-comparison001\capture.py", line 213, in run
+    initial = query()
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-batch-comparison001\capture.py", line 196, in query
+    rig.identity(bundle, package, mode_state, steps_state, expected)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-batch-comparison001\batch_compare_rig.py", line 587, in identity
+    _validate_status_numeric_types(bundle)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\pr-scenes-batch-comparison001\batch_compare_rig.py", line 303, in _validate_status_numeric_types
+    demand(isinstance(strip_heap, list) and len(strip_heap) == 2 and
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           all(type(value) is int and value >= 0 for value in strip_heap),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           "resource_status.strip_heap must contain two nonnegative integers")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\evidence\voxel-update-batch-physical-001\batch_rig.py", line 34, in demand
+    if not condition:raise ValueError(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: resource_status.strip_heap must contain two nonnegative integers

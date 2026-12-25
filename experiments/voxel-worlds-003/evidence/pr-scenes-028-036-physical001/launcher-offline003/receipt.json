@@ -1,0 +1,89 @@
+{
+  "outcome": "OFFLINE_PLAN_AND_SOURCE_FREEZE_PASS",
+  "scope": "Prelaunch exact host-source snapshot and postexit stability; child retains physical gates",
+  "started_utc": "2026-12-05T11:51:23.769770+00:00",
+  "command": [
+    "C:\\Users\\_\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-028-036-physical001\\capture.py",
+    "plan",
+    "--profile",
+    "trace",
+    "--package",
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/candidate-image-001/ota-app-only",
+    "--install-receipt",
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/install-candidate-001/receipt.json"
+  ],
+  "offline_plan_only": true,
+  "python_executable": "C:\\Users\\_\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "python_version": "3.13.16 (tags/v3.13.16:cbc944f, Sep 30 2026, 19:17:50) [MSC v.1944 64 bit (AMD64)]",
+  "python_executable_sha256": "31fe10b4ed82a2f960af0ef9931f46a4b84ff286f8b6ffd9dee098cf4f10f17f",
+  "firmware_fingerprint_before": [
+    "718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410",
+    false
+  ],
+  "files": {
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/analyze.py": {
+      "sha256": "e0bb83249b41d5fb9cd05c662bec994c8eb26ebf959fe2be838942beb41a4153",
+      "bytes": 7353,
+      "mtime_ns": 1796470005604310700
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/capture.py": {
+      "sha256": "f6d315fbfcb159fcf193b7de8e247da9f3aa8bfc3ed3ee1c6da8442611a98c15",
+      "bytes": 9871,
+      "mtime_ns": 1796470534413409000
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/catalog.json": {
+      "sha256": "f18ddc1e3a92b04696c4ef0a4ed0d09761d1beb51666a7d4f1adb39e3973c225",
+      "bytes": 14003,
+      "mtime_ns": 1796469776623583000
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/pr_rig.py": {
+      "sha256": "fc5d9175e4f5653f4f7d610f7d1c36bba68cd7716cde356eb6a1e9bb52739ac4",
+      "bytes": 10798,
+      "mtime_ns": 1796470534410897400
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/run_frozen_capture.py": {
+      "sha256": "41be99afbff62b3e1e452c8aebc9b5a90910360f6da633081ce020edefa7b6c6",
+      "bytes": 5913,
+      "mtime_ns": 1796471483278790900
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/SOURCE-LINEAGE.json": {
+      "sha256": "b2003acdbf31549e8a0df55af6928a9656d8100c580d813295ea04e0b0038391",
+      "bytes": 563,
+      "mtime_ns": 1796469776625089000
+    },
+    "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/campaign.py": {
+      "sha256": "8d82c27405ff1868d0850603c10264cd60ddcdc4fc32a4db87f5fbd7dede3b55",
+      "bytes": 12524,
+      "mtime_ns": 1796446580033811200
+    },
+    "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/generate.py": {
+      "sha256": "ca947d481efe99ac65a8a69247360d98ca63091a824496bde2bc89115a170520",
+      "bytes": 7077,
+      "mtime_ns": 1796447229833447900
+    },
+    "experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/capture_scene_matrix.py": {
+      "sha256": "638a74c81ffbd32c6a725df80a2334e038b8b813f0f53af33b0775fa47d7d666",
+      "bytes": 24560,
+      "mtime_ns": 1796434226476428600
+    },
+    "experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/batch_rig.py": {
+      "sha256": "7ca182e9680928fd7a64829fc56e6a0f32961a90dcd8f9490cbcdb08868bb578",
+      "bytes": 16192,
+      "mtime_ns": 1796452830237261500
+    },
+    "tools/source_tree_fingerprint.py": {
+      "sha256": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f",
+      "bytes": 2903,
+      "mtime_ns": 1796398950859266200
+    }
+  },
+  "child_exit_code": 0,
+  "changed_sources": [],
+  "firmware_fingerprint_after": [
+    "718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410",
+    false
+  ],
+  "child_output_sha256": "332f220f49f97c384dbab8011c01dfb38b8b52320c229c996d72beb8943d9358",
+  "finished_utc": "2026-12-05T11:51:24.882248+00:00"
+}

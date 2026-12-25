@@ -1,0 +1,265 @@
+{
+  "mission": "Stormglass v2n — Breakwater Switchback",
+  "recorded_utc": "2026-12-05T04:17:37.401527+00:00",
+  "base_commit": "4dbf341a60c164134a85a7b4ad572b2fc629640a",
+  "branch": "lab/stormglass-v2ijk-001",
+  "scope": "Isolated scene prototype; PR #27 helpers and exact schedule mappings under host test; no registry change or hardware access.",
+  "pr27_reference": {
+    "pull_request": "https://github.com/techrote/CYD-VISI0NS/pull/27",
+    "merged_head": "67c1aa1503be06db2ad32af1e926a64a63bef644",
+    "merge_commit": "8a5cab55e814993361ba0aa3724746eacaa110a4",
+    "tested_helpers": [
+      "voxelColumn serial/interleaved/grouped-four",
+      "voxelVisible",
+      "voxelLastDepth",
+      "voxelDivideByDepth"
+    ],
+    "integrated_physical_context": "48 cohorts / 4,608 frames; median 20.74 FPS; worst 55.169 ms; all samples passed the 12 FPS floor and none met 28 FPS; results apply only to the integrated PR27 image."
+  },
+  "source_tree_fingerprint_sha256": "37c3c5245861bac0b42b8fcb2c014dd8d804217b0d162a1e7dc5b82e5351986e",
+  "fingerprint_rule": "SHA-256 of sorted repository-relative path + TAB + individual input-file SHA-256 lines, UTF-8, LF terminated.",
+  "inputs": [
+    {
+      "path": "docs/PERFORMANCE.md",
+      "bytes": 16693,
+      "sha256": "7087b39f04d2349c8fd66a372b73001073dc130d87f1840a5e2fd341d5488aec"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/.gitignore",
+      "bytes": 34,
+      "sha256": "be5099de33d10d10c24cc0b0b9a259bc7de2be998b50f2c19b4f8024fe4e8426"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/README.md",
+      "bytes": 6698,
+      "sha256": "2be971049e74c19cf3c9017862d317112d2eeb9d554968f73b30d913db822aac"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/evidence/host-build-001.log",
+      "bytes": 114,
+      "sha256": "69fba841425d50725fe7a2e72eb154ddcda1269d25396137fb7928aeae0fa971"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/evidence/host-replay-001.log",
+      "bytes": 3055,
+      "sha256": "67c969ff86c68a231062a3d34e429ce0f3b2e0939c40056ba14944a50e3507fe"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/evidence/previews/blue-current-f000.png",
+      "bytes": 7788,
+      "sha256": "0231486316c8b9c6885683fadd7a35eeaf26a4a822583a3de1b2c9b586929716"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/evidence/previews/blue-current-f048.png",
+      "bytes": 8533,
+      "sha256": "606eb537f2dafa9ba92e8e8435bf2d31bb96ca8e7ac3553ad24055571d86e7e8"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/evidence/previews/blue-current-f144.png",
+      "bytes": 6833,
+      "sha256": "cefcc957a583867e2fbe099063f2f006eb4dec651900c69d201371b61dc6ec03"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/evidence/previews/blue-current-f288.png",
+      "bytes": 7898,
+      "sha256": "63d455e71dddf828726cbba491cd7ebd6d149d66d7f8c6dd478d6e63443e125b"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/evidence/previews/low-sun-f000.png",
+      "bytes": 7730,
+      "sha256": "1803916e2af4cb0b37649c839b9c16cf119cbb7f1f2bb264167d9fa6fe1f8b25"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/evidence/previews/low-sun-f048.png",
+      "bytes": 8392,
+      "sha256": "82e31fe24e1d9d75064298a07de6faa6c4ad32e60aa5c399e0520509b83ffe6b"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/evidence/previews/low-sun-f144.png",
+      "bytes": 7078,
+      "sha256": "d8a30aa189bd6db02e280428b577846713dcd5193e6944fea2841ad7beae16f3"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/evidence/previews/low-sun-f288.png",
+      "bytes": 8440,
+      "sha256": "b9e4c158b5d03082808fa900d419015e95966590b57c17b88a7587f7ef05bbb9"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/evidence/previews/preview-manifest.json",
+      "bytes": 4501,
+      "sha256": "821060928539878ebf3964da2e236d44773330d65d7e0155235e46e99c222191"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/evidence/previews/stormglass-v2n-contact-sheet.png",
+      "bytes": 58789,
+      "sha256": "74f7795002b5330e0f3653b3d34c61ede9eb9c3b69893b714c038b367409531a"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/evidence/previews/viridian-squall-f000.png",
+      "bytes": 8091,
+      "sha256": "d3874d0819f7b665b8bc7d967a1de65c0ea2c7dfd9544b912eb7ed04655965aa"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/evidence/previews/viridian-squall-f048.png",
+      "bytes": 8836,
+      "sha256": "8920ab46e3cca16d925da8ca355aa0dc1d9ad85ef8ed06bbfb5e366d8ed08628"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/evidence/previews/viridian-squall-f144.png",
+      "bytes": 6944,
+      "sha256": "9f7ffeb1217050d48b535dabdcc221fb8fdf611b301843cf0f1cb1314e6ed31f"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/evidence/previews/viridian-squall-f288.png",
+      "bytes": 8271,
+      "sha256": "e0bd4ec993ff2b41731ba48d69620900b0d540d6a737a0c65a46472724a25743"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/evidence/target-build-001.log",
+      "bytes": 1980,
+      "sha256": "3ea21704151954e75e38334675074ec713eb7b6769911fef40b18d715b6f24b5"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/platformio.v2n-probe.ini",
+      "bytes": 859,
+      "sha256": "2318411e36d4dc32372616e9ad22d7190ca581eced7f1f72b6153105a02e2583"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/src/stormglass_v2n.cpp",
+      "bytes": 16477,
+      "sha256": "bfe8cd7e1148c0032de508b163cb0a35d0c48f58bc1b2db1a1a6d60629305ed5"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/target_src/probe.cpp",
+      "bytes": 347,
+      "sha256": "5fd91ee9fbc1bb502429010c7878c9e527e3e300efa0619891a2b2e46a048868"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/tools/build-host.cmd",
+      "bytes": 933,
+      "sha256": "2533fad9c8b1d5a6a647b408e1bae02c761c5a8dcf50fb6e1db216578a1cf677"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/tools/compile-target.cmd",
+      "bytes": 242,
+      "sha256": "185022d7e923bb3d9c859b32df3ec21f7360cd4e6ab80ef54de71b675feaae66"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/tools/preview.py",
+      "bytes": 2823,
+      "sha256": "81411f86168c2d155de39871ad0ec8dd7b0443a1d81726997cc6a9f9a8fa06fd"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/tools/render_preview.cpp",
+      "bytes": 11528,
+      "sha256": "0d740c9b13ca6a995fcec1a92dfddb34933419a7e40f47a4e9877681f7d30def"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/tools/run-previews.cmd",
+      "bytes": 493,
+      "sha256": "453c4ac5e0b3c5797ee28c2f9078b615aabbfc598c4287cbf211596cec16067f"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/tools/write_provenance.py",
+      "bytes": 5478,
+      "sha256": "63945e994058518fb73d12656da5c081301985527daa482b09e112221f88e459"
+    },
+    {
+      "path": "include/visions/app.h",
+      "bytes": 3135,
+      "sha256": "b2e67c2cde2e46b8da0d230eda5dc83842c3d6b725d30c20ddd79575a553b2ec"
+    },
+    {
+      "path": "include/visions/build.h",
+      "bytes": 867,
+      "sha256": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7"
+    },
+    {
+      "path": "include/visions/compute.h",
+      "bytes": 739,
+      "sha256": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711"
+    },
+    {
+      "path": "include/visions/display/native_rows.h",
+      "bytes": 935,
+      "sha256": "fc0769db0a863c03dd07db6a301260fb82712401df07a2662ed1053997480a3c"
+    },
+    {
+      "path": "include/visions/display/pipeline.h",
+      "bytes": 5167,
+      "sha256": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27"
+    },
+    {
+      "path": "include/visions/population/common.h",
+      "bytes": 4290,
+      "sha256": "8a247835d4b50349ccf6ac6f0e546549df26fa49f0abf95bcb86ac8c637bb963"
+    },
+    {
+      "path": "include/visions/population/voxel_projection.h",
+      "bytes": 2203,
+      "sha256": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d"
+    },
+    {
+      "path": "include/visions/scene.h",
+      "bytes": 4798,
+      "sha256": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099"
+    },
+    {
+      "path": "src/app/palette.cpp",
+      "bytes": 1364,
+      "sha256": "bc55aaf08f07e9af1049ac0cd9c23b49491bc490c607a6ac125f0e4b3047f21b"
+    },
+    {
+      "path": "src/display/native_rows.cpp",
+      "bytes": 4013,
+      "sha256": "ee3b46b31fede70970f10543970081181932da7911fac231f773bc3e680076f5"
+    },
+    {
+      "path": "src/display/pipeline.cpp",
+      "bytes": 8873,
+      "sha256": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb"
+    },
+    {
+      "path": "src/population/sine.cpp",
+      "bytes": 2085,
+      "sha256": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10"
+    },
+    {
+      "path": "tests/population/benchmark_voxel_renaissance.cpp",
+      "bytes": 7574,
+      "sha256": "302cf802a95128977235b0b03a2b570edaa3070b16d25bfc6d706edb0c620206"
+    },
+    {
+      "path": "tests/population/test_voxel_renaissance.cpp",
+      "bytes": 11473,
+      "sha256": "cc82a871db0967e6e2a5cd4fa93c00455f903d5e0f6464e0f41475e87e86ed4d"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/build/stormglass_v2n_preview.exe",
+      "bytes": 304128,
+      "sha256": "2c150d5c28c6426229198bfd3ab39af0174f9934a7cc816aa6858837b23ff432",
+      "description": "MSVC host test/render executable"
+    },
+    {
+      "path": "experiments/voxel-worlds-003/prototype-stormglass-v2x/v2n/target-build/v2n-probe/firmware.bin",
+      "bytes": 246704,
+      "sha256": "6668a1303ea79b7dec09ba3bbd59a152e7dd594f10eb9c1f654e553220474cea",
+      "description": "minimal classic ESP32 compile/link probe; not a product app or flashed"
+    }
+  ],
+  "bounds": {
+    "native_frame": "320x240 RGB565",
+    "arena_bytes": 101376,
+    "max_reciprocal_depth": 168,
+    "projection_samples_per_column": 42,
+    "max_projection_visits_per_update": 13440,
+    "schedule_test": "serial, interleaved two-lane, and grouped-four exact RGB565/state parity; host executor only"
+  },
+  "qualification": {
+    "host": "Deterministic output and schedule mapping checks recorded in evidence/host-replay-001.log.",
+    "target": "Compile/link-only minimal Arduino probe; not a production image.",
+    "physical": "NOT RUN; no FPS or device-level claim."
+  }
+}

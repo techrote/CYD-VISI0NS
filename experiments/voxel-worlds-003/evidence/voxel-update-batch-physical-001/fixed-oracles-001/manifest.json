@@ -1,0 +1,309 @@
+{
+  "scope": "NATIVE HOST SOFTWARE ORACLES; no physical FPS/LCD/optical result",
+  "profile": "fixed",
+  "package_source_commit": "6802b11316588576eb86d6a4c81a35572256b740",
+  "package_source_tree_sha256": "141fe681bd9f6e523c5728072998ceb5fb9de5349d63db30d355851fdf41145b",
+  "firmware_inputs_dirty": false,
+  "package_image_sha256": "ee50fd49109900ae4a37311a1b57811aaf4f702e4519f55538edd73f2ed5845d",
+  "native_executable": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\out\\voxel-batch-native-001\\Release\\visions.exe",
+  "native_executable_sha256": "899695d1f8516dc5ff488bb928e8d18f8b88da63cfdabe8bfde13d1fa822cedb",
+  "generator_sha256": "933ab063afbe36452a8081fa7e410a456f4ab7037dc1c3ded5ba14779d4b0eee",
+  "native_commands_sha256": "0e7818aab9938f219080efad8002b76a37d203183a3d8446f8bab01757244e94",
+  "helper_sha256": {
+    "experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/batch_rig.py": "7ca182e9680928fd7a64829fc56e6a0f32961a90dcd8f9490cbcdb08868bb578",
+    "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/campaign.py": "8d82c27405ff1868d0850603c10264cd60ddcdc4fc32a4db87f5fbd7dede3b55",
+    "experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/generate.py": "ca947d481efe99ac65a8a69247360d98ca63091a824496bde2bc89115a170520",
+    "tools/source_tree_fingerprint.py": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f"
+  },
+  "native_dirty_note": "Native CMake may mark unrelated worktree files dirty; full commit/tree marker must match target.",
+  "records": [
+    {
+      "scene": "stormglass-v2l",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1279348308,
+      "steps": 126,
+      "arena_bytes": 101376,
+      "frame_hash": "6fe311f94c328c8a",
+      "state_hash": "bcec1ad3e87f84d9",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "stormglass-v2l-p0-s0-f126.png",
+      "rgb565le": "stormglass-v2l-p0-s0-f126.rgb565le",
+      "png_sha256": "64123385ea16761d96fc4f3a3b11a74811499349ebb8cad365f3dff66e0b84c9",
+      "rgb565le_sha256": "7171c03d6b6ee469dd291ebb5444b31cfb9092c805f3e7dd7c538c31b9cedc6d"
+    },
+    {
+      "scene": "stormglass-v2l",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1279348308,
+      "steps": 252,
+      "arena_bytes": 101376,
+      "frame_hash": "dbb44aead8a7491c",
+      "state_hash": "874e262bb434a654",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "stormglass-v2l-p0-s0-f252.png",
+      "rgb565le": "stormglass-v2l-p0-s0-f252.rgb565le",
+      "png_sha256": "410f963377b88fb9a3659be5aaec8bca1e8a0bca8aed9fbcabc4a493bb7e020e",
+      "rgb565le_sha256": "1104d39fe35dcf3981cfde2fb0862771f88751a246bf5c8c62769bcbc40139c0"
+    },
+    {
+      "scene": "stormglass-v2l",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1279348308,
+      "steps": 378,
+      "arena_bytes": 101376,
+      "frame_hash": "67ddd521a94b6b1c",
+      "state_hash": "48fa9a4710e4fdd3",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "stormglass-v2l-p0-s0-f378.png",
+      "rgb565le": "stormglass-v2l-p0-s0-f378.rgb565le",
+      "png_sha256": "1d61d1bcc19799fc470f1a4d017ea892c049485557241a35e94f67b7a5bb0c1e",
+      "rgb565le_sha256": "d164803b029509ed218e7358b8be377358b60ddb0462b817edab53d4226fdbe8"
+    },
+    {
+      "scene": "stormglass-v2l",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1279348308,
+      "steps": 504,
+      "arena_bytes": 101376,
+      "frame_hash": "0e3e8fb4e7981a23",
+      "state_hash": "c3b799e1b20829fc",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "stormglass-v2l-p0-s0-f504.png",
+      "rgb565le": "stormglass-v2l-p0-s0-f504.rgb565le",
+      "png_sha256": "1f4a59c1a4185bed1553155e8eaab49f4cf7d73a9d46aa6310401bdd5933e75b",
+      "rgb565le_sha256": "4ccbe31fec72368654636276cfcc8e9da1cdc62cdeff26ce98eb1d26798cb800"
+    },
+    {
+      "scene": "stormglass-v2m",
+      "preset": 0,
+      "palette": 1,
+      "seed": 1095582290,
+      "steps": 126,
+      "arena_bytes": 101376,
+      "frame_hash": "a8f77185ee5f5fa4",
+      "state_hash": "a6ab30e188e1b197",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "stormglass-v2m-p0-s0-f126.png",
+      "rgb565le": "stormglass-v2m-p0-s0-f126.rgb565le",
+      "png_sha256": "8cfeedd3286c48cbf1607522f7d3d253e138c787c179cd41a23e7ed601b3ff9a",
+      "rgb565le_sha256": "2f7e5416099b05da0eea4c32da0f60a1c0d9c648db87eb4cd63e73d69cc11b30"
+    },
+    {
+      "scene": "stormglass-v2m",
+      "preset": 0,
+      "palette": 1,
+      "seed": 1095582290,
+      "steps": 252,
+      "arena_bytes": 101376,
+      "frame_hash": "2cf3185d615072fe",
+      "state_hash": "cac1e26ce201b0af",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "stormglass-v2m-p0-s0-f252.png",
+      "rgb565le": "stormglass-v2m-p0-s0-f252.rgb565le",
+      "png_sha256": "bbec8bb03b313f35debd62dedb99732e87babbac68094021ff6de385c6b5668f",
+      "rgb565le_sha256": "dd721c33a5aa35e223852042b887d73711cd6c47bc1dd6cf69b04ad9ea3da33d"
+    },
+    {
+      "scene": "stormglass-v2m",
+      "preset": 0,
+      "palette": 1,
+      "seed": 1095582290,
+      "steps": 378,
+      "arena_bytes": 101376,
+      "frame_hash": "03a24963b9d567b1",
+      "state_hash": "9af5966fdc249f24",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "stormglass-v2m-p0-s0-f378.png",
+      "rgb565le": "stormglass-v2m-p0-s0-f378.rgb565le",
+      "png_sha256": "06140bb6f124d7868a39451c216f4429cc3cf35c4f24e0dec8898089c8b4a5ae",
+      "rgb565le_sha256": "5519a8b81479eab5d73bd98d32048a110c8bf64208a7a57c664b4c071018b238"
+    },
+    {
+      "scene": "stormglass-v2m",
+      "preset": 0,
+      "palette": 1,
+      "seed": 1095582290,
+      "steps": 504,
+      "arena_bytes": 101376,
+      "frame_hash": "29d512f317149046",
+      "state_hash": "0daafbb3a37c92a3",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "stormglass-v2m-p0-s0-f504.png",
+      "rgb565le": "stormglass-v2m-p0-s0-f504.rgb565le",
+      "png_sha256": "6371e43c3f70fe8d4c363aed74774edb47b828bb360e087c177d240f94808d36",
+      "rgb565le_sha256": "7433b2eb488f3324d9d2774a2704e6e9389bebf77ee705d1481569219bdb8e46"
+    },
+    {
+      "scene": "stormglass-v2n-interleaved",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1398032206,
+      "steps": 126,
+      "arena_bytes": 101376,
+      "frame_hash": "b16cc7650ae95140",
+      "state_hash": "99a9e91fd930014e",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "stormglass-v2n-interleaved-p0-s0-f126.png",
+      "rgb565le": "stormglass-v2n-interleaved-p0-s0-f126.rgb565le",
+      "png_sha256": "7608f424c4144a08026dff5396e14b96b4c0428e2e9fd51a40bcd283100fe84f",
+      "rgb565le_sha256": "db312ffd43ffb4eb37527c139eaaf2454ae18931a05c9e5cdf446810d5deaea8"
+    },
+    {
+      "scene": "stormglass-v2n-interleaved",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1398032206,
+      "steps": 252,
+      "arena_bytes": 101376,
+      "frame_hash": "e966d156d61a2aa2",
+      "state_hash": "e65797a34e09f7cb",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "stormglass-v2n-interleaved-p0-s0-f252.png",
+      "rgb565le": "stormglass-v2n-interleaved-p0-s0-f252.rgb565le",
+      "png_sha256": "729184fd043ec223c286eb56d831fe38d40b2f3696d908a244d8af89ed52bf51",
+      "rgb565le_sha256": "302d0d562ae459e96e846233f99092eb737eff360b14e456db99a1ec8471940b"
+    },
+    {
+      "scene": "stormglass-v2n-interleaved",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1398032206,
+      "steps": 378,
+      "arena_bytes": 101376,
+      "frame_hash": "3e571261d1e85265",
+      "state_hash": "bc517fb2a61be702",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "stormglass-v2n-interleaved-p0-s0-f378.png",
+      "rgb565le": "stormglass-v2n-interleaved-p0-s0-f378.rgb565le",
+      "png_sha256": "05c3e58e913321a66853fa6002533ef5e8e566a6d86463e3b57e6f314562e359",
+      "rgb565le_sha256": "c5037f037298de5b886f2789feab442d679586b2fcd02ea79355922b6130fa82"
+    },
+    {
+      "scene": "stormglass-v2n-interleaved",
+      "preset": 0,
+      "palette": 2,
+      "seed": 1398032206,
+      "steps": 504,
+      "arena_bytes": 101376,
+      "frame_hash": "a2f5fbc64a79096f",
+      "state_hash": "a80968ee9921f66a",
+      "params": [
+        0.5,
+        0.5
+      ],
+      "horizon_row": -1,
+      "hud": false,
+      "compute_modes_match": [
+        0,
+        1
+      ],
+      "png": "stormglass-v2n-interleaved-p0-s0-f504.png",
+      "rgb565le": "stormglass-v2n-interleaved-p0-s0-f504.rgb565le",
+      "png_sha256": "aad74d0cbb8f92941e6b080977f1dcf12264540bc6b6a5fbe07a96756f7c5a0d",
+      "rgb565le_sha256": "fe34bef2225ce679b041fca65cd14b817b9df8231d9da6c59febda06bbb6093c"
+    }
+  ]
+}

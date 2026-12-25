@@ -1,0 +1,139 @@
+
+C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-async-display-001\evidence\target-001\session.o:
+         U operator delete(void*, unsigned int)
+         U async_display_kernel::double_index::Engine::beginSplit(async_display_kernel::double_index::StorageSpan, async_display_kernel::double_index::StorageSpan, unsigned int, unsigned int, async_display_kernel::Palette const&, async_display_kernel::Parameters, short, async_display_kernel::double_index::Hook, async_display_kernel::double_index::ProducerStrategy, bool)
+         U async_display_kernel::double_index::Engine::stop()
+         U async_display_kernel::double_index::Engine::cancel()
+         U async_display_kernel::double_index::Engine::submit(async_display_kernel::FrameContext const*, unsigned int, async_display_kernel::Palette const&)
+         U async_display_kernel::double_index::Engine::present(async_display_kernel::display::Pipeline&, async_display_kernel::display::Sink&, async_display_kernel::display::SerialRows&, async_display_kernel::display::FrameStats&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)
+         U async_display_kernel::double_index::Engine::promote()
+         U async_display_kernel::double_index::Engine::waitReady()
+         U async_display_kernel::double_index::Engine::~Engine()
+         U async_display_kernel::display::Pipeline::configure(async_display_kernel::display::Config, unsigned short*, unsigned short*, unsigned int, unsigned short*, unsigned int)
+00000000 00000010 W visions::async_display::SinkBridge::beginFrame()
+00000000 00000010 W visions::async_display::SinkBridge::wait()
+00000000 0000002a W visions::async_display::SinkBridge::submit(async_display_kernel::display::Rect, unsigned short*)
+00000004 00000032 W visions::async_display::SinkBridge::prepare(async_display_kernel::display::Rect, unsigned short*)
+00000000 0000000e W visions::async_display::SinkBridge::endFrame()
+00000004 0000000f W visions::async_display::SinkBridge::~SinkBridge()
+00000000 00000005 W visions::async_display::SinkBridge::~SinkBridge()
+00000000 00000005 W visions::async_display::SinkBridge::~SinkBridge()
+00000000 n visions::async_display::SinkBridge::~SinkBridge()
+00000020 00000120 T visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)
+00000010 00000066 T visions::async_display::Session::stop()
+00000010 00000226 T visions::async_display::Session::begin(visions::async_display::Start const&, async_display_kernel::double_index::Hook)
+00000010 0000015a T visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)
+00000000 00000007 W visions::display::Sink::prepare(visions::display::Rect, unsigned short*)
+         U async_display_kernel::double_index::Engine::stats() const
+         U async_display_kernel::double_index::Engine::frontInfo(bool) const
+00000000 00000024 V vtable for visions::async_display::SinkBridge
+         U memcpy
+         U memset
+
+C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-async-display-001\evidence\target-001\finite.o:
+         U visions::async_display::Session::presentAndPromote(visions::display::Sink&, visions::async_display::Frame&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)
+         U visions::async_display::Session::stop()
+         U visions::async_display::Session::prepare(visions::FrameContext const*, unsigned int, visions::Palette const&, unsigned long long)
+00000038 000001dd T visions::async_display::runFinite(visions::async_display::Session&, visions::display::Sink&, unsigned int, bool (*)(void*, unsigned int, visions::async_display::Packet&), void*, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)
+         U async_display_kernel::double_index::Engine::stats() const
+         U async_display_kernel::double_index::Engine::frontInfo(bool) const
+         U memcpy
+         U memset
+
+C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-async-display-001\evidence\target-001\engine.o:
+         U operator delete(void*, unsigned int)
+0000004c 0000099c t async_display_kernel::population::(anonymous namespace)::AmberShear::updateBatch(async_display_kernel::FrameContext const*, unsigned int)
+00000038 00000700 t async_display_kernel::population::(anonymous namespace)::AmberShear::setHorizonRow(short, async_display_kernel::Parameters const&)
+00000090 00000c0b t async_display_kernel::population::(anonymous namespace)::AmberShear::init(async_display_kernel::Arena&, unsigned int, unsigned int)
+0000004c 00000957 t async_display_kernel::population::(anonymous namespace)::AmberShear::update(async_display_kernel::FrameContext const&)
+00000004 0000000f t async_display_kernel::population::(anonymous namespace)::AmberShear::~AmberShear()
+00000000 00000005 t async_display_kernel::population::(anonymous namespace)::AmberShear::~AmberShear()
+00000000 00000005 t async_display_kernel::population::(anonymous namespace)::AmberShear::~AmberShear()
+00000000 00000152 r async_display_kernel::population::(anonymous namespace)::kReciprocals
+00000000 0000002c r async_display_kernel::population::(anonymous namespace)::kInfo
+00000010 0000003e T async_display_kernel::population::makeDoubleIndexKernelUnused()
+         U async_display_kernel::population::kSine
+00000000 00000007 t async_display_kernel::double_index::(anonymous namespace)::FrontScene::init(async_display_kernel::Arena&, unsigned int, unsigned int)
+00000000 00000005 t async_display_kernel::double_index::(anonymous namespace)::FrontScene::update(async_display_kernel::FrameContext const&)
+00000004 0000000f t async_display_kernel::double_index::(anonymous namespace)::FrontScene::~FrontScene()
+00000000 00000005 t async_display_kernel::double_index::(anonymous namespace)::FrontScene::~FrontScene()
+00000000 00000005 t async_display_kernel::double_index::(anonymous namespace)::FrontScene::~FrontScene()
+00000010 0000032c t async_display_kernel::double_index::(anonymous namespace)::snapshotHash(unsigned char const*, async_display_kernel::double_index::(anonymous namespace)::Slot const&)
+0000001c 000000aa t async_display_kernel::double_index::(anonymous namespace)::span(async_display_kernel::double_index::StorageSpan, unsigned int)
+00000094 000003e4 T async_display_kernel::double_index::Engine::beginSplit(async_display_kernel::double_index::StorageSpan, async_display_kernel::double_index::StorageSpan, unsigned int, unsigned int, async_display_kernel::Palette const&, async_display_kernel::Parameters, short, async_display_kernel::double_index::Hook, async_display_kernel::double_index::ProducerStrategy, bool)
+00000004 00000008 T async_display_kernel::double_index::Engine::objectBytes()
+000000bc 000014e8 W async_display_kernel::double_index::Engine::Impl::world(unsigned int, unsigned int, async_display_kernel::Palette const&, async_display_kernel::Parameters, short)
+00000010 0000004f W async_display_kernel::double_index::Engine::Impl::~Impl()
+00000010 0000004f W async_display_kernel::double_index::Engine::Impl::~Impl()
+00000000 n async_display_kernel::double_index::Engine::Impl::~Impl()
+00000064 000002cf T async_display_kernel::double_index::Engine::stop()
+0000009c 0000045f T async_display_kernel::double_index::Engine::begin(void*, unsigned int, unsigned int, unsigned int, async_display_kernel::Palette const&, async_display_kernel::Parameters, short, async_display_kernel::double_index::Hook, async_display_kernel::double_index::ProducerStrategy, bool)
+00000050 0000023b T async_display_kernel::double_index::Engine::drain()
+00000084 00000483 T async_display_kernel::double_index::Engine::reset(unsigned int, unsigned int, async_display_kernel::Palette const&, async_display_kernel::Parameters, short)
+00000050 0000025f T async_display_kernel::double_index::Engine::cancel()
+00000040 00000600 T async_display_kernel::double_index::Engine::submit(async_display_kernel::FrameContext const*, unsigned int, async_display_kernel::Palette const&)
+0000003c 000001f2 T async_display_kernel::double_index::Engine::present(async_display_kernel::display::Pipeline&, async_display_kernel::display::Sink&, async_display_kernel::display::SerialRows&, async_display_kernel::display::FrameStats&, async_display_kernel::display::Clock, async_display_kernel::display::ServiceHook)
+0000000c 0000008a T async_display_kernel::double_index::Engine::promote()
+00000048 0000023c T async_display_kernel::double_index::Engine::waitReady()
+0000001c 0000006b T async_display_kernel::double_index::Engine::~Engine()
+0000001c 0000006b T async_display_kernel::double_index::Engine::~Engine()
+00000008 0000001c t _ZN20async_display_kernel12double_index8platform5Mutex6unlockEv$isra$14
+0000004c 000001cc W async_display_kernel::double_index::Engine::Impl* async_display_kernel::double_index::platform::create<async_display_kernel::double_index::Engine::Impl>()
+0000000c 00000037 W async_display_kernel::double_index::platform::Worker::trampoline(void*)
+00000004 00000026 W async_display_kernel::double_index::platform::Worker::join()
+00000010 0000005a W async_display_kernel::double_index::platform::Condition::notify_all()
+00000000 00000026 W async_display_kernel::Scene::updateBatch(async_display_kernel::FrameContext const*, unsigned int)
+00000000 00000005 W async_display_kernel::Scene::setHorizonRow(short, async_display_kernel::Parameters const&)
+         U async_display_kernel::display::Pipeline::present(async_display_kernel::Scene const&, async_display_kernel::RenderContext const&, async_display_kernel::display::Sink&, async_display_kernel::display::RowExecutor&, async_display_kernel::display::FrameStats&, async_display_kernel::display::Clock, async_display_kernel::display::SpanCompositor const*, async_display_kernel::display::ServiceHook, async_display_kernel::display::Rect const*, unsigned int)
+00000008 000000f0 t async_display_kernel::population::(anonymous namespace)::AmberShear::renderSpan(int, int, int, unsigned short*, async_display_kernel::RenderContext const&) const
+00000004 00000008 t async_display_kernel::population::(anonymous namespace)::AmberShear::info() const
+00000014 00000348 t async_display_kernel::population::(anonymous namespace)::AmberShear::stateHash() const
+00000008 00000103 t async_display_kernel::double_index::(anonymous namespace)::FrontScene::renderSpan(int, int, int, unsigned short*, async_display_kernel::RenderContext const&) const
+00000004 00000008 t async_display_kernel::double_index::(anonymous namespace)::FrontScene::info() const
+00000004 00000013 t async_display_kernel::double_index::(anonymous namespace)::FrontScene::stateHash() const
+00000028 00000448 T async_display_kernel::double_index::Engine::producerInfo(bool) const
+00000018 000000b8 T async_display_kernel::double_index::Engine::stats() const
+00000018 0000011d T async_display_kernel::double_index::Engine::frontInfo(bool) const
+00000000 00000007 W async_display_kernel::Scene::contentBounds(async_display_kernel::ContentBounds&) const
+00000000 00000007 W async_display_kernel::Scene::supportsParallelUpdate() const
+         U operator new(unsigned int, std::nothrow_t const&)
+         U std::nothrow
+         U std::terminate()
+00000000 00000034 r vtable for async_display_kernel::population::(anonymous namespace)::AmberShear
+00000000 00000034 r vtable for async_display_kernel::double_index::(anonymous namespace)::FrontScene
+000000e4 000019ce t async_display_kernel::double_index::Engine::beginSplit(async_display_kernel::double_index::StorageSpan, async_display_kernel::double_index::StorageSpan, unsigned int, unsigned int, async_display_kernel::Palette const&, async_display_kernel::Parameters, short, async_display_kernel::double_index::Hook, async_display_kernel::double_index::ProducerStrategy, bool)::{lambda(void*)#1}::_FUN(void*)
+00000000 0000002c r async_display_kernel::double_index::(anonymous namespace)::FrontScene::info() const::i
+         U abort
+         U heap_caps_aligned_alloc
+         U heap_caps_free
+         U memcpy
+         U memset
+         U uxTaskGetStackHighWaterMark
+         U vQueueDelete
+         U vTaskDelay
+         U vTaskDelete
+         U xQueueCreateMutexStatic
+         U xQueueGenericCreateStatic
+         U xQueueGenericSend
+         U xQueueSemaphoreTake
+         U xTaskCreatePinnedToCore
+         U xTaskGetCurrentTaskHandle
+
+C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-async-display-001\evidence\target-001\pipeline.o:
+         U operator delete(void*, unsigned int)
+00000008 000000bc T async_display_kernel::display::SerialRows::render(async_display_kernel::Scene const&, async_display_kernel::RenderContext const&, async_display_kernel::display::Rect, unsigned short*, async_display_kernel::display::Clock)
+00000004 0000000f W async_display_kernel::display::SerialRows::~SerialRows()
+00000000 00000005 W async_display_kernel::display::SerialRows::~SerialRows()
+00000000 00000005 W async_display_kernel::display::SerialRows::~SerialRows()
+00000000 n async_display_kernel::display::SerialRows::~SerialRows()
+00000000 00000007 W async_display_kernel::display::Sink::prepare(async_display_kernel::display::Rect, unsigned short*)
+00000000 000000bb T async_display_kernel::display::clipped(async_display_kernel::display::Rect)
+00000008 00000018 T async_display_kernel::display::modeName(async_display_kernel::display::Mode)
+00000024 000005ca T async_display_kernel::display::Pipeline::present(async_display_kernel::Scene const&, async_display_kernel::RenderContext const&, async_display_kernel::display::Sink&, async_display_kernel::display::RowExecutor&, async_display_kernel::display::FrameStats&, async_display_kernel::display::Clock, async_display_kernel::display::SpanCompositor const*, async_display_kernel::display::ServiceHook, async_display_kernel::display::Rect const*, unsigned int)
+0000000c 000001c7 T async_display_kernel::display::Pipeline::configure(async_display_kernel::display::Config, unsigned short*, unsigned short*, unsigned int, unsigned short*, unsigned int)
+00000000 00000014 V vtable for async_display_kernel::display::SerialRows
+00000010 0000084b t async_display_kernel::display::Pipeline::present(async_display_kernel::Scene const&, async_display_kernel::RenderContext const&, async_display_kernel::display::Sink&, async_display_kernel::display::RowExecutor&, async_display_kernel::display::FrameStats&, async_display_kernel::display::Clock, async_display_kernel::display::SpanCompositor const*, async_display_kernel::display::ServiceHook, async_display_kernel::display::Rect const*, unsigned int)::{lambda(async_display_kernel::display::Rect, bool)#3}::operator()(async_display_kernel::display::Rect, bool) const
+00000000 00000010 r CSWTCH$37
+         U memcmp
+         U memcpy
+         U memset

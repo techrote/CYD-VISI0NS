@@ -1,0 +1,62 @@
+{
+  "evidence": "Read-only actual shared-source review; no physical execution",
+  "base_commit": "84077e9",
+  "source_files": {
+    "include/visions/display/pipeline.h": {
+      "normalized_lf_sha256": "cb2cdc184bcc6bc778d71ee3b2a9d424692032e48fbdec675e1f21b5d2b3b12a",
+      "matches_generated_candidate": true
+    },
+    "src/display/pipeline.cpp": {
+      "normalized_lf_sha256": "e9cbb33d245fb8f592e432b5e19fbbde6440025860815ac92b2c59d035e9f676",
+      "matches_generated_candidate": true
+    },
+    "include/visions/display/esp32.h": {
+      "normalized_lf_sha256": "883493996f9623f37f9a5e9f0e1f6f64b874cde7c4024297b5519a16aa7b7798",
+      "matches_generated_candidate": true
+    },
+    "src/display/esp32.cpp": {
+      "normalized_lf_sha256": "3963954fd1d54101104598ac8799a2528b4cfed6fa57da50573f771e6c4bea64",
+      "matches_generated_candidate": true
+    },
+    "src/platform/esp32/main.cpp": {
+      "normalized_lf_sha256": "ce2e7e380ce4e966ac0a845a39e6fd17228399f96831c186130c6393e477b869",
+      "matches_generated_candidate": true
+    },
+    "include/visions/command.h": {
+      "normalized_lf_sha256": "c76cd1abc908a2e75a6a3a8a6dece4b274ed6a5a6bbb2ce7f31caf25754828bc",
+      "matches_generated_candidate": true
+    },
+    "src/app/command.cpp": {
+      "normalized_lf_sha256": "e791495de79ecc13d3e1a8fcdd7ad4c34c6df455cc47cc7e1f4c423ad9e522bb",
+      "matches_generated_candidate": true
+    },
+    "tests/command_tests.cpp": {
+      "normalized_lf_sha256": "815c6d81b08d5e23fee8fed9559feefba32683da0e594628abfcbe65fc3d27cb",
+      "matches_generated_candidate": true
+    },
+    "tests/display/check_telemetry_capacity.py": {
+      "normalized_lf_sha256": "a03da89cbbb50d4cac40c0bbc9f88203f3fb4ea8bb7abc0199dbd2339d044758",
+      "matches_generated_candidate": true
+    },
+    "tests/firmware/test_main.cpp": {
+      "normalized_lf_sha256": "e66a7cd410b48f1fbaaaa23eceb7ac99862c7b2af71b57d665354ea3fe35c688",
+      "matches_generated_candidate": true
+    }
+  },
+  "ota_invariants": {
+    "rejectPendingOta": "UNCHANGED",
+    "confirmPendingOtaAfterFrame": "UNCHANGED",
+    "startSerialOta": "UNCHANGED",
+    "verifyRollbackLater": "UNCHANGED",
+    "src/platform/esp32/serial_ota.cpp": "UNCHANGED",
+    "src/platform/esp32/serial_ota.h": "UNCHANGED",
+    "experiments/voxel-worlds-003/serial-ota-prototype/partitions-dual-ota.csv": "UNCHANGED"
+  },
+  "note": "No generator rerun after integration; candidate generators require their unmodified baseline.",
+  "capability_metadata_correction": {
+    "scope": "Only return expression changed; pixel/state/dispatch logic unchanged",
+    "snapshot_sha256": "4dcba9dc3e854570f60c77dd1f21bff91fdd9e374e08c410e5390b359e32f3de",
+    "lineage_sha256": "87942be53a6dc7200a7d47fd7820ab25e896fae4a298acf9c41dbe1505f298e0",
+    "compute_test": "PASS actual-callback/capability audit across all39 sceneIDs"
+  }
+}

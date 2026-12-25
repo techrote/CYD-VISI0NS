@@ -1,0 +1,13 @@
+scene.h:87:16:virtual void visions::Scene::setHorizonRow(int16_t, const visions::Parameters&)	32	static
+controller.cpp:14:7:virtual bool visions::async_display::{anonymous}::TimedSink::beginFrame()	32	static
+controller.cpp:15:7:virtual bool visions::async_display::{anonymous}::TimedSink::prepare(visions::display::Rect, uint16_t*)	48	static
+controller.cpp:16:7:virtual bool visions::async_display::{anonymous}::TimedSink::submit(visions::display::Rect, uint16_t*)	48	static
+controller.cpp:17:7:virtual bool visions::async_display::{anonymous}::TimedSink::wait()	32	static
+controller.cpp:18:7:virtual void visions::async_display::{anonymous}::TimedSink::endFrame()	32	static
+controller.cpp:12:7:visions::async_display::{anonymous}::TimedSink::~TimedSink()	32	static
+controller.cpp:12:7:virtual visions::async_display::{anonymous}::TimedSink::~TimedSink()	32	static
+session.h:54:13:async_display_kernel::double_index::Stats visions::async_display::Session::stats() const	32	static
+controller.cpp:5:13:const char* visions::async_display::stageName(visions::async_display::Stage)	32	static
+controller.cpp:6:6:bool visions::async_display::restore(visions::App&, const visions::async_display::Saved&, visions::ComputeExecutor*)	48	static
+controller.cpp:23:8:visions::async_display::Result visions::async_display::run(visions::App&, void*, size_t, visions::ComputeExecutor*, visions::async_display::Session&, visions::display::Sink&, uint16_t*, uint16_t*, size_t, const visions::async_display::Request&, const visions::async_display::Hooks&, async_display_kernel::display::Clock)	1168	static
+controller.cpp:78:6:bool visions::async_display::parse(std::string_view, visions::async_display::Request&, bool&)	112	static

@@ -1,0 +1,26 @@
+         U operator delete(void*, unsigned int)
+00000eb8 0000002a t visions::population::(anonymous namespace)::Aether::setHorizonRow(short, visions::Parameters const&)
+000012bc 00001fae t visions::population::(anonymous namespace)::Aether::init(visions::Arena&, unsigned int, unsigned int)
+0000326c 00001770 t visions::population::(anonymous namespace)::Aether::update(visions::FrameContext const&)
+00000924 00000584 t visions::population::(anonymous namespace)::Aether::columns(unsigned int, unsigned int, bool)
+00000000 0000057b t visions::population::(anonymous namespace)::Aether::prepare()
+00000914 0000000e t visions::population::(anonymous namespace)::Aether::~Aether()
+0000090c 00000005 t visions::population::(anonymous namespace)::Aether::~Aether()
+0000090c 00000005 t visions::population::(anonymous namespace)::Aether::~Aether()
+00000170 00000152 r visions::population::(anonymous namespace)::reciprocal
+000002c4 00000144 r visions::population::(anonymous namespace)::themes
+000049dc 00000066 T visions::population::makeAetherStorm()
+00004aac 00000066 T visions::population::makeAetherCosmos()
+00004a44 00000066 T visions::population::makeAetherEcology()
+         U visions::population::kInfo
+         U visions::population::kSine
+00000ee4 000003d7 t visions::population::(anonymous namespace)::Aether::renderSpan(int, int, int, unsigned short*, visions::RenderContext const&) const
+00000598 00000007 t visions::population::(anonymous namespace)::Aether::supportsParallelUpdate() const
+0000057c 0000001c t visions::population::(anonymous namespace)::Aether::info() const
+000005a0 0000036c t visions::population::(anonymous namespace)::Aether::stateHash() const
+00000000 00000007 W visions::Scene::contentBounds(visions::ContentBounds&) const
+         U operator new(unsigned int, std::nothrow_t const&)
+         U std::nothrow
+00000140 00000030 r vtable for visions::population::(anonymous namespace)::Aether
+00000ea8 00000010 t visions::population::(anonymous namespace)::Aether::project(visions::ComputeExecutor*)::{lambda(void*, unsigned int, unsigned int)#1}::_FUN(void*, unsigned int, unsigned int)
+         U memset

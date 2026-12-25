@@ -1,0 +1,99 @@
+{
+  "schema": "visions.population.fluid.clock-fix.v1",
+  "recorded_utc": "2026-11-30T20:17:18.323260+00:00",
+  "physical": "NOT-RUN",
+  "source_sha256": {
+    "include/visions/population/fluid.h": "9091e367877a8040ca524bca442a6eb46c39f3de0f0ba09c4a772004912f5887",
+    "src/population/fluid.cpp": "d89f8fc04045921a4d2f56ee5e2c8a16cc02876abdb52f35990e8dbba7a5b05e",
+    "src/population/fluid_kernels.cpp": "34d476d0a1439f1f4c95a82bbd1ba4d1f80cd612af5a9815a4b43c78239b3952",
+    "tests/population/test_fluid_parallel.cpp": "9f18a714f740925446a1483b3060d5cb64632ba7f173bdd05d50270a551a38d7",
+    "tests/population/reference/fluid_serial.h": "987c120b23327d0a9b0daacae9f268a6b3155f71704ab5fc728d523b34e5382d",
+    "tests/population/reference/fluid_serial_scene.cpp": "283333f32d9ffd40106a24552eecd11d61e5a0fcc3e9cf5ae3c87a149f7a94de",
+    "tests/population/reference/fluid_serial_kernels.cpp": "10840a35dc018e928bce260621a0946106a85fdb20f752924f0a5456783913e3"
+  },
+  "normal_flags": [
+    "-std=c++17",
+    "-O2",
+    "-pthread",
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "focused": {
+    "check": "third_clock_wrap",
+    "wide_oracle_checks": 640,
+    "scene_cases": 4,
+    "scene_updates_each": 8,
+    "serial_shared": "EXACT",
+    "historical_wrap_change": "EXPECTED",
+    "status": "PASS"
+  },
+  "default_replay": {
+    "check": "parallel_summary",
+    "models": 2,
+    "presets_per_model": 3,
+    "lifecycle_seeds": 2,
+    "updates_per_case": 320,
+    "cohorts": 5,
+    "exact_full_frames": 132,
+    "update_render_new_calls": 0,
+    "status": "PASS"
+  },
+  "current_hashes": [
+    {
+      "check": "final_hashes",
+      "model": "first-order",
+      "preset": 0,
+      "state_hash": "5233533016c8df03",
+      "frame_hash": "4e275914b3566b99"
+    },
+    {
+      "check": "final_hashes",
+      "model": "first-order",
+      "preset": 1,
+      "state_hash": "e3ba1b9e0c189dec",
+      "frame_hash": "f9ddf41eee2f7bde"
+    },
+    {
+      "check": "final_hashes",
+      "model": "first-order",
+      "preset": 2,
+      "state_hash": "75d887e65e2aae24",
+      "frame_hash": "15131b7c1d6b3fcb"
+    },
+    {
+      "check": "final_hashes",
+      "model": "maccormack",
+      "preset": 0,
+      "state_hash": "540d23a0ffc59aff",
+      "frame_hash": "64db63d2c9ce0662"
+    },
+    {
+      "check": "final_hashes",
+      "model": "maccormack",
+      "preset": 1,
+      "state_hash": "4149716e91c09d9a",
+      "frame_hash": "9cc446da618f7e83"
+    },
+    {
+      "check": "final_hashes",
+      "model": "maccormack",
+      "preset": 2,
+      "state_hash": "1321ea084269b6ec",
+      "frame_hash": "ee063fc745170508"
+    }
+  ],
+  "default_frame_hashes_vs_prior_parallel_receipt": "EXACT_ALL_SIX",
+  "state_hash_change": "INTENTIONAL: bounded third-rate clock is new authoritative object state",
+  "reduced_seed_oracle": "PASS: both dye models, seeds 0xffffffff and 0xffffff37, preset1, eight updates each; complete Arena agrees with untouched canonical reference using seed%393216",
+  "arena_bytes": 79872,
+  "additional_target_scene_object_bytes": 4,
+  "clock_modulus": 196608,
+  "clock_increment": 193,
+  "maximum_intermediate": 196800,
+  "hot_path_64bit_arithmetic": false,
+  "canonical_reference_commit": "075ae24b4abe50eece9f3182ea1119d2c4ce87cb",
+  "reference_scope": "Canonical Arena/pixels match before its erroneous overflow; candidate hashes compare with candidate serial/shared cohorts. Former overflowing seeds intentionally change.",
+  "independent_helper_receipt": "tests/kernels/evidence/fluid-phase-independent-review.json",
+  "sanitizer_scope": "Actual helper sanitizer receipt is linked. Current full-scene sanitizer and target qualification are final integrated CI evidence. Earlier timing/sanitizer cohort remains separately source-pinned.",
+  "retained_prior_timing_receipt": "tests/population/evidence/fluid-parallel-qualification.json"
+}

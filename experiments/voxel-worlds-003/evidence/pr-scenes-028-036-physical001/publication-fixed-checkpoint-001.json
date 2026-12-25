@@ -1,0 +1,3252 @@
+{
+  "outcome": "PASS",
+  "scope": "Closed fixed72/reviews/host research exact-byte publication; active trace excluded",
+  "checked_utc": "2026-12-05T12:28:07.268777+00:00",
+  "head_before": "7d9446cfb691287efe4ccadb7727d6bf0a9dd15c",
+  "installed_source_commit": "7d9446cfb691287efe4ccadb7727d6bf0a9dd15c",
+  "firmware_source_tree_sha256": "718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410",
+  "firmware_inputs_unchanged": true,
+  "excluded_active_paths": [
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/trace-072-001",
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/trace-072-001-tools"
+  ],
+  "staged_file_count_before_receipt": 809,
+  "staged_files": {
+    ".gitattributes": {
+      "bytes": 4192,
+      "sha256": "aef75b24ffa6c679571cc19d3c07c39a07563c698f3bc817a541c302b59147bd"
+    },
+    "README.md": {
+      "bytes": 16077,
+      "sha256": "729f5cfc7f1a4eb12ac2b5b72c26f3b09839f1a86ef1ed1af7580bd2928f7c4c"
+    },
+    "docs/CURRENT-STATE.md": {
+      "bytes": 26446,
+      "sha256": "8537a872f94f0c65ad085456467ad71961e5a8eb60050fb8951023061cb9b7f4"
+    },
+    "experiments/voxel-worlds-003/evidence/async-display-physical001/.gitattributes": {
+      "bytes": 59,
+      "sha256": "81b3a83510315b7846c0e62803c424555de823ffdea37d20de09f8c1acd57e01"
+    },
+    "experiments/voxel-worlds-003/evidence/async-display-physical001/README.md": {
+      "bytes": 11560,
+      "sha256": "7df71eee0a505032c11e8dd95a872d7278c3b02dd54228ae7d0dcd53d8a0ac23"
+    },
+    "experiments/voxel-worlds-003/evidence/async-display-physical001/analyze.py": {
+      "bytes": 4299,
+      "sha256": "53690a83ff8299ecdb3d66c1cbfe871cb07ee19992a5d67247fc71b28c0de250"
+    },
+    "experiments/voxel-worlds-003/evidence/async-display-physical001/capture.py": {
+      "bytes": 7837,
+      "sha256": "bdf3d0a95e2ca31c1917c226bb7344ae5e0108f6d0fa45acb37a3f0adcaa2126"
+    },
+    "experiments/voxel-worlds-003/evidence/async-display-physical001/display_rig.py": {
+      "bytes": 15731,
+      "sha256": "10a3cde57c282805862635e2e459c9add9be796d6159da5252e461fcdf7b4d5b"
+    },
+    "experiments/voxel-worlds-003/evidence/async-display-physical001/freeze.py": {
+      "bytes": 3137,
+      "sha256": "7bb4eba21f64e5453e56cf0caa69b80eb19e49061f6518c34dbc598cfa8fd9ac"
+    },
+    "experiments/voxel-worlds-003/evidence/async-display-physical001/offline-plan-001.json": {
+      "bytes": 1290,
+      "sha256": "8751ea820be830313fc1db5c06c4c947caeddd06de5c790600346f687ded077d"
+    },
+    "experiments/voxel-worlds-003/evidence/async-display-physical001/offline-tests-001.log": {
+      "bytes": 723,
+      "sha256": "af92e89dbe8c35b72a6a30b7d6d83d6a1a754dc9eaee606b807c5fa5d1702b56"
+    },
+    "experiments/voxel-worlds-003/evidence/async-display-physical001/offline-tests-002.log": {
+      "bytes": 945,
+      "sha256": "051c9224f8743f3ba704f0af9ffcff10420b41972cdca3959ddd196846c51ef8"
+    },
+    "experiments/voxel-worlds-003/evidence/async-display-physical001/offline-tests-003.log": {
+      "bytes": 1086,
+      "sha256": "5a0e51f183a094bb07f25e47dae6609265ffd6aca1b231b40dc2d0160af64652"
+    },
+    "experiments/voxel-worlds-003/evidence/async-display-physical001/offline-tests-004.log": {
+      "bytes": 1086,
+      "sha256": "a999b0adbe76150220ede79efe34312755d922d0fea8d7f1041ccb7c83f432c4"
+    },
+    "experiments/voxel-worlds-003/evidence/async-display-physical001/offline-tests-005.log": {
+      "bytes": 1086,
+      "sha256": "e3a48f25be40c67e9e52fd85b786c116d831247c24a3438d3cad74c481643cc8"
+    },
+    "experiments/voxel-worlds-003/evidence/async-display-physical001/offline-tests-006.log": {
+      "bytes": 1086,
+      "sha256": "2cd2b730d1d3bb00cfbe9d6f02e8db3b80a413a030edd31b372a1020c3950802"
+    },
+    "experiments/voxel-worlds-003/evidence/async-display-physical001/provenance-001.json": {
+      "bytes": 6332,
+      "sha256": "b09639361f032788c6e79c99a9501cdbd7c1b5feb4195f3ea564dc2d697816de"
+    },
+    "experiments/voxel-worlds-003/evidence/async-display-physical001/test_rig.py": {
+      "bytes": 15629,
+      "sha256": "8061cfe9b8d6b54b1593b7048d11c80ba7be77fd69297b57d50ef6e7c49a03c3"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/.gitattributes": {
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/.gitignore": {
+      "bytes": 13,
+      "sha256": "32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/README.md": {
+      "bytes": 3430,
+      "sha256": "20de905ed3bfe55329ab655f4484b699591065c70354907cf9e399d45a7cc493"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/SOURCE-LINEAGE.json": {
+      "bytes": 563,
+      "sha256": "b2003acdbf31549e8a0df55af6928a9656d8100c580d813295ea04e0b0038391"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/analyze.py": {
+      "bytes": 7353,
+      "sha256": "e0bb83249b41d5fb9cd05c662bec994c8eb26ebf959fe2be838942beb41a4153"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/audit_ready.py": {
+      "bytes": 2940,
+      "sha256": "8f2f162dbd609ca1c853f6c3b20cde55933425b1e04f909b7ab5321df3168866"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/baseline-preflight001/results.json": {
+      "bytes": 3814,
+      "sha256": "294badf5584f2c5117f69432bcadb7eab48db33dee5542871784d988444df1b3"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/baseline-preflight001/uart.jsonl": {
+      "bytes": 4456,
+      "sha256": "951ef8d27a1bbe17b67c7fcfdb8e5eeb1ffb9b12eda66a4edc0df0be3545b683"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/build-native.ps1": {
+      "bytes": 1889,
+      "sha256": "e6142007c2453aad4a1f4a22eac1089f3b3c8dc8abf5dfb05a87fbc625b5e553"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/candidate-image-001/README.md": {
+      "bytes": 3517,
+      "sha256": "87a2ecfffedbe14f47585feadcccfd31e48c8f47d4c01356d5bdc539731e0b9d"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/candidate-image-001/firmware/boot_app0.bin": {
+      "bytes": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/candidate-image-001/firmware/bootloader.bin": {
+      "bytes": 17536,
+      "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/candidate-image-001/firmware/firmware.bin": {
+      "bytes": 972032,
+      "sha256": "0e0c5e7d3d7263d8d329994496f3971fbfe13d6c3ccb7a8b5b1c5d111390fde4"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/candidate-image-001/firmware/partitions.bin": {
+      "bytes": 3072,
+      "sha256": "ab7a19ebb0ea19e684687802f2d8f199225a270c6b7dd72d73e8a8876f382e73"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/candidate-image-001/manifest.json": {
+      "bytes": 2752,
+      "sha256": "598186adf3b76692e2afce30a9f33f64557107772979b059f10e552224f84ce0"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/candidate-image-001/ota-app-only/README.md": {
+      "bytes": 1535,
+      "sha256": "1389d36ce8ecf41d1c2e7f4951257ef3ad74ea2e6db0d139ef3c6762dcac68be"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/candidate-image-001/ota-app-only/firmware/firmware.bin": {
+      "bytes": 972032,
+      "sha256": "0e0c5e7d3d7263d8d329994496f3971fbfe13d6c3ccb7a8b5b1c5d111390fde4"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/candidate-image-001/ota-app-only/manifest.json": {
+      "bytes": 1794,
+      "sha256": "ea9ab4cad25727dc4bc17abe1162e3435eb486298479ecaa4921fc8175119d48"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/candidate-image-001/partitions-dual-ota.csv": {
+      "bytes": 208,
+      "sha256": "79b5ddf11d975662d8a7a3ceb4297bcd7d3afeca04caed09cce293d781929f73"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/capture.py": {
+      "bytes": 9871,
+      "sha256": "f6d315fbfcb159fcf193b7de8e247da9f3aa8bfc3ed3ee1c6da8442611a98c15"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/catalog.json": {
+      "bytes": 14003,
+      "sha256": "f18ddc1e3a92b04696c4ef0a4ed0d09761d1beb51666a7d4f1adb39e3973c225"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/check_install_offline.py": {
+      "bytes": 2073,
+      "sha256": "8da214219935a23fd3f75d5ace236a55acb284508dd2b3139ea1f965a4d7a5e0"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/debug-symbols-001/elf-map.zip": {
+      "bytes": 8195217,
+      "sha256": "c05815a881edd269b30f3eb6ccd39127bac35003032569a8226e417eb2c228b4"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-072-001/results.json": {
+      "bytes": 7915224,
+      "sha256": "a6a81fcc5e2e3cc435040e3432c8c4ab8a32e4873360c0514297cfcbc83fe266"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-072-001/uart.jsonl": {
+      "bytes": 9598431,
+      "sha256": "72672f82850290bd2bde926f7905e2cbf3849107929da48e46776807a8206da8"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-analysis001/analysis.json": {
+      "bytes": 215119,
+      "sha256": "21e21512e2a33e81f9710916631c44d25f6fc1d07a1e7430a2ccfc0035b08bed"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-analysis001/groups.csv": {
+      "bytes": 37965,
+      "sha256": "64ce86c679b628c230fb05da7a2493c30d18f0719f76b65136344701242851ce"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/aether-cosmos-p0-s1095062595-f126.png": {
+      "bytes": 15636,
+      "sha256": "e2910c807e1b2aef06529d253de1855b3e8bf9b14f31471541d503cf6b2b518a"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/aether-cosmos-p0-s1095062595-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "50ba94f9c1c467918bab76d49f09145de408ec0f311a42f2d4faab3dd398da22"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/aether-cosmos-p1-s1095062595-f126.png": {
+      "bytes": 16095,
+      "sha256": "caa8672da23769484e8cf61b6341543ea87e6d93e1aa5c59775ac07c3a712af1"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/aether-cosmos-p1-s1095062595-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "643221714ee9c605083689f0eca054270514c2d37da4fd99d09d85b5d3caa7ec"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/aether-cosmos-p2-s1095062595-f126.png": {
+      "bytes": 15101,
+      "sha256": "7938791dfe276b83f6f6d331ad556481777c013e2af9367d6182f85080c789e7"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/aether-cosmos-p2-s1095062595-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "352c4b5c09e944fa6b4d10291a83495cde8e3b72cae2b4d653c50c6240e6d12a"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/aether-ecology-p0-s1095062597-f126.png": {
+      "bytes": 12797,
+      "sha256": "5d97d157c0bf66830dc1c8f8bdcaf4189f047a8d69fef1f722cb10426168e1d3"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/aether-ecology-p0-s1095062597-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "8ed8618236687125eb7d548aad93dcd71b7c1b5dc8e37de45abe0d92ac9ec67d"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/aether-ecology-p1-s1095062597-f126.png": {
+      "bytes": 14283,
+      "sha256": "0cdd1b60d95c9eda52c578e8bfb15fe6a37c9acbfe2237fc26e8a0edfa870642"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/aether-ecology-p1-s1095062597-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "52959475ddcfe000869d79c0f696d073fb41670dd3cad645b85a54cfff51d394"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/aether-ecology-p2-s1095062597-f126.png": {
+      "bytes": 13212,
+      "sha256": "6af1c1070eae89317728f09f4336c4ce1da68ec13323337072281ee0a9f6aa1e"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/aether-ecology-p2-s1095062597-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "ef09ad3fc2f68b0a6c6ce228eaf694ce5b40d268f2bbd396711c34df4718ef48"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/aether-storm-p0-s1095062611-f126.png": {
+      "bytes": 15076,
+      "sha256": "7a99ecf383af96cbd11cce8e47ca4275fa4dbea0579f2e657f5e2b2c82e3b073"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/aether-storm-p0-s1095062611-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "290e625e5ff31f922f4d6f8aa029cfa985b7f98caa959f3305cbf70e7ae5639f"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/aether-storm-p1-s1095062611-f126.png": {
+      "bytes": 13619,
+      "sha256": "34b63c54ca58b73c5b957dd8ab2bb910c0da33d06f8454349ed4be900adf5c9f"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/aether-storm-p1-s1095062611-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "c9ee69366ecfe7b79a003e16175b15f3c48af788f023110cbe00500564239acb"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/aether-storm-p2-s1095062611-f126.png": {
+      "bytes": 15862,
+      "sha256": "8ec974a1af4faae63c3027249781800f24f70a7fe3dc0b58f911eca55da27801"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/aether-storm-p2-s1095062611-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "58a5fd98fd18a134becd6fe54a06415e746032d64d1a9701ebacfbbe9778fb42"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/atlas-biomes-p0-s1096043586-f126.png": {
+      "bytes": 16433,
+      "sha256": "8700097e5a87d1403c4882acdd906c539f9bafae5439e41e1680f89276cf84d2"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/atlas-biomes-p0-s1096043586-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "ac81edf00642bc94699f9f9b803951ef16bf24a345b5760b259cc7c12ca193a0"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/atlas-biomes-p1-s1096043586-f126.png": {
+      "bytes": 18848,
+      "sha256": "6ec782247a4a0b643ac5afe4301d0d7ad5fea2cd6a2534c64d159d23f6495b1b"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/atlas-biomes-p1-s1096043586-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "073f70ba5707b36d191f56a7b6cea70fff7fd9bb5579e5e492552e66beabe4ca"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/atlas-biomes-p2-s1096043586-f126.png": {
+      "bytes": 21696,
+      "sha256": "754ec1215cb1938b99b3fd4901f662bee340e4edba0a9a750ed9f58650dca638"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/atlas-biomes-p2-s1096043586-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "37b950d14caec4943ff8bac9a8f3709e8d7110ebba2a126fd1a443e936cd82b3"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/atlas-celestial-p0-s1096043587-f126.png": {
+      "bytes": 22325,
+      "sha256": "6c976cdcd91fa0cf7786f8697a67af3e0cdd1b4b9882b4ace8734f160e498a33"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/atlas-celestial-p0-s1096043587-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "bcd4b732f097e170015cd1ebe4c7a1b3bb35fc6c663711990916b3c084cf82df"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/atlas-celestial-p1-s1096043587-f126.png": {
+      "bytes": 15578,
+      "sha256": "88d3755990c1f61f2bda2c9fdbac8a2f4c98a9ead3027ad9006d53b11f8f334d"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/atlas-celestial-p1-s1096043587-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "f7a776948c584f043b2f2388ab4b6526e97a2f96d5c84bc56683018d3a42e547"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/atlas-celestial-p2-s1096043587-f126.png": {
+      "bytes": 18124,
+      "sha256": "4587a6177007e19605a171b2bda30c61c85f8fa1a88575469e2837516859f62c"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/atlas-celestial-p2-s1096043587-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "45e634800417fa71dfdf58c60a9a8f597907097a091ca3966e0dd273aa86fb7b"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/atlas-voyager-p0-s1096043606-f126.png": {
+      "bytes": 18673,
+      "sha256": "a915fa2b50ed347c28b424b7f81f57a7c052f26c00349cc30b4ff59bb7276043"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/atlas-voyager-p0-s1096043606-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "b9a72081ffdea5fe1cf5fe90ce25a893c96cce8310c821688a551a9319c338ab"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/atlas-voyager-p1-s1096043606-f126.png": {
+      "bytes": 16491,
+      "sha256": "c9bab27916cac04e4a8aa31245c7baf7f550fc0a13906a4315fa0cd96c93131c"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/atlas-voyager-p1-s1096043606-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "c5854af6008630b84f02e93c8fad49d392dcb12890984ae4c48b03d85216d03d"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/atlas-voyager-p2-s1096043606-f126.png": {
+      "bytes": 22862,
+      "sha256": "12426890e6287cdb0420248628db79fc8b88b2a609866ccce69a9c50c817721e"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/atlas-voyager-p2-s1096043606-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "0b76b06c95490e75be192894bae837adfdb8b0b686de93711cedd8489444ad37"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/hydro-mirror-p0-s1213809741-f126.png": {
+      "bytes": 10013,
+      "sha256": "37e726a69ff2b8493514dbc1981e98a871178e19fb59ce5ec874271634205676"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/hydro-mirror-p0-s1213809741-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "6a1da92c58b8800851f86bd77302d802d71d024f8341902025bdef364230e0fd"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/hydro-mirror-p1-s1213809741-f126.png": {
+      "bytes": 11561,
+      "sha256": "4bade4b61dc075daf4b1d07c4188c303463f08107c753274cebe12052c0e878d"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/hydro-mirror-p1-s1213809741-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "b260af7fc219556dc0fdddd0699954e5fb855cbf1a495e8184220251917baca0"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/hydro-mirror-p2-s1213809741-f126.png": {
+      "bytes": 12747,
+      "sha256": "9b882db77664afa4b03aeee37fee1f3aaec56d24f51fb06239cce5340460470f"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/hydro-mirror-p2-s1213809741-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "62da2639d73ce047516496f6d7b9d0981ad120a18a99b342a8a463003458791b"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/hydro-rivers-p0-s1213809746-f126.png": {
+      "bytes": 13794,
+      "sha256": "04fbdd754f0c389beba419a855db0205f772a937a198df40d2610a5ff60f830b"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/hydro-rivers-p0-s1213809746-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "0f0f245fc90ebbf046ad2a858f9033c194659f314c77f7166b1899afe796b5df"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/hydro-rivers-p1-s1213809746-f126.png": {
+      "bytes": 13038,
+      "sha256": "68d4d51326eb0fe507cc8b0f8dd013ce61f3a6b6a31088b14fe6f185d4419704"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/hydro-rivers-p1-s1213809746-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "3b0a5289ba03ce03ddf036899692b12b3af32a4286a5ce0c043340efe98f82a5"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/hydro-rivers-p2-s1213809746-f126.png": {
+      "bytes": 16094,
+      "sha256": "e37d5a2758d0ed79eef2fcdde10faddf90b7a19370ea1d9552e786c4a84b54f5"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/hydro-rivers-p2-s1213809746-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "af86b9aae1c0ec1063122e6e274d100f19aeb898947359fc5d5ae2ada3bb370a"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/hydro-shoals-p0-s1213809747-f126.png": {
+      "bytes": 10508,
+      "sha256": "eaa1959088a133d7a7cfb59b28e1ac09d8454d3ee204983e0cde2aaea37b2a43"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/hydro-shoals-p0-s1213809747-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "95ebd23183524cb02bf7200b510fce41056333bff49d8a868126ee91af71cd7f"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/hydro-shoals-p1-s1213809747-f126.png": {
+      "bytes": 13186,
+      "sha256": "801240c368dd4c5aaeef26e88ed2335b1fff47b58ec596f9f9a1ee6084301479"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/hydro-shoals-p1-s1213809747-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "7c36149b4dc98fd489c6b636b71711af4a970f0ea371123c2d7fa60fc8d26714"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/hydro-shoals-p2-s1213809747-f126.png": {
+      "bytes": 10823,
+      "sha256": "960ac92dfd50b06ef345e822b65c388461ebba880feb24494ecd68fbc20819d4"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/hydro-shoals-p2-s1213809747-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "d2a93709bc7428daa9dc023abad6b82f317405ad0775c59a0d1b6a7bda60f18d"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/kinetic-cosmos-p0-s1263095363-f126.png": {
+      "bytes": 9488,
+      "sha256": "0f06225334e1d87bdad078065fb8f75a13ef677a7bdcd77f73795333dc14d1a9"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/kinetic-cosmos-p0-s1263095363-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "cda88f45f3d678575eee8590a52b0b8b3b18a301f36445dc4d8a7d2e8753ccac"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/kinetic-cosmos-p1-s1263095363-f126.png": {
+      "bytes": 9350,
+      "sha256": "5e8490383bf74798aea00aafc839a2641b971488b66fa42d362dd001afd978f3"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/kinetic-cosmos-p1-s1263095363-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "fdea3a205bef387e775bb85a8a9a1bf06d5eb6a57a06f1eb663b0ba4f2a0752f"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/kinetic-cosmos-p2-s1263095363-f126.png": {
+      "bytes": 6742,
+      "sha256": "0a5b39a2eba4b33f6b8e9da67c3e6081d6d6b58461a8b3ef0a85ecf9f4dcbe30"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/kinetic-cosmos-p2-s1263095363-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "a9bfdffae439b8e410e16da3858f04e00eaab972e22a10a1939b8da206f731cf"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/kinetic-life-p0-s1263095372-f126.png": {
+      "bytes": 8785,
+      "sha256": "1c20d09d8555facde61674103130ec08d7d63103f692905f1d3cefa50e6706d3"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/kinetic-life-p0-s1263095372-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "fa1dfacf2d4a25be5a875211654035fe607b3d79684e08eabdb440ec3b92771e"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/kinetic-life-p1-s1263095372-f126.png": {
+      "bytes": 10289,
+      "sha256": "9ae0ec88f60590e97ff0a90ab16675636d6fc6cdda5fc76bcfb24d89678018ad"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/kinetic-life-p1-s1263095372-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "4c765bee40a80df3125c45ec269acb1a2c911505fe948c936bdda6e21495124d"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/kinetic-life-p2-s1263095372-f126.png": {
+      "bytes": 8517,
+      "sha256": "cd932a62e09a783ecc50458b310c1eb0f0cb271bd15e137cc3ea1b626f1b7b68"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/kinetic-life-p2-s1263095372-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "1325f85065cd4d065e22132d16b1b3285ab55eb19122c0d9996e96bc397edc4b"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/kinetic-machina-p0-s1263095373-f126.png": {
+      "bytes": 8684,
+      "sha256": "f669f75280296de0e1d704ca83b165fb6782cc2892cdc1b57824ebf5e763d1e1"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/kinetic-machina-p0-s1263095373-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "a084b9d2f3903b57eb57ba2f96e1839b0d1ee52deca28c37b161e6430f104844"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/kinetic-machina-p1-s1263095373-f126.png": {
+      "bytes": 9079,
+      "sha256": "a29f7314147d53a6ea2f9e526ecc823f00758f0cf0f6a429d82e5de8158b2b32"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/kinetic-machina-p1-s1263095373-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "87f6a26a3e3861a2299eaab17589c4e537a390575444702877d1cd1430d9f0bb"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/kinetic-machina-p2-s1263095373-f126.png": {
+      "bytes": 7754,
+      "sha256": "d4c008e99e2c74de5f136754844d8b363940fca8c83bfae22222c734e2ccfd89"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/kinetic-machina-p2-s1263095373-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "d5f97f3f8d6aa6273afd4028ab1a85438471bd080f1302549ac75ce02b3a215d"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/manifest.json": {
+      "bytes": 51741,
+      "sha256": "8b2502fdc543c2b42651bc71c078f3a0e1beb55971907e25b522c2818045a59f"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/native-commands.jsonl": {
+      "bytes": 130950,
+      "sha256": "af41207e5c62b18eb1c61f5b1dc04f9a68686c28b3256be6a010ef8aa695a141"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/nimbus-climes-p0-s1313426755-f126.png": {
+      "bytes": 16227,
+      "sha256": "1a2c8874face0072857b66b6eec8282856bea579a12736383a45cecfeca741b7"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/nimbus-climes-p0-s1313426755-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "8143b5bcf8ce1ac10f80d388256efd28c03c8eea2e17d9884180168b1e1f8b95"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/nimbus-climes-p1-s1313426755-f126.png": {
+      "bytes": 14077,
+      "sha256": "86b71ec46d688a8d79b234c7cf277a9db9d20823981a14e14576e455e194f275"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/nimbus-climes-p1-s1313426755-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "06bf3567897c3e95c1e5000b895db38ca0c1784fb10f97c95dec62943d4f54f4"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/nimbus-climes-p2-s1313426755-f126.png": {
+      "bytes": 17565,
+      "sha256": "fa78646302e4fbea816427f14252f4cca4f9379c4b3cc22412e23baf6b446b90"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/nimbus-climes-p2-s1313426755-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "8c0289bdeae3c68bab6e83fa4df9140e2165b4813703e7d8b7e99b9b85b04b45"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/nimbus-expeditions-p0-s1313426757-f126.png": {
+      "bytes": 23282,
+      "sha256": "46f955166d01c7816b8358ea31f99d4156f7a0f1ccd02a9d61502e5afa7bb87d"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/nimbus-expeditions-p0-s1313426757-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "6dbc6dfcd941d4b646f5595cb63ee215fca9481936db0e1c3b97f989d2ed00a4"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/nimbus-expeditions-p1-s1313426757-f126.png": {
+      "bytes": 18303,
+      "sha256": "84ffdf0f4e865f6a2ec97a359487f83e6eaea42611f3cb5eb57dc522a3a4edc0"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/nimbus-expeditions-p1-s1313426757-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "dc37dc806cbd23f151c01541949b9112f6af3f38b23a9f10f0aa3bfd177d5c1b"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/nimbus-expeditions-p2-s1313426757-f126.png": {
+      "bytes": 24968,
+      "sha256": "6301f7c10aebe9ef7c0092e64a434796f4130a497d66f7cbaa9ff2e67804b2ac"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/nimbus-expeditions-p2-s1313426757-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "ec0b26f4588ca16826dd57efba8f6890ec5c8f06498a26d74a9fa1178454ad1e"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/nimbus-skies-p0-s1313426771-f126.png": {
+      "bytes": 15537,
+      "sha256": "d995befe62d330c78bf3df4ddd2dd5280dddb0f3a49efc9fd4d642738b4b970e"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/nimbus-skies-p0-s1313426771-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "6b22837bda323be50941decaab754ba178a262d4a183f6a99c9b193dc99e366e"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/nimbus-skies-p1-s1313426771-f126.png": {
+      "bytes": 21769,
+      "sha256": "dd8e6403240e50b6ff91f26425af549ca66ae6c59bbb64c31b3b95a205bd6ef3"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/nimbus-skies-p1-s1313426771-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "a033ce39042f65b8d260c063d24147bdb3e60a20c90c2ea5388e80d70a010ff8"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/nimbus-skies-p2-s1313426771-f126.png": {
+      "bytes": 24538,
+      "sha256": "94df553742d1a7e428fe67e2a9c7709f5a703cc9ac3247290e88465db375ebde"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/nimbus-skies-p2-s1313426771-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "30b3dcc5442807aae486de6c3aad8fdae99984e75201e851fc94ae0b87fe0488"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/radiance-expeditions-p0-s1380009029-f126.png": {
+      "bytes": 14047,
+      "sha256": "d3310486798f30c9802c0cf96e9d96324fdf6e5ff9bf8727d0c555d1cd23f780"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/radiance-expeditions-p0-s1380009029-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "bc1659a3550973d84b8271d6b8694dc3f335b085920a917d3493df187bc00102"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/radiance-expeditions-p1-s1380009029-f126.png": {
+      "bytes": 14253,
+      "sha256": "2694f8e6bd1f6d3404e0add90c2a86a7c3a15a3400752531fa8e62224f15b77a"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/radiance-expeditions-p1-s1380009029-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "600953a24482cf8e36586a2496f374c40aeb21935794a7a47189336622721346"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/radiance-expeditions-p2-s1380009029-f126.png": {
+      "bytes": 14763,
+      "sha256": "70724cbbecc8bb2f940636db12e559f19da58eef6f21566842a8ad6b638265b4"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/radiance-expeditions-p2-s1380009029-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "864b8e5967313c34a8b329e4dc83857a838c91a8d724b256252014902576a4f0"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/radiance-nebula-p0-s1380009038-f126.png": {
+      "bytes": 11637,
+      "sha256": "3a78b75bd303ef361b309a37f21a87c506f0a319fa3ab0c8f382eb904be80e5c"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/radiance-nebula-p0-s1380009038-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "4fe2eb3b8e32acece9ec3c0fb46f48a8c45ebab9e301c155934d704d3c92e517"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/radiance-nebula-p1-s1380009038-f126.png": {
+      "bytes": 17304,
+      "sha256": "b2cf0767ca4435844866c9d4e7625697d49d9597f2a41e0c438b0dec4b56a1b7"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/radiance-nebula-p1-s1380009038-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "9ecca1ae6c52f4904c018f94f97ad60edec054ce30b9fb62497a84357e48c01b"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/radiance-nebula-p2-s1380009038-f126.png": {
+      "bytes": 9392,
+      "sha256": "7c2dba10eeef2fe7fd15cb89a9f4e327c8dcf83300c6df7d0d9ff2859c81f9e8"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/radiance-nebula-p2-s1380009038-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "8c0ea03f80ae8891bc0f22450a6775ace4110a42464fe663172c54ba72b69e21"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/radiance-polar-p0-s1380009040-f126.png": {
+      "bytes": 8379,
+      "sha256": "79fa875e3f8e7a767f354953e80a4270a5472d570a6fe4559baadabe7fae7043"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/radiance-polar-p0-s1380009040-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "dbecb83fedce7af2997f6f70bd799decf62bc4ce145bb9c7411ff3de14a8ff61"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/radiance-polar-p1-s1380009040-f126.png": {
+      "bytes": 12797,
+      "sha256": "9dca04eb1c4c255def412585d84233654810c90b7ab1c5ae02081ffe005709de"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/radiance-polar-p1-s1380009040-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "9acd258400f47c4ed5bb613fd9a0645d24bfd07769196122e29de534bb0b23dd"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/radiance-polar-p2-s1380009040-f126.png": {
+      "bytes": 7978,
+      "sha256": "0028c4483e9dbb03841fa0b14dfe011b4836b87da916e18e0459514ed7bff075"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/radiance-polar-p2-s1380009040-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "e356ced38b9c301daa89069fc13cc8ef59bd4be13f7ed0b228b4300a209f6d80"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/strata-depths-p0-s1398035012-f126.png": {
+      "bytes": 24727,
+      "sha256": "4e395c7a4cb47843d5f696f13fa9615b1b3ac407891056facbeb571f10d3cb47"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/strata-depths-p0-s1398035012-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "95a92d118b5cc33df73ab09769b495f7655d291a94a5da40b1977064da810b90"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/strata-depths-p1-s1398035012-f126.png": {
+      "bytes": 22433,
+      "sha256": "3e11d98c32848ee3c78338727f02929394b8b142d613f87de84dd06e5d36b9a3"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/strata-depths-p1-s1398035012-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "95565f7c23d0436302424a9290e81858b61615ad506da155974bb1e05e19b321"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/strata-depths-p2-s1398035012-f126.png": {
+      "bytes": 24661,
+      "sha256": "028364967141c984af0f358c501ddcf199ebcd845a6f564b7b6bb240134c62db"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/strata-depths-p2-s1398035012-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "71e25be8a021ceb2d7602ef685375af6be87c091083239482d0fb6fced5b5718"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/strata-frontier-p0-s1398035014-f126.png": {
+      "bytes": 19578,
+      "sha256": "bfa5e6d54829a863b68db9bc2ae44baefb6bb50a175011068caf42d888c10a55"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/strata-frontier-p0-s1398035014-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "ee00b60c2dab456d54780b3c04b4b6acaf791257c1236f3f47efb7f66684a9c4"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/strata-frontier-p1-s1398035014-f126.png": {
+      "bytes": 18225,
+      "sha256": "6c12e1eebb52d3cc6d0a30dd63ed1ef4912b1a9acc5f09594c3358db188c305c"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/strata-frontier-p1-s1398035014-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "eff9d9419bfb12b5bf66f0e86c25460ea1e693ae132972dd70f0efb42c9d9085"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/strata-frontier-p2-s1398035014-f126.png": {
+      "bytes": 24099,
+      "sha256": "72ef31737205700b921b9f4b82848bedbe04e86a2bc24d701e8c0ef61d740887"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/strata-frontier-p2-s1398035014-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "67da4def6fb7115a4ab7c3276855f3e970cbc5696015a7a2f91463c27aff8422"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/strata-skyworks-p0-s1398035027-f126.png": {
+      "bytes": 17197,
+      "sha256": "43c7d45cc901dea975ba304bfd7fdb2b9c793fb0ece196262a698ba3198ce19c"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/strata-skyworks-p0-s1398035027-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "00a586219d8398e5bf04d90bef7e1654088f63c03f77aabe3f82c2b7e5c16962"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/strata-skyworks-p1-s1398035027-f126.png": {
+      "bytes": 27238,
+      "sha256": "2586c25a350c383504336ee21d1ca74bf48a9da16aa4f5259910b3d1b59ada48"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/strata-skyworks-p1-s1398035027-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "07d25ffba32f8f423d40d167b0d34c7332f13f03a239049fa88aad26fec30684"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/strata-skyworks-p2-s1398035027-f126.png": {
+      "bytes": 14475,
+      "sha256": "e9a3cfbebfe9fe6ca09ccc2b79c59f3ba00faa786641183440c3910aa15ff8d4"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/strata-skyworks-p2-s1398035027-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "45fede7978497bf9188d57a410ab213388676e0fb33278f5781aa45bde7823a9"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/volume-horizons-p0-s1448037448-f126.png": {
+      "bytes": 7609,
+      "sha256": "f1445c16aaa08a0f5fbcf3b0f36f8e37be3389884220714baf92340e92c10155"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/volume-horizons-p0-s1448037448-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "566c6d2987be3afa4346273d35adbb8f9e20351d636096ff8ce8a74fed26aa62"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/volume-horizons-p1-s1448037448-f126.png": {
+      "bytes": 7413,
+      "sha256": "9f9d0c6bd823c36fe11b3859dd9aaa45029e698d77873f3366459a6161860f87"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/volume-horizons-p1-s1448037448-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "a94d86da59e07f03a51442b33f49795c562f7f0f1fd939bd77f05253b753f9d9"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/volume-horizons-p2-s1448037448-f126.png": {
+      "bytes": 5413,
+      "sha256": "a16fb38866c7eef78152c8664d7809b86fd78d61df6ff74cd32ec3511f6b6a83"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/volume-horizons-p2-s1448037448-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "801c1f8b0b446f97ff896c1a5c25271e018e415c25aa81d9cf2018bef5521760"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/volume-life-p0-s1448037452-f126.png": {
+      "bytes": 7248,
+      "sha256": "8d62de540aa7688be1dfc7dbc7f2ecad3b82dcdda337e6344ade10793b445e18"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/volume-life-p0-s1448037452-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "9dca2eb01cd0301deb40ac7eeef652b4f0862bb539fd4f41fb983c221c10643c"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/volume-life-p1-s1448037452-f126.png": {
+      "bytes": 7463,
+      "sha256": "840ef8214e006f13d865caee638a1f609381117788783c7b77b58ca21b671899"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/volume-life-p1-s1448037452-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "68755091b225cb1c55bfc72360a2a067de4693b1a718bb5ca06e463b5a390225"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/volume-life-p2-s1448037452-f126.png": {
+      "bytes": 13056,
+      "sha256": "086598cffdf0c7a155a6c3abcce1daf231ef20c6e2ba2eb132be80e7c098658f"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/volume-life-p2-s1448037452-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "0336701460757891a975794240d526dd70ca2e639f9be3039b35d24abac72762"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/volume-relics-p0-s1448037458-f126.png": {
+      "bytes": 7563,
+      "sha256": "d22160bcc641d30ade0657237a8cf643fec3b98ad107cde7d5b66e68fc485d2c"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/volume-relics-p0-s1448037458-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "501fc8ef99d55a54d63103e32a67f27c7bcd4be7cef71498f65a95d8cde14434"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/volume-relics-p1-s1448037458-f126.png": {
+      "bytes": 11448,
+      "sha256": "1062bc2b8e2ed3e4757aa30c2b221c034cb22c178a38fb4c3754576158072874"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/volume-relics-p1-s1448037458-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "72c790e0d491b8167a86c966db0329f2c39d58beb9e73da71a66c965a2b2ec30"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/volume-relics-p2-s1448037458-f126.png": {
+      "bytes": 7773,
+      "sha256": "3ea66847b4935bac009e084ec697f9ed8bddd616c337c32237d60c8b2a93ea2e"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/fixed-oracles-001/volume-relics-p2-s1448037458-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "af7876e64006135c64c747258c9c31369913866bb207820cefc6896b09dcf620"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/generate_oracles.py": {
+      "bytes": 6186,
+      "sha256": "51892af8b211fe73a212c5c03b8c7ab8d0d0929456068cbf8d7b44daeebb62e8"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/install-candidate-001/01-preflight.uart.jsonl": {
+      "bytes": 4884,
+      "sha256": "7cce8d3a3c6cf514d15feb767971a51e8d6a596684641394d9a4f94c02baa9bf"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/install-candidate-001/02-commit-valid-retained-self-test.uart.jsonl": {
+      "bytes": 3564311,
+      "sha256": "7118e1aa73eff2ac4522a220add57831ea74797bb54b7e8c535dff4e76744aa7"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/install-candidate-001/receipt.json": {
+      "bytes": 13946,
+      "sha256": "972208c3595330b5d611409de11f0c25c879ab1c7e1317f50caa5c0006282794"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/install-offline-check-001.json": {
+      "bytes": 1048,
+      "sha256": "01b748c9feca89c4a4199141a3e60809deed624e470615b0fb1033bc2a11edbb"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/install.py": {
+      "bytes": 5518,
+      "sha256": "b562bfaacdc587fd1c5b6b8f9f301571a2c4dcb6d0d3ca5acb69bac881a8e6e5"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline001/child-output.log": {
+      "bytes": 1781,
+      "sha256": "1d31af2ed663e7037bea4c8023b9297c3d5396f15e01f859dea041bfffbb9272"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline001/receipt.json": {
+      "bytes": 3849,
+      "sha256": "09e654fbe3106b3a9e9ebf7658416d6632a94804df977d12b5294ade82af8f6a"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline001/sources/experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/SOURCE-LINEAGE.json": {
+      "bytes": 563,
+      "sha256": "b2003acdbf31549e8a0df55af6928a9656d8100c580d813295ea04e0b0038391"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline001/sources/experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/analyze.py": {
+      "bytes": 7353,
+      "sha256": "e0bb83249b41d5fb9cd05c662bec994c8eb26ebf959fe2be838942beb41a4153"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline001/sources/experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/capture.py": {
+      "bytes": 9871,
+      "sha256": "f6d315fbfcb159fcf193b7de8e247da9f3aa8bfc3ed3ee1c6da8442611a98c15"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline001/sources/experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/catalog.json": {
+      "bytes": 14003,
+      "sha256": "f18ddc1e3a92b04696c4ef0a4ed0d09761d1beb51666a7d4f1adb39e3973c225"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline001/sources/experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/pr_rig.py": {
+      "bytes": 10798,
+      "sha256": "fc5d9175e4f5653f4f7d610f7d1c36bba68cd7716cde356eb6a1e9bb52739ac4"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline001/sources/experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/run_frozen_capture.py": {
+      "bytes": 4358,
+      "sha256": "92ca8d7269b446b1114b2604641afce29b94ba7a7e4d294759ee758a68687c70"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline001/sources/experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/campaign.py": {
+      "bytes": 12524,
+      "sha256": "8d82c27405ff1868d0850603c10264cd60ddcdc4fc32a4db87f5fbd7dede3b55"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline001/sources/experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/generate.py": {
+      "bytes": 7077,
+      "sha256": "ca947d481efe99ac65a8a69247360d98ca63091a824496bde2bc89115a170520"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline001/sources/experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/batch_rig.py": {
+      "bytes": 16192,
+      "sha256": "7ca182e9680928fd7a64829fc56e6a0f32961a90dcd8f9490cbcdb08868bb578"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline002/child-output.log": {
+      "bytes": 37265,
+      "sha256": "332f220f49f97c384dbab8011c01dfb38b8b52320c229c996d72beb8943d9358"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline002/receipt.json": {
+      "bytes": 4153,
+      "sha256": "83125917553c539d3d18d512c8713a1de19d3ed0fb6b41f2a4f5999be870e79f"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline002/sources/experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/SOURCE-LINEAGE.json": {
+      "bytes": 563,
+      "sha256": "b2003acdbf31549e8a0df55af6928a9656d8100c580d813295ea04e0b0038391"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline002/sources/experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/analyze.py": {
+      "bytes": 7353,
+      "sha256": "e0bb83249b41d5fb9cd05c662bec994c8eb26ebf959fe2be838942beb41a4153"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline002/sources/experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/capture.py": {
+      "bytes": 9871,
+      "sha256": "f6d315fbfcb159fcf193b7de8e247da9f3aa8bfc3ed3ee1c6da8442611a98c15"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline002/sources/experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/catalog.json": {
+      "bytes": 14003,
+      "sha256": "f18ddc1e3a92b04696c4ef0a4ed0d09761d1beb51666a7d4f1adb39e3973c225"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline002/sources/experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/pr_rig.py": {
+      "bytes": 10798,
+      "sha256": "fc5d9175e4f5653f4f7d610f7d1c36bba68cd7716cde356eb6a1e9bb52739ac4"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline002/sources/experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/run_frozen_capture.py": {
+      "bytes": 4453,
+      "sha256": "2f97c9a19a88f039a6805e76b6ee9a96e13846c82977856d3a8f0ccf21d4af03"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline002/sources/experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/campaign.py": {
+      "bytes": 12524,
+      "sha256": "8d82c27405ff1868d0850603c10264cd60ddcdc4fc32a4db87f5fbd7dede3b55"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline002/sources/experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/generate.py": {
+      "bytes": 7077,
+      "sha256": "ca947d481efe99ac65a8a69247360d98ca63091a824496bde2bc89115a170520"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline002/sources/experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/capture_scene_matrix.py": {
+      "bytes": 24560,
+      "sha256": "638a74c81ffbd32c6a725df80a2334e038b8b813f0f53af33b0775fa47d7d666"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline002/sources/experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/batch_rig.py": {
+      "bytes": 16192,
+      "sha256": "7ca182e9680928fd7a64829fc56e6a0f32961a90dcd8f9490cbcdb08868bb578"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline002/sources/tools/source_tree_fingerprint.py": {
+      "bytes": 2903,
+      "sha256": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline003/child-output.log": {
+      "bytes": 37265,
+      "sha256": "332f220f49f97c384dbab8011c01dfb38b8b52320c229c996d72beb8943d9358"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline003/receipt.json": {
+      "bytes": 4153,
+      "sha256": "0c80587796abc260a9c287e38075a89e4e718f9f6501d15872d8f5b87df1b31a"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline003/sources/experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/SOURCE-LINEAGE.json": {
+      "bytes": 563,
+      "sha256": "b2003acdbf31549e8a0df55af6928a9656d8100c580d813295ea04e0b0038391"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline003/sources/experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/analyze.py": {
+      "bytes": 7353,
+      "sha256": "e0bb83249b41d5fb9cd05c662bec994c8eb26ebf959fe2be838942beb41a4153"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline003/sources/experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/capture.py": {
+      "bytes": 9871,
+      "sha256": "f6d315fbfcb159fcf193b7de8e247da9f3aa8bfc3ed3ee1c6da8442611a98c15"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline003/sources/experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/catalog.json": {
+      "bytes": 14003,
+      "sha256": "f18ddc1e3a92b04696c4ef0a4ed0d09761d1beb51666a7d4f1adb39e3973c225"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline003/sources/experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/pr_rig.py": {
+      "bytes": 10798,
+      "sha256": "fc5d9175e4f5653f4f7d610f7d1c36bba68cd7716cde356eb6a1e9bb52739ac4"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline003/sources/experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/run_frozen_capture.py": {
+      "bytes": 5913,
+      "sha256": "41be99afbff62b3e1e452c8aebc9b5a90910360f6da633081ce020edefa7b6c6"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline003/sources/experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/campaign.py": {
+      "bytes": 12524,
+      "sha256": "8d82c27405ff1868d0850603c10264cd60ddcdc4fc32a4db87f5fbd7dede3b55"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline003/sources/experiments/voxel-worlds-003/evidence/stormglass-lmn-physical-001/host-oracles-001/generate.py": {
+      "bytes": 7077,
+      "sha256": "ca947d481efe99ac65a8a69247360d98ca63091a824496bde2bc89115a170520"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline003/sources/experiments/voxel-worlds-003/evidence/voxel-scene-29fps-001/capture_scene_matrix.py": {
+      "bytes": 24560,
+      "sha256": "638a74c81ffbd32c6a725df80a2334e038b8b813f0f53af33b0775fa47d7d666"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline003/sources/experiments/voxel-worlds-003/evidence/voxel-update-batch-physical-001/batch_rig.py": {
+      "bytes": 16192,
+      "sha256": "7ca182e9680928fd7a64829fc56e6a0f32961a90dcd8f9490cbcdb08868bb578"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/launcher-offline003/sources/tools/source_tree_fingerprint.py": {
+      "bytes": 2903,
+      "sha256": "13de045b6f5868792f3116d2af3e2a727eef55ceac54aff1b5fadd84bd86b18f"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/native-build-001.log": {
+      "bytes": 13806,
+      "sha256": "38a1029498b48d2ca819d720fe64dc226a0eb629b5406cf2e39e8b35170d6f13"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/native-build-002.log": {
+      "bytes": 847,
+      "sha256": "8253667acd80e5cc6c880180a2dcffe10375f672296362378bbdf3ff08bd4a04"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/native-configure-001.log": {
+      "bytes": 1108,
+      "sha256": "eff3ca7907650071e17bb106750cd695bebc90f41c51ebfedabad3792171dd23"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/native-qualification-001.json": {
+      "bytes": 1534,
+      "sha256": "34d444919fa9d5e35c60b3c0c80c7211f817a0fff7e0caa15d96e8fcb98beb66"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/native-tests-001.log": {
+      "bytes": 7271,
+      "sha256": "e30c6ce8958dea3bdfcb33c323780c03e4cc1ef97f3340350b6576a943448d49"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/native-tests-002.log": {
+      "bytes": 508,
+      "sha256": "14703532aeec2a5d0763bb2e013e0b8b32afbef3851b5996f150a9f0cd9a8a76"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/navigation-check-001.json": {
+      "bytes": 119,
+      "sha256": "a32fa6aa5787715747dd80535b71e1f4ea26c38819b9c3f99ac5841fdf1f5eae"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/offline-fixed-plan-001.json": {
+      "bytes": 38516,
+      "sha256": "5b070824e7533d1f388d08ae341af5d33674152bfe94f314bbf84cc7826fe9c9"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/offline-fixed-ready-plan001.json": {
+      "bytes": 39052,
+      "sha256": "6dc3ad5b318a3db466906595c037be6f34652dd012ea276d1efc30315b76f6d3"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/offline-smoke-plan-001.json": {
+      "bytes": 1829,
+      "sha256": "a3345bc3b403ac52c432e2d3c07e194b15979c6da67713782008f107412e6505"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/offline-tests-001.log": {
+      "bytes": 10844,
+      "sha256": "5a57e8e5b7d10bad4193b93b6333331302d915a96ccaa04c65802e3b4c697b6b"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/offline-tests-002.log": {
+      "bytes": 1027,
+      "sha256": "9822808fb25ee0acceb0d18365e45b5a0e13dd3eca021e6feae28f73a1d66435"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/offline-tests-003.log": {
+      "bytes": 1170,
+      "sha256": "4015fda51b49a7de651a35d07e40fe08de6ea6017989377a91ea3dacce274c72"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/offline-tests-004.log": {
+      "bytes": 1259,
+      "sha256": "41b119c3957a1770dd6a84a1785585d89413057d0d0352520e6049989816f7d3"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/offline-trace-plan-001.json": {
+      "bytes": 38588,
+      "sha256": "8c610ac9bcb8117b98bc384be532fb6725a388edcad29661baf9fe1a81ef6883"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/pr_rig.py": {
+      "bytes": 10798,
+      "sha256": "fc5d9175e4f5653f4f7d610f7d1c36bba68cd7716cde356eb6a1e9bb52739ac4"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/publish_fixed_checkpoint.py": {
+      "bytes": 4101,
+      "sha256": "1462c5d5f568fc8d3da415fb4d899567b7a10db89bb637a7eb8bf30d1b657d27"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/ready-image-audit-001.json": {
+      "bytes": 34890,
+      "sha256": "69329732600c5cb5da23ffdba667384a097f5d7ff4307c5344ca3d1bae635cf5"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/record_native.py": {
+      "bytes": 1759,
+      "sha256": "ff08898743506af7138e119a3f95a2a6310ed6c73c1c558667f8f67147b2baa1"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/README.md": {
+      "bytes": 1476,
+      "sha256": "584acedba83f9f065f640aa7295c8fb918913a04c887420e41cfe657f1ba03c8"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/atlas-fixed-n126/all-72-native.png": {
+      "bytes": 1133337,
+      "sha256": "724fac9781e7c6175480ad399ae0221b79ad064fc1b43543c4405295cbd064a4"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/atlas-fixed-n126/atlas-manifest.json": {
+      "bytes": 2993,
+      "sha256": "cb98bdf31e39595484467f33f3c1cdf9f0c5d935f612f18411f6ff2a426ed1e7"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/atlas-fixed-n126/pr-28-atlas.png": {
+      "bytes": 191656,
+      "sha256": "20423d74e5f29f013439396c60326b8afd23618dbe2e5889f203c3a2b34267a7"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/atlas-fixed-n126/pr-30-strata.png": {
+      "bytes": 217985,
+      "sha256": "c733fac701d6fd28266aeaa38f37f863f989862dda3d6eed0faa53964f79f7d8"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/atlas-fixed-n126/pr-31-volume.png": {
+      "bytes": 92188,
+      "sha256": "8dd524519edfd90b73d9dd23839945c23a9996f25b812c26ba2453831f7d4bf9"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/atlas-fixed-n126/pr-32-kinetic.png": {
+      "bytes": 94873,
+      "sha256": "d3a5f4e0adcddfbdc5b43d183102c885e024b5bf080d0cdb4438aa8e2859cf7b"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/atlas-fixed-n126/pr-33-aether.png": {
+      "bytes": 151002,
+      "sha256": "a770b0ff9818770e05b08b92fd89b6942b09ae3cdc2dd0f05c4f6f4c2509b29e"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/atlas-fixed-n126/pr-34-hydrosphere.png": {
+      "bytes": 132996,
+      "sha256": "49afc7316340607b784b283159f97ad7d7956e1dfd046d13ae58c40577ac3f01"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/atlas-fixed-n126/pr-35-nimbus.png": {
+      "bytes": 198698,
+      "sha256": "aa1477b1910ff8de7d7ac6f0843f8cd19f5d1f86970161eda667aa321bd21254"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/atlas-fixed-n126/pr-36-radiance.png": {
+      "bytes": 134810,
+      "sha256": "063795ad7e80d388ba8e591d3be870debc40e61cfd9b3bb3f7e7c6a6f33def8b"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/fixed-report-001/FIXED-RESULTS.md": {
+      "bytes": 4432,
+      "sha256": "98eed46ef8593c48afbdbece3900da8af4209fa950cd77a47b65e6baca777ca7"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/fixed-report-001/fixed-manifest.json": {
+      "bytes": 8097,
+      "sha256": "9f9803830f8cf7e1e9d90012d273ecf012788df95e0e2205edb7667e3e654f21"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/fixed-report-001/fixed-phase-budgets.csv": {
+      "bytes": 850,
+      "sha256": "246a08c4da3ed508fcaf9ba5de723f8b6e1f717069b16d35e5d4d12aeccdf01c"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/fixed-report-001/fixed-pr-cadence.png": {
+      "bytes": 52518,
+      "sha256": "9bc15dd7d41de543fee68899f084ea552bdd2ffdd737c80ba09251e7d7293d59"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/fixed-report-001/fixed-pr-summary.csv": {
+      "bytes": 1019,
+      "sha256": "d9428b61af3bdfbc5a8afefca5347ed6e941fc999df52d935dcdd58892cafb0c"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/fixed-report-002/FIXED-RESULTS.md": {
+      "bytes": 5058,
+      "sha256": "bf413453d6eb3f6573e085ffb9136b62beee731f7ff9077e09acc14c9f5227c4"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/fixed-report-002/fixed-manifest.json": {
+      "bytes": 10081,
+      "sha256": "5f66becdbe74bafecfeb697d8bb20cd36ccdd8cdae2d44d237e47afd38df432f"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/fixed-report-002/fixed-phase-budgets.csv": {
+      "bytes": 850,
+      "sha256": "246a08c4da3ed508fcaf9ba5de723f8b6e1f717069b16d35e5d4d12aeccdf01c"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/fixed-report-002/fixed-pr-cadence.png": {
+      "bytes": 52518,
+      "sha256": "9bc15dd7d41de543fee68899f084ea552bdd2ffdd737c80ba09251e7d7293d59"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/fixed-report-002/fixed-pr-summary.csv": {
+      "bytes": 1019,
+      "sha256": "d9428b61af3bdfbc5a8afefca5347ed6e941fc999df52d935dcdd58892cafb0c"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/report.py": {
+      "bytes": 50302,
+      "sha256": "74d75b2c02302f0d84057d7b5aa91d309e779e1f7432a7100c6c6244c3d35fc9"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/run_frozen_capture.py": {
+      "bytes": 5913,
+      "sha256": "41be99afbff62b3e1e452c8aebc9b5a90910360f6da633081ce020edefa7b6c6"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/smoke-001/results.json": {
+      "bytes": 159174,
+      "sha256": "a2e56797e4a4bff5797dedb4e270fa0e935d257429da58fd581a2b17ca2a0ca6"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/smoke-001/uart.jsonl": {
+      "bytes": 185844,
+      "sha256": "6aa8298a8c9739c3074b960cf7406fc8eea69f9f9f0f9583eaa12d6cd289f929"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/smoke-analysis001/analysis.json": {
+      "bytes": 4600,
+      "sha256": "cec7a7aa914940ddcca7351c3b8645080ef674a088f6e0ec61dbb527cd3a2b49"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/smoke-analysis001/groups.csv": {
+      "bytes": 1967,
+      "sha256": "f768f2e7d73a476bbc08468c2ffe4bd90e0ab155e798265180e976bcac6e5395"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/smoke-oracles-001/atlas-celestial-p0-s1096043587-f126.png": {
+      "bytes": 22325,
+      "sha256": "6c976cdcd91fa0cf7786f8697a67af3e0cdd1b4b9882b4ace8734f160e498a33"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/smoke-oracles-001/atlas-celestial-p0-s1096043587-f126.rgb565le": {
+      "bytes": 153600,
+      "sha256": "bcd4b732f097e170015cd1ebe4c7a1b3bb35fc6c663711990916b3c084cf82df"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/smoke-oracles-001/manifest.json": {
+      "bytes": 2267,
+      "sha256": "16e6209668aecdff0b3c7915e26496fe2705e67ac6808d1a120eb9f1a1f2eed2"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/smoke-oracles-001/native-commands.jsonl": {
+      "bytes": 1827,
+      "sha256": "a489db33993f5d8ce2c4fcdda0b2abfec3894fda26abd2efe3851ebcf733b661"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/target-build-001.log": {
+      "bytes": 16333,
+      "sha256": "bc1067fa2362fa6c223ba923f4f1c75e66d9dc04c584ec0a1b9bbcedee1d8765"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/test-roster-correction.patch": {
+      "bytes": 3719,
+      "sha256": "558e7afbc272c0cc969a8d58a7bb598767438da2f247d7bb8a00450743f28c97"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/test_rig.py": {
+      "bytes": 12179,
+      "sha256": "cea7db2224cac2b8001c1c3809afa6666cf7ac4b5df11328eda83ba5367fe6f7"
+    },
+    "experiments/voxel-worlds-003/prototype-lumen-marsh001/PROJECTION-NOTE-001.md": {
+      "bytes": 1885,
+      "sha256": "17f5b97105b69a22401f3db897cb0063049e23f89cb6cbe1ea76f1d5291cc852"
+    },
+    "experiments/voxel-worlds-003/prototype-lumen-marsh001/evidence/projection-note-001.json": {
+      "bytes": 396,
+      "sha256": "3de21e91e4bfe79cf9ff2e5c2195b943d7315fa312ffe2f131e6317646a6568e"
+    },
+    "experiments/voxel-worlds-003/research/async-display-rig-peer-review001/.gitattributes": {
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "experiments/voxel-worlds-003/research/async-display-rig-peer-review001/.gitignore": {
+      "bytes": 21,
+      "sha256": "ef2d3a662976b2c26a55d13b98b4be552bc693a37d446e8f29db5ea5b32a3b90"
+    },
+    "experiments/voxel-worlds-003/research/async-display-rig-peer-review001/README.md": {
+      "bytes": 9991,
+      "sha256": "5a4cd35cb5b47dcbf19244c8a27ec2362aeedcb1c69508b8d4c7db902e7a40b8"
+    },
+    "experiments/voxel-worlds-003/research/async-display-rig-peer-review001/REVIEW-PLAN.md": {
+      "bytes": 2640,
+      "sha256": "e8e23feddcbbe72caec3b231873b4bdd473a17987b03b2ca8aafc09b850e60bc"
+    },
+    "experiments/voxel-worlds-003/research/async-display-rig-peer-review001/commands.jsonl": {
+      "bytes": 14622,
+      "sha256": "227d6ec20ca471410e382de91ea75432924257564f4566134f9310196518a48e"
+    },
+    "experiments/voxel-worlds-003/research/async-display-rig-peer-review001/results.json": {
+      "bytes": 1254,
+      "sha256": "dcd4c643be9b51f007f9d33bdc8051f1d9da61b1b827bd56ec870b6d301bd027"
+    },
+    "experiments/voxel-worlds-003/research/async-display-rig-peer-review001/review-receipt.json": {
+      "bytes": 1215,
+      "sha256": "54730ead1deac67d279ca1ff39682933d51be33d12ab36d81d7e02dec69ba9ad"
+    },
+    "experiments/voxel-worlds-003/research/async-display-rig-peer-review001/review.py": {
+      "bytes": 6671,
+      "sha256": "c13ce250afcc92471277c1bd42d9ff2ecaf947f4859271549f5662e0ae309904"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/.gitignore": {
+      "bytes": 21,
+      "sha256": "ef2d3a662976b2c26a55d13b98b4be552bc693a37d446e8f29db5ea5b32a3b90"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/CMakeLists.txt": {
+      "bytes": 516,
+      "sha256": "c8d2eaa84c50aada987edd07f08827485a3a8d1d9d8c0ae3e3efa45c92b89278"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/MATCHED-CONTROL-NEXT.md": {
+      "bytes": 3214,
+      "sha256": "d708ffdbbcd29af3f127e42f2b8a2434db17be9010259b6e277a125da771c3db"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/README.md": {
+      "bytes": 6572,
+      "sha256": "389fd96d7ecf189fc229a49080906e56941fce7419cc582229ffa2e92918e084"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/evidence/commands.jsonl": {
+      "bytes": 23417,
+      "sha256": "55b8beccc5a954982eb97787a5340710aead6105811d6c83bb99af5ce3ab7ad5"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/evidence/geometry.log": {
+      "bytes": 385,
+      "sha256": "92f3cb5bd95793e17bae8a39fbb42ed861dce962c69c7b50586c76b561dce884"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/evidence/native.log": {
+      "bytes": 334,
+      "sha256": "d3abc205fd25a87b855e625affa42f917974f959d8e5bd4ab43adec966254f71"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/evidence/results.json": {
+      "bytes": 47099,
+      "sha256": "a2f4ed68d6febdcd2d3a4b5d59b79d6ad7c7d457cb5045c1ccbf636b3e857c17"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/evidence/target-size.txt": {
+      "bytes": 397,
+      "sha256": "4c7377e6e4e2d27d0832b8f3084e756df3d62cdcb433ec0bb0b435c8276e6f22"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/evidence/target-symbols.txt": {
+      "bytes": 2395,
+      "sha256": "7007c31411165b56f2c4cef6dab31d8b91671066995fe034ccddfcf547f19ab4"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/evidence/target/lumen.d": {
+      "bytes": 17185,
+      "sha256": "b2cf88b0f7d41d2e36cd7ab88bef092f5d5ca83bd771cae5fa7ea78624e5a982"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/evidence/target/lumen.o": {
+      "bytes": 36392,
+      "sha256": "2915e484fc7b8c0074bc758bf353f7dea079e6305f44e38c7c8eee0c43934eea"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/evidence/target/lumen.su": {
+      "bytes": 1948,
+      "sha256": "4373fa3b9f8f3f52d9900aa0fe73f46ae19dd95fa06cb8664cce1ff149c5702e"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/evidence/target/sine.d": {
+      "bytes": 10555,
+      "sha256": "a477b00622f414802450712e6ba29244dccdef6489167bbda2ad0d5023cbe9a9"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/evidence/target/sine.o": {
+      "bytes": 1464,
+      "sha256": "327e36cbf3014acb233d426c46127107612cf20ca3e240cbde75cfcad34ded49"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/evidence/target/sine.su": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/evidence/target/size-probe.d": {
+      "bytes": 17314,
+      "sha256": "a772602524a282abe3762f1438675b60a4d423ea161870ba578423896aceec1e"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/evidence/target/size-probe.o": {
+      "bytes": 36580,
+      "sha256": "01cadc00620836273a50f524373035edd0ed3abdef4e1622f93009993bfa6dea"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/evidence/target/size-probe.su": {
+      "bytes": 1948,
+      "sha256": "4373fa3b9f8f3f52d9900aa0fe73f46ae19dd95fa06cb8664cce1ff149c5702e"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/evidence/workload.jsonl": {
+      "bytes": 8990,
+      "sha256": "5ccfa757ce6fbc6b2f9f918c085b1d2c93f5354d86ea148bbbf5e4fd4bf3b92f"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/geometry.cpp": {
+      "bytes": 2740,
+      "sha256": "6aba23a8a5e2bbdec30b3b1f003c659d024a75c9975ee1e0888543c9b754bb55"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/review-receipt.json": {
+      "bytes": 3700,
+      "sha256": "41f935bbe0e9ec0615ff3a74f941fd9d44c87511a9a3404d0dee92c030c0e1b1"
+    },
+    "experiments/voxel-worlds-003/research/lumen-marsh-peer-review001/review.py": {
+      "bytes": 5001,
+      "sha256": "c834f66e06a350dccd52e0953678a1ad36fe13783a11e6f96fd86dee05f4d657"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/.gitattributes": {
+      "bytes": 133,
+      "sha256": "61d54f3b4d0ecb8d9bc647e84623f21ba616f337a97bf4087a1e2d22a8a0a826"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/README.md": {
+      "bytes": 3631,
+      "sha256": "c1579cd542ea64f713fd0154ed2a6717f137fae536381f43c1745990b2ab921b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/.gitattributes": {
+      "bytes": 57,
+      "sha256": "641e428936180e06016e5cc28c71ba6dee690437407061c2d051557b40f822cb"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/INTEGRATION.md": {
+      "bytes": 5817,
+      "sha256": "3f6230bb3bdad895985f363b43105344a3f3f8fd9c1e223221f1f75962a98637"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/README.md": {
+      "bytes": 7402,
+      "sha256": "2500ba52868de811785ff8eb5d45c02712074ca4dba699a6f15319835ff5ec37"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/baseline-imports.json": {
+      "bytes": 1801,
+      "sha256": "b6b59f90c97f67a3147749cde5eeda7bedc1843ebc34eddef0354b9f262ecaaf"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/baseline-imports/include/visions/population/atlas_voxel.h": {
+      "bytes": 240,
+      "sha256": "57a1a906b506045bdc0e239e559508f87dba2ecea77e25ff1a1778ad5d5a16c0"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/baseline-imports/include/visions/population/strata_voxel.h": {
+      "bytes": 233,
+      "sha256": "c7ad4cca133cf04f211464997a4b08fe710f471f9fa1d271748a368a42e7d66a"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/baseline-imports/include/visions/population/volume_voxel.h": {
+      "bytes": 1072,
+      "sha256": "783bddc39a9efb6d9fc1789855327501e7a8fcb44ff73741b636c584c0aa87c9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/baseline-imports/src/population/atlas_voxel.cpp": {
+      "bytes": 18286,
+      "sha256": "30166d7a7f6f0dc0236ea682fc1becb51d4eb3ff0a2e05ac9483860f2bae09b4"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/baseline-imports/src/population/strata_voxel.cpp": {
+      "bytes": 15340,
+      "sha256": "762bb673f615440495526e58f49c9c2451687f511bce52a39ce7ed1a6e915f77"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/baseline-imports/src/population/volume_voxel.cpp": {
+      "bytes": 16914,
+      "sha256": "cc8335db06c49e66e36146730cd8b2b661c5d10d9429ed7071e4767556ff95d4"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/environment.json": {
+      "bytes": 380,
+      "sha256": "4f4b190c951b9c9ad875311ca9661dc260ffaa3b48e4ce982d6ca3c597e74342"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-biomes-0-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "644ebfab163d862760e13119b6791e791cec430161341c1d488d0026c285e4b1"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-biomes-0-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "644ebfab163d862760e13119b6791e791cec430161341c1d488d0026c285e4b1"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-biomes-0.png": {
+      "bytes": 16207,
+      "sha256": "f8c6cf72b8cc3cb9ae2c4abe02fb909a377f121028a1fef64fab6aeca5e490cb"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-biomes-1-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "6628d3396839c18243833d676bc654d5ea4c88d6bbe8890e38fe3f3a0aeacdc3"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-biomes-1-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "6628d3396839c18243833d676bc654d5ea4c88d6bbe8890e38fe3f3a0aeacdc3"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-biomes-1.png": {
+      "bytes": 17991,
+      "sha256": "605ce4773d10528ffc3ec8cdd7618f856f6db8b0283b62fa8d23a62300db043e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-biomes-2-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "e4e49e07f76e4c74be1596aaa3fd574f4f608f5ead1084abe1d98a6a126ede21"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-biomes-2-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "e4e49e07f76e4c74be1596aaa3fd574f4f608f5ead1084abe1d98a6a126ede21"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-biomes-2.png": {
+      "bytes": 21764,
+      "sha256": "a5c69240e41ba068374aedf6cd37f379e5efdf4dbd6a8a44541b7050310fc8a0"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-celestial-0-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "ea09860590f7f5661cf288364eeb66836537ba0901daad57d355c20684375555"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-celestial-0-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "ea09860590f7f5661cf288364eeb66836537ba0901daad57d355c20684375555"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-celestial-0.png": {
+      "bytes": 22386,
+      "sha256": "fd4a652978f12aaafce7d6e3aa8f55fc8620ed6705bf4cbccd5a1aa5f95d11a2"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-celestial-1-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "8f8dc8b5dca6d53e0995f3f0ea040e005c4da3ffa606304d2a706a15f7760483"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-celestial-1-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "8f8dc8b5dca6d53e0995f3f0ea040e005c4da3ffa606304d2a706a15f7760483"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-celestial-1.png": {
+      "bytes": 15772,
+      "sha256": "763994a428daab6e921424671a885c590ae9d9394e2f79c5dff4cd54a608b943"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-celestial-2-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "ee3ae6bf2f14e6dc89391886275643357d5c57f98b5d89cf38e9919a9dc51fd5"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-celestial-2-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "ee3ae6bf2f14e6dc89391886275643357d5c57f98b5d89cf38e9919a9dc51fd5"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-celestial-2.png": {
+      "bytes": 18045,
+      "sha256": "001705931778cb458281e6fb3be929efeb37ec5392a26946d79f906aef495b1b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-voyager-0-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "d6b4bd0cc591fcbbfeae051e887f86d54ccc8988ce972768b30dbc3bf7d93f1b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-voyager-0-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "d6b4bd0cc591fcbbfeae051e887f86d54ccc8988ce972768b30dbc3bf7d93f1b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-voyager-0.png": {
+      "bytes": 19687,
+      "sha256": "c6099bf96112bf861a736dcfc502e8d6d00326ad2ba560e65500ff0d8679e7b4"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-voyager-1-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "94450ffbd7248c4f3256119b49516ef8ba2df59f77228580531e6cbb5f2e6669"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-voyager-1-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "94450ffbd7248c4f3256119b49516ef8ba2df59f77228580531e6cbb5f2e6669"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-voyager-1.png": {
+      "bytes": 17040,
+      "sha256": "e5e1c9b9481d94ef0c566800bf877557252c2b90e20e3cc4edde1c5dcd2db963"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-voyager-2-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "a1d1d302457aecd8d961f61383452f4e21cbb5a91be5ec6cc53c7c95b95dd0fc"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-voyager-2-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "a1d1d302457aecd8d961f61383452f4e21cbb5a91be5ec6cc53c7c95b95dd0fc"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/atlas-voyager-2.png": {
+      "bytes": 23414,
+      "sha256": "157385890c3a5642af2462af27719b41dced7337b6f1a514f4d68610aa8610b8"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/manifest.json": {
+      "bytes": 82073,
+      "sha256": "46dc092199e7340c087df0623407017c704823210fa6db5028c19a7947bc1d67"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/pr-28-contact.png": {
+      "bytes": 183121,
+      "sha256": "bb10b900ac9c17b70eca584e5ab068f9d5f88ee101e26dc8ade38cd08500b2a4"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/pr-30-contact.png": {
+      "bytes": 205593,
+      "sha256": "8e1b8d8e1106330595daef28775e36572563939eabc64e39bce9c4b3682e90b3"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/pr-31-contact.png": {
+      "bytes": 79583,
+      "sha256": "5d94e116ced98ac40ccd7cce80e129daa6ba30754c75e4072ad5c42358ae165d"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-depths-0-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "15637e91ec8f7072b5ed9f99a05000558900b5fc2154bd7d13def846f8f0496e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-depths-0-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "15637e91ec8f7072b5ed9f99a05000558900b5fc2154bd7d13def846f8f0496e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-depths-0.png": {
+      "bytes": 24329,
+      "sha256": "a1014179829a264cbffed1340cc6e7d268cb8059a207a9eb3864eecd7b9c718d"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-depths-1-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "0a56ce0af9bf460d44e66eb144a18c2f8763701ea9e1032e771c62e5e7b671a9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-depths-1-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "0a56ce0af9bf460d44e66eb144a18c2f8763701ea9e1032e771c62e5e7b671a9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-depths-1.png": {
+      "bytes": 21672,
+      "sha256": "12fde351f9bf570212deca1154d90e2bba87e8369d9f6fab1aae4485759c4505"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-depths-2-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "1e80e46bd2ee2eb84971bd63b17529f8e0a0bd7232ceb98d712d3129cc4c745c"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-depths-2-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "1e80e46bd2ee2eb84971bd63b17529f8e0a0bd7232ceb98d712d3129cc4c745c"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-depths-2.png": {
+      "bytes": 23994,
+      "sha256": "3f1a01d4a0c4528fa8b30bd9eb64e81e522e394360fedddf47b455a2918fd86b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-frontier-0-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "60b35280b5e2f7888341786bfd37972dfc5276fc792e740140b4d486d969da97"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-frontier-0-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "60b35280b5e2f7888341786bfd37972dfc5276fc792e740140b4d486d969da97"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-frontier-0.png": {
+      "bytes": 20843,
+      "sha256": "6dc460d2edf9069a5f633ee67d3b9d221e7a17d8b68c5a1be83cfc2dc289baa5"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-frontier-1-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "6b5de2d1ebfcde520a7c2477d47d2f43234570094ea00729e3dd5ca8943759dd"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-frontier-1-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "6b5de2d1ebfcde520a7c2477d47d2f43234570094ea00729e3dd5ca8943759dd"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-frontier-1.png": {
+      "bytes": 17579,
+      "sha256": "dc77297a14b6fee4fdb2be6e775074a34652629e60e566fed7a1cd4f900a0230"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-frontier-2-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "0beee36d53612893e1decd66f6030a06120f85747171bf03692532f7d425a1b7"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-frontier-2-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "0beee36d53612893e1decd66f6030a06120f85747171bf03692532f7d425a1b7"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-frontier-2.png": {
+      "bytes": 24563,
+      "sha256": "c33a890c9deecf4202b2b01fe75c403e67197b916d80b2569d3fe3b2a1aa7762"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-skyworks-0-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "b22477f35d9c0f4187e0aee3791769274d3c96006aa31bed25838b944aae9f05"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-skyworks-0-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "b22477f35d9c0f4187e0aee3791769274d3c96006aa31bed25838b944aae9f05"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-skyworks-0.png": {
+      "bytes": 15563,
+      "sha256": "83af4e8886c43e4facb0f92ec1ea546a6f8551426541577a5aa40397dc85aa05"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-skyworks-1-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "21b47adfee4137115324c4614cb1debc298d1d3078b42089fa2d2102f13bba68"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-skyworks-1-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "21b47adfee4137115324c4614cb1debc298d1d3078b42089fa2d2102f13bba68"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-skyworks-1.png": {
+      "bytes": 27979,
+      "sha256": "e46a877abf04f58f09ee0647d84833fbd7d9d9698d28be9e0e9b60b4ba635820"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-skyworks-2-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "0488cc0eb8e38f6ef00a0c134e931446b3ab39fb00c11ddbe007140677a8f299"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-skyworks-2-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "0488cc0eb8e38f6ef00a0c134e931446b3ab39fb00c11ddbe007140677a8f299"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/strata-skyworks-2.png": {
+      "bytes": 14107,
+      "sha256": "c602af67f112359f516a0bd73d2536702593bc0a6576031090ab9f59656d1a79"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-horizons-0-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "75464a46b29cf5a1fc29b478047b38bf17c1fd9dc9c0eba2c00efc1f04b19185"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-horizons-0-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "75464a46b29cf5a1fc29b478047b38bf17c1fd9dc9c0eba2c00efc1f04b19185"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-horizons-0.png": {
+      "bytes": 7553,
+      "sha256": "09fa954af99352717dd4ff28804088f6b67265d483a955be2c10cfbfd35a937d"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-horizons-1-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "d943ba447fe25bf99716ba31a41d3808b925ce7de186994c71786a6409e51f82"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-horizons-1-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "d943ba447fe25bf99716ba31a41d3808b925ce7de186994c71786a6409e51f82"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-horizons-1.png": {
+      "bytes": 7175,
+      "sha256": "41dec1d4815e6edb190e66755302a243bcd834036c564bec23afa31c09111074"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-horizons-2-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "a99b250d96ca05288caad017d4624c6e86702d2def1bdf9688ce002e769f7663"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-horizons-2-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "a99b250d96ca05288caad017d4624c6e86702d2def1bdf9688ce002e769f7663"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-horizons-2.png": {
+      "bytes": 5457,
+      "sha256": "2b9cbc95d3231b3e525be7b36272c1a2dad0b6e90f49f6f9a59621f9ea9cffec"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-life-0-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "ebbc403ac1c40daca23b42c2e3f9b8a3e88d9cf9c797df8dba5544344188845a"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-life-0-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "ebbc403ac1c40daca23b42c2e3f9b8a3e88d9cf9c797df8dba5544344188845a"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-life-0.png": {
+      "bytes": 6192,
+      "sha256": "94536b674abce22ba7700119d356303a4d2192746bb51237e58fcb280983d340"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-life-1-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "8a2f24d30befa6a037b11798eb1ceaafe0ab9bbb2b428eab2778d54710ba74a9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-life-1-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "8a2f24d30befa6a037b11798eb1ceaafe0ab9bbb2b428eab2778d54710ba74a9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-life-1.png": {
+      "bytes": 6715,
+      "sha256": "8813fbcc6a2571c8c0d386e58dce88da19a8c9075b2354367e8f600970d9588d"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-life-2-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "8195dae9e02bf53b65ced68c3b8a239c1babd40e933aa3530bc380d52c006e31"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-life-2-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "8195dae9e02bf53b65ced68c3b8a239c1babd40e933aa3530bc380d52c006e31"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-life-2.png": {
+      "bytes": 12488,
+      "sha256": "4f613b65674cc332b57e1463f4def57c687774a1ddfe5a18a0f4d603ebde9b81"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-relics-0-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "7bbc45af36e8759068cd03a6a75d89eb868f9580eca6210c5091548fa7b2ab26"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-relics-0-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "7bbc45af36e8759068cd03a6a75d89eb868f9580eca6210c5091548fa7b2ab26"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-relics-0.png": {
+      "bytes": 8182,
+      "sha256": "21af359b881c8594f82c6a9b00ecc037643d53643a24457d86ad990a61246558"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-relics-1-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "5c3693eeaf1a5648ce39d869d0e6f55e8526eb845c1dff23c0bd49e59a43c582"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-relics-1-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "5c3693eeaf1a5648ce39d869d0e6f55e8526eb845c1dff23c0bd49e59a43c582"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-relics-1.png": {
+      "bytes": 11888,
+      "sha256": "5cf32cb807c198ef5c54d024edd9a41b6dcd4efabf255d4485303631c6fdd6e5"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-relics-2-compute0.ppm": {
+      "bytes": 230415,
+      "sha256": "ac70aa8c42d78614facbdad8a7291a7fe82baf5f1474b1bfd0361e8006b1066c"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-relics-2-compute1.ppm": {
+      "bytes": 230415,
+      "sha256": "ac70aa8c42d78614facbdad8a7291a7fe82baf5f1474b1bfd0361e8006b1066c"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/native-previews-001/volume-relics-2.png": {
+      "bytes": 8269,
+      "sha256": "298f4e956cbe5a6e679f6d88b9ccf40893d489d66b54cae49a5daca6d5d1d991"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/pr-28-LastTest-001.log": {
+      "bytes": 20699,
+      "sha256": "5d177c7ea36011bfd45096f2b8e208ae1d01030fc64b20c2a381957305b3d7c5"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/pr-28-native-001-0.log": {
+      "bytes": 6025,
+      "sha256": "ed0832fa459da0e4c6395d92b6d5fae2cd3274d60f3c44a00bf566aa0204b4ab"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/pr-28-native-001-1.log": {
+      "bytes": 680,
+      "sha256": "4cc67effde57487dc8a7b5158ede1a317a69eb1b426400a155d22b8848c827f2"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/pr-28-native-001.json": {
+      "bytes": 1282,
+      "sha256": "12f1356a38c79956aa3e4eb8dd0b422d451ed81753f5bd3864dbae825daa6d02"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/pr-28-native-artifacts-001.json": {
+      "bytes": 1583,
+      "sha256": "b152f019b4c786246ca127239de85b5192a91ac6d3859db2517c645e61c614e6"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/pr-30-LastTest-001.log": {
+      "bytes": 22713,
+      "sha256": "6aad03adb3daff62f2577ce59987e0d43b723af47b2063a75e8694744d65116b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/pr-30-native-001-0.log": {
+      "bytes": 6874,
+      "sha256": "c2e9530e7774e49cb553dc5870ea9a3781f2c118690e70a673e6a2ef5fda5d03"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/pr-30-native-001-1.log": {
+      "bytes": 681,
+      "sha256": "94aceede44b41e327ac7fcc838c5ca620fff2d02051edc83e2744efe3dd60597"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/pr-30-native-001.json": {
+      "bytes": 1285,
+      "sha256": "d6f170897bd99ee7624656444fd6c25f238064cdaf2030f264ec3cee7598aa6c"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/pr-30-native-artifacts-001.json": {
+      "bytes": 1584,
+      "sha256": "9126ed47725804d29e98a62b5c34c901fea7e28ac62e5ae45fd0cd064517bab4"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/pr-31-LastTest-001.log": {
+      "bytes": 24461,
+      "sha256": "cd7ae739ed2345aaae553a8f6e8912770ae7bbdc94fc7da5cf34331cad5bf43c"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/pr-31-native-001-0.log": {
+      "bytes": 6894,
+      "sha256": "a3954b95e65d453d77d2c54c5792949d66138d070a980f17b00693f390decbaa"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/pr-31-native-001-1.log": {
+      "bytes": 681,
+      "sha256": "06498ab4f35914c0a6b544a99d97c5742ead77b981975a40fcb2b1f78c87f632"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/pr-31-native-001.json": {
+      "bytes": 1284,
+      "sha256": "25d5befecd4fa8358c7a50b2a322d269ce597ab244db954f8f6f20d6b90b05f7"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/pr-31-native-artifacts-001.json": {
+      "bytes": 1584,
+      "sha256": "9c47f29184bff8c370dec01ff48b179776ffcc5a27b65a24d786e58284846303"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/reproduction-tool-0-001.log": {
+      "bytes": 207,
+      "sha256": "73f6fdf684a52f4f40540d29f4c0c5767b874b1e9a1525afa99d896c989d4734"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/reproduction-tool-1-001.log": {
+      "bytes": 88,
+      "sha256": "10a1d2e4167b50bd26ec5c8a3d2ddab996950ddca51ca33ea2064426f3e30bf6"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/reproduction-tools-001.json": {
+      "bytes": 1111,
+      "sha256": "2bbea09e119a2a17740445fb4220d1175b8cd062d2f44d7eb5a4de49f760a7ca"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/atlas-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/atlas-resources.bin": {
+      "bytes": 16,
+      "sha256": "78cafc0cffe67ee72856c2ba1e13cedf8edb32e8e133d4e26839ce5e93c3fc9d"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/atlas-size.txt": {
+      "bytes": 1345,
+      "sha256": "190ec24696df04229a00bd157b5ff76de65a35c3dd1cd0d20be5c5b2b59abb9e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/atlas-symbols.txt": {
+      "bytes": 1891,
+      "sha256": "dc569ccba4c2c1cb59048876de838654afe38ac408f7f8f08c0ca383dcc739a4"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/atlas.d": {
+      "bytes": 17011,
+      "sha256": "d01ed6d4616e0e3c9799a657d2875690f47ae505322c2eaa401680390d91d947"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/atlas.o": {
+      "bytes": 47716,
+      "sha256": "dbab99ae5aadfb4f2f3ea34aa3cefe09e4bd378ca0fd4722fb247ee02390b096"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/atlas.su": {
+      "bytes": 1796,
+      "sha256": "03f64fafb447acbca6ff5eccce655ed2f56628634e5b43e1c1d81a2380a63f4f"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/atlas_probe.cpp": {
+      "bytes": 303,
+      "sha256": "867a9ae2049d3415b0338831ee3a974068849d136a6a5e8f7fd4d7f32c92e894"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/dependency-hashes.json": {
+      "bytes": 123680,
+      "sha256": "6a719b531dee886586035308a51795e609c06b3b66d3e87ece60296cc335d37a"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/receipt.json": {
+      "bytes": 3882,
+      "sha256": "29b032caaea8f90b027d3b67dcf62287e405bcbf2180b4e474605bd0a09805d5"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/strata-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/strata-resources.bin": {
+      "bytes": 16,
+      "sha256": "78cafc0cffe67ee72856c2ba1e13cedf8edb32e8e133d4e26839ce5e93c3fc9d"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/strata-size.txt": {
+      "bytes": 1346,
+      "sha256": "2f01bdd05a020a83b808103645a392a4ba3aa9e97745a8cadbd66852c2a7f7bd"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/strata-symbols.txt": {
+      "bytes": 2003,
+      "sha256": "06b4f2571cbf9fdc5a73cbb20acb8a7cc10f0492e872a71d852b817393f385bc"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/strata.d": {
+      "bytes": 17015,
+      "sha256": "60223af5bb0d86672fa3fc3b293b6f138660b60c4ab8614a127dbe700f4c4486"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/strata.o": {
+      "bytes": 39036,
+      "sha256": "961ca119e73c335ced06dcd919863e08f3869a60b7e84ef4b5e3d0f5ace9b2c9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/strata.su": {
+      "bytes": 1930,
+      "sha256": "9a79471d89ae05216d01e869164e76262ee981e8d5322c21cdda166fdf88c394"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/strata_probe.cpp": {
+      "bytes": 306,
+      "sha256": "e54e8b4b636bbf89dace76363c99685961768bcb8366f5487795f6576e06bc17"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/volume-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/volume-resources.bin": {
+      "bytes": 16,
+      "sha256": "d9f3502a5f9572e80c4fd2ad72a1e63bd303a9e288bb8e7fd97ce2ce7e519763"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/volume-size.txt": {
+      "bytes": 1346,
+      "sha256": "9eb35bb956014f766f5f916f4b89729c4caed46dcb6f0edd4920e48831b41c1f"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/volume-symbols.txt": {
+      "bytes": 1902,
+      "sha256": "92c3f3eb8930958d1867a2299fb53240275bcbfa42e1cf5f597a992914bfe3b5"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/volume.d": {
+      "bytes": 17015,
+      "sha256": "23c1c61f2d4c669d7f3c942a7e9945063da0d7b8c63df1425616a408346687db"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/volume.o": {
+      "bytes": 51924,
+      "sha256": "8723cde07b52bc9017de8c0923eb38bd491509d9c29544f7c0d3549efe469942"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/volume.su": {
+      "bytes": 1772,
+      "sha256": "04442d74792eb2b4c5626584ebe93e3da193451ee1be4421051a2c46c754c8dd"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/target-objects-001/volume_probe.cpp": {
+      "bytes": 306,
+      "sha256": "f6bfef6aa6a0eeeb88aedf0ae0fa13ce8c4b5af5c336b265ea078d9362858477"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/evidence/toolchain-programs.json": {
+      "bytes": 1435,
+      "sha256": "012736670e84ef330df9eba11556a0070e4908ad1f1c8a8fe345504f740f010b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/freeze.py": {
+      "bytes": 1276,
+      "sha256": "6a7d9fcb73dd36349a6678734378a388ed3a8fa0cd307934372bfa4909ade491"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/generate_batch.py": {
+      "bytes": 2779,
+      "sha256": "b85d81abb829059350f9de4eb690851061f4fbbacc9cfa58eeca240e72ad1645"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/github-triage-001.json": {
+      "bytes": 21566,
+      "sha256": "76ffc205d3a3573634826f3bc110c387ad417491cd2a09909656bc818b56a245"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/make_previews.py": {
+      "bytes": 2478,
+      "sha256": "9976e4912bf4a9a58ad4a40efa322ad664dbc4051a736104c09a8dd158add398"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/materialize_snapshots.py": {
+      "bytes": 1164,
+      "sha256": "c0957fda5872a2b6af49c3c062be842da183b7daec9ff7d44fd959e71b0761a3"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/README.md": {
+      "bytes": 5947,
+      "sha256": "c7cf8b13e94d1a5dfba6efa22673deb147dc094bd5e1c4fbd11e77d6f7579cab"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/atlas_reference.cpp": {
+      "bytes": 305,
+      "sha256": "42bb765e0cc2134e5175226f62fcf46acec97d9b7d9f07fd21f3d81d74bc75f3"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/candidate/src/population/atlas_voxel.cpp": {
+      "bytes": 18747,
+      "sha256": "a62bb92ef965d9a9e75fa35f597af374b53aab564a777c89150142df317357ea"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/candidate/src/population/strata_voxel.cpp": {
+      "bytes": 15803,
+      "sha256": "32a827269c7559f312129fd9b2a5f807438d1c7b703750a90992b60e018617fd"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/candidate/src/population/volume_voxel.cpp": {
+      "bytes": 17377,
+      "sha256": "ece92ca477ea25e55456c8d07621a2b67f8a09086bafb3e0abc9d4edba2f1fd3"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/build-001.json": {
+      "bytes": 491,
+      "sha256": "9755e8c33806d7d4e53eb799c41fe66e8277b783eca970b48673ffe407b59ce7"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/build-001.log": {
+      "bytes": 5508,
+      "sha256": "faa02027729379a33fc57f83691ec126858f0e7efc7f117ddaebee1b2e66f4c9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/harness-CMakeLists.txt": {
+      "bytes": 11232,
+      "sha256": "88de952682fbb148768e64db4431a8bc9012c94d4dea8a7a2e5ea647568a555b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/harness-scene.h": {
+      "bytes": 4927,
+      "sha256": "853c8c1c4f8b1c31b168e28049e17e206240a0e3da3b4ab88f10a9903964fbb5"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/native-001.json": {
+      "bytes": 338,
+      "sha256": "725e0182c457a863ffc880dbc2b78cb2f310e79ffe759d18c6f3e6ff86e7741f"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/native-001.log": {
+      "bytes": 181,
+      "sha256": "8477ed1ea236f42ba04ab3bb94cb6f1dd51a08cd1a06781163b7f821afed0c7f"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/native-002-0.log": {
+      "bytes": 312,
+      "sha256": "e18fa191d2e2b1e16249ed0f7d63f90864e9300c39c55e213ac170e6453c7102"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/native-002-1.log": {
+      "bytes": 181,
+      "sha256": "8477ed1ea236f42ba04ab3bb94cb6f1dd51a08cd1a06781163b7f821afed0c7f"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/native-002.json": {
+      "bytes": 1040,
+      "sha256": "8dfb979d4064484279a709de79d5aa0d78b16f11d9e6e56b973e688966fa4848"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/patch-replay-001-superseded.json": {
+      "bytes": 1069,
+      "sha256": "6edd1f530a6d8bf096f696bbb9b4b4c409f9730c56acfc1ed59153ea7af12292"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/patch-replay-002.json": {
+      "bytes": 4037,
+      "sha256": "47c9182012afa0a66a2894f3e9fc9d5fd601e8ef212aad05446a540669aeff2a"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/peer-review-001.md": {
+      "bytes": 1027,
+      "sha256": "09550726f1ed6186e5757cd3631b04d46f455429ed8c99d8bff7602ae14094d9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/atlas-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/atlas-old-api.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/atlas-old-api.o": {
+      "bytes": 47572,
+      "sha256": "18f63e25d1c65052f0a32284fbe6a93a363537c950b6de7e869a91fdfe98d348"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/atlas-resources.bin": {
+      "bytes": 16,
+      "sha256": "78cafc0cffe67ee72856c2ba1e13cedf8edb32e8e133d4e26839ce5e93c3fc9d"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/atlas-same-abi-reference-size.txt": {
+      "bytes": 1695,
+      "sha256": "0f8f5075e3dc80991821a51a700b323e6b40ad8e388f74c840c97c36246def5f"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/atlas-same-abi-reference-symbols.txt": {
+      "bytes": 1946,
+      "sha256": "dbf7f7e36edff1787ef3c4641d976b6c027e44d877f292b430bbb7df7ef02fcb"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/atlas-same-abi-reference.d": {
+      "bytes": 16939,
+      "sha256": "4756424025b96cab634bc3c3ee010d367d4148769212587c972ed8e8c1f4b9f4"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/atlas-same-abi-reference.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/atlas-same-abi-reference.o": {
+      "bytes": 55188,
+      "sha256": "c0b5d3538cd3ddc013fd9b1e7d3ea147a76a18d380f267f0d78a2223b7eb5b15"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/atlas-same-abi-reference.su": {
+      "bytes": 1907,
+      "sha256": "9eb7d65ef1ed43b6137e2bb8d785d3930be5bae97dc7a126cc077b1cb17f2d60"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/atlas-size.txt": {
+      "bytes": 1356,
+      "sha256": "fb26b6d31c97e3bfe76d98ceef5d8dc6b01ecec992180cdee17faec02a390e99"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/atlas-symbols.txt": {
+      "bytes": 2010,
+      "sha256": "c507011e142d602b79b946083038c194497b241dbbe3f7e0acdbd3c0b8adf59f"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/atlas.d": {
+      "bytes": 17096,
+      "sha256": "5303156bdf1bf17f171bea29c619b0b3bb5cd9db3911e011fe48c8db9bdf019f"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/atlas.o": {
+      "bytes": 54564,
+      "sha256": "5581b9c85961219bc0ee445dae3d5841b3b3d94fa3c1d27f2dde23d90422cf12"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/atlas.su": {
+      "bytes": 1940,
+      "sha256": "ccdd528d7928be8a739adfdc5d88c29c941cdf57bcb71579f85189422903f532"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/atlas_probe.cpp": {
+      "bytes": 312,
+      "sha256": "14085fe89346cc7708eccacb24658e790eddb5bd33b1b032b0cc23dc74196ec4"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/dependency-hashes.json": {
+      "bytes": 246867,
+      "sha256": "2aa779ae4ce079951ce9efce06acd21e46794a88280ee18cb6359295ed2466bf"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/receipt.json": {
+      "bytes": 4001,
+      "sha256": "39ca0367762bf1b944bbeda3dc701a554c149f37190e3b119949786ca1b83da7"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/same-abi-comparison.json": {
+      "bytes": 4016,
+      "sha256": "94abc94e18778e80fc63966243d272b6010e394a71b5741d8117cba263ee6fa1"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/strata-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/strata-old-api.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/strata-old-api.o": {
+      "bytes": 38892,
+      "sha256": "e0e8f2e1252ee35de3466b7b8eb52a6164ee529622289019c9221cd9a09bc0ba"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/strata-resources.bin": {
+      "bytes": 16,
+      "sha256": "78cafc0cffe67ee72856c2ba1e13cedf8edb32e8e133d4e26839ce5e93c3fc9d"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/strata-same-abi-reference-size.txt": {
+      "bytes": 1696,
+      "sha256": "cfcf3f5c75d987dd9f1e426c1aa49e6d82067a19f8baa10c2f1f15d192478c97"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/strata-same-abi-reference-symbols.txt": {
+      "bytes": 2058,
+      "sha256": "d9c4a68a14e9ee9fc57dcde4c51394780db5fa370a5080ef88e4a4ad5aff0745"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/strata-same-abi-reference.d": {
+      "bytes": 16942,
+      "sha256": "1a9ca2e5269aa1be961077ee67c414d22edf9b338d3dffc2748f1108c6c90981"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/strata-same-abi-reference.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/strata-same-abi-reference.o": {
+      "bytes": 42616,
+      "sha256": "fe5f9f6c78b976282d311fef1413d113223f2bf4f83b47329a94d5f084f99f5b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/strata-same-abi-reference.su": {
+      "bytes": 2040,
+      "sha256": "cc9103c3f793ef4c5fe2661550f8ac4d067417fb841376c027830dc2ebd7c521"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/strata-size.txt": {
+      "bytes": 1357,
+      "sha256": "9c7cd947f0e173c19fd9b34aa5a3553e299e22ab07d136823bf2489c1e64cba7"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/strata-symbols.txt": {
+      "bytes": 2123,
+      "sha256": "6cf17e1301413fe6b16a99d0d452837386c3365fc43b5fad0b5b845af8671410"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/strata.d": {
+      "bytes": 17100,
+      "sha256": "b3140519016aaeecd65794e7a5e07223a8f123307be1f2f6fbe535a21c288d84"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/strata.o": {
+      "bytes": 41836,
+      "sha256": "34dbb8102b523375f4d853fb3344c314ce5cc05fdbdd1fcda5276395d8ea2106"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/strata.su": {
+      "bytes": 2075,
+      "sha256": "d0cda6d5e3483de0bbf2763a4e5d22f8899e4f6d60f318cf3c754895d944031f"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/strata_probe.cpp": {
+      "bytes": 315,
+      "sha256": "d1df1e631a8020a0eeea415c6c0fee62d93f0e39eff4cbae1239cfad74b3a894"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/volume-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/volume-old-api.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/volume-old-api.o": {
+      "bytes": 51784,
+      "sha256": "d6b68c66d8d06ef05a7a2a140c99d23655715664c80f00374ff9df2837e2b5f7"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/volume-resources.bin": {
+      "bytes": 16,
+      "sha256": "d9f3502a5f9572e80c4fd2ad72a1e63bd303a9e288bb8e7fd97ce2ce7e519763"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/volume-same-abi-reference-size.txt": {
+      "bytes": 1696,
+      "sha256": "4b56535e8dc0e7949ca1da7ecd3bfe595746314d08b4792375bbc43923b746b6"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/volume-same-abi-reference-symbols.txt": {
+      "bytes": 1957,
+      "sha256": "3fe3509c0e0db20e6fdad5dbc31738e1c9d39eb87034c17c57c5e85d548e1cad"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/volume-same-abi-reference.d": {
+      "bytes": 16942,
+      "sha256": "dcbd0f881aa4e7478e4cdd25628f545916d44ff56f25bd9154f54f7c8604c2cd"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/volume-same-abi-reference.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/volume-same-abi-reference.o": {
+      "bytes": 59884,
+      "sha256": "22c8840843d24812f8fdb4af17f104d8542dc2983d98c60cbda813be0f13f255"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/volume-same-abi-reference.su": {
+      "bytes": 1883,
+      "sha256": "96f2b81b8fa155e7e42735eb048723ee5b2b65a3710845d2011a79ef883388b5"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/volume-size.txt": {
+      "bytes": 1357,
+      "sha256": "a8795511e050a5205e7bd5e7ab71335e14fc2147171c2e5e6effb2da00bfe424"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/volume-symbols.txt": {
+      "bytes": 2022,
+      "sha256": "fe9e6d268335a424b174ca46466dc2873b055ca7d3efef2fe3cc79c5a3319b39"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/volume.d": {
+      "bytes": 17100,
+      "sha256": "e183dbfc347f3fee9775e48d5dc029d682b09d85f5c36730a4c276002ace25a2"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/volume.o": {
+      "bytes": 59092,
+      "sha256": "2d9895a15d83ad224707f7002bea8470f0b7860a7e51b58a94b5c0698f796c87"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/volume.su": {
+      "bytes": 1918,
+      "sha256": "0f67b900a34f479661f76a4231155acf3a063e45679f336821c7cb7ed4205e0c"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/evidence/target-001/volume_probe.cpp": {
+      "bytes": 315,
+      "sha256": "8f222c1b87edd781820377ccb3d9fbf0341e0504cbae89293236078ebb21f5f5"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/inputs.json": {
+      "bytes": 1033,
+      "sha256": "7c98fb59b3e12ebad783fa3f5ecd5bfe6b7e7b5f8f47d04106897a6154a71e02"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/pr-28-exact-batch.patch": {
+      "bytes": 1445,
+      "sha256": "57a72e4733c490ba51648f93f071ee879973995fe9cbdbfd458442f0a3f6510d"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/pr-30-exact-batch.patch": {
+      "bytes": 1700,
+      "sha256": "e1b1348e69108abfb281a95da0b6d7197bc22374060dedd3154ce6999515329d"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/pr-31-exact-batch.patch": {
+      "bytes": 1590,
+      "sha256": "a92c465a2bcdc69f4c6acf215e9953e615a4629cde034fb0a7b47c3524ab88dc"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/replay.py": {
+      "bytes": 1117,
+      "sha256": "63fe4803ee29062e3de3d38ced7d544db24195758a770b049979884563e15dca"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/strata_reference.cpp": {
+      "bytes": 304,
+      "sha256": "f2c6c47ad84edabeb46403707fa8cfe93a3a170081a1578de64e9e1658046867"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/target_objects.py": {
+      "bytes": 2388,
+      "sha256": "54c7ea83cc2af5b2ca9ff69a43fbd2870f4daf7844ba28f47b6742e92ce7959a"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/test_batch.cpp": {
+      "bytes": 4658,
+      "sha256": "213c1b7ff25aeabaefe4f89b2e48a2d46f24a756c5b09fe933212a5518160813"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/tip36-exact-batch.patch": {
+      "bytes": 4735,
+      "sha256": "0e47efd98304dd9c07efa2abc99f82719ce2a722862adbef40e03e41d68dad80"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/optional-batch-001/volume_reference.cpp": {
+      "bytes": 356,
+      "sha256": "76a895c89a23f2f7f159bcbda6e402e2e125fa43c327cf475b4768fd132deb7e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/pr-28-snapshot.json": {
+      "bytes": 56348,
+      "sha256": "0469e77bf8e9b21c0933b9f167f5b4d05ff18171b5dc5386dfeb9c9bf18c2d10"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/pr-30-snapshot.json": {
+      "bytes": 57062,
+      "sha256": "ce2abea66f21ed5f5dd9168d3f5652c81632b268628d06b4249895cf1678abc9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/pr-31-snapshot.json": {
+      "bytes": 57775,
+      "sha256": "51b532054a091d3ea171cf81dbcb9ebdd7a38d2fe694587cec23df3ef0e9714e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/provenance-001.json": {
+      "bytes": 42569,
+      "sha256": "b99a155c696462cc9cfc4bc0b4aa75dd17908d23a76d2207547346f5c64514fd"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/run_native.py": {
+      "bytes": 1691,
+      "sha256": "a590c7aad240ca6a28fcb85dd95b60ed716a5def64a9d4688813ce3db6448ab7"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/scene-metadata.json": {
+      "bytes": 4752,
+      "sha256": "45fb2d8f4ec71df8c3c8bbd916c8091662955e1755ac4358fd8b141421cce064"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-a/target_objects.py": {
+      "bytes": 2391,
+      "sha256": "d0d62fe7dea7a157ccd38b1531055dbb1d06d619af19b74f80a8c8e4d0f0695d"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/BASELINE-HANDOFF.md": {
+      "bytes": 4714,
+      "sha256": "68736ecb5554386c72d1f554c75770b91ad4fa0fb9dd0ca29bb825c9352601ef"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/FINAL-REVIEW.md": {
+      "bytes": 6878,
+      "sha256": "7b24edadb2727949486c887cdaa8d8a65716bcfba752863fcb1d2f1ba08f9efd"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/archive_review.py": {
+      "bytes": 2598,
+      "sha256": "ef682c39b54f23d045d1c373805dabb93ea24cc91b2811155f4793bda33a94be"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/baseline-import-001.json": {
+      "bytes": 25855,
+      "sha256": "f1b7427dbc2dae1adfc207fcb2caaeab543b58cdb0aab942216523f7656a8e25"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/final-inventory-001.json": {
+      "bytes": 14603,
+      "sha256": "697ad6c2688fd982bdd65296d87b38dd2bea2240088311fdb7e1cd2acc896051"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/import_inventory.py": {
+      "bytes": 2902,
+      "sha256": "f943c6c2f715fbaceb382b485c5db077c1420fcbc021c26361c6b0f9e06fbc7b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/installer-integration-review-001.json": {
+      "bytes": 2028,
+      "sha256": "6ef76547f46c41042927709d7ed43894cabe389a1b3e8cae533a9baaf144b468"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/installer-review-001.log": {
+      "bytes": 87,
+      "sha256": "d5e17aa667b5284899a0d73515ce313d3784b7479e7cf7412147bfc42465460b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/installer-review-test-addendum-001.json": {
+      "bytes": 669,
+      "sha256": "ddc6d885a7f0377fb7ea8d251581a55e96381fa11f9be6d1cda0230278ad6970"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/pr-32-metadata.json": {
+      "bytes": 2187,
+      "sha256": "0779e0ee5990e70d94f542a494b0454a16f99e263733c835acf59a9c4207da0e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/pr-32-target-001.json": {
+      "bytes": 5364,
+      "sha256": "96a56d9dbbba2deb2db1ab757d12464fb5771f91c3855ca1765daf0c65984517"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/pr-33-metadata.json": {
+      "bytes": 2320,
+      "sha256": "9d80aec9d4ba0b3bdfc63f564c751c736360b7ac1746d9d7b2f9b38e7c3314f0"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/pr-33-target-001.json": {
+      "bytes": 4488,
+      "sha256": "b0197d35cea90a7254ce95c64519244139fbafc3548163af9c3aac87e436f8af"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/pr-34-metadata.json": {
+      "bytes": 2374,
+      "sha256": "6fcce995e94f6753b1b6c5d6cc6f28b4d1dce90b5728cea7fd4885310fc59165"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/pr-34-target-001.json": {
+      "bytes": 4357,
+      "sha256": "16e34cff1dc1b17ed01e0027f003b35d018449e5cd503b5fd46c1117d1283c5f"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001.log": {
+      "bytes": 189,
+      "sha256": "bec00538fb12d05c70f53dc0fc7620ca2cc067db0a6426901001cde138fd0bb1"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/manifest.json": {
+      "bytes": 45558,
+      "sha256": "989017bbe7da99dc70433967416ee794d384f466c6c5d701d9aa8af12b98a825"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr32-contact-sheet.png": {
+      "bytes": 85345,
+      "sha256": "9cf7e184b35aa9c1c88fe96e89a92b6eab0787dc2d2967fde020d60831a9bc85"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr32-kinetic-cosmos-p0.png": {
+      "bytes": 9710,
+      "sha256": "f63f5a61325e325fd8a868851fc241ab9fb1cc3222d1f0759eb71d3f85b0e595"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr32-kinetic-cosmos-p1.png": {
+      "bytes": 8524,
+      "sha256": "cb0090007366c690b177b6caa707600fd1909b7ce3d27d4e9140c08a2eb6a10e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr32-kinetic-cosmos-p2.png": {
+      "bytes": 7561,
+      "sha256": "59843f7f9c7392db6b6334bd8f89ac9a1c49b2682302c2dfcb853f9a1bc72117"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr32-kinetic-life-p0.png": {
+      "bytes": 8378,
+      "sha256": "6aed1baa2b5de431c7f613919a115e2d8382575b8a122a2154f1be8aa6d4826c"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr32-kinetic-life-p1.png": {
+      "bytes": 10647,
+      "sha256": "1ed88d09470dcbcd050fcfabe02724fdab0beae0902d072eee5a0df8c88bd074"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr32-kinetic-life-p2.png": {
+      "bytes": 8269,
+      "sha256": "2093b247531e04059beac9b2b1b3beb085987ee27a5cd3b6f1b63d2ab2b2e883"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr32-kinetic-machina-p0.png": {
+      "bytes": 9333,
+      "sha256": "7746f5e63418ffaa2370b4e407b6471015d2e664d8520c1d4142ad2c9ba53afa"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr32-kinetic-machina-p1.png": {
+      "bytes": 8460,
+      "sha256": "480eddaa472e516f511036eb1d09e7f820464a04d1db2d9027c88eb9b197b7fc"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr32-kinetic-machina-p2.png": {
+      "bytes": 8537,
+      "sha256": "eb4c38aa3cb274868b5d452348d709da3ff2eeaf61331083d6827d55871bb824"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr33-aether-cosmos-p0.png": {
+      "bytes": 15495,
+      "sha256": "792567aec8dda59cefd023de30175410d0cbfda90ca30470cec6efaf3ce98738"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr33-aether-cosmos-p1.png": {
+      "bytes": 17535,
+      "sha256": "b76b6e171b8ab97dc1b0994a637ab306db034890a63ecce3ed737551cdcdccf9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr33-aether-cosmos-p2.png": {
+      "bytes": 14953,
+      "sha256": "8724f21ad59dc875a5544128c150612478ddf725f79d1a81a0ce80ad3af9e4f5"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr33-aether-ecology-p0.png": {
+      "bytes": 12558,
+      "sha256": "2ba133247b7e375018f1fdd232d863accad165ca6085d4506f59949e156f06cb"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr33-aether-ecology-p1.png": {
+      "bytes": 14275,
+      "sha256": "d1a9148e8ad3025d2b24f1b47ea6b993dd97db73b24873794d107e199f9e554e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr33-aether-ecology-p2.png": {
+      "bytes": 14638,
+      "sha256": "0ea59db49c70bf8027cc33494fd2181cda738b110721ecdc63777352a435e388"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr33-aether-storm-p0.png": {
+      "bytes": 15606,
+      "sha256": "86057f493f2485a89e3e24353766694d75fac7049dd2ab3b9ed86d44f3d8e452"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr33-aether-storm-p1.png": {
+      "bytes": 14746,
+      "sha256": "daefb7f1299f3ecdc3426a04ac7537452d5afb6e210cc08c26f9f644bfdea615"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr33-aether-storm-p2.png": {
+      "bytes": 16738,
+      "sha256": "611e0d4aacf7d5032f7509b098f384e7c48f7aa224926b19449268c9daeeff2f"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr33-contact-sheet.png": {
+      "bytes": 144774,
+      "sha256": "796ea4cbca2ab7fd4a5f1c190a8d324a71b06276dc775b9eb6676a83b7d38504"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr34-contact-sheet.png": {
+      "bytes": 122640,
+      "sha256": "6f93e62b7a93cd5d32b164fb345eaf7ff26df479c8410ce6482e108dc88000b3"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr34-hydro-mirror-p0.png": {
+      "bytes": 9987,
+      "sha256": "36aa4bd5d76965f47555b4196cc80e599fbac714c2ceb2721104b77a2cfb8373"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr34-hydro-mirror-p1.png": {
+      "bytes": 11992,
+      "sha256": "ebbb4083e1cf26981a4793793c49789ca767a5e801f6beda7e2dce883562a492"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr34-hydro-mirror-p2.png": {
+      "bytes": 12776,
+      "sha256": "e8a607ed6a0bfd009475850d316b36509deebdf1c957f48431d39e1da08289d2"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr34-hydro-rivers-p0.png": {
+      "bytes": 14273,
+      "sha256": "cdd7bb5482efd83958f159fcd1c25829383fb06aad7a62d67654074dcb3deb36"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr34-hydro-rivers-p1.png": {
+      "bytes": 13510,
+      "sha256": "c236a507b5273ae4e60422b61fe9b191fd84322dacdee70e79990af96f96db5f"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr34-hydro-rivers-p2.png": {
+      "bytes": 16302,
+      "sha256": "a084bea03671bb6b224e9978fc100f6081300f9d90cde59599fe5d82960c4600"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr34-hydro-shoals-p0.png": {
+      "bytes": 11105,
+      "sha256": "a5e749177b734eb34c561b71fbcd0e00c89793f957f1ee5c513b34b963689449"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr34-hydro-shoals-p1.png": {
+      "bytes": 13218,
+      "sha256": "b33841e20ad1300a3e412251bb689b61fbf7b3554ebb4af5118b98b833f1972a"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews-001/pr34-hydro-shoals-p2.png": {
+      "bytes": 11301,
+      "sha256": "b0d121fc792613fb69e696bc488e2fcadb97d207107ae3000a461f1f55db492a"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/previews.py": {
+      "bytes": 2923,
+      "sha256": "998bf652d92214e03504ce4cf63cad577daa6dfc242821c0bf058c87912da8dd"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-32/SNAPSHOT-INPUTS.json": {
+      "bytes": 51881,
+      "sha256": "3b026b4910280778a9597b536c1bd4d0de075aa117d0f3cc6ac211a4aade1453"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-32/build-001.log": {
+      "bytes": 5616,
+      "sha256": "4d29d54af03e491393b8feedb2192276565b69eb225464cee01db47ed5e02c56"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-32/build-native/Testing/Temporary/LastTest.log": {
+      "bytes": 8431,
+      "sha256": "43bb5bf7129945f5accff6fff31cd9224eb8974dd37c41bc943f6317a6180958"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-32/configure-001.log": {
+      "bytes": 1089,
+      "sha256": "392662bf43cb32853238f577cb3272cfce5be8dc1b25e178fb93384fe6947436"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-32/ctest-scenes-001.log": {
+      "bytes": 1174,
+      "sha256": "6854ab7ad22384740a36543fe875c63d205aca478c2b5a4e9560a9a77c86d8f3"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-32/review/target-001/commands.json": {
+      "bytes": 1420,
+      "sha256": "470275de5bb03ca4cff2fac395f21da61f50fe6d25e9080d76509ca800fab2c4"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-32/review/target-001/scene.o": {
+      "bytes": 86280,
+      "sha256": "ce280063089a54b99b09d685703c69824c4d8e6f6f8bbc80e72fc4fa0f54d68e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-32/review/target-001/scene.su": {
+      "bytes": 2726,
+      "sha256": "f4b6ceca0012ba26c6e6a5ab8e1c30f282d3fdd2c1a9d81840888735b28998bd"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-32/review/target-001/size_probe.cpp": {
+      "bytes": 205,
+      "sha256": "7dc89f64ca8e3fd2f6248e2551349ffc39fde41094d3a545bd7b145f0e694037"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-32/review/target-001/size_probe.o": {
+      "bytes": 86312,
+      "sha256": "d7423fc0ffe116b3ff01743de62089ef6c5953606fb018141aa12912dbd9b991"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-32/review/target-001/size_probe.su": {
+      "bytes": 2726,
+      "sha256": "f4b6ceca0012ba26c6e6a5ab8e1c30f282d3fdd2c1a9d81840888735b28998bd"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-32/review/target-001/symbols.txt": {
+      "bytes": 2915,
+      "sha256": "7e359e0749a05c7b8b005ef4dd063abdd234fb40fb31e9fe795b3a9c254bb801"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-33/SNAPSHOT-INPUTS.json": {
+      "bytes": 52364,
+      "sha256": "c11698f58ec4826f21d07461c170b757fc72ed3ab14b8319c13e7e8bf0bfb8e0"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-33/build-001.log": {
+      "bytes": 5633,
+      "sha256": "f1c9d851e428c596760078d8e1b387c344c522069cb40814af011deb98c848b8"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-33/build-native/Testing/Temporary/LastTest.log": {
+      "bytes": 8842,
+      "sha256": "42aec7091e33ce6b336684464410b50c411632ff4a9332e86fa881ea088f452c"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-33/configure-001.log": {
+      "bytes": 1089,
+      "sha256": "2dd8180ed3ac1cecabe58ae189e2a8e5a12a52847693d266df4a8c3dc68c1b27"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-33/ctest-scenes-001.log": {
+      "bytes": 1165,
+      "sha256": "78c33b587563e6350102202af44e126bb137d5bfcc3aef4b4dd3b973702a14a2"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-33/review/target-001/commands.json": {
+      "bytes": 1419,
+      "sha256": "a7cde18c2cf5c47054042e6df04f704dcba5936dd8a0fcf7c7040967c0c4f114"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-33/review/target-001/scene.o": {
+      "bytes": 53124,
+      "sha256": "9e9ef0b9a4ee2cc75ff9529aeca56612e2b12590ef07ac13a7d18379a7ee1086"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-33/review/target-001/scene.su": {
+      "bytes": 1896,
+      "sha256": "65c01fa9742d6bfce01eb5b8ea445dd309a7165b027132c7352a896c0fb4601b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-33/review/target-001/size_probe.cpp": {
+      "bytes": 203,
+      "sha256": "c12c92c3fe037af65d72aeda8eab1ec2475192b2d07b97f8e81b21e86e800626"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-33/review/target-001/size_probe.o": {
+      "bytes": 53160,
+      "sha256": "aa6e9f8b244b71ecbfe67f8f66e95ab9ad2da7a5226caeba92c84ae0f29b8960"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-33/review/target-001/size_probe.su": {
+      "bytes": 1896,
+      "sha256": "65c01fa9742d6bfce01eb5b8ea445dd309a7165b027132c7352a896c0fb4601b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-33/review/target-001/symbols.txt": {
+      "bytes": 2161,
+      "sha256": "a2f588be2ea27efb3de77ea0d09523a66fa6d83ef269f510d2109398648b8798"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-34/SNAPSHOT-INPUTS.json": {
+      "bytes": 52856,
+      "sha256": "3a2e91b500446a3de06e791d5ea2d25456430e0151a9bba11ea5c4991ab97bb7"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-34/build-001.log": {
+      "bytes": 5649,
+      "sha256": "859acb4e561b16877e2ad7e37d0cf0ef9ba572a0f1accacbc861b5694bc52b96"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-34/build-native/Testing/Temporary/LastTest.log": {
+      "bytes": 8527,
+      "sha256": "6d97c95853bf48f1b4e2e44381cc2d0cc17246334d01887a672a3ed4d5588e65"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-34/configure-001.log": {
+      "bytes": 1089,
+      "sha256": "69e7c492231cb1e346fa216f7e31300cf9392249d1998e0b47c3fc0dabc68aa9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-34/ctest-scenes-001.log": {
+      "bytes": 1156,
+      "sha256": "41f3bd1583422de9591027ad33147a5c760bfc8ef42cc6a44dee1c5d2dc7799c"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-34/review/target-001/commands.json": {
+      "bytes": 1418,
+      "sha256": "48f8a98d311eeb519434a2926bbb6217abf211479c813b13a5fb0d3fa3609757"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-34/review/target-001/scene.o": {
+      "bytes": 32476,
+      "sha256": "ed892134a62e28901cd70091809f9212abe6e8ade571bc8a37328835a19fc989"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-34/review/target-001/scene.su": {
+      "bytes": 1775,
+      "sha256": "e98a7d55a66da36743d0f7616d4acb57ef80ffadb5bfe9df8ab7b22a1ba43c61"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-34/review/target-001/size_probe.cpp": {
+      "bytes": 201,
+      "sha256": "ff5ce2848f46793c8494e10f1808f80bca78886f10ea43b33e4e2f9078ece52e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-34/review/target-001/size_probe.o": {
+      "bytes": 32512,
+      "sha256": "684fce939036dca96006edbe8c255463b17e091acfe62bb2ef3aa05a9dd19834"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-34/review/target-001/size_probe.su": {
+      "bytes": 1775,
+      "sha256": "e98a7d55a66da36743d0f7616d4acb57ef80ffadb5bfe9df8ab7b22a1ba43c61"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-001/pr-34/review/target-001/symbols.txt": {
+      "bytes": 2059,
+      "sha256": "c567c3d9dee6db1aee2264a06f1b914c1e962439f04156c424fef0947dd30425"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/qualification-archive-001.json": {
+      "bytes": 7974,
+      "sha256": "eade166700db9d9d75e95adfe0fdfe1ddcba20dbe90046ef406daabf429f09cd"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/review_installer.py": {
+      "bytes": 3997,
+      "sha256": "320c3115327d0c444429227f620a99f86832386143d8cee54a8d2ebb3619190e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/snapshot_heads.py": {
+      "bytes": 1580,
+      "sha256": "dbdd07720e4dc27620dcd773e1797badff141262b7606655bd27b688677e00f9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/target-probes-001.log": {
+      "bytes": 585,
+      "sha256": "77e32bb09f9e3f1b4f4a6050bba5096bb09b92b072b3e64019b8e33909645fba"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-b/target_probes.py": {
+      "bytes": 2671,
+      "sha256": "996d816c2314d56bbb0441c5d3c90c8e06f634f4b219d68ca3a77c74f399b9ba"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/.gitattributes": {
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/BASELINE-IMPORT-001.json": {
+      "bytes": 3160,
+      "sha256": "898ffcefdb30f6b3fb3c04f0b3c38862bfa2fbe5597176a5a6c1710bcffa4bbf"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/CURRENT-PUBLICATION-FREEZE-001.json": {
+      "bytes": 61786,
+      "sha256": "78a4ff8d70efaa7960e078f06ad686a43bbac8c5cdd1b7b92212365ba3d9f59f"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/HANDOFF.md": {
+      "bytes": 6788,
+      "sha256": "dc8403e2ce6eed7e3783a59248ca6f9e12dd832cebe04c6b5de857e900ae0934"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/TRIAGE.md": {
+      "bytes": 4270,
+      "sha256": "fc4f97d09651cf7ffba285b45fee2e486454e281a69e82afa0229a7e9e82a3e1"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/build_rig.py": {
+      "bytes": 4766,
+      "sha256": "c8db65676f92e79d8643eae8cc436f0b51d53e93db2888cffe0ef9584295badf"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/gallery.py": {
+      "bytes": 5511,
+      "sha256": "1c71e7a48360e949ada2b534fd80a73d588c00b91ef35dc78a65904f64a66c0f"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-baseline-001/commands.jsonl": {
+      "bytes": 31457,
+      "sha256": "ec749927d10e21e8513f4d7a9ce4bdcdfa9b519bf237d401141f0358d780035e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-baseline-001/results.json": {
+      "bytes": 2173,
+      "sha256": "fb13221c0e6c7b1a314f831bba1b3ff8881970a73ff26c47c1450e6146332a5c"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/commands.jsonl": {
+      "bytes": 90855,
+      "sha256": "c06a73fb33dde0f2d1f62707fff1cb0fcada489cd589789eb271f74e53f00c51"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/manifest.json": {
+      "bytes": 184448,
+      "sha256": "833bfb01e4eba991094b4130f4beb38496a242d94752940e49e29cbd882159e6"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-climes-0-compute0.csv": {
+      "bytes": 9613,
+      "sha256": "e061228fd2d1e9c0f98118a2f66b50c41753e11717059ad7d5ca5fce7fd16db5"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-climes-0-compute1.csv": {
+      "bytes": 9566,
+      "sha256": "bb4684578ff67161e1ac387813f1e8ffd2a19ec9c7806dfd4c026a43ebd9310b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-climes-0.png": {
+      "bytes": 18603,
+      "sha256": "4a504eb725d87e7549012793b978666901f3580555740fd47b6e41c54a52e778"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-climes-0.webp": {
+      "bytes": 428586,
+      "sha256": "a5e6789d74b6f9bb624649b724788e145a72891b657811ec44f545fba6f0fc7b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-climes-1-compute0.csv": {
+      "bytes": 9625,
+      "sha256": "c0a30d9c9e1bc1490a3d467f579082d1e3f014c332f8369ddcef1bf31441627c"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-climes-1-compute1.csv": {
+      "bytes": 9568,
+      "sha256": "e376b70d1caffccb5fa07391f219c22d8a0a43ce1d5b9ac0dee7384b5fafb160"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-climes-1.png": {
+      "bytes": 17829,
+      "sha256": "a441b4b42b41e5471cde0f7417ae748b45d5082f79adade234c5138be1f831cb"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-climes-1.webp": {
+      "bytes": 190280,
+      "sha256": "7b4780c7e3778888be5c716dce6227abc56e54f4c1db86efd02a1d9de576dc4a"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-climes-2-compute0.csv": {
+      "bytes": 9637,
+      "sha256": "1fe7f97f0d63d8fb4400690167caa2bdde731ceaa5870e1626c863eb2fe036a7"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-climes-2-compute1.csv": {
+      "bytes": 9556,
+      "sha256": "b8531ddc8900f47d20169f56170e519e71862402fbc7ad1ff58a4515da6668e9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-climes-2.png": {
+      "bytes": 22750,
+      "sha256": "77db15441e2f0bd4f08d3d90f929438e407a09e1ad310a482a6e1240e5349feb"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-climes-2.webp": {
+      "bytes": 261406,
+      "sha256": "9478ecd016590b31f8a2693e07432ea44a4846361e187044c1a664487a8ef0f9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-contact.png": {
+      "bytes": 204793,
+      "sha256": "2a0624998889f67b941dd3735f8d6aeba3d3c634c043663ca38d9e643c15a895"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-expeditions-0-compute0.csv": {
+      "bytes": 10084,
+      "sha256": "005533276260a5f49c31745b4a91eff8fdb2b8a5c280cfdb5077fe5af362172b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-expeditions-0-compute1.csv": {
+      "bytes": 10029,
+      "sha256": "85880a2c35dcd54891c4aa050613eda3164e25d3f3d71e14f3ccd6cc3c9df8a2"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-expeditions-0.png": {
+      "bytes": 24404,
+      "sha256": "ca5f795590218df819fc1de1942ede230233c2ff16bbce878f8eb9758dc5fe7c"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-expeditions-0.webp": {
+      "bytes": 623332,
+      "sha256": "f4178ff3ec93aab5d3221917cb89920b61699f3dcb6d097f105be3a41eaffb91"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-expeditions-1-compute0.csv": {
+      "bytes": 10087,
+      "sha256": "ba87ba2ad076c7c653719c1e7ca63d5f576c7686def3d00591c82836217014c1"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-expeditions-1-compute1.csv": {
+      "bytes": 10025,
+      "sha256": "b5ce34785c15a5d4e059c97f507fe1f008bf4b839840c152f4fcd577c0d5730b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-expeditions-1.png": {
+      "bytes": 17229,
+      "sha256": "7e905e0ad61eb76caac07decd9cd10e2cc49536f7ec5bdfaa9478e2d7df8e784"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-expeditions-1.webp": {
+      "bytes": 274794,
+      "sha256": "fec9a91a38bde11cb21e65677d076537b14793bb8769dc692c6a28d8c9c801a7"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-expeditions-2-compute0.csv": {
+      "bytes": 10094,
+      "sha256": "0996ca440401c4c7536e87c8dcb4e274c8509248b3cc691e3337681d25eb7bff"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-expeditions-2-compute1.csv": {
+      "bytes": 10047,
+      "sha256": "0ac675ad05774be9439f84d15c84e651ae917af7e54e06bb0130c6c020877e8e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-expeditions-2.png": {
+      "bytes": 25236,
+      "sha256": "b58ceed1f8fea7329c54dc005d70bd9f73c47d9a6ecc596b4c9e831bcdd5149f"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-expeditions-2.webp": {
+      "bytes": 764464,
+      "sha256": "83246457e52fac2c8e9df1f4c17d448d8ed1ccde4152cf02a42df80284246255"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-skies-0-compute0.csv": {
+      "bytes": 9536,
+      "sha256": "f10eae4dd4a730c545d79a290b1fc71387e12d40130be90ff0798a9902e7ce92"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-skies-0-compute1.csv": {
+      "bytes": 9484,
+      "sha256": "2d09cd1ad0b2e4105dc9dd9c65adf8b0ae77edd616e47f887eec540e0d437d62"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-skies-0.png": {
+      "bytes": 14965,
+      "sha256": "262678667b03164a286bae4ae357872a930230b160c85d3d8f6d3bda629844bc"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-skies-0.webp": {
+      "bytes": 478436,
+      "sha256": "3d15f0e1a1bb0cf6d0e2be282f212a092a41b30391add6036e3a4e103821cc54"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-skies-1-compute0.csv": {
+      "bytes": 9533,
+      "sha256": "53a15182a9eb25f384853d14ddd190cc1944af8f7cdbc2e6605e56c14a4a968a"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-skies-1-compute1.csv": {
+      "bytes": 9462,
+      "sha256": "d9063dca45b80cf3cd5dce2b931a37d74a034f12bd0fbb8eaaebfa32ca2664a9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-skies-1.png": {
+      "bytes": 21865,
+      "sha256": "7ad0f0144f92def8ee840a3ea32f6fbca187388f25cdbacb13280c2f3f406fce"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-skies-1.webp": {
+      "bytes": 669786,
+      "sha256": "2ca3bb63d4210769e254c00004f01931a96272ca8ba56f7087ad35a14b149407"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-skies-2-compute0.csv": {
+      "bytes": 9538,
+      "sha256": "cd27c637bfde27435262df75a4c49eead1f6cbdc6b912358abcb9a3edb32d83e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-skies-2-compute1.csv": {
+      "bytes": 9450,
+      "sha256": "6dbdc72babde279c59dc6adb42e94761995f04dfb81fe0f8f9ad5e31f1539195"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-skies-2.png": {
+      "bytes": 27037,
+      "sha256": "624797b2c4e400703adc249266c175871506041ce3bd5371a069d6b2e40f9c65"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/nimbus-skies-2.webp": {
+      "bytes": 721606,
+      "sha256": "0acf430d6937adf0304e16c35236351457f6a2249b2ad6356405cee6acf41646"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-contact.png": {
+      "bytes": 122380,
+      "sha256": "3f4ba8c43c19c0e79c160e6c9a4c1f9a139df46071bc07a55727bb2a117612c0"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-expeditions-0-compute0.csv": {
+      "bytes": 10191,
+      "sha256": "f429c2a2b2604fab10b588497813568422dfdb0d4b752743a3f54c86974c093b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-expeditions-0-compute1.csv": {
+      "bytes": 10176,
+      "sha256": "09104fbc8ddec2b3265ca70ebc4bc89de7631a1941bd933c632d77ff20ce73fe"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-expeditions-0.png": {
+      "bytes": 13816,
+      "sha256": "2458e471d3c6692ff9ec15702b73f72df4fab90c27439c985f0ce2ec1c8e5be9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-expeditions-0.webp": {
+      "bytes": 340232,
+      "sha256": "7c564ea7720299ab057f5a6723799f4dec82fd12501f3e1b33cb8d43efe913b7"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-expeditions-1-compute0.csv": {
+      "bytes": 10194,
+      "sha256": "5101f5e06f24f0f0192c2805f8b968a4b94dba8cc152c7a1f8539667c8b2ab03"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-expeditions-1-compute1.csv": {
+      "bytes": 10184,
+      "sha256": "98db874918ad64340ef42f89568fa64ab0555bbf62c4d048d2c35cae11613af9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-expeditions-1.png": {
+      "bytes": 14054,
+      "sha256": "dd04e7d944992d718633a7b7066031458121a894ece471be393cd3b3e43d6bb2"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-expeditions-1.webp": {
+      "bytes": 331448,
+      "sha256": "389cdbe0e2d2f9f7caa2dc56f151cdabacf4513c92a1cfdf012089b05815e94a"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-expeditions-2-compute0.csv": {
+      "bytes": 10185,
+      "sha256": "6d223b8cb4780fccad23475ed5bc3cfcdb5ebf03af1d4b6736aafa6fcedc2660"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-expeditions-2-compute1.csv": {
+      "bytes": 10188,
+      "sha256": "908c4c9406ff7b0363f5354b681d88d81e0815fd59c86d5bfc333240b830e5d0"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-expeditions-2.png": {
+      "bytes": 15448,
+      "sha256": "560807a7004cbabb9ad6d4ba43fc4140f005403b3788a8ffb39501181c3aa030"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-expeditions-2.webp": {
+      "bytes": 298080,
+      "sha256": "b5c802848c5a14e2c21167d930017e6eb1c2ac7d5bfbc3f91c1bccf9656a2e4a"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-nebula-0-compute0.csv": {
+      "bytes": 9732,
+      "sha256": "4c4d348eed4ebadd6bee3ed792e2adc63d41fedf08f701832d2c38268dd60c84"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-nebula-0-compute1.csv": {
+      "bytes": 9702,
+      "sha256": "7c8a78bfbab88f3eaec0529e4abbb0221dd656308ccf8c62848205ea5057269c"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-nebula-0.png": {
+      "bytes": 11881,
+      "sha256": "796eb9fe3c82ca6b7326fb21852ea30fcbd7d7781ae92ed271ef8075c242a5a9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-nebula-0.webp": {
+      "bytes": 286086,
+      "sha256": "dc4ed1c6d70f55a0c9df15b9dbe6e6fee13e22e2f88e9c882481d7e8ac844a38"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-nebula-1-compute0.csv": {
+      "bytes": 9715,
+      "sha256": "84b50524bd6e414a4b1fb86b46604bdb119519f29715ad5166db7cbe108608af"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-nebula-1-compute1.csv": {
+      "bytes": 9709,
+      "sha256": "c7bcea7e8ac01c9df717607d520defc1c97a451e9a5b2c55b9428cef15ecad6a"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-nebula-1.png": {
+      "bytes": 16796,
+      "sha256": "5a2bb8f5e54708132c4a3c2e4c6ef3f41cfb49875be85e5cd38ff33a39f0a2ac"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-nebula-1.webp": {
+      "bytes": 416484,
+      "sha256": "df68f7683563c2401065ddade1fb9c8caf31bd02e5bd3df9e60fd240181c5d10"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-nebula-2-compute0.csv": {
+      "bytes": 9722,
+      "sha256": "8c5c2cbbbf75012852beb3393a11b8bf35a182f1476a3f5f7bb5a06a95eb43c4"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-nebula-2-compute1.csv": {
+      "bytes": 9704,
+      "sha256": "fc5f581170bc047fdfd4ef47ff8ac74e848ce028cfb5f6bf696695ec90b4837a"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-nebula-2.png": {
+      "bytes": 9445,
+      "sha256": "87874b109ee91d7b1a1f65f391eeac615ca4057ac9e00bb92ac3ae0ff6a81953"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-nebula-2.webp": {
+      "bytes": 256478,
+      "sha256": "b23f7e60eaed8b922542e1d072ffbb0ac090824c0021bb0ef539473d353219d8"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-polar-0-compute0.csv": {
+      "bytes": 9622,
+      "sha256": "1e45dbcb2c1eeb83fd507077b28402f3462e0f7f9755851eb589616d837903f9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-polar-0-compute1.csv": {
+      "bytes": 9612,
+      "sha256": "03cebbe52520e2bb06697c3921331f486d06413774b31577073d4bf073b3b90b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-polar-0.png": {
+      "bytes": 8220,
+      "sha256": "0e5b184f02f18ee6423d1d6b8b90741ec6c9113932599fbae7ec7165bca8d78f"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-polar-0.webp": {
+      "bytes": 178408,
+      "sha256": "12cecd21517a2e138b2d92b9e3cbf35bb11232047edde28629ac49d9ae1f07e1"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-polar-1-compute0.csv": {
+      "bytes": 9628,
+      "sha256": "49d7799405849067c3597b16114e1110f46042686907613c3d76df849324ba08"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-polar-1-compute1.csv": {
+      "bytes": 9609,
+      "sha256": "98ade25b156075156910f25d23c9b2072d1b3c8b3ebf19d559ec5bb0a2e8843d"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-polar-1.png": {
+      "bytes": 12661,
+      "sha256": "ca7de7ffeb90fe6141ffbe581586c0c881c3ef3c3ac5c71eba3f29f635f9b2a3"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-polar-1.webp": {
+      "bytes": 271900,
+      "sha256": "88366b1219f818cf46d292bbfc2b6f4c4d17c3f1d514f9a01c86f455e7d1c3ce"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-polar-2-compute0.csv": {
+      "bytes": 9614,
+      "sha256": "7bcbe4a90cd11957135eb4107872051f811d919004ef974c078662a46483f0d7"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-polar-2-compute1.csv": {
+      "bytes": 9604,
+      "sha256": "fbf4fa5066aaeded0934f227a984fdd4974c27795cbdae16b2f742806e7f4ed6"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-polar-2.png": {
+      "bytes": 7730,
+      "sha256": "5458b1a228bca20fc0f40ece46b85e71a352b09383caf9288d058b37d2d3e44f"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native-gallery-001/radiance-polar-2.webp": {
+      "bytes": 156938,
+      "sha256": "01eebc254f097cb3f5765114fda92d69bb5f530acdfd7d21cacdb095b60b5b6e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/native_review.py": {
+      "bytes": 3116,
+      "sha256": "80003d1914386d21323978bd3293146820e4fda5d3d4afc96fd017bca4e6bb25"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/smoke-runtime-recovery-001/README.md": {
+      "bytes": 3139,
+      "sha256": "bd7b0ad2af662e4a9292c0d05c0286ef8b29337382d78d30bb7bcf8b2a88e842"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/smoke-runtime-recovery-001/capture.py": {
+      "bytes": 9528,
+      "sha256": "f79971beb8890ced3da5aa6697c2182b4c57c529b95d7d0afe1abb6bad71bf30"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/smoke-runtime-recovery-001/changes.patch": {
+      "bytes": 2733,
+      "sha256": "f470939e3d2357c1d8de67ce7aff96774457ed7e0c63caa5c648c4d38890c643"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/smoke-runtime-recovery-001/independent-recipe/capture.py": {
+      "bytes": 9528,
+      "sha256": "f79971beb8890ced3da5aa6697c2182b4c57c529b95d7d0afe1abb6bad71bf30"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/smoke-runtime-recovery-001/pr_rig.py": {
+      "bytes": 10611,
+      "sha256": "71eedd6a9d16381e66ade8c9166e0fc3ee181975003926c70a801d2baa4b9967"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/smoke-runtime-recovery-001/published-113534-capture.py": {
+      "bytes": 9871,
+      "sha256": "f6d315fbfcb159fcf193b7de8e247da9f3aa8bfc3ed3ee1c6da8442611a98c15"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/smoke-runtime-recovery-001/published-113534-pr_rig.py": {
+      "bytes": 10798,
+      "sha256": "fc5d9175e4f5653f4f7d610f7d1c36bba68cd7716cde356eb6a1e9bb52739ac4"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/smoke-runtime-recovery-001/recovery.json": {
+      "bytes": 1751,
+      "sha256": "2b5020649daad2237e71d259e9c6852339e93203049c84ecd07a90a3ab10f111"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/agent-c/smoke-runtime-recovery-001/semantic-scope.json": {
+      "bytes": 785,
+      "sha256": "af31c0fce510b728d5dd7aba0bb2e28ea3a957530caac58bda7157ea4e1e358a"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/CMakeLists-subproject-attempt-001.txt": {
+      "bytes": 789,
+      "sha256": "5e70584650e7753c06c82bf22a90879da54f01a63f2f6b719e88d7a118271b54"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/NEGATIVE-ATTEMPTS.md": {
+      "bytes": 480,
+      "sha256": "38593da23b6aff71a51570abc52d128e63279bfe9cbb4b2e62fb5dcad5471fc8"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/README.md": {
+      "bytes": 5653,
+      "sha256": "76ad8ecbb4ec54943c8a9f8e4b5d113921755e17d3b57b4066122af79f9d7885"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/SOURCE-MANIFEST.json": {
+      "bytes": 14042,
+      "sha256": "2a1d1d4e5a9ac9dc98e81ec7f724553cfe2cad0a223d06832db02297b8ee86c2"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/build-and-run.ps1": {
+      "bytes": 1162,
+      "sha256": "e201ec8e6fa0a3c422031b8e78f5998c191c3f3e56145ae28344212ded3b6534"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/cmake-inject.cmake": {
+      "bytes": 144,
+      "sha256": "c24085718d841d215f053edf7ea7aa21e77b77bdda8a9df6b14ddb6d0b9297c3"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/dynamic-batch.patch": {
+      "bytes": 12539,
+      "sha256": "7c94c7718ef93963b7f021f80b6ce881db7c83ff00a397db956767ac7ad866e2"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/native-build-001.log": {
+      "bytes": 1217,
+      "sha256": "3d00289a387fbfe3c8f9d5d1b3d5257a07e6b58bad05b6a45e206360f43f00d7"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/native-build-002.log": {
+      "bytes": 7277,
+      "sha256": "9c925a1b7a0ff0c685d264bc07caaae7994dec2aa17d884e4fddc3d48f95255d"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/native-build-003.log": {
+      "bytes": 486,
+      "sha256": "0d7bed46981e7c1ef8879c702795e850804459449ae1075f17b6cbd746463157"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/native-build-004.log": {
+      "bytes": 368,
+      "sha256": "7469886cb796b4b9b77a8440243d2d20daa36756b652c9dcf3fa9ceddc40f73c"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/native-build-final.log": {
+      "bytes": 630,
+      "sha256": "6f4c4f4a73c134c373ff7b999c90a9595ee655e1b9147a4faf6f67218ae282fb"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/native-configure-001.log": {
+      "bytes": 929,
+      "sha256": "65a5bf2f1b654425edd10be968a86bbcd0fb140ed7eade0ecf0cf8f55c846177"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/native-configure-002.log": {
+      "bytes": 929,
+      "sha256": "50e65cf6a2d9dde6420afe52cfb36f73f516e251d856887107fd425a9cc61df9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/native-configure-final.log": {
+      "bytes": 242,
+      "sha256": "01dccbb5a041221c08a231472e6fb09ffd453a126f194c26afb92135862533b7"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/native-input-contexts.csv": {
+      "bytes": 1158387,
+      "sha256": "1360d60df411508da6f4cff7c74bf5a40c143114af11f6d761f76697a3b65dde"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/native-output-hashes.csv": {
+      "bytes": 186389,
+      "sha256": "13abb3dabd8fbd8d580fefb45b8a383c9e68708ae9ac6f5c07e626014eedc6e6"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/native-tests-001.log": {
+      "bytes": 1433,
+      "sha256": "5cc53e8229699b49742579820c68f44ca3341500e833d4221e0b5d9e90d2a633"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/native-tests-002.log": {
+      "bytes": 1328,
+      "sha256": "dfea721323c4354d9cc61213f26bd89e2d196b1b12043a17367c99e1ea57bffd"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/native-tests-final.log": {
+      "bytes": 1328,
+      "sha256": "dfea721323c4354d9cc61213f26bd89e2d196b1b12043a17367c99e1ea57bffd"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/peer-review-001.md": {
+      "bytes": 1041,
+      "sha256": "79cab407d385ab85d451e0799ae925ce0eb6c9754f6d0d0ea03afd61f637c19e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/reference/aether_voxel.original.cpp": {
+      "bytes": 18943,
+      "sha256": "ac50859838600bb5ad92b1a6054691bd1c21e0d2b378564bcf3cc8039acdfecf"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/reference/hydro_voxel.original.cpp": {
+      "bytes": 15170,
+      "sha256": "2f94f16f6fdd5e8334d2f18a176119e1518f7b9807a524fb1758d52bd0b54ac3"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/reference/kinetic_voxel.original.cpp": {
+      "bytes": 18291,
+      "sha256": "04b9712390ceeb09b64960875233b546c4a72cd0513ea121eeee589c3787d7cd"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/reference/nimbus_voxel.original.cpp": {
+      "bytes": 15052,
+      "sha256": "e0b333f504254b44e74d9bcd7b3a7e89ad74c07e335fb0e6313c825d0e1cfcb3"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/reference/radiance_voxel.original.cpp": {
+      "bytes": 15856,
+      "sha256": "c456d7868209344ae947e28f61a0ca20d210055b848f825485120dec9d80145e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/reference_aether.cpp": {
+      "bytes": 301,
+      "sha256": "f55368c42aa81b47e5453e6df51d1f89646d838b3b73edbdd3aad5177a12d7e0"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/reference_hydro.cpp": {
+      "bytes": 300,
+      "sha256": "648db4386f463e6edaeb6736031891e2c3847e1a1dbd7778ae0d58ad24f0a9ec"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/reference_kinetic.cpp": {
+      "bytes": 316,
+      "sha256": "d35f9d49ab1e8d71a75d2878e1c1e96864f3c2d2a231fe2d760b5a55a7a6f21d"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/reference_nimbus.cpp": {
+      "bytes": 309,
+      "sha256": "419f9cdd6d9b1856fd406213322e7c068ecb7e61c553916ccd4d6ec1f3745c94"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/reference_radiance.cpp": {
+      "bytes": 321,
+      "sha256": "244b4b0c70f1f8ea6c26ec6df8e6453f735768485a251c2d25d9229c2b110870"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/register-target.cmake": {
+      "bytes": 623,
+      "sha256": "b945bb5f2dc9405ad2de86c1fb45912479cda6c3e44d79bfd5a47931f855819a"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/aether-candidate.d": {
+      "bytes": 16601,
+      "sha256": "9439343492b426034d514d25408d2bff2c96ac4940e28638bc83349d60da5f59"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/aether-candidate.o": {
+      "bytes": 59336,
+      "sha256": "c62dbf6876173d2e3d748dc4feea2d9d6154cf4a88b58da61a92259a90fcc267"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/aether-original.d": {
+      "bytes": 16825,
+      "sha256": "0eae413f99abd8ec77bd04811296a06164ef3b478c71c11481a744a5df70706e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/aether-original.o": {
+      "bytes": 60588,
+      "sha256": "e8235bc4a9b652d8836b4203ac7768858a968c2f43f3e55280fb776bcc7853bb"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/batch-symbols.txt": {
+      "bytes": 694,
+      "sha256": "445dfb4da5a45ab1f1cd32832b9ad51841c8ea8eeb36e1ffffbf27cedbe768f9"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/build.ps1": {
+      "bytes": 2786,
+      "sha256": "8cf224076db91b3b5fcf844f6877c78d32194d4f8b90ae3b8f92fcd6b26cd1f5"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/candidate-original-size.csv": {
+      "bytes": 204,
+      "sha256": "684f6f1d9418b45cdb3a4f89c1123de2eebbf8191a6d7bf8419e92fbb4bcc36b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/hydro-candidate.d": {
+      "bytes": 16552,
+      "sha256": "31714bfc0a29de5c3cdf19ac0ed54390d71c1382c397cd4b20b6bf1cbe4e0f25"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/hydro-candidate.o": {
+      "bytes": 44204,
+      "sha256": "dd15c2868011bf16d91ebd56092b57df979e0726b2c81d1801ecf39d31db885b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/hydro-original.d": {
+      "bytes": 16775,
+      "sha256": "9a36140cb40427aad5a480c6ee6c470e63a8dea263bc3951175442a1ea539b12"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/hydro-original.o": {
+      "bytes": 44832,
+      "sha256": "4e3bae050c077efebb914ca62904927666caf2a634a468391f9a8918af3d3123"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/kinetic-candidate.d": {
+      "bytes": 16604,
+      "sha256": "e6ad68d0db7bfe4494c0b6800339a5d460e2822c8d9296cff5c69f9f357e0d45"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/kinetic-candidate.o": {
+      "bytes": 104976,
+      "sha256": "57baf43d3a0f122a53377814a3f1834856e4a5ee5da7accd16659e5c8f0ed805"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/kinetic-original.d": {
+      "bytes": 16829,
+      "sha256": "57afee917847edabee082013b1d34674b60dd4b1736317943f81eff5397371bd"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/kinetic-original.o": {
+      "bytes": 105540,
+      "sha256": "ff96531f994cd2060ccbec35835607fccb58b11df91eaf40e975a8e342e66cee"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/nimbus-candidate.d": {
+      "bytes": 16555,
+      "sha256": "8b2ff3e5ac0860370c33f903db6978f35947d74a1b4b7cd96487dc417d082e35"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/nimbus-candidate.o": {
+      "bytes": 45836,
+      "sha256": "6fa3442866e916b29ceed95ecdd53c1819550ae131739bbb8b235c84a24cdfa4"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/nimbus-original.d": {
+      "bytes": 16779,
+      "sha256": "b84e18dd7a41eb13c6e04d813f8c5b7517a3faf593f9f04dacbba892ab8c976c"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/nimbus-original.o": {
+      "bytes": 52220,
+      "sha256": "65ff369608562e66d0966b3b2e9acb0b69addd6cbb7689187e66003ead834c5b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/radiance-candidate.d": {
+      "bytes": 16561,
+      "sha256": "c1e9ee3180c5bfd65de3d729186edd93f39a2a19db276c9ddcd134ceb9742eef"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/radiance-candidate.o": {
+      "bytes": 40732,
+      "sha256": "22e45cec0aa5e083fdce23aad0bc36eb369ba4323832f36bce796ca054d0e198"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/radiance-original.d": {
+      "bytes": 16787,
+      "sha256": "48977b9f576242adc1399e02b5e1b732183b3eb74c1b8011765e1d56c1f45a39"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/radiance-original.o": {
+      "bytes": 48548,
+      "sha256": "1071f3bf4489b39c4b2835208fa26820c912ee21e5466e2f0b5d9bb863c60982"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-001/size-summary.csv": {
+      "bytes": 439,
+      "sha256": "d20c5d52aeaf29d05e6ff9ea64e4ed5151a721ef5fe8fdb48b7d85dbdf782b35"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-build-001.log": {
+      "bytes": 1033,
+      "sha256": "35f83a9372e0f4a2771955898a06f9bea0bc36fff7a2dfeda311935c87df9a5e"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-build-002.log": {
+      "bytes": 76850,
+      "sha256": "747a736196d927f54cec03d72f452e67651fb0d65e24481c2fd4b3a9ef574225"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/target-build-final.log": {
+      "bytes": 77031,
+      "sha256": "a25bfe1c18fbadfad9105420cd21bbc8124f68c19a97aaec0362726ebb4c4907"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-001/test_dynamic_batch.cpp": {
+      "bytes": 15614,
+      "sha256": "f3a6bfe6b0a627410cb69bdcf4db9fc49c30d9f8b4c4603a18db4cc3ebb6a2ea"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/dynamic-batch-copy-001.json": {
+      "bytes": 6569,
+      "sha256": "2a7b0d2966b9bcdf48e1de31d5345a2cc2128c0059b5a1eb462aee6c8ebdccb7"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/remote-head-check-002.json": {
+      "bytes": 1307,
+      "sha256": "2c0b0c5adb2386c548ab5bd8cf30ee775f9f9ca847df090a8567a953d7fba20b"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/rig-peer-review-001/REVIEW.md": {
+      "bytes": 5510,
+      "sha256": "820f8628178a7f92b9b99c5fb721818a1bf91de9bac29269ca5348407c5ba422"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/rig-peer-review-001/fixed-replay-001.json": {
+      "bytes": 46103,
+      "sha256": "fdc3bd229d86a812181a6fa33568ebf89fe5d40c098a58da74967e148e064b62"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/rig-peer-review-001/launcher-cleanup-tests-001.log": {
+      "bytes": 805,
+      "sha256": "0c68df1ed6fad69e106b2d1c69fa0c4eccd995eacac2a1d33f9164b352594b05"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/rig-peer-review-001/peer_audit.py": {
+      "bytes": 14329,
+      "sha256": "fb2afa5a0335b44ffed3a96e7063d0eb2c0acbb5a831444c4383d7287e10c0df"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/rig-peer-review-001/smoke-replay-001.json": {
+      "bytes": 6529,
+      "sha256": "2c726f83e33596af8fb9e87d7b51afdca80f18b0d469b72d6c1f0f57773bf9a6"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/rig-peer-review-001/test-rig-replay.log": {
+      "bytes": 1259,
+      "sha256": "eed13ba670f986a66db7c453db957c933f4452d1f53d0998341cfa49bbf32f50"
+    },
+    "experiments/voxel-worlds-003/research/pr-scenes-028-036/rig-peer-review-001/test_launcher_cleanup.py": {
+      "bytes": 4484,
+      "sha256": "6d84fbd25d4847db6765fd6fa6053b2f336dc74750cdab9b89aeb35e10ceaaba"
+    },
+    "experiments/voxel-worlds-003/serial-ota-prototype/LUNA-HANDOVER.md": {
+      "bytes": 57561,
+      "sha256": "30f30d172bf4cffcd137adac7f433366eeaa2cdfeb7ad655b68f2bcbfb696319"
+    },
+    "tests/population/test_amber003.cpp": {
+      "bytes": 5238,
+      "sha256": "74bdb67f26d8ac2cdad5e5cef754893443e45cf855f2d0f201ef87a3f5ecc64f"
+    },
+    "tests/population/test_stormglass_lmn.cpp": {
+      "bytes": 8697,
+      "sha256": "333cbee25afb18a0d80499eca14b197d98073d27eae9a2eb7c476ed852e392b5"
+    }
+  }
+}

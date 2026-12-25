@@ -1,0 +1,45 @@
+{
+  "outcome": "CLOSED_FOR_OWNER_REBOOT_PAUSE",
+  "recorded_utc": "2026-12-05T14:02:15.387913+00:00",
+  "installed_package": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-batch-integration001\\candidate-image-001\\ota-app-only",
+    "source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+    "source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+    "source_dirty": false,
+    "image_sha256": "a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da",
+    "image_bytes": 986112,
+    "manifest_sha256": "143150a58b766ea3ebd224f07e8e288fa2d6ed4bd907e4f82ba68cc8b127a7dd"
+  },
+  "installed_receipt": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\pr-scenes-batch-integration001\\install-candidate-001\\receipt.json",
+    "sha256": "2b0ae80516b6a12c68bb3e47d259bfb84bfe4bedc4f7531f4859f318b13926fb",
+    "self_test_pass": true
+  },
+  "measured_candidate_cohorts": 34,
+  "measured_candidate_samples": 3264,
+  "baseline_cohorts": 144,
+  "baseline_samples": 13824,
+  "full72_ordinary_candidate_deferred": true,
+  "inputs": {
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/smoke-analysis-001/analysis.json": {
+      "bytes": 9355,
+      "sha256": "65aad9fab1893f7ce553b6e105c4725c9b4ea6223b660d483799ae1f109bb406"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/fixed-analysis-001/analysis.json": {
+      "bytes": 110198,
+      "sha256": "ad011085c822d88d9026af29ee326eb2e01a42325707b887215c9759396f1e86"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-integration001/selected-runtime-001/results.json": {
+      "bytes": 45380,
+      "sha256": "9002f24bbc129c281676d4c4c74bca1bc5eec6a5a67b0230fe415981dafa63bb"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-batch-integration001/install-candidate-001/receipt.json": {
+      "bytes": 13998,
+      "sha256": "2b0ae80516b6a12c68bb3e47d259bfb84bfe4bedc4f7531f4859f318b13926fb"
+    },
+    "experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/report-002/manifest.json": {
+      "bytes": 20685,
+      "sha256": "d280757799f2cd7781500083c5ec83eccd9aad6cf361d0ee8808823f377daa85"
+    }
+  }
+}

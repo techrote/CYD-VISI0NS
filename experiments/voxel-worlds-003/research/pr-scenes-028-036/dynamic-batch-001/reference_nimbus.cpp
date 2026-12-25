@@ -1,0 +1,7 @@
+#define makeNimbusSkies makeNimbusSkiesReference
+#define makeNimbusClimes makeNimbusClimesReference
+#define makeNimbusExpeditions makeNimbusExpeditionsReference
+#define inspectNimbus inspectNimbusReference
+#define nimbusCloudOracle nimbusCloudOracleReference
+#include "reference/nimbus_voxel.original.cpp"
+

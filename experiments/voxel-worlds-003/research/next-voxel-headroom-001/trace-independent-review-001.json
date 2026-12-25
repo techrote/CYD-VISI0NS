@@ -1,0 +1,551 @@
+{
+  "status": "PASS",
+  "scope": "Independent closed trace arithmetic and strict raw/native replay; no optical result",
+  "package": {
+    "path": "C:\\cyd-diviner\\CYD-VISI0NS-voxel-worlds-001\\experiments\\voxel-worlds-003\\evidence\\voxel-update-batch-physical-001\\installed-image-001\\ota-app-only",
+    "source_commit": "6802b11316588576eb86d6a4c81a35572256b740",
+    "source_tree_sha256": "141fe681bd9f6e523c5728072998ceb5fb9de5349d63db30d355851fdf41145b",
+    "source_dirty": false,
+    "image_sha256": "ee50fd49109900ae4a37311a1b57811aaf4f702e4519f55538edd73f2ed5845d",
+    "image_bytes": 791568,
+    "manifest_sha256": "5150bcafbe7b94a5d9937885d0e1dee26df86a036ceec97f0a962c5fe01a5549"
+  },
+  "cohorts": 24,
+  "samples": 2304,
+  "groups": [
+    {
+      "scene": "stormglass-v2l",
+      "cap_fps": 0,
+      "batch_updates": false,
+      "samples": 192,
+      "interval_p50_us": 52230,
+      "interval_p95_us": 59208,
+      "interval_p99_us": 59383,
+      "interval_max_us": 59383,
+      "median_fps": 19.146084625694044,
+      "average_fps": 18.73770338215546,
+      "peak_fps": 19.65447434108375,
+      "passes_12fps": 192,
+      "passes_28fps": 0,
+      "supplied_simulation_steps": 614,
+      "min_heap_free": 127496,
+      "min_largest_block": 86004,
+      "step_histogram": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 154,
+        "4": 38
+      },
+      "cohort_counters": [
+        {
+          "request_id": 70017,
+          "warmup_steps": 89,
+          "measured_steps": 307,
+          "final_App_steps": 396,
+          "measured_dropped_steps": 0,
+          "measured_clamped_simulation_us": 0
+        },
+        {
+          "request_id": 70035,
+          "warmup_steps": 89,
+          "measured_steps": 307,
+          "final_App_steps": 396,
+          "measured_dropped_steps": 0,
+          "measured_clamped_simulation_us": 0
+        }
+      ]
+    },
+    {
+      "scene": "stormglass-v2l",
+      "cap_fps": 0,
+      "batch_updates": true,
+      "samples": 192,
+      "interval_p50_us": 40000,
+      "interval_p95_us": 40102,
+      "interval_p99_us": 40145,
+      "interval_max_us": 40145,
+      "median_fps": 25.0,
+      "average_fps": 25.00305375838872,
+      "peak_fps": 25.625912923147887,
+      "passes_12fps": 192,
+      "passes_28fps": 0,
+      "supplied_simulation_steps": 460,
+      "min_heap_free": 127496,
+      "min_largest_block": 86004,
+      "step_histogram": {
+        "0": 0,
+        "1": 0,
+        "2": 116,
+        "3": 76,
+        "4": 0
+      },
+      "cohort_counters": [
+        {
+          "request_id": 70023,
+          "warmup_steps": 69,
+          "measured_steps": 230,
+          "final_App_steps": 299,
+          "measured_dropped_steps": 0,
+          "measured_clamped_simulation_us": 0
+        },
+        {
+          "request_id": 70029,
+          "warmup_steps": 69,
+          "measured_steps": 230,
+          "final_App_steps": 299,
+          "measured_dropped_steps": 0,
+          "measured_clamped_simulation_us": 0
+        }
+      ]
+    },
+    {
+      "scene": "stormglass-v2l",
+      "cap_fps": 30,
+      "batch_updates": false,
+      "samples": 192,
+      "interval_p50_us": 52230,
+      "interval_p95_us": 59171,
+      "interval_p99_us": 59392,
+      "interval_max_us": 59393,
+      "median_fps": 19.146084625694044,
+      "average_fps": 18.73770338215546,
+      "peak_fps": 19.653315514327268,
+      "passes_12fps": 192,
+      "passes_28fps": 0,
+      "supplied_simulation_steps": 614,
+      "min_heap_free": 127496,
+      "min_largest_block": 86004,
+      "step_histogram": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 154,
+        "4": 38
+      },
+      "cohort_counters": [
+        {
+          "request_id": 70041,
+          "warmup_steps": 89,
+          "measured_steps": 307,
+          "final_App_steps": 396,
+          "measured_dropped_steps": 0,
+          "measured_clamped_simulation_us": 0
+        },
+        {
+          "request_id": 70059,
+          "warmup_steps": 89,
+          "measured_steps": 307,
+          "final_App_steps": 396,
+          "measured_dropped_steps": 0,
+          "measured_clamped_simulation_us": 0
+        }
+      ]
+    },
+    {
+      "scene": "stormglass-v2l",
+      "cap_fps": 30,
+      "batch_updates": true,
+      "samples": 192,
+      "interval_p50_us": 40000,
+      "interval_p95_us": 40102,
+      "interval_p99_us": 40145,
+      "interval_max_us": 40145,
+      "median_fps": 25.0,
+      "average_fps": 25.00305375838872,
+      "peak_fps": 25.625912923147887,
+      "passes_12fps": 192,
+      "passes_28fps": 0,
+      "supplied_simulation_steps": 460,
+      "min_heap_free": 127496,
+      "min_largest_block": 86004,
+      "step_histogram": {
+        "0": 0,
+        "1": 0,
+        "2": 116,
+        "3": 76,
+        "4": 0
+      },
+      "cohort_counters": [
+        {
+          "request_id": 70047,
+          "warmup_steps": 69,
+          "measured_steps": 230,
+          "final_App_steps": 299,
+          "measured_dropped_steps": 0,
+          "measured_clamped_simulation_us": 0
+        },
+        {
+          "request_id": 70053,
+          "warmup_steps": 69,
+          "measured_steps": 230,
+          "final_App_steps": 299,
+          "measured_dropped_steps": 0,
+          "measured_clamped_simulation_us": 0
+        }
+      ]
+    },
+    {
+      "scene": "stormglass-v2m",
+      "cap_fps": 0,
+      "batch_updates": false,
+      "samples": 192,
+      "interval_p50_us": 116988,
+      "interval_p95_us": 118960,
+      "interval_p99_us": 119190,
+      "interval_max_us": 119190,
+      "median_fps": 8.547885253188362,
+      "average_fps": 8.548032910639042,
+      "peak_fps": 8.737592618481756,
+      "passes_12fps": 0,
+      "passes_28fps": 0,
+      "supplied_simulation_steps": 768,
+      "min_heap_free": 127524,
+      "min_largest_block": 86004,
+      "step_histogram": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 192
+      },
+      "cohort_counters": [
+        {
+          "request_id": 70065,
+          "warmup_steps": 114,
+          "measured_steps": 384,
+          "final_App_steps": 498,
+          "measured_dropped_steps": 192,
+          "measured_clamped_simulation_us": 1631297
+        },
+        {
+          "request_id": 70083,
+          "warmup_steps": 114,
+          "measured_steps": 384,
+          "final_App_steps": 498,
+          "measured_dropped_steps": 192,
+          "measured_clamped_simulation_us": 1631297
+        }
+      ]
+    },
+    {
+      "scene": "stormglass-v2m",
+      "cap_fps": 0,
+      "batch_updates": true,
+      "samples": 192,
+      "interval_p50_us": 54971,
+      "interval_p95_us": 55204,
+      "interval_p99_us": 55981,
+      "interval_max_us": 55981,
+      "median_fps": 18.191410016190353,
+      "average_fps": 18.21825123385953,
+      "peak_fps": 18.57113673927981,
+      "passes_12fps": 192,
+      "passes_28fps": 0,
+      "supplied_simulation_steps": 632,
+      "min_heap_free": 127524,
+      "min_largest_block": 86004,
+      "step_histogram": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 136,
+        "4": 56
+      },
+      "cohort_counters": [
+        {
+          "request_id": 70071,
+          "warmup_steps": 94,
+          "measured_steps": 316,
+          "final_App_steps": 410,
+          "measured_dropped_steps": 0,
+          "measured_clamped_simulation_us": 0
+        },
+        {
+          "request_id": 70077,
+          "warmup_steps": 94,
+          "measured_steps": 316,
+          "final_App_steps": 410,
+          "measured_dropped_steps": 0,
+          "measured_clamped_simulation_us": 0
+        }
+      ]
+    },
+    {
+      "scene": "stormglass-v2m",
+      "cap_fps": 30,
+      "batch_updates": false,
+      "samples": 192,
+      "interval_p50_us": 116990,
+      "interval_p95_us": 118959,
+      "interval_p99_us": 119190,
+      "interval_max_us": 119190,
+      "median_fps": 8.547739123001966,
+      "average_fps": 8.548029866104017,
+      "peak_fps": 8.73751627362406,
+      "passes_12fps": 0,
+      "passes_28fps": 0,
+      "supplied_simulation_steps": 768,
+      "min_heap_free": 127524,
+      "min_largest_block": 86004,
+      "step_histogram": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 192
+      },
+      "cohort_counters": [
+        {
+          "request_id": 70089,
+          "warmup_steps": 114,
+          "measured_steps": 384,
+          "final_App_steps": 498,
+          "measured_dropped_steps": 192,
+          "measured_clamped_simulation_us": 1631297
+        },
+        {
+          "request_id": 70107,
+          "warmup_steps": 114,
+          "measured_steps": 384,
+          "final_App_steps": 498,
+          "measured_dropped_steps": 192,
+          "measured_clamped_simulation_us": 1631297
+        }
+      ]
+    },
+    {
+      "scene": "stormglass-v2m",
+      "cap_fps": 30,
+      "batch_updates": true,
+      "samples": 192,
+      "interval_p50_us": 54971,
+      "interval_p95_us": 55204,
+      "interval_p99_us": 55981,
+      "interval_max_us": 55981,
+      "median_fps": 18.191410016190353,
+      "average_fps": 18.21825123385953,
+      "peak_fps": 18.57113673927981,
+      "passes_12fps": 192,
+      "passes_28fps": 0,
+      "supplied_simulation_steps": 632,
+      "min_heap_free": 127524,
+      "min_largest_block": 86004,
+      "step_histogram": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 136,
+        "4": 56
+      },
+      "cohort_counters": [
+        {
+          "request_id": 70095,
+          "warmup_steps": 94,
+          "measured_steps": 316,
+          "final_App_steps": 410,
+          "measured_dropped_steps": 0,
+          "measured_clamped_simulation_us": 0
+        },
+        {
+          "request_id": 70101,
+          "warmup_steps": 94,
+          "measured_steps": 316,
+          "final_App_steps": 410,
+          "measured_dropped_steps": 0,
+          "measured_clamped_simulation_us": 0
+        }
+      ]
+    },
+    {
+      "scene": "stormglass-v2n-interleaved",
+      "cap_fps": 0,
+      "batch_updates": false,
+      "samples": 192,
+      "interval_p50_us": 69415,
+      "interval_p95_us": 75470,
+      "interval_p99_us": 76279,
+      "interval_max_us": 76279,
+      "median_fps": 14.406108189872507,
+      "average_fps": 14.248815789825217,
+      "peak_fps": 14.950588305649827,
+      "passes_12fps": 192,
+      "passes_28fps": 0,
+      "supplied_simulation_steps": 768,
+      "min_heap_free": 127496,
+      "min_largest_block": 86004,
+      "step_histogram": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 192
+      },
+      "cohort_counters": [
+        {
+          "request_id": 70113,
+          "warmup_steps": 112,
+          "measured_steps": 384,
+          "final_App_steps": 496,
+          "measured_dropped_steps": 20,
+          "measured_clamped_simulation_us": 0
+        },
+        {
+          "request_id": 70131,
+          "warmup_steps": 112,
+          "measured_steps": 384,
+          "final_App_steps": 496,
+          "measured_dropped_steps": 20,
+          "measured_clamped_simulation_us": 0
+        }
+      ]
+    },
+    {
+      "scene": "stormglass-v2n-interleaved",
+      "cap_fps": 0,
+      "batch_updates": true,
+      "samples": 192,
+      "interval_p50_us": 42815,
+      "interval_p95_us": 44175,
+      "interval_p99_us": 44922,
+      "interval_max_us": 44922,
+      "median_fps": 23.356300362022655,
+      "average_fps": 23.397833360630806,
+      "peak_fps": 23.91772303276728,
+      "passes_12fps": 192,
+      "passes_28fps": 0,
+      "supplied_simulation_steps": 492,
+      "min_heap_free": 127496,
+      "min_largest_block": 86004,
+      "step_histogram": {
+        "0": 0,
+        "1": 0,
+        "2": 84,
+        "3": 108,
+        "4": 0
+      },
+      "cohort_counters": [
+        {
+          "request_id": 70119,
+          "warmup_steps": 74,
+          "measured_steps": 246,
+          "final_App_steps": 320,
+          "measured_dropped_steps": 0,
+          "measured_clamped_simulation_us": 0
+        },
+        {
+          "request_id": 70125,
+          "warmup_steps": 74,
+          "measured_steps": 246,
+          "final_App_steps": 320,
+          "measured_dropped_steps": 0,
+          "measured_clamped_simulation_us": 0
+        }
+      ]
+    },
+    {
+      "scene": "stormglass-v2n-interleaved",
+      "cap_fps": 30,
+      "batch_updates": false,
+      "samples": 192,
+      "interval_p50_us": 69391,
+      "interval_p95_us": 75469,
+      "interval_p99_us": 76279,
+      "interval_max_us": 76280,
+      "median_fps": 14.411090775460794,
+      "average_fps": 14.253046811459805,
+      "peak_fps": 14.950588305649827,
+      "passes_12fps": 192,
+      "passes_28fps": 0,
+      "supplied_simulation_steps": 768,
+      "min_heap_free": 127496,
+      "min_largest_block": 86004,
+      "step_histogram": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 192
+      },
+      "cohort_counters": [
+        {
+          "request_id": 70137,
+          "warmup_steps": 112,
+          "measured_steps": 384,
+          "final_App_steps": 496,
+          "measured_dropped_steps": 20,
+          "measured_clamped_simulation_us": 0
+        },
+        {
+          "request_id": 70155,
+          "warmup_steps": 112,
+          "measured_steps": 384,
+          "final_App_steps": 496,
+          "measured_dropped_steps": 20,
+          "measured_clamped_simulation_us": 0
+        }
+      ]
+    },
+    {
+      "scene": "stormglass-v2n-interleaved",
+      "cap_fps": 30,
+      "batch_updates": true,
+      "samples": 192,
+      "interval_p50_us": 42808,
+      "interval_p95_us": 44166,
+      "interval_p99_us": 44932,
+      "interval_max_us": 44932,
+      "median_fps": 23.36011960381237,
+      "average_fps": 23.397730712592512,
+      "peak_fps": 23.91257562352041,
+      "passes_12fps": 192,
+      "passes_28fps": 0,
+      "supplied_simulation_steps": 492,
+      "min_heap_free": 127496,
+      "min_largest_block": 86004,
+      "step_histogram": {
+        "0": 0,
+        "1": 0,
+        "2": 84,
+        "3": 108,
+        "4": 0
+      },
+      "cohort_counters": [
+        {
+          "request_id": 70143,
+          "warmup_steps": 74,
+          "measured_steps": 246,
+          "final_App_steps": 320,
+          "measured_dropped_steps": 0,
+          "measured_clamped_simulation_us": 0
+        },
+        {
+          "request_id": 70149,
+          "warmup_steps": 74,
+          "measured_steps": 246,
+          "final_App_steps": 320,
+          "measured_dropped_steps": 0,
+          "measured_clamped_simulation_us": 0
+        }
+      ]
+    }
+  ],
+  "passes_12fps": 1920,
+  "passes_28fps": 0,
+  "supplied_timed_contexts": 7468,
+  "resources": {
+    "min_heap_free": 127496,
+    "min_largest_block": 86004,
+    "min_lifetime_heap": 121884,
+    "min_loop_stack_hwm_bytes": 4028,
+    "min_worker_stack_hwm_bytes": 3500
+  },
+  "original_sha256": {
+    "results.json": "a4d2c805c171b2c549ed2190d08a6ad6846331d88428ef6502f7e804d10f6b33",
+    "uart.jsonl": "0f538b5ed6e75a25d3731f736be6bded3d0d55761fcd3d5393ec8fcbbc578c8f",
+    "analysis.json": "c0ad4ad04a869fff268695f3678edcd7928782cd709cd15c82a22b158181955c",
+    "groups.csv": "b0acb27be9692b920464f31dabadbca6f385b5743cb9935dcc6d54fd5739034f",
+    "comparisons.csv": "236740eb40c05f87a2bf772fc6c00e8d4f4e2b3ba98978a6bb3745dea66c5f10",
+    "trace_counters.csv": "0a427dc01c2efb87175e0b2bf483e0ba55b28a5df45bfa870ca2fced04f08423"
+  }
+}

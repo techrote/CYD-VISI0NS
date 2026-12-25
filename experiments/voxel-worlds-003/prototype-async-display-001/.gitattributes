@@ -1,0 +1,10 @@
+frozen/** -text
+private/** -text
+*.cpp text eol=lf
+*.h text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+
+# Preserve archived input and receipt bytes.
+* -text

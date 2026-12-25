@@ -1,0 +1,23 @@
+000003ec 00000005 t visions::population::(anonymous namespace)::AmberShear003::~AmberShear003()
+000003ec 00000005 t visions::population::(anonymous namespace)::AmberShear003::~AmberShear003()
+00000000 00000007 W visions::Scene::contentBounds(visions::ContentBounds&) const
+000003f4 0000000e t visions::population::(anonymous namespace)::AmberShear003::~AmberShear003()
+00000018 00000013 t visions::population::(anonymous namespace)::AmberShear003::supportsParallelUpdate() const
+00000000 00000016 t visions::population::(anonymous namespace)::AmberShear003::info() const
+0000008c 0000002c r visions::population::(anonymous namespace)::kCacheInfo
+00000034 0000002c r visions::population::(anonymous namespace)::kWorkerInfo
+00000060 0000002c r visions::population::(anonymous namespace)::kMathInfo
+00000000 00000034 r vtable for visions::population::(anonymous namespace)::AmberShear003
+00004b50 00000060 T visions::population::makeGrainCandidateBaseMath()
+00004af0 00000060 T visions::population::makeGrainCandidateBaseCache()
+00004bb0 00000060 T visions::population::makeGrainCandidateBaseWorker()
+00004a88 00000068 T visions::population::makeGrainCandidateBase(unsigned int)
+00000380 0000006c t visions::population::(anonymous namespace)::AmberShear003::renderSpan(int, int, int, unsigned short*, visions::RenderContext const&) const
+00004c10 00000076 T visions::grain::make(visions::grain::Mode, bool)
+000000b8 00000152 r visions::population::(anonymous namespace)::kReciprocals
+0000002c 00000351 t visions::population::(anonymous namespace)::AmberShear003::stateHash() const
+00000404 00000a2b t visions::population::(anonymous namespace)::AmberShear003::projectColumns(void*, unsigned int, unsigned int)
+00000e30 00000c36 t visions::population::(anonymous namespace)::AmberShear003::setHorizonRow(short, visions::Parameters const&)
+00001a68 00000ef9 t visions::population::(anonymous namespace)::AmberShear003::update(visions::FrameContext const&)
+00002964 00000f57 t visions::population::(anonymous namespace)::AmberShear003::updateBatch(visions::FrameContext const*, unsigned int)
+000038bc 000011c9 t visions::population::(anonymous namespace)::AmberShear003::init(visions::Arena&, unsigned int, unsigned int)

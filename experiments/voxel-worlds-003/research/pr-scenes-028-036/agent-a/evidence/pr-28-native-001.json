@@ -1,0 +1,39 @@
+[
+  {
+    "argv": [
+      "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe",
+      "--build",
+      "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\build-pr-28-001",
+      "--config",
+      "Release",
+      "--target",
+      "visions",
+      "visions_tests",
+      "command_tests",
+      "population_tests",
+      "atlas_voxel_tests",
+      "--parallel",
+      "2"
+    ],
+    "exit_code": 0,
+    "seconds": 44.13548803329468,
+    "log": "pr-28-native-001-0.log",
+    "sha256": "ed0832fa459da0e4c6395d92b6d5fae2cd3274d60f3c44a00bf566aa0204b4ab"
+  },
+  {
+    "argv": [
+      "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+      "--test-dir",
+      "C:\\cyd-diviner\\CYD-VISI0NS-pr-review-a\\build-pr-28-001",
+      "-C",
+      "Release",
+      "--output-on-failure",
+      "-R",
+      "^(atlas_voxel_qualification|population_qualification|app_qualification|command_protocol)$"
+    ],
+    "exit_code": 0,
+    "seconds": 37.77433371543884,
+    "log": "pr-28-native-001-1.log",
+    "sha256": "4cc67effde57487dc8a7b5158ede1a317a69eb1b426400a155d22b8848c827f2"
+  }
+]

@@ -1,0 +1,68 @@
+MSBuild version 17.14.60+43b635718 for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-voxel-update-batch-002-review/CMakeLists.txt
+  overlay.cpp
+  palette.cpp
+  presentation.cpp
+  byte_order.cpp
+  damage.cpp
+  native_rows.cpp
+C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\src\display\damage.cpp(8,6): warning C4127: conditional expression is constant [C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-voxel-update-batch-002-review\build\review_core.vcxproj]
+      C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\src\display\damage.cpp(8,6):
+      consider using 'if constexpr' statement instead
+  
+  pipeline.cpp
+  interference.cpp
+  plasma.cpp
+  registry.cpp
+  spectral.cpp
+  warp.cpp
+  benchmark.cpp
+  math.cpp
+  sine_table.cpp
+  ashfire.cpp
+  attractor.cpp
+  canopy_voxel.cpp
+  citadel_voxel.cpp
+  excitable.cpp
+  Generating Code...
+  Compiling...
+  feedback.cpp
+  flowfield.cpp
+  fluid.cpp
+  fluid_kernels.cpp
+  gate.cpp
+  glyphfall.cpp
+  kaleido.cpp
+  morphogen.cpp
+  morphogen_raster.cpp
+  ocean.cpp
+  organism.cpp
+  population.cpp
+  reticulum.cpp
+  rift_voxel.cpp
+  saltglass_dunes_voxel.cpp
+  sine.cpp
+  solar_flux_voxel.cpp
+  stormglass_v2a.cpp
+  stormglass_v2b.cpp
+  stormglass_voxel.cpp
+  Generating Code...
+  Compiling...
+  tidelock.cpp
+  verdant_sink_voxel.cpp
+  voxel.cpp
+  worlds.cpp
+  app.cpp
+  command.cpp
+  stormglass_lmn_l.cpp
+  stormglass_lmn_m.cpp
+  stormglass_lmn_n.cpp
+  Generating Code...
+  fractal.cpp
+  fractal.cpp
+  review_core.vcxproj -> C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-voxel-update-batch-002-review\build\Release\review_core.lib
+  Building Custom Rule C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/experiments/voxel-worlds-003/prototype-voxel-update-batch-002-review/CMakeLists.txt
+  test_all_scene_batch.cpp
+  all_scene_batch.vcxproj -> C:\cyd-diviner\CYD-VISI0NS-voxel-worlds-001\experiments\voxel-worlds-003\prototype-voxel-update-batch-002-review\build\Release\all_scene_batch.exe

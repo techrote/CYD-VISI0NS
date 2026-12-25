@@ -1,0 +1,23 @@
+EXACT strategy=sequential preset=0 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT strategy=sequential preset=0 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT strategy=sequential preset=0 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT strategy=sequential preset=1 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT strategy=sequential preset=1 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT strategy=sequential preset=1 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT strategy=sequential preset=2 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT strategy=sequential preset=2 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT strategy=sequential preset=2 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT strategy=batched preset=0 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT strategy=batched preset=0 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT strategy=batched preset=0 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT strategy=batched preset=1 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT strategy=batched preset=1 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT strategy=batched preset=1 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT strategy=batched preset=2 seed=00000000 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT strategy=batched preset=2 seed=414d4252 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+EXACT strategy=batched preset=2 seed=11223344 displayed=99 supplied_steps=240 per_frame_new=0 maps_immutable=PASS
+SEQUENCE PASS full_RGB565=1782 supplied_contexts=4320 (host oracle, not hardware FPS)
+OWNERSHIP PASS producer overlapped immutable front; final RGB565 DMA borrow blocks promotion/scene reset; reentrant lifecycle rejected
+LIFETIME PASS cancel retains accepted contexts without publication; producer failure quarantined; reset recovers; stop joins before storage release
+FAILURE PASS short allocation before worker; bad controls/borrowed executor rejected; begin/prepare/submit/wait/final-drain failures release all RGB565 borrows; stop accounts ready discard
+HOST_ONLY arena=178176 extra_cache=76800 host_engine_object=2032; no ESP32 allocation/performance claim

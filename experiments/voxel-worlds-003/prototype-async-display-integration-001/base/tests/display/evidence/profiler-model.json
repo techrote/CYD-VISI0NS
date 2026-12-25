@@ -1,0 +1,32 @@
+{
+  "utc": "2026-11-30T17:07:10.929320+00:00",
+  "status": "PASS",
+  "physical": "NOT-RUN",
+  "scope": "actual CPU sampler source with native task/hook API doubles",
+  "checks": [
+    "Missing idle task rejects startup before registration.",
+    "Failure registering core 0 leaves no hooks.",
+    "Failure registering core 1 rolls back core 0, followed by successful retry.",
+    "Two host threads execute 250000 tick hooks each while the caller reads coherent per-core snapshots.",
+    "Every snapshot has nondecreasing totals/busy counts with busy<=total.",
+    "Final totals are exact with deliberately simulated 75%/80% non-idle task attribution."
+  ],
+  "optimized": "PASS: 120406 snapshots during 500000 simulated ticks",
+  "thread_sanitizer": "PASS: 2811 snapshots during 500000 simulated ticks",
+  "not_modeled": [
+    "Physical interrupt priority and masking",
+    "FreeRTOS callback implementation",
+    "Sampling overhead on ESP32",
+    "Real task occupancy or display throughput"
+  ],
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "source_sha256": {
+    "src/platform/esp32/profiler.cpp": "5518a4499628f3e760f9a66cc05a7b7674227f7495da407dcb17160a30d3481e",
+    "src/platform/esp32/profiler.h": "058d4cde781e6e0b69f500d72d992d14497fa6d8dba83c960371010d1ecfbc52",
+    "tests/display/test_profiler.cpp": "2023eab345fce392b4f6e520f0bc8a21346680b13784a7fcd3a16db7e5da854e",
+    "tests/display/profiler_mock/Arduino.h": "ed148b4acb160453639c1a496c8e66cd5617ae4b55222a4768d71a55f931ce16",
+    "tests/display/profiler_mock/esp_freertos_hooks.h": "8f5bedd143fc188698735a1932f478c5c257cf708a5a33ef50096d821b7650e5",
+    "tests/display/profiler_mock/freertos/FreeRTOS.h": "73a5cb28731478bc957532ea7079ca83c0b45b88c3bdc3b114604273965336cf",
+    "tests/display/profiler_mock/freertos/task.h": "a62cfaf40b5184c0e44d8757e7c638a28fa5181f1fdbf21b6fa4b2ce9bcc7ebc"
+  }
+}

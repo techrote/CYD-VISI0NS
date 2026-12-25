@@ -1,0 +1,554 @@
+{
+  "schema": "visions.population.fluid.qualification.v1",
+  "recorded_utc": "2026-11-30T18:54:34.272931+00:00",
+  "physical": "NOT-RUN",
+  "native_compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "native_flags": [
+    "-std=c++17",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "arena_bytes": 79872,
+  "hidden_warmup_updates": 0,
+  "cohorts": {
+    "first-order": [
+      {
+        "configuration": "fluid-64x48",
+        "seed": 1179407689,
+        "warmup_updates": 0,
+        "pressure_iterations": 20,
+        "preview_palette": 5,
+        "dye_model": "first-order"
+      },
+      {
+        "check": "advection",
+        "maximum_velocity_error": 2.656597644e-07,
+        "tolerance": 2e-05,
+        "status": "PASS"
+      },
+      {
+        "check": "corrected-dye",
+        "maximum_oracle_byte_difference": 0,
+        "smooth_transport_steps": 20,
+        "first_order_rms": 18.44411998,
+        "corrected_rms": 11.13184339,
+        "status": "PASS"
+      },
+      {
+        "check": "projection",
+        "maximum_velocity_error": 2.730897042e-07,
+        "maximum_random_divergence_ratio_20": 0.05396734116,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 0,
+        "step": 0,
+        "state_hash": "4daffa35fb39f625",
+        "frame_hash": "b6c6eaf634aba4af",
+        "velocity_hash": "4efc151f08634b85",
+        "divergence_rms": 0,
+        "maximum_component": 0.3699267507,
+        "dye_sum": 43244,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 0,
+        "step": 60,
+        "state_hash": "2e68b4e635131c91",
+        "frame_hash": "334937726d089cee",
+        "velocity_hash": "c26cbe05e73b40e7",
+        "divergence_rms": 0.001516626831,
+        "maximum_component": 1.415249944,
+        "dye_sum": 59564,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 0,
+        "step": 180,
+        "state_hash": "96874be959592d38",
+        "frame_hash": "9b22d2555a081c2",
+        "velocity_hash": "65c0e7f77a795356",
+        "divergence_rms": 0.00278461487,
+        "maximum_component": 1.374655604,
+        "dye_sum": 47376,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 0,
+        "step": 600,
+        "state_hash": "fa286950296a52dd",
+        "frame_hash": "142f03ea4cf71b38",
+        "velocity_hash": "c57cc050004cd8b0",
+        "divergence_rms": 0.003102541898,
+        "maximum_component": 1.817024708,
+        "dye_sum": 44027,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 0,
+        "step": 1200,
+        "state_hash": "dec1ae758886b64b",
+        "frame_hash": "2db6c0a5ba4c381d",
+        "velocity_hash": "80e753b83f03075d",
+        "divergence_rms": 0.002965786723,
+        "maximum_component": 1.806619883,
+        "dye_sum": 42884,
+        "status": "PASS"
+      },
+      {
+        "check": "summary",
+        "preset": 0,
+        "arena_bytes": 79872,
+        "peak_component": 2.243411064,
+        "peak_divergence_rms": 0.004975850544,
+        "host_init_us": 20.198,
+        "host_update_mean_us": 210.1564042,
+        "physical": "NOT-RUN",
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 1,
+        "step": 0,
+        "state_hash": "8bdc5ba8570fd191",
+        "frame_hash": "fab2429161c64cad",
+        "velocity_hash": "20289c571039dc4f",
+        "divergence_rms": 1.16348429e-08,
+        "maximum_component": 1.423190117,
+        "dye_sum": 50198,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 1,
+        "step": 60,
+        "state_hash": "b7c7220dc0ebec0f",
+        "frame_hash": "f0d541c113b7794c",
+        "velocity_hash": "450299a3377dd4c",
+        "divergence_rms": 0.004677147592,
+        "maximum_component": 2.440704107,
+        "dye_sum": 16850,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 1,
+        "step": 180,
+        "state_hash": "307b7ad520874bb9",
+        "frame_hash": "e0aa64e7b1e9a75e",
+        "velocity_hash": "48b0fe1d6e9c7a9e",
+        "divergence_rms": 0.005148538514,
+        "maximum_component": 2.560950756,
+        "dye_sum": 22668,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 1,
+        "step": 600,
+        "state_hash": "97de1cfebfd9f842",
+        "frame_hash": "34ff799e9ad36163",
+        "velocity_hash": "5b9b915c2341dc4c",
+        "divergence_rms": 0.01796198506,
+        "maximum_component": 2.578928232,
+        "dye_sum": 23027,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 1,
+        "step": 1200,
+        "state_hash": "f2767eda51773028",
+        "frame_hash": "92bcfa003b0e15d4",
+        "velocity_hash": "edbc40c434f146b0",
+        "divergence_rms": 0.005883335533,
+        "maximum_component": 2.681829214,
+        "dye_sum": 20101,
+        "status": "PASS"
+      },
+      {
+        "check": "summary",
+        "preset": 1,
+        "arena_bytes": 79872,
+        "peak_component": 2.724299431,
+        "peak_divergence_rms": 0.04693013733,
+        "host_init_us": 125.214,
+        "host_update_mean_us": 226.6594383,
+        "physical": "NOT-RUN",
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 2,
+        "step": 0,
+        "state_hash": "36edf1741980d6c5",
+        "frame_hash": "258ed34429f885ac",
+        "velocity_hash": "2c66739fb1146e25",
+        "divergence_rms": 0,
+        "maximum_component": 0.6481530666,
+        "dye_sum": 88496,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 2,
+        "step": 60,
+        "state_hash": "9db1c309ccbff49e",
+        "frame_hash": "a03c437a6c73d2b7",
+        "velocity_hash": "cf90a35a961e2d7e",
+        "divergence_rms": 0.001450947886,
+        "maximum_component": 1.23110652,
+        "dye_sum": 112085,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 2,
+        "step": 180,
+        "state_hash": "4f3ff479c94b0357",
+        "frame_hash": "8aa24f3fa04289f6",
+        "velocity_hash": "15a10d6a5867664b",
+        "divergence_rms": 0.0004816818538,
+        "maximum_component": 1.159895182,
+        "dye_sum": 119513,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 2,
+        "step": 600,
+        "state_hash": "f209ad4af2550599",
+        "frame_hash": "9032bb2a62f6599f",
+        "velocity_hash": "77db005300e124c9",
+        "divergence_rms": 0.0008871370957,
+        "maximum_component": 1.254053473,
+        "dye_sum": 98188,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 2,
+        "step": 1200,
+        "state_hash": "447b01da38c9cd63",
+        "frame_hash": "6407be8a9e986b5e",
+        "velocity_hash": "5df356751acec9d7",
+        "divergence_rms": 0.001118354837,
+        "maximum_component": 1.198763371,
+        "dye_sum": 105007,
+        "status": "PASS"
+      },
+      {
+        "check": "summary",
+        "preset": 2,
+        "arena_bytes": 79872,
+        "peak_component": 1.292700768,
+        "peak_divergence_rms": 0.002771232427,
+        "host_init_us": 21.179,
+        "host_update_mean_us": 199.5999392,
+        "physical": "NOT-RUN",
+        "status": "PASS"
+      }
+    ],
+    "bounded-maccormack": [
+      {
+        "configuration": "fluid-64x48",
+        "seed": 1179407689,
+        "warmup_updates": 0,
+        "pressure_iterations": 20,
+        "preview_palette": 5,
+        "dye_model": "bounded-maccormack"
+      },
+      {
+        "check": "advection",
+        "maximum_velocity_error": 2.656597644e-07,
+        "tolerance": 2e-05,
+        "status": "PASS"
+      },
+      {
+        "check": "corrected-dye",
+        "maximum_oracle_byte_difference": 0,
+        "smooth_transport_steps": 20,
+        "first_order_rms": 18.44411998,
+        "corrected_rms": 11.13184339,
+        "status": "PASS"
+      },
+      {
+        "check": "projection",
+        "maximum_velocity_error": 2.730897042e-07,
+        "maximum_random_divergence_ratio_20": 0.05396734116,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 0,
+        "step": 0,
+        "state_hash": "adb54e2da5043994",
+        "frame_hash": "b6c6eaf634aba4af",
+        "velocity_hash": "4efc151f08634b85",
+        "divergence_rms": 0,
+        "maximum_component": 0.3699267507,
+        "dye_sum": 43244,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 0,
+        "step": 60,
+        "state_hash": "8de3810b5d5e1498",
+        "frame_hash": "91e43a8c7e4e4dfa",
+        "velocity_hash": "d2666f9363421bca",
+        "divergence_rms": 0.001594495004,
+        "maximum_component": 1.454304934,
+        "dye_sum": 70208,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 0,
+        "step": 180,
+        "state_hash": "6c3790a18af72c5c",
+        "frame_hash": "8beb1b09c21dd24",
+        "velocity_hash": "e85ad853fa5f8c3e",
+        "divergence_rms": 0.003085682227,
+        "maximum_component": 1.412421703,
+        "dye_sum": 61189,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 0,
+        "step": 600,
+        "state_hash": "1ef339c2e7311755",
+        "frame_hash": "3afd235fbada9384",
+        "velocity_hash": "41857146704f14cc",
+        "divergence_rms": 0.002510725302,
+        "maximum_component": 1.604200482,
+        "dye_sum": 56920,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 0,
+        "step": 1200,
+        "state_hash": "cacb1c1a45fbcb84",
+        "frame_hash": "5b15f61af2bed4ce",
+        "velocity_hash": "8bada36be43c700e",
+        "divergence_rms": 0.003654281115,
+        "maximum_component": 1.593691111,
+        "dye_sum": 52970,
+        "status": "PASS"
+      },
+      {
+        "check": "summary",
+        "preset": 0,
+        "arena_bytes": 79872,
+        "peak_component": 2.171485424,
+        "peak_divergence_rms": 0.004482467459,
+        "host_init_us": 20.008,
+        "host_update_mean_us": 254.0646842,
+        "physical": "NOT-RUN",
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 1,
+        "step": 0,
+        "state_hash": "ebe1afa000da1500",
+        "frame_hash": "fab2429161c64cad",
+        "velocity_hash": "20289c571039dc4f",
+        "divergence_rms": 1.16348429e-08,
+        "maximum_component": 1.423190117,
+        "dye_sum": 50198,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 1,
+        "step": 60,
+        "state_hash": "c282569425105c10",
+        "frame_hash": "dd4d4b8bfa524b7b",
+        "velocity_hash": "450299a3377dd4c",
+        "divergence_rms": 0.004677147592,
+        "maximum_component": 2.440704107,
+        "dye_sum": 68630,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 1,
+        "step": 180,
+        "state_hash": "6613296300e4c7a5",
+        "frame_hash": "f132baa492124519",
+        "velocity_hash": "48b0fe1d6e9c7a9e",
+        "divergence_rms": 0.005148538514,
+        "maximum_component": 2.560950756,
+        "dye_sum": 43049,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 1,
+        "step": 600,
+        "state_hash": "5a364ef299434473",
+        "frame_hash": "1efd9874126384be",
+        "velocity_hash": "5b9b915c2341dc4c",
+        "divergence_rms": 0.01796198506,
+        "maximum_component": 2.578928232,
+        "dye_sum": 51649,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 1,
+        "step": 1200,
+        "state_hash": "b266123e6ea91d86",
+        "frame_hash": "fdc3f07c13e95ed0",
+        "velocity_hash": "edbc40c434f146b0",
+        "divergence_rms": 0.005883335533,
+        "maximum_component": 2.681829214,
+        "dye_sum": 51292,
+        "status": "PASS"
+      },
+      {
+        "check": "summary",
+        "preset": 1,
+        "arena_bytes": 79872,
+        "peak_component": 2.724299431,
+        "peak_divergence_rms": 0.04693013733,
+        "host_init_us": 45.095,
+        "host_update_mean_us": 252.2318417,
+        "physical": "NOT-RUN",
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 2,
+        "step": 0,
+        "state_hash": "96f3456bc34b1a34",
+        "frame_hash": "258ed34429f885ac",
+        "velocity_hash": "2c66739fb1146e25",
+        "divergence_rms": 0,
+        "maximum_component": 0.6481530666,
+        "dye_sum": 88496,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 2,
+        "step": 60,
+        "state_hash": "4f4b33a44a36c80d",
+        "frame_hash": "c0747582fea328cc",
+        "velocity_hash": "cf90a35a961e2d7e",
+        "divergence_rms": 0.001450947886,
+        "maximum_component": 1.23110652,
+        "dye_sum": 122671,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 2,
+        "step": 180,
+        "state_hash": "b4bae7fd5ccdddcb",
+        "frame_hash": "1dcaf16d14e7b6b",
+        "velocity_hash": "15a10d6a5867664b",
+        "divergence_rms": 0.0004816818538,
+        "maximum_component": 1.159895182,
+        "dye_sum": 133624,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 2,
+        "step": 600,
+        "state_hash": "c9eaa24e36ece902",
+        "frame_hash": "d8a25d1604398062",
+        "velocity_hash": "77db005300e124c9",
+        "divergence_rms": 0.0008871370957,
+        "maximum_component": 1.254053473,
+        "dye_sum": 127354,
+        "status": "PASS"
+      },
+      {
+        "check": "scene",
+        "preset": 2,
+        "step": 1200,
+        "state_hash": "71b2bd1f0f1a30c0",
+        "frame_hash": "dac2e8c6f950f8db",
+        "velocity_hash": "5df356751acec9d7",
+        "divergence_rms": 0.001118354837,
+        "maximum_component": 1.198763371,
+        "dye_sum": 127267,
+        "status": "PASS"
+      },
+      {
+        "check": "summary",
+        "preset": 2,
+        "arena_bytes": 79872,
+        "peak_component": 1.292700768,
+        "peak_divergence_rms": 0.002771232427,
+        "host_init_us": 21.07,
+        "host_update_mean_us": 253.790135,
+        "physical": "NOT-RUN",
+        "status": "PASS"
+      }
+    ]
+  },
+  "sanitizers": {
+    "status": "PASS",
+    "flags": [
+      "-O1",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-sanitize-recover=all",
+      "-fno-fast-math",
+      "-ffp-contract=off"
+    ],
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "leak_check": "NOT-RUN: process tracer prevents LeakSanitizer",
+    "frame_state_velocity_diagnostics": "EXACT_MATCH_ALL_15_SELECTED_SNAPSHOTS"
+  },
+  "target": {
+    "scope": "compile-only",
+    "status": "PASS",
+    "compiler": "xtensa-esp32-elf-g++ 8.4.0",
+    "flags": [
+      "-std=gnu++17",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off"
+    ],
+    "static_stack_report": "scene.h:83:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const\t32\tstatic\nscene.h:84:16:virtual bool visions::Scene::supportsParallelUpdate() const\t32\tstatic\nfluid.cpp:16:10:unsigned int visions::population::{anonymous}::sampleImage(const uint8_t*, int, int)\t32\tstatic\nfluid.cpp:61:20:virtual const visions::SceneInfo& visions::population::{anonymous}::Fluid::info() const\t32\tstatic\nfluid.cpp:168:8:virtual void visions::population::{anonymous}::Fluid::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const\t48\tstatic\nfluid.cpp:176:12:virtual uint64_t visions::population::{anonymous}::Fluid::stateHash() const\t32\tstatic\nfluid.cpp:23:7:visions::population::{anonymous}::Fluid::~Fluid()\t32\tstatic\nfluid.cpp:181:16:virtual visions::population::FluidMetrics visions::population::{anonymous}::Fluid::metrics() const\t128\tstatic\nfluid.cpp:23:7:virtual visions::population::{anonymous}::Fluid::~Fluid()\t32\tstatic\nfluid.cpp:62:8:virtual bool visions::population::{anonymous}::Fluid::init(visions::Arena&, uint32_t, unsigned int)\t96\tstatic\nfluid.cpp:114:8:virtual void visions::population::{anonymous}::Fluid::update(const visions::FrameContext&)\t192\tstatic\nfluid.cpp:201:13:visions::population::FluidScene* visions::population::makeFluid(bool)\t32\tstatic\nfluid_kernels.cpp:12:25:float visions::population::{anonymous}::sample(const T*, int, int, float, float) [with T = float]\t32\tstatic\nfluid_kernels.cpp:12:25:float visions::population::{anonymous}::sample(const T*, int, int, float, float) [with T = unsigned char]\t32\tstatic\nfluid_kernels.cpp:25:6:void visions::population::fluidAdvectVelocity(const float*, const float*, float*, float*, int, int, float, float)\t128\tstatic\nfluid_kernels.cpp:40:6:void visions::population::fluidAdvectDye(const uint8_t*, const float*, const float*, uint8_t*, int, int, float, float)\t80\tstatic\nfluid_kernels.cpp:53:6:void visions::population::fluidAdvectDyeCorrected(const uint8_t*, const float*, const float*, uint8_t*, float*, int, int, float, float)\t112\tstatic\nfluid_kernels.cpp:84:6:void visions::population::fluidDivergence(const float*, const float*, float*, int, int)\t48\tstatic\nfluid_kernels.cpp:93:6:void visions::population::fluidProject(float*, float*, float*, float*, float*, int, int, unsigned int)\t96\tstatic\n"
+  },
+  "source_sha256": {
+    "include/visions/population/fluid.h": "0b4d19f18d8ba7e0f47455d2a47dbbe0c46ceee5e8a4d1ab6c8dc4300fd58568",
+    "tests/population/test_fluid.cpp": "dd7dcb34d9383fe8f1a8af266817bf6b36f093a516dd37ad386a73e0e80d237a",
+    "tests/population/render_fluid.py": "5289bc77856edd0d12ec6dd3b8aeb5fb3af3d02d4b9bbd34b0a4c65408310eb2",
+    "src/population/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+    "src/app/palette.cpp": "bc55aaf08f07e9af1049ac0cd9c23b49491bc490c607a6ac125f0e4b3047f21b",
+    "include/visions/scene.h": "fadd57f4d1bea70f2ef516ad45d172550b4fa2c9b660ee73c4176bfcc4ce880b",
+    "include/visions/app.h": "9da55d96ae1445db353ea5d347c1c578a7949661abee7ca21aef4d20b7e06b42",
+    "src/population/fluid.cpp": "2d9f80f4f2b497fc0d319f279e93f889c291b5c02a52cba7b30dd6d54b99ed8a",
+    "src/population/fluid_kernels.cpp": "0c4293e652a3118e35307309e378c6fe973c1be238a139eb1575c81b31c41361"
+  },
+  "scope": [
+    "Host timings are diagnostic, not physical ESP32 speed or a controlled cross-cohort timing comparison.",
+    "Only aligned Arena state is counted; scene object, stacks, display strips and application are separate.",
+    "Finite Jacobi iteration count leaves residual divergence. Byte dye quantisation is lossy.",
+    "Root integrated qualification remains authoritative for the final packaged revision."
+  ],
+  "animation_validation": {
+    "status": "PASS",
+    "sample_updates": 3,
+    "model_update_hz": 60,
+    "duration_ms": 50,
+    "decoded_rgb": "EXACT_MATCH_ALL_SOURCE_FRAMES",
+    "decoded_duration_ms_each": 2000,
+    "animations": 6
+  }
+}

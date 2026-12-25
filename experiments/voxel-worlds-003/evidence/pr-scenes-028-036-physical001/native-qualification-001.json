@@ -1,0 +1,32 @@
+{
+  "outcome": "PASS_AFTER_TEST_ROSTER_CORRECTION",
+  "scope": "Native host; no physical FPS",
+  "firmware_source_commit": "7d9446cfb691287efe4ccadb7727d6bf0a9dd15c",
+  "firmware_source_tree_sha256": "718d1e7a1fec516cebc168ef272fd7afa08b12cbce1a44dea93b691e6a5e7410",
+  "initial": {
+    "tests": 63,
+    "passed": 62,
+    "failed": 1,
+    "reason": "Legacy Amber assertion hard-coded 42; gated lane deliberately has66 selections"
+  },
+  "corrective": {
+    "tests": 2,
+    "passed": 2,
+    "failed": 0,
+    "scope": "Corrected Amber and additionally checked LMN roster/semantics"
+  },
+  "distinct_checks_passing": 64,
+  "firmware_changed_by_test_fix": false,
+  "evidence_sha256": {
+    "native-configure-001.log": "eff3ca7907650071e17bb106750cd695bebc90f41c51ebfedabad3792171dd23",
+    "native-build-001.log": "38a1029498b48d2ca819d720fe64dc226a0eb629b5406cf2e39e8b35170d6f13",
+    "native-tests-001.log": "e30c6ce8958dea3bdfcb33c323780c03e4cc1ef97f3340350b6576a943448d49",
+    "native-build-002.log": "8253667acd80e5cc6c880180a2dcffe10375f672296362378bbdf3ff08bd4a04",
+    "native-tests-002.log": "14703532aeec2a5d0763bb2e013e0b8b32afbef3851b5996f150a9f0cd9a8a76",
+    "test-roster-correction.patch": "558e7afbc272c0cc969a8d58a7bb598767438da2f247d7bb8a00450743f28c97"
+  },
+  "test_input_sha256": {
+    "tests\\population\\test_amber003.cpp": "74bdb67f26d8ac2cdad5e5cef754893443e45cf855f2d0f201ef87a3f5ecc64f",
+    "tests\\population\\test_stormglass_lmn.cpp": "333cbee25afb18a0d80499eca14b197d98073d27eae9a2eb7c476ed852e392b5"
+  }
+}

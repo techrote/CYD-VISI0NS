@@ -12,6 +12,11 @@ LITERAL = r'"(?:\\.|[^"\\])*"'
 CALL = re.compile(r'telemetry\.(?:tryLine|line)\(\s*((?:' + LITERAL + r'\s*)+)')
 SPECIFIER = re.compile(r'%(?:\.\d+)?(?:0?\d+)?(?:llu|llx|u|s|f|d)')
 
+def unit_float_bound(token):
+    """Finite unit controls include signed zero preserved by App std::clamp."""
+    assert token in ('%.5f','%.6f'), 'Unreviewed control precision'
+    return '-0.' + '0' * int(token[2])
+
 
 def formats(source):
     for match in CALL.finditer(source):
@@ -22,9 +27,9 @@ def formats(source):
 
 
 def main():
-    source, telemetry = MAIN.read_text(), TELEMETRY.read_text()
+    source, telemetry = MAIN.read_text(encoding="utf-8"), TELEMETRY.read_text(encoding="utf-8")
     registries = [ROOT / "src/population/population.cpp", ROOT / "src/kernel_scenes/registry.cpp"]
-    scene_ids = [name for path in registries for name in re.findall(r'^\s*\{"([a-z][a-z0-9-]*)",', path.read_text(), re.M)]
+    scene_ids = [name for path in registries for name in re.findall(r'^\s*,?\{"([a-z][a-z0-9-]*)",', path.read_text(), re.M)]
     assert scene_ids
     fatal_formats = re.findall(r'\bfail\(\s*((?:' + LITERAL + r'\s*)+)\)', source)
     assert len(fatal_formats) == len(re.findall(r'\bfail\(', source)) - 1, "A dynamic fatal reason needs an explicit bound"
@@ -34,7 +39,7 @@ def main():
     strings = {
         "source": "a" * 40, "source_commit": "a" * 40,
         "source_tree_sha256": "b" * 64, "source_dirty": "false",
-        "build_identity": "VISIONS_BUILD:" + "a" * 40 + ":clean",
+        "build_identity": "VISIONS_BUILD:" + "a" * 40 + ":clean:" + "b" * 64,
         # Maximum classic model name in pinned Arduino Esp.cpp; S2/S3 are not
         # part of this board contract. Unknown future strings fail the check.
         "chip": "ESP32-PICO-V3-02", "mac": "ff:ff:ff:ff:ff:ff",
@@ -44,13 +49,16 @@ def main():
         # horizon_override_row is -1 or in the validated row range 32..144.
         "horizon_override_row": "144", "image_state": "-2147483648",
         "state_result": "-2147483648", "qualification_reject": "false",
-        **{key: "false" for key in ("paused", "hud", "parallel", "compute", "damage", "touch_ready", "cpu_sampler", "compute_supported")},
+        "simulation": "one-fixed-step-per-present",
+        **{key: "false" for key in ("paused", "hud", "parallel", "compute", "damage", "prepare_before_wait", "batch_updates", "touch_ready", "cpu_sampler", "compute_supported")},
     }
     status_source = source[source.index("void status()"):source.index("void pollTouch()")]
     selected = list(formats(status_source))
-    ends = [(kind, fmt) for kind, fmt in formats(source) if kind == "bench_end"]
-    assert len(ends) == 1
-    selected.extend(ends)
+    # Bound every timed record, with alternative finish types kept separate.
+    timed_types = {"bench_begin", "trace_begin", "sample", "bench_end", "trace_end"}
+    timed = [(kind, fmt) for kind, fmt in formats(source) if kind in timed_types]
+    assert len(timed) == len(timed_types) and {kind for kind, _ in timed} == timed_types
+    selected.extend(timed)
     bounds = {}
     for kind, fmt in selected:
         def substitute(match):
@@ -66,8 +74,8 @@ def main():
                 return str(2**64 - 1)
             if token == "%016llx":
                 return "f" * 16
-            if token == "%.5f" and field in ("x", "y"):
-                return "1.00000"  # App clamps accepted parameters to [0,1].
+            if token in ("%.5f", "%.6f") and field in ("x", "y"):
+                return unit_float_bound(token)
             raise AssertionError(f"Unbounded format field: {field} {token}")
         text = SPECIFIER.sub(substitute, fmt)
         assert "%" not in text, "Unrecognized conversion"
@@ -78,16 +86,22 @@ def main():
     temporary_bytes = int(re.search(r'char text\[(\d+)\]', telemetry)[1])
     ring_bytes = int(re.search(r'kCapacity\s*=\s*(\d+)', telemetry)[1])
     threshold = int(re.search(r'BenchState::Finish\s*&&\s*telemetry.free\(\)\s*>\s*(\d+)', source)[1])
-    total = sum(record["ring_bytes"] for record in bounds.values())
+    status_total = sum(bounds[kind]["ring_bytes"] for kind in
+                       ("status", "touch_status", "resource_status", "ota_status"))
+    finish_cases = {kind: status_total + bounds[kind]["ring_bytes"]
+                    for kind in ("bench_end", "trace_end")}
+    total = max(finish_cases.values())
     assert all(record["payload_bytes"] < temporary_bytes - 1 for record in bounds.values()), "Formatting buffer can reject a record"
     assert threshold < ring_bytes - 1, "Finish admission must remain reachable"
-    assert total <= threshold + 1, "Finish admission does not reserve the complete receipt batch"
+    assert status_total <= ring_bytes - 1, "Status burst cannot fit an empty ring"
+    assert total <= threshold + 1, "Finish admission does not reserve every end/status case"
     sources = [MAIN, TELEMETRY, ROOT / "include/visions/build.h", *registries]
     print(json.dumps({"status": "PASS", "evidence": "source format/capacity bound; no UART execution",
                       "physical": "NOT-RUN", "integer_bounds": "full uint32/uint64 decimal widths",
                       "string_bounds": strings, "records": bounds, "format_buffer_bytes": temporary_bytes,
                       "ring_usable_bytes": ring_bytes - 1, "finish_free_greater_than": threshold,
                       "finish_batch_bytes": total, "minimum_remaining_ring_bytes": threshold + 1 - total,
+                      "status_burst_bytes": status_total, "finish_case_bytes": finish_cases,
                       "source_sha256": {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest() for path in sources}}, indent=2))
 
 

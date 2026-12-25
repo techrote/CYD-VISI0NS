@@ -1,0 +1,14 @@
+{
+  "scope": "READ-ONLY shared-source baselines; candidate/patch only",
+  "base_sha256": {
+    "CMakeLists.txt": "e84579353629da744b85af41dc521f2cf84df89c7c2a51ed741f46c99757f792",
+    "cmake/SourceIdentity.cmake": "f80c705f5c6b6d80b45304a1e151772bf7cb883ad0c70b4d28e52f9568eca34c",
+    "include/visions/build.h": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7"
+  },
+  "candidate_sha256": {
+    "CMakeLists.txt": "bdcf6b4e189502f87a6a81f3e2a866fb890a170045d388909c19632bd9c85983",
+    "cmake/SourceIdentity.cmake": "946fe4557bdadab6743bcf1be34b1ba72752cfe463c5117f5d559767039a0e48",
+    "include/visions/build.h": "f0a06cdeb6b01832979b45da1ba531a201128e91eab29db80150ccd96c56997e",
+    "tools/native_source_fingerprint.py": "1e2ba44445b76b28b2420e23b0e0ed130fef1f3a6b78e42a6b7e8eeeb99ad8be"
+  }
+}

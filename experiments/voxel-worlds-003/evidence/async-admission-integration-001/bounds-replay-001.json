@@ -1,0 +1,43 @@
+{
+  "outcome": "PASS",
+  "scope": "synthetic exact-emitted-token formatter/ring and frozen private input gate; not live UART or target resource evidence",
+  "worst_case_new_event_bytes_including_LF": {
+    "async_probe_begin": 708,
+    "async_probe_resource": 268,
+    "async_probe_end": 1125
+  },
+  "formatter_bytes": 1536,
+  "usable_ring_bytes": 4095,
+  "closure_policy": "drain each event, then end drain, then unchanged correlated status quartet",
+  "method": "replace actual emitted scalar tokens; exact %.6f width includes signed-zero -0.000000; no JSON float reserialization",
+  "fixed_decimal_regression": {
+    "outcome": "PASS",
+    "positive_emitted": "{\"type\":\"async_probe_end\",\"x\":0.130000,\"y\":0.870000}",
+    "signed_zero_emitted": "{\"type\":\"async_probe_end\",\"x\":-0.000000,\"y\":-0.000000}",
+    "bounded": "{\"type\":\"async_probe_end\",\"x\":-0.000000,\"y\":-0.000000}",
+    "shortened_json_roundtrip": "{\"type\":\"async_probe_end\",\"x\":0.13,\"y\":0.87}",
+    "roundtrip_undercount_bytes": 8,
+    "signed_zero_additional_bytes": 2,
+    "malformed_rejections": 4
+  },
+  "bounded_emitted_lines": [
+    "{\"type\":\"async_probe_begin\",\"request_id\":4294967295,\"source\":\"ffffffffffff\",\"build_identity\":\"VISIONS_BUILD:ffffffffffff:dirty:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"scope\":\"admission-lifecycle-no-display-no-FPS\",\"scene\":\"sssssssssssssssssssssssssssssssssssssssssssssss\",\"prior_step\":4294967295,\"primary_bytes\":4294967295,\"back_request_bytes\":4294967295,\"engine_static_bytes\":4294967295,\"driver_static_bytes\":4294967295,\"control_request_bytes\":4294967295,\"control_alignment\":4294967295,\"producer_stack_request_bytes\":4294967295,\"tcb_api_bytes\":4294967295,\"producer_core\":4294967295,\"owner_core\":4294967295,\"contexts\":4294967295,\"strategy\":\"batched-final-only\",\"hash_audit\":false}",
+    "{\"type\":\"async_probe_resource\",\"request_id\":4294967295,\"phase\":\"before-release\",\"free_internal8\":4294967295,\"largest_internal8\":4294967295,\"minimum_internal8\":4294967295,\"owner_stack_hwm_bytes\":4294967295,\"rx_pending_bytes\":4294967295,\"rtos_reclamation\":\"not-proven\"}",
+    "{\"type\":\"async_probe_resource\",\"request_id\":4294967295,\"phase\":\"released\",\"free_internal8\":4294967295,\"largest_internal8\":4294967295,\"minimum_internal8\":4294967295,\"owner_stack_hwm_bytes\":4294967295,\"rx_pending_bytes\":4294967295,\"rtos_reclamation\":\"not-proven\"}",
+    "{\"type\":\"async_probe_resource\",\"request_id\":4294967295,\"phase\":\"back-allocated\",\"free_internal8\":4294967295,\"largest_internal8\":4294967295,\"minimum_internal8\":4294967295,\"owner_stack_hwm_bytes\":4294967295,\"rx_pending_bytes\":4294967295,\"rtos_reclamation\":\"not-proven\"}",
+    "{\"type\":\"async_probe_resource\",\"request_id\":4294967295,\"phase\":\"engine-started\",\"free_internal8\":4294967295,\"largest_internal8\":4294967295,\"minimum_internal8\":4294967295,\"owner_stack_hwm_bytes\":4294967295,\"rx_pending_bytes\":4294967295,\"rtos_reclamation\":\"not-proven\"}",
+    "{\"type\":\"async_probe_resource\",\"request_id\":4294967295,\"phase\":\"job-promoted\",\"free_internal8\":4294967295,\"largest_internal8\":4294967295,\"minimum_internal8\":4294967295,\"owner_stack_hwm_bytes\":4294967295,\"rx_pending_bytes\":4294967295,\"rtos_reclamation\":\"not-proven\"}",
+    "{\"type\":\"async_probe_resource\",\"request_id\":4294967295,\"phase\":\"engine-stopped\",\"free_internal8\":4294967295,\"largest_internal8\":4294967295,\"minimum_internal8\":4294967295,\"owner_stack_hwm_bytes\":4294967295,\"rx_pending_bytes\":4294967295,\"rtos_reclamation\":\"not-proven\"}",
+    "{\"type\":\"async_probe_resource\",\"request_id\":4294967295,\"phase\":\"back-freed\",\"free_internal8\":4294967295,\"largest_internal8\":4294967295,\"minimum_internal8\":4294967295,\"owner_stack_hwm_bytes\":4294967295,\"rx_pending_bytes\":4294967295,\"rtos_reclamation\":\"not-proven\"}",
+    "{\"type\":\"async_probe_resource\",\"request_id\":4294967295,\"phase\":\"idle-grace\",\"free_internal8\":4294967295,\"largest_internal8\":4294967295,\"minimum_internal8\":4294967295,\"owner_stack_hwm_bytes\":4294967295,\"rx_pending_bytes\":4294967295,\"rtos_reclamation\":\"not-proven\"}",
+    "{\"type\":\"async_probe_resource\",\"request_id\":4294967295,\"phase\":\"restored\",\"free_internal8\":4294967295,\"largest_internal8\":4294967295,\"minimum_internal8\":4294967295,\"owner_stack_hwm_bytes\":4294967295,\"rx_pending_bytes\":4294967295,\"rtos_reclamation\":\"not-proven\"}",
+    "{\"type\":\"async_probe_end\",\"request_id\":4294967295,\"pass\":false,\"outcome\":\"engine-stop-quarantine\",\"released\":false,\"back_allocated\":false,\"started\":false,\"submitted\":false,\"stopped\":false,\"restored\":false,\"arena_quarantined\":false,\"telemetry_ok\":false,\"telemetry_drops_before\":4294967295,\"telemetry_drops_end\":4294967295,\"rx_pending_bytes\":4294967295,\"job_info_valid\":false,\"job_counter_scope\":\"after-joined-stop-or-pre-stop-quarantine\",\"accepted_jobs\":18446744073709551615,\"completed_jobs\":18446744073709551615,\"completed_contexts\":18446744073709551615,\"promoted_jobs\":18446744073709551615,\"front_sequence\":18446744073709551615,\"prepared_frame\":4294967295,\"prepared_not_displayed\":false,\"producer_stack_hwm_bytes\":4294967295,\"sync_errors\":4294967295,\"scene\":\"sssssssssssssssssssssssssssssssssssssssssssssss\",\"saved_model_enum\":4294967295,\"saved_paused\":false,\"saved_hud\":false,\"preset\":4294967295,\"palette\":4294967295,\"seed\":4294967295,\"x\":-0.000000,\"y\":-0.000000,\"horizon_override_row\":144,\"prior_step\":4294967295,\"restored_step\":4294967295,\"history\":\"restart-frame0-force-horizon-refresh\",\"rtos_reclamation\":\"not-proven\"}"
+  ],
+  "input_sha256": {
+    "helper": "0925276e0c53c49e96fe6533f996eb54798c23208654257d9445f88ef77e81bb",
+    "main_adapter": "1fb85aced7e60d88cfd7782f9b22df101347781016798e2e51c9ae49ed4bf770",
+    "host_commands": "dd6384447bc1194ac7f62186f1d66bb1e947af4852dd8b0c987d5e5d678d7877",
+    "host_results": "aaf00443d31cd42183b8e7b132307f13ca0116f38e55577ed907561c3de82860",
+    "engine_inventory": "b56867a2657b0e291411e8503f20ad5bbf24eb3da2b59f154b28c30233f74747"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "outcome": "OFFLINE_GENERATOR_REJECTED_BEFORE_HARDWARE",
+  "scope": "Negative preparation evidence; no COM28 connection or measurement",
+  "candidate_source_commit": "244194ff7912dbb7edfe845def887e81677a584f",
+  "candidate_source_tree_sha256": "ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b",
+  "target_package_source_dirty": false,
+  "native_executable": "out/pr-scenes-batch-native001/Release/visions.exe",
+  "native_observed_identity": {
+    "source": "244194ff7912",
+    "source_dirty": true,
+    "build_identity": "VISIONS_BUILD:244194ff7912:dirty:ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b"
+  },
+  "error": "ValueError: native evaluator source/tree marker mismatch",
+  "cause": "Generator incorrectly required the target clean flag for a native CMake evaluator whose full commit/tree match but repository-wide dirty flag includes unrelated worktree artifacts",
+  "preserved_output": "../pr-scenes-batch-comparison001/smoke-oracles-001",
+  "next": "Generator and independent review must distinguish the exact native dirty marker from the strictly clean target package without weakening source/tree/current-firmware-input or artifact checks; use a fresh output directory"
+}

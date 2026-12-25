@@ -1,0 +1,193 @@
+{
+  "scope": "Classic ESP32 GCC8.4/O3 translation-unit and compile-time ABI/stack metadata; no complete firmware link or target execution",
+  "compiler": "xtensa-esp32-elf-g++.exe (crosstool-NG esp-2021r2-patch5) 8.4.0",
+  "flags": [
+    "-std=gnu++17",
+    "-O3",
+    "-fno-rtti",
+    "-fno-exceptions",
+    "-fstack-usage",
+    "ARDUINO=10819",
+    "ARDUINO_ARCH_ESP32=1",
+    "VISIONS_ESP32=1"
+  ],
+  "object_sections_bytes": {
+    "candidate": {
+      "text": 12205,
+      "data": 0,
+      "bss": 0
+    },
+    "reference": {
+      "text": 11870,
+      "data": 0,
+      "bss": 0
+    }
+  },
+  "compile_time_abi_extent_bytes": {
+    "Amber003ArenaSizeProbe": 101376,
+    "Amber003ObjectSizeProbe": 308,
+    "Amber003ProjectionJobSizeProbe": 20,
+    "Amber003ReferenceObjectSizeProbe": 56
+  },
+  "stack_entries": {
+    "candidate": [
+      {
+        "function": "scene.h:97:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "amber003.cpp:101:20:virtual const visions::SceneInfo& visions::population::{anonymous}::AmberShear003::info() const",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "amber003.cpp:102:8:virtual bool visions::population::{anonymous}::AmberShear003::supportsParallelUpdate() const",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "amber003.cpp:166:12:virtual uint64_t visions::population::{anonymous}::AmberShear003::stateHash() const",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "amber003.cpp:158:8:virtual void visions::population::{anonymous}::AmberShear003::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "amber003.cpp:97:7:visions::population::{anonymous}::AmberShear003::~AmberShear003()",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "amber003.cpp:97:7:virtual visions::population::{anonymous}::AmberShear003::~AmberShear003()",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "amber003.cpp:337:15:static void visions::population::{anonymous}::AmberShear003::projectColumns(void*, unsigned int, unsigned int)",
+        "static_entry_bytes": 176,
+        "kind": "static"
+      },
+      {
+        "function": "amber003.cpp:124:8:virtual void visions::population::{anonymous}::AmberShear003::setHorizonRow(int16_t, const visions::Parameters&)",
+        "static_entry_bytes": 176,
+        "kind": "static"
+      },
+      {
+        "function": "amber003.cpp:323:8:void visions::population::{anonymous}::AmberShear003::project(float, visions::ComputeExecutor*)",
+        "static_entry_bytes": 192,
+        "kind": "static"
+      },
+      {
+        "function": "amber003.cpp:140:8:virtual void visions::population::{anonymous}::AmberShear003::updateBatch(const visions::FrameContext*, unsigned int)",
+        "static_entry_bytes": 96,
+        "kind": "static"
+      },
+      {
+        "function": "amber003.cpp:129:8:virtual void visions::population::{anonymous}::AmberShear003::update(const visions::FrameContext&)",
+        "static_entry_bytes": 80,
+        "kind": "static"
+      },
+      {
+        "function": "amber003.cpp:105:8:virtual bool visions::population::{anonymous}::AmberShear003::init(visions::Arena&, uint32_t, unsigned int)",
+        "static_entry_bytes": 80,
+        "kind": "static"
+      },
+      {
+        "function": "amber003.cpp:385:8:visions::Scene* visions::population::makeAmber003(unsigned int)",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "amber003.cpp:386:8:visions::Scene* visions::population::makeAmber003Cache()",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "amber003.cpp:387:8:visions::Scene* visions::population::makeAmber003Math()",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "amber003.cpp:388:8:visions::Scene* visions::population::makeAmber003Worker()",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      }
+    ],
+    "reference": [
+      {
+        "function": "scene.h:97:16:virtual bool visions::Scene::contentBounds(visions::ContentBounds&) const",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "scene.h:98:16:virtual bool visions::Scene::supportsParallelUpdate() const",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "amber_reference.cpp:90:20:virtual const visions::SceneInfo& visions::population::{anonymous}::AmberShear::info() const",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "amber_reference.cpp:158:12:virtual uint64_t visions::population::{anonymous}::AmberShear::stateHash() const",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "amber_reference.cpp:150:8:virtual void visions::population::{anonymous}::AmberShear::renderSpan(int, int, int, uint16_t*, const visions::RenderContext&) const",
+        "static_entry_bytes": 48,
+        "kind": "static"
+      },
+      {
+        "function": "amber_reference.cpp:82:7:visions::population::{anonymous}::AmberShear::~AmberShear()",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "amber_reference.cpp:82:7:virtual visions::population::{anonymous}::AmberShear::~AmberShear()",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "amber_reference.cpp:129:8:virtual void visions::population::{anonymous}::AmberShear::updateBatch(const visions::FrameContext*, unsigned int)",
+        "static_entry_bytes": 176,
+        "kind": "static"
+      },
+      {
+        "function": "amber_reference.cpp:110:8:virtual void visions::population::{anonymous}::AmberShear::setHorizonRow(int16_t, const visions::Parameters&)",
+        "static_entry_bytes": 160,
+        "kind": "static"
+      },
+      {
+        "function": "amber_reference.cpp:115:8:virtual void visions::population::{anonymous}::AmberShear::update(const visions::FrameContext&)",
+        "static_entry_bytes": 160,
+        "kind": "static"
+      },
+      {
+        "function": "amber_reference.cpp:91:8:virtual bool visions::population::{anonymous}::AmberShear::init(visions::Arena&, uint32_t, unsigned int)",
+        "static_entry_bytes": 160,
+        "kind": "static"
+      },
+      {
+        "function": "amber_reference.cpp:407:8:visions::Scene* visions::population::makeAmber003Reference()",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      },
+      {
+        "function": "amber_reference.cpp:419:8:size_t visions::population::amber003ReferenceObjectBytes()",
+        "static_entry_bytes": 32,
+        "kind": "static"
+      }
+    ]
+  },
+  "limits": "Probe BSS arrays represent sizeof constants only, never linked/allocated. Stack entries exclude callees/backend/RTOS and are not high-water or a summed call-chain budget.",
+  "object_sha256": {
+    "candidate.o": "05944475d7133fb0e8dbfe5173a82646f16a5f8a6368e433b7e3bd26617db69b",
+    "reference.o": "e1bda002ce5f597edbef9296e78be193648ba87b1ddb2965ec6ada0b6dc3c170"
+  }
+}

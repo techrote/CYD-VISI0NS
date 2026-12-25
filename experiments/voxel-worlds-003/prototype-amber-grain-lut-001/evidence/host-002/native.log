@@ -1,0 +1,15 @@
+PASS independent selector/rotation domains=1054392; zero shifts and signed extremes covered
+PASS route preset=0 seed=00000000 worker=0 steps=320
+PASS route preset=0 seed=00000000 worker=1 steps=320
+PASS route preset=0 seed=11223344 worker=0 steps=320
+PASS route preset=0 seed=11223344 worker=1 steps=320
+PASS route preset=1 seed=00000000 worker=0 steps=320
+PASS route preset=1 seed=00000000 worker=1 steps=320
+PASS route preset=1 seed=11223344 worker=0 steps=320
+PASS route preset=1 seed=11223344 worker=1 steps=320
+PASS route preset=2 seed=00000000 worker=0 steps=320
+PASS route preset=2 seed=00000000 worker=1 steps=320
+PASS route preset=2 seed=11223344 worker=0 steps=320
+PASS route preset=2 seed=11223344 worker=1 steps=320
+RESOURCE host_object=328 arena=101376 synchronous_job=24 max_local_lut=32 local_masks=8
+PASS groups=1536 supplied_contexts_per_strategy=3840 state_comparisons=8220 full_RGB565_comparisons=1560; all5 modes, guarded arenas, presets, seeds, batch1..4, worker/fallback, horizons, controls, palettes, pure concurrent tiled render. Hardware NOT RUN

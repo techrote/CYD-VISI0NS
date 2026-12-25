@@ -1,0 +1,16 @@
+{
+  "repo": "techrote/CYD-VISI0NS",
+  "number": 35,
+  "url": "https://github.com/techrote/CYD-VISI0NS/pull/35",
+  "title": "[DRAFT/HOLD] NIMBUS-EXPANSION-001 — nine native layered cloud worlds",
+  "body": "Stacked experimental successor to #34 at `4a9e3046ae5a0edf4e09d3192f1298301ceb6339`. Adds Silver Cloudsea, Sunset Anvil, Boreal Cirrus, Skyglass Archipelago, Thunderhead Basin, Emerald Stratus, Veilfall Gorge, Tempest Run and Sunlit Cloudpass. Two independently advected density tiles and perspective cloud slabs with terrain depth testing, native 320×240 output and explicit 80×48 per-layer coverage approximation. 100,864-byte arena, 512 below ceiling; no PSRAM, full-frame depth buffer or clock change. Local native 9/9 dedicated CTests PASS, 36,864 steps, 1,728 exact serial/parallel full-frame comparisons; cumulative population qualification and 71 Python tool tests passed. Native gallery and matched frame benchmark evidence generated. All eleven local source/tool/test/build blobs verified. Parent target/Windows jobs passed but cumulative campaign was cancelled in later sanitizer step; full new-head qualification still needed. No physical access, flashing, merge or promotion. See experiments/nimbus-expansion-001/README.md.",
+  "head": "renaissance/nimbus-expansion-001",
+  "head_sha": "b0d873fc3867c71d39e6c64fa90b8b879f2df48d",
+  "base": "renaissance/hydrosphere-expansion-001",
+  "base_sha": "4a9e3046ae5a0edf4e09d3192f1298301ceb6339",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "mergeable": true,
+  "local_ref": "refs/remotes/origin/pr-review-35"
+}

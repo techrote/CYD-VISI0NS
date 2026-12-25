@@ -1,0 +1,90 @@
+Start testing: Dec 05 04:56 GMT Standard Time
+----------------------------------------------------------
+1/25 Testing: app_qualification
+1/25 Test: app_qualification
+Command: "C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/build-stormglass-lmn/Release/visions_tests.exe"
+Directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/build-stormglass-lmn
+"app_qualification" start time: Dec 05 04:56 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS plasma presets=3 arena_budget=39528
+PASS interference presets=3 arena_budget=54360
+PASS warp presets=3 arena_budget=1128
+PASS spectral presets=3 arena_budget=6728
+PASS fractal presets=3 arena_budget=57608
+PASS gate presets=3 arena_budget=76800
+PASS ashfire presets=3 arena_budget=19360
+PASS kaleido presets=3 arena_budget=2304
+PASS glyphfall presets=3 arena_budget=640
+PASS attractor presets=3 arena_budget=57600
+PASS flowfield presets=3 arena_budget=25440
+PASS morphogen presets=3 arena_budget=84672
+PASS excitable presets=3 arena_budget=28800
+PASS organism presets=3 arena_budget=23400
+PASS feedback presets=3 arena_budget=76800
+PASS voxel presets=3 arena_budget=35584
+PASS reticulum presets=3 arena_budget=53088
+PASS fluid presets=3 arena_budget=79872
+PASS voxelworld presets=3 arena_budget=101376
+PASS tidelock presets=3 arena_budget=101376
+PASS squallglass presets=3 arena_budget=93184
+PASS canopy presets=3 arena_budget=101376
+PASS riftvoxel presets=3 arena_budget=101376
+PASS solarflux presets=3 arena_budget=5248
+PASS saltglass presets=3 arena_budget=101376
+PASS stormglass presets=3 arena_budget=101376
+PASS verdantsink presets=3 arena_budget=101376
+PASS citadelpass presets=3 arena_budget=93184
+PASS stormglass-v2a presets=3 arena_budget=101376
+PASS stormglass-v2b presets=3 arena_budget=101376
+PASS renaissance presets=3 arena_budget=101376
+PASS expedition presets=3 arena_budget=101376
+PASS stormglass-v2l presets=3 arena_budget=101376
+PASS stormglass-v2m presets=3 arena_budget=101376
+PASS stormglass-v2n presets=3 arena_budget=101376
+PASS stormglass-v2n-interleaved presets=3 arena_budget=101376
+PASS stormglass-v2n-grouped4 presets=3 arena_budget=101376
+PASS stormglass-v2l-reference presets=3 arena_budget=101376
+PASS stormglass-v2l-visibility presets=3 arena_budget=101376
+PASS app qualification checks=131933
+<end of output>
+Test time =   6.06 sec
+----------------------------------------------------------
+Test Passed.
+"app_qualification" end time: Dec 05 04:56 GMT Standard Time
+"app_qualification" time elapsed: 00:00:06
+----------------------------------------------------------
+
+2/25 Testing: command_protocol
+2/25 Test: command_protocol
+Command: "C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/build-stormglass-lmn/Release/command_tests.exe"
+Directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/build-stormglass-lmn
+"command_protocol" start time: Dec 05 04:56 GMT Standard Time
+Output:
+----------------------------------------------------------
+command qualification: 20750 checks
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"command_protocol" end time: Dec 05 04:56 GMT Standard Time
+"command_protocol" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/25 Testing: stormglass_lmn_integration
+8/25 Test: stormglass_lmn_integration
+Command: "C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/build-stormglass-lmn/Release/stormglass_lmn_tests.exe"
+Directory: C:/cyd-diviner/CYD-VISI0NS-voxel-worlds-001/build-stormglass-lmn
+"stormglass_lmn_integration" start time: Dec 05 04:56 GMT Standard Time
+Output:
+----------------------------------------------------------
+PASS experimental registry/lifecycle, exact 101376-byte arena, paused horizon, partial-span guards, per-update kernel/schedule parity and 135 full RGB565/state comparisons
+<end of output>
+Test time =   1.28 sec
+----------------------------------------------------------
+Test Passed.
+"stormglass_lmn_integration" end time: Dec 05 04:56 GMT Standard Time
+"stormglass_lmn_integration" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Dec 05 04:56 GMT Standard Time
