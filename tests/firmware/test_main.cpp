@@ -66,6 +66,19 @@ void checkCommands(){
   mock::fail_task=true;CHECK(countType(issue("parallel 1"),"error")==1);CHECK(!parallel&&!parallel_rows.ready());
   CHECK(mock::live_tasks==0&&mock::live_semaphores==0);
   configure("compute 1");CHECK(compute_enabled&&parallel_rows.ready());
+  // Odd split, partial last chunk, and no servicing on the worker.
+  unsigned visits[131]={}, calls=0;
+  auto visit=[](void* p,unsigned first,unsigned end){
+    for(unsigned i=first;i<end;++i)++static_cast<unsigned*>(p)[i];
+  };
+  parallel_rows.setComputeService({[](void* p){++*static_cast<unsigned*>(p);},&calls});
+  parallel_rows.forRows(131,visit,visits);
+  CHECK(calls==3);
+  for(auto n:visits)CHECK(n==1);
+  parallel_rows.setComputeService({});
+  parallel_rows.forRows(131,visit,visits);
+  CHECK(calls==3);
+  for(auto n:visits)CHECK(n==2);
   configure("compute 0");CHECK(!compute_enabled&&parallel_rows.ready());
   configure("cap 0");configure("hud 0");configure("pipeline 4");configure("transport stream");
   CHECK(countType(issue("damage 1"),"error")==1);CHECK(!damage_enabled&&stream_transport);
@@ -142,7 +155,7 @@ void checkFrameStatus(){
   service(&reply);CHECK(reply.pending && telemetry.empty());
   last_stats.transmitted_pixels=kWidth*kHeight;
   service(&reply);service(&reply);
-  CHECK(!reply.pending);
+  CHECK(!reply.pending && draining_status);
   const auto lines=takeRecords();
   for(const auto* tag:{"status","touch_status","resource_status"})
     CHECK(field(record(lines,tag),"request_id")==std::to_string(id));
@@ -152,10 +165,19 @@ void checkFrameStatus(){
   Serial.inject("@"+std::to_string(next)+" status\n");
   {FrameStatus capped;serialInput(&capped);CHECK(capped.pending);}
   CHECK(field(record(takeRecords(),"status"),"request_id")==std::to_string(next));
+  for(const char* cmd:{"palette 2","params 0.5 0.5","cap 30","batch 1","pause 0","hud 0"}){
+    const auto seq=++next_request;
+    Serial.inject("@"+std::to_string(seq)+" "+cmd+"\n");
+    serialInput(&reply);
+    CHECK(reply.pending && !draining_status && telemetry.empty());
+    reply.flush();
+    CHECK(draining_status);
+    CHECK(field(record(takeRecords(),"status"),"request_id")==std::to_string(seq));
+  }
   // Earlier replies stay ordered, including mixed command bursts.
   const auto first=++next_request,second=++next_request;
   Serial.inject("@"+std::to_string(first)+" status\n@"+std::to_string(second)+" help\n");
-  serialInput(&reply);CHECK(!reply.pending);
+  serialInput(&reply);CHECK(!reply.pending && !draining_status);
   const auto burst=takeRecords();
   CHECK(field(burst.front(),"request_id")==std::to_string(first));
   CHECK(field(burst.back(),"request_id")==std::to_string(second));
