@@ -165,7 +165,7 @@ void checkFrameStatus(){
   Serial.inject("@"+std::to_string(next)+" status\n");
   {FrameStatus capped;serialInput(&capped);CHECK(capped.pending);}
   CHECK(field(record(takeRecords(),"status"),"request_id")==std::to_string(next));
-  for(const char* cmd:{"palette 2","params 0.5 0.5"}){
+  for(const char* cmd:{"palette 2","params 0.5 0.5","cap 30","batch 1","pause 0","hud 0"}){
     const auto seq=++next_request;
     Serial.inject("@"+std::to_string(seq)+" "+cmd+"\n");
     serialInput(&reply);

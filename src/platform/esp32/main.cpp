@@ -556,9 +556,9 @@ void commandLine(std::string_view text,FrameStatus* reply=nullptr) {
       }
       invalidateDisplay();
       break;
-    case CommandKind::Cap:cap_fps=value;break;
-    case CommandKind::Batch:batch_updates=value!=0;break;
-    case CommandKind::BenchSteps:bench_steps=value;break;
+    case CommandKind::Cap:cap_fps=value;frameReply();return;
+    case CommandKind::Batch:batch_updates=value!=0;frameReply();return;
+    case CommandKind::BenchSteps:bench_steps=value;frameReply();return;
     case CommandKind::Prepare: {
       // The benchmark gate above rejects this command while a cohort is active.
       // Configuration changes occur between fully drained frames.
@@ -597,8 +597,8 @@ void commandLine(std::string_view text,FrameStatus* reply=nullptr) {
     case CommandKind::Bench:startBench(value);return;
     case CommandKind::Trace:startBench(value,true);return;
     case CommandKind::Kernels:runKernels(value);return;
-    case CommandKind::Hud:app->setHud(value!=0);break;
-    case CommandKind::Pause:app->setPaused(value!=0);break;
+    case CommandKind::Hud:app->setHud(value!=0);frameReply();return;
+    case CommandKind::Pause:app->setPaused(value!=0);frameReply();return;
     case CommandKind::Reset:if(!select(app->index(),app->preset(),app->seed(),app->model()))return;break;
     case CommandKind::Next:if(!select((app->index()+1)%sceneCount(),0))return;break;
     case CommandKind::Previous:if(!select((app->index()+sceneCount()-1)%sceneCount(),0))return;break;
