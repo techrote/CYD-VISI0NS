@@ -165,6 +165,15 @@ void checkFrameStatus(){
   Serial.inject("@"+std::to_string(next)+" status\n");
   {FrameStatus capped;serialInput(&capped);CHECK(capped.pending);}
   CHECK(field(record(takeRecords(),"status"),"request_id")==std::to_string(next));
+  for(const char* cmd:{"palette 2","params 0.5 0.5"}){
+    const auto seq=++next_request;
+    Serial.inject("@"+std::to_string(seq)+" "+cmd+"\n");
+    serialInput(&reply);
+    CHECK(reply.pending && !draining_status && telemetry.empty());
+    reply.flush();
+    CHECK(draining_status);
+    CHECK(field(record(takeRecords(),"status"),"request_id")==std::to_string(seq));
+  }
   // Earlier replies stay ordered, including mixed command bursts.
   const auto first=++next_request,second=++next_request;
   Serial.inject("@"+std::to_string(first)+" status\n@"+std::to_string(second)+" help\n");

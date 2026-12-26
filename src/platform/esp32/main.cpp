@@ -263,8 +263,8 @@ void pollTouch() {
   input_queue[input_head]=s;input_head=next;last_input=s;
   touch_queue_high_water=std::max(touch_queue_high_water,(input_head+24-input_tail)%24);
 }
-// Accelerate only a deferred status query. Draining configuration replies
-// faster can move the next command into a busy simulation frame.
+// Accelerate only replies formatted after simulation. Keep synchronous
+// scene and preset acknowledgments on their original path.
 bool draining_status=false;
 // Lifetime is one loop iteration. Never retain a pointer beyond present().
 struct FrameStatus {
@@ -515,7 +515,7 @@ void commandLine(std::string_view text,FrameStatus* reply=nullptr) {
   Command parsed;const char* error=nullptr;request_id=0;
   if(!parseCommand(text,parsed,error)){telemetry.line("{\"type\":\"error\",\"message\":\"%s\"}",error);return;}
   request_id=parsed.request_id;const auto value=parsed.value;
-  if(parsed.kind==CommandKind::Status){
+  auto frameReply=[&](){
     // Only the final request in an interactive RX burst can move. No
     // later command can change request_id or overtake this reply.
     if(reply && !Serial.available() && ready && app && app->scene() &&
@@ -523,8 +523,8 @@ void commandLine(std::string_view text,FrameStatus* reply=nullptr) {
        pipeline.config().mode==display::Mode::Strips && pipeline.config().strip_rows==16)
       reply->pending=true;
     else status();
-    return;
-  }
+  };
+  if(parsed.kind==CommandKind::Status){frameReply();return;}
   if(parsed.kind==CommandKind::Help){
 #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
     telemetry.line("{\"type\":\"help\",\"request_id\":%u,\"commands\":\"status | scene ID | preset 0..2 | palette 0..7 | params X Y | horizon auto|32..144 | pause 0/1 | hud 0/1 | reset | next | previous | cap 0..60 | pipeline 1/4/8/16 | prepare 0/1 | parallel 0/1 | compute 0/1 | model default/q15/float/maccormack/first-order | transport window/stream | damage 0/1 | batch 0/1 | benchsteps 1..4 | bench 1..128 | trace 1..128 | kernels 3..101 | stop | upload 1 | reboot 1\"}",request_id);return;
@@ -547,8 +547,9 @@ void commandLine(std::string_view text,FrameStatus* reply=nullptr) {
       if(!select(static_cast<size_t>(index),0))return;break;
     }
     case CommandKind::Preset:if(!select(app->index(),value,app->seed(),app->model()))return;break;
-    case CommandKind::Palette:app->setPalette(value);break;
-    case CommandKind::Parameters:app->setParameters(parsed.x,parsed.y);break;
+    // Apply immediately, then share the same DMA formatting window as status.
+    case CommandKind::Palette:app->setPalette(value);frameReply();return;
+    case CommandKind::Parameters:app->setParameters(parsed.x,parsed.y);frameReply();return;
     case CommandKind::Horizon:
       if(!app->setHorizonRow(value?static_cast<int>(value):-1)){
         telemetry.line("{\"type\":\"error\",\"request_id\":%u,\"message\":\"horizon must be auto or a row from 32 through 144\"}",request_id);return;
@@ -752,6 +753,8 @@ void loop() {
   if(!ready||!app||!app->scene()){delay(5);return;}
   if(bench==BenchState::Dump||bench==BenchState::Finish){dumpBench();delay(1);return;}
   pollTouch();
+  // Acknowledge the serial state before a queued gesture can change it.
+  if(input_tail!=input_head)reply.flush();
   while(input_tail!=input_head) {
     const auto input=input_queue[input_tail];input_tail=(input_tail+1)%24;
     if(bench==BenchState::Idle) {
