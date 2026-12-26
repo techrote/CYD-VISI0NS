@@ -1,0 +1,2799 @@
+{
+  "source": "afdc20eba2ef742ce39508fdb7b8ca43ad206b1d",
+  "frames": 126,
+  "compute": 0,
+  "hud": false,
+  "renderer": "native host",
+  "entries": [
+    {
+      "id": "plasma",
+      "preset": 0,
+      "name": "Silk chamber",
+      "palette": 0,
+      "seed": 1347174739,
+      "file": "frames/plasma-0.png",
+      "png_sha256": "005bec0b07e7a7ffcdfbb490cb3dc78f2e28cfa9cfe420b9d21b7dd358afeddf",
+      "rgb_sha256": "9a83fc9c131bbf6e037ac89a7a9d12c1fd2505b4e316846671a6c7a74dec967b"
+    },
+    {
+      "id": "plasma",
+      "preset": 1,
+      "name": "Solar cells",
+      "palette": 1,
+      "seed": 1347174739,
+      "file": "frames/plasma-1.png",
+      "png_sha256": "f7161ced72014074925e5b6ea23ed66aa1417a63b76e7a3222ceb1c2d5cf2df8",
+      "rgb_sha256": "324f84585c35ac3011eafcf0dd17496aeab7f3748cc61aad7a8dd263a10f6636"
+    },
+    {
+      "id": "plasma",
+      "preset": 2,
+      "name": "Velvet interference",
+      "palette": 2,
+      "seed": 1347174739,
+      "file": "frames/plasma-2.png",
+      "png_sha256": "9a5f02cb56ec2bb0d74dde593780a9054a9d1d6a41a75cb3d255fdbfaecc78ff",
+      "rgb_sha256": "c83c20dec5f8a124b8a3d118d119175552e2ce3a31bd88b9ad46dbc39e33e2cd"
+    },
+    {
+      "id": "interference",
+      "preset": 0,
+      "name": "Three sources",
+      "palette": 0,
+      "seed": 1463899717,
+      "file": "frames/interference-0.png",
+      "png_sha256": "f6af25518daa7e446fbb22dce5581cd59c9021046f8be68efda9b405aeaaf903",
+      "rgb_sha256": "c4004943ba616f664124a1794457c115edd9b1495cce841511fa7374704f5f48"
+    },
+    {
+      "id": "interference",
+      "preset": 1,
+      "name": "Prism choir",
+      "palette": 1,
+      "seed": 1463899717,
+      "file": "frames/interference-1.png",
+      "png_sha256": "70a1b66853e0d2f4bb9480816f6f77b11099b2f673839f442fcf732f4d9dac90",
+      "rgb_sha256": "599c6701d5cecd50e4f955fa7488813f65820ac97c1585978326ec3b9f48798a"
+    },
+    {
+      "id": "interference",
+      "preset": 2,
+      "name": "Double slit",
+      "palette": 2,
+      "seed": 1463899717,
+      "file": "frames/interference-2.png",
+      "png_sha256": "e51389767f57e3d06207a42523ba270d1d799c0a7b09e41f68055bab05ef7011",
+      "rgb_sha256": "6911162d5685885eaa48a9beb2e7b192dd9d16405a516d155ddd71fae9c4a631"
+    },
+    {
+      "id": "warp",
+      "preset": 0,
+      "name": "Liquid marble",
+      "palette": 0,
+      "seed": 1463898704,
+      "file": "frames/warp-0.png",
+      "png_sha256": "3439ed1a992fb7014921229d34da7726a3670f8dac51eb6740be6361e0c875a3",
+      "rgb_sha256": "e54191536b585dba81278c8f6ee1dd431042f43d9222e37ef47189567344b099"
+    },
+    {
+      "id": "warp",
+      "preset": 1,
+      "name": "Caustic lens",
+      "palette": 1,
+      "seed": 1463898704,
+      "file": "frames/warp-1.png",
+      "png_sha256": "72e9828249cf241a17fe2ccfd3ee92c53d9b8300654168a9c93bb1ea8d87e7be",
+      "rgb_sha256": "35367f5adf81f74251c2563587d62d7d225e3f141dd6d248091c6bc2f443abee"
+    },
+    {
+      "id": "warp",
+      "preset": 2,
+      "name": "Woven space",
+      "palette": 2,
+      "seed": 1463898704,
+      "file": "frames/warp-2.png",
+      "png_sha256": "abebc1d948709eb305ff4b0f7e7031f3242314de0e6268a1e9d441dbefdd1d7c",
+      "rgb_sha256": "b6840072ad3fa0b27a27f9c277c1a8260412425faedce6b5144364d50fd8d54d"
+    },
+    {
+      "id": "spectral",
+      "preset": 0,
+      "name": "Copper plate",
+      "palette": 0,
+      "seed": 1297040453,
+      "file": "frames/spectral-0.png",
+      "png_sha256": "bfe9e63cb3592786ca71d7746e1b93926f1443b04c5ddf2e5cf5c0af27aa3e47",
+      "rgb_sha256": "ca3102d0fc81fc63cdd2fe51e559214cf1e8d025cf1a1822b2b08a77a61dc2c7"
+    },
+    {
+      "id": "spectral",
+      "preset": 1,
+      "name": "Cathedral",
+      "palette": 1,
+      "seed": 1297040453,
+      "file": "frames/spectral-1.png",
+      "png_sha256": "d5e2a5d3c4e69bd069124152c4c381c79921d98fea7703345ff318b33344769c",
+      "rgb_sha256": "b9bf240a4dad2c313c2d232809da37c3797da3dbb044c51ecce2899b61ed0e39"
+    },
+    {
+      "id": "spectral",
+      "preset": 2,
+      "name": "Crossed membrane",
+      "palette": 2,
+      "seed": 1297040453,
+      "file": "frames/spectral-2.png",
+      "png_sha256": "a17fb14bbc5d50797029ff57c929936fc870a092351a14ec2aacb54c6ca216de",
+      "rgb_sha256": "3462f1ed1e9442a5a3d4d3e9de711c7f5f59f099bf626afd732c2c90e09d8680"
+    },
+    {
+      "id": "fractal",
+      "preset": 0,
+      "name": "Ember archipelago",
+      "palette": 0,
+      "seed": 1247104073,
+      "file": "frames/fractal-0.png",
+      "png_sha256": "29a2e655cca7d250f9ee3662f7faa548ba7d31e1db5009520e33ae847a2d7094",
+      "rgb_sha256": "c6a821ad4d5757ade98f2b6df4d3f48c8c74ada7a42872e082545e25dcde641e"
+    },
+    {
+      "id": "fractal",
+      "preset": 1,
+      "name": "Glass dendrites",
+      "palette": 1,
+      "seed": 1247104073,
+      "file": "frames/fractal-1.png",
+      "png_sha256": "111fff1fbb3c8ae193bd28b4c4a0f1e326abbc127b934bd4363cd40aa7c6701e",
+      "rgb_sha256": "db242550b1e44af6d43648ab4512d7bb3263b85ecab83e3658de1fd01cf06cf8"
+    },
+    {
+      "id": "fractal",
+      "preset": 2,
+      "name": "Spiral garden",
+      "palette": 2,
+      "seed": 1247104073,
+      "file": "frames/fractal-2.png",
+      "png_sha256": "08f0846e230da2be87d960cc8600a2437cb3e03007a11ecfb62a065edf2d6018",
+      "rgb_sha256": "71321807a74caf37a6742419f7af55046b6d99a2ab7c354f0b5de64b5708f853"
+    },
+    {
+      "id": "gate",
+      "preset": 0,
+      "name": "Ember vault",
+      "palette": 0,
+      "seed": 1195463749,
+      "file": "frames/gate-0.png",
+      "png_sha256": "5dac84162887bcedbb42b68a9ae0661fb1fcc5dbf3ec97ec36ad2132f8fdcd6b",
+      "rgb_sha256": "f93b363b6dafc0e0fdf8e70e02a23f10808f6efb1f3713619fe37b6e1d606346"
+    },
+    {
+      "id": "gate",
+      "preset": 1,
+      "name": "Circuit throat",
+      "palette": 1,
+      "seed": 1195463749,
+      "file": "frames/gate-1.png",
+      "png_sha256": "cc8c17908f0cb32fdf21ac8d7f99c045e22dffa869e2fdc44ef86cc4381054fd",
+      "rgb_sha256": "2bb551221f6aea84a2cb9569260227e984ca0a0c04195c1945ff959bc4a04516"
+    },
+    {
+      "id": "gate",
+      "preset": 2,
+      "name": "Liquid aperture",
+      "palette": 2,
+      "seed": 1195463749,
+      "file": "frames/gate-2.png",
+      "png_sha256": "8b1ee77d7fb721982d23adcf8eecb93e196243ce38b622c684d3ff906cb0335b",
+      "rgb_sha256": "e963a7946e00030f87d2e5ceab95d3c6ff36fb5386f2672ed10a9e3cc47ce3e1"
+    },
+    {
+      "id": "ashfire",
+      "preset": 0,
+      "name": "Furnace",
+      "palette": 0,
+      "seed": 1095977030,
+      "file": "frames/ashfire-0.png",
+      "png_sha256": "e297dec84f653209c3f054527ce527b7ab99035d1baeb402b563e3351a2e05a8",
+      "rgb_sha256": "3d722a188a6fb6325a19c0abd6cc61eee4833b6d18a2e5d816ced62a2a728ef1"
+    },
+    {
+      "id": "ashfire",
+      "preset": 1,
+      "name": "Spirit flames",
+      "palette": 1,
+      "seed": 1095977030,
+      "file": "frames/ashfire-1.png",
+      "png_sha256": "6da7b6076fa207c742c110760c3304d36bbf2dbcba7eeeabd65ae3b5558af613",
+      "rgb_sha256": "58c70b02b6b42c076a090e0faf903dcb3ac06badfb4db18cf826bb9a7b07ffd8"
+    },
+    {
+      "id": "ashfire",
+      "preset": 2,
+      "name": "Solar corona",
+      "palette": 2,
+      "seed": 1095977030,
+      "file": "frames/ashfire-2.png",
+      "png_sha256": "85789c99c37695dbe1e28959775c0953ac16c6aa2ead62abb124071ce1327b8a",
+      "rgb_sha256": "f1033a2d7c6586c74e852faab84989afde707a565fd0bc4ee0a06db50e74d51a"
+    },
+    {
+      "id": "kaleido",
+      "preset": 0,
+      "name": "Heptagram",
+      "palette": 0,
+      "seed": 1262570565,
+      "file": "frames/kaleido-0.png",
+      "png_sha256": "ecc9ebd738017bd5431cecf4b91bf93bd70a303df63fa6af1ee5dfd257ab3ad1",
+      "rgb_sha256": "fb093cc87886a06cb55fb69facf36fc0e60d2d875060f762b9fccf0ff038ec47"
+    },
+    {
+      "id": "kaleido",
+      "preset": 1,
+      "name": "Orbital loom",
+      "palette": 1,
+      "seed": 1262570565,
+      "file": "frames/kaleido-1.png",
+      "png_sha256": "3a8bc1ab0e9cd849dea0471818ce0594633852e10bac256b39069af22dc22158",
+      "rgb_sha256": "1af8f2efb693be01dcc6c208547c8e1fe138d593ebcff9cdcdffc8a6856e1f6b"
+    },
+    {
+      "id": "kaleido",
+      "preset": 2,
+      "name": "Crystal engine",
+      "palette": 2,
+      "seed": 1262570565,
+      "file": "frames/kaleido-2.png",
+      "png_sha256": "bc98a873b92c1c85195e6ae3fdfac4c9050c1e9eb8054ab41a204879f4d9ff1b",
+      "rgb_sha256": "87de1248f89e4a443a9080938d1eeabfff333d61d5bf5226cfd926352c8dd8d0"
+    },
+    {
+      "id": "glyphfall",
+      "preset": 0,
+      "name": "Rain script",
+      "palette": 0,
+      "seed": 1196185936,
+      "file": "frames/glyphfall-0.png",
+      "png_sha256": "70bc88b6bd0c7876be08f4f254617b7b134d2c9d46f1feb1c248ff28420dd9c1",
+      "rgb_sha256": "1b44d69068cf91605fd5a11cfaab018589b56e7f746beff667ac63694434fc79"
+    },
+    {
+      "id": "glyphfall",
+      "preset": 1,
+      "name": "Ascending cipher",
+      "palette": 1,
+      "seed": 1196185936,
+      "file": "frames/glyphfall-1.png",
+      "png_sha256": "f08754e8526d7d374fe7f3dba2603263d9b6760db93263f3e1c426539773a396",
+      "rgb_sha256": "626c5c0962f4142aa475de5aee145786acaa9f6e5ac4a8299d42ade50012bef1"
+    },
+    {
+      "id": "glyphfall",
+      "preset": 2,
+      "name": "Counterflow",
+      "palette": 2,
+      "seed": 1196185936,
+      "file": "frames/glyphfall-2.png",
+      "png_sha256": "f02a68a9c95b4369f86f9b50842196d7bd40da1baa67d9fff34aeaf50521eefd",
+      "rgb_sha256": "43d4fccecb368162537d7712f0c727c23f3a2464dacc824067053d314aef9816"
+    },
+    {
+      "id": "attractor",
+      "preset": 0,
+      "name": "Silk butterfly",
+      "palette": 0,
+      "seed": 1096045650,
+      "file": "frames/attractor-0.png",
+      "png_sha256": "e2d2183812bfacdfbf5509016126ec40adb69a3a9a323f0e12fd3e86bad71eef",
+      "rgb_sha256": "b35e92017c2d14133ca001a5ff1c3b79d54535c8deca0534bfdafa3b1f9db5aa"
+    },
+    {
+      "id": "attractor",
+      "preset": 1,
+      "name": "Cinder knot",
+      "palette": 1,
+      "seed": 1096045650,
+      "file": "frames/attractor-1.png",
+      "png_sha256": "9bb510d68733a2680fbc136448a063b2a1eaf2f73992b90cd7720541a10dd226",
+      "rgb_sha256": "c0128ed5b727d0305bf84aa62f2ed2927c21b8cab49e7f94202465f50d90ad83"
+    },
+    {
+      "id": "attractor",
+      "preset": 2,
+      "name": "Magnetic veil",
+      "palette": 2,
+      "seed": 1096045650,
+      "file": "frames/attractor-2.png",
+      "png_sha256": "9375fcaf30381d19ff706c7e91e2d3353086d57ab65e5e5d99ab6ccec321d3a9",
+      "rgb_sha256": "b10455c8e0ac5b52c91696827f10194a8bde9941b2e73dc46ffdbdd086412d1d"
+    },
+    {
+      "id": "flowfield",
+      "preset": 0,
+      "name": "Vortex lattice",
+      "palette": 0,
+      "seed": 1179406167,
+      "file": "frames/flowfield-0.png",
+      "png_sha256": "6d19d3bc98adc7ddbfaad668e704548cec2084e23bc3e6527a0d7a6b2168354d",
+      "rgb_sha256": "412d0153a459e220990ac301855312ec79f8c882ec0c2c6df0e02f7f0266017b"
+    },
+    {
+      "id": "flowfield",
+      "preset": 1,
+      "name": "Twin eddies",
+      "palette": 1,
+      "seed": 1179406167,
+      "file": "frames/flowfield-1.png",
+      "png_sha256": "796e5f3ed3f9de0e4dd12726d9ebad291e42a2e240f786a447bf04e2e333804a",
+      "rgb_sha256": "fc4030df02435bc080f2221a5674bda9065a29d8d71ec682797a1504cfba4c5d"
+    },
+    {
+      "id": "flowfield",
+      "preset": 2,
+      "name": "Braided current",
+      "palette": 2,
+      "seed": 1179406167,
+      "file": "frames/flowfield-2.png",
+      "png_sha256": "397958f29d327a35eb95a928b3364a7b9c70cc3ae84bec8aac5f0a1cb97a07ff",
+      "rgb_sha256": "5ff9eedfc378a0d7a34f4c05a19c2b6f762e1eb4fa7a63f13f8b7742cf94d5ad"
+    },
+    {
+      "id": "morphogen",
+      "preset": 0,
+      "name": "Coral labyrinth",
+      "palette": 0,
+      "seed": 1297044048,
+      "file": "frames/morphogen-0.png",
+      "png_sha256": "550064db8ac973acd186c75ba666891b0a1a4ec7ffe4dfc4487c2f506b0acb92",
+      "rgb_sha256": "02ca5c444bf508a05479bf3c8da12f4089217d472a39d1f74884b196e248089b"
+    },
+    {
+      "id": "morphogen",
+      "preset": 1,
+      "name": "Mitosis",
+      "palette": 1,
+      "seed": 1297044048,
+      "file": "frames/morphogen-1.png",
+      "png_sha256": "875e633f42c7970c8582d1a5e88b48f181a7c501d6de00be16b9ec85e6c1d4b0",
+      "rgb_sha256": "d3b60d6149cf44a79b17fe875087ce091d4d47ac12c9cfc63a59d4bf2b4f7c09"
+    },
+    {
+      "id": "morphogen",
+      "preset": 2,
+      "name": "Fingerprint",
+      "palette": 2,
+      "seed": 1297044048,
+      "file": "frames/morphogen-2.png",
+      "png_sha256": "89627795688411886e8c9a9fea353d1b51bed50c02a79b154aee5711471f9698",
+      "rgb_sha256": "6ebc25e878b6ec671bbb845465be59dd3d3f2b3ad2075b51de490936b079b40c"
+    },
+    {
+      "id": "excitable",
+      "preset": 0,
+      "name": "Spiral tissue",
+      "palette": 0,
+      "seed": 1163412297,
+      "file": "frames/excitable-0.png",
+      "png_sha256": "d9247997cffb24927823e1718cb88faf3aed24346302326d9b24f3e3a6e3e3d4",
+      "rgb_sha256": "9b56e2bb1878989b11c5491cfe0a99aa86946fe19ce3cb2c45051d554028eb19"
+    },
+    {
+      "id": "excitable",
+      "preset": 1,
+      "name": "Neural sparks",
+      "palette": 1,
+      "seed": 1163412297,
+      "file": "frames/excitable-1.png",
+      "png_sha256": "42569d908e1292e12c9896c631257a9d420e72f20d36c546a76b52a6a26aaa46",
+      "rgb_sha256": "1401ab8358b08802e775ac43c6b5777a006def66858a10e215e7fc7c4b5636b7"
+    },
+    {
+      "id": "excitable",
+      "preset": 2,
+      "name": "Wave collisions",
+      "palette": 2,
+      "seed": 1163412297,
+      "file": "frames/excitable-2.png",
+      "png_sha256": "c68b0c3e181a330d3b342823c9a3d97faea92c8ebb31b28d46d345a2dc7d4d3d",
+      "rgb_sha256": "e7d031fccf8ec2b3f6a601f67798c57112952ab9ccded29f3e204eb9f71f000d"
+    },
+    {
+      "id": "organism",
+      "preset": 0,
+      "name": "Coral colony",
+      "palette": 0,
+      "seed": 1330792257,
+      "file": "frames/organism-0.png",
+      "png_sha256": "13a5d1f4cc3dae8ca7ad7aeecc917a7080e40d8c19bbf2eae579fddbd64f5cbf",
+      "rgb_sha256": "2e5441994b45b9f739cc0a14e6f66cb52f6aa90af38a2504be0d3de2f2ddabfc"
+    },
+    {
+      "id": "organism",
+      "preset": 1,
+      "name": "Root network",
+      "palette": 1,
+      "seed": 1330792257,
+      "file": "frames/organism-1.png",
+      "png_sha256": "f293bafba0d3d8f815e2174dc2fa2e0f1d4adb3dd0f3a67854459ee1b3d0aca9",
+      "rgb_sha256": "a9a10b03c6433e515fda1c8ede72475b2405ca0043a818e98f61d2f29478fb43"
+    },
+    {
+      "id": "organism",
+      "preset": 2,
+      "name": "Electrode garden",
+      "palette": 2,
+      "seed": 1330792257,
+      "file": "frames/organism-2.png",
+      "png_sha256": "5a6f80ad112c1bea0cc9a85e4af808a9fb379d079822e8b736a2c39c2743b840",
+      "rgb_sha256": "4f2138a872f49e9cf3c9c9006cf0b2c9630cac19a77a26cb8b8f1148500a1447"
+    },
+    {
+      "id": "feedback",
+      "preset": 0,
+      "name": "Prism bloom",
+      "palette": 0,
+      "seed": 1178944836,
+      "file": "frames/feedback-0.png",
+      "png_sha256": "cea9fe221bc0920b2e244bc1b296dbf453a9c4859f75fa8196afcd3782c0432b",
+      "rgb_sha256": "b1281853f556e97485edaa868a0815ba8b46177294a9400f805f668270fa261f"
+    },
+    {
+      "id": "feedback",
+      "preset": 1,
+      "name": "Orbit echoes",
+      "palette": 1,
+      "seed": 1178944836,
+      "file": "frames/feedback-1.png",
+      "png_sha256": "cf0332bcf8f295750b7449fbba4cc8fe538d3f54697fbfa5ab068fba5481e42d",
+      "rgb_sha256": "f9bec798b0ac3f1f4794c200e8297719e78a02e54662d32d1a520919cd34bf98"
+    },
+    {
+      "id": "feedback",
+      "preset": 2,
+      "name": "Pixel turbine",
+      "palette": 2,
+      "seed": 1178944836,
+      "file": "frames/feedback-2.png",
+      "png_sha256": "498a1628fa72b9c7480ad5167e3bbfd8110f2bd4307c39e355022346e9c1fd3b",
+      "rgb_sha256": "69adcf2d21b9ca11cb3cc1db3e5378ee1765d137b6d3c7b1cd5af14f270307ce"
+    },
+    {
+      "id": "voxel",
+      "preset": 0,
+      "name": "Basalt sea",
+      "palette": 0,
+      "seed": 1448040517,
+      "file": "frames/voxel-0.png",
+      "png_sha256": "5728618e8db66641c9d0a26f872bf787ea051be2383a7dbd4b4d4f4bc52b123d",
+      "rgb_sha256": "e6152c0280fe1e2a4f5411d2bda7adfe19864d932141ccb29131c22df5a4ade9"
+    },
+    {
+      "id": "voxel",
+      "preset": 1,
+      "name": "Dune planet",
+      "palette": 1,
+      "seed": 1448040517,
+      "file": "frames/voxel-1.png",
+      "png_sha256": "ae1593484316c85a07ad13dee1d8b99c12fc38f5f803ea36ce812040e262cff4",
+      "rgb_sha256": "1b01852394ab2de06f9702d0d6bcdf21056c469bbaffdc29de7084653246729f"
+    },
+    {
+      "id": "voxel",
+      "preset": 2,
+      "name": "Neon citadel",
+      "palette": 2,
+      "seed": 1448040517,
+      "file": "frames/voxel-2.png",
+      "png_sha256": "8da829882f61e7cda46f36f32564dbd3d91c22a8526e9966aa02ba8634be9459",
+      "rgb_sha256": "10bd34f3bfb88e6bdfc50109171b8c09c183bdd19b15549511570beaa65cccb1"
+    },
+    {
+      "id": "reticulum",
+      "preset": 0,
+      "name": "Living mesh",
+      "palette": 0,
+      "seed": 1380275273,
+      "file": "frames/reticulum-0.png",
+      "png_sha256": "9081247ebcdb0ba4785b108867cb0ad6da008443541527188ccd70549c3a36e3",
+      "rgb_sha256": "34c38f9361d79e21c34591ca82265b48211042f6e72d8765cb304cd3059dc679"
+    },
+    {
+      "id": "reticulum",
+      "preset": 1,
+      "name": "Foraging veins",
+      "palette": 1,
+      "seed": 1380275273,
+      "file": "frames/reticulum-1.png",
+      "png_sha256": "270edd0083337fc48414099988fc5a487cc83f917a188fddd4ebd28a8b8f1b6f",
+      "rgb_sha256": "f1387bf4f471e33273290118cc6932298be6dcc88f3fe17ddc3e7ac733f34200"
+    },
+    {
+      "id": "reticulum",
+      "preset": 2,
+      "name": "Nomad colonies",
+      "palette": 2,
+      "seed": 1380275273,
+      "file": "frames/reticulum-2.png",
+      "png_sha256": "9714987959f4e0d08a924771f80b0f1b4f6407b92c68ee090d350bcf2f4b616c",
+      "rgb_sha256": "c82721b2ef1245a7d2b807c1e8e62f410b4cce12f7eabbb28732822355b44a11"
+    },
+    {
+      "id": "fluid",
+      "preset": 0,
+      "name": "Thermal plumes",
+      "palette": 0,
+      "seed": 1179407689,
+      "file": "frames/fluid-0.png",
+      "png_sha256": "d87818bd05489ed015bf6b370391e7f1bd83d4b72c85e364c935e5b6039cea14",
+      "rgb_sha256": "f00d4167d88034418e3f495172f7b50a1ebf87932f5e451121d313b4685f7d0f"
+    },
+    {
+      "id": "fluid",
+      "preset": 1,
+      "name": "Counter-rotors",
+      "palette": 1,
+      "seed": 1179407689,
+      "file": "frames/fluid-1.png",
+      "png_sha256": "c59681a83690226f7c47f5d6f1155a5430e9d6725ffde7688ca5c67f983d3294",
+      "rgb_sha256": "e6e51db39ac632f896beb495e05e0047d5fa89520b0bb16646396ec1da3acfb3"
+    },
+    {
+      "id": "fluid",
+      "preset": 2,
+      "name": "Shear tapestry",
+      "palette": 2,
+      "seed": 1179407689,
+      "file": "frames/fluid-2.png",
+      "png_sha256": "4d7422fd2597f9b939857028e180e67738a502e7ad51563f557ae469f65c46a2",
+      "rgb_sha256": "dc0de8b43534a08ca69fb83f46540e60bd837866aa6191696156f223b6551467"
+    },
+    {
+      "id": "voxelworld",
+      "preset": 0,
+      "name": "Cloudsea archipelago",
+      "palette": 2,
+      "seed": 1464816204,
+      "file": "frames/voxelworld-0.png",
+      "png_sha256": "206f6c19cec5b00d391714ed7434624e8d36dbe2c9cbff1d685be7889b30439c",
+      "rgb_sha256": "4a11e3f50e53187d6317a82e38fef662581b7fa60d74f7dfe5976b3d56da53ca"
+    },
+    {
+      "id": "voxelworld",
+      "preset": 1,
+      "name": "The Amber Rift",
+      "palette": 1,
+      "seed": 1464816204,
+      "file": "frames/voxelworld-1.png",
+      "png_sha256": "0088e07444ee04d194eddc90f0e8f635433067be639d023d1fc6249b336a61f2",
+      "rgb_sha256": "4ff892d3f9a1727e257b547c80c7d11f8e0d21749f18aa76db92f75f6a6a65ae"
+    },
+    {
+      "id": "voxelworld",
+      "preset": 2,
+      "name": "Lumenopolis",
+      "palette": 0,
+      "seed": 1464816204,
+      "file": "frames/voxelworld-2.png",
+      "png_sha256": "71da4551899b6ab98adc6b2dc4f427d46e02387fa0455949249752358f5839a5",
+      "rgb_sha256": "317c589fc82cb00d577b4c132dbe11147b5d4f0b707a57d6a5fe0bf8150f4b3b"
+    },
+    {
+      "id": "tidelock",
+      "preset": 0,
+      "name": "Tidelock Chasm",
+      "palette": 2,
+      "seed": 1414087749,
+      "file": "frames/tidelock-0.png",
+      "png_sha256": "6a0019181a28ea37d791bc1b3359b51eb474108ba3d55e6089007b57a3a0dc00",
+      "rgb_sha256": "aa770fe23636aa5cfac38bba92de5659b35049b7ce171f5b3d7cc7cf07e36d6e"
+    },
+    {
+      "id": "tidelock",
+      "preset": 1,
+      "name": "Obsidian Fault",
+      "palette": 6,
+      "seed": 1414087749,
+      "file": "frames/tidelock-1.png",
+      "png_sha256": "cb9f961859b9bd2bcf60c92b16bb91f28089e79ecf5f12b16ef132a9a3541031",
+      "rgb_sha256": "22a74709322737f83b593e4d5048612c8c1d2c2b4833544d189369ae3da0b1be"
+    },
+    {
+      "id": "tidelock",
+      "preset": 2,
+      "name": "Amber Reach",
+      "palette": 4,
+      "seed": 1414087749,
+      "file": "frames/tidelock-2.png",
+      "png_sha256": "919020720a548cfc89bc089c38c9283f18eb16272d0ca16bb5092fea9a36718a",
+      "rgb_sha256": "e7a4542d5ba47eca2efdb7ab264b07ca3f70c113304ecfaa6bfbb7efd10efca3"
+    },
+    {
+      "id": "squallglass",
+      "preset": 0,
+      "name": "Squallglass",
+      "palette": 0,
+      "seed": 1329808705,
+      "file": "frames/squallglass-0.png",
+      "png_sha256": "8f5b770a830e18287cce7cf7aade3cd52cf19d0c98778fcac23a29eee609f5aa",
+      "rgb_sha256": "bf5d59322ed4b61bceb60e7e3b2fd92fd9e354180552421c87748e17bc97c72a"
+    },
+    {
+      "id": "squallglass",
+      "preset": 1,
+      "name": "Bluewater",
+      "palette": 1,
+      "seed": 1329808705,
+      "file": "frames/squallglass-1.png",
+      "png_sha256": "af5aa7abc2ba4728dad0c7e60dad0d1f3de3c72aa33458a7f3a4958849ff17e8",
+      "rgb_sha256": "e1184da02cd9cc7309057edf2d99dada78fd6f55fe2d2641ae2b9d718b488b88"
+    },
+    {
+      "id": "squallglass",
+      "preset": 2,
+      "name": "Stormbreak",
+      "palette": 2,
+      "seed": 1329808705,
+      "file": "frames/squallglass-2.png",
+      "png_sha256": "c9c2c33dd46afe8d76aaafeba6a06d9aa8fc9039ef3f2100ddd55f499177e5ae",
+      "rgb_sha256": "c2c7e13c517e5f9a8078f158b40ec059d5cf1b6818c28bbc715438e70b80f565"
+    },
+    {
+      "id": "canopy",
+      "preset": 0,
+      "name": "Mosslight Creek",
+      "palette": 0,
+      "seed": 1369948382,
+      "file": "frames/canopy-0.png",
+      "png_sha256": "054271747033a6024d89df0d0f01fa94bb3c06a7b51de0e5699e6a01c443ffca",
+      "rgb_sha256": "f33ace4cf201793e80a10d81aeae755144d510e56b8ccdddad1ccbb4855aaaed"
+    },
+    {
+      "id": "canopy",
+      "preset": 1,
+      "name": "Amberbreak Shallows",
+      "palette": 1,
+      "seed": 1369948382,
+      "file": "frames/canopy-1.png",
+      "png_sha256": "1073b24b73875ef1d9d482b73d9e716dacd7625ebe1afdf045104a0fb8c8f711",
+      "rgb_sha256": "5dce0915ab57b318f4cebb49192e20deb3769b1102abfbff3403eefc3de8df6a"
+    },
+    {
+      "id": "canopy",
+      "preset": 2,
+      "name": "Deep Canopy Basin",
+      "palette": 2,
+      "seed": 1369948382,
+      "file": "frames/canopy-2.png",
+      "png_sha256": "4703f290baa5a2c19141e6b3488c75c47482c24a50bbf3bb680b4e38cb047178",
+      "rgb_sha256": "49a510c68bb5f6959e79c446507c22427f8e99be63e00645e56497568e355f71"
+    },
+    {
+      "id": "riftvoxel",
+      "preset": 0,
+      "name": "Amber Rift",
+      "palette": 0,
+      "seed": 1380533844,
+      "file": "frames/riftvoxel-0.png",
+      "png_sha256": "101ea035f66c88390ae23f4355d488968778f3d5c5532747fcc59bf800a92105",
+      "rgb_sha256": "24f2e57af157b1812ca8157e06310c1da5dc99360354bc784f78cd5fe0aa1975"
+    },
+    {
+      "id": "riftvoxel",
+      "preset": 1,
+      "name": "Blue Glass Rift",
+      "palette": 1,
+      "seed": 1380533844,
+      "file": "frames/riftvoxel-1.png",
+      "png_sha256": "9e8f129ebc3749793e3ed3ae4743cf9c3ce3b96690fd41a910d1495a187f4e72",
+      "rgb_sha256": "5c1c98cbb9d4fd771f1294e74c1acf3329beca4a5260ce8d870eeb7fa6f7921b"
+    },
+    {
+      "id": "riftvoxel",
+      "preset": 2,
+      "name": "Cinder Crown",
+      "palette": 2,
+      "seed": 1380533844,
+      "file": "frames/riftvoxel-2.png",
+      "png_sha256": "c63b0c2b1e968f18bef8661dd5a0d2359c445e4fa4764b6b41e95d1d1b7b688b",
+      "rgb_sha256": "52937a925cbfc7c31b531f20ad3a2bbed5dd337fd2779397961af36f85b443b5"
+    },
+    {
+      "id": "solarflux",
+      "preset": 0,
+      "name": "Crown Arc",
+      "palette": 0,
+      "seed": 1369633037,
+      "file": "frames/solarflux-0.png",
+      "png_sha256": "a2ccb86a1791696d5fc8915789a78c721d0eacbfb4dbeddb4a0d8056b8adbde8",
+      "rgb_sha256": "0daefa21bd91db5b9dd388af447df121cfd6bbf4ee43d1cd97d9b214a984a3a3"
+    },
+    {
+      "id": "solarflux",
+      "preset": 1,
+      "name": "Active Meridian",
+      "palette": 1,
+      "seed": 1369633037,
+      "file": "frames/solarflux-1.png",
+      "png_sha256": "24feb1d00256560f3fb857f23dd09b95885e0cc6402f643771407a5469952550",
+      "rgb_sha256": "ba6cd8fb298caa73009e67bd0ff7653e3952a9f9fcbd7b1f948b2649e559fa6f"
+    },
+    {
+      "id": "solarflux",
+      "preset": 2,
+      "name": "Flare Braid",
+      "palette": 2,
+      "seed": 1369633037,
+      "file": "frames/solarflux-2.png",
+      "png_sha256": "9ad1cdbf59291fb28357779e7177389e70d57b64542787505402d19e9edb2bff",
+      "rgb_sha256": "52b55705da4090ef679608e391ebcd855a3700714d9ef696c6177b89fc2c8b94"
+    },
+    {
+      "id": "saltglass",
+      "preset": 0,
+      "name": "ROSEGLASS DAWN",
+      "palette": 0,
+      "seed": 1396788308,
+      "file": "frames/saltglass-0.png",
+      "png_sha256": "396e4e50b29f7699659541eee8e3de1ade84788027f0dedbd44421b969545865",
+      "rgb_sha256": "485b0fd221f9e42f5262ae7ad1970c3871ccb47818fc6a1280be4e06a940e476"
+    },
+    {
+      "id": "saltglass",
+      "preset": 1,
+      "name": "BLUE SALT MOON",
+      "palette": 1,
+      "seed": 1396788308,
+      "file": "frames/saltglass-1.png",
+      "png_sha256": "e966dc798faaedb9ff33cb3d12025af2bd01b021f0c8c03a3752fc7be50122c1",
+      "rgb_sha256": "006208a774c37221a92708e3cbdace55b34c7eb6031ba7172aceb795d216d560"
+    },
+    {
+      "id": "saltglass",
+      "preset": 2,
+      "name": "VERDIGRIS MIRAGE",
+      "palette": 2,
+      "seed": 1396788308,
+      "file": "frames/saltglass-2.png",
+      "png_sha256": "3e72b20e633673810b83095afe0eda1fb93e8b8ce0ad73fc87e1bb0ce571cb4f",
+      "rgb_sha256": "79282aebe25bc1ebccdc9945f5058c93d30acf081c2038ca82129299a29e6c33"
+    },
+    {
+      "id": "stormglass",
+      "preset": 0,
+      "name": "EMBER TIDELANDS",
+      "palette": 0,
+      "seed": 1398032210,
+      "file": "frames/stormglass-0.png",
+      "png_sha256": "9fba8d568f483b3a2da09c7f4ccd23ac357d8729c2322738f9ebf60f21f37fcb",
+      "rgb_sha256": "e85c7bd648d5afdd6dfc0ad4badf834a59f058a535ff205353987ba0f6512ad9"
+    },
+    {
+      "id": "stormglass",
+      "preset": 1,
+      "name": "GLACIAL PASSAGE",
+      "palette": 1,
+      "seed": 1398032210,
+      "file": "frames/stormglass-1.png",
+      "png_sha256": "292eaabadfc926b1a8fc785a8fb81dab2c265245211f0d5508ca5a2f88d4cdb8",
+      "rgb_sha256": "9775df97b72acf830a37db39422911f6fc00c5ccaab3af73493e52be3b7b2491"
+    },
+    {
+      "id": "stormglass",
+      "preset": 2,
+      "name": "VERDANT REACH",
+      "palette": 2,
+      "seed": 1398032210,
+      "file": "frames/stormglass-2.png",
+      "png_sha256": "fd094185df8fd9e76ebcea7786db3c2fd93e64db91b18455a811398ec26e4ab2",
+      "rgb_sha256": "82bca6c1b993734209230af3e8615eb74fa60f1581b8931cb19abfc6fe3ebb45"
+    },
+    {
+      "id": "verdantsink",
+      "preset": 0,
+      "name": "Mosslight Gorge",
+      "palette": 0,
+      "seed": 1247104583,
+      "file": "frames/verdantsink-0.png",
+      "png_sha256": "da363cd416771046724269fd1f20d1570d132950ff537e339ec18cd73948cc3b",
+      "rgb_sha256": "7051462421f8f58ca6b4717ec636323f276ca42f9f403035d11a6db791e3cd4f"
+    },
+    {
+      "id": "verdantsink",
+      "preset": 1,
+      "name": "Amberbreak Hollow",
+      "palette": 1,
+      "seed": 1247104583,
+      "file": "frames/verdantsink-1.png",
+      "png_sha256": "0d353fdbf778dbcf4b11f772b41f372d044d0a8cb6e6c177014af092dcc95f4d",
+      "rgb_sha256": "70ef278ce596a8747e89c3d29a1578b20ec43a73c0c0f2f179f5eb3bb0101422"
+    },
+    {
+      "id": "verdantsink",
+      "preset": 2,
+      "name": "Deep Cyan Basin",
+      "palette": 2,
+      "seed": 1247104583,
+      "file": "frames/verdantsink-2.png",
+      "png_sha256": "e42d37ced9d372493c84d053038b6e6e1b7f9c95ca1e4f087873cd773f802baf",
+      "rgb_sha256": "de5cb0ac61ac650250b823e49eb03b24ffbfe66ba86f775bb242ecf7b2cb15a7"
+    },
+    {
+      "id": "citadelpass",
+      "preset": 0,
+      "name": "Brass Sepulchre",
+      "palette": 0,
+      "seed": 1128879193,
+      "file": "frames/citadelpass-0.png",
+      "png_sha256": "ccce5ba0ecefba3d7ab73ef42a3a8cb6d5fafa5d85cd3daa226342572632f962",
+      "rgb_sha256": "bf5bcd731ded69e3d3f7381ba2ac35b70c1d9711a34e07d43f0f3789b3230990"
+    },
+    {
+      "id": "citadelpass",
+      "preset": 1,
+      "name": "Cyan Ossuary",
+      "palette": 1,
+      "seed": 1128879193,
+      "file": "frames/citadelpass-1.png",
+      "png_sha256": "6644b97d4bdb0bca33f8e1749837deccbbb60877eec2ee250adb82066715bb44",
+      "rgb_sha256": "b6e766130a03adb96ba3b0121cc0b66f91ac78a06f5698250f542c52cc937b7f"
+    },
+    {
+      "id": "citadelpass",
+      "preset": 2,
+      "name": "Verdigris Garden",
+      "palette": 2,
+      "seed": 1128879193,
+      "file": "frames/citadelpass-2.png",
+      "png_sha256": "0150df7864a24cebfb26d8a28d0735586c606cb7017cee97d8ceca2a702bc0b6",
+      "rgb_sha256": "49068162522fce7be79306281e67a8da1115df40138bbcc8ac0705a2c4214d4f"
+    },
+    {
+      "id": "stormglass-v2a",
+      "preset": 0,
+      "name": "COBALT BREAK",
+      "palette": 0,
+      "seed": 1398032178,
+      "file": "frames/stormglass-v2a-0.png",
+      "png_sha256": "7fa8deff1c7ac48cc520e4e31f30e7d300fb3c06a182cfb92e77d22f4b41b5e8",
+      "rgb_sha256": "39f8c9bb37bb42a5eab9956f99e00214a1cffb3f3d29967985a00dc30c3b32fe"
+    },
+    {
+      "id": "stormglass-v2a",
+      "preset": 1,
+      "name": "EMBER BREACH",
+      "palette": 1,
+      "seed": 1398032178,
+      "file": "frames/stormglass-v2a-1.png",
+      "png_sha256": "08bc5a6b76aaf6c4f981d2bf3eef91ca178b5e25495e95d19173575686f1d2c3",
+      "rgb_sha256": "488a1189b2b73486e8b757f83c0f6216af656c3a30163034baa43a16c285c3eb"
+    },
+    {
+      "id": "stormglass-v2a",
+      "preset": 2,
+      "name": "GREEN TEMPEST",
+      "palette": 2,
+      "seed": 1398032178,
+      "file": "frames/stormglass-v2a-2.png",
+      "png_sha256": "4483b87a16190cead085cde50c21a132c6f3dc444ea447d03a0ccf85f3ad49eb",
+      "rgb_sha256": "81681365d37b7b02dbf3e0adf25cf4585297ef8922d34ddb2fe637c2bb1e7742"
+    },
+    {
+      "id": "stormglass-v2b",
+      "preset": 0,
+      "name": "BLACK SQUALL",
+      "palette": 0,
+      "seed": 1397839410,
+      "file": "frames/stormglass-v2b-0.png",
+      "png_sha256": "accdcea6331fe53301964d63a99d5ba314d09a862b0a60a96d6019e4353c6d5f",
+      "rgb_sha256": "97098fcee2b297a971997777172eae5b8ad6d193970fdf39d1843c1960bb8153"
+    },
+    {
+      "id": "stormglass-v2b",
+      "preset": 1,
+      "name": "CROSS SWELL",
+      "palette": 1,
+      "seed": 1397839410,
+      "file": "frames/stormglass-v2b-1.png",
+      "png_sha256": "daa06a9b30e4cdc3edb455ed05d47bc62640de3e3fd111b46a5ce4822cc27fd2",
+      "rgb_sha256": "01c4c1f36bba2a823ffa9d198e49882299ef9ce033f25c8e1c55351c15cea0f4"
+    },
+    {
+      "id": "stormglass-v2b",
+      "preset": 2,
+      "name": "BLUE HOUR",
+      "palette": 2,
+      "seed": 1397839410,
+      "file": "frames/stormglass-v2b-2.png",
+      "png_sha256": "5877e611e10ea02c2adf2010e8202e89bfc9421cbbfca375a450e01294e9fec9",
+      "rgb_sha256": "de80f5a441b6ed041d3183c3901d2062fce54f8463bf8d19f61a9f22df696346"
+    },
+    {
+      "id": "renaissance",
+      "preset": 0,
+      "name": "Crystal Floodlands",
+      "palette": 2,
+      "seed": 1380273729,
+      "file": "frames/renaissance-0.png",
+      "png_sha256": "c0768b662c7fb0c82e0d11e794940349932f88099b20d7bc4adfe2a735ca5b1c",
+      "rgb_sha256": "7838a15915d243d781a5327a961dd80c79c7d0a99bfa38cf29fbc5bb20f49447"
+    },
+    {
+      "id": "renaissance",
+      "preset": 1,
+      "name": "Basalt Cathedral",
+      "palette": 6,
+      "seed": 1380273729,
+      "file": "frames/renaissance-1.png",
+      "png_sha256": "9d9f53c1e288dacf225c295d1daa54483ebd98c07d842db22ad5d9bc378fea2e",
+      "rgb_sha256": "260c4d44c32ec8fc0592c3d4422cbf33feff5b7e4cd2b1cc9b29b3b5092fa126"
+    },
+    {
+      "id": "renaissance",
+      "preset": 2,
+      "name": "Mycelial Expanse",
+      "palette": 7,
+      "seed": 1380273729,
+      "file": "frames/renaissance-2.png",
+      "png_sha256": "f79cf43cc82ba336c3e19a252c28d3ed44f1f366124cbe55e12c730ed86f0357",
+      "rgb_sha256": "c2e10f4733bed593745fe19769cf21e9c5c4fe4633453d5364739b8ed2b028e9"
+    },
+    {
+      "id": "expedition",
+      "preset": 0,
+      "name": "Cloudfall Gorge",
+      "palette": 4,
+      "seed": 1163415621,
+      "file": "frames/expedition-0.png",
+      "png_sha256": "bd4ccda9aa204a4bc38be1c39c228d6fd5006326a194f19b0e59dd855fd89c9d",
+      "rgb_sha256": "91e72f2506b093725ccd9ff3c832d5170ece5c33ed4a9f547c2965ef52767e5e"
+    },
+    {
+      "id": "expedition",
+      "preset": 1,
+      "name": "Obsidian Metropolis",
+      "palette": 0,
+      "seed": 1163415621,
+      "file": "frames/expedition-1.png",
+      "png_sha256": "8dfa9afeabd9ffa882686dc4e9d364a7cae9fd8d3083a656f2a2da6880c0f52f",
+      "rgb_sha256": "aa17f5841bff6e6f248926be06a33c391d4cc606254dc6b64e33e435031343e3"
+    },
+    {
+      "id": "expedition",
+      "preset": 2,
+      "name": "Spectral Dunes",
+      "palette": 5,
+      "seed": 1163415621,
+      "file": "frames/expedition-2.png",
+      "png_sha256": "f070cd1bcb89ba372be2db7633ba309210d0fc59c25de7b341f22989fb2e82d1",
+      "rgb_sha256": "51f12170363e578161b54a0e6cc2afbbde86b2283d74b733738b3b217048f8a8"
+    },
+    {
+      "id": "stormglass-v2l",
+      "preset": 0,
+      "name": "BLUE HOUR",
+      "palette": 2,
+      "seed": 1279348308,
+      "file": "frames/stormglass-v2l-0.png",
+      "png_sha256": "41ea64ffae7744fc0715833c25a168b85b0a71cba1ae70c090d5dddf90bd12b5",
+      "rgb_sha256": "860e3bf53c87f4e8792fd4a8c7251833db467cfb05033c012404fa3027a3a412"
+    },
+    {
+      "id": "stormglass-v2l",
+      "preset": 1,
+      "name": "SEEP LANTERNS",
+      "palette": 2,
+      "seed": 1279348308,
+      "file": "frames/stormglass-v2l-1.png",
+      "png_sha256": "548de49f91bf958e6e70007d4f57ca2bef8d2475eb142fe7b4021df74b0ea1ed",
+      "rgb_sha256": "fa0da0197d775523ec6bc48474768cc198706feaaf9fe185a785e2429d43376f"
+    },
+    {
+      "id": "stormglass-v2l",
+      "preset": 2,
+      "name": "EMBER STRATA",
+      "palette": 2,
+      "seed": 1279348308,
+      "file": "frames/stormglass-v2l-2.png",
+      "png_sha256": "38542d0f1094fa5990997aef684aa43ac15f441445c584883b866db8f5aeafc3",
+      "rgb_sha256": "1d134c2f84cbabea1508fdb62c46d6fa9c00648e137d4e2ff06212ab36df7e78"
+    },
+    {
+      "id": "stormglass-v2m",
+      "preset": 0,
+      "name": "Saffron Divide",
+      "palette": 0,
+      "seed": 1095582290,
+      "file": "frames/stormglass-v2m-0.png",
+      "png_sha256": "e0fda3c190c3b87568ba3f1c7b09a14b495dace7501afcbc175333945d950356",
+      "rgb_sha256": "80c9f4bea3cc023b9e8759b3066efde8702b67d35ab2bcf4b726bdccc695ec76"
+    },
+    {
+      "id": "stormglass-v2m",
+      "preset": 1,
+      "name": "Copper Haze",
+      "palette": 1,
+      "seed": 1095582290,
+      "file": "frames/stormglass-v2m-1.png",
+      "png_sha256": "4d4f11abd0c355af3b32b1bf7b3537d5377f1be9518ec596e97c6c79fa5aab17",
+      "rgb_sha256": "7e5906a3e94a548c5ed3961dd105cbc5e46d412aa5c64dda107cc7a52b13bbf2"
+    },
+    {
+      "id": "stormglass-v2m",
+      "preset": 2,
+      "name": "Obsidian Glass",
+      "palette": 2,
+      "seed": 1095582290,
+      "file": "frames/stormglass-v2m-2.png",
+      "png_sha256": "6b3f0bdb278b106cc742cb7689c7099503baf80ffc8859eee15e0feedd903636",
+      "rgb_sha256": "08875ee9609ae0c293de452c8387fcdd61ccf6c262f55eeeb26ebd1783975b31"
+    },
+    {
+      "id": "stormglass-v2n",
+      "preset": 0,
+      "name": "Blue Current",
+      "palette": 0,
+      "seed": 1398032206,
+      "file": "frames/stormglass-v2n-0.png",
+      "png_sha256": "838eaab01580ed03347d805e2090e94e9723b2254b2d55935edf957941a42bd2",
+      "rgb_sha256": "7057cfd9ea29196690d97f3a3779a394003bb3d1d0fd2e4085b93481121b11e5"
+    },
+    {
+      "id": "stormglass-v2n",
+      "preset": 1,
+      "name": "Low Sun",
+      "palette": 1,
+      "seed": 1398032206,
+      "file": "frames/stormglass-v2n-1.png",
+      "png_sha256": "37325e0a1fbc475f516a5e9b78be5b31a9fcf93eff5990011045f579377a83f2",
+      "rgb_sha256": "9b2949e0df9e6c6cc2af3faaa9706dccbe42b9c962b94f3370a1cae78a0fd8bc"
+    },
+    {
+      "id": "stormglass-v2n",
+      "preset": 2,
+      "name": "Viridian Squall",
+      "palette": 2,
+      "seed": 1398032206,
+      "file": "frames/stormglass-v2n-2.png",
+      "png_sha256": "2998cb48be74cde6c4f9bfc800dccf1edc8e23423dbe7873c622a531ac983771",
+      "rgb_sha256": "584879d2479ca6ba359aacf7ab389c078ff86a2ba421e9d03a34db3b1e840fe6"
+    },
+    {
+      "id": "stormglass-v2n-interleaved",
+      "preset": 0,
+      "name": "Blue Current",
+      "palette": 0,
+      "seed": 1398032206,
+      "file": "frames/stormglass-v2n-interleaved-0.png",
+      "png_sha256": "838eaab01580ed03347d805e2090e94e9723b2254b2d55935edf957941a42bd2",
+      "rgb_sha256": "7057cfd9ea29196690d97f3a3779a394003bb3d1d0fd2e4085b93481121b11e5"
+    },
+    {
+      "id": "stormglass-v2n-interleaved",
+      "preset": 1,
+      "name": "Low Sun",
+      "palette": 1,
+      "seed": 1398032206,
+      "file": "frames/stormglass-v2n-interleaved-1.png",
+      "png_sha256": "37325e0a1fbc475f516a5e9b78be5b31a9fcf93eff5990011045f579377a83f2",
+      "rgb_sha256": "9b2949e0df9e6c6cc2af3faaa9706dccbe42b9c962b94f3370a1cae78a0fd8bc"
+    },
+    {
+      "id": "stormglass-v2n-interleaved",
+      "preset": 2,
+      "name": "Viridian Squall",
+      "palette": 2,
+      "seed": 1398032206,
+      "file": "frames/stormglass-v2n-interleaved-2.png",
+      "png_sha256": "2998cb48be74cde6c4f9bfc800dccf1edc8e23423dbe7873c622a531ac983771",
+      "rgb_sha256": "584879d2479ca6ba359aacf7ab389c078ff86a2ba421e9d03a34db3b1e840fe6"
+    },
+    {
+      "id": "stormglass-v2n-grouped4",
+      "preset": 0,
+      "name": "Blue Current",
+      "palette": 0,
+      "seed": 1398032206,
+      "file": "frames/stormglass-v2n-grouped4-0.png",
+      "png_sha256": "838eaab01580ed03347d805e2090e94e9723b2254b2d55935edf957941a42bd2",
+      "rgb_sha256": "7057cfd9ea29196690d97f3a3779a394003bb3d1d0fd2e4085b93481121b11e5"
+    },
+    {
+      "id": "stormglass-v2n-grouped4",
+      "preset": 1,
+      "name": "Low Sun",
+      "palette": 1,
+      "seed": 1398032206,
+      "file": "frames/stormglass-v2n-grouped4-1.png",
+      "png_sha256": "37325e0a1fbc475f516a5e9b78be5b31a9fcf93eff5990011045f579377a83f2",
+      "rgb_sha256": "9b2949e0df9e6c6cc2af3faaa9706dccbe42b9c962b94f3370a1cae78a0fd8bc"
+    },
+    {
+      "id": "stormglass-v2n-grouped4",
+      "preset": 2,
+      "name": "Viridian Squall",
+      "palette": 2,
+      "seed": 1398032206,
+      "file": "frames/stormglass-v2n-grouped4-2.png",
+      "png_sha256": "2998cb48be74cde6c4f9bfc800dccf1edc8e23423dbe7873c622a531ac983771",
+      "rgb_sha256": "584879d2479ca6ba359aacf7ab389c078ff86a2ba421e9d03a34db3b1e840fe6"
+    },
+    {
+      "id": "stormglass-v2l-reference",
+      "preset": 0,
+      "name": "BLUE HOUR",
+      "palette": 0,
+      "seed": 1279348308,
+      "file": "frames/stormglass-v2l-reference-0.png",
+      "png_sha256": "f6d4cbbc1540ab80964eb3d4c13004c4bea4c7a98aff6bf9e0533bbfc4b0c952",
+      "rgb_sha256": "d88e3e45981fb430777a53837ce452fb33f964e91ce7b3ed7f8fb6ab41e0006e"
+    },
+    {
+      "id": "stormglass-v2l-reference",
+      "preset": 1,
+      "name": "SEEP LANTERNS",
+      "palette": 1,
+      "seed": 1279348308,
+      "file": "frames/stormglass-v2l-reference-1.png",
+      "png_sha256": "d22e937745819b2265939cbbc9fc1de113c7a55286dde90c913e2d891d9b0734",
+      "rgb_sha256": "ed2a1b9b4650d8b3addf3e7aaf108fed2a1bac7aed24d11136ccf1a8a1214948"
+    },
+    {
+      "id": "stormglass-v2l-reference",
+      "preset": 2,
+      "name": "EMBER STRATA",
+      "palette": 2,
+      "seed": 1279348308,
+      "file": "frames/stormglass-v2l-reference-2.png",
+      "png_sha256": "38542d0f1094fa5990997aef684aa43ac15f441445c584883b866db8f5aeafc3",
+      "rgb_sha256": "1d134c2f84cbabea1508fdb62c46d6fa9c00648e137d4e2ff06212ab36df7e78"
+    },
+    {
+      "id": "stormglass-v2l-visibility",
+      "preset": 0,
+      "name": "BLUE HOUR",
+      "palette": 0,
+      "seed": 1279348308,
+      "file": "frames/stormglass-v2l-visibility-0.png",
+      "png_sha256": "f6d4cbbc1540ab80964eb3d4c13004c4bea4c7a98aff6bf9e0533bbfc4b0c952",
+      "rgb_sha256": "d88e3e45981fb430777a53837ce452fb33f964e91ce7b3ed7f8fb6ab41e0006e"
+    },
+    {
+      "id": "stormglass-v2l-visibility",
+      "preset": 1,
+      "name": "SEEP LANTERNS",
+      "palette": 1,
+      "seed": 1279348308,
+      "file": "frames/stormglass-v2l-visibility-1.png",
+      "png_sha256": "d22e937745819b2265939cbbc9fc1de113c7a55286dde90c913e2d891d9b0734",
+      "rgb_sha256": "ed2a1b9b4650d8b3addf3e7aaf108fed2a1bac7aed24d11136ccf1a8a1214948"
+    },
+    {
+      "id": "stormglass-v2l-visibility",
+      "preset": 2,
+      "name": "EMBER STRATA",
+      "palette": 2,
+      "seed": 1279348308,
+      "file": "frames/stormglass-v2l-visibility-2.png",
+      "png_sha256": "38542d0f1094fa5990997aef684aa43ac15f441445c584883b866db8f5aeafc3",
+      "rgb_sha256": "1d134c2f84cbabea1508fdb62c46d6fa9c00648e137d4e2ff06212ab36df7e78"
+    },
+    {
+      "id": "amber003-cache",
+      "preset": 0,
+      "name": "Saffron Divide",
+      "palette": 0,
+      "seed": 1095582290,
+      "file": "frames/amber003-cache-0.png",
+      "png_sha256": "e0fda3c190c3b87568ba3f1c7b09a14b495dace7501afcbc175333945d950356",
+      "rgb_sha256": "80c9f4bea3cc023b9e8759b3066efde8702b67d35ab2bcf4b726bdccc695ec76"
+    },
+    {
+      "id": "amber003-cache",
+      "preset": 1,
+      "name": "Copper Haze",
+      "palette": 1,
+      "seed": 1095582290,
+      "file": "frames/amber003-cache-1.png",
+      "png_sha256": "4d4f11abd0c355af3b32b1bf7b3537d5377f1be9518ec596e97c6c79fa5aab17",
+      "rgb_sha256": "7e5906a3e94a548c5ed3961dd105cbc5e46d412aa5c64dda107cc7a52b13bbf2"
+    },
+    {
+      "id": "amber003-cache",
+      "preset": 2,
+      "name": "Obsidian Glass",
+      "palette": 2,
+      "seed": 1095582290,
+      "file": "frames/amber003-cache-2.png",
+      "png_sha256": "6b3f0bdb278b106cc742cb7689c7099503baf80ffc8859eee15e0feedd903636",
+      "rgb_sha256": "08875ee9609ae0c293de452c8387fcdd61ccf6c262f55eeeb26ebd1783975b31"
+    },
+    {
+      "id": "amber003-math",
+      "preset": 0,
+      "name": "Saffron Divide",
+      "palette": 0,
+      "seed": 1095582290,
+      "file": "frames/amber003-math-0.png",
+      "png_sha256": "e0fda3c190c3b87568ba3f1c7b09a14b495dace7501afcbc175333945d950356",
+      "rgb_sha256": "80c9f4bea3cc023b9e8759b3066efde8702b67d35ab2bcf4b726bdccc695ec76"
+    },
+    {
+      "id": "amber003-math",
+      "preset": 1,
+      "name": "Copper Haze",
+      "palette": 1,
+      "seed": 1095582290,
+      "file": "frames/amber003-math-1.png",
+      "png_sha256": "4d4f11abd0c355af3b32b1bf7b3537d5377f1be9518ec596e97c6c79fa5aab17",
+      "rgb_sha256": "7e5906a3e94a548c5ed3961dd105cbc5e46d412aa5c64dda107cc7a52b13bbf2"
+    },
+    {
+      "id": "amber003-math",
+      "preset": 2,
+      "name": "Obsidian Glass",
+      "palette": 2,
+      "seed": 1095582290,
+      "file": "frames/amber003-math-2.png",
+      "png_sha256": "6b3f0bdb278b106cc742cb7689c7099503baf80ffc8859eee15e0feedd903636",
+      "rgb_sha256": "08875ee9609ae0c293de452c8387fcdd61ccf6c262f55eeeb26ebd1783975b31"
+    },
+    {
+      "id": "amber003-worker",
+      "preset": 0,
+      "name": "Saffron Divide",
+      "palette": 0,
+      "seed": 1095582290,
+      "file": "frames/amber003-worker-0.png",
+      "png_sha256": "e0fda3c190c3b87568ba3f1c7b09a14b495dace7501afcbc175333945d950356",
+      "rgb_sha256": "80c9f4bea3cc023b9e8759b3066efde8702b67d35ab2bcf4b726bdccc695ec76"
+    },
+    {
+      "id": "amber003-worker",
+      "preset": 1,
+      "name": "Copper Haze",
+      "palette": 1,
+      "seed": 1095582290,
+      "file": "frames/amber003-worker-1.png",
+      "png_sha256": "4d4f11abd0c355af3b32b1bf7b3537d5377f1be9518ec596e97c6c79fa5aab17",
+      "rgb_sha256": "7e5906a3e94a548c5ed3961dd105cbc5e46d412aa5c64dda107cc7a52b13bbf2"
+    },
+    {
+      "id": "amber003-worker",
+      "preset": 2,
+      "name": "Obsidian Glass",
+      "palette": 2,
+      "seed": 1095582290,
+      "file": "frames/amber003-worker-2.png",
+      "png_sha256": "6b3f0bdb278b106cc742cb7689c7099503baf80ffc8859eee15e0feedd903636",
+      "rgb_sha256": "08875ee9609ae0c293de452c8387fcdd61ccf6c262f55eeeb26ebd1783975b31"
+    },
+    {
+      "id": "atlas-celestial",
+      "preset": 0,
+      "name": "Aurora Fjords",
+      "palette": 2,
+      "seed": 1096043587,
+      "file": "frames/atlas-celestial-0.png",
+      "png_sha256": "6c976cdcd91fa0cf7786f8697a67af3e0cdd1b4b9882b4ace8734f160e498a33",
+      "rgb_sha256": "7cb39fc6a1c3daed1964ba28fa556a687a122557d50b892234eb6565c013fc7b"
+    },
+    {
+      "id": "atlas-celestial",
+      "preset": 1,
+      "name": "Cinder Caldera",
+      "palette": 1,
+      "seed": 1096043587,
+      "file": "frames/atlas-celestial-1.png",
+      "png_sha256": "88d3755990c1f61f2bda2c9fdbac8a2f4c98a9ead3027ad9006d53b11f8f334d",
+      "rgb_sha256": "7d41274387dbd5f8d7f68a6a4ba4336666bd44367dce3feccc2a693019dae9b6"
+    },
+    {
+      "id": "atlas-celestial",
+      "preset": 2,
+      "name": "Pale Ring Basin",
+      "palette": 3,
+      "seed": 1096043587,
+      "file": "frames/atlas-celestial-2.png",
+      "png_sha256": "4587a6177007e19605a171b2bda30c61c85f8fa1a88575469e2837516859f62c",
+      "rgb_sha256": "3f3367e26de24582ce50c0dc64bb76fbfb76fec7b035bdf4c1328b50c0398a04"
+    },
+    {
+      "id": "atlas-biomes",
+      "preset": 0,
+      "name": "Coral Labyrinth",
+      "palette": 3,
+      "seed": 1096043586,
+      "file": "frames/atlas-biomes-0.png",
+      "png_sha256": "8700097e5a87d1403c4882acdd906c539f9bafae5439e41e1680f89276cf84d2",
+      "rgb_sha256": "148ae52859f9c3d7403c3bf2b73391ea526d12aa7c947e862120db9d17b5db90"
+    },
+    {
+      "id": "atlas-biomes",
+      "preset": 1,
+      "name": "Titan Garden",
+      "palette": 7,
+      "seed": 1096043586,
+      "file": "frames/atlas-biomes-1.png",
+      "png_sha256": "6ec782247a4a0b643ac5afe4301d0d7ad5fea2cd6a2534c64d159d23f6495b1b",
+      "rgb_sha256": "545a53073c7418ace430530353082ccde6d389090407223a6252685fe62d852e"
+    },
+    {
+      "id": "atlas-biomes",
+      "preset": 2,
+      "name": "Electric Badlands",
+      "palette": 2,
+      "seed": 1096043586,
+      "file": "frames/atlas-biomes-2.png",
+      "png_sha256": "754ec1215cb1938b99b3fd4901f662bee340e4edba0a9a750ed9f58650dca638",
+      "rgb_sha256": "f386bbd692a64ba5c5769ac08bf36d4f6876943d0ba811a00e203b0515ca7fec"
+    },
+    {
+      "id": "atlas-voyager",
+      "preset": 0,
+      "name": "Terraced Eden",
+      "palette": 7,
+      "seed": 1096043606,
+      "file": "frames/atlas-voyager-0.png",
+      "png_sha256": "a915fa2b50ed347c28b424b7f81f57a7c052f26c00349cc30b4ff59bb7276043",
+      "rgb_sha256": "524376913776407e7103491079a920b583e77a14a308e48d27f9e5dd6899f9b0"
+    },
+    {
+      "id": "atlas-voyager",
+      "preset": 1,
+      "name": "Megalith Causeway",
+      "palette": 4,
+      "seed": 1096043606,
+      "file": "frames/atlas-voyager-1.png",
+      "png_sha256": "c9bab27916cac04e4a8aa31245c7baf7f550fc0a13906a4315fa0cd96c93131c",
+      "rgb_sha256": "b25d38d26f6ccf53ca5d892d9e765541c87137b92f8de52fcfe2d095b694e1f7"
+    },
+    {
+      "id": "atlas-voyager",
+      "preset": 2,
+      "name": "Shardfall Pass",
+      "palette": 2,
+      "seed": 1096043606,
+      "file": "frames/atlas-voyager-2.png",
+      "png_sha256": "12426890e6287cdb0420248628db79fc8b88b2a609866ccce69a9c50c817721e",
+      "rgb_sha256": "22cbe90ec48434a330e25d747ac79082c73a2c947bc138f4a410c67527742de2"
+    },
+    {
+      "id": "strata-depths",
+      "preset": 0,
+      "name": "Lapis Grotto",
+      "palette": 2,
+      "seed": 1398035012,
+      "file": "frames/strata-depths-0.png",
+      "png_sha256": "4e395c7a4cb47843d5f696f13fa9615b1b3ac407891056facbeb571f10d3cb47",
+      "rgb_sha256": "e402d551ef0b9fe6ca6a13967fce6e188eb692ca4e5135f3061466e46a1a0470"
+    },
+    {
+      "id": "strata-depths",
+      "preset": 1,
+      "name": "Ember Vault",
+      "palette": 1,
+      "seed": 1398035012,
+      "file": "frames/strata-depths-1.png",
+      "png_sha256": "3e11d98c32848ee3c78338727f02929394b8b142d613f87de84dd06e5d36b9a3",
+      "rgb_sha256": "b07b4a0af9566967ea9ac42e99b02cf8caf199b2c9f8baff06b1072ebea4f888"
+    },
+    {
+      "id": "strata-depths",
+      "preset": 2,
+      "name": "Spore Cathedral",
+      "palette": 7,
+      "seed": 1398035012,
+      "file": "frames/strata-depths-2.png",
+      "png_sha256": "028364967141c984af0f358c501ddcf199ebcd845a6f564b7b6bb240134c62db",
+      "rgb_sha256": "29b6c19500571f3efc629fda090c10a067c4e4e967b08fb6c7bc742670e233cf"
+    },
+    {
+      "id": "strata-skyworks",
+      "preset": 0,
+      "name": "Celestial Aqueduct",
+      "palette": 2,
+      "seed": 1398035027,
+      "file": "frames/strata-skyworks-0.png",
+      "png_sha256": "43c7d45cc901dea975ba304bfd7fdb2b9c793fb0ece196262a698ba3198ce19c",
+      "rgb_sha256": "cf6777afc852c264b57ecdbe82b568d8975181c3669d31b283d64d18a61f2d5a"
+    },
+    {
+      "id": "strata-skyworks",
+      "preset": 1,
+      "name": "Glasswood Sanctuary",
+      "palette": 7,
+      "seed": 1398035027,
+      "file": "frames/strata-skyworks-1.png",
+      "png_sha256": "2586c25a350c383504336ee21d1ca74bf48a9da16aa4f5259910b3d1b59ada48",
+      "rgb_sha256": "8ec9352f0a8beaaab37ce9427e049fd05368b393413a78c3ec60ab6f74b8c6d0"
+    },
+    {
+      "id": "strata-skyworks",
+      "preset": 2,
+      "name": "Hanging Monastery",
+      "palette": 4,
+      "seed": 1398035027,
+      "file": "frames/strata-skyworks-2.png",
+      "png_sha256": "e9a3cfbebfe9fe6ca09ccc2b79c59f3ba00faa786641183440c3910aa15ff8d4",
+      "rgb_sha256": "5120a752a2b3994eca3085f8809d3d127af03d92d3b5a3466dec5b3c41f60b98"
+    },
+    {
+      "id": "strata-frontier",
+      "preset": 0,
+      "name": "Eclipse Expanse",
+      "palette": 3,
+      "seed": 1398035014,
+      "file": "frames/strata-frontier-0.png",
+      "png_sha256": "bfa5e6d54829a863b68db9bc2ae44baefb6bb50a175011068caf42d888c10a55",
+      "rgb_sha256": "20cb2c141370b51ffb37127c317f8245165560ecca6bb71b74793b79eb4ed416"
+    },
+    {
+      "id": "strata-frontier",
+      "preset": 1,
+      "name": "Prismatic Shoals",
+      "palette": 2,
+      "seed": 1398035014,
+      "file": "frames/strata-frontier-1.png",
+      "png_sha256": "6c12e1eebb52d3cc6d0a30dd63ed1ef4912b1a9acc5f09594c3358db188c305c",
+      "rgb_sha256": "dc6ac6e9004662c1bdb9ad51ae0067864bcfe991d6464b9d05d470a26bf1f0a2"
+    },
+    {
+      "id": "strata-frontier",
+      "preset": 2,
+      "name": "Saffron Escarpment",
+      "palette": 1,
+      "seed": 1398035014,
+      "file": "frames/strata-frontier-2.png",
+      "png_sha256": "72ef31737205700b921b9f4b82848bedbe04e86a2bc24d701e8c0ef61d740887",
+      "rgb_sha256": "710205c4b92fa1098678c2f741fde28c5aa1c3bce7528a003f3aa2d8fd3fe386"
+    },
+    {
+      "id": "volume-relics",
+      "preset": 0,
+      "name": "Aether Arches",
+      "palette": 2,
+      "seed": 1448037458,
+      "file": "frames/volume-relics-0.png",
+      "png_sha256": "d22160bcc641d30ade0657237a8cf643fec3b98ad107cde7d5b66e68fc485d2c",
+      "rgb_sha256": "4a20f9a940f3dfa57cfb3ee628725372f3d8c994e212612cdee30f12592b2230"
+    },
+    {
+      "id": "volume-relics",
+      "preset": 1,
+      "name": "Floating Citadel",
+      "palette": 3,
+      "seed": 1448037458,
+      "file": "frames/volume-relics-1.png",
+      "png_sha256": "1062bc2b8e2ed3e4757aa30c2b221c034cb22c178a38fb4c3754576158072874",
+      "rgb_sha256": "be3a320660b298213f7c8b0bb45780f4b62c743befb8568c2b4775b1b225bd5a"
+    },
+    {
+      "id": "volume-relics",
+      "preset": 2,
+      "name": "Halo Gate",
+      "palette": 5,
+      "seed": 1448037458,
+      "file": "frames/volume-relics-2.png",
+      "png_sha256": "3ea66847b4935bac009e084ec697f9ed8bddd616c337c32237d60c8b2a93ea2e",
+      "rgb_sha256": "92cdf24814e2a883179e393fa12f4642837c69bdd80e376d549c99416d5c5329"
+    },
+    {
+      "id": "volume-life",
+      "preset": 0,
+      "name": "Lantern Forest",
+      "palette": 7,
+      "seed": 1448037452,
+      "file": "frames/volume-life-0.png",
+      "png_sha256": "8d62de540aa7688be1dfc7dbc7f2ecad3b82dcdda337e6344ade10793b445e18",
+      "rgb_sha256": "9b2497f18759a1a398184a3c9132c67d7815977c27d0acfaaa936f2897860ebd"
+    },
+    {
+      "id": "volume-life",
+      "preset": 1,
+      "name": "Coral Vaults",
+      "palette": 2,
+      "seed": 1448037452,
+      "file": "frames/volume-life-1.png",
+      "png_sha256": "840ef8214e006f13d865caee638a1f609381117788783c7b77b58ca21b671899",
+      "rgb_sha256": "da53190a8cd3a9bbee66a8340da9e31e4bc4016b016c4b7c477eb6f23a24be74"
+    },
+    {
+      "id": "volume-life",
+      "preset": 2,
+      "name": "Bioluminescent Drift",
+      "palette": 3,
+      "seed": 1448037452,
+      "file": "frames/volume-life-2.png",
+      "png_sha256": "086598cffdf0c7a155a6c3abcce1daf231ef20c6e2ba2eb132be80e7c098658f",
+      "rgb_sha256": "78db93da653200221a1dece9841bcbaeeb03ed4ddc40f87b7d20384ed1c5a6c7"
+    },
+    {
+      "id": "volume-horizons",
+      "preset": 0,
+      "name": "Cobalt Viaduct",
+      "palette": 4,
+      "seed": 1448037448,
+      "file": "frames/volume-horizons-0.png",
+      "png_sha256": "f1445c16aaa08a0f5fbcf3b0f36f8e37be3389884220714baf92340e92c10155",
+      "rgb_sha256": "7b6a13db083ad61e23b084db9deb641d11c1c6e3c3eca0bcccf58163a73bc5ce"
+    },
+    {
+      "id": "volume-horizons",
+      "preset": 1,
+      "name": "Hollow Mountain",
+      "palette": 1,
+      "seed": 1448037448,
+      "file": "frames/volume-horizons-1.png",
+      "png_sha256": "9f9d0c6bd823c36fe11b3859dd9aaa45029e698d77873f3366459a6161860f87",
+      "rgb_sha256": "46b5c96c3ac97217e4645365eab147b4c5d50fbe0aaed71ff58e15102405b970"
+    },
+    {
+      "id": "volume-horizons",
+      "preset": 2,
+      "name": "Ember Descent",
+      "palette": 1,
+      "seed": 1448037448,
+      "file": "frames/volume-horizons-2.png",
+      "png_sha256": "a16fb38866c7eef78152c8664d7809b86fd78d61df6ff74cd32ec3511f6b6a83",
+      "rgb_sha256": "2d2c8f6113b45fcab26ba3ad6c5e9f91fdaf72259d73a5368e65444648f50cf9"
+    },
+    {
+      "id": "kinetic-cosmos",
+      "preset": 0,
+      "name": "Astral Orrery",
+      "palette": 2,
+      "seed": 1263095363,
+      "file": "frames/kinetic-cosmos-0.png",
+      "png_sha256": "0f06225334e1d87bdad078065fb8f75a13ef677a7bdcd77f73795333dc14d1a9",
+      "rgb_sha256": "b359dbf02f42bd46e83ff379b2dca6562eefa227c8ef468f21fe3b7b9b0cb5b7"
+    },
+    {
+      "id": "kinetic-cosmos",
+      "preset": 1,
+      "name": "Tesseract Garden",
+      "palette": 3,
+      "seed": 1263095363,
+      "file": "frames/kinetic-cosmos-1.png",
+      "png_sha256": "5e8490383bf74798aea00aafc839a2641b971488b66fa42d362dd001afd978f3",
+      "rgb_sha256": "9cd13cc844ccc8a288c61c4e04044ae4f3815fe9d0a4b7c68b3dfdd48f619546"
+    },
+    {
+      "id": "kinetic-cosmos",
+      "preset": 2,
+      "name": "Gyre Cathedral",
+      "palette": 5,
+      "seed": 1263095363,
+      "file": "frames/kinetic-cosmos-2.png",
+      "png_sha256": "0a5b39a2eba4b33f6b8e9da67c3e6081d6d6b58461a8b3ef0a85ecf9f4dcbe30",
+      "rgb_sha256": "80595447607fa967a2ccc3c3a3b260885cb26369f7e6068573a14624280a52cf"
+    },
+    {
+      "id": "kinetic-life",
+      "preset": 0,
+      "name": "Medusa Sea",
+      "palette": 3,
+      "seed": 1263095372,
+      "file": "frames/kinetic-life-0.png",
+      "png_sha256": "1c20d09d8555facde61674103130ec08d7d63103f692905f1d3cefa50e6706d3",
+      "rgb_sha256": "1dc72baa2cd2bacae80bb59df747ae4175377af7b1c510f46082ad2fb5b17d79"
+    },
+    {
+      "id": "kinetic-life",
+      "preset": 1,
+      "name": "Helix Gardens",
+      "palette": 7,
+      "seed": 1263095372,
+      "file": "frames/kinetic-life-1.png",
+      "png_sha256": "9ae0ec88f60590e97ff0a90ab16675636d6fc6cdda5fc76bcfb24d89678018ad",
+      "rgb_sha256": "8b859e8cf66a0c9de7da011e01b6613b264a62b5c0333438b44526e23f740791"
+    },
+    {
+      "id": "kinetic-life",
+      "preset": 2,
+      "name": "Manta Drift",
+      "palette": 2,
+      "seed": 1263095372,
+      "file": "frames/kinetic-life-2.png",
+      "png_sha256": "cd932a62e09a783ecc50458b310c1eb0f0cb271bd15e137cc3ea1b626f1b7b68",
+      "rgb_sha256": "688082e23a7c57c3701967ffc505b4b076415ce1922627aa3fcbd33fbdfcadc8"
+    },
+    {
+      "id": "kinetic-machina",
+      "preset": 0,
+      "name": "Clockwork Viaduct",
+      "palette": 4,
+      "seed": 1263095373,
+      "file": "frames/kinetic-machina-0.png",
+      "png_sha256": "f669f75280296de0e1d704ca83b165fb6782cc2892cdc1b57824ebf5e763d1e1",
+      "rgb_sha256": "cd429c2ee678e6069b3f955756f3e7e692ec9c4aa130ace482ba246fd8b7e487"
+    },
+    {
+      "id": "kinetic-machina",
+      "preset": 1,
+      "name": "Monsoon Lanterns",
+      "palette": 3,
+      "seed": 1263095373,
+      "file": "frames/kinetic-machina-1.png",
+      "png_sha256": "a29f7314147d53a6ea2f9e526ecc823f00758f0cf0f6a429d82e5de8158b2b32",
+      "rgb_sha256": "fc34a099cc5a3becf306dd20ccb35eeeb1fa9120b7c9bd0965168a73d3258da9"
+    },
+    {
+      "id": "kinetic-machina",
+      "preset": 2,
+      "name": "Furnace Run",
+      "palette": 1,
+      "seed": 1263095373,
+      "file": "frames/kinetic-machina-2.png",
+      "png_sha256": "d4c008e99e2c74de5f136754844d8b363940fca8c83bfae22222c734e2ccfd89",
+      "rgb_sha256": "ebfffe6712a4c32d306009b65e46f9f2021ae7100d5408287d4e41d8db10423b"
+    },
+    {
+      "id": "aether-storm",
+      "preset": 0,
+      "name": "Rainlit Coast",
+      "palette": 2,
+      "seed": 1095062611,
+      "file": "frames/aether-storm-0.png",
+      "png_sha256": "7a99ecf383af96cbd11cce8e47ca4275fa4dbea0579f2e657f5e2b2c82e3b073",
+      "rgb_sha256": "40d4a99cd6d7d58e02d9febdc01463038391dc186076cef22c13772092457a5a"
+    },
+    {
+      "id": "aether-storm",
+      "preset": 1,
+      "name": "Blizzard Basin",
+      "palette": 6,
+      "seed": 1095062611,
+      "file": "frames/aether-storm-1.png",
+      "png_sha256": "34b63c54ca58b73c5b957dd8ab2bb910c0da33d06f8454349ed4be900adf5c9f",
+      "rgb_sha256": "64884c153a4b61759109a33083295c318af147e0a4ce8cd119113569cf65b23c"
+    },
+    {
+      "id": "aether-storm",
+      "preset": 2,
+      "name": "Sirocco Dunes",
+      "palette": 1,
+      "seed": 1095062611,
+      "file": "frames/aether-storm-2.png",
+      "png_sha256": "8ec974a1af4faae63c3027249781800f24f70a7fe3dc0b58f911eca55da27801",
+      "rgb_sha256": "58755c0fb74de10abe4f39668bc6f1506ee6add7a8bb7e6a8a6ed37b1f0df802"
+    },
+    {
+      "id": "aether-ecology",
+      "preset": 0,
+      "name": "Firefly Fen",
+      "palette": 7,
+      "seed": 1095062597,
+      "file": "frames/aether-ecology-0.png",
+      "png_sha256": "5d97d157c0bf66830dc1c8f8bdcaf4189f047a8d69fef1f722cb10426168e1d3",
+      "rgb_sha256": "492022da4b63b257e4da9846920c7f3404fb610895513a171513a6234f8f75d4"
+    },
+    {
+      "id": "aether-ecology",
+      "preset": 1,
+      "name": "Spore Bloom",
+      "palette": 4,
+      "seed": 1095062597,
+      "file": "frames/aether-ecology-1.png",
+      "png_sha256": "0cdd1b60d95c9eda52c578e8bfb15fe6a37c9acbfe2237fc26e8a0edfa870642",
+      "rgb_sha256": "007b42d6363e270f9d4eee1916e2a9777931bf7dbccf0ff3c471584bf5929e42"
+    },
+    {
+      "id": "aether-ecology",
+      "preset": 2,
+      "name": "Pelagic Drift",
+      "palette": 2,
+      "seed": 1095062597,
+      "file": "frames/aether-ecology-2.png",
+      "png_sha256": "6af1c1070eae89317728f09f4336c4ce1da68ec13323337072281ee0a9f6aa1e",
+      "rgb_sha256": "4652f008b3a17f5de513824b062c24abde3cab0d762fd160013a156b4cca8e10"
+    },
+    {
+      "id": "aether-cosmos",
+      "preset": 0,
+      "name": "Meteor Dusk",
+      "palette": 1,
+      "seed": 1095062595,
+      "file": "frames/aether-cosmos-0.png",
+      "png_sha256": "e2910c807e1b2aef06529d253de1855b3e8bf9b14f31471541d503cf6b2b518a",
+      "rgb_sha256": "6d78028809d1d660704865002ea20952bfb84f04e41a5c734a51758c32e8b1c1"
+    },
+    {
+      "id": "aether-cosmos",
+      "preset": 1,
+      "name": "Ion Vortex",
+      "palette": 5,
+      "seed": 1095062595,
+      "file": "frames/aether-cosmos-1.png",
+      "png_sha256": "caa8672da23769484e8cf61b6341543ea87e6d93e1aa5c59775ac07c3a712af1",
+      "rgb_sha256": "47f14a3dc1b514dc288802522f05212d82e110945d3fb811d1584602b3449943"
+    },
+    {
+      "id": "aether-cosmos",
+      "preset": 2,
+      "name": "Ashfall Descent",
+      "palette": 1,
+      "seed": 1095062595,
+      "file": "frames/aether-cosmos-2.png",
+      "png_sha256": "7938791dfe276b83f6f6d331ad556481777c013e2af9367d6182f85080c789e7",
+      "rgb_sha256": "84de1146538c7310b016516e686db0d3271dd32529fd0ccbcc22887b67143403"
+    },
+    {
+      "id": "hydro-mirror",
+      "preset": 0,
+      "name": "Mirror Fjords",
+      "palette": 2,
+      "seed": 1213809741,
+      "file": "frames/hydro-mirror-0.png",
+      "png_sha256": "37e726a69ff2b8493514dbc1981e98a871178e19fb59ce5ec874271634205676",
+      "rgb_sha256": "cd20f5d0eae4e468ed7e63fbf275c2308c321f4a1f0b3ed7433401231b48e511"
+    },
+    {
+      "id": "hydro-mirror",
+      "preset": 1,
+      "name": "Sunfire Lagoon",
+      "palette": 1,
+      "seed": 1213809741,
+      "file": "frames/hydro-mirror-1.png",
+      "png_sha256": "4bade4b61dc075daf4b1d07c4188c303463f08107c753274cebe12052c0e878d",
+      "rgb_sha256": "eee543c1ce7809c5ae80cfb81acc3e2c6d60b5ad95c7239fa08c6af25c29b68f"
+    },
+    {
+      "id": "hydro-mirror",
+      "preset": 2,
+      "name": "Moonlit Tides",
+      "palette": 6,
+      "seed": 1213809741,
+      "file": "frames/hydro-mirror-2.png",
+      "png_sha256": "9b882db77664afa4b03aeee37fee1f3aaec56d24f51fb06239cce5340460470f",
+      "rgb_sha256": "b4ff03365289f28c08590d77625e297a448e6ff73d427bc4271f9558868a4a25"
+    },
+    {
+      "id": "hydro-shoals",
+      "preset": 0,
+      "name": "Glass Reef",
+      "palette": 2,
+      "seed": 1213809747,
+      "file": "frames/hydro-shoals-0.png",
+      "png_sha256": "eaa1959088a133d7a7cfb59b28e1ac09d8454d3ee204983e0cde2aaea37b2a43",
+      "rgb_sha256": "c604552c3bd4d74b0538f991153b1c19af10848d64deb384dc99b2b74caca32e"
+    },
+    {
+      "id": "hydro-shoals",
+      "preset": 1,
+      "name": "Kelp Estuary",
+      "palette": 7,
+      "seed": 1213809747,
+      "file": "frames/hydro-shoals-1.png",
+      "png_sha256": "801240c368dd4c5aaeef26e88ed2335b1fff47b58ec596f9f9a1ee6084301479",
+      "rgb_sha256": "d210dd0af67e9cad548e1e787db35511116e2be70dbb828af8e8e3e1c5671b1c"
+    },
+    {
+      "id": "hydro-shoals",
+      "preset": 2,
+      "name": "Bioluminescent Bay",
+      "palette": 5,
+      "seed": 1213809747,
+      "file": "frames/hydro-shoals-2.png",
+      "png_sha256": "960ac92dfd50b06ef345e822b65c388461ebba880feb24494ecd68fbc20819d4",
+      "rgb_sha256": "4bfd2252e17ee5a6a032e6190f1f0c65b9a10afd7378d81b0eb3d202ff0bf324"
+    },
+    {
+      "id": "hydro-rivers",
+      "preset": 0,
+      "name": "Torrent Gorge",
+      "palette": 2,
+      "seed": 1213809746,
+      "file": "frames/hydro-rivers-0.png",
+      "png_sha256": "04fbdd754f0c389beba419a855db0205f772a937a198df40d2610a5ff60f830b",
+      "rgb_sha256": "c075e802c9a606fa3653f52c94b6cc555db0bf53ce31f819948432a06f21ca20"
+    },
+    {
+      "id": "hydro-rivers",
+      "preset": 1,
+      "name": "Obsidian Rapids",
+      "palette": 1,
+      "seed": 1213809746,
+      "file": "frames/hydro-rivers-1.png",
+      "png_sha256": "68d4d51326eb0fe507cc8b0f8dd013ce61f3a6b6a31088b14fe6f185d4419704",
+      "rgb_sha256": "1d7a4f5730d7a2c35ae6a82a79f3393b00e5e16c8aa0ff05bad6e58bded4c9a5"
+    },
+    {
+      "id": "hydro-rivers",
+      "preset": 2,
+      "name": "Celestial Delta",
+      "palette": 4,
+      "seed": 1213809746,
+      "file": "frames/hydro-rivers-2.png",
+      "png_sha256": "e37d5a2758d0ed79eef2fcdde10faddf90b7a19370ea1d9552e786c4a84b54f5",
+      "rgb_sha256": "f9a67eb416e4f79828059b3900248fbd7da4eb13a28b9696244bd22d54576343"
+    },
+    {
+      "id": "nimbus-skies",
+      "preset": 0,
+      "name": "Silver Cloudsea",
+      "palette": 2,
+      "seed": 1313426771,
+      "file": "frames/nimbus-skies-0.png",
+      "png_sha256": "d995befe62d330c78bf3df4ddd2dd5280dddb0f3a49efc9fd4d642738b4b970e",
+      "rgb_sha256": "5e35e88106efb39369e5fcffd1a29bc2643e11c854f9b43cfe981c4197646ef2"
+    },
+    {
+      "id": "nimbus-skies",
+      "preset": 1,
+      "name": "Sunset Anvil",
+      "palette": 1,
+      "seed": 1313426771,
+      "file": "frames/nimbus-skies-1.png",
+      "png_sha256": "dd8e6403240e50b6ff91f26425af549ca66ae6c59bbb64c31b3b95a205bd6ef3",
+      "rgb_sha256": "bd5a5f5b372fda0c25e6ce408705b6cf45a38bdfc2c677ea07d18528e3a402f0"
+    },
+    {
+      "id": "nimbus-skies",
+      "preset": 2,
+      "name": "Boreal Cirrus",
+      "palette": 6,
+      "seed": 1313426771,
+      "file": "frames/nimbus-skies-2.png",
+      "png_sha256": "94df553742d1a7e428fe67e2a9c7709f5a703cc9ac3247290e88465db375ebde",
+      "rgb_sha256": "967f1a990b9e173ff6aa2ca830bd2b55259440871547d76432abb7093616081d"
+    },
+    {
+      "id": "nimbus-climes",
+      "preset": 0,
+      "name": "Skyglass Archipelago",
+      "palette": 2,
+      "seed": 1313426755,
+      "file": "frames/nimbus-climes-0.png",
+      "png_sha256": "1a2c8874face0072857b66b6eec8282856bea579a12736383a45cecfeca741b7",
+      "rgb_sha256": "ebd90006913b643d1c301c6838d01bf930e5275b3aff5e60f851c45eada26bed"
+    },
+    {
+      "id": "nimbus-climes",
+      "preset": 1,
+      "name": "Thunderhead Basin",
+      "palette": 5,
+      "seed": 1313426755,
+      "file": "frames/nimbus-climes-1.png",
+      "png_sha256": "86b71ec46d688a8d79b234c7cf277a9db9d20823981a14e14576e455e194f275",
+      "rgb_sha256": "2e77eef7918f4b2dcebf78f8d3bc8bcbd761b070903baf6031bf4671f9a5f951"
+    },
+    {
+      "id": "nimbus-climes",
+      "preset": 2,
+      "name": "Emerald Stratus",
+      "palette": 7,
+      "seed": 1313426755,
+      "file": "frames/nimbus-climes-2.png",
+      "png_sha256": "fa78646302e4fbea816427f14252f4cca4f9379c4b3cc22412e23baf6b446b90",
+      "rgb_sha256": "16f6c66ae2f7d72b025288b060c7fc57914cc1206b55c01d7c77836440f34a04"
+    },
+    {
+      "id": "nimbus-expeditions",
+      "preset": 0,
+      "name": "Veilfall Gorge",
+      "palette": 2,
+      "seed": 1313426757,
+      "file": "frames/nimbus-expeditions-0.png",
+      "png_sha256": "46f955166d01c7816b8358ea31f99d4156f7a0f1ccd02a9d61502e5afa7bb87d",
+      "rgb_sha256": "deaaa77fb60ee4a543147d1cea7da2d6eaedeeafc3beac7718ab29511881eac8"
+    },
+    {
+      "id": "nimbus-expeditions",
+      "preset": 1,
+      "name": "Tempest Run",
+      "palette": 5,
+      "seed": 1313426757,
+      "file": "frames/nimbus-expeditions-1.png",
+      "png_sha256": "84ffdf0f4e865f6a2ec97a359487f83e6eaea42611f3cb5eb57dc522a3a4edc0",
+      "rgb_sha256": "846d8baac8017c9e9c0fcd50e99d3175bd76d62f318db475f46f1b747bcd31cf"
+    },
+    {
+      "id": "nimbus-expeditions",
+      "preset": 2,
+      "name": "Sunlit Cloudpass",
+      "palette": 1,
+      "seed": 1313426757,
+      "file": "frames/nimbus-expeditions-2.png",
+      "png_sha256": "6301f7c10aebe9ef7c0092e64a434796f4130a497d66f7cbaa9ff2e67804b2ac",
+      "rgb_sha256": "13fda007dc4833a807c3970dead52239baf4b266d965479877e108f6e579e9d7"
+    },
+    {
+      "id": "radiance-polar",
+      "preset": 0,
+      "name": "Verdigris Aurora",
+      "palette": 2,
+      "seed": 1380009040,
+      "file": "frames/radiance-polar-0.png",
+      "png_sha256": "79fa875e3f8e7a767f354953e80a4270a5472d570a6fe4559baadabe7fae7043",
+      "rgb_sha256": "4edf015c7b16ef6cbf1a500fc7e5684a4d3b4b9b5e9471928a299033a9effb20"
+    },
+    {
+      "id": "radiance-polar",
+      "preset": 1,
+      "name": "Magenta Veil",
+      "palette": 2,
+      "seed": 1380009040,
+      "file": "frames/radiance-polar-1.png",
+      "png_sha256": "9dca04eb1c4c255def412585d84233654810c90b7ab1c5ae02081ffe005709de",
+      "rgb_sha256": "0a90284ede3cc14aa288bd1897da7300c34410558da2e13db3e62b2800e49452"
+    },
+    {
+      "id": "radiance-polar",
+      "preset": 2,
+      "name": "Polar Crown",
+      "palette": 2,
+      "seed": 1380009040,
+      "file": "frames/radiance-polar-2.png",
+      "png_sha256": "0028c4483e9dbb03841fa0b14dfe011b4836b87da916e18e0459514ed7bff075",
+      "rgb_sha256": "159d94377add727569e09cb024f038be0b608cad88e26170dd0a3ca9862e816c"
+    },
+    {
+      "id": "radiance-nebula",
+      "preset": 0,
+      "name": "Helium Gardens",
+      "palette": 2,
+      "seed": 1380009038,
+      "file": "frames/radiance-nebula-0.png",
+      "png_sha256": "3a78b75bd303ef361b309a37f21a87c506f0a319fa3ab0c8f382eb904be80e5c",
+      "rgb_sha256": "dcdf271f56cf4fee50eca8a5cba8a2a642b0d8f751e7c9c841cc897afcc3b291"
+    },
+    {
+      "id": "radiance-nebula",
+      "preset": 1,
+      "name": "Violet Nebula",
+      "palette": 2,
+      "seed": 1380009038,
+      "file": "frames/radiance-nebula-1.png",
+      "png_sha256": "f7e1bef43ca7dcc9ae9a43328bbb8294495520782e10d0b12d0ee1f04cfdf466",
+      "rgb_sha256": "90c49c539580746d94cd55121ae332561b09def49f18f4fa57ba060dfc66a96a"
+    },
+    {
+      "id": "radiance-nebula",
+      "preset": 2,
+      "name": "Stellar Estuary",
+      "palette": 2,
+      "seed": 1380009038,
+      "file": "frames/radiance-nebula-2.png",
+      "png_sha256": "7c2dba10eeef2fe7fd15cb89a9f4e327c8dcf83300c6df7d0d9ff2859c81f9e8",
+      "rgb_sha256": "1db69b448b8210adc404f4661826030396eba36a1a4075fbe4a364280d6b7a76"
+    },
+    {
+      "id": "radiance-expeditions",
+      "preset": 0,
+      "name": "Aurora Chasm",
+      "palette": 2,
+      "seed": 1380009029,
+      "file": "frames/radiance-expeditions-0.png",
+      "png_sha256": "d3310486798f30c9802c0cf96e9d96324fdf6e5ff9bf8727d0c555d1cd23f780",
+      "rgb_sha256": "82b3b2b4d3b0d73938322e72b060a3a1101dd03496f044277b9f007ad8fad3e9"
+    },
+    {
+      "id": "radiance-expeditions",
+      "preset": 1,
+      "name": "Ionfall Run",
+      "palette": 2,
+      "seed": 1380009029,
+      "file": "frames/radiance-expeditions-1.png",
+      "png_sha256": "2694f8e6bd1f6d3404e0add90c2a86a7c3a15a3400752531fa8e62224f15b77a",
+      "rgb_sha256": "db1bb22c9b1be8a57c359481dd8c2ad70edcf86cfdee363be1d733edaf96a026"
+    },
+    {
+      "id": "radiance-expeditions",
+      "preset": 2,
+      "name": "Amberlight Descent",
+      "palette": 2,
+      "seed": 1380009029,
+      "file": "frames/radiance-expeditions-2.png",
+      "png_sha256": "70724cbbecc8bb2f940636db12e559f19da58eef6f21566842a8ad6b638265b4",
+      "rgb_sha256": "6a316b642eec374fb160b29d907f9e81a3c4400b12768b1245d0e67c3d0f837d"
+    },
+    {
+      "id": "prism-gates",
+      "preset": 0,
+      "name": "Chromatic Gate",
+      "palette": 2,
+      "seed": 1347569991,
+      "file": "frames/prism-gates-0.png",
+      "png_sha256": "0c0e84b5ff48b0e4fdb05a0fa4bdc2a4cfae6c8a818dcefc70b250f496b275ee",
+      "rgb_sha256": "6130c8937f02c1017bb503ea136f77246d411ad560ecd4c2e676ad85c97327a6"
+    },
+    {
+      "id": "prism-gates",
+      "preset": 1,
+      "name": "Prism Basilica",
+      "palette": 3,
+      "seed": 1347569991,
+      "file": "frames/prism-gates-1.png",
+      "png_sha256": "9c0398c257317edd17b7d78a5d84fbe9f9e851fa496761661dfafc9dbfb1d705",
+      "rgb_sha256": "512331030ba7f33dc886124d98580e56d04cc8b602e24c01d2c91c06927f9807"
+    },
+    {
+      "id": "prism-gates",
+      "preset": 2,
+      "name": "Kaleidoscope Drive",
+      "palette": 5,
+      "seed": 1347569991,
+      "file": "frames/prism-gates-2.png",
+      "png_sha256": "c95e443ad79d1f8d027a473b25c444225f99623c1042aed0cea7b5c2574491d3",
+      "rgb_sha256": "b2fc68cd62273bd8534bfe245e249868da278949bc613eb3d12e9773e36ed2f1"
+    },
+    {
+      "id": "prism-life",
+      "preset": 0,
+      "name": "Helical Reef",
+      "palette": 7,
+      "seed": 1347569996,
+      "file": "frames/prism-life-0.png",
+      "png_sha256": "14b60514af7c1546ad61bb2bdf93eb1de89b340cccd6517a470f0bbd3f12d4ee",
+      "rgb_sha256": "24b65c5a40d180e9903520405aef231a77b1a1c750c89b0588fb6c9d429a7126"
+    },
+    {
+      "id": "prism-life",
+      "preset": 1,
+      "name": "Luminous Web",
+      "palette": 4,
+      "seed": 1347569996,
+      "file": "frames/prism-life-1.png",
+      "png_sha256": "14d5dbc7f3b92e9af4f68d101f3301c330496f6d46f9374dbe0905d9023d1e9e",
+      "rgb_sha256": "8758d5c64c3ff2c7c02c761cd91a2167ec1a97ccd1ea2170162e8c5c48e2950b"
+    },
+    {
+      "id": "prism-life",
+      "preset": 2,
+      "name": "Photon Jellyfield",
+      "palette": 3,
+      "seed": 1347569996,
+      "file": "frames/prism-life-2.png",
+      "png_sha256": "68f7a8a7f145f788c436debc0eec11a2c6f7f82e98601be90fd8a4909c346e48",
+      "rgb_sha256": "ffe70ac537c02248861f0b7b3967b0fbd56db7ae1975fe883da7e09467253542"
+    },
+    {
+      "id": "prism-expeditions",
+      "preset": 0,
+      "name": "Quantum Causeway",
+      "palette": 2,
+      "seed": 1347569989,
+      "file": "frames/prism-expeditions-0.png",
+      "png_sha256": "2abe91e4032f799482b8ead30a5779a818f50c5a7d6e31fbda91155584475542",
+      "rgb_sha256": "ad83e852ad334114023313f1d693cdd5aa77241389485625dfdacb848fbef7ac"
+    },
+    {
+      "id": "prism-expeditions",
+      "preset": 1,
+      "name": "Eclipse Engine",
+      "palette": 5,
+      "seed": 1347569989,
+      "file": "frames/prism-expeditions-1.png",
+      "png_sha256": "404cef96e06c9a0299d624e1f9265bd0c3675de6ecb97afa712a8e16aaa7d6ce",
+      "rgb_sha256": "0a328f84b3902a3e59f835cb27e9b24f85f4c9a012f21422a21645a9f15d5efa"
+    },
+    {
+      "id": "prism-expeditions",
+      "preset": 2,
+      "name": "Spectral Abyss",
+      "palette": 1,
+      "seed": 1347569989,
+      "file": "frames/prism-expeditions-2.png",
+      "png_sha256": "a397abd04028d2bd59650b5bbef0d35ea8c8c268fda0bc65dc3bb0aa3e42ec8a",
+      "rgb_sha256": "f226f6f08656f04e15e351ccd9d92264d0908cdb379d5ca8f141290d93bbd40c"
+    },
+    {
+      "id": "prism-topology",
+      "preset": 0,
+      "name": "Torus Nexus",
+      "palette": 2,
+      "seed": 1347572815,
+      "file": "frames/prism-topology-0.png",
+      "png_sha256": "ecf6664a3eeba06b17e140ff6238a84cff97a789b91921ffea8b96fc389c41d0",
+      "rgb_sha256": "6cdda45acb1909c0933cebca1debee3080974b771f03692208b68b70aab659ad"
+    },
+    {
+      "id": "prism-topology",
+      "preset": 1,
+      "name": "Moebius Ribbon",
+      "palette": 3,
+      "seed": 1347572815,
+      "file": "frames/prism-topology-1.png",
+      "png_sha256": "4acbd7b946c3dd6d91ca2d97019d736471a7cbba1d401c7072465635a5e9ada3",
+      "rgb_sha256": "1b16c7eac595a9588427ac51aab07e31117b9d1ed93892330772fb95519f7b99"
+    },
+    {
+      "id": "prism-topology",
+      "preset": 2,
+      "name": "Icosahedral Constellation",
+      "palette": 5,
+      "seed": 1347572815,
+      "file": "frames/prism-topology-2.png",
+      "png_sha256": "04ba00edfe6b0c03c3c83a08da1b8b4057ceacf2e39b0068f0c27c99ae4ad7c2",
+      "rgb_sha256": "d25a6d500fd8bb9ca2460b5c623ba295cb41049a747bbe3ebc98cc87b37fee7e"
+    },
+    {
+      "id": "prism-architecture",
+      "preset": 0,
+      "name": "Neon Metropolis",
+      "palette": 1,
+      "seed": 1347567954,
+      "file": "frames/prism-architecture-0.png",
+      "png_sha256": "1f667938c8e70f3ef4695ab872c641aead0ee2ecd2cf11fd19cdff9fb02aff6d",
+      "rgb_sha256": "b9b0ceb7bfbee17529b17e49927fb1290eb33f9aa9ccae58bd6090a0a160d70a"
+    },
+    {
+      "id": "prism-architecture",
+      "preset": 1,
+      "name": "Lotus Vault",
+      "palette": 7,
+      "seed": 1347567954,
+      "file": "frames/prism-architecture-1.png",
+      "png_sha256": "fdc12efa4d59c58836fc27e5d78ded3fe88a8ba84cfad1e2846e30982c520d14",
+      "rgb_sha256": "e15f6b05bb1c33723a54551156853ced955d4d0ee90f6cce26332ab81f026f03"
+    },
+    {
+      "id": "prism-architecture",
+      "preset": 2,
+      "name": "Hypercube Procession",
+      "palette": 3,
+      "seed": 1347567954,
+      "file": "frames/prism-architecture-2.png",
+      "png_sha256": "d10254d2c9c7011eac4549cd33f6e0e8e9c186ee0ee0213f8c4fbbe3a85b95e9",
+      "rgb_sha256": "737af0cef83cfc6284974a06eaa903250f659e6867dd9024bf86b799bc7b066e"
+    },
+    {
+      "id": "prism-harmonics",
+      "preset": 0,
+      "name": "Wavefront Ocean",
+      "palette": 2,
+      "seed": 1347569729,
+      "file": "frames/prism-harmonics-0.png",
+      "png_sha256": "56b82da35a67256c478b543c3b9b32fe26e58ccad626bd8c2980fb7e542f972b",
+      "rgb_sha256": "b316ab56d2322a4de353eb897913350ecefb622df27a67a806cfc1586f4d9b39"
+    },
+    {
+      "id": "prism-harmonics",
+      "preset": 1,
+      "name": "Harmonic Organ",
+      "palette": 5,
+      "seed": 1347569729,
+      "file": "frames/prism-harmonics-1.png",
+      "png_sha256": "7bd76c09f67a76e7de1e2eded5675f46964e2761e299fa3b41c47b19be714fde",
+      "rgb_sha256": "3c026cda6cd701a125f903d5df7437acb8ba41f00ab0d015429c3d82745f6e20"
+    },
+    {
+      "id": "prism-harmonics",
+      "preset": 2,
+      "name": "Lissajous Bloom",
+      "palette": 7,
+      "seed": 1347569729,
+      "file": "frames/prism-harmonics-2.png",
+      "png_sha256": "d6c768867f6743f4371b85d7f80e692e3876cb186ff0e3052f45f9b202dee191",
+      "rgb_sha256": "8a5935ceda81cf16c50a80fde7ff4cb3253b8aedb7f9797afb4333ea09849793"
+    },
+    {
+      "id": "prism-voyages",
+      "preset": 0,
+      "name": "Wormhole Weave",
+      "palette": 5,
+      "seed": 1347573327,
+      "file": "frames/prism-voyages-0.png",
+      "png_sha256": "d45f9ee4197878e7ebb3288b6e888fbd11132e08ade79ccca8dd2da034cdf718",
+      "rgb_sha256": "27015426a80c231b10e8f687d6eb3e19cb6de96c9a75cf74373e15f9e7cb2f6f"
+    },
+    {
+      "id": "prism-voyages",
+      "preset": 1,
+      "name": "Spiral Stairway",
+      "palette": 3,
+      "seed": 1347573327,
+      "file": "frames/prism-voyages-1.png",
+      "png_sha256": "2e863bf988f1a8a1eed4722f3dd4458b200438b98f8b3f5d6bd61f21dc5c3be2",
+      "rgb_sha256": "032d49204a4ed3a1753cd35282754cb9887c64bafe0908827da0f84cd7d60c63"
+    },
+    {
+      "id": "prism-voyages",
+      "preset": 2,
+      "name": "Singularity Descent",
+      "palette": 1,
+      "seed": 1347573327,
+      "file": "frames/prism-voyages-2.png",
+      "png_sha256": "0fd151f6b6c30dcb0f70ddc5c75c000e7bbe74c33f570280afd660581009bad4",
+      "rgb_sha256": "79849791a6c15b67657647231eb4d950aceddf54fd9eb738f78e550486dd6989"
+    },
+    {
+      "id": "prism-manifolds",
+      "preset": 0,
+      "name": "Knotted Infinity",
+      "palette": 2,
+      "seed": 1347571022,
+      "file": "frames/prism-manifolds-0.png",
+      "png_sha256": "6f4d4e440444b4d25b7a7fe9253ac4022be22f4edc19d0b11e03952fb0501052",
+      "rgb_sha256": "6595b92a9b8b807926c6157bf07b2bd88df0c1d227d777335ee07a5aa161e5a7"
+    },
+    {
+      "id": "prism-manifolds",
+      "preset": 1,
+      "name": "Klein Passage",
+      "palette": 3,
+      "seed": 1347571022,
+      "file": "frames/prism-manifolds-1.png",
+      "png_sha256": "676b93a60b5e9b97f93a8da7744fe4dfa1f6bd299d464f360a4d5914cf59c8f8",
+      "rgb_sha256": "5aa61ecbeebe1d8297b3358ec887cb9c4544ac1621cad7b43b92e6524be54441"
+    },
+    {
+      "id": "prism-manifolds",
+      "preset": 2,
+      "name": "Geodesic Star",
+      "palette": 5,
+      "seed": 1347571022,
+      "file": "frames/prism-manifolds-2.png",
+      "png_sha256": "c7bcbda1bcb8092b8c107e181589e0f454a97648a6dd535e27bdf71b10d2241c",
+      "rgb_sha256": "604938eb9719612df850404adaed7a5aedf0caf6e953a1668bc35394bf0fbfe6"
+    },
+    {
+      "id": "prism-monuments",
+      "preset": 0,
+      "name": "Neon Aqueduct",
+      "palette": 1,
+      "seed": 1347571023,
+      "file": "frames/prism-monuments-0.png",
+      "png_sha256": "dcc428e60ce7c7b2616fd6453b43a353e670af92b5d300e1c3c9f8b557650ad7",
+      "rgb_sha256": "ad6244aac200fa5ee310f5af4bbbbccb004f34088579f0b8c160d96c8e08e9d1"
+    },
+    {
+      "id": "prism-monuments",
+      "preset": 1,
+      "name": "Cathedral of Glass",
+      "palette": 6,
+      "seed": 1347571023,
+      "file": "frames/prism-monuments-1.png",
+      "png_sha256": "b71259cc49e679482befd485670811e1d21fb6c235fdd0ee9d4f29fa8b609ae5",
+      "rgb_sha256": "57647f1ff84a52906b89b80675b6d7ede1ad0542029b93d96e81a456e0f349fe"
+    },
+    {
+      "id": "prism-monuments",
+      "preset": 2,
+      "name": "Orbital Foundry",
+      "palette": 4,
+      "seed": 1347571023,
+      "file": "frames/prism-monuments-2.png",
+      "png_sha256": "fb6bcf31c23625affca628b5b86091d61df38776e76dde629f1c2851a688ec33",
+      "rgb_sha256": "5964272c22e6ba363d41c70f23789afcdf721b699211374d30452b39139e3477"
+    },
+    {
+      "id": "prism-resonance",
+      "preset": 0,
+      "name": "Chladni Garden",
+      "palette": 7,
+      "seed": 1347572293,
+      "file": "frames/prism-resonance-0.png",
+      "png_sha256": "6298e3225765ef09597763763be23df82710a8630175d98494897411c931a15f",
+      "rgb_sha256": "32ac9aa8efdcb3aeb8fd2a3ac6e63d103249ee70b178219c94c05b5722e6baa1"
+    },
+    {
+      "id": "prism-resonance",
+      "preset": 1,
+      "name": "Resonant Harp",
+      "palette": 2,
+      "seed": 1347572293,
+      "file": "frames/prism-resonance-1.png",
+      "png_sha256": "0806722b9ea5b37587d97de6d953ca2385035d6691939db50f645eea3e043b6b",
+      "rgb_sha256": "21f005bbec1bc17480157d4733055563cfcea18cdb6fc2b947f5c11b345c830b"
+    },
+    {
+      "id": "prism-resonance",
+      "preset": 2,
+      "name": "Phyllotaxis Crown",
+      "palette": 5,
+      "seed": 1347572293,
+      "file": "frames/prism-resonance-2.png",
+      "png_sha256": "84bb949d77713de44befdad0a5a12ce475a4494ba33388755170c7e4692e0a33",
+      "rgb_sha256": "5e91638745f783f5bf8099748dbd04ab773494627494886c48fd50e7ef79b7f4"
+    },
+    {
+      "id": "prism-gravity",
+      "preset": 0,
+      "name": "Gravity Well",
+      "palette": 2,
+      "seed": 1347569490,
+      "file": "frames/prism-gravity-0.png",
+      "png_sha256": "fe761d48454602694cd1ac128fc5b71770e4584d82cb995411732d41311ebfb1",
+      "rgb_sha256": "fc0fbb0d6593138ca311aa70fead0290805c79c0b1f159d92089a714600efdfe"
+    },
+    {
+      "id": "prism-gravity",
+      "preset": 1,
+      "name": "Serpentine Causeway",
+      "palette": 3,
+      "seed": 1347569490,
+      "file": "frames/prism-gravity-1.png",
+      "png_sha256": "22d3c2f6917b8e87fc46c2827791415124b69b9c128b2a2e57885308cc25d638",
+      "rgb_sha256": "c170ee704416556ab5101b8cfa8a11409183254c1e63fcef4744173eb67a4ff7"
+    },
+    {
+      "id": "prism-gravity",
+      "preset": 2,
+      "name": "Event Horizon Descent",
+      "palette": 1,
+      "seed": 1347569490,
+      "file": "frames/prism-gravity-2.png",
+      "png_sha256": "71b2888bfea38ed36724df88f83dcec2bb483f99ddb05b1503a2692eaf70b954",
+      "rgb_sha256": "e18b9df9d250f7271100953c941bef489a2e2320ce5736092e71468557c70413"
+    },
+    {
+      "id": "prism-polyhedra",
+      "preset": 0,
+      "name": "Dodecahedral Choir",
+      "palette": 2,
+      "seed": 1347571791,
+      "file": "frames/prism-polyhedra-0.png",
+      "png_sha256": "a6ca769853c47bc9137af8f4255ddebc5109362aad072c9a40ff0f22c1bbc008",
+      "rgb_sha256": "a6e6f99776a0dc4afb9cccf382fe87b3ab4ddea63b23a08a05b9900bca28d69d"
+    },
+    {
+      "id": "prism-polyhedra",
+      "preset": 1,
+      "name": "Hopf Cascade",
+      "palette": 3,
+      "seed": 1347571791,
+      "file": "frames/prism-polyhedra-1.png",
+      "png_sha256": "9bafab26cdb017f6b8ca83f0d101e8aa25084ffedc3454534e6f13d93db6a208",
+      "rgb_sha256": "64523fc9b381bd76b9ec7467541152e18efb47b5094a6c584b21873fe26ca0ba"
+    },
+    {
+      "id": "prism-polyhedra",
+      "preset": 2,
+      "name": "Enneper Bloom",
+      "palette": 5,
+      "seed": 1347571791,
+      "file": "frames/prism-polyhedra-2.png",
+      "png_sha256": "8c1429601ce69d3c976affa682da75af6fa34c704c551c6fd5c7c39000f60616",
+      "rgb_sha256": "7114d7668ae44dbeb3d8d315de420ed92cd494e80f611e47d4dd10ab09857ab4"
+    },
+    {
+      "id": "prism-arcades",
+      "preset": 0,
+      "name": "Neon Ziggurat",
+      "palette": 1,
+      "seed": 1347567939,
+      "file": "frames/prism-arcades-0.png",
+      "png_sha256": "9a33ec8a234bb75954bf80e5efe7f71df876f99ec598bf621d9552c6aa8d04bf",
+      "rgb_sha256": "acb91085f299a39cc81158372cb4ff00411c93d634b919e7434f57ba5df14551"
+    },
+    {
+      "id": "prism-arcades",
+      "preset": 1,
+      "name": "Suspension Crossing",
+      "palette": 6,
+      "seed": 1347567939,
+      "file": "frames/prism-arcades-1.png",
+      "png_sha256": "582965fdb42853c7cbe15885c3cd40c715cdac03e4694fa72de39f00494dd144",
+      "rgb_sha256": "f45f1497fcffdeac6ed0a6d0741c1e90a2c42a44c550b5e3310a97742badca35"
+    },
+    {
+      "id": "prism-arcades",
+      "preset": 2,
+      "name": "Astral Articulator",
+      "palette": 4,
+      "seed": 1347567939,
+      "file": "frames/prism-arcades-2.png",
+      "png_sha256": "c8cffe8a639d62e9176cc4ab247d3bac12b3e52a9795af5cae73a65175c8f7a5",
+      "rgb_sha256": "d0b16a921310bc38376955da9ae6c49759454b585b748521812dc67b5c85ea1a"
+    },
+    {
+      "id": "prism-fields",
+      "preset": 0,
+      "name": "Interference Lattice",
+      "palette": 7,
+      "seed": 1347569225,
+      "file": "frames/prism-fields-0.png",
+      "png_sha256": "68fee74584a1643483670e357868b9edfa0001252852e0bf5fe57e5429801e6d",
+      "rgb_sha256": "b700962b393f091430cd0d4bd39e2865fce78c468828c0faf341cd9f5bc89720"
+    },
+    {
+      "id": "prism-fields",
+      "preset": 1,
+      "name": "Braided Flux",
+      "palette": 2,
+      "seed": 1347569225,
+      "file": "frames/prism-fields-1.png",
+      "png_sha256": "05de6ae38a6c4cdbc5c9ee2edd2bce96aa2af7b28e0ba011401634d0e617cdae",
+      "rgb_sha256": "29513e813ae538d577f033cf4b7c1207e818f077662df9b31fb495b6300fa65a"
+    },
+    {
+      "id": "prism-fields",
+      "preset": 2,
+      "name": "Harmonic Sphere",
+      "palette": 5,
+      "seed": 1347569225,
+      "file": "frames/prism-fields-2.png",
+      "png_sha256": "8440a8234fead6d33878de667bf8478c834f6f8830d8d1a70b4b6d1817b9a438",
+      "rgb_sha256": "4dbafcc0b46122f6ce3e1fe703121d80439ad0cf88d3281f17cb34aefbcc9d9d"
+    },
+    {
+      "id": "prism-infinity",
+      "preset": 0,
+      "name": "Tessellated Passage",
+      "palette": 2,
+      "seed": 1347569998,
+      "file": "frames/prism-infinity-0.png",
+      "png_sha256": "97dfe559fa401cd397992e53dc339ad5e8ad41865a489a78673d1c4632b722db",
+      "rgb_sha256": "edd9e3a5ca5db6fd08875fff7c6ce0e976a280f065eecd54e23aa9474f903f85"
+    },
+    {
+      "id": "prism-infinity",
+      "preset": 1,
+      "name": "Chronospiral",
+      "palette": 3,
+      "seed": 1347569998,
+      "file": "frames/prism-infinity-1.png",
+      "png_sha256": "142c566c1a6df706259bb6d7b9857d9c37a51c2a90da34e11f21c59b7baa7946",
+      "rgb_sha256": "8f2fde59dc84ac2d796ca5cbb9219ef966de8f6cfe1fbc8480fe7987752460e2"
+    },
+    {
+      "id": "prism-infinity",
+      "preset": 2,
+      "name": "Zenith Fall",
+      "palette": 1,
+      "seed": 1347569998,
+      "file": "frames/prism-infinity-2.png",
+      "png_sha256": "34195a23d321455517376a73cb1e3d0110f71797b0ad66b228801b956671bdc7",
+      "rgb_sha256": "95f404922075fd8aaf25439eea918ca783573e7dde98d92d94e4d3decf4d7f95"
+    },
+    {
+      "id": "prism-curvature",
+      "preset": 0,
+      "name": "Catenoid Chamber",
+      "palette": 2,
+      "seed": 1347568469,
+      "file": "frames/prism-curvature-0.png",
+      "png_sha256": "7c77ca032719f5374904c4590d210503d359914f890a18c9ba977f7c0a2006f1",
+      "rgb_sha256": "eb5273424e700cb4d83cbdb6f4d2104d6784d974a7a0b333e1a85d22352b43a9"
+    },
+    {
+      "id": "prism-curvature",
+      "preset": 1,
+      "name": "Helicoid Sail",
+      "palette": 3,
+      "seed": 1347568469,
+      "file": "frames/prism-curvature-1.png",
+      "png_sha256": "b05c4e4fbe1511dbc40bf173e636817312e1e6221dc3bf4a81ad7b4158be4837",
+      "rgb_sha256": "85fd10ab33925e3627b5ff4bde3dbb9d6349321029e81eda0f58defbcca0c5e3"
+    },
+    {
+      "id": "prism-curvature",
+      "preset": 2,
+      "name": "Triadic Orbit",
+      "palette": 5,
+      "seed": 1347568469,
+      "file": "frames/prism-curvature-2.png",
+      "png_sha256": "ad2bc136eb370db647a6093b3cb853851d19f5449ab0897883cf592d7714639d",
+      "rgb_sha256": "82064daac504a180862a6d2fd76b00b22ca5f22ad887da1ebe35c085ab7a3f6b"
+    },
+    {
+      "id": "prism-megastructures",
+      "preset": 0,
+      "name": "Truss Cathedral",
+      "palette": 1,
+      "seed": 1347571015,
+      "file": "frames/prism-megastructures-0.png",
+      "png_sha256": "110551915e5872dd9a182f049945584ad71aebb2670b6ab733fd1ea72f7334c9",
+      "rgb_sha256": "c860fbc26342d485050613ed05a7f404064c7938fb6ef8e410b5cf277cb2a805"
+    },
+    {
+      "id": "prism-megastructures",
+      "preset": 1,
+      "name": "Crystal Spires",
+      "palette": 7,
+      "seed": 1347571015,
+      "file": "frames/prism-megastructures-1.png",
+      "png_sha256": "e808642d58f4ccdaebd157981f2577bb6dee86c58352d3c6e752e32f9dd3978d",
+      "rgb_sha256": "25520ad8af08461ce5ee62e04d9ba0109e3e88495892569c88b7d5b647183a9d"
+    },
+    {
+      "id": "prism-megastructures",
+      "preset": 2,
+      "name": "Dynamo Arcade",
+      "palette": 2,
+      "seed": 1347571015,
+      "file": "frames/prism-megastructures-2.png",
+      "png_sha256": "6384c1509882d05646d797c8af729f2859b27a3d01aeb9a68a0be66ace86d5cf",
+      "rgb_sha256": "492b3b9305e0171609589f14dbb8242f0fe5f7bfa4bd4e5ba8d1cfb7fb736c41"
+    },
+    {
+      "id": "prism-weaves",
+      "preset": 0,
+      "name": "Fourier Loom",
+      "palette": 3,
+      "seed": 1347573573,
+      "file": "frames/prism-weaves-0.png",
+      "png_sha256": "41ceed02fe3d8b1e69b0e1bcb3b733554dcec4dc0f269686e4e763cadb46986d",
+      "rgb_sha256": "1089549e8279c3973943c3b6d8b4494ff295960509f3022724840d86c6a5b54b"
+    },
+    {
+      "id": "prism-weaves",
+      "preset": 1,
+      "name": "Spherical Rosette",
+      "palette": 5,
+      "seed": 1347573573,
+      "file": "frames/prism-weaves-1.png",
+      "png_sha256": "c4a184c6524f2d545e79322a1146202ba8965841d850124d70d67d795b4781b9",
+      "rgb_sha256": "4b7bf2b12965c6003bdb706e82ddb54f12f72c8dc2a62ca22de4cdf36211c9d1"
+    },
+    {
+      "id": "prism-weaves",
+      "preset": 2,
+      "name": "Phase Garden",
+      "palette": 7,
+      "seed": 1347573573,
+      "file": "frames/prism-weaves-2.png",
+      "png_sha256": "e9482db77f228301af3cb0b3c9f1249ff9d6c49730a21eca7907f7aec1f406ca",
+      "rgb_sha256": "529ba85c6f2eef2c72d4906f717c3ecd8f062f57f2df69d23636a942efabeb5b"
+    },
+    {
+      "id": "prism-deepflight",
+      "preset": 0,
+      "name": "Quasicrystal Corridor",
+      "palette": 1,
+      "seed": 1347568710,
+      "file": "frames/prism-deepflight-0.png",
+      "png_sha256": "923181e5e845afff81cbb4bd3e69db2448e6fb11fe8a6904d9558b3f86111b47",
+      "rgb_sha256": "88408e0fd9dac6aa455b2826609eb8c13936c8ed89bd2a989e71463c990d29d0"
+    },
+    {
+      "id": "prism-deepflight",
+      "preset": 1,
+      "name": "Hyperbolic Vault",
+      "palette": 5,
+      "seed": 1347568710,
+      "file": "frames/prism-deepflight-1.png",
+      "png_sha256": "668ae989720a51e193500ad32b2b6d12d45891c54b75c81d209a932697b8f7a4",
+      "rgb_sha256": "cdd66ab7c6cf3499853a53843773a5f3b98bc63cc1406d07dffc50a24134c52c"
+    },
+    {
+      "id": "prism-deepflight",
+      "preset": 2,
+      "name": "Horizon Cascade",
+      "palette": 2,
+      "seed": 1347568710,
+      "file": "frames/prism-deepflight-2.png",
+      "png_sha256": "5bbf39c43860f07390f89a8d5b30f9bd8fd900eba48d0b92f59384a2a29406e0",
+      "rgb_sha256": "b6289f8793fb3a1f48e8b3b13d31df21d3fd4270bbf7ffda5b5dfc058bb76b53"
+    },
+    {
+      "id": "prism-vector-assault",
+      "preset": 0,
+      "name": "Asteroid Drift",
+      "palette": 2,
+      "seed": 1347573313,
+      "file": "frames/prism-vector-assault-0.png",
+      "png_sha256": "c929c99c353103b2d8e2f1dbeef1f128b069435bcabb28b949e205f2f728ee33",
+      "rgb_sha256": "1cf8c72010cdc9ba071a4626c5f01c553cb849297135425c485687fc7c965184"
+    },
+    {
+      "id": "prism-vector-assault",
+      "preset": 1,
+      "name": "Interceptor Swarm",
+      "palette": 7,
+      "seed": 1347573313,
+      "file": "frames/prism-vector-assault-1.png",
+      "png_sha256": "ca2117f97d0ebae3e52fcd5dcbffb3f9fc4c7737e546222fb98ca5ab6105d6d3",
+      "rgb_sha256": "c2ba3fdc7901ab0491b47faf9f9a8464ab8b9e6998d7425115abe11f9a2470f3"
+    },
+    {
+      "id": "prism-vector-assault",
+      "preset": 2,
+      "name": "Command Citadel",
+      "palette": 1,
+      "seed": 1347573313,
+      "file": "frames/prism-vector-assault-2.png",
+      "png_sha256": "e75f759c4e6c5d5d7405cc2a62e686c4942a2a03cefb18dd33e446e340de7702",
+      "rgb_sha256": "401203f7e58e4bffa22228e6ecbdd65f73d17fe4b050d3569094d7f7f7285a15"
+    },
+    {
+      "id": "prism-tunnel-wars",
+      "preset": 0,
+      "name": "Tempest Well",
+      "palette": 5,
+      "seed": 1347572823,
+      "file": "frames/prism-tunnel-wars-0.png",
+      "png_sha256": "db2fbfbc35215596a7f657af0e3ac071a8b73611704757703b01911166e37369",
+      "rgb_sha256": "91f31f2212e66854c9e0d98337e51f59978005ea76fe21f9cb0c200d796c9332"
+    },
+    {
+      "id": "prism-tunnel-wars",
+      "preset": 1,
+      "name": "Prism Trench",
+      "palette": 7,
+      "seed": 1347572823,
+      "file": "frames/prism-tunnel-wars-1.png",
+      "png_sha256": "22281692ca3f4814ec10ec1e9f578089bbd2d32f3438502ebc49ca83e35f52be",
+      "rgb_sha256": "56a7207a497bef6abf540496cf2bafd591f60995fe4c9a76db5559c52ce5758a"
+    },
+    {
+      "id": "prism-tunnel-wars",
+      "preset": 2,
+      "name": "Lattice Reactor",
+      "palette": 3,
+      "seed": 1347572823,
+      "file": "frames/prism-tunnel-wars-2.png",
+      "png_sha256": "3eec6f2c8c848442d7b58b9a0eedcf00ed67ea1300116d63fa72743f0ff25038",
+      "rgb_sha256": "5d16bed988ddf205fae4b89a0b1ba10f046d78bf55ffedbe866af6579a949bf3"
+    },
+    {
+      "id": "prism-battlezone-horizons",
+      "preset": 0,
+      "name": "Wire Ridge",
+      "palette": 7,
+      "seed": 1347568200,
+      "file": "frames/prism-battlezone-horizons-0.png",
+      "png_sha256": "ac71214dde92156507c15a7bf842e2ec7d714eff8ee69b9bf45e5f23c768a234",
+      "rgb_sha256": "4f96a53524f76e2ab4b12fe6b1d14d439654526bdc1a7ce2abe13bfe2ac8c409"
+    },
+    {
+      "id": "prism-battlezone-horizons",
+      "preset": 1,
+      "name": "Vector Outpost",
+      "palette": 1,
+      "seed": 1347568200,
+      "file": "frames/prism-battlezone-horizons-1.png",
+      "png_sha256": "f8319172340dab16b12570f1ec404c8cfefea4ead73df38436dcca72ce025c62",
+      "rgb_sha256": "7cf61a2ccadfba5c84f0dc10d2d8897b2eaa6b72bf28ec6c9b08f0a0c8a7e0b7"
+    },
+    {
+      "id": "prism-battlezone-horizons",
+      "preset": 2,
+      "name": "Neon Badlands",
+      "palette": 3,
+      "seed": 1347568200,
+      "file": "frames/prism-battlezone-horizons-2.png",
+      "png_sha256": "0878c73f69f6871139dad79a3d2cd7e80384a4fe24bab687c74e2c31a70e94a3",
+      "rgb_sha256": "95d188dba2144ddee19f34530c0373c9b901e744a620113d4e09a30ad962ec49"
+    },
+    {
+      "id": "prism-arcade-flux",
+      "preset": 0,
+      "name": "Star Lance",
+      "palette": 2,
+      "seed": 1347567942,
+      "file": "frames/prism-arcade-flux-0.png",
+      "png_sha256": "3f5b76664753b93daff1f01252f88e4c7f5c996d1c52fb29f061f62e7d94403e",
+      "rgb_sha256": "262b7009c5ce3967e386523f2f62186f9884b360928d4093ecac969361e109b7"
+    },
+    {
+      "id": "prism-arcade-flux",
+      "preset": 1,
+      "name": "Gravitar Orbit",
+      "palette": 5,
+      "seed": 1347567942,
+      "file": "frames/prism-arcade-flux-1.png",
+      "png_sha256": "7c81025541cd2a052c7dbcad35490e54456695f61899e7b908500b052c82b7a6",
+      "rgb_sha256": "62ca1add8f3d681b4e4ab47b93992994f3510a54308e784deda89c049ccd28e8"
+    },
+    {
+      "id": "prism-arcade-flux",
+      "preset": 2,
+      "name": "Lunar Vector",
+      "palette": 1,
+      "seed": 1347567942,
+      "file": "frames/prism-arcade-flux-2.png",
+      "png_sha256": "48f94a9bf0cf7b954f0241aa0979dfe7de7ff1257fff48147737c00275392be7",
+      "rgb_sha256": "0eafad47c4974f114bc6329d544dcaf3bcf4285db132a65bdaac30f163b94033"
+    },
+    {
+      "id": "prism-space-battle",
+      "preset": 0,
+      "name": "Vector Dogfight",
+      "palette": 2,
+      "seed": 1347572546,
+      "file": "frames/prism-space-battle-0.png",
+      "png_sha256": "325aacd2caefbfd24faaa9c4aa1d6f9c535d3e3b99168ea3134acbcc9eae4d3b",
+      "rgb_sha256": "c482c281d026a3cbd63f591291d51cd25a82cc839603d4ccb6709b814633be9a"
+    },
+    {
+      "id": "prism-space-battle",
+      "preset": 1,
+      "name": "Comet Pursuit",
+      "palette": 1,
+      "seed": 1347572546,
+      "file": "frames/prism-space-battle-1.png",
+      "png_sha256": "fac977efcca99e1bea3aae27ed556c1b2de450bd123efc760fe3a47ba411e057",
+      "rgb_sha256": "4b756c2150c5f9188135290a3f13e3583ae6942e2ea3bed09517cfbeb7490a01"
+    },
+    {
+      "id": "prism-space-battle",
+      "preset": 2,
+      "name": "Dreadnought Run",
+      "palette": 5,
+      "seed": 1347572546,
+      "file": "frames/prism-space-battle-2.png",
+      "png_sha256": "501020a8c3d7ebf6443f73de659cd511ffb5745732b05d58661c66316c52d30e",
+      "rgb_sha256": "0676b46dc17a46befdda82b7e102bd31951feeb0abcf90bb2d25e42046e8c48b"
+    },
+    {
+      "id": "prism-vector-racing",
+      "preset": 0,
+      "name": "Vector Grand Prix",
+      "palette": 7,
+      "seed": 1347573330,
+      "file": "frames/prism-vector-racing-0.png",
+      "png_sha256": "1d3511de4798b51b225b4f2bb3d4bd2ceebe2204a00131c58002c34024e307a3",
+      "rgb_sha256": "50050dc321030b45bea8010fc1bbc8e3033739cee44ac8a8761b4fda8ab5f503"
+    },
+    {
+      "id": "prism-vector-racing",
+      "preset": 1,
+      "name": "Neon Speedway",
+      "palette": 3,
+      "seed": 1347573330,
+      "file": "frames/prism-vector-racing-1.png",
+      "png_sha256": "2f3ecce9835d353a1efb923e2709141ab6eadfe0ad4ad54dca4f94f6a05e8d8c",
+      "rgb_sha256": "13a05126f4fa881c4263fab90cccb7d973ec3db9f35f02a670b8bb63a9af34fa"
+    },
+    {
+      "id": "prism-vector-racing",
+      "preset": 2,
+      "name": "Hover Rally",
+      "palette": 2,
+      "seed": 1347573330,
+      "file": "frames/prism-vector-racing-2.png",
+      "png_sha256": "132315059622bf5e89bcc5fcb98d0e2fb6a5178f07f046251a4ddd51ef7d52c8",
+      "rgb_sha256": "17e49f21bedb25d73b432291e277dd15a0b369f2ae8131e8183ef66d23586632"
+    },
+    {
+      "id": "prism-vector-mazes",
+      "preset": 0,
+      "name": "Vector Labyrinth",
+      "palette": 7,
+      "seed": 1347573325,
+      "file": "frames/prism-vector-mazes-0.png",
+      "png_sha256": "002b0335dee911245045ef34fc5f65104599663dfb17075da29e21d90a1e6112",
+      "rgb_sha256": "b0758c12b8b0f93fad4f95efc76dec8da9d4f34a9cf71b73b1ad275ea68e2de8"
+    },
+    {
+      "id": "prism-vector-mazes",
+      "preset": 1,
+      "name": "Polygon Siege",
+      "palette": 1,
+      "seed": 1347573325,
+      "file": "frames/prism-vector-mazes-1.png",
+      "png_sha256": "15bf3cffc966e87b1b994b2ef94d6e16f94c8560d41536fc7ffbd32fbbc21a73",
+      "rgb_sha256": "d488a0373092d5c1fb363a3bc8dd01ebcae709837051d6f6e7910cc0284794d1"
+    },
+    {
+      "id": "prism-vector-mazes",
+      "preset": 2,
+      "name": "Brickfield",
+      "palette": 5,
+      "seed": 1347573325,
+      "file": "frames/prism-vector-mazes-2.png",
+      "png_sha256": "602002e8be679497f111a42249efc3e943d3a8eeb9c07a28fe6cc54836e81b42",
+      "rgb_sha256": "7f7cc66dd8ef80375a60b0d80391eb786a4cbd6d17b88b19150366202b78db07"
+    },
+    {
+      "id": "prism-planetary",
+      "preset": 0,
+      "name": "Planetfall",
+      "palette": 2,
+      "seed": 1347571777,
+      "file": "frames/prism-planetary-0.png",
+      "png_sha256": "ff1697b50e80d28be99e8a21295128eea1ec8575c74d4def37ad45a4d5637e29",
+      "rgb_sha256": "7e9afc70f3c59b9467053e32a88922de551a014e7dc24d37fd0437b2ec007b8a"
+    },
+    {
+      "id": "prism-planetary",
+      "preset": 1,
+      "name": "Starbase Dock",
+      "palette": 3,
+      "seed": 1347571777,
+      "file": "frames/prism-planetary-1.png",
+      "png_sha256": "c2269912ec0f62af21bc208b9e29e2d6a60643e68d643c3996c6545346054f96",
+      "rgb_sha256": "88375f2eb26502a0d7f2d6fec9d93f65b4c94269756ae28df36e04be3ac7fcc8"
+    },
+    {
+      "id": "prism-planetary",
+      "preset": 2,
+      "name": "Canyon Slalom",
+      "palette": 1,
+      "seed": 1347571777,
+      "file": "frames/prism-planetary-2.png",
+      "png_sha256": "1fa266181b2a021fadaa3b3cef1965e5203d523e51bfa18771e5161259d22020",
+      "rgb_sha256": "e70da342f4d9e7a8c1d081e3bbbe5212208380cc273e8c6339ef4586ebfb5f7e"
+    }
+  ]
+}

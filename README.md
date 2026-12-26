@@ -1,11 +1,4 @@
-# **[complete FX atlas](docs/fx-atlas/README.md)**
-
 # CYD-VISI0NS
-
-[Main recovery and report inventory, 23 December 2026](docs/reconciliation/MAIN-20261223.md):
-separate review branch based on Stormglass #29, preserving Prism/Amber.
-Radiance and Worlds historical hardware reports are source/image-bound;
-the nine-scene proposals are UNBUILT. This branch has not been flashed.
 
 **A graphics laboratory and visual instrument for the classic ESP32 CYD.**
 
@@ -15,9 +8,30 @@ effects on an inexpensive 320×240 RGB565 display. The primary target is the
 dual-core ESP32-2432S028R at 240 MHz with a 40 MHz ILI9341 SPI bus. Standalone
 graphics are the focus; no PSRAM, radio, audio or auxiliary processor is required.
 
-## Current mission CYD
+[Download the VISI0NS prerelease](https://github.com/techrote/CYD-VISI0NS/releases/tag/visions-2026.12.26) · [Browse all 279 presets](docs/fx-atlas/release-2026-12/README.md) · [Historical FX atlas](docs/fx-atlas/README.md) · [Hardware results](https://techrote.github.io/cyd-evidence/com19.html#latency)
 
-The mission CYD (COM28, MAC b8:bb:11:82:b2:24) runs the exact batch-projection candidate: clean source `244194ff7912dbb7edfe845def887e81677a584f`, firmware-input tree `ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b`, app SHA256 `a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da`. The 986,112 B app is selected/running VALID at `0x10000`, with retained first-frame self-test PASS. It keeps app O3 / dependencies O2, CPU 240 / LCD 40 MHz, native 320×240, no PSRAM and no HUD. Static RAM is 42,876 B; each OTA slot retains 586,752 B headroom. The [integration packet](experiments/voxel-worlds-003/evidence/pr-scenes-batch-integration001/README.md) retains all build/source/install proof.
+| Lantern Gorge | Megalith Causeway | Stellar Estuary |
+|---|---|---|
+|![stormglass-v2l preset 0](docs/fx-atlas/release-2026-12/frames/stormglass-v2l-0.png)|![atlas-voyager preset 1](docs/fx-atlas/release-2026-12/frames/atlas-voyager-1.png)|![radiance-nebula preset 2](docs/fx-atlas/release-2026-12/frames/radiance-nebula-2.png)|
+
+## Try the December build
+
+The [tested source](https://github.com/techrote/CYD-VISI0NS/tree/afdc20eba2ef742ce39508fdb7b8ca43ad206b1d) combines Stormglass, Prism, Amber, Radiance and Worlds. The native registry lists **93 scene IDs with three presets each**, including comparison variants. The release starts on Amber Shear. Tap to reveal the thin HUD. Use the arrows to change scenes and the top center to cycle presets.
+
+| Start here | Serial selection | What to try |
+|---|---|---|
+| [Lantern Gorge](docs/fx-atlas/release-2026-12/stormglass-and-amber.md) | `scene stormglass-v2l` then `preset 0` | Drag sideways to steer, vertically to change eye height. Release to follow the river again. |
+| [Megalith Causeway](docs/fx-atlas/release-2026-12/atlas-and-volumes.md) | `scene atlas-voyager` then `preset 1` | Watch the stone spans pass overhead. |
+| [Stellar Estuary](docs/fx-atlas/release-2026-12/radiance-and-sky.md) | `scene radiance-nebula` then `preset 2` | Try palette 2 for the measured Nebula route. |
+| [Chromatic Gate](docs/fx-atlas/release-2026-12/prism.md) | `scene prism-gates` then `preset 0` | Adjust optical twist while crossing the gates. |
+
+**Compatibility** — The ZIP requires an existing resident serial OTA receiver and two 1.5 MiB application slots on the 4 MiB classic CYD. Read the [installation and backup requirements](https://github.com/techrote/CYD-VISI0NS/releases/tag/visions-2026.12.26) before staging. For a desktop preview, open the [release atlas](docs/fx-atlas/release-2026-12/README.md).
+
+[PR #49](https://github.com/techrote/CYD-VISI0NS/pull/49) merged with the same Git tree as the tested image. With parallel rendering and compute enabled, Nebula 2 completed 601 status requests in ten minutes. Median full-reply time fell from 354.4 to 278.2 ms with zero dropped steps during the run. The [audit](https://techrote.github.io/cyd-evidence/com19.html#latency) lists the exact settings and limits. The [Main recovery inventory](docs/reconciliation/MAIN-20261223.md) preserves the earlier evidence. The two nine-scene proposals remain unbuilt.
+
+## Earlier COM28 qualification
+
+The COM28 study used the exact batch-projection candidate: clean source `244194ff7912dbb7edfe845def887e81677a584f`, firmware-input tree `ab697dc6183abf5b348d0bda85ec775162ea962fce87491e0096a0e1f24bd24b`, app SHA256 `a6bd72c408222be7c4d364dd8159d93f910c26ed30641d43df4e076104d380da`. The 986,112 B app is selected/running VALID at `0x10000`, with retained first-frame self-test PASS. It keeps app O3 / dependencies O2, CPU 240 / LCD 40 MHz, native 320×240, no PSRAM and no HUD. Static RAM is 42,876 B; each OTA slot retains 586,752 B headroom. The [integration packet](experiments/voxel-worlds-003/evidence/pr-scenes-batch-integration001/README.md) retains all build/source/install proof.
 
 The [eight-PR review](experiments/voxel-worlds-003/research/pr-scenes-028-036/README.md) adds 24 families / 72 presets behind a dedicated gate, preserving old indices. The historical source 7d [complete baseline report](experiments/voxel-worlds-003/evidence/pr-scenes-028-036-physical001/report-baseline001/report-002/REPORT.md) passes **144 cohorts / 13,824 measured frames / all 144 final native software image/state pairs**. Fixed-N1 preset averages span 10.812–21.740 FPS; ordinary accumulator averages span 3.764–12.469 FPS. The ordinary workload repeatedly projects catch-up images and drops 12,262 simulation steps in measured windows. The new source 244 candidate preserves every supplied context and projects only the final image, with live `batch 0/1` attribution. Native64/64 and target builds pass; its [matched physical comparison](experiments/voxel-worlds-003/evidence/pr-scenes-batch-comparison001/README.md) is a separate result set. The [reboot checkpoint](experiments/voxel-worlds-003/evidence/reboot-checkpoint-2026-12-05-001/README.md) records the pause and next work.
 
@@ -95,8 +109,7 @@ labelled separately. Scene IDs belong to their named firmware lineup.
 
 The atlas covers **1,992 effect, preset and parameter-variant entries across
 20 families**: 69 retained LCD GRAM captures and 1,923 host frames. This includes
-1,536 related artist-pack variants; the count does not mean 1,950 independent
-engines or physically qualified effects. Native frames retain their original
+1,536 related artist-pack variants; these include variations of the same engines. Native frames retain their original
 pixels, while compact scaled contact sheets provide navigation.
 
 ![Six derivative scenes captured from LCD GRAM](experiments/physical-envelope-001/evidence/richer-effects-004/physical-derivatives-600-001/physical-atlas/atlas-6-lcd-gram.png)

@@ -1,9 +1,8 @@
 # Current recorded state
 
-[Main recovery and report inventory, 23 December 2026](reconciliation/MAIN-20261223.md):
-separate review branch based on Stormglass #29, preserving Prism/Amber.
-Radiance and Worlds historical hardware reports are source/image-bound;
-the nine-scene proposals are UNBUILT. This branch has not been flashed.
+[VISI0NS firmware prerelease](https://github.com/techrote/CYD-VISI0NS/releases/tag/visions-2026.12.26) · [Release atlas](fx-atlas/release-2026-12/README.md) · [COM19 latency and qualification](https://techrote.github.io/cyd-evidence/com19.html#latency)
+
+Stormglass #29 and Radiance/Worlds #44 are merged. The release uses clean source `afdc20eb`, tree-identical to merge `601d6b4f`. The [earlier inventory](reconciliation/MAIN-20261223.md) records the recovery before integration. Both nine-scene proposals remain unbuilt.
 
 ## Lantern Gorge · COM19 follow-up
 

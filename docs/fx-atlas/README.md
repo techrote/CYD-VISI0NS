@@ -1,5 +1,17 @@
 # CYD-VISI0NS FX atlas
 
+## December 2026 · [93 scene IDs and 279 presets](release-2026-12/README.md)
+
+| Lantern Gorge | Megalith Causeway | Stellar Estuary |
+|---|---|---|
+|![stormglass-v2l preset 0](release-2026-12/frames/stormglass-v2l-0.png)|![atlas-voyager preset 1](release-2026-12/frames/atlas-voyager-1.png)|![radiance-nebula preset 2](release-2026-12/frames/radiance-nebula-2.png)|
+
+[Stormglass and Amber](release-2026-12/stormglass-and-amber.md) · [Radiance and sky](release-2026-12/radiance-and-sky.md) · [Prism](release-2026-12/prism.md) · [Atlas and volumes](release-2026-12/atlas-and-volumes.md) · [Landscapes](release-2026-12/landscapes.md) · [Fields and simulations](release-2026-12/fields-and-simulations.md)
+
+These host frames come from the [firmware prerelease source](https://github.com/techrote/CYD-VISI0NS/releases/tag/visions-2026.12.26). The [release manifest](release-2026-12/frames.json) records each scene, seed, palette and pixel hash. The historical inventory below counts a different set of experiments. The two sets overlap.
+
+## Historical collection
+
 [Recovered Radiance / Worlds evidence](../reconciliation/MAIN-20261223.md)
 now includes [six original native reference views](../reconciliation/main-originals/README.md),
 source/build pins, retention hashes and fresh host replay receipts. These are
@@ -157,7 +169,7 @@ No missing assets were detected for the currently configured families.
 
 - **smoke-steam-audition-variants**: The canonical smoke/steam scenes and portrait/flipped host views are included; no retained physical screenshots were found for fixed-camera/no-pan or single/two-stream auditions.
 
-## Rebuild
+## Rebuild the historical collection
 
 From the repository root, run:
 
@@ -165,4 +177,4 @@ From the repository root, run:
 python tools/build_fx_atlas.py
 ```
 
-The builder uses the retained offline C++ checkers to render only missing host previews, creates Pillow contact sheets, hashes selected PNGs and validates local links. The machine-readable record is [inventory.json](inventory.json).
+The builder rewrites this index. Preserve the release navigation above when regenerating it. The builder uses the retained offline C++ checkers to render only missing host previews, creates Pillow contact sheets, hashes selected PNGs and validates local links. The machine-readable record is [inventory.json](inventory.json).
