@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "package_type": "resident-serial-ota-app-only",
+  "status": "HOLD_BUILD_EVIDENCE_ONLY",
+  "source_commit": "3e421b287d07fcf4fbac6575c4233b4d7c53262a",
+  "source_dirty": true,
+  "source_tree_sha256": "848d8cdc45356fea210b2ea8966281b30fab08eb4ef290d53af5fb6b55c8de8c",
+  "target_mac": "b4:a6:4a:7a:fd:a8",
+  "qualification_fault": false,
+  "hardware": {
+    "board": "ESP32-2432S028R",
+    "chip": "ESP32",
+    "flash_bytes": 4194304,
+    "requires_psram": false
+  },
+  "build": {
+    "environment": "wb-b",
+    "optimization": "O3 project sources",
+    "source_flags": [
+      "-O3 -fstack-usage"
+    ],
+    "resolved_flags": [
+      "-std=gnu++17",
+      "-O2",
+      "-DVISIONS_ESP32=1",
+      "-DLGFX_USE_V1",
+      "-DVISIONS_LCD_HZ=40000000",
+      "-DVISIONS_DEFAULT_STRIP_ROWS=8",
+      "-DVISIONS_SERIAL_OTA_EXPERIMENT=1",
+      "-DVISIONS_DEFAULT_STRIP_ROWS=16",
+      "-DVISIONS_STORMGLASS_LMN_EXPERIMENT=1",
+      "-DVISIONS_AMBER003_EXPERIMENT=1",
+      "-DVISIONS_AMBER003_BOOT_SELF_TEST=1",
+      "-DVISIONS_PR_SCENES_028_036=1",
+      "-DVISIONS_WORLDS_BATCH_PROJECT_LAST=1"
+    ],
+    "variant": "candidate"
+  },
+  "ota_slot_bytes": 1572864,
+  "installation_images": [
+    {
+      "offset": 65536,
+      "file": "firmware/firmware.bin"
+    }
+  ],
+  "files": {
+    "firmware/firmware.bin": {
+      "bytes": 975888,
+      "sha256": "8991dda33a729dbcfaf18af756e5b6d3345b37902d816a6fbcef832c1af35a0e"
+    }
+  }
+}

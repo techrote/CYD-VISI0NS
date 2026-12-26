@@ -26,6 +26,26 @@
       ]
     },
     {
+      "path": "docs/voxel-techniques/RADIANCE-EXACT-001.md",
+      "tags": [
+        "radiance",
+        "exact",
+        "prepared-ray",
+        "depth-class",
+        "bilinear",
+        "packed-lane",
+        "ABBA",
+        "10FPS",
+        "12FPS",
+        "new-board"
+      ],
+      "questions": [
+        "How did exact Radiance preparation and interpolation reduce target frame time?",
+        "How are packed nibble channels reconstructed without cross-lane carry?",
+        "Which gains are physically qualified and which remain host-only?"
+      ]
+    },
+    {
       "path": "docs/voxel-techniques/KERNELS.md",
       "tags": [
         "LX6",
@@ -288,5 +308,12 @@
       "precise RTOS reclamation timing",
       "long endurance"
     ]
+  },
+  "reconciliation": {
+    "path": "docs/reconciliation/MAIN-20261223.md",
+    "status": "Draft/HOLD; source transplanted; no new physical run",
+    "donor_head": "a46a895efeae2d02a403dcf4ffd0883e4450b692",
+    "stormglass_base": "7ef683d33c76ad155d4369bd24be71c4c85c3fe0",
+    "nine_scene_proposals": "UNBUILT / NOT-RUN"
   }
 }

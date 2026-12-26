@@ -1,5 +1,10 @@
 # Performance findings and their scope
 
+[Main recovery and report inventory, 23 December 2026](reconciliation/MAIN-20261223.md):
+separate review branch based on Stormglass #29, preserving Prism/Amber.
+Radiance and Worlds historical hardware reports are source/image-bound;
+the nine-scene proposals are UNBUILT. This branch has not been flashed.
+
 The classic ESP32 CYD can sustain useful native-resolution graphical work near
 the display bus limit when preparation and rasterization overlap the LCD
 transfer. Added visual complexity still has to fit that budget; target labels

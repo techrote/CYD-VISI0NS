@@ -1,0 +1,975 @@
+{
+  "checkpoint_frames": 5436,
+  "arena_bytes": 101376,
+  "rgb565_bytes_per_frame": 153600,
+  "dual_and_serial": true,
+  "header_checks": {
+    "matched_compiled_divisor_calls": 655360,
+    "upper_word_patterns": 5,
+    "phase_as_uint32": true
+  },
+  "harness_sha256": {
+    "app oracle": "a18d5825f401802168ee134b9d8ed410f8d95f801ef41d5142dad1e85c877e25",
+    "full frame parity": "8a2f5893aeeaf123808839b42ff4f8edc1122712fa75f6ebd13d2f67930a3c15",
+    "compiled phase oracle": "26d3922d8323ed123e6510d7b3977a87510591049e678e5277fd86ed32e3384e"
+  },
+  "phase_oracle_sha256": "dab1f8a03eb30b4dad11b197072d003225b14e32a34195d13980b089fdeb977b",
+  "paired_executable_sha256": "1b429b610fb0e7f18604ab1059d76d83e13db0ae444c1fe3e2ed014245d21f06",
+  "physical_capture_file_sha256": {
+    "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json": "ace083e6c79ae61c6310cc5dd01ec2a2b75e1d26448998cd90bc51349534d656",
+    "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json": "1f408578a4e2a29d62264fb9fc8a32cd9405645a01a3c6d1c428fc42feeffd41",
+    "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json": "f2bb2c685de889aeb9ce64d627168c4aaa5d8f85e4840c861b3755139a50067d",
+    "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json": "677657dccf9ee6d91e24a7ecdaec8819fc7788eb4d9a0e9462d3e3247bd77c76",
+    "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json": "02974b870101ecb1c5d96f439ed3112646434a5ecbd4900ac952cb7dcd58f593",
+    "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json": "436fced564848313a77565e299c3c2778307b123e62be13ddbe72a0b7c346cad",
+    "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json": "bf028e72746a33389553bdf4055417ca9abbaf23f4fee07abdda8248a265b407",
+    "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json": "9fc5f09a0e3ecf52e3d7e7ea0fda8532f0bc32917595388d4d8237b2af53dc11",
+    "worlds-batched-projection-target-physical-001/a1-hot-fixed/results.json": "8da930dd1c9cb64125ba4d5f9c88ddf21e013107c93a1924b8ae93ae3a0a3a45",
+    "worlds-batched-projection-target-physical-001/a1-hot-fixed4/results.json": "ac5d472e911a5f97bb3119e8c7d70662aba7c9b55c4a6a299356fce0f35f14f4",
+    "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json": "9def2d0d4563355e1a0c64563d960d952baf4ff7e439302c0302973c0979ec3b",
+    "worlds-batched-projection-target-physical-001/a2-hot-fixed/results.json": "97c89c5c566208660f1410c901e59229f75caef411e00f391b947a8fab90146f",
+    "worlds-batched-projection-target-physical-001/a2-hot-fixed4/results.json": "e9f1889c1c9a914c87c68391c7b86e0ae83b95ec25972bab606fd1e7b82abcf5",
+    "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json": "a5edc913b6d01bc9846504f51cbdec773ed663bc8a6a73f2b29ad8ab339442d1",
+    "worlds-batched-projection-target-physical-001/b1-hot-fixed/results.json": "4df64457dd8a64ebebe99312770ac543a7eaa6dab1b2dcbac806dd398f331c81",
+    "worlds-batched-projection-target-physical-001/b1-hot-fixed4/results.json": "12d095ed7cd93bd0ad0ba7c52adcb277aa60c36968b1a5d4e9dcd3707a808a9d",
+    "worlds-batched-projection-target-physical-001/b1-hot-fixed4-direct/results.json": "7dd671f2f8604e420e3dfee74ca748beabb19070963ca42e0bf00d6aca117796",
+    "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json": "07528b7e719d353c445f98c14b0916cf039b51cac0941cac84f48a3cc0bf7550",
+    "worlds-batched-projection-target-physical-001/b2-hot-fixed/results.json": "6234fdf7224ea7bdd0afad8dd27796e539d2d80aad6a950f13e3ef094f613155",
+    "worlds-batched-projection-target-physical-001/b2-hot-fixed4/results.json": "d702232acd93f4d39132e521c1251fe9bb0b2edc61af9211d6945d4171a87dcd",
+    "worlds-batched-projection-target-physical-001/b2-hot-fixed4-direct/results.json": "5f73657569959b3a753d2d3204ef65720dcd12c791e532385b409c964acbb8e3",
+    "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json": "6775602eda4ed33f2c8f1ce434653a8362a222df895173034faec55f4f2b550d"
+  },
+  "historical_cohorts": 138,
+  "unique_hardware_endpoints": 32,
+  "arms": {
+    "compact": {
+      "executable_sha256": "6b22c2d38ff609935154a328c5701a0a23aa986e67caa25bbd71e5035d108ba3",
+      "batch_checks": 6156,
+      "endpoints": [
+        {
+          "scene": "expedition",
+          "preset": 0,
+          "logical_step": 126,
+          "state_hash": "1629110a09ca6db7",
+          "frame_hash": "cec47d7b12ed19ee",
+          "rgb565le_sha256": "2ba285017da9d2eb54ecf8f11d68467a72d7ac1df1f5c932e42a86b2d441389b",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json"
+          ]
+        },
+        {
+          "scene": "expedition",
+          "preset": 0,
+          "logical_step": 361,
+          "state_hash": "3e7a24dbf9a106f9",
+          "frame_hash": "3425e153cc554422",
+          "rgb565le_sha256": "6f30f8c4ed4570bb3d819828c8ed4441f3e6895da5fc39de4db27b794c03fb61",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "expedition",
+          "preset": 0,
+          "logical_step": 497,
+          "state_hash": "df091a53139b7f9c",
+          "frame_hash": "0179aa96466d9658",
+          "rgb565le_sha256": "f48d42f302dccb200ac1c16e9ee3c14e5178b56fd16981aa7c49348699fc54fb",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "expedition",
+          "preset": 1,
+          "logical_step": 126,
+          "state_hash": "92f418bbcb125729",
+          "frame_hash": "ed8c2a07e047edc4",
+          "rgb565le_sha256": "165fd40aad04c0ea58882cb56cbdea29234e73a0a7dc7657a0c3157cfaaa9f81",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json"
+          ]
+        },
+        {
+          "scene": "expedition",
+          "preset": 1,
+          "logical_step": 351,
+          "state_hash": "1e4507d703299823",
+          "frame_hash": "cd99bd67bc9ddaae",
+          "rgb565le_sha256": "fe117804e800e594a952669e751512ee47a58b97214e84746390c2884ced3856",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "expedition",
+          "preset": 1,
+          "logical_step": 497,
+          "state_hash": "8d709bed893f9c2d",
+          "frame_hash": "4aaef66def3f6a4f",
+          "rgb565le_sha256": "aff6bc6dbc34d3cb3d66f9eb3241d3e76fe15bae5935155ca2539835b171fd9d",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "expedition",
+          "preset": 2,
+          "logical_step": 126,
+          "state_hash": "209c59b88d84df89",
+          "frame_hash": "ee5c71108f27ec08",
+          "rgb565le_sha256": "5614338a3d7befcbc5389a36b08701242fb130df24c07c10e7edbf137212d331",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/a1-hot-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/a2-hot-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/b1-hot-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/b2-hot-fixed/results.json"
+          ]
+        },
+        {
+          "scene": "expedition",
+          "preset": 2,
+          "logical_step": 378,
+          "state_hash": "79d86a6994f56b9d",
+          "frame_hash": "844c19afdef81646",
+          "rgb565le_sha256": "3c7ed885846a8b1ce8482380a6b1967d189348581061c3cdc7512279bd4b756c",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "expedition",
+          "preset": 2,
+          "logical_step": 498,
+          "state_hash": "85b97f7b270924dc",
+          "frame_hash": "f6f0014910f9ebaa",
+          "rgb565le_sha256": "9bb2772249f2bb2c1714fee7fb8fa909c1e901e0fa126befc3779c14aaa81c18",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "expedition",
+          "preset": 2,
+          "logical_step": 504,
+          "state_hash": "90312057dadc157f",
+          "frame_hash": "978c0c526b0ac547",
+          "rgb565le_sha256": "10eb094ef61e948faf16bcfb7eadf3c49ebca37c5ac0549a1bdb4a42751f1415",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/a1-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/a2-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/b1-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/b1-hot-fixed4-direct/results.json",
+            "worlds-batched-projection-target-physical-001/b2-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/b2-hot-fixed4-direct/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 0,
+          "logical_step": 126,
+          "state_hash": "79ed59e50fdaa0d1",
+          "frame_hash": "9f96f6426ae8d95c",
+          "rgb565le_sha256": "53a96f0f6b3084ff4aa33852ad373cfb91b7c8f59245879d2abeadd112e1ff99",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/a1-hot-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/a2-hot-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/b1-hot-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/b2-hot-fixed/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 0,
+          "logical_step": 377,
+          "state_hash": "a644b4baccd54702",
+          "frame_hash": "143a3532160e6276",
+          "rgb565le_sha256": "a58b9fdbc64087b7879bb3ebf8a12e81a2ef173aed112b7bc169eb20fcad5a3e",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 0,
+          "logical_step": 498,
+          "state_hash": "072bcd6ad6ac8481",
+          "frame_hash": "293136290261cdce",
+          "rgb565le_sha256": "72f8679b679db773e817a00173c32e8d34aeccd036d791e9ba333bf3450de72e",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 0,
+          "logical_step": 504,
+          "state_hash": "605b6cfd82b5c455",
+          "frame_hash": "da035c2b9def42f1",
+          "rgb565le_sha256": "539c2443c6132f21ac0fd9862cc0260bf9deb79336ced0e5706933cd70b81f80",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/a1-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/a2-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/b1-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/b1-hot-fixed4-direct/results.json",
+            "worlds-batched-projection-target-physical-001/b2-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/b2-hot-fixed4-direct/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 1,
+          "logical_step": 126,
+          "state_hash": "638195c0e5f63fdf",
+          "frame_hash": "855b5e93dd6dde6e",
+          "rgb565le_sha256": "796e2220709249d0d0b227f3e010834b74b19b36581f957d356415e56dbc3da8",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 1,
+          "logical_step": 337,
+          "state_hash": "4ce346ae01470d43",
+          "frame_hash": "931367532cf4146a",
+          "rgb565le_sha256": "7aea2beadde6e00616cb92b3c56ad3e44f68e29ec9f833d8feb484eb42abe132",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 1,
+          "logical_step": 497,
+          "state_hash": "94dd4aff862d71c4",
+          "frame_hash": "90a18cccb4b4281f",
+          "rgb565le_sha256": "24d08d1c82401586c6db102d52e10c242c7fd4d930ca90a1a8383511410ff53c",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 2,
+          "logical_step": 126,
+          "state_hash": "828fc5e636f987e5",
+          "frame_hash": "c99ff3b00ca12716",
+          "rgb565le_sha256": "bc3cbdbe8caaedd5dce1bb4a3f15027f9cf0a2c52810f3c3bac908f5b5c78ab0",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 2,
+          "logical_step": 353,
+          "state_hash": "f5abb75be3ca1c7f",
+          "frame_hash": "80ad5af051e906bb",
+          "rgb565le_sha256": "1dcc9f401d5a18b9e90ccbb62b2dba091b9cdf788bd64f897c6e462f4447d704",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 2,
+          "logical_step": 497,
+          "state_hash": "16e0e9fbca201339",
+          "frame_hash": "a435b94f3a9e0503",
+          "rgb565le_sha256": "0630b46ae1bd3926b1004d01025819423a369191c18e84f34aebea7b7bfbc7ee",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 0,
+          "logical_step": 126,
+          "state_hash": "b9252e5cb89ca30b",
+          "frame_hash": "19cc785a0fc25d39",
+          "rgb565le_sha256": "a5e19a95c301fc76c2d4424bc1faf37407609c0a8138e640eaa2514c79f9404b",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 0,
+          "logical_step": 332,
+          "state_hash": "ae479c2176d7992f",
+          "frame_hash": "64814fe2ae47fe93",
+          "rgb565le_sha256": "b7fb8df4c1c0e1a5fd44e9d65529791981be0fefeffcc82054d0a72aa9149f75",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 0,
+          "logical_step": 497,
+          "state_hash": "8bffbf1bcf81de02",
+          "frame_hash": "8d9bd5c256059959",
+          "rgb565le_sha256": "b6a07ed872186071539fba52f474a091a75d6397f6d538e50be70f6c0aa6c8d8",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 1,
+          "logical_step": 126,
+          "state_hash": "107d3d8345fa2873",
+          "frame_hash": "9c3034a89a9cd653",
+          "rgb565le_sha256": "de23744303ca6bb21a24650ef40c608fea5a47aa90401d7ba7cf41a08dd1bfc3",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 1,
+          "logical_step": 351,
+          "state_hash": "470d6334b54f64c4",
+          "frame_hash": "20c087068fe9b419",
+          "rgb565le_sha256": "91187ef5b142e2acbda27d345cb48733b54d2de56a1c99d225bbdee6e48f4e49",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 1,
+          "logical_step": 497,
+          "state_hash": "6ec1ffc17e6bfa88",
+          "frame_hash": "ecef3ccfaa0131b1",
+          "rgb565le_sha256": "47b34181094a28b3d273feb1204b0e8c7537afc29e576bed29ef09d88e3588d8",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 2,
+          "logical_step": 126,
+          "state_hash": "149fda56cb381678",
+          "frame_hash": "2083e5102a6b95f7",
+          "rgb565le_sha256": "5367d1ece715b77a951bd3ccdc19e007c9d3d9eeca5d6fc4d1b4fcf277e6140d",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/a1-hot-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/a2-hot-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/b1-hot-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/b2-hot-fixed/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 2,
+          "logical_step": 306,
+          "state_hash": "c039e04ebdff32f8",
+          "frame_hash": "c1b07e68947f209c",
+          "rgb565le_sha256": "83f5a7d68fb590db573f014cc0f220a08497f3faacf2b2ca978f0aa6349d145b",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 2,
+          "logical_step": 435,
+          "state_hash": "ed1ff1af3b2dbe6b",
+          "frame_hash": "8cdbf88372e4e886",
+          "rgb565le_sha256": "f94f362c5d780db5a7c2b4fbb71d472b671e7bd81a93fe81b73e9cc825645def",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 2,
+          "logical_step": 444,
+          "state_hash": "aa7fce6695c55f60",
+          "frame_hash": "2354bd9f7c261e1c",
+          "rgb565le_sha256": "44c10c864187518d93e715d3ceafac723d448f56d8c50336a4d486de59d12f4e",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 2,
+          "logical_step": 446,
+          "state_hash": "d19e8bb632a0a2a3",
+          "frame_hash": "bf89ac6e50c25889",
+          "rgb565le_sha256": "db9b2c3fd767cb8f68410b3071016ae3ff0e782cb959994d7c952205a1a3b610",
+          "sources": [
+            "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 2,
+          "logical_step": 504,
+          "state_hash": "7bf5bb18b1ddab98",
+          "frame_hash": "cfd061b74509e8f1",
+          "rgb565le_sha256": "571f09b99ed60c183af79d291a8bfa82e5b7b024696c8658999c9654f916f670",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/a1-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/a2-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/b1-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/b1-hot-fixed4-direct/results.json",
+            "worlds-batched-projection-target-physical-001/b2-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/b2-hot-fixed4-direct/results.json"
+          ]
+        }
+      ]
+    },
+    "phase": {
+      "executable_sha256": "76fce55e2f4161d00616b93e1860faa8965dc8eb51cc0188d1bd62f4c98dfa51",
+      "batch_checks": 6156,
+      "endpoints": [
+        {
+          "scene": "expedition",
+          "preset": 0,
+          "logical_step": 126,
+          "state_hash": "1629110a09ca6db7",
+          "frame_hash": "cec47d7b12ed19ee",
+          "rgb565le_sha256": "2ba285017da9d2eb54ecf8f11d68467a72d7ac1df1f5c932e42a86b2d441389b",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json"
+          ]
+        },
+        {
+          "scene": "expedition",
+          "preset": 0,
+          "logical_step": 361,
+          "state_hash": "3e7a24dbf9a106f9",
+          "frame_hash": "3425e153cc554422",
+          "rgb565le_sha256": "6f30f8c4ed4570bb3d819828c8ed4441f3e6895da5fc39de4db27b794c03fb61",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "expedition",
+          "preset": 0,
+          "logical_step": 497,
+          "state_hash": "df091a53139b7f9c",
+          "frame_hash": "0179aa96466d9658",
+          "rgb565le_sha256": "f48d42f302dccb200ac1c16e9ee3c14e5178b56fd16981aa7c49348699fc54fb",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "expedition",
+          "preset": 1,
+          "logical_step": 126,
+          "state_hash": "92f418bbcb125729",
+          "frame_hash": "ed8c2a07e047edc4",
+          "rgb565le_sha256": "165fd40aad04c0ea58882cb56cbdea29234e73a0a7dc7657a0c3157cfaaa9f81",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json"
+          ]
+        },
+        {
+          "scene": "expedition",
+          "preset": 1,
+          "logical_step": 351,
+          "state_hash": "1e4507d703299823",
+          "frame_hash": "cd99bd67bc9ddaae",
+          "rgb565le_sha256": "fe117804e800e594a952669e751512ee47a58b97214e84746390c2884ced3856",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "expedition",
+          "preset": 1,
+          "logical_step": 497,
+          "state_hash": "8d709bed893f9c2d",
+          "frame_hash": "4aaef66def3f6a4f",
+          "rgb565le_sha256": "aff6bc6dbc34d3cb3d66f9eb3241d3e76fe15bae5935155ca2539835b171fd9d",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "expedition",
+          "preset": 2,
+          "logical_step": 126,
+          "state_hash": "209c59b88d84df89",
+          "frame_hash": "ee5c71108f27ec08",
+          "rgb565le_sha256": "5614338a3d7befcbc5389a36b08701242fb130df24c07c10e7edbf137212d331",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/a1-hot-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/a2-hot-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/b1-hot-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/b2-hot-fixed/results.json"
+          ]
+        },
+        {
+          "scene": "expedition",
+          "preset": 2,
+          "logical_step": 378,
+          "state_hash": "79d86a6994f56b9d",
+          "frame_hash": "844c19afdef81646",
+          "rgb565le_sha256": "3c7ed885846a8b1ce8482380a6b1967d189348581061c3cdc7512279bd4b756c",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "expedition",
+          "preset": 2,
+          "logical_step": 498,
+          "state_hash": "85b97f7b270924dc",
+          "frame_hash": "f6f0014910f9ebaa",
+          "rgb565le_sha256": "9bb2772249f2bb2c1714fee7fb8fa909c1e901e0fa126befc3779c14aaa81c18",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "expedition",
+          "preset": 2,
+          "logical_step": 504,
+          "state_hash": "90312057dadc157f",
+          "frame_hash": "978c0c526b0ac547",
+          "rgb565le_sha256": "10eb094ef61e948faf16bcfb7eadf3c49ebca37c5ac0549a1bdb4a42751f1415",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/a1-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/a2-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/b1-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/b1-hot-fixed4-direct/results.json",
+            "worlds-batched-projection-target-physical-001/b2-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/b2-hot-fixed4-direct/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 0,
+          "logical_step": 126,
+          "state_hash": "79ed59e50fdaa0d1",
+          "frame_hash": "9f96f6426ae8d95c",
+          "rgb565le_sha256": "53a96f0f6b3084ff4aa33852ad373cfb91b7c8f59245879d2abeadd112e1ff99",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/a1-hot-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/a2-hot-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/b1-hot-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/b2-hot-fixed/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 0,
+          "logical_step": 377,
+          "state_hash": "a644b4baccd54702",
+          "frame_hash": "143a3532160e6276",
+          "rgb565le_sha256": "a58b9fdbc64087b7879bb3ebf8a12e81a2ef173aed112b7bc169eb20fcad5a3e",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 0,
+          "logical_step": 498,
+          "state_hash": "072bcd6ad6ac8481",
+          "frame_hash": "293136290261cdce",
+          "rgb565le_sha256": "72f8679b679db773e817a00173c32e8d34aeccd036d791e9ba333bf3450de72e",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 0,
+          "logical_step": 504,
+          "state_hash": "605b6cfd82b5c455",
+          "frame_hash": "da035c2b9def42f1",
+          "rgb565le_sha256": "539c2443c6132f21ac0fd9862cc0260bf9deb79336ced0e5706933cd70b81f80",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/a1-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/a2-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/b1-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/b1-hot-fixed4-direct/results.json",
+            "worlds-batched-projection-target-physical-001/b2-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/b2-hot-fixed4-direct/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 1,
+          "logical_step": 126,
+          "state_hash": "638195c0e5f63fdf",
+          "frame_hash": "855b5e93dd6dde6e",
+          "rgb565le_sha256": "796e2220709249d0d0b227f3e010834b74b19b36581f957d356415e56dbc3da8",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 1,
+          "logical_step": 337,
+          "state_hash": "4ce346ae01470d43",
+          "frame_hash": "931367532cf4146a",
+          "rgb565le_sha256": "7aea2beadde6e00616cb92b3c56ad3e44f68e29ec9f833d8feb484eb42abe132",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 1,
+          "logical_step": 497,
+          "state_hash": "94dd4aff862d71c4",
+          "frame_hash": "90a18cccb4b4281f",
+          "rgb565le_sha256": "24d08d1c82401586c6db102d52e10c242c7fd4d930ca90a1a8383511410ff53c",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 2,
+          "logical_step": 126,
+          "state_hash": "828fc5e636f987e5",
+          "frame_hash": "c99ff3b00ca12716",
+          "rgb565le_sha256": "bc3cbdbe8caaedd5dce1bb4a3f15027f9cf0a2c52810f3c3bac908f5b5c78ab0",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 2,
+          "logical_step": 353,
+          "state_hash": "f5abb75be3ca1c7f",
+          "frame_hash": "80ad5af051e906bb",
+          "rgb565le_sha256": "1dcc9f401d5a18b9e90ccbb62b2dba091b9cdf788bd64f897c6e462f4447d704",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "renaissance",
+          "preset": 2,
+          "logical_step": 497,
+          "state_hash": "16e0e9fbca201339",
+          "frame_hash": "a435b94f3a9e0503",
+          "rgb565le_sha256": "0630b46ae1bd3926b1004d01025819423a369191c18e84f34aebea7b7bfbc7ee",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 0,
+          "logical_step": 126,
+          "state_hash": "b9252e5cb89ca30b",
+          "frame_hash": "19cc785a0fc25d39",
+          "rgb565le_sha256": "a5e19a95c301fc76c2d4424bc1faf37407609c0a8138e640eaa2514c79f9404b",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 0,
+          "logical_step": 332,
+          "state_hash": "ae479c2176d7992f",
+          "frame_hash": "64814fe2ae47fe93",
+          "rgb565le_sha256": "b7fb8df4c1c0e1a5fd44e9d65529791981be0fefeffcc82054d0a72aa9149f75",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 0,
+          "logical_step": 497,
+          "state_hash": "8bffbf1bcf81de02",
+          "frame_hash": "8d9bd5c256059959",
+          "rgb565le_sha256": "b6a07ed872186071539fba52f474a091a75d6397f6d538e50be70f6c0aa6c8d8",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 1,
+          "logical_step": 126,
+          "state_hash": "107d3d8345fa2873",
+          "frame_hash": "9c3034a89a9cd653",
+          "rgb565le_sha256": "de23744303ca6bb21a24650ef40c608fea5a47aa90401d7ba7cf41a08dd1bfc3",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 1,
+          "logical_step": 351,
+          "state_hash": "470d6334b54f64c4",
+          "frame_hash": "20c087068fe9b419",
+          "rgb565le_sha256": "91187ef5b142e2acbda27d345cb48733b54d2de56a1c99d225bbdee6e48f4e49",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 1,
+          "logical_step": 497,
+          "state_hash": "6ec1ffc17e6bfa88",
+          "frame_hash": "ecef3ccfaa0131b1",
+          "rgb565le_sha256": "47b34181094a28b3d273feb1204b0e8c7537afc29e576bed29ef09d88e3588d8",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 2,
+          "logical_step": 126,
+          "state_hash": "149fda56cb381678",
+          "frame_hash": "2083e5102a6b95f7",
+          "rgb565le_sha256": "5367d1ece715b77a951bd3ccdc19e007c9d3d9eeca5d6fc4d1b4fcf277e6140d",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b1-matrix-fixed/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/a1-hot-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/a2-hot-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/b1-hot-fixed/results.json",
+            "worlds-batched-projection-target-physical-001/b2-hot-fixed/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 2,
+          "logical_step": 306,
+          "state_hash": "c039e04ebdff32f8",
+          "frame_hash": "c1b07e68947f209c",
+          "rgb565le_sha256": "83f5a7d68fb590db573f014cc0f220a08497f3faacf2b2ca978f0aa6349d145b",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 2,
+          "logical_step": 435,
+          "state_hash": "ed1ff1af3b2dbe6b",
+          "frame_hash": "8cdbf88372e4e886",
+          "rgb565le_sha256": "f94f362c5d780db5a7c2b4fbb71d472b671e7bd81a93fe81b73e9cc825645def",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-batched-projection-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 2,
+          "logical_step": 444,
+          "state_hash": "aa7fce6695c55f60",
+          "frame_hash": "2354bd9f7c261e1c",
+          "rgb565le_sha256": "44c10c864187518d93e715d3ceafac723d448f56d8c50336a4d486de59d12f4e",
+          "sources": [
+            "worlds-material-lut-target-physical-001/a1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/a2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 2,
+          "logical_step": 446,
+          "state_hash": "d19e8bb632a0a2a3",
+          "frame_hash": "bf89ac6e50c25889",
+          "rgb565le_sha256": "db9b2c3fd767cb8f68410b3071016ae3ff0e782cb959994d7c952205a1a3b610",
+          "sources": [
+            "worlds-material-lut-target-physical-001/b1-matrix-trace/results.json",
+            "worlds-material-lut-target-physical-001/b2-matrix-trace/results.json"
+          ]
+        },
+        {
+          "scene": "voxelworld",
+          "preset": 2,
+          "logical_step": 504,
+          "state_hash": "7bf5bb18b1ddab98",
+          "frame_hash": "cfd061b74509e8f1",
+          "rgb565le_sha256": "571f09b99ed60c183af79d291a8bfa82e5b7b024696c8658999c9654f916f670",
+          "sources": [
+            "worlds-batched-projection-target-physical-001/a1-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/a2-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/b1-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/b1-hot-fixed4-direct/results.json",
+            "worlds-batched-projection-target-physical-001/b2-hot-fixed4/results.json",
+            "worlds-batched-projection-target-physical-001/b2-hot-fixed4-direct/results.json"
+          ]
+        }
+      ]
+    }
+  },
+  "candidate_hardware": "NOT-RUN"
+}

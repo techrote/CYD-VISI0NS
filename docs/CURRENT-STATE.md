@@ -1,5 +1,10 @@
 # Current recorded state
 
+[Main recovery and report inventory, 23 December 2026](reconciliation/MAIN-20261223.md):
+separate review branch based on Stormglass #29, preserving Prism/Amber.
+Radiance and Worlds historical hardware reports are source/image-bound;
+the nine-scene proposals are UNBUILT. This branch has not been flashed.
+
 ## Lantern Gorge · COM19 follow-up
 
 The experimental LMN build now faces forward along the river. Drag horizontally on the scenery to steer relative to the first contact. Release to return to the route within 12 simulation steps. Vertical drag changes eye height. Horizontal touch no longer adjusts pace in this scene. The thin HUD and the wider tap targets remain in place.
@@ -9,7 +14,6 @@ The owner accepted steering on COM19 with the combined review build `afe5ec75` (
 Before steering, combined build `34844ccf` measured 25.00 firmware FPS over 864 centered Lantern intervals and 24.72 over 288 off-center intervals. No simulation steps were lost in those windows or a separate five-minute centered run. The [host comparison](https://techrote.github.io/cyd-evidence/visions.html#motion) illustrates the change in heading. Historical captures retain their original source identities. Optical cadence and multi-hour stability remain unmeasured. This integration leaves the experimental gate in place.
 
 ## Historical summary · 2026-12-05
-
 
 This is the canonical operational summary, refreshed 2026-12-05. Historical
 handovers and evidence directories describe their own source/image

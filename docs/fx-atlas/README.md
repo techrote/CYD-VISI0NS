@@ -1,5 +1,13 @@
 # CYD-VISI0NS FX atlas
 
+[Recovered Radiance / Worlds evidence](../reconciliation/MAIN-20261223.md)
+now includes [six original native reference views](../reconciliation/main-originals/README.md),
+source/build pins, retention hashes and fresh host replay receipts. These are
+supplemental references outside the historical 1,992-entry inventory. They do
+not add hardware FPS claims. The nine-scene proposals remain UNBUILT.
+[Roof Atlas receipts](https://github.com/techrote/CYD-WANDERER/pull/23) describe
+separate host, COM14 and COM13 runs.
+
 A source-linked catalogue of native-resolution 320×240 CYD effects. Original evidence files stay in their evidence packages; this atlas links to them and records hashes. Contact sheets are scaled lossy WebP quality 90; native frame PNGs remain lossless source views. Family pages embed each selected source frame at its original resolution.
 
 ## Coverage

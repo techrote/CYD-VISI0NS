@@ -1,5 +1,12 @@
 # Stormglass v2c–v2n prototype family
 
+The [23 December Main recovery](../../../docs/reconciliation/MAIN-20261223.md)
+adds separately attributed Radiance/Worlds reports on a review branch that
+preserves this Stormglass family and Prism/Amber. Its nine-scene proposals
+are UNBUILT; no missing Main frame is substituted into the previews below.
+The [live evidence gallery](https://techrote.github.io/cyd-evidence/)
+labels openable reports and firmware drafts separately.
+
 These are separate experimental voxel scenes built around the existing 101,376-byte native-resolution arena. Each prototype has its own source, host audition harness, previews, and evidence. v2c–v2k remain isolated. Exact v2l/m/n snapshots now have an explicit application gate and [physical evidence](../evidence/stormglass-lmn-physical-001/PHYSICAL-RESULTS-001.md). Host counts/probes below describe their original checkpoints and remain distinct from that image-specific qualification.
 
 The [PR #27 kernel baseline](evidence/PR27-KERNEL-BASELINE-001.md) records
