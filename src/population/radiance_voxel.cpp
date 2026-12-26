@@ -47,21 +47,44 @@ constexpr std::array<uint16_t,kHeight> reconstructionYRows=[] {
  return rows;
 }();
 static_assert(sizeof(reconstructionYRows)==size_t(kHeight)*sizeof(uint16_t),"packed y-row map layout");
-uint8_t reconstruct(const uint8_t* field,const ReconstructionColumn& column,int y){
- const unsigned row=reconstructionYRows[unsigned(y)];
- const int iy=int(row>>3),fy=int(row&7u);
- const int ix=column.ix,nx=column.nx,fx=column.fx,ny=std::min(iy+1,CH-1);
- const unsigned a=field[iy*CW+ix],b=field[iy*CW+nx],c=field[ny*CW+ix],d=field[ny*CW+nx];
- // Two nine-bit lanes hold the independent weighted sums. A channel
- // peaks at 15*5*6 + 15 = 465, so rounding cannot carry into its neighbor.
- constexpr unsigned stride=512u;
+// Interpolate horizontally once per cache row. The two nine-bit lanes
+// cannot carry into each other: 15 * 5 * 6 + 15 = 465, below 512.
+inline unsigned horizontal(const uint8_t* row,const ReconstructionColumn& col){
  auto lanes=[](unsigned v){return (v&15u)+((v>>4)<<9);};
- const unsigned upper=lanes(a)*(5-fx)+lanes(b)*fx;
- const unsigned lower=lanes(c)*(5-fx)+lanes(d)*fx;
- const unsigned sum=upper*(6-fy)+lower*fy+15u*(stride+1u);
- return uint8_t(((sum>>9)/30u)*16u+(sum&(stride-1u))/30u);
+ return lanes(row[col.ix])*(5-col.fx)+lanes(row[col.nx])*col.fx;
 }
-uint8_t reconstruct(const uint8_t* field,int x,int y){return reconstruct(field,reconstructionColumn(x),y);}
+inline uint8_t roundedLight(unsigned sum){
+ return uint8_t(((sum>>9)/30u)*16u+(sum&511u)/30u);
+}
+// Emit a half-open vertical span. The first and last cache rows extend
+// to the image edges. Interior rows cover six successive fractions.
+template<class Write>
+inline void lightSpan(const uint8_t* field,const ReconstructionColumn& col,int y,int end,Write write){
+ if(y>=end)return;
+ const unsigned row=reconstructionYRows[unsigned(y)];
+ int iy=int(row>>3);
+ unsigned upper=horizontal(field+iy*CW,col);
+ while(y<end){
+  const int next=std::min(iy+1,CH-1);
+  const unsigned lower=horizontal(field+next*CW,col);
+  const int stop=std::min(end,3+6*(iy+1));
+  const unsigned base=upper*6u+15u*513u;
+  if(upper==lower){
+   const uint8_t light=roundedLight(base);
+   for(;y<stop;++y)write(y,light);
+  }else{
+   // Rows 0..2 clamp to the same fraction as row 3.
+   while(y<3 && y<stop)write(y++,roundedLight(base));
+   // Unsigned subtraction also covers decreasing channel values. Each
+   // complete sum equals upper*(6-fy)+lower*fy+rounding modulo 2^32.
+   const unsigned delta=lower-upper;
+   unsigned sum=base+delta*unsigned(y-(3+6*iy));
+   for(;y<stop;++y,sum+=delta)write(y,roundedLight(sum));
+  }
+  upper=lower;
+  iy=next;
+ }
+}
 constexpr uint8_t compositeReference(uint8_t ground,uint8_t light){
  const unsigned a=std::min(7u,(unsigned(light>>4)+1u)/2u),b=std::min(7u,(unsigned(light&15u)+1u)/2u);
  if(!a&&!b)return ground;
@@ -207,10 +230,17 @@ class Radiance final:public Scene {
      if(m==0)shade+=osc(wx*3100u+wy*1700u+frame_*41u,1);
      shade=clamp(voxelFog(clamp(shade,1,3),0,clamp((z-34)*2,0,224)),0,3);
      const int code=1+int(m)*4+shade;
-     if(prefixes){for(int y=ceiling-1;y>=top;--y){const uint8_t terrain=uint8_t(y==top?std::min(1+int(m)*4+3,code+1):code);image_[y*kWidth+x]=composite(terrain,reconstruct(cloudField,sampleX,y));}}
+     if(prefixes){
+      const int rim=std::min(1+int(m)*4+3,code+1);
+      lightSpan(cloudField,sampleX,top,ceiling,[&](int y,uint8_t light){
+       image_[y*kWidth+x]=composite(uint8_t(y==top?rim:code),light);
+      });
+     }
      else{for(int y=ceiling-1;y>=top;--y)image_[y*kWidth+x]=uint8_t(y==top?std::min(1+int(m)*4+3,code+1):code);}ceiling=top;
     }
-    const uint8_t* skyField=cloud_+(Layers-1)*Cache;for(int y=ceiling-1;y>=0;--y)image_[y*kWidth+x]=composite(0,reconstruct(skyField,sampleX,y));
+    const uint8_t* skyField=cloud_+(Layers-1)*Cache;lightSpan(skyField,sampleX,0,ceiling,[&](int y,uint8_t light){
+     image_[y*kWidth+x]=composite(0,light);
+    });
    }
   }
  void project(ComputeExecutor* worker){prepare(worker);if(!worker){columns(0,kWidth,false);return;}worker->forRows(kWidth,[](void* p,unsigned a,unsigned b){static_cast<Radiance*>(p)->columns(a,b,true);},this);}
@@ -250,8 +280,26 @@ bool radianceOracle(){
  for(unsigned p=0;p<256;++p)for(unsigned a=0;a<16;++a)for(unsigned b=0;b<16;++b){const unsigned hi=std::min(15u,p/16+a),lo=std::min(15u,p%16+b);if(accumulate(uint8_t(p),a,b)!=hi*16+lo)return false;}
  for(unsigned d=0;d<256;++d){unsigned n=0;for(int z:distances)n+=unsigned(z)<d;if(prefixCount(d)!=n)return false;}
   auto referenceReconstruct=[](const uint8_t* field,int x,int y){const int u=clamp(x-2,0,(CW-1)*5),v=clamp(y-3,0,(CH-1)*6),ix=u/5,iy=v/6,fx=u%5,fy=v%6;const int nx=std::min(ix+1,CW-1),ny=std::min(iy+1,CH-1);const unsigned a=field[iy*CW+ix],b=field[iy*CW+nx],c=field[ny*CW+ix],d=field[ny*CW+nx];auto channel=[&](unsigned shift){const int p=int((a>>shift)&15u),q=int((b>>shift)&15u),r=int((c>>shift)&15u),s=int((d>>shift)&15u);return unsigned(((p*(5-fx)+q*fx)*(6-fy)+(r*(5-fx)+s*fx)*fy+15)/30);};return uint8_t(channel(4)*16u+channel(0));};
-  std::array<uint8_t,Cache> field{};for(unsigned value:{0u,1u,16u,127u,255u}){field.fill(uint8_t(value));for(int y=0;y<kHeight;++y)for(int x=0;x<kWidth;++x)if(reconstruct(field.data(),x,y)!=value)return false;}
-  for(unsigned mode=0;mode<5;++mode){for(unsigned i=0;i<Cache;++i){const unsigned x=i%CW,y=i/CW;uint32_t v=0;switch(mode){case 0:v=x*13u+y*3u;break;case 1:v=x*4u+y*7u;break;case 2:v=((x^y)&1u)?0xf0u:0x0fu;break;case 3:v=(x==0||x==CW-1||y==0||y==CH-1)?0xffu:0u;break;default:v=mix(0x52454358u+i)&255u;break;}field[i]=uint8_t(v);}for(int y=0;y<kHeight;++y)for(int x=0;x<kWidth;++x){const uint8_t expected=referenceReconstruct(field.data(),x,y);if(reconstruct(field.data(),x,y)!=expected||reconstruct(field.data(),reconstructionColumn(x),y)!=expected)return false;}}
+  std::array<uint8_t,Cache> field{};
+  auto verify=[&](){
+   for(int x=0;x<kWidth;++x){
+    const auto col=reconstructionColumn(x);
+    for(int length:{1,5,7,kHeight}){
+     int visited=0;
+     for(int start=0;start<kHeight;start+=length){
+      const int end=std::min(kHeight,start+length);
+      bool valid=true;
+      lightSpan(field.data(),col,start,end,[&](int y,uint8_t light){
+       if(y!=visited++ || light!=referenceReconstruct(field.data(),x,y))valid=false;
+      });
+      if(!valid||visited!=end)return false;
+     }
+    }
+   }
+   return true;
+  };
+  for(unsigned value:{0u,1u,16u,127u,255u}){field.fill(uint8_t(value));if(!verify())return false;}
+  for(unsigned mode=0;mode<5;++mode){for(unsigned i=0;i<Cache;++i){const unsigned x=i%CW,y=i/CW;uint32_t v=0;switch(mode){case 0:v=x*13u+y*3u;break;case 1:v=x*4u+y*7u;break;case 2:v=((x^y)&1u)?0xf0u:0x0fu;break;case 3:v=(x==0||x==CW-1||y==0||y==CH-1)?0xffu:0u;break;default:v=mix(0x52454358u+i)&255u;break;}field[i]=uint8_t(v);}if(!verify())return false;}
  for(unsigned g=0;g<=16;++g)for(unsigned l=0;l<256;++l){const unsigned out=composite(uint8_t(g),uint8_t(l));if(out!=compositeReference(uint8_t(g),uint8_t(l)))return false;if(!l&&out!=g)return false;if(g&&(out<1||out>160||(out-1)%16!=(g-1)%16))return false;if(!g&&l&&out<193)return false;}
  return true;
 }
