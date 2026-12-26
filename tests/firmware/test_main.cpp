@@ -132,6 +132,14 @@ Window runWindow(unsigned count,bool backpressure=false,bool external_status=fal
 
 void checkPrepareControls(){
   CHECK(!pipeline.config().prepare_before_wait); // Live A/B defaults off.
+  for(int i=0;i<3;++i){
+    const auto lines=issue("status");
+    const auto& snapshot=record(lines,"status");
+    CHECK(field(snapshot,"request_id")==std::to_string(next_request));
+    CHECK(field(snapshot,"flash_hz")=="40000000");
+    CHECK(field(snapshot,"flash_bytes")=="4194304");
+    CHECK(ESP.speed_reads==1 && ESP.size_reads==1);
+  }
   CHECK(field(record(issue("status"),"status"),"prepare_before_wait")=="false");
   const auto generation=app->generation();
   for(const char* bad:{"prepare","prepare 2","prepare -1","prepare 1 extra"}) {

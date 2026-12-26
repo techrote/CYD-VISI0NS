@@ -107,6 +107,37 @@ board::CpuTicks bench_cpu_begin{},bench_cpu_end{};
 board::SerialOtaReceiver serial_ota;
 bool serial_ota_mode=false,serial_ota_previous_pause=false,first_frame_presented=false;
 
+// Diagnostic snapshot only. Boot confirmation, loader and other safety
+// checks always query the live partition state. No pointers are retained.
+struct OtaStatus {
+  uint32_t running=0,selected=0,inactive=0,slot_bytes=0;
+  esp_ota_img_states_t image_state=ESP_OTA_IMG_UNDEFINED;
+  esp_err_t result=ESP_FAIL;
+};
+OtaStatus stable_ota{};
+bool ota_status_valid=false;
+OtaStatus diagnosticOtaStatus(){
+  if(ota_status_valid)return stable_ota;
+  const auto* running=esp_ota_get_running_partition();
+  const auto* selected=esp_ota_get_boot_partition();
+  const auto* inactive=esp_ota_get_next_update_partition(nullptr);
+  OtaStatus s{};
+  if(running){
+    s.running=running->address;
+    s.result=esp_ota_get_state_partition(running,&s.image_state);
+  }
+  if(selected)s.selected=selected->address;
+  if(inactive){s.inactive=inactive->address;s.slot_bytes=inactive->size;}
+  // Keep pending, failed and transitional states live. Only the serial
+  // loader changes the selected partition after first-frame acceptance.
+  if(first_frame_presented && running && selected && inactive &&
+     s.running==s.selected && s.result==ESP_OK && s.image_state==ESP_OTA_IMG_VALID){
+    stable_ota=s;
+    ota_status_valid=true;
+  }
+  return s;
+}
+
 bool pendingOtaVerification() {
   const esp_partition_t* running=esp_ota_get_running_partition();
   esp_ota_img_states_t state=ESP_OTA_IMG_UNDEFINED;
@@ -146,6 +177,7 @@ void startSerialOta() {
   if(!drainTelemetry()){
     telemetry.line("{\"type\":\"error\",\"message\":\"UART drain failed; serial OTA not started\"}");return;
   }
+  ota_status_valid=false; // Invalidate before any loader write, including abort paths.
   serial_ota_previous_pause=app->paused();
   app->setPaused(true);
   if(!serial_ota.begin(Serial,"ESP32-2432S028R",VISIONS_SOURCE_COMMIT,VISIONS_SOURCE_TREE_SHA256)){
@@ -167,6 +199,11 @@ void fail(const char* reason) {
 #endif
 }
 void status() {
+  // The flash header and chip ID cannot change during this boot.
+  // Retry unsuccessful reads instead of retaining a transient zero.
+  static uint32_t flash_hz=0,flash_bytes=0;
+  if(!flash_hz)flash_hz=ESP.getFlashChipSpeed();
+  if(!flash_bytes)flash_bytes=ESP.getFlashChipSize();
   char mac[20];uint8_t address[6];esp_read_mac(address,ESP_MAC_WIFI_STA);
   snprintf(mac,sizeof(mac),"%02x:%02x:%02x:%02x:%02x:%02x",address[0],address[1],address[2],address[3],address[4],address[5]);
   const auto cpu=board::cpuTicks();const auto params=app?app->parameters():Parameters{};
@@ -181,7 +218,7 @@ void status() {
     "\"parallel\":%s,\"compute\":%s,\"strip_rows\":%u,\"transport\":\"%s\",\"damage\":%s,\"cap_fps\":%u,\"prepare_before_wait\":%s,\"batch_updates\":%s,\"bench_steps\":%u,\"touch_ready\":%s,"
     "\"dropped_steps\":%u,\"clamped_simulation_us\":%llu,\"input_drops\":%u,\"telemetry_drops\":%u,"
     "\"transition_us\":%u,\"cpu_sampler\":%s,\"cpu_ticks\":[%u,%u,%u,%u]}",
-    request_id,VISIONS_SOURCE_SHA,VISIONS_SOURCE_DIRTY?"true":"false",kBuildIdentity,ready&&app&&app->scene()?"true":"false",failure_reason,ESP.getChipModel(),mac,static_cast<unsigned>(ESP.getChipCores()),ESP.getCpuFreqMHz(),ESP.getFlashChipSpeed(),ESP.getFlashChipSize(),ESP.getPsramSize(),VISIONS_LCD_HZ,
+    request_id,VISIONS_SOURCE_SHA,VISIONS_SOURCE_DIRTY?"true":"false",kBuildIdentity,ready&&app&&app->scene()?"true":"false",failure_reason,ESP.getChipModel(),mac,static_cast<unsigned>(ESP.getChipCores()),ESP.getCpuFreqMHz(),flash_hz,flash_bytes,ESP.getPsramSize(),VISIONS_LCD_HZ,
     app&&app->scene()?app->scene()->info().id:"none",app?app->preset():0,app?app->modelName():"default",app?app->paletteIndex():0,app?app->seed():0,app?app->frame():0,
     params.x,params.y,app?app->horizonRow():-1,app&&app->paused()?"true":"false",app&&app->hud()?"true":"false",
     static_cast<unsigned>(arena_capacity),app?static_cast<unsigned>(app->arenaUsed()):0,static_cast<unsigned>(2*kWidth*kMaxRows*sizeof(uint16_t)),heapFree(),
@@ -199,15 +236,11 @@ void status() {
     strips[0]?static_cast<unsigned>(heap_caps_get_allocated_size(strips[0])):0,
     strips[1]?static_cast<unsigned>(heap_caps_get_allocated_size(strips[1])):0,static_cast<unsigned>(sizeof(samples)),app&&app->scene()&&app->scene()->supportsParallelUpdate()?"true":"false");
 #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
-  const auto* running=esp_ota_get_running_partition();
-  const auto* selected=esp_ota_get_boot_partition();
-  const auto* inactive=esp_ota_get_next_update_partition(nullptr);
-  esp_ota_img_states_t image_state=ESP_OTA_IMG_UNDEFINED;
-  const auto state_result=running?esp_ota_get_state_partition(running,&image_state):ESP_FAIL;
+  const auto ota=diagnosticOtaStatus();
   telemetry.line("{\"type\":\"ota_status\",\"request_id\":%u,\"source_commit\":\"%s\",\"source_tree_sha256\":\"%s\",\"running_offset\":%u,\"selected_offset\":%u,\"inactive_offset\":%u,\"slot_bytes\":%u,\"image_state\":%d,\"state_result\":%d,\"qualification_reject\":%s}",
     request_id,VISIONS_SOURCE_COMMIT,VISIONS_SOURCE_TREE_SHA256,
-    running?running->address:0,selected?selected->address:0,inactive?inactive->address:0,
-    inactive?inactive->size:0,static_cast<int>(image_state),static_cast<int>(state_result),
+    ota.running,ota.selected,ota.inactive,ota.slot_bytes,
+    static_cast<int>(ota.image_state),static_cast<int>(ota.result),
 #if defined(VISIONS_OTA_QUALIFICATION_REJECT)
     "true"
 #else

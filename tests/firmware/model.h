@@ -45,8 +45,9 @@ struct FirmwareEsp {
   const char* getChipModel()const{return "ESP32-D0WD-V3";}
   unsigned getChipCores()const{return 2;}
   unsigned getCpuFreqMHz()const{return 240;}
-  unsigned getFlashChipSpeed()const{return 40000000;}
-  unsigned getFlashChipSize()const{return 4u*1024u*1024u;}
+  mutable unsigned speed_reads=0,size_reads=0;
+  unsigned getFlashChipSpeed()const{++speed_reads;return 40000000;}
+  unsigned getFlashChipSize()const{++size_reads;return 4u*1024u*1024u;}
   unsigned getPsramSize()const{return 0;}
 };
 extern FirmwareEsp ESP;
