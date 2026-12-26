@@ -155,7 +155,7 @@ void checkFrameStatus(){
   service(&reply);CHECK(reply.pending && telemetry.empty());
   last_stats.transmitted_pixels=kWidth*kHeight;
   service(&reply);service(&reply);
-  CHECK(!reply.pending);
+  CHECK(!reply.pending && draining_status);
   const auto lines=takeRecords();
   for(const auto* tag:{"status","touch_status","resource_status"})
     CHECK(field(record(lines,tag),"request_id")==std::to_string(id));
@@ -168,7 +168,7 @@ void checkFrameStatus(){
   // Earlier replies stay ordered, including mixed command bursts.
   const auto first=++next_request,second=++next_request;
   Serial.inject("@"+std::to_string(first)+" status\n@"+std::to_string(second)+" help\n");
-  serialInput(&reply);CHECK(!reply.pending);
+  serialInput(&reply);CHECK(!reply.pending && !draining_status);
   const auto burst=takeRecords();
   CHECK(field(burst.front(),"request_id")==std::to_string(first));
   CHECK(field(burst.back(),"request_id")==std::to_string(second));

@@ -263,6 +263,9 @@ void pollTouch() {
   input_queue[input_head]=s;input_head=next;last_input=s;
   touch_queue_high_water=std::max(touch_queue_high_water,(input_head+24-input_tail)%24);
 }
+// Accelerate only a deferred status query. Draining configuration replies
+// faster can move the next command into a busy simulation frame.
+bool draining_status=false;
 // Lifetime is one loop iteration. Never retain a pointer beyond present().
 struct FrameStatus {
   bool pending=false;
@@ -270,6 +273,7 @@ struct FrameStatus {
     if(!pending)return;
     pending=false;
     status();
+    draining_status=true;
   }
   ~FrameStatus(){flush();} // Also reply on capped iterations and early exits.
 };
@@ -482,6 +486,7 @@ void runAsyncDisplay(const visions::async_display::Request& request){
 
 #endif
 void commandLine(std::string_view text,FrameStatus* reply=nullptr) {
+  draining_status=false;
 #if defined(VISIONS_ASYNC_DISPLAY_EXPERIMENT)
   visions::async_display::Request display_request;bool display_recognized=false;
   const bool valid_display=visions::async_display::parse(text,display_request,display_recognized);
@@ -738,6 +743,7 @@ void loop() {
     delay(1);return;
   }
 #endif
+  if(telemetry.empty())draining_status=false;
   FrameStatus reply;
   serialInput(&reply);
 #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
@@ -775,7 +781,7 @@ void loop() {
   }
   else {
     while(accumulator_us>=16667&&steps<4){accumulator_us-=16667;++steps;}
-    const bool drain_tx=steps && compute_enabled && bench==BenchState::Idle && !telemetry.empty();
+    const bool drain_tx=draining_status && steps && compute_enabled && bench==BenchState::Idle && !telemetry.empty();
     if(drain_tx)parallel_rows.setComputeService({[](void*){telemetry.service();},nullptr});
     if(batch_updates)app->stepBatch(steps);
     else for(unsigned i=0;i<steps;++i)app->step();
