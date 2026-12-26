@@ -197,7 +197,19 @@ void Esp32Rows::forRows(unsigned rows, Function function, void* context) {
   completed_.store(false,std::memory_order_relaxed);
   job_.store(&job,std::memory_order_release);
   xTaskNotifyGive(task_);
-  function(context,0,split);
+  if (!compute_service_.function) {
+    function(context,0,split);
+  } else {
+    // Keep the worker on one uninterrupted job. Refill the unbuffered
+    // UART on the owner during long projections (160 columns per core).
+    constexpr unsigned chunk = 32;
+    for (unsigned first=0; first<split; ) {
+      const unsigned next = split-first > chunk ? first+chunk : split;
+      function(context,first,next);
+      compute_service_.function(compute_service_.context);
+      first = next;
+    }
+  }
   xSemaphoreTake(done_,portMAX_DELAY);
   (void)completed_.load(std::memory_order_acquire);
   job_.store(nullptr,std::memory_order_release);

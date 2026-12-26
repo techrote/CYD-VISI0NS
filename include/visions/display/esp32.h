@@ -72,8 +72,11 @@ class Esp32Rows final : public RowExecutor, public ComputeExecutor {
   unsigned stackHighWaterBytes() const;
   RenderTimes render(const Scene&, const RenderContext&, Rect, uint16_t*, Clock) override;
   // Simulation and rendering share this task; neither operation may be nested.
+  // Owner only, between compute ranges. Hook must only drain queued TX.
+  void setComputeService(ServiceHook hook) { compute_service_ = hook; }
   void forRows(unsigned rows, Function function, void* context) override;
  private:
+  ServiceHook compute_service_{};
   struct Job {
     const Scene* scene; const RenderContext* context; Rect rect; uint16_t* pixels; Clock clock;
     Function function = nullptr; void* compute_context = nullptr;

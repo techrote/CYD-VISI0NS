@@ -775,8 +775,11 @@ void loop() {
   }
   else {
     while(accumulator_us>=16667&&steps<4){accumulator_us-=16667;++steps;}
+    const bool drain_tx=steps && compute_enabled && bench==BenchState::Idle && !telemetry.empty();
+    if(drain_tx)parallel_rows.setComputeService({[](void*){telemetry.service();},nullptr});
     if(batch_updates)app->stepBatch(steps);
     else for(unsigned i=0;i<steps;++i)app->step();
+    if(drain_tx)parallel_rows.setComputeService({});
     if(accumulator_us>=16667){dropped_steps+=static_cast<uint32_t>(accumulator_us/16667);accumulator_us%=16667;}
   }
   const uint32_t sim_us=static_cast<uint32_t>(esp_timer_get_time()-sim_start);

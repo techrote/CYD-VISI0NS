@@ -66,6 +66,19 @@ void checkCommands(){
   mock::fail_task=true;CHECK(countType(issue("parallel 1"),"error")==1);CHECK(!parallel&&!parallel_rows.ready());
   CHECK(mock::live_tasks==0&&mock::live_semaphores==0);
   configure("compute 1");CHECK(compute_enabled&&parallel_rows.ready());
+  // Odd split, partial last chunk, and no servicing on the worker.
+  unsigned visits[131]={}, calls=0;
+  auto visit=[](void* p,unsigned first,unsigned end){
+    for(unsigned i=first;i<end;++i)++static_cast<unsigned*>(p)[i];
+  };
+  parallel_rows.setComputeService({[](void* p){++*static_cast<unsigned*>(p);},&calls});
+  parallel_rows.forRows(131,visit,visits);
+  CHECK(calls==3);
+  for(auto n:visits)CHECK(n==1);
+  parallel_rows.setComputeService({});
+  parallel_rows.forRows(131,visit,visits);
+  CHECK(calls==3);
+  for(auto n:visits)CHECK(n==2);
   configure("compute 0");CHECK(!compute_enabled&&parallel_rows.ready());
   configure("cap 0");configure("hud 0");configure("pipeline 4");configure("transport stream");
   CHECK(countType(issue("damage 1"),"error")==1);CHECK(!damage_enabled&&stream_transport);
