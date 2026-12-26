@@ -130,6 +130,38 @@ Window runWindow(unsigned count,bool backpressure=false,bool external_status=fal
   return result;
 }
 
+void checkFrameStatus(){
+  configure("transport window");configure("damage 0");configure("pipeline 16");
+  const auto id=++next_request;
+  Serial.inject("@"+std::to_string(id)+" status\n");
+  FrameStatus reply;
+  serialInput(&reply);
+  CHECK(reply.pending && telemetry.empty());
+  const auto saved=last_stats;
+  last_stats.transmitted_pixels=kWidth*(kHeight-16);
+  service(&reply);CHECK(reply.pending && telemetry.empty());
+  last_stats.transmitted_pixels=kWidth*kHeight;
+  service(&reply);service(&reply);
+  CHECK(!reply.pending);
+  const auto lines=takeRecords();
+  for(const auto* tag:{"status","touch_status","resource_status"})
+    CHECK(field(record(lines,tag),"request_id")==std::to_string(id));
+  last_stats=saved;
+  // A capped iteration never calls the display service.
+  const auto next=++next_request;
+  Serial.inject("@"+std::to_string(next)+" status\n");
+  {FrameStatus capped;serialInput(&capped);CHECK(capped.pending);}
+  CHECK(field(record(takeRecords(),"status"),"request_id")==std::to_string(next));
+  // Earlier replies stay ordered, including mixed command bursts.
+  const auto first=++next_request,second=++next_request;
+  Serial.inject("@"+std::to_string(first)+" status\n@"+std::to_string(second)+" help\n");
+  serialInput(&reply);CHECK(!reply.pending);
+  const auto burst=takeRecords();
+  CHECK(field(burst.front(),"request_id")==std::to_string(first));
+  CHECK(field(burst.back(),"request_id")==std::to_string(second));
+  configure("pipeline 8");
+}
+
 void checkPrepareControls(){
   CHECK(!pipeline.config().prepare_before_wait); // Live A/B defaults off.
   for(int i=0;i<3;++i){
@@ -320,7 +352,7 @@ int main(int argc,char** argv){
     CHECK(ready&&app&&app->healthy());CHECK(touch_ready==(mode!="touch-fail"));
     for(unsigned n=0;n<4;++n)tick(40000);
     CHECK(lcd.submissions>0&&!lcd.active&&!lcd.pending);
-    if(mode=="normal"){checkBoard();checkCommands();checkPrepareControls();checkBenchmarks();checkStopsAndGestures();checkModelsAndKernels();}
+    if(mode=="normal"){checkBoard();checkCommands();checkFrameStatus();checkPrepareControls();checkBenchmarks();checkStopsAndGestures();checkModelsAndKernels();}
     else passed_cases.push_back("unavailable touchscreen preserves standalone rendering");
   }
   cleanup();report(argc==3?argv[2]:nullptr,mode);

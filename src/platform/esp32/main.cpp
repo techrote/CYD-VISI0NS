@@ -263,8 +263,22 @@ void pollTouch() {
   input_queue[input_head]=s;input_head=next;last_input=s;
   touch_queue_high_water=std::max(touch_queue_high_water,(input_head+24-input_tail)%24);
 }
-void service(void*) {
+// Lifetime is one loop iteration. Never retain a pointer beyond present().
+struct FrameStatus {
+  bool pending=false;
+  void flush(){
+    if(!pending)return;
+    pending=false;
+    status();
+  }
+  ~FrameStatus(){flush();} // Also reply on capped iterations and early exits.
+};
+void service(void* context) {
   pollTouch();
+  // Last full-width strip is in flight. It has no successor to render,
+  // so use the otherwise idle DMA wait for the complete status snapshot.
+  if(context && last_stats.transmitted_pixels==unsigned(kWidth*kHeight))
+    static_cast<FrameStatus*>(context)->flush();
   // Trace collection is silent even if an external command queues a response.
   if(!(bench_trace&&bench==BenchState::Collect))telemetry.service();
 }
@@ -467,7 +481,7 @@ void runAsyncDisplay(const visions::async_display::Request& request){
 }
 
 #endif
-void commandLine(std::string_view text) {
+void commandLine(std::string_view text,FrameStatus* reply=nullptr) {
 #if defined(VISIONS_ASYNC_DISPLAY_EXPERIMENT)
   visions::async_display::Request display_request;bool display_recognized=false;
   const bool valid_display=visions::async_display::parse(text,display_request,display_recognized);
@@ -496,7 +510,16 @@ void commandLine(std::string_view text) {
   Command parsed;const char* error=nullptr;request_id=0;
   if(!parseCommand(text,parsed,error)){telemetry.line("{\"type\":\"error\",\"message\":\"%s\"}",error);return;}
   request_id=parsed.request_id;const auto value=parsed.value;
-  if(parsed.kind==CommandKind::Status){status();return;}
+  if(parsed.kind==CommandKind::Status){
+    // Only the final request in an interactive RX burst can move. No
+    // later command can change request_id or overtake this reply.
+    if(reply && !Serial.available() && ready && app && app->scene() &&
+       bench==BenchState::Idle && !stream_transport &&
+       pipeline.config().mode==display::Mode::Strips && pipeline.config().strip_rows==16)
+      reply->pending=true;
+    else status();
+    return;
+  }
   if(parsed.kind==CommandKind::Help){
 #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
     telemetry.line("{\"type\":\"help\",\"request_id\":%u,\"commands\":\"status | scene ID | preset 0..2 | palette 0..7 | params X Y | horizon auto|32..144 | pause 0/1 | hud 0/1 | reset | next | previous | cap 0..60 | pipeline 1/4/8/16 | prepare 0/1 | parallel 0/1 | compute 0/1 | model default/q15/float/maccormack/first-order | transport window/stream | damage 0/1 | batch 0/1 | benchsteps 1..4 | bench 1..128 | trace 1..128 | kernels 3..101 | stop | upload 1 | reboot 1\"}",request_id);return;
@@ -577,7 +600,7 @@ void commandLine(std::string_view text) {
   }
   status();
 }
-void serialInput() {
+void serialInput(FrameStatus* reply=nullptr) {
 #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
   if(serial_ota_mode)return;
 #endif
@@ -589,8 +612,9 @@ void serialInput() {
       if(bench!=BenchState::Idle&&(command_size||command_overflow||command_invalid))++bench_external_commands;
       if(command_overflow)telemetry.line("{\"type\":\"error\",\"message\":\"command too long\"}");
       else if(command_invalid)telemetry.line("{\"type\":\"error\",\"message\":\"command must be printable ASCII\"}");
-      else if(command_size)commandLine(std::string_view(command,command_size));
+      else if(command_size)commandLine(std::string_view(command,command_size),reply);
       command_size=0;command_overflow=false;command_invalid=false;
+      if(reply && reply->pending)break;
 #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
       if(serial_ota_mode)break;
 #endif
@@ -714,7 +738,8 @@ void loop() {
     delay(1);return;
   }
 #endif
-  serialInput();
+  FrameStatus reply;
+  serialInput(&reply);
 #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
   if(serial_ota_mode){delay(1);return;}
 #endif
@@ -758,7 +783,7 @@ void loop() {
   display::RowExecutor& rows=parallel?static_cast<display::RowExecutor&>(parallel_rows):static_cast<display::RowExecutor&>(serial_rows);
   display::Sink& selected_sink=stream_transport?static_cast<display::Sink&>(stream_sink):static_cast<display::Sink&>(sink);
   const auto damage=damage_enabled?presentation_damage.prepare(*app):PresentationDamage::List{};
-  if(!pipeline.present(*app->scene(),app->renderContext(),selected_sink,rows,last_stats,{display::esp32Micros,nullptr},&overlay,{service,nullptr},damage.rectangles,damage.count)) {
+  if(!pipeline.present(*app->scene(),app->renderContext(),selected_sink,rows,last_stats,{display::esp32Micros,nullptr},&overlay,{service,&reply},damage.rectangles,damage.count)) {
     fail("Display submission failed");return;
   }
 #if defined(VISIONS_SERIAL_OTA_EXPERIMENT)
