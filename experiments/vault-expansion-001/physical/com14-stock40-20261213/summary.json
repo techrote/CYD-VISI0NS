@@ -1,0 +1,317 @@
+{
+  "app": {
+    "port": "COM14",
+    "write_at": "0x10000",
+    "app_sha256": "f4b09cc763322f7ce2e314e9297139d22d1d17d13ecb41702844152c00a98273",
+    "app_bytes": 968704,
+    "app_md5_readback": "010a19fc689a56cc164b98171e23cf4f",
+    "regions_unchanged": [
+      "bootloader",
+      "partition-table",
+      "nvs",
+      "otadata"
+    ]
+  },
+  "verified": {
+    "status": "PASS",
+    "error": null,
+    "windows": [
+      {
+        "case": {
+          "scene": "vault-depths",
+          "preset": 0,
+          "rows": 8,
+          "parallel": 0,
+          "compute": 0,
+          "transport": "window",
+          "damage": 0,
+          "palette": 0
+        },
+        "samples": 48,
+        "p50": 114104,
+        "p95": 115143,
+        "max": 115240,
+        "fps": 8.743317509750165,
+        "minheap": 133000,
+        "minblock": 86004,
+        "end": {
+          "state_hash": "a1d90cbaeb7708f7",
+          "frame_hash": "0a5c9f90241d00cc",
+          "telemetry_drops": 0,
+          "external_commands": 0
+        },
+        "stack": {
+          "loop_stack_hwm_bytes": 4092,
+          "worker_stack_hwm_bytes": 0
+        },
+        "touch": {
+          "poll_gap_us_max": 318344,
+          "input_drops": 0
+        },
+        "match": "reference"
+      },
+      {
+        "case": {
+          "scene": "vault-depths",
+          "preset": 0,
+          "rows": 8,
+          "parallel": 1,
+          "compute": 0,
+          "transport": "window",
+          "damage": 0,
+          "palette": 0
+        },
+        "samples": 48,
+        "p50": 114118.5,
+        "p95": 115143,
+        "max": 115245,
+        "fps": 8.743296805782233,
+        "minheap": 128428,
+        "minblock": 86004,
+        "end": {
+          "state_hash": "a1d90cbaeb7708f7",
+          "frame_hash": "0a5c9f90241d00cc",
+          "telemetry_drops": 0,
+          "external_commands": 0
+        },
+        "stack": {
+          "loop_stack_hwm_bytes": 4092,
+          "worker_stack_hwm_bytes": 3520
+        },
+        "touch": {
+          "poll_gap_us_max": 318344,
+          "input_drops": 0
+        },
+        "match": "exact"
+      },
+      {
+        "case": {
+          "scene": "vault-kinetic-machina",
+          "preset": 1,
+          "rows": 8,
+          "parallel": 0,
+          "compute": 0,
+          "transport": "window",
+          "damage": 0,
+          "palette": 0
+        },
+        "samples": 48,
+        "p50": 133856,
+        "p95": 136937,
+        "max": 137322,
+        "fps": 7.498046993072273,
+        "minheap": 128428,
+        "minblock": 86004,
+        "end": {
+          "state_hash": "8559b4ff3d40fa2b",
+          "frame_hash": "37ddac51ca1298a8",
+          "telemetry_drops": 0,
+          "external_commands": 0
+        },
+        "stack": {
+          "loop_stack_hwm_bytes": 4092,
+          "worker_stack_hwm_bytes": 3520
+        },
+        "touch": {
+          "poll_gap_us_max": 439993,
+          "input_drops": 0
+        },
+        "match": "reference"
+      },
+      {
+        "case": {
+          "scene": "vault-kinetic-machina",
+          "preset": 1,
+          "rows": 8,
+          "parallel": 1,
+          "compute": 0,
+          "transport": "window",
+          "damage": 0,
+          "palette": 0
+        },
+        "samples": 48,
+        "p50": 133798.5,
+        "p95": 136906,
+        "max": 137322,
+        "fps": 7.500344547077631,
+        "minheap": 128428,
+        "minblock": 86004,
+        "end": {
+          "state_hash": "8559b4ff3d40fa2b",
+          "frame_hash": "37ddac51ca1298a8",
+          "telemetry_drops": 0,
+          "external_commands": 0
+        },
+        "stack": {
+          "loop_stack_hwm_bytes": 4092,
+          "worker_stack_hwm_bytes": 3520
+        },
+        "touch": {
+          "poll_gap_us_max": 439993,
+          "input_drops": 0
+        },
+        "match": "exact"
+      },
+      {
+        "case": {
+          "scene": "vault-dynamic-expeditions",
+          "preset": 2,
+          "rows": 8,
+          "parallel": 0,
+          "compute": 0,
+          "transport": "window",
+          "damage": 0,
+          "palette": 0
+        },
+        "samples": 48,
+        "p50": 128603.5,
+        "p95": 130308,
+        "max": 131298,
+        "fps": 7.999452037535429,
+        "minheap": 128428,
+        "minblock": 86004,
+        "end": {
+          "state_hash": "f2d5a6104c94754c",
+          "frame_hash": "cc5015642ffec88b",
+          "telemetry_drops": 0,
+          "external_commands": 0
+        },
+        "stack": {
+          "loop_stack_hwm_bytes": 4092,
+          "worker_stack_hwm_bytes": 3520
+        },
+        "touch": {
+          "poll_gap_us_max": 487939,
+          "input_drops": 0
+        },
+        "match": "reference"
+      },
+      {
+        "case": {
+          "scene": "vault-dynamic-expeditions",
+          "preset": 2,
+          "rows": 8,
+          "parallel": 1,
+          "compute": 0,
+          "transport": "window",
+          "damage": 0,
+          "palette": 0
+        },
+        "samples": 48,
+        "p50": 128603,
+        "p95": 130336,
+        "max": 131279,
+        "fps": 8.002125898113599,
+        "minheap": 128428,
+        "minblock": 86004,
+        "end": {
+          "state_hash": "f2d5a6104c94754c",
+          "frame_hash": "cc5015642ffec88b",
+          "telemetry_drops": 0,
+          "external_commands": 0
+        },
+        "stack": {
+          "loop_stack_hwm_bytes": 4092,
+          "worker_stack_hwm_bytes": 3520
+        },
+        "touch": {
+          "poll_gap_us_max": 487939,
+          "input_drops": 0
+        },
+        "match": "exact"
+      }
+    ],
+    "identity": {
+      "source": "4345d25513ed",
+      "ready": true,
+      "lcd_hz": 40000000,
+      "cpu_mhz": 240,
+      "flash_hz": 40000000,
+      "width": 320,
+      "height": 240
+    }
+  },
+  "projection": {
+    "status": "PASS",
+    "error": null,
+    "windows": [
+      {
+        "case": {
+          "scene": "vault-kinetic-machina",
+          "preset": 1,
+          "rows": 8,
+          "parallel": 1,
+          "compute": 0,
+          "transport": "window",
+          "damage": 0,
+          "palette": 0
+        },
+        "samples": 48,
+        "p50": 133796.5,
+        "p95": 136903,
+        "max": 137312,
+        "fps": 7.500349235011255,
+        "minheap": 128428,
+        "minblock": 86004,
+        "end": {
+          "state_hash": "8559b4ff3d40fa2b",
+          "frame_hash": "37ddac51ca1298a8",
+          "telemetry_drops": 0,
+          "external_commands": 0
+        },
+        "stack": {
+          "loop_stack_hwm_bytes": 4092,
+          "worker_stack_hwm_bytes": 3520
+        },
+        "touch": {
+          "poll_gap_us_max": 487939,
+          "input_drops": 0
+        },
+        "match": "reference"
+      },
+      {
+        "case": {
+          "scene": "vault-kinetic-machina",
+          "preset": 1,
+          "rows": 8,
+          "parallel": 1,
+          "compute": 1,
+          "transport": "window",
+          "damage": 0,
+          "palette": 0
+        },
+        "samples": 48,
+        "p50": 83049.5,
+        "p95": 84620,
+        "max": 84911,
+        "fps": 12.062623107864479,
+        "minheap": 128428,
+        "minblock": 86004,
+        "end": {
+          "state_hash": "8559b4ff3d40fa2b",
+          "frame_hash": "37ddac51ca1298a8",
+          "telemetry_drops": 0,
+          "external_commands": 0
+        },
+        "stack": {
+          "loop_stack_hwm_bytes": 4092,
+          "worker_stack_hwm_bytes": 3232
+        },
+        "touch": {
+          "poll_gap_us_max": 487939,
+          "input_drops": 0
+        },
+        "match": "exact"
+      }
+    ],
+    "identity": {
+      "source": "4345d25513ed",
+      "ready": true,
+      "lcd_hz": 40000000,
+      "cpu_mhz": 240,
+      "flash_hz": 40000000,
+      "width": 320,
+      "height": 240
+    }
+  }
+}
