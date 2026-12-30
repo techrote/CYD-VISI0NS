@@ -1,0 +1,1362 @@
+diff --git a/experiments/physical-envelope-001/src/main.cpp b/experiments/physical-envelope-001/src/main.cpp
+index cb49e001..6c38a2ea 100644
+--- a/experiments/physical-envelope-001/src/main.cpp
++++ b/experiments/physical-envelope-001/src/main.cpp
+@@ -80,10 +80,14 @@ constexpr int kMaskLayerCounts[] = {1, 2, 4, 8};
+ uint8_t *g_mask_planes[vl::kMaskMaxLayers] = {};
+ const uint8_t *g_mask_read[vl::kMaskMaxLayers] = {};
+ int g_mask_layers = 0;
+-void renderMaskTileDirect(uint16_t *dst, int y, int rows, uint32_t frame, int layers, bool fast, bool wire) {
++void renderMaskTileDirect(uint16_t *dst, int y, int rows, uint32_t frame, int layers,
++                          bool fast, bool wire, const uint8_t *mask_lut=nullptr,
++                          bool full_lut=false) {
+     vl::renderFast(dst,0,y,kWidth,rows,vl::Scene::Plasma,nullptr,frame,false);
+     const size_t pixels=static_cast<size_t>(kWidth)*rows;
+-    if(fast) vl::applyMaskPlanesFast(dst,dst,g_mask_read,static_cast<size_t>(y)*kWidth,pixels,layers);
++    if(mask_lut) vl::applyMaskPlanesChannelLut(dst,dst,g_mask_read,static_cast<size_t>(y)*kWidth,
++                                               pixels,layers,mask_lut,full_lut);
++    else if(fast) vl::applyMaskPlanesFast(dst,dst,g_mask_read,static_cast<size_t>(y)*kWidth,pixels,layers);
+     else vl::applyMaskPlanesReference(dst,dst,g_mask_read,static_cast<size_t>(y)*kWidth,pixels,layers);
+     if(wire) for(size_t i=0;i<pixels;++i) dst[i]=static_cast<uint16_t>((dst[i]>>8)|(dst[i]<<8));
+ }
+@@ -98,6 +102,8 @@ struct RenderJob {
+     vl::CompositeScene composite_scene = vl::CompositeScene::DualField;
+     bool mask = false;
+     int mask_layers = 0;
++    const uint8_t *mask_lut = nullptr;
++    bool mask_lut_full = false;
+ } g_render_job;
+ struct SimulationJob {
+     const uint8_t *src;
+@@ -116,7 +122,8 @@ void renderWorker(void *) {
+             else vl::feedbackFastStep(g_simulation_job.src,g_simulation_job.dst,160,120,g_simulation_job.phase);
+             g_background_us=static_cast<uint32_t>(esp_timer_get_time()-begin);
+         } else if(g_render_job.mask) renderMaskTileDirect(g_render_job.dst,g_render_job.y,g_render_job.rows,
+-                       g_render_job.frame,g_render_job.mask_layers,true,g_render_job.wire);
++                       g_render_job.frame,g_render_job.mask_layers,true,g_render_job.wire,
++                       g_render_job.mask_lut,g_render_job.mask_lut_full);
+         else if(g_render_job.composite) vl::renderCompositeFast(g_render_job.dst,0,g_render_job.y,kWidth,
+                        g_render_job.rows,g_render_job.composite_scene,g_render_job.frame,g_render_job.wire);
+         else vl::renderFast(g_render_job.dst, 0, g_render_job.y, kWidth, g_render_job.rows,
+@@ -1297,17 +1304,43 @@ uint32_t maskPlanesHash(int layers) {
+         hash=(hash^g_mask_planes[layer][i])*16777619U;
+     return hash;
+ }
+-void generateMaskTile(uint16_t *tile,int y,int rows,uint32_t frame,int layers,bool fast,bool wire) {
++uint32_t maskLutHash(const uint8_t *table,size_t bytes) {
++    uint32_t hash=2166136261U;
++    for(size_t i=0;i<bytes;++i) hash=(hash^table[i])*16777619U;
++    return hash;
++}
++void logMaskLutMemory(int layers,bool full,size_t bytes) {
++    Serial.printf("MASK_LUT_MEMORY,mode=%s,layers=%d,bytes=%lu,free=%lu,largest=%lu\n",
++                  full ? "full" : "grouped",layers,static_cast<unsigned long>(bytes),
++                  static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
++                  static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)));
++}
++bool allocateMaskLut(uint8_t *&table,int layers,bool full,size_t &bytes,uint32_t &setup_us) {
++    bytes=vl::maskLutStorageBytes(layers,full);
++    if(!bytes) return false;
++    const int64_t start=esp_timer_get_time();
++    table=static_cast<uint8_t *>(heap_caps_malloc(bytes,MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT));
++    if(!table) return false;
++    if(!vl::buildMaskChannelLut(table,bytes,layers,full)) {
++        heap_caps_free(table); table=nullptr; return false;
++    }
++    setup_us=static_cast<uint32_t>(esp_timer_get_time()-start);
++    logMaskLutMemory(layers,full,bytes);
++    return true;
++}
++void generateMaskTile(uint16_t *tile,int y,int rows,uint32_t frame,int layers,bool fast,bool wire,
++                      const uint8_t *mask_lut=nullptr,bool full_lut=false) {
+     if(fast && wire && g_mode==3 && g_render_worker) {
+         g_render_job={tile+kWidth*(rows/2),y+rows/2,rows/2,vl::Scene::Plasma,nullptr,frame,true,
+-                      false,vl::CompositeScene::DualField,true,layers};
++                      false,vl::CompositeScene::DualField,true,layers,mask_lut,full_lut};
+         xTaskNotifyGive(g_render_worker);
+-        renderMaskTileDirect(tile,y,rows/2,frame,layers,true,true);
++        renderMaskTileDirect(tile,y,rows/2,frame,layers,true,true,mask_lut,full_lut);
+         ulTaskNotifyTake(pdTRUE,portMAX_DELAY);
+-    } else renderMaskTileDirect(tile,y,rows,frame,layers,fast,wire);
++    } else renderMaskTileDirect(tile,y,rows,frame,layers,fast,wire,mask_lut,full_lut);
+ }
+ struct MaskFrameTimes { FrameTimes frame; uint32_t fill_us=0; };
+-MaskFrameTimes renderMaskFrame(int layers,bool fast,bool pipeline,uint32_t frame) {
++MaskFrameTimes renderMaskFrame(int layers,bool fast,bool pipeline,uint32_t frame,
++                               const uint8_t *mask_lut=nullptr,bool full_lut=false) {
+     MaskFrameTimes out;
+     const int64_t begin=esp_timer_get_time();
+     vl::fillMaskPlanes(g_mask_planes,layers,frame);
+@@ -1318,7 +1351,7 @@ MaskFrameTimes renderMaskFrame(int layers,bool fast,bool pipeline,uint32_t frame
+     for(int y=0;y<kHeight;y+=g_rows) {
+         uint16_t *tile=g_tiles[(y/g_rows)&1];
+         int64_t stamp=esp_timer_get_time();
+-        generateMaskTile(tile,y,g_rows,frame,layers,fast,true);
++        generateMaskTile(tile,y,g_rows,frame,layers,fast,true,mask_lut,full_lut);
+         out.frame.compute_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp);
+         if(pending) { stamp=esp_timer_get_time(); lcd.waitDMA();
+             out.frame.submit_wait_us+=static_cast<uint32_t>(esp_timer_get_time()-stamp); }
+@@ -1363,6 +1396,108 @@ void runMaskCheck() {
+     Serial.println("END,MASKCHECK");
+ }
+ 
++void runMaskLutCheck() {
++    Serial.println("BEGIN,MASKLUTCHECK");
++    Serial.printf("MASK_LUT_CHECK_CONTEXT,mode=%d,rows=%d,worker=%u,phases=0:1:17:255:65535\n",
++                  g_mode,g_rows,g_mode==3 && g_render_worker);
++    bool okay=true;
++    uint64_t pixels_per_variant=0;
++    const uint32_t phases[]={0U,1U,17U,255U,65535U};
++    for(int layers:kMaskLayerCounts) {
++        if(!allocateMaskPlanes(layers)) { Serial.println("END,MASKLUTCHECK"); return; }
++        uint8_t *grouped_lut=nullptr,*full_lut=nullptr;
++        size_t grouped_bytes=0,full_bytes=0; uint32_t grouped_setup=0,full_setup=0;
++        if(!allocateMaskLut(grouped_lut,layers,false,grouped_bytes,grouped_setup) ||
++           !allocateMaskLut(full_lut,layers,true,full_bytes,full_setup)) {
++            if(grouped_lut) heap_caps_free(grouped_lut);
++            if(full_lut) heap_caps_free(full_lut);
++            releaseMaskPlanes(); Serial.println("ERROR,MASKLUTCHECK,lut_allocation");
++            Serial.println("END,MASKLUTCHECK"); return;
++        }
++        Serial.printf("MASK_LUT_SETUP,mode=grouped,layers=%d,bytes=%lu,setup_us=%lu,hash=%08lx\n",
++                      layers,static_cast<unsigned long>(grouped_bytes),static_cast<unsigned long>(grouped_setup),
++                      static_cast<unsigned long>(maskLutHash(grouped_lut,grouped_bytes)));
++        Serial.printf("MASK_LUT_SETUP,mode=full,layers=%d,bytes=%lu,setup_us=%lu,hash=%08lx\n",
++                      layers,static_cast<unsigned long>(full_bytes),static_cast<unsigned long>(full_setup),
++                      static_cast<unsigned long>(maskLutHash(full_lut,full_bytes)));
++        for(uint32_t phase:phases) {
++            vl::fillMaskPlanes(g_mask_planes,layers,phase);
++            for(int y=0;y<kHeight;y+=g_rows) {
++                const size_t pixels=static_cast<size_t>(kWidth)*g_rows;
++                vl::renderFast(g_tiles[1],0,y,kWidth,g_rows,vl::Scene::Plasma,nullptr,phase,false);
++                vl::applyMaskPlanesReference(g_tiles[1],g_tiles[1],g_mask_read,static_cast<size_t>(y)*kWidth,pixels,layers);
++                renderMaskTileDirect(g_tiles[0],y,g_rows,phase,layers,true,false,grouped_lut,false);
++                if(memcmp(g_tiles[0],g_tiles[1],pixels*sizeof(uint16_t))!=0) okay=false;
++                renderMaskTileDirect(g_tiles[0],y,g_rows,phase,layers,true,false,full_lut,true);
++                if(memcmp(g_tiles[0],g_tiles[1],pixels*sizeof(uint16_t))!=0) okay=false;
++                generateMaskTile(g_tiles[0],y,g_rows,phase,layers,true,true,grouped_lut,false);
++                for(size_t i=0;i<pixels;++i)
++                    if(g_tiles[0][i]!=static_cast<uint16_t>((g_tiles[1][i]>>8)|(g_tiles[1][i]<<8))) okay=false;
++                generateMaskTile(g_tiles[0],y,g_rows,phase,layers,true,true,full_lut,true);
++                for(size_t i=0;i<pixels;++i)
++                    if(g_tiles[0][i]!=static_cast<uint16_t>((g_tiles[1][i]>>8)|(g_tiles[1][i]<<8))) okay=false;
++                pixels_per_variant+=pixels;
++                delay(1);
++            }
++        }
++        heap_caps_free(grouped_lut); heap_caps_free(full_lut);
++        releaseMaskPlanes();
++    }
++    Serial.printf("MASKLUTCHECK_RESULT,%s,pixels_per_variant=%llu,variants=grouped_direct:full_direct:grouped_wire_worker:full_wire_worker,comparisons=%llu,scope=full_logical_frames\n",
++                  okay ? "PASS" : "FAIL",static_cast<unsigned long long>(pixels_per_variant),
++                  static_cast<unsigned long long>(pixels_per_variant*4U));
++    Serial.println("END,MASKLUTCHECK");
++}
++
++void runMaskLutKernels() {
++    Serial.println("BEGIN,MASKLUTKERNELS");
++    Serial.printf("MASK_LUT_KERNEL_CONTEXT,width=320,height=240,layers=1:2:4:8,sizes=8:16,methods=mask-fast:grouped-lut:full-lut,samples=256,repetitions=3,warmups=3,order=cyclic-by-repetition\n");
++    uint32_t samples[kKernelSamples];
++    for(int layers:kMaskLayerCounts) {
++        if(!allocateMaskPlanes(layers)) { Serial.println("END,MASKLUTKERNELS"); return; }
++        uint8_t *grouped_lut=nullptr,*full_lut=nullptr;
++        size_t grouped_bytes=0,full_bytes=0; uint32_t grouped_setup=0,full_setup=0;
++        if(!allocateMaskLut(grouped_lut,layers,false,grouped_bytes,grouped_setup) ||
++           !allocateMaskLut(full_lut,layers,true,full_bytes,full_setup)) {
++            if(grouped_lut) heap_caps_free(grouped_lut); if(full_lut) heap_caps_free(full_lut);
++            releaseMaskPlanes(); Serial.println("ERROR,MASKLUTKERNELS,lut_allocation");
++            Serial.println("END,MASKLUTKERNELS"); return;
++        }
++        Serial.printf("MASK_LUT_SETUP,mode=grouped,layers=%d,bytes=%lu,setup_us=%lu,hash=%08lx\n",
++                      layers,static_cast<unsigned long>(grouped_bytes),static_cast<unsigned long>(grouped_setup),
++                      static_cast<unsigned long>(maskLutHash(grouped_lut,grouped_bytes)));
++        Serial.printf("MASK_LUT_SETUP,mode=full,layers=%d,bytes=%lu,setup_us=%lu,hash=%08lx\n",
++                      layers,static_cast<unsigned long>(full_bytes),static_cast<unsigned long>(full_setup),
++                      static_cast<unsigned long>(maskLutHash(full_lut,full_bytes)));
++        vl::fillMaskPlanes(g_mask_planes,layers,17U);
++        for(int size=0;size<2;++size) {
++            const int rows=size ? 16 : 8; const size_t pixels=static_cast<size_t>(kWidth)*rows;
++            for(int rep=0;rep<kKernelReps;++rep) for(int order=0;order<3;++order) {
++                const int method=(order+rep)%3;
++                const uint32_t frame=17U+static_cast<uint32_t>(rep);
++                vl::fillMaskPlanes(g_mask_planes,layers,frame);
++                vl::renderFast(g_tiles[0],0,112,kWidth,rows,vl::Scene::Plasma,nullptr,frame,false);
++                auto apply=[&]() {
++                    if(method==0) vl::applyMaskPlanesFast(g_tiles[0],g_tiles[1],g_mask_read,112U*kWidth,pixels,layers);
++                    else if(method==1) vl::applyMaskPlanesChannelLut(g_tiles[0],g_tiles[1],g_mask_read,112U*kWidth,pixels,layers,grouped_lut,false);
++                    else vl::applyMaskPlanesChannelLut(g_tiles[0],g_tiles[1],g_mask_read,112U*kWidth,pixels,layers,full_lut,true);
++                };
++                for(int warm=0;warm<3;++warm) apply();
++                for(int i=0;i<kKernelSamples;++i) {
++                    const int64_t start=esp_timer_get_time(); apply();
++                    samples[i]=static_cast<uint32_t>(esp_timer_get_time()-start); delay(1);
++                }
++                const char *name=method==0 ? "mask-fast" : method==1 ? "grouped-lut" : "full-lut";
++                printRaw("MLK",name,layers,size,rep,samples,kKernelSamples);
++                Serial.printf("MASK_LUT_KERNEL_HASH,%s,%d,%d,%d,%08lx\n",name,layers,size,rep,
++                    static_cast<unsigned long>(vl::checksum32(g_tiles[1],pixels*sizeof(uint16_t))));
++            }
++        }
++        heap_caps_free(grouped_lut); heap_caps_free(full_lut); releaseMaskPlanes();
++    }
++    Serial.println("END,MASKLUTKERNELS");
++}
++
+ void runMaskKernels() {
+     Serial.println("BEGIN,MASKKERNELS");
+     Serial.println("MASK_KERNEL_CONTEXT,tile_x=0,tile_y=112,sizes=8:16,mask_frame_bytes=9600,generation=full_planes,apply=precomputed_base_and_planes,samples=256,repetitions=3,warmups=3");
+@@ -1431,6 +1566,60 @@ void runMaskFrames() {
+     Serial.printf("MASK_WORKER,stack_free_bytes=%lu\n",g_render_worker ? static_cast<unsigned long>(uxTaskGetStackHighWaterMark(g_render_worker)) : 0UL);
+     Serial.println("END,MASKFRAMES");
+ }
++void runMaskLutFrames() {
++    constexpr int layers=8;
++    Serial.println("BEGIN,MASKLUTFRAMES");
++    Serial.printf("MASK_LUT_FRAME_CONTEXT,width=320,height=240,layers=8,rows=%d,mode=%d,worker_stack_bytes=%u,worker_policy=%s,methods=mask-fast:grouped-lut:full-lut,fill=included,samples=40,repetitions=3,warmups=3,order=cyclic-by-repetition,hash_scope=final_tile\n",
++                  g_rows,g_mode,g_render_worker ? 3072U : 0U,g_mode==3 ? "split-mask-wire" : "parked");
++    if(!allocateMaskPlanes(layers)) { Serial.println("END,MASKLUTFRAMES"); return; }
++    uint8_t *grouped_lut=nullptr,*full_lut=nullptr;
++    size_t grouped_bytes=0,full_bytes=0; uint32_t grouped_setup=0,full_setup=0;
++    if(!allocateMaskLut(grouped_lut,layers,false,grouped_bytes,grouped_setup) ||
++       !allocateMaskLut(full_lut,layers,true,full_bytes,full_setup)) {
++        if(grouped_lut) heap_caps_free(grouped_lut);
++        if(full_lut) heap_caps_free(full_lut);
++        releaseMaskPlanes(); Serial.println("ERROR,MASKLUTFRAMES,lut_allocation");
++        Serial.println("END,MASKLUTFRAMES"); return;
++    }
++    Serial.printf("MASK_LUT_SETUP,mode=grouped,layers=8,bytes=%lu,setup_us=%lu,hash=%08lx\n",
++                  static_cast<unsigned long>(grouped_bytes),static_cast<unsigned long>(grouped_setup),
++                  static_cast<unsigned long>(maskLutHash(grouped_lut,grouped_bytes)));
++    Serial.printf("MASK_LUT_SETUP,mode=full,layers=8,bytes=%lu,setup_us=%lu,hash=%08lx\n",
++                  static_cast<unsigned long>(full_bytes),static_cast<unsigned long>(full_setup),
++                  static_cast<unsigned long>(maskLutHash(full_lut,full_bytes)));
++    uint32_t total[kFrameSamples],compute[kFrameSamples],fill[kFrameSamples],wait[kFrameSamples],interval[kFrameSamples];
++    uint32_t hashes[3][2][kKernelReps]={};
++    for(int strategy=0;strategy<2;++strategy) for(int rep=0;rep<kKernelReps;++rep) for(int order=0;order<3;++order) {
++        const int method=(order+rep)%3;
++        const uint8_t *lut=method==1 ? grouped_lut : method==2 ? full_lut : nullptr;
++        const bool full=method==2;
++        for(int warm=0;warm<3;++warm) { renderMaskFrame(layers,true,strategy!=0,static_cast<uint32_t>(warm),lut,full); delay(1); }
++        for(int i=0;i<kFrameSamples;++i) {
++            const MaskFrameTimes t=renderMaskFrame(layers,true,strategy!=0,static_cast<uint32_t>(i+rep*17),lut,full);
++            total[i]=t.frame.total_us; compute[i]=t.frame.compute_us; fill[i]=t.fill_us;
++            wait[i]=t.frame.submit_wait_us; interval[i]=t.frame.present_us; delay(1);
++        }
++        uint16_t *last=g_tiles[((kHeight-g_rows)/g_rows)&1];
++        for(int i=0;i<kWidth*g_rows;++i) last[i]=static_cast<uint16_t>((last[i]>>8)|(last[i]<<8));
++        const char *name=method==0 ? "mask-fast" : method==1 ? "grouped-lut" : "full-lut";
++        hashes[method][strategy][rep]=vl::checksum32(last,kWidth*g_rows*sizeof(uint16_t));
++        Serial.printf("MASK_LUT_FRAME_HASH,%s,%d,%d,%d,%08lx\n",name,layers,strategy,rep,
++                      static_cast<unsigned long>(hashes[method][strategy][rep]));
++        printRaw("MLFR",name,layers,strategy,rep,total,kFrameSamples);
++        printRaw("MLFC",name,layers,strategy,rep,compute,kFrameSamples);
++        printRaw("MLFU",name,layers,strategy,rep,fill,kFrameSamples);
++        printRaw("MLFW",name,layers,strategy,rep,wait,kFrameSamples);
++        printRaw("MLFI",name,layers,strategy,rep,interval,kFrameSamples);
++    }
++    bool same=true;
++    for(int method=0;method<3;++method) for(int strategy=0;strategy<2;++strategy) for(int rep=0;rep<kKernelReps;++rep)
++        same &= hashes[method][strategy][rep]==hashes[0][0][rep];
++    Serial.printf("MASK_LUT_FRAME_RESULT,%s,output_hashes=matched\n",same ? "PASS" : "FAIL");
++    Serial.printf("MASK_LUT_WORKER,stack_free_bytes=%lu\n",g_render_worker ? static_cast<unsigned long>(uxTaskGetStackHighWaterMark(g_render_worker)) : 0UL);
++    heap_caps_free(grouped_lut); heap_caps_free(full_lut); releaseMaskPlanes();
++    Serial.println("END,MASKLUTFRAMES");
++}
++
+ void runMaskStress(uint32_t seconds) {
+     if(!seconds) seconds=240;
+     seconds=std::min(seconds,7200U);
+@@ -1459,6 +1648,109 @@ void runMaskStress(uint32_t seconds) {
+     Serial.println("END,MASKSTRESS");
+ }
+ 
++void runMaskLutStress(char *args) {
++    while(*args==' ' || *args=='\t') ++args;
++    char *method=args;
++    while(*args && *args!=' ' && *args!='\t') ++args;
++    if(*args) *args++='\0';
++    while(*args==' ' || *args=='\t') ++args;
++    if(strcmp(method,"fast")!=0 && strcmp(method,"grouped")!=0) {
++        Serial.println("ERROR,MASKLUTSTRESS,method_fast_or_grouped_required"); return;
++    }
++    uint32_t seconds=120;
++    if(*args) {
++        if(*args<'0' || *args>'9') { Serial.println("ERROR,MASKLUTSTRESS,seconds_uint_required"); return; }
++        char *end=nullptr; const unsigned long value=strtoul(args,&end,10);
++        while(*end==' ' || *end=='\t') ++end;
++        if(*end || value<1 || value>7200) { Serial.println("ERROR,MASKLUTSTRESS,seconds_1_to_7200_required"); return; }
++        seconds=static_cast<uint32_t>(value);
++    }
++
++    constexpr int layers=8;
++    const bool use_lut=strcmp(method,"grouped")==0;
++    const char *name=use_lut ? "grouped-lut" : "mask-fast";
++    const size_t free_before=heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
++    const size_t largest_before=heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
++    Serial.printf("BEGIN,MASKLUTSTRESS,seconds=%lu,rows=%d,mode=%d,method=%s,layers=8,pipeline=1,fill=1,worker_stack_bytes=%u,interval=software_completion,warmup_intervals_discarded=1\n",
++                  static_cast<unsigned long>(seconds),g_rows,g_mode,name,
++                  g_render_worker ? 3072U : 0U);
++    if(!allocateMaskPlanes(layers)) { Serial.println("END,MASKLUTSTRESS"); return; }
++
++    uint8_t *lut=nullptr; size_t table_bytes=0; uint32_t setup_us=0;
++    if(use_lut) {
++        if(!allocateMaskLut(lut,layers,false,table_bytes,setup_us)) {
++            releaseMaskPlanes(); Serial.println("ERROR,MASKLUTSTRESS,lut_allocation");
++            Serial.println("END,MASKLUTSTRESS"); return;
++        }
++        Serial.printf("MASK_LUT_SETUP,mode=grouped,layers=8,bytes=%lu,setup_us=%lu,hash=%08lx\n",
++                      static_cast<unsigned long>(table_bytes),static_cast<unsigned long>(setup_us),
++                      static_cast<unsigned long>(maskLutHash(lut,table_bytes)));
++    }
++
++    const int64_t start=esp_timer_get_time();
++    int64_t window_start=start;
++    uint32_t frames=0,interval_samples=0,window_frames=0,window_samples=0,window_index=0;
++    uint64_t interval_sum=0,window_sum=0;
++    uint32_t interval_min=UINT32_MAX,interval_max=0,window_min=UINT32_MAX,window_max=0;
++    bool stopped=false;
++    auto printWindow=[&](int64_t now) {
++        if(!window_frames) return;
++        const uint64_t elapsed=static_cast<uint64_t>(now-start);
++        Serial.printf("MASKLUTSTRESS_WINDOW,method=%s,index=%lu,elapsed_ms=%lu,frames=%lu,samples=%lu,mean_interval_us=%llu,min_interval_us=%lu,max_interval_us=%lu,free=%lu,largest=%lu\n",
++                      name,static_cast<unsigned long>(window_index++),
++                      static_cast<unsigned long>(elapsed/1000),static_cast<unsigned long>(window_frames),
++                      static_cast<unsigned long>(window_samples),
++                      static_cast<unsigned long long>(window_samples ? window_sum/window_samples : 0),
++                      static_cast<unsigned long>(window_samples ? window_min : 0),
++                      static_cast<unsigned long>(window_max),
++                      static_cast<unsigned long>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
++                      static_cast<unsigned long>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)));
++        window_start=now; window_frames=window_samples=0; window_sum=0;
++        window_min=UINT32_MAX; window_max=0;
++    };
++    while(static_cast<uint64_t>(esp_timer_get_time()-start)<static_cast<uint64_t>(seconds)*1000000ULL && !stopped) {
++        const MaskFrameTimes t=renderMaskFrame(layers,true,true,frames++,lut,false);
++        ++window_frames;
++        if(frames>1 && t.frame.present_us) {
++            const uint32_t interval=t.frame.present_us;
++            ++interval_samples; ++window_samples;
++            interval_sum+=interval; window_sum+=interval;
++            interval_min=std::min(interval_min,interval); interval_max=std::max(interval_max,interval);
++            window_min=std::min(window_min,interval); window_max=std::max(window_max,interval);
++        }
++        delay(1);
++        if(Serial.available()) {
++            String command=Serial.readStringUntil('\n'); command.trim();
++            stopped=command.equalsIgnoreCase("STOP");
++        }
++        const int64_t now=esp_timer_get_time();
++        if(now-window_start>=60000000LL) printWindow(now);
++    }
++    const int64_t end=esp_timer_get_time();
++    printWindow(end);
++    uint16_t *last=g_tiles[((kHeight-g_rows)/g_rows)&1];
++    for(int i=0;i<kWidth*g_rows;++i) last[i]=static_cast<uint16_t>((last[i]>>8)|(last[i]<<8));
++    const uint32_t output_hash=vl::checksum32(last,kWidth*g_rows*sizeof(uint16_t));
++    if(lut) heap_caps_free(lut);
++    releaseMaskPlanes();
++    const size_t free_after=heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
++    const size_t largest_after=heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
++    const bool heap_ok=heap_caps_check_integrity_all(true);
++    Serial.printf("MASKLUTSTRESS_END,method=%s,elapsed_us=%llu,frames=%lu,interval_samples=%lu,mean_interval_us=%llu,min_interval_us=%lu,max_interval_us=%lu,stopped=%u,heap_ok=%u,free_before=%lu,free_after=%lu,largest_before=%lu,largest_after=%lu,table_bytes=%lu,setup_us=%lu,final_tile_hash=%08lx\n",
++                  name,static_cast<unsigned long long>(end-start),static_cast<unsigned long>(frames),
++                  static_cast<unsigned long>(interval_samples),
++                  static_cast<unsigned long long>(interval_samples ? interval_sum/interval_samples : 0),
++                  static_cast<unsigned long>(interval_samples ? interval_min : 0),
++                  static_cast<unsigned long>(interval_max),stopped,heap_ok,
++                  static_cast<unsigned long>(free_before),static_cast<unsigned long>(free_after),
++                  static_cast<unsigned long>(largest_before),static_cast<unsigned long>(largest_after),
++                  static_cast<unsigned long>(table_bytes),static_cast<unsigned long>(setup_us),
++                  static_cast<unsigned long>(output_hash));
++    Serial.printf("MASK_LUT_WORKER,stack_free_bytes=%lu\n",
++                  g_render_worker ? static_cast<unsigned long>(uxTaskGetStackHighWaterMark(g_render_worker)) : 0UL);
++    Serial.println("END,MASKLUTSTRESS");
++}
++
+ void runSnapshot(char *args) {
+     while(*args==' ' || *args=='\t') ++args;
+     char *name=args;
+@@ -1521,7 +1813,7 @@ void printHelp() {
+     Serial.println("COMMANDS,ID,SELFTEST,VERIFY,STOP,REBOOT,MODE 0..5,ROWS 4|8|16,MEM,KERNELS,OPT,LCD,PARTIAL,SCENES,CORES,SCROLL,STRESS seconds,DEMO plasma|interference|cellular|feedback,HELP");
+     Serial.println("NOTE,graphics-only,no radios,no audio,no overclocking,RGB565 320x240,ILI9341 SPI2 40MHz");
+     Serial.println("COMPOSITING,COMPCHECK,COMPBLEND,COMPKERNELS,COMPOSITE,COMPSTRESS seconds");
+-    Serial.println("MASKS,MASKCHECK,MASKKERNELS,MASKFRAMES,MASKSTRESS seconds");
++    Serial.println("MASKS,MASKCHECK,MASKLUTCHECK,MASKKERNELS,MASKLUTKERNELS,MASKFRAMES,MASKLUTFRAMES,MASKSTRESS seconds,MASKLUTSTRESS fast|grouped [seconds]");
+     Serial.println("SNAPSHOT,SNAP composite-name|mask-1|mask-2|mask-4|mask-8 [frame_uint32]");
+ }
+ 
+@@ -1570,9 +1862,13 @@ void handleCommand(char *line) {
+     else if (strcasecmp(line,"COMPOSITE")==0) runCompositeSweep();
+     else if (strncasecmp(line,"COMPSTRESS",10)==0) runCompositeStress(static_cast<uint32_t>(strtoul(line+10,nullptr,10)));
+     else if (strcasecmp(line,"MASKCHECK")==0) runMaskCheck();
++    else if (strcasecmp(line,"MASKLUTCHECK")==0) runMaskLutCheck();
+     else if (strcasecmp(line,"MASKKERNELS")==0) runMaskKernels();
++    else if (strcasecmp(line,"MASKLUTKERNELS")==0) runMaskLutKernels();
+     else if (strcasecmp(line,"MASKFRAMES")==0) runMaskFrames();
+-    else if (strncasecmp(line,"MASKSTRESS",10)==0) runMaskStress(static_cast<uint32_t>(strtoul(line+10,nullptr,10)));
++    else if (strcasecmp(line,"MASKLUTFRAMES")==0) runMaskLutFrames();
++    else if (strncasecmp(line,"MASKLUTSTRESS",13)==0 && (line[13]=='\0' || line[13]==' ' || line[13]=='\t')) runMaskLutStress(line+13);
++    else if (strncasecmp(line,"MASKSTRESS",10)==0 && (line[10]=='\0' || line[10]==' ' || line[10]=='\t')) runMaskStress(static_cast<uint32_t>(strtoul(line+10,nullptr,10)));
+     else if (strncasecmp(line,"SNAP ",5)==0) runSnapshot(line+5);
+     else if (strcasecmp(line, "CORES") == 0) runCoreSweep();
+     else if (strcasecmp(line, "SCROLL") == 0) runHardwareScroll();
+diff --git a/experiments/physical-envelope-001/src/mask_kernels.cpp b/experiments/physical-envelope-001/src/mask_kernels.cpp
+index 2c3d21b8..784361c2 100644
+--- a/experiments/physical-envelope-001/src/mask_kernels.cpp
++++ b/experiments/physical-envelope-001/src/mask_kernels.cpp
+@@ -100,6 +100,47 @@ inline uint16_t applyFastOperation(uint16_t pixel, unsigned layer) {
+     }
+ }
+ 
++inline uint8_t applyChannelOperation(uint8_t value, unsigned layer,
++                                     unsigned channel) {
++    static constexpr uint8_t maxima[3] = {31U, 63U, 31U};
++    const uint8_t maximum = maxima[channel];
++    switch (layer & 3U) {
++    case 0U:
++        return static_cast<uint8_t>(maximum - value);
++    case 1U:
++        return static_cast<uint8_t>(value >> 1U);
++    case 2U: {
++        const uint16_t tint = kTints565[layer];
++        const unsigned shift = channel == 0U ? 11U : channel == 1U ? 5U : 0U;
++        const uint8_t tint_value = static_cast<uint8_t>((tint >> shift) & maximum);
++        return static_cast<uint8_t>((static_cast<unsigned>(value) + tint_value) >> 1U);
++    }
++    default:
++        return channel == 1U ? static_cast<uint8_t>(maximum - value) : value;
++    }
++}
++
++void buildChannelGroup(uint8_t *table, int first_layer, int layer_count) {
++    const size_t pattern_count = static_cast<size_t>(1U) << layer_count;
++    static constexpr uint8_t maxima[3] = {31U, 63U, 31U};
++    static constexpr size_t offsets[3] = {0U, 32U, 96U};
++    for (size_t pattern = 0; pattern < pattern_count; ++pattern) {
++        uint8_t *const row = table + pattern * 128U;
++        for (unsigned channel = 0; channel < 3U; ++channel) {
++            for (unsigned initial = 0; initial <= maxima[channel]; ++initial) {
++                uint8_t value = static_cast<uint8_t>(initial);
++                for (int bit = 0; bit < layer_count; ++bit) {
++                    if ((pattern & (static_cast<size_t>(1U) << bit)) != 0U) {
++                        value = applyChannelOperation(value,
++                            static_cast<unsigned>(first_layer + bit), channel);
++                    }
++                }
++                row[offsets[channel] + initial] = value;
++            }
++        }
++    }
++}
++
+ bool validApplyArguments(const uint16_t *base, uint16_t *dst,
+                          const uint8_t *const *planes, size_t bit_offset,
+                          size_t pixels, int layers) {
+@@ -203,4 +244,86 @@ void applyMaskPlanesFast(const uint16_t *base, uint16_t *dst,
+     }
+ }
+ 
++size_t maskLutStorageBytes(int layers, bool full_table) {
++    if (!supportedLayerCount(layers)) return 0U;
++    if (full_table || layers <= 4) {
++        return (static_cast<size_t>(1U) << layers) * 128U;
++    }
++    return 2U * 16U * 128U;
++}
++
++bool buildMaskChannelLut(uint8_t *table, size_t table_bytes,
++                         int layers, bool full_table) {
++    const size_t required = maskLutStorageBytes(layers, full_table);
++    if (required == 0U || table == nullptr || table_bytes < required) return false;
++    if (full_table || layers <= 4) {
++        buildChannelGroup(table, 0, layers);
++    } else {
++        constexpr size_t group_bytes = 16U * 128U;
++        buildChannelGroup(table, 0, 4);
++        buildChannelGroup(table + group_bytes, 4, 4);
++    }
++    return true;
++}
++
++void applyMaskPlanesChannelLut(const uint16_t *base, uint16_t *dst,
++                               const uint8_t *const *planes,
++                               size_t bit_offset, size_t pixels, int layers,
++                               const uint8_t *table, bool full_table) {
++    if (!validApplyArguments(base, dst, planes, bit_offset, pixels, layers) ||
++        table == nullptr || maskLutStorageBytes(layers, full_table) == 0U) return;
++
++    constexpr size_t group_bytes = 16U * 128U;
++    const size_t grouped_layers = layers < 4 ? static_cast<size_t>(layers) : 4U;
++    const uint8_t *const high_table = !full_table && layers > 4
++                                    ? table + group_bytes : nullptr;
++    size_t offset = 0;
++    while (offset < pixels) {
++        const size_t count = (pixels - offset) < 8U ? pixels - offset : 8U;
++        const size_t first_bit = bit_offset + offset;
++        uint8_t mask_bytes[kMaskMaxLayers] = {0};
++        uint8_t any_mask = 0;
++        for (int layer = 0; layer < layers; ++layer) {
++            mask_bytes[layer] = loadMaskByte(planes[layer], first_bit, count);
++            any_mask = static_cast<uint8_t>(any_mask | mask_bytes[layer]);
++        }
++        if (any_mask == 0U) {
++            if (dst != base) {
++                for (size_t bit = 0; bit < count; ++bit) dst[offset + bit] = base[offset + bit];
++            }
++            offset += count;
++            continue;
++        }
++        for (size_t bit = 0; bit < count; ++bit) {
++            const uint8_t bit_mask = static_cast<uint8_t>(1U << bit);
++            size_t low_pattern = 0U;
++            size_t high_pattern = 0U;
++            const size_t pattern_layers = full_table ? static_cast<size_t>(layers) : grouped_layers;
++            for (size_t layer = 0; layer < pattern_layers; ++layer) {
++                low_pattern |= static_cast<size_t>((mask_bytes[layer] & bit_mask) != 0U) << layer;
++            }
++            if (!full_table && layers > 4) {
++                for (size_t layer = 4U; layer < 8U; ++layer) {
++                    high_pattern |= static_cast<size_t>((mask_bytes[layer] & bit_mask) != 0U) << (layer - 4U);
++                }
++            }
++            const uint16_t pixel = base[offset + bit];
++            const size_t low_index = low_pattern * 128U;
++            uint8_t red = table[low_index + ((pixel >> 11U) & 31U)];
++            uint8_t green = table[low_index + 32U + ((pixel >> 5U) & 63U)];
++            uint8_t blue = table[low_index + 96U + (pixel & 31U)];
++            if (!full_table && high_table != nullptr) {
++                const size_t high_index = high_pattern * 128U;
++                red = high_table[high_index + red];
++                green = high_table[high_index + 32U + green];
++                blue = high_table[high_index + 96U + blue];
++            }
++            dst[offset + bit] = static_cast<uint16_t>((static_cast<uint16_t>(red) << 11U) |
++                                                       (static_cast<uint16_t>(green) << 5U) |
++                                                       blue);
++        }
++        offset += count;
++    }
++}
++
+ } // namespace vl
+diff --git a/experiments/physical-envelope-001/src/mask_kernels.h b/experiments/physical-envelope-001/src/mask_kernels.h
+index 20f81e96..f3e8cd78 100644
+--- a/experiments/physical-envelope-001/src/mask_kernels.h
++++ b/experiments/physical-envelope-001/src/mask_kernels.h
+@@ -42,4 +42,20 @@ void applyMaskPlanesFast(const uint16_t *base, uint16_t *dst,
+                          const uint8_t *const *planes,
+                          size_t bit_offset, size_t pixels, int layers);
+ 
++// Exact channel-separated lookup candidates for the ordered operator chain.
++// `full_table=true` stores one 2^layers by 128-byte channel table. The grouped
++// form stores one table per four-layer group; for eight layers this is 4096 B
++// rather than the full table's 32768 B, with an additional dependent lookup.
++// Tables are caller-owned, internal byte memory is recommended on ESP32, and
++// their setup and retained memory must be included in target comparisons.
++// Pass a table allocated with at least maskLutStorageBytes(layers, full_table)
++// bytes; it must remain alive and unchanged for the duration of each apply.
++size_t maskLutStorageBytes(int layers, bool full_table);
++bool buildMaskChannelLut(uint8_t *table, size_t table_bytes,
++                         int layers, bool full_table);
++void applyMaskPlanesChannelLut(const uint16_t *base, uint16_t *dst,
++                               const uint8_t *const *planes,
++                               size_t bit_offset, size_t pixels, int layers,
++                               const uint8_t *table, bool full_table);
++
+ } // namespace vl
+diff --git a/experiments/physical-envelope-001/tools/analyze.py b/experiments/physical-envelope-001/tools/analyze.py
+index 3cce8499..11aca692 100644
+--- a/experiments/physical-envelope-001/tools/analyze.py
++++ b/experiments/physical-envelope-001/tools/analyze.py
+@@ -12,7 +12,7 @@ groups = defaultdict(list)
+ with (a.capture / 'serial-rx.bin').open(encoding='utf-8', errors='replace') as f:
+     for line in f:
+         row = line.strip().split(',')
+-        if row[0] not in {'KR', 'LCR', 'PRAW', 'FR', 'FRC', 'FRW', 'FRI', 'FRB', 'COR', 'SCR', 'CKR', 'CBR', 'CFR', 'CFC', 'CFW', 'CFI', 'MKR', 'MGR', 'MFR', 'MFC', 'MFU', 'MFW', 'MFI'}: continue
++        if row[0] not in {'KR', 'LCR', 'PRAW', 'FR', 'FRC', 'FRW', 'FRI', 'FRB', 'COR', 'SCR', 'CKR', 'CBR', 'CFR', 'CFC', 'CFW', 'CFI', 'MKR', 'MGR', 'MFR', 'MFC', 'MFU', 'MFW', 'MFI', 'MLK', 'MLFR', 'MLFC', 'MLFU', 'MLFW', 'MLFI'}: continue
+         n = int(row[5])
+         values = list(map(int, row[6:]))
+         if len(values) != n: raise ValueError('Truncated sample record')
+diff --git a/experiments/physical-envelope-001/tools/audit_campaign.py b/experiments/physical-envelope-001/tools/audit_campaign.py
+index b434ca53..734b2322 100644
+--- a/experiments/physical-envelope-001/tools/audit_campaign.py
++++ b/experiments/physical-envelope-001/tools/audit_campaign.py
+@@ -20,7 +20,7 @@ def add_image(data,manifest,origin):
+     build=next((b for b in manifest['builds'] if b.get('firmware_sha256',b.get('sha256','')).lower()==digest),None)
+     if not build: raise ValueError('Image differs from manifest: '+str(origin))
+     images[digest]={'source_digest':manifest.get('source_digest'),'origin':str(origin)}
+-for directory in ['baseline-image','iteration1-image','iteration2-image','prefetch-image','composite-image','core-masks-image']:
++for directory in ['baseline-image','iteration1-image','iteration2-image','prefetch-image','composite-image','core-masks-image','lut-target-o3-image']:
+     root=ROOT/'evidence'/directory
+     manifest=json.loads((root/'build-manifest.json').read_text())
+     for image in root.glob('*.bin'): add_image(image.read_bytes(),manifest,image)
+@@ -63,7 +63,7 @@ for path in sorted((ROOT/'evidence').glob('*/receipt.json')):
+     frames=0
+     for line in raw.decode(errors='replace').splitlines():
+         parts=line.split(',')
+-        if parts[0] in {'KR','LCR','FR','FRC','FRW','FRI','FRB','COR','SCR','PRAW','CKR','CBR','CFR','CFC','CFW','CFI','MKR','MGR','MFR','MFC','MFU','MFW','MFI'}:
++        if parts[0] in {'KR','LCR','FR','FRC','FRW','FRI','FRB','COR','SCR','PRAW','CKR','CBR','CFR','CFC','CFW','CFI','MKR','MGR','MFR','MFC','MFU','MFW','MFI','MLK','MLFR','MLFC','MLFU','MLFW','MLFI'}:
+             assert len(parts)==6+int(parts[5]),(path,parts[0])
+             if parts[0]=='FR': frames+=int(parts[5])
+         if parts[0]=='OPT_HASH': hashes[(parts[1],parts[2],parts[3])]=parts[4]
+diff --git a/experiments/physical-envelope-001/tools/capture.py b/experiments/physical-envelope-001/tools/capture.py
+index 19bbef2b..747c217d 100644
+--- a/experiments/physical-envelope-001/tools/capture.py
++++ b/experiments/physical-envelope-001/tools/capture.py
+@@ -9,10 +9,13 @@ import time
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ RAW_TAGS = {'KR', 'LCR', 'PRAW', 'FR', 'FRC', 'FRW', 'FRI', 'FRB', 'COR', 'SCR', 'CKR', 'CBR', 'CFR', 'CFC', 'CFW', 'CFI',
+-            'MKR', 'MGR', 'MFR', 'MFC', 'MFU', 'MFW', 'MFI'}
+-MASK_COMMANDS = {'MASKCHECK', 'MASKKERNELS', 'MASKFRAMES', 'MASKSTRESS'}
+-MASK_RAW_TAGS = {'MKR', 'MGR', 'MFR', 'MFC', 'MFU', 'MFW', 'MFI'}
+-MASK_HASH_TAGS = {'MASK_KERNEL_HASH', 'MASK_GEN_HASH', 'MASK_FRAME_HASH'}
++            'MKR', 'MGR', 'MFR', 'MFC', 'MFU', 'MFW', 'MFI', 'MLK', 'MLFR', 'MLFC', 'MLFU', 'MLFW', 'MLFI'}
++MASK_COMMANDS = {'MASKCHECK', 'MASKKERNELS', 'MASKFRAMES', 'MASKSTRESS',
++                 'MASKLUTCHECK', 'MASKLUTKERNELS', 'MASKLUTFRAMES', 'MASKLUTSTRESS'}
++MASK_RAW_TAGS = {'MKR', 'MGR', 'MFR', 'MFC', 'MFU', 'MFW', 'MFI',
++                 'MLK', 'MLFR', 'MLFC', 'MLFU', 'MLFW', 'MLFI'}
++MASK_HASH_TAGS = {'MASK_KERNEL_HASH', 'MASK_GEN_HASH', 'MASK_FRAME_HASH',
++                  'MASK_LUT_KERNEL_HASH', 'MASK_LUT_FRAME_HASH'}
+ MASK_LAYERS = ('1', '2', '4', '8')
+ MASK_METHODS = ('mask-reference', 'mask-fast')
+ COMPOSITE_COMMANDS = {'COMPCHECK', 'COMPBLEND', 'COMPKERNELS', 'COMPOSITE', 'COMPSTRESS'}
+@@ -221,6 +224,50 @@ def mask_memory(records, expected_layers=None):
+     return allocations
+ 
+ 
++def _validate_lut_setups(records, layer_counts):
++    found = {}
++    for line in records:
++        if not line.startswith('MASK_LUT_SETUP,'):
++            continue
++        fields = _fields(line)
++        mode, layers = fields.get('mode'), fields.get('layers')
++        if mode not in {'grouped', 'full'} or layers not in layer_counts or (mode, layers) in found:
++            raise RuntimeError('Duplicate/unexpected LUT setup record')
++        expected_bytes = (4096 if mode == 'grouped' and layers == '8'
++                          else 128 * (1 << int(layers)))
++        if (int(fields.get('bytes', '-1')) != expected_bytes
++                or int(fields.get('setup_us', '-1')) < 0
++                or not re.fullmatch(r'[0-9a-fA-F]{8}', fields.get('hash', ''))):
++            raise RuntimeError('Invalid LUT setup size, duration or hash')
++        found[(mode, layers)] = fields
++    expected = set(itertools.product(('grouped', 'full'), layer_counts))
++    if found.keys() != expected:
++        raise RuntimeError('Incomplete LUT setup records')
++
++
++def _validate_lut_memory(records, layer_counts):
++    found, order = {}, []
++    for line in records:
++        if not line.startswith('MASK_LUT_MEMORY,'):
++            continue
++        fields = _fields(line)
++        mode, layers = fields.get('mode'), fields.get('layers')
++        if mode not in {'grouped', 'full'} or layers not in layer_counts or (mode, layers) in found:
++            raise RuntimeError('Duplicate/unexpected LUT memory record')
++        expected_bytes = (4096 if mode == 'grouped' and layers == '8'
++                          else 128 * (1 << int(layers)))
++        free, largest = int(fields.get('free', '-1')), int(fields.get('largest', '-1'))
++        if (int(fields.get('bytes', '-1')) != expected_bytes
++                or free <= 0 or not 0 <= largest <= free):
++            raise RuntimeError('Invalid LUT memory evidence')
++        found[(mode, layers)] = fields
++        order.append((mode, layers))
++    expected = set(itertools.product(('grouped', 'full'), layer_counts))
++    expected_order = [(mode, layer) for layer in layer_counts for mode in ('grouped', 'full')]
++    if found.keys() != expected or order != expected_order:
++        raise RuntimeError('Incomplete LUT memory records')
++
++
+ def validate_mask_records(command, records):
+     name = command.split()[0].upper()
+     if name not in MASK_COMMANDS:
+@@ -230,21 +277,49 @@ def validate_mask_records(command, records):
+         raise RuntimeError('Need exactly one matching mask command block')
+     records = blocks[0][1]
+     allowed = {'MASKKERNELS': ({'MKR', 'MGR'}, {'MASK_KERNEL_HASH', 'MASK_GEN_HASH'}),
+-               'MASKFRAMES': ({'MFR', 'MFC', 'MFU', 'MFW', 'MFI'}, {'MASK_FRAME_HASH'})}
++               'MASKFRAMES': ({'MFR', 'MFC', 'MFU', 'MFW', 'MFI'}, {'MASK_FRAME_HASH'}),
++               'MASKLUTKERNELS': ({'MLK'}, {'MASK_LUT_KERNEL_HASH'}),
++               'MASKLUTFRAMES': ({'MLFR', 'MLFC', 'MLFU', 'MLFW', 'MLFI'}, {'MASK_LUT_FRAME_HASH'})}
+     raw_tags, hash_tags = allowed.get(name, (set(), set()))
+     for line in records:
+         tag = line.split(',')[0]
++        if (tag in {'MASK_LUT_SETUP', 'MASK_LUT_MEMORY'}
++                and name not in {'MASKLUTCHECK', 'MASKLUTKERNELS', 'MASKLUTFRAMES', 'MASKLUTSTRESS'}):
++            raise RuntimeError('Unexpected LUT allocation evidence')
+         if ((tag in MASK_RAW_TAGS and tag not in raw_tags)
+                 or (tag in MASK_HASH_TAGS and tag not in hash_tags)
+                 or line.startswith('ERROR') or ',FAIL' in line):
+             raise RuntimeError('Unexpected/failed mask evidence')
+-    allocations = mask_memory(records, MASK_LAYERS if name != 'MASKSTRESS' else None)
++    expected_allocations = {
++        'MASKCHECK': MASK_LAYERS, 'MASKKERNELS': MASK_LAYERS, 'MASKFRAMES': MASK_LAYERS,
++        'MASKLUTCHECK': MASK_LAYERS, 'MASKLUTKERNELS': MASK_LAYERS,
++        'MASKLUTFRAMES': ('8',), 'MASKLUTSTRESS': ('8',), 'MASKSTRESS': None,
++    }.get(name)
++    allocations = mask_memory(records, expected_allocations)
+     if name == 'MASKCHECK':
+         results = [line for line in records if line.startswith('MASKCHECK_RESULT,')]
+         expected = 'MASKCHECK_RESULT,PASS,pixels=1536000,scope=full_logical_frames_before_dma'
+         if results != [expected]:
+             raise RuntimeError('Missing/incomplete full-frame mask check')
+         return
++    if name == 'MASKLUTCHECK':
++        results = [line for line in records if line.startswith('MASKLUTCHECK_RESULT,')]
++        expected = ('MASKLUTCHECK_RESULT,PASS,pixels_per_variant=1536000,'
++                    'variants=grouped_direct:full_direct:grouped_wire_worker:full_wire_worker,'
++                    'comparisons=6144000,scope=full_logical_frames')
++        if results != [expected]:
++            raise RuntimeError('Missing/incomplete full-frame LUT check')
++        contexts = [line for line in records if line.startswith('MASK_LUT_CHECK_CONTEXT,')]
++        if len(contexts) != 1:
++            raise RuntimeError('Missing LUT check context')
++        fields = _fields(contexts[0])
++        if (fields.get('mode') != '3' or fields.get('worker') != '1'
++                or fields.get('rows') not in {'4', '8', '16'}
++                or fields.get('phases') != '0:1:17:255:65535'):
++            raise RuntimeError('Unexpected LUT check configuration')
++        _validate_lut_setups(records, MASK_LAYERS)
++        _validate_lut_memory(records, MASK_LAYERS)
++        return
+     if name == 'MASKSTRESS':
+         summaries = [line for line in records if line.startswith('MASKSTRESS_END,')]
+         if len(summaries) != 1:
+@@ -271,7 +346,146 @@ def validate_mask_records(command, records):
+                 or any(value and layer not in {a['layers'] for a in allocations} for layer, value in counts.items())):
+             raise RuntimeError('Incomplete mask stress layer totals')
+         return
++    if name == 'MASKLUTSTRESS':
++        args = command.split()
++        if len(args) not in {2, 3} or args[1] not in {'fast', 'grouped'}:
++            raise RuntimeError('MASKLUTSTRESS requires fast|grouped and optional seconds')
++        requested = 120
++        if len(args) == 3:
++            if not args[2].isdigit():
++                raise RuntimeError('Invalid LUT stress duration')
++            requested = int(args[2])
++        if not 1 <= requested <= 7200:
++            raise RuntimeError('Invalid LUT stress duration')
++        begin = _fields(records[0].split(',', 1)[1])
++        expected_method = 'mask-fast' if args[1] == 'fast' else 'grouped-lut'
++        if (begin.get('method') != expected_method or begin.get('layers') != '8'
++                or begin.get('seconds') != str(requested) or begin.get('pipeline') != '1'
++                or begin.get('fill') != '1' or begin.get('interval') != 'software_completion'
++                or begin.get('warmup_intervals_discarded') != '1' or begin.get('rows') not in {'4', '8', '16'}
++                or begin.get('mode') not in set('012345')
++                or begin.get('worker_stack_bytes') != ('3072' if begin.get('mode') in {'3', '5'} else '0')):
++            raise RuntimeError('Unexpected LUT stress context')
++        summaries = [line for line in records if line.startswith('MASKLUTSTRESS_END,')]
++        if len(summaries) != 1:
++            raise RuntimeError('Need one LUT stress summary')
++        fields = _fields(summaries[0])
++        elapsed, frames = int(fields['elapsed_us']), int(fields['frames'])
++        if (fields.get('method') != expected_method or elapsed <= 0 or frames < 2
++                or int(fields['interval_samples']) != frames - 1 or fields['heap_ok'] != '1'
++                or fields['stopped'] not in {'0', '1'}
++                or (fields['stopped'] == '0' and elapsed < requested * 1000000)):
++            raise RuntimeError('Invalid/incomplete LUT stress summary')
++        sample_count = int(fields['interval_samples'])
++        mean = int(fields['mean_interval_us'])
++        minimum = int(fields['min_interval_us'])
++        maximum = int(fields['max_interval_us'])
++        if not (0 < minimum <= mean <= maximum and maximum < 1000000):
++            raise RuntimeError('Invalid LUT stress interval summary')
++        if (int(fields['table_bytes']) != (4096 if args[1] == 'grouped' else 0)
++                or int(fields['setup_us']) < 0
++                or not re.fullmatch(r'[0-9a-fA-F]{8}', fields.get('final_tile_hash', ''))):
++            raise RuntimeError('Invalid LUT stress table/output summary')
++        for key in ('free_before', 'free_after', 'largest_before', 'largest_after'):
++            if int(fields.get(key, '-1')) < 0:
++                raise RuntimeError('Invalid LUT stress heap summary')
++        if (int(fields['largest_before']) > int(fields['free_before'])
++                or int(fields['largest_after']) > int(fields['free_after'])):
++            raise RuntimeError('Invalid LUT stress heap block summary')
++        setup_records = [line for line in records if line.startswith('MASK_LUT_SETUP,')]
++        memory_records = [line for line in records if line.startswith('MASK_LUT_MEMORY,')]
++        if args[1] == 'fast':
++            if setup_records or memory_records or int(fields['setup_us']) != 0:
++                raise RuntimeError('Fast stress unexpectedly allocated a LUT')
++        else:
++            if len(setup_records) != 1 or len(memory_records) != 1:
++                raise RuntimeError('Grouped stress must record exactly one LUT allocation')
++            setup, memory = _fields(setup_records[0]), _fields(memory_records[0])
++            if (setup.get('mode') != 'grouped' or setup.get('layers') != '8'
++                    or setup.get('bytes') != '4096' or int(setup.get('setup_us', '-1')) != int(fields['setup_us'])
++                    or not re.fullmatch(r'[0-9a-fA-F]{8}', setup.get('hash', '')) or memory.get('mode') != 'grouped'
++                    or memory.get('layers') != '8' or memory.get('bytes') != '4096'
++                    or int(memory.get('free', '-1')) <= 0
++                    or int(memory.get('largest', '-1')) > int(memory.get('free', '-1'))):
++                raise RuntimeError('Invalid grouped LUT stress allocation evidence')
++        windows = [_fields(line) for line in records if line.startswith('MASKLUTSTRESS_WINDOW,')]
++        if (not windows or [int(item['index']) for item in windows] != list(range(len(windows)))
++                or any(item.get('method') != expected_method for item in windows)
++                or sum(int(item['frames']) for item in windows) != frames
++                or sum(int(item['samples']) for item in windows) != sample_count):
++            raise RuntimeError('Incomplete LUT stress windows')
++        for item in windows:
++            low, middle, high = int(item['min_interval_us']), int(item['mean_interval_us']), int(item['max_interval_us'])
++            free, largest = int(item['free']), int(item['largest'])
++            if (int(item['frames']) <= 0 or int(item['samples']) < 0
++                    or not (0 < low <= middle <= high < 1000000)
++                    or free <= 0 or not 0 <= largest <= free):
++                raise RuntimeError('Invalid LUT stress window')
++        workers = [line for line in records if line.startswith('MASK_LUT_WORKER,')]
++        if len(workers) != 1:
++            raise RuntimeError('Missing LUT stress worker stack result')
++        stack_free = int(_fields(workers[0]).get('stack_free_bytes', '-1'))
++        stack_bytes = int(begin['worker_stack_bytes'])
++        if ((stack_bytes == 0 and stack_free != 0)
++                or (stack_bytes > 0 and not 0 < stack_free <= stack_bytes)):
++            raise RuntimeError('Invalid LUT stress worker stack result')
++        return
+     reps = ('0', '1', '2')
++    if name == 'MASKLUTKERNELS':
++        contexts = [line for line in records if line.startswith('MASK_LUT_KERNEL_CONTEXT,')]
++        if contexts != ['MASK_LUT_KERNEL_CONTEXT,width=320,height=240,layers=1:2:4:8,sizes=8:16,methods=mask-fast:grouped-lut:full-lut,samples=256,repetitions=3,warmups=3,order=cyclic-by-repetition']:
++            raise RuntimeError('Unexpected LUT kernel context')
++        methods = ('mask-fast', 'grouped-lut', 'full-lut')
++        layers = MASK_LAYERS
++        sizes = ('0', '1')
++        keys = set(itertools.product(methods, layers, sizes, reps))
++        _raw_grid(records, 'MLK', keys, 256)
++        hashes = _hash_grid(records, 'MASK_LUT_KERNEL_HASH', keys)
++        for layer, size, rep in itertools.product(layers, sizes, reps):
++            reference = hashes[('mask-fast', layer, size, rep)]
++            if any(hashes[(method, layer, size, rep)] != reference for method in methods[1:]):
++                raise RuntimeError('LUT kernel output mismatch')
++        _validate_lut_setups(records, layers)
++        _validate_lut_memory(records, layers)
++        return
++    if name == 'MASKLUTFRAMES':
++        contexts = [line for line in records if line.startswith('MASK_LUT_FRAME_CONTEXT,')]
++        if len(contexts) != 1:
++            raise RuntimeError('Missing LUT frame context')
++        fields = _fields(contexts[0])
++        expected_fields = {'width': '320', 'height': '240', 'layers': '8',
++                           'worker_policy': 'split-mask-wire' if fields.get('mode') == '3' else 'parked',
++                           'methods': 'mask-fast:grouped-lut:full-lut', 'fill': 'included',
++                           'samples': '40', 'repetitions': '3', 'warmups': '3',
++                           'order': 'cyclic-by-repetition', 'hash_scope': 'final_tile'}
++        if (any(fields.get(key) != value for key, value in expected_fields.items())
++                or fields.get('rows') not in {'4', '8', '16'} or fields.get('mode') not in set('012345')
++                or fields.get('worker_stack_bytes') != ('3072' if fields.get('mode') in {'3', '5'} else '0')):
++            raise RuntimeError('Unexpected LUT frame configuration')
++        methods, strategies = ('mask-fast', 'grouped-lut', 'full-lut'), ('0', '1')
++        keys = set(itertools.product(methods, ('8',), strategies, reps))
++        for tag in ('MLFR', 'MLFC', 'MLFU', 'MLFW', 'MLFI'):
++            _raw_grid(records, tag, keys, 40)
++        hashes = _hash_grid(records, 'MASK_LUT_FRAME_HASH', keys)
++        for rep in reps:
++            reference = hashes[('mask-fast', '8', '0', rep)]
++            if any(hashes[(method, '8', strategy, rep)] != reference
++                   for method in methods for strategy in strategies):
++                raise RuntimeError('LUT displayed output mismatch')
++        results = [line for line in records if line.startswith('MASK_LUT_FRAME_RESULT,')]
++        if results != ['MASK_LUT_FRAME_RESULT,PASS,output_hashes=matched']:
++            raise RuntimeError('LUT target frame paths did not match')
++        _validate_lut_setups(records, ('8',))
++        _validate_lut_memory(records, ('8',))
++        workers = [line for line in records if line.startswith('MASK_LUT_WORKER,')]
++        if len(workers) != 1:
++            raise RuntimeError('Missing LUT worker high-water result')
++        stack_free = int(_fields(workers[0]).get('stack_free_bytes', '-1'))
++        stack_bytes = int(fields.get('worker_stack_bytes', '-1'))
++        if ((stack_bytes == 0 and stack_free != 0)
++                or (stack_bytes > 0 and not 0 < stack_free <= stack_bytes)):
++            raise RuntimeError('Invalid LUT worker stack high-water result')
++        return
+     if name == 'MASKKERNELS':
+         keys = set(itertools.product(MASK_METHODS, MASK_LAYERS, ('0', '1'), reps))
+         _raw_grid(records, 'MKR', keys, 256)
+@@ -360,7 +574,7 @@ def main():
+             line = data.decode('utf-8', errors='replace').strip()
+             records.append(line)
+             events.write(json.dumps({'unix': time.time(), 'rx': line}) + '\n'); events.flush()
+-            if line.startswith(('ERROR', 'STRESS_ERROR')) or 'Guru Meditation' in line or 'SELFTEST_RESULT,FAIL' in line or 'VERIFY_RESULT,FAIL' in line or 'COMPCHECK_RESULT,FAIL' in line or 'MASKCHECK_RESULT,FAIL' in line or 'SNAP_RESULT,FAIL' in line or (line.startswith(('COMPSTRESS_END,', 'MASKSTRESS_END,')) and 'heap_ok=0' in line):
++            if line.startswith(('ERROR', 'STRESS_ERROR')) or 'Guru Meditation' in line or 'SELFTEST_RESULT,FAIL' in line or 'VERIFY_RESULT,FAIL' in line or 'COMPCHECK_RESULT,FAIL' in line or 'MASKCHECK_RESULT,FAIL' in line or 'MASKLUTCHECK_RESULT,FAIL' in line or 'MASK_LUT_FRAME_RESULT,FAIL' in line or 'SNAP_RESULT,FAIL' in line or (line.startswith(('COMPSTRESS_END,', 'MASKSTRESS_END,', 'MASKLUTSTRESS_END,')) and 'heap_ok=0' in line):
+                 raise RuntimeError(line)
+             if predicate(line): return line
+         raise TimeoutError('No expected completion within timeout')
+@@ -398,12 +612,21 @@ def main():
+             expected.update(COMPBLEND=('CBR,',len(BLEND_NAMES)*2*3),
+                             COMPKERNELS=('CKR,',len(SCENE_NAMES)*2*2*3),
+                             COMPOSITE=('CFR,',len(SCENE_NAMES)*3*2*3))
++            expected.update(MASKLUTKERNELS=('MLK,',3*len(MASK_LAYERS)*2*3))
++            if name == 'MASKLUTFRAMES':
++                for tag in ('MLFR', 'MLFC', 'MLFU', 'MLFW', 'MLFI'):
++                    expected[name + ':' + tag] = (tag + ',', 3*2*3)
+             if name == 'OPT' and not any(s.startswith('KR,rgb565-reference,') for s in records):
+                 expected['OPT'] = ('KR,', 24)  # Pinned first optimization image.
+             if name in expected:
+                 prefix, count = expected[name]
+                 actual = sum(s.startswith(prefix) for s in records)
+                 if actual != count: raise RuntimeError(f'{name}: expected {count} raw records; received {actual}')
++            elif name == 'MASKLUTFRAMES':
++                for tag in ('MLFR', 'MLFC', 'MLFU', 'MLFW', 'MLFI'):
++                    prefix, count = expected[name + ':' + tag]
++                    actual = sum(s.startswith(prefix) for s in records)
++                    if actual != count: raise RuntimeError(f'{name}: expected {count} {tag} records; received {actual}')
+             for line in records:
+                 raw_record(line)
+             if name == 'SCENES':
+diff --git a/experiments/physical-envelope-001/tools/mask_check.cpp b/experiments/physical-envelope-001/tools/mask_check.cpp
+index 097bbf3d..77240d56 100644
+--- a/experiments/physical-envelope-001/tools/mask_check.cpp
++++ b/experiments/physical-envelope-001/tools/mask_check.cpp
+@@ -186,10 +186,25 @@ bool checkOneCase(int layers, size_t bit_offset, size_t pixels, uint32_t &random
+     uint16_t *base = base_guard.data() + 1;
+     uint16_t *reference = reference_guard.data() + 1;
+     uint16_t *fast = fast_guard.data() + 1;
++    std::vector<uint16_t> grouped_guard(pixels + 2U, 0x369cU);
++    std::vector<uint16_t> full_guard(pixels + 2U, 0xc963U);
++    uint16_t *grouped = grouped_guard.data() + 1;
++    uint16_t *full = full_guard.data() + 1;
+     for (size_t i = 0; i < pixels; ++i) base[i] = static_cast<uint16_t>(nextRandom(random));
+ 
+     vl::applyMaskPlanesReference(base, reference, plane_ptrs, bit_offset, pixels, layers);
+     vl::applyMaskPlanesFast(base, fast, plane_ptrs, bit_offset, pixels, layers);
++    std::vector<uint8_t> grouped_lut(vl::maskLutStorageBytes(layers, false));
++    std::vector<uint8_t> full_lut(vl::maskLutStorageBytes(layers, true));
++    if (!vl::buildMaskChannelLut(grouped_lut.data(), grouped_lut.size(), layers, false) ||
++        !vl::buildMaskChannelLut(full_lut.data(), full_lut.size(), layers, true)) {
++        std::cerr << "FAIL,random-lut-setup,layers=" << layers << '\n';
++        return false;
++    }
++    vl::applyMaskPlanesChannelLut(base, grouped, plane_ptrs, bit_offset, pixels,
++                                  layers, grouped_lut.data(), false);
++    vl::applyMaskPlanesChannelLut(base, full, plane_ptrs, bit_offset, pixels,
++                                  layers, full_lut.data(), true);
+     for (size_t i = 0; i < pixels; ++i) {
+         uint16_t expected = base[i];
+         for (int layer = 0; layer < layers; ++layer) {
+@@ -199,11 +214,15 @@ bool checkOneCase(int layers, size_t bit_offset, size_t pixels, uint32_t &random
+         }
+         if (reference[i] != expected) return fail("reference-oracle", layers, bit_offset, i, expected, reference[i]);
+         if (fast[i] != expected) return fail("fast-oracle", layers, bit_offset, i, expected, fast[i]);
++        if (grouped[i] != expected) return fail("grouped-lut-oracle", layers, bit_offset, i, expected, grouped[i]);
++        if (full[i] != expected) return fail("full-lut-oracle", layers, bit_offset, i, expected, full[i]);
+         ++checks;
+     }
+     if (base_guard.front() != 0xa55aU || base_guard.back() != 0xa55aU ||
+         reference_guard.front() != 0x5aa5U || reference_guard.back() != 0x5aa5U ||
+-        fast_guard.front() != 0x6996U || fast_guard.back() != 0x6996U) {
++        fast_guard.front() != 0x6996U || fast_guard.back() != 0x6996U ||
++        grouped_guard.front() != 0x369cU || grouped_guard.back() != 0x369cU ||
++        full_guard.front() != 0xc963U || full_guard.back() != 0xc963U) {
+         std::cerr << "FAIL,apply-guard,layers=" << layers << ",offset=" << bit_offset << '\n';
+         return false;
+     }
+@@ -220,6 +239,14 @@ bool checkOneCase(int layers, size_t bit_offset, size_t pixels, uint32_t &random
+                                  plane_ptrs, bit_offset, pixels, layers);
+     vl::applyMaskPlanesFast(fast_alias.data() + 1, fast_alias.data() + 1,
+                             plane_ptrs, bit_offset, pixels, layers);
++    std::vector<uint16_t> grouped_alias(base_guard.begin(), base_guard.end());
++    std::vector<uint16_t> full_alias(base_guard.begin(), base_guard.end());
++    vl::applyMaskPlanesChannelLut(grouped_alias.data() + 1, grouped_alias.data() + 1,
++                                  plane_ptrs, bit_offset, pixels, layers,
++                                  grouped_lut.data(), false);
++    vl::applyMaskPlanesChannelLut(full_alias.data() + 1, full_alias.data() + 1,
++                                 plane_ptrs, bit_offset, pixels, layers,
++                                 full_lut.data(), true);
+     for (size_t i = 0; i < pixels; ++i) {
+         uint16_t expected = base[i];
+         for (int layer = 0; layer < layers; ++layer) {
+@@ -229,9 +256,13 @@ bool checkOneCase(int layers, size_t bit_offset, size_t pixels, uint32_t &random
+         }
+         if (ref_alias[i + 1U] != expected) return fail("reference-alias", layers, bit_offset, i, expected, ref_alias[i + 1U]);
+         if (fast_alias[i + 1U] != expected) return fail("fast-alias", layers, bit_offset, i, expected, fast_alias[i + 1U]);
++        if (grouped_alias[i + 1U] != expected) return fail("grouped-lut-alias", layers, bit_offset, i, expected, grouped_alias[i + 1U]);
++        if (full_alias[i + 1U] != expected) return fail("full-lut-alias", layers, bit_offset, i, expected, full_alias[i + 1U]);
+     }
+     if (ref_alias.front() != 0xa55aU || ref_alias.back() != 0xa55aU ||
+-        fast_alias.front() != 0xa55aU || fast_alias.back() != 0xa55aU) {
++        fast_alias.front() != 0xa55aU || fast_alias.back() != 0xa55aU ||
++        grouped_alias.front() != 0xa55aU || grouped_alias.back() != 0xa55aU ||
++        full_alias.front() != 0xa55aU || full_alias.back() != 0xa55aU) {
+         std::cerr << "FAIL,alias-guard,layers=" << layers << ",offset=" << bit_offset << '\n';
+         return false;
+     }
+@@ -309,6 +340,20 @@ bool checkFullFrames() {
+         const int layers = counts[ci];
+         vl::applyMaskPlanesReference(base.data(), reference.data(), planes, 0, pixels, layers);
+         vl::applyMaskPlanesFast(base.data(), fast.data(), planes, 0, pixels, layers);
++        const size_t grouped_bytes = vl::maskLutStorageBytes(layers, false);
++        const size_t full_bytes = vl::maskLutStorageBytes(layers, true);
++        std::vector<uint8_t> grouped_lut(grouped_bytes);
++        std::vector<uint8_t> full_lut(full_bytes);
++        if (!vl::buildMaskChannelLut(grouped_lut.data(), grouped_lut.size(), layers, false) ||
++            !vl::buildMaskChannelLut(full_lut.data(), full_lut.size(), layers, true)) {
++            std::cerr << "FAIL,full-frame-lut-setup,layers=" << layers << '\n';
++            return false;
++        }
++        std::vector<uint16_t> grouped(pixels), full(pixels);
++        vl::applyMaskPlanesChannelLut(base.data(), grouped.data(), planes, 0, pixels,
++                                      layers, grouped_lut.data(), false);
++        vl::applyMaskPlanesChannelLut(base.data(), full.data(), planes, 0, pixels,
++                                      layers, full_lut.data(), true);
+         for (size_t i = 0; i < pixels; ++i) {
+             uint16_t expected = base[i];
+             for (int layer = 0; layer < layers; ++layer) {
+@@ -316,14 +361,77 @@ bool checkFullFrames() {
+             }
+             if (reference[i] != expected) return fail("full-reference", layers, 0, i, expected, reference[i]);
+             if (fast[i] != expected) return fail("full-fast", layers, 0, i, expected, fast[i]);
++            if (grouped[i] != expected) return fail("full-grouped-lut", layers, 0, i, expected, grouped[i]);
++            if (full[i] != expected) return fail("full-full-lut", layers, 0, i, expected, full[i]);
+             ++checked;
+         }
+-        std::cout << "PASS,full-frame,layers=" << layers << ",pixels=" << pixels << ",oracle=exact\n";
++        std::cout << "PASS,full-frame,layers=" << layers << ",pixels=" << pixels
++                  << ",oracle=exact,grouped_lut_bytes=" << grouped_bytes
++                  << ",full_lut_bytes=" << full_bytes << '\n';
+     }
+     std::cout << "PASS,full-frame-total,pixels_checked=" << checked << '\n';
+     return true;
+ }
+ 
++bool checkExhaustiveLuts() {
++    const size_t words_count = 1U << 16U;
++    const size_t mask_bytes = words_count / 8U;
++    std::vector<uint16_t> base(words_count), reference(words_count), grouped(words_count), full(words_count);
++    for (size_t i = 0; i < words_count; ++i) base[i] = static_cast<uint16_t>(i);
++    std::vector<uint8_t> mask_storage[vl::kMaskMaxLayers];
++    uint8_t *mutable_planes[vl::kMaskMaxLayers] = {0};
++    const uint8_t *planes[vl::kMaskMaxLayers] = {0};
++    for (int layer = 0; layer < vl::kMaskMaxLayers; ++layer) {
++        mask_storage[layer].resize(mask_bytes);
++        mutable_planes[layer] = mask_storage[layer].data();
++        planes[layer] = mutable_planes[layer];
++    }
++    const int counts[] = {1, 2, 4, 8};
++    uint64_t comparisons = 0;
++    for (int layers : counts) {
++        const size_t grouped_bytes = vl::maskLutStorageBytes(layers, false);
++        const size_t full_bytes = vl::maskLutStorageBytes(layers, true);
++        std::vector<uint8_t> grouped_lut(grouped_bytes);
++        std::vector<uint8_t> full_lut(full_bytes);
++        if (!vl::buildMaskChannelLut(grouped_lut.data(), grouped_lut.size(), layers, false) ||
++            !vl::buildMaskChannelLut(full_lut.data(), full_lut.size(), layers, true)) return false;
++        if (vl::buildMaskChannelLut(grouped_lut.data(), grouped_lut.size() - 1U, layers, false)) {
++            std::cerr << "FAIL,lut-short-buffer-accepted,layers=" << layers << '\n';
++            return false;
++        }
++        const size_t pattern_count = static_cast<size_t>(1U) << layers;
++        for (size_t pattern = 0; pattern < pattern_count; ++pattern) {
++            for (int layer = 0; layer < layers; ++layer) {
++                std::fill(mask_storage[layer].begin(), mask_storage[layer].end(),
++                          (pattern & (static_cast<size_t>(1U) << layer)) ? 0xffU : 0U);
++            }
++            vl::applyMaskPlanesReference(base.data(), reference.data(), planes, 0, words_count, layers);
++            vl::applyMaskPlanesChannelLut(base.data(), grouped.data(), planes, 0, words_count,
++                                          layers, grouped_lut.data(), false);
++            vl::applyMaskPlanesChannelLut(base.data(), full.data(), planes, 0, words_count,
++                                          layers, full_lut.data(), true);
++            if (std::memcmp(reference.data(), grouped.data(), words_count * sizeof(uint16_t)) != 0) {
++                size_t mismatch = 0;
++                while (mismatch < words_count && reference[mismatch] == grouped[mismatch]) ++mismatch;
++                return fail("exhaustive-grouped-lut", layers, 0, mismatch,
++                            reference[mismatch], grouped[mismatch]);
++            }
++            if (std::memcmp(reference.data(), full.data(), words_count * sizeof(uint16_t)) != 0) {
++                size_t mismatch = 0;
++                while (mismatch < words_count && reference[mismatch] == full[mismatch]) ++mismatch;
++                return fail("exhaustive-full-lut", layers, 0, mismatch,
++                            reference[mismatch], full[mismatch]);
++            }
++            comparisons += words_count * 2U;
++        }
++        std::cout << "PASS,exhaustive-lut,layers=" << layers
++                  << ",patterns=" << pattern_count << ",rgb565_words=" << words_count
++                  << ",grouped_bytes=" << grouped_bytes << ",full_bytes=" << full_bytes << '\n';
++    }
++    std::cout << "PASS,exhaustive-lut-total,comparisons=" << comparisons << '\n';
++    return true;
++}
++
+ } // namespace
+ 
+ int main() {
+@@ -331,6 +439,7 @@ int main() {
+     if (!checkFill()) return 1;
+     if (!checkHandVectors()) return 1;
+     if (!checkRandomOffsets()) return 1;
++    if (!checkExhaustiveLuts()) return 1;
+     if (!checkFullFrames()) return 1;
+     std::cout << "PASS,all-mask-checks\n";
+     return 0;
+diff --git a/experiments/physical-envelope-001/tools/test_mask_validation.py b/experiments/physical-envelope-001/tools/test_mask_validation.py
+index e0eac284..d69f37df 100644
+--- a/experiments/physical-envelope-001/tools/test_mask_validation.py
++++ b/experiments/physical-envelope-001/tools/test_mask_validation.py
+@@ -11,6 +11,8 @@ import unittest
+ from unittest.mock import patch
+ import capture
+ import mask_report
++import mask_lut_report
++import mask_lut_stress_report
+ 
+ 
+ def memory(layers, stage):
+@@ -18,18 +20,48 @@ def memory(layers, stage):
+ 
+ 
+ def fixture(command):
+-    lines=['BEGIN,'+command]
++    name=command.split()[0]
++    lines=['BEGIN,'+name]
++    if name=='MASKLUTSTRESS':
++        method=command.split()[1]
++        requested=int(command.split()[2]) if len(command.split())>2 else 120
++        target='mask-fast' if method=='fast' else 'grouped-lut'
++        lines[0]+=f',seconds={requested},rows=8,mode=3,method={target},layers=8,pipeline=1,fill=1,worker_stack_bytes=3072,interval=software_completion,warmup_intervals_discarded=1'
++        lines += [memory('8','allocated')]
++        if method=='grouped':
++            lines += ['MASK_LUT_MEMORY,mode=grouped,layers=8,bytes=4096,free=90000,largest=80000',
++                      'MASK_LUT_SETUP,mode=grouped,layers=8,bytes=4096,setup_us=120,hash=12345678']
++        lines += [f'MASKLUTSTRESS_WINDOW,method={target},index=0,elapsed_ms={requested*1000},frames=30,samples=29,mean_interval_us=33500,min_interval_us=33000,max_interval_us=34000,free=90000,largest=80000']
++        table_bytes=4096 if method=='grouped' else 0
++        setup_us=120 if method=='grouped' else 0
++        lines += [memory('8','released'),
++                  f'MASKLUTSTRESS_END,method={target},elapsed_us={requested*1000000+100},frames=30,interval_samples=29,mean_interval_us=33500,min_interval_us=33000,max_interval_us=34000,stopped=0,heap_ok=1,free_before=120000,free_after=120000,largest_before=100000,largest_after=100000,table_bytes={table_bytes},setup_us={setup_us},final_tile_hash=12345678',
++                  'MASK_LUT_WORKER,stack_free_bytes=2048','END,MASKLUTSTRESS']
++        return lines
+     if command=='MASKSTRESS':
+         lines[0]+= ',seconds=1,rows=8,method=fast_wire'
+         lines += [memory('1','allocated'), memory('1','released'), 'MASKSTRESS_END,elapsed_us=1000100,frames=30,stopped=0,heap_ok=1']
+         lines += [f'MASKSTRESS_LAYER,layers={layers},frames={30 if layers=="1" else 0}' for layers in capture.MASK_LAYERS]
+     else:
++        if command=='MASKLUTKERNELS':
++            lines.append('MASK_LUT_KERNEL_CONTEXT,width=320,height=240,layers=1:2:4:8,sizes=8:16,methods=mask-fast:grouped-lut:full-lut,samples=256,repetitions=3,warmups=3,order=cyclic-by-repetition')
++        if command=='MASKLUTFRAMES':
++            lines.append('MASK_LUT_FRAME_CONTEXT,width=320,height=240,layers=8,rows=8,mode=3,worker_stack_bytes=3072,worker_policy=split-mask-wire,methods=mask-fast:grouped-lut:full-lut,fill=included,samples=40,repetitions=3,warmups=3,order=cyclic-by-repetition,hash_scope=final_tile')
++        if command=='MASKLUTCHECK':
++            lines.append('MASK_LUT_CHECK_CONTEXT,mode=3,rows=8,worker=1,phases=0:1:17:255:65535')
+         if command=='MASKKERNELS':
+             lines.append('MASK_KERNEL_CONTEXT,tile_x=0,tile_y=112,sizes=8:16,mask_frame_bytes=9600,generation=full_planes,apply=precomputed_base_and_planes,samples=256,repetitions=3,warmups=3')
+         if command=='MASKFRAMES':
+             lines.append('MASK_CONTEXT,width=320,height=240,bytes=153600,mask_frame_bytes=9600,layer_counts=1:2:4:8,rows=8,mode=3,worker_stack_bytes=3072,worker_policy=split-fastwire,foreground_core=1,methods=reference_wire:fast_wire,fill=included,samples=40,repetitions=3,warmups=3')
+-        for layers in capture.MASK_LAYERS:
++        layer_sequence=('8',) if command=='MASKLUTFRAMES' else capture.MASK_LAYERS
++        for layers in layer_sequence:
+             lines.append(memory(layers,'allocated'))
++            if command in {'MASKLUTCHECK','MASKLUTKERNELS','MASKLUTFRAMES'}:
++                grouped_bytes=4096 if layers=='8' else 128*(1<<int(layers))
++                full_bytes=128*(1<<int(layers))
++                for mode,size in (('grouped',grouped_bytes),('full',full_bytes)):
++                    lines.append(f'MASK_LUT_SETUP,mode={mode},layers={layers},bytes={size},setup_us=120,hash=12345678')
++                    lines.append(f'MASK_LUT_MEMORY,mode={mode},layers={layers},bytes={size},free=90000,largest=80000')
+             if command=='MASKKERNELS':
+                 for rep in ('0','1','2'):
+                     lines += [','.join(('MGR','mask-fill',layers,'0',rep,'256',*(['100']*256))), f'MASK_GEN_HASH,mask-fill,{layers},0,{rep},12345678']
+@@ -43,6 +75,18 @@ def fixture(command):
+             lines.append(memory(layers,'released'))
+         if command=='MASKCHECK':
+             lines.append('MASKCHECK_RESULT,PASS,pixels=1536000,scope=full_logical_frames_before_dma')
++        if command=='MASKLUTCHECK':
++            lines.append('MASKLUTCHECK_RESULT,PASS,pixels_per_variant=1536000,variants=grouped_direct:full_direct:grouped_wire_worker:full_wire_worker,comparisons=6144000,scope=full_logical_frames')
++        if command=='MASKLUTKERNELS':
++            for method,layers,size,rep in itertools.product(('mask-fast','grouped-lut','full-lut'),capture.MASK_LAYERS,('0','1'),('0','1','2')):
++                lines.append(','.join(('MLK',method,layers,size,rep,'256',*(['100']*256))))
++                lines.append(f'MASK_LUT_KERNEL_HASH,{method},{layers},{size},{rep},12345678')
++        if command=='MASKLUTFRAMES':
++            for method,strategy,rep in itertools.product(('mask-fast','grouped-lut','full-lut'),('0','1'),('0','1','2')):
++                for tag in ('MLFR','MLFC','MLFU','MLFW','MLFI'):
++                    lines.append(','.join((tag,method,'8',strategy,rep,'40',*(['32000']*40))))
++                lines.append(f'MASK_LUT_FRAME_HASH,{method},8,{strategy},{rep},12345678')
++            lines += ['MASK_LUT_FRAME_RESULT,PASS,output_hashes=matched','MASK_LUT_WORKER,stack_free_bytes=2048']
+     lines.append('END,'+command)
+     return lines
+ 
+@@ -64,7 +108,9 @@ class MaskValidationTest(unittest.TestCase):
+             capture.validate_mask_records(command,lines)
+ 
+     def test_complete_grids_and_short_stress(self):
+-        for command in capture.MASK_COMMANDS:
++        for command in capture.MASK_COMMANDS - {'MASKLUTSTRESS'}:
++            capture.validate_mask_records(command,fixture(command))
++        for command in ('MASKLUTSTRESS fast 1','MASKLUTSTRESS grouped 1'):
+             capture.validate_mask_records(command,fixture(command))
+ 
+     def test_missing_duplicate_wrong_n_and_hash(self):
+@@ -89,6 +135,30 @@ class MaskValidationTest(unittest.TestCase):
+         self.rejects('MASKKERNELS',[s.replace('payload_bytes=76800','payload_bytes=76801') for s in lines])
+         self.rejects('MASKCHECK',[s.replace('pixels=1536000','pixels=76800') for s in fixture('MASKCHECK')])
+ 
++    def test_lut_allocation_context_and_output_validation(self):
++        for command in ('MASKLUTCHECK','MASKLUTKERNELS','MASKLUTFRAMES'):
++            valid=fixture(command)
++            first=next(i for i,line in enumerate(valid) if line.startswith('MASK_LUT_MEMORY,'))
++            self.rejects(command,valid[:first]+valid[first+1:])
++            bad=valid[:]
++            cells=bad[first].split(',')
++            cells=[('bytes='+str(int(cell.split('=',1)[1])+1)) if cell.startswith('bytes=') else cell for cell in cells]
++            bad[first]=','.join(cells)
++            self.rejects(command,bad)
++        check=fixture('MASKLUTCHECK')
++        self.rejects('MASKLUTCHECK',[line.replace('mode=3','mode=2') if line.startswith('MASK_LUT_CHECK_CONTEXT,') else line for line in check])
++        parked=fixture('MASKLUTFRAMES')
++        parked=[line.replace('mode=3','mode=2').replace('worker_stack_bytes=3072','worker_stack_bytes=0').replace('worker_policy=split-mask-wire','worker_policy=parked').replace('stack_free_bytes=2048','stack_free_bytes=0') if line.startswith(('MASK_LUT_FRAME_CONTEXT,','MASK_LUT_WORKER,')) else line for line in parked]
++        capture.validate_mask_records('MASKLUTFRAMES',parked)
++        kernels=fixture('MASKLUTKERNELS')
++        index=next(i for i,line in enumerate(kernels) if line.startswith('MASK_LUT_KERNEL_HASH,grouped-lut,1,0,0,'))
++        kernels[index]=kernels[index][:-8]+'87654321'
++        self.rejects('MASKLUTKERNELS',kernels)
++        frames=fixture('MASKLUTFRAMES')
++        index=next(i for i,line in enumerate(frames) if line.startswith('MASK_LUT_FRAME_HASH,grouped-lut,8,0,0,'))
++        frames[index]=frames[index][:-8]+'87654321'
++        self.rejects('MASKLUTFRAMES',frames)
++
+     def test_boundaries_and_stress(self):
+         lines=fixture('MASKFRAMES'); index=next(i for i,s in enumerate(lines) if s.startswith('MFW,'))
+         line=lines.pop(index); lines.insert(0,line); self.rejects('MASKFRAMES',lines)
+@@ -99,6 +169,12 @@ class MaskValidationTest(unittest.TestCase):
+             else: lines=[s.replace(before,after) for s in lines]
+             self.rejects('MASKSTRESS',lines)
+         self.rejects('MASKSTRESS 2',fixture('MASKSTRESS'))
++        for command in ('MASKLUTSTRESS fast 1','MASKLUTSTRESS grouped 1'):
++            lines=fixture(command)
++            bad=[line.replace('heap_ok=1','heap_ok=0') for line in lines]
++            self.rejects(command,bad)
++            self.rejects(command,lines[:-2])
++        self.rejects('MASKLUTSTRESS grouped 2',fixture('MASKLUTSTRESS grouped 1'))
+ 
+     def test_snapshot_bytes_hash_context_and_rows(self):
+         lines,data=snapshot()
+@@ -128,6 +204,90 @@ class MaskValidationTest(unittest.TestCase):
+         for path in paths: argv+=['--capture',str(path)]
+         with patch.object(sys,'argv',argv),redirect_stdout(StringIO()): mask_report.main()
+ 
++    def make_lut_capture(self,directory):
++        directory.mkdir()
++        manifest=json.loads((capture.ROOT/'evidence/build-manifest.json').read_text())
++        firmware=next(item['sha256'] for item in manifest['builds'] if item['environment']=='cyd-lab-o3')
++        commands=['REBOOT','MODE 3','ROWS 8','ID','SELFTEST','VERIFY','MASKCHECK','MASKLUTCHECK',
++                  'MASKLUTKERNELS','MASKLUTFRAMES','MASKCHECK','MEM','SELFTEST','MEM']
++        identity='IDENTITY,model=ESP32-D0WD-V3,cpu_mhz=240,flash_bytes=4194304,opt=O3'
++        provenance='PROVENANCE,source_digest='+manifest['source_digest']+',sketch_md5=synthetic,opt=O3'
++        lines=['READY',identity,provenance,'NOTE,synthetic_capture='+directory.name]
++        for command in commands:
++            if command.split()[0] in capture.MASK_COMMANDS:
++                lines.extend(fixture(command.split()[0]))
++        raw=('\n'.join(lines)+'\n').encode()
++        receipt={'status':'complete','commands':commands,'completed':commands,
++                 'serial_rx_sha256':hashlib.sha256(raw).hexdigest(),'firmware_sha256':firmware,
++                 'identity':identity,'provenance':provenance}
++        (directory/'receipt.json').write_text(json.dumps(receipt))
++        (directory/'serial-rx.bin').write_bytes(raw)
++        return directory
++
++    def run_lut_report(self,paths,output):
++        argv=['mask_lut_report.py','--output',str(output)]
++        for path in paths: argv+=['--capture',str(path)]
++        with patch.object(sys,'argv',argv),redirect_stdout(StringIO()): mask_lut_report.main()
++
++    def test_lut_report_pools_matching_boots_and_rejects_hash_changes(self):
++        with tempfile.TemporaryDirectory(prefix='visions-mask-lut-') as temporary:
++            root=Path(temporary)
++            first=self.make_lut_capture(root/'first')
++            second=self.make_lut_capture(root/'second')
++            output=root/'report'
++            self.run_lut_report([first,second],output)
++            report=(output/'report.md').read_text()
++            self.assertIn('Matched fresh boots: 2',report)
++            self.assertIn('| grouped-lut | pipeline | 240 |',report)
++            self.assertTrue(any(row.startswith('MLFI,grouped-lut,8,1,240,')
++                                for row in (output/'summary.csv').read_text().splitlines()))
++
++            raw=(second/'serial-rx.bin').read_text().splitlines()
++            for i,line in enumerate(raw):
++                if line.startswith(('MASK_LUT_KERNEL_HASH,','MASK_LUT_FRAME_HASH,')):
++                    raw[i]=line.rsplit(',',1)[0]+',87654321'
++            encoded=('\n'.join(raw)+'\n').encode()
++            (second/'serial-rx.bin').write_bytes(encoded)
++            receipt=json.loads((second/'receipt.json').read_text())
++            receipt['serial_rx_sha256']=hashlib.sha256(encoded).hexdigest()
++            (second/'receipt.json').write_text(json.dumps(receipt))
++            with self.assertRaises(RuntimeError):
++                self.run_lut_report([first,second],root/'mismatch')
++
++    def test_sustained_lut_report_requires_matched_qualified_boots(self):
++        manifest=json.loads((capture.ROOT/'evidence/build-manifest.json').read_text())
++        firmware=next(item['sha256'] for item in manifest['builds'] if item['environment']=='cyd-lab-o3')
++        commands_base=['REBOOT','MODE 3','ROWS 8','ID','SELFTEST','VERIFY','MASKCHECK','MASKLUTCHECK']
++        identity='IDENTITY,model=ESP32-D0WD-V3,cpu_mhz=240,flash_bytes=4194304,opt=O3'
++        provenance='PROVENANCE,source_digest='+manifest['source_digest']+',sketch_md5=synthetic,opt=O3'
++        with tempfile.TemporaryDirectory(prefix='visions-mask-lut-stress-') as temporary:
++            root=Path(temporary); paths=[]
++            for cohort,order in enumerate((('fast','grouped'),('grouped','fast'))):
++                directory=root/f'cohort-{cohort}'; directory.mkdir()
++                commands=commands_base+[f'MASKLUTSTRESS {method} 1' for method in order]+['MASKCHECK','MEM','SELFTEST','MEM']
++                lines=['READY',identity,provenance]
++                for command in commands:
++                    if command.split()[0] in capture.MASK_COMMANDS:
++                        lines.extend(fixture(command))
++                raw=('\n'.join(lines)+'\n').encode()
++                receipt={'status':'complete','commands':commands,'completed':commands,
++                         'serial_rx_sha256':hashlib.sha256(raw).hexdigest(),'firmware_sha256':firmware,
++                         'identity':identity,'provenance':provenance}
++                (directory/'receipt.json').write_text(json.dumps(receipt)); (directory/'serial-rx.bin').write_bytes(raw)
++                paths.append(directory)
++            output=root/'report'
++            argv=['mask_lut_stress_report.py','--output',str(output)]
++            for path in paths: argv+=['--capture',str(path)]
++            with patch.object(sys,'argv',argv),redirect_stdout(StringIO()): mask_lut_stress_report.main()
++            report=(output/'report.md').read_text()
++            self.assertIn('Fresh-boot paired cohorts: 2',report)
++            self.assertIn('grouped-lut',report)
++            self.assertEqual(len((output/'runs.csv').read_text().splitlines()),5)
++            with self.assertRaises(RuntimeError):
++                argv=['mask_lut_stress_report.py','--output',str(root/'duplicate'),
++                      '--capture',str(paths[0]),'--capture',str(paths[0])]
++                with patch.object(sys,'argv',argv),redirect_stdout(StringIO()): mask_lut_stress_report.main()
++
+     def test_report_membership_order_and_exports(self):
+         valid=['REBOOT','MASKCHECK','MASKKERNELS','MASKFRAMES']
+         mask_report.validate_order(valid)
+diff --git a/experiments/physical-envelope-001/tools/test_screenshots.py b/experiments/physical-envelope-001/tools/test_screenshots.py
+index 46c26dab..80893c7b 100644
+--- a/experiments/physical-envelope-001/tools/test_screenshots.py
++++ b/experiments/physical-envelope-001/tools/test_screenshots.py
+@@ -8,6 +8,7 @@ import tempfile
+ import unittest
+ from PIL import Image
+ from screenshots import decode
++from compare_mask_snapshots import EFFECTS, FRAME_BYTES, differing_pixels, read_set
+ 
+ 
+ class Screenshots(unittest.TestCase):
+@@ -48,5 +49,31 @@ class Screenshots(unittest.TestCase):
+         self.lines.pop()
+         with self.assertRaises(ValueError): self.replay()
+ 
++    def test_mask_frame_comparison_counts_rgb565_pixels(self):
++        left=bytes(FRAME_BYTES); right=bytearray(left)
++        right[0]=1; right[2]=1
++        self.assertEqual(differing_pixels(left,bytes(right)),2)
++        with self.assertRaises(ValueError): differing_pixels(left[:-2],bytes(right))
++
++    def test_mask_snapshot_set_checks_index_and_artifact_hashes(self):
++        with tempfile.TemporaryDirectory(prefix='visions-mask-snapshots-') as temporary:
++            directory=Path(temporary)
++            index=[]
++            raw=bytes(FRAME_BYTES); png=b'png-fixture'
++            for effect in EFFECTS:
++                item={'classification':'LCD controller GRAM readback; not a camera photograph',
++                      'context':{'scene':effect,'frame':'17','width':'320','height':'240',
++                                 'format':'rgb565','source':'lcd-gram'},
++                      'rgb565le_sha256':hashlib.sha256(raw).hexdigest(),
++                      'png_sha256':hashlib.sha256(png).hexdigest()}
++                (directory/(effect+'.rgb565le')).write_bytes(raw)
++                (directory/(effect+'.png')).write_bytes(png)
++                index.append(item)
++            (directory/'index.json').write_text(json.dumps(index))
++            self.assertEqual(set(read_set(directory)),set(EFFECTS))
++            bad=index[:]; bad[-1]=dict(bad[-1],context=dict(bad[-1]['context'],frame='18'))
++            (directory/'index.json').write_text(json.dumps(bad))
++            with self.assertRaises(ValueError): read_set(directory)
++
+ 
+ if __name__=='__main__': unittest.main()

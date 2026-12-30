@@ -1,0 +1,179 @@
+{
+  "purpose": "source-only archival; no integration or retest",
+  "patches": [
+    {
+      "base": "6f365d3208ccd9554582d96dd05c1834fe2a1b2d",
+      "sha256": "863b80a0d2ca37663ec70bb2fd69c7a7728e951fbe48edd063b30a85d1b60001",
+      "blob": "ab0bfb2b4821fd99ce18674a4ebd92e0ee1f0ba8"
+    },
+    {
+      "base": "b7635dd636153702f7b00680bc3c2e95ea92fed7",
+      "sha256": "1d67f17f806c8dd157c5eca531280cbdb8b2a70575a8a8b615313b1bd64a95e2",
+      "blob": "2f896edf86c92b7ea99fb6178c9a498ff0c3791e"
+    }
+  ],
+  "files": [
+    {
+      "group": "materials",
+      "original_path": "experiments/physical-envelope-001/src/retro30_art_pack.h",
+      "blob": "b567e17686d7b9f74c4d845d4bb955cdbee38dc4",
+      "bytes": 491
+    },
+    {
+      "group": "materials",
+      "original_path": "experiments/physical-envelope-001/src/retro29_art_pack.h",
+      "blob": "9b8f82ea490cc176069bf7262f01ae1933483dc8",
+      "bytes": 545
+    },
+    {
+      "group": "materials",
+      "original_path": "experiments/physical-envelope-001/src/retro31_art_pack.cpp",
+      "blob": "6c7682b7bf8a105e56bdeec463a24b97ef6df7e9",
+      "bytes": 25651
+    },
+    {
+      "group": "materials",
+      "original_path": "experiments/physical-envelope-001/src/retro30_art_pack.cpp",
+      "blob": "927d441b78158993bb68e7bc6a06749b5e65a7fc",
+      "bytes": 32298
+    },
+    {
+      "group": "materials",
+      "original_path": "experiments/physical-envelope-001/src/retro29_art_pack.cpp",
+      "blob": "b8833384659f594ed16d8490363b925684eb05de",
+      "bytes": 52959
+    },
+    {
+      "group": "materials",
+      "original_path": "experiments/physical-envelope-001/src/retro31_art_pack.h",
+      "blob": "4f74c213af58b3c32a53007f25e1b2bbde3dff3c",
+      "bytes": 620
+    },
+    {
+      "group": "materials",
+      "original_path": "experiments/physical-envelope-001/tools/retro18_pack_check.cpp",
+      "blob": "998accd1bcca7a01517d953ea5d3fc83bd9a979d",
+      "bytes": 6559
+    },
+    {
+      "group": "materials",
+      "original_path": "experiments/physical-envelope-001/tools/retro24_masks_check.cpp",
+      "blob": "056704f5ff09a7e5abef207b41e314ac315dd036",
+      "bytes": 4533
+    },
+    {
+      "group": "materials",
+      "original_path": "experiments/physical-envelope-001/tools/retro24_fields_check.cpp",
+      "blob": "db3519460fe580737eaf9500a766ddca5a0d36bb",
+      "bytes": 3897
+    },
+    {
+      "group": "materials",
+      "original_path": "experiments/physical-envelope-001/src/retro_showcase_main.cpp",
+      "blob": "4b733cd261091bdebe8214c12a7da46a77b75ad2",
+      "bytes": 19658
+    },
+    {
+      "group": "materials",
+      "original_path": "experiments/physical-envelope-001/tools/retro26_pack_check.cpp",
+      "blob": "bc8eb3f293c449ad68cc0863a9e92892b74de866",
+      "bytes": 5940
+    },
+    {
+      "group": "materials",
+      "original_path": "experiments/physical-envelope-001/tools/retro30_art_pack_check.cpp",
+      "blob": "625b761e9557cd56be1d2bc888ffcf9d257ed78d",
+      "bytes": 6157
+    },
+    {
+      "group": "materials",
+      "original_path": "experiments/physical-envelope-001/tools/retro30_pack_check.cpp",
+      "blob": "a301fc2a668380df60b6dd7c5cd82488ec559db4",
+      "bytes": 2961
+    },
+    {
+      "group": "materials",
+      "original_path": "experiments/physical-envelope-001/tools/retro31_art_pack_check.cpp",
+      "blob": "aedfef1ca731d9a97cb539f8dfadfaaf4e974abe",
+      "bytes": 7186
+    },
+    {
+      "group": "materials",
+      "original_path": "experiments/physical-envelope-001/tools/retro29_art_pack_check.cpp",
+      "blob": "a22c57b57f0b601014b4188814a8dff00177ae07",
+      "bytes": 7254
+    },
+    {
+      "group": "materials",
+      "original_path": "experiments/physical-envelope-001/tools/retro32_pack_check.cpp",
+      "blob": "7ca4a7f38c48ee8d6c1cdd1cfde56ae2bb07c6ff",
+      "bytes": 6933
+    },
+    {
+      "group": "materials",
+      "original_path": "experiments/physical-envelope-001/tools/retro_showcase_check.cpp",
+      "blob": "b226be630735951bdf6b09c305bcbea5c4763038",
+      "bytes": 4033
+    },
+    {
+      "group": "physical-envelope",
+      "original_path": "experiments/physical-envelope-001/research/moire-multiscale/generate_multiscale.cpp",
+      "blob": "5c144d8444562196a7087a08702c4ec783e57688",
+      "bytes": 8309
+    },
+    {
+      "group": "physical-envelope",
+      "original_path": "experiments/physical-envelope-001/research/dither_host/analyze_dither.py",
+      "blob": "18b204df18acf382abff02f5ae20624561113603",
+      "bytes": 16321
+    },
+    {
+      "group": "physical-envelope",
+      "original_path": "experiments/physical-envelope-001/research/moire-multiscale/analyze_multiscale.py",
+      "blob": "b5286b9cea25ed8ab05227cfef5b63774f4cc1b7",
+      "bytes": 13842
+    },
+    {
+      "group": "physical-envelope",
+      "original_path": "experiments/physical-envelope-001/tools/compare_mask_snapshots.py",
+      "blob": "2244fad785623ae6325f88eec951531fddf2d578",
+      "bytes": 6117
+    },
+    {
+      "group": "physical-envelope",
+      "original_path": "experiments/physical-envelope-001/tools/run_mask_lut.py",
+      "blob": "7261a020d538efbb56309ef45f1896af9d750f45",
+      "bytes": 2345
+    },
+    {
+      "group": "physical-envelope",
+      "original_path": "experiments/physical-envelope-001/tools/mask_lut_stress_report.py",
+      "blob": "7a3870e4a568d9abcbe7f9720322dac9b53655ba",
+      "bytes": 14173
+    },
+    {
+      "group": "physical-envelope",
+      "original_path": "experiments/physical-envelope-001/tools/mask_lut_report.py",
+      "blob": "47ed572f90d06323da940f67b7af9f89e8bae39f",
+      "bytes": 12662
+    },
+    {
+      "group": "physical-envelope",
+      "original_path": "experiments/physical-envelope-001/research/stress-cadence.py",
+      "blob": "4c087dd46f2d8fdb7c9bd6d3909ff96b12cb344a",
+      "bytes": 18136
+    },
+    {
+      "group": "physical-envelope",
+      "original_path": "experiments/physical-envelope-001/tools/run_mask_lut_stress.py",
+      "blob": "1da36df6826aa786f59ec82924488f82cad6b94f",
+      "bytes": 2635
+    },
+    {
+      "group": "materials",
+      "original_path": "experiments/physical-envelope-001/platformio.ini",
+      "blob": "7247c3718bbca26190c31a70026f607e17cab60a",
+      "bytes": 3325
+    }
+  ]
+}

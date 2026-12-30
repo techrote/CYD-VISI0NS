@@ -1,0 +1,406 @@
+diff --git a/experiments/physical-envelope-001/tools/retro_param_report.py b/experiments/physical-envelope-001/tools/retro_param_report.py
+index 2ddf5bd8..37429ab6 100644
+--- a/experiments/physical-envelope-001/tools/retro_param_report.py
++++ b/experiments/physical-envelope-001/tools/retro_param_report.py
+@@ -867,6 +867,241 @@ def make_continuation_report(cohorts, output):
+             'Evidence: [post-blend-sweep 1×1 recovery](physical-qualification-078-l3d1-blend-recovery/README.md).',
+             '',
+         ]
++    signgated_1o = by_name.get('physical-qualification-079-l3d1-signgated-10min')
++    if signgated_1o:
++        summary = signgated_1o['summary']
++        receipt = signgated_1o['receipt']
++        config = signgated_1o['configs'][0]
++        snaps = summary.get('snapshots', [])
++        by_stage = {snap.get('stage'): snap.get('fnv32') for snap in snaps}
++        hashes = {row.get('frame_hash') for row in summary.get('results', [])}
++        preview_min = int(receipt.get('preview_seconds_per_configuration', 0)) // 60
++        lines += [
++            '## Ten-minute sign-gated 3×1 stability',
++            '',
++            f"The sign-gated three-layer, detail-1 tuple ran live for {preview_min} minutes, followed by {signgated_1o['repeated_runs']} × 120-frame repeats.",
++            '',
++            '| Live preview | Repeats | p95 range | Approx. fps | Heap integrity | Frame hash | GRAM pair | 16 fps |',
++            '| ---: | ---: | ---: | ---: | :---: | --- | --- | :---: |',
++            f"| {preview_min} min | {signgated_1o['repeated_runs']} × 120 | {config['p95_min_us'] / 1000:.3f}–{config['p95_max_us'] / 1000:.3f} ms | {1_000_000 / config['p95_max_us']:.2f} | {'pass' if config['heap_integrity_all'] else 'fail'} | `{next(iter(hashes)) if len(hashes) == 1 else 'unstable'}` | `{by_stage.get('before', 'missing')}` / `{by_stage.get('after', 'missing')}` ({'match' if by_stage.get('before') == by_stage.get('after') else 'different'}) | {'PASS' if config['pass_16fps'] else 'MISS'} |",
++            '',
++            'This confirms the sign-gated operator preserves the measured 16 fps edge for ten minutes, with the same 59.473 ms p95 as product blending and a distinct output hash.',
++            'Evidence: [ten-minute sign-gated 3×1 soak](physical-qualification-079-l3d1-signgated-10min/README.md).',
++            '',
++        ]
++    signgated_recovery = by_name.get('physical-qualification-080-l3d1-signgated-recovery')
++    if signgated_recovery:
++        summary = signgated_recovery['summary']
++        config = signgated_recovery['configs'][0]
++        snaps = summary.get('snapshots', [])
++        by_stage = {snap.get('stage'): snap.get('fnv32') for snap in snaps}
++        lines += [
++            '## Post-sign-gated 3×1 recovery',
++            '',
++            '| Repeats | p95 range | Heap integrity | Before/after GRAM | 24 fps |',
++            '| ---: | ---: | :---: | --- | :---: |',
++            f"| {signgated_recovery['repeated_runs']} × 120 | {config['p95_min_us'] / 1000:.3f}–{config['p95_max_us'] / 1000:.3f} ms | {'pass' if config['heap_integrity_all'] else 'fail'} | `{by_stage.get('before', 'missing')}` / `{by_stage.get('after', 'missing')}` ({'match' if by_stage.get('before') == by_stage.get('after') else 'different'}) | {'PASS' if config['pass_24fps'] else 'MISS'} |",
++            '',
++            'Evidence: [post-sign-gated 1×1 recovery](physical-qualification-080-l3d1-signgated-recovery/README.md).',
++            '',
++        ]
++    for param, cohort_name, title, unit in (
++            ('hue', 'physical-qualification-081-l3d1-signgated-hue',
++             'Palette control at the 3×1 16 fps operating point', 'hue'),
++            ('scale_q8', 'physical-qualification-082-l3d1-signgated-scale',
++             'Spatial-scale control at the 3×1 16 fps operating point', 'scale_q8')):
++        control_sweep = by_name.get(cohort_name)
++        if not control_sweep:
++            continue
++        summary = control_sweep['summary']
++        lines += [
++            f'## {title}',
++            '',
++            '| Value | Repeats | p95 (ms) | Approx. fps | 16 fps | Frame hash | GRAM |',
++            '| ---: | ---: | ---: | ---: | :---: | --- | --- |',
++        ]
++        for config in sorted(control_sweep['configs'], key=lambda item: int(item[param])):
++            value = int(config[param])
++            rows = [row for row in summary.get('results', []) if int(row[param]) == value]
++            hashes = {row['frame_hash'] for row in rows}
++            snaps = [snap for snap in summary.get('snapshots', [])
++                     if int(snap.get('params', {}).get(param, -1)) == value]
++            snap_hashes = {snap.get('fnv32') for snap in snaps}
++            gramh = next(iter(snap_hashes)) if len(snaps) == 2 and len(snap_hashes) == 1 else 'unstable/missing'
++            lines.append(f"| {value} | {config['repeats']} | {config['p95_max_us'] / 1000:.3f} | {1_000_000 / config['p95_max_us']:.2f} | {'PASS' if config['pass_16fps'] else 'MISS'} | `{next(iter(hashes)) if len(hashes) == 1 else 'unstable'}` | `{gramh}` |")
++        lines += ['', f"Evidence: [{unit} sweep at 3×1, sign-gated]({cohort_name}/README.md).", '']
++    modulation_recovery = by_name.get('physical-qualification-084-l3d1-live-modulation-recovery')
++    if modulation_recovery:
++        summary = modulation_recovery['summary']
++        config = modulation_recovery['configs'][0]
++        snaps = summary.get('snapshots', [])
++        by_stage = {snap.get('stage'): snap.get('fnv32') for snap in snaps}
++        lines += [
++            '## Post-live-modulation 1×1 recovery',
++            '',
++            '| Repeats | p95 range | Heap integrity | Before/after GRAM | 24 fps |',
++            '| ---: | :---: | --- | :---: |',
++            f"| {modulation_recovery['repeated_runs']} × 120 | {config['p95_min_us'] / 1000:.3f}–{config['p95_max_us'] / 1000:.3f} ms | {'pass' if config['heap_integrity_all'] else 'fail'} | `{by_stage.get('before', 'missing')}` / `{by_stage.get('after', 'missing')}` ({'match' if by_stage.get('before') == by_stage.get('after') else 'different'}) | {'PASS' if config['pass_24fps'] else 'MISS'} |",
++            '',
++            'Evidence: [post-live-modulation recovery with 2,400 samples](physical-qualification-084-l3d1-live-modulation-recovery/README.md).',
++            '',
++        ]
++    transport_reference = by_name.get('physical-qualification-077-l3d1-blend-modes')
++    transport_reference_config = (next((item for item in transport_reference['configs'] if int(item['blend']) == 3), None)
++                                  if transport_reference else None)
++    transport_variants = [
++        ('stream16/PIPE0', 'physical-qualification-085-l3d1-signgated-stream-pipe0'),
++        ('direct16/PIPE1', 'physical-qualification-086-l3d1-signgated-direct-pipe1'),
++        ('stream8/PIPE1', 'physical-qualification-087-l3d1-signgated-stream8-pipe1'),
++        ('stream4/PIPE1', 'physical-qualification-090-l3d1-signgated-stream4-pipe1'),
++        ('direct4/PIPE1', 'physical-qualification-093-l3d1-signgated-direct4-pipe1'),
++        ('stream4/PIPE0', 'physical-qualification-094-l3d1-signgated-stream4-pipe0'),
++        ('legacy4/PIPE0', 'physical-qualification-088-l3d1-signgated-legacy4-pipe0'),
++    ]
++    if transport_reference_config and any(by_name.get(name) for _, name in transport_variants):
++        reference_us = int(transport_reference_config['p95_max_us'])
++        lines += [
++            '## Display-transfer schedules at the 3×1 16 fps edge',
++            '',
++            'All transfer variants keep the sign-gated 3×1 compute tuple fixed; stream16/PIPE1 is the reference from the adjacent blend-mode cohort.',
++            '',
++            '| Transfer | p95 range (ms) | Delta vs stream16/PIPE1 | Approx. fps | 16 fps | Frame/GRAM match |',
++            '| --- | ---: | ---: | ---: | :---: | :---: |',
++            f"| stream16/PIPE1 | {reference_us / 1000:.3f}–{reference_us / 1000:.3f} | +0.000 | {1_000_000 / reference_us:.2f} | {'PASS' if transport_reference_config['pass_16fps'] else 'MISS'} | yes |",
++        ]
++        for label, cohort_name in transport_variants:
++            cohort = by_name.get(cohort_name)
++            if not cohort or not cohort['configs']:
++                continue
++            config = cohort['configs'][0]
++            delta = int(config['p95_max_us']) - reference_us
++            hashes = {row['frame_hash'] for row in cohort['summary'].get('results', [])}
++            gram_hashes = {snap.get('fnv32') for snap in cohort['summary'].get('snapshots', [])}
++            matching = len(hashes) == 1 and hashes == {next(iter({row['frame_hash'] for row in transport_reference['summary'].get('results', []) if int(row['blend']) == 3}), None)}
++            matching = matching and len(gram_hashes) == 1 and gram_hashes == {next((snap.get('fnv32') for snap in transport_reference['summary'].get('snapshots', []) if int(snap.get('params', {}).get('blend', -1)) == 3), None)}
++            lines.append(f"| {label} | {config['p95_min_us'] / 1000:.3f}–{config['p95_max_us'] / 1000:.3f} | {delta / 1000:+.3f} ms | {1_000_000 / config['p95_max_us']:.2f} | {'PASS' if config['pass_16fps'] else 'MISS'} | {'yes' if matching else 'no'} |")
++        lines += [
++            '',
++            'At 16 rows, disabling PIPE adds about 2.055 ms; direct16 and stream8 add 0.121 and 0.053 ms. At four rows, stream4/PIPE1 adds 0.161 ms over stream16/PIPE1, direct4/PIPE1 adds about 0.677 ms, and disabling PIPE costs about 0.683 ms. All four-row paths still pass 16 fps and preserve the same rendered frame and GRAM. The legacy4/PIPE0 schedule remains distinct from stream4 and costs about 12.873 ms, missing the floor. The host rig currently exposes 4, 8 and 16 rows; requests for smaller tiles are rejected before serial access.',
++            'Evidence: [stream16/PIPE0](physical-qualification-085-l3d1-signgated-stream-pipe0/README.md), [direct16/PIPE1](physical-qualification-086-l3d1-signgated-direct-pipe1/README.md), [stream8/PIPE1](physical-qualification-087-l3d1-signgated-stream8-pipe1/README.md), [stream4/PIPE1](physical-qualification-090-l3d1-signgated-stream4-pipe1/README.md), [direct4/PIPE1](physical-qualification-093-l3d1-signgated-direct4-pipe1/README.md), [stream4/PIPE0](physical-qualification-094-l3d1-signgated-stream4-pipe0/README.md), [legacy4/PIPE0](physical-qualification-088-l3d1-signgated-legacy4-pipe0/README.md).',
++            '',
++        ]
++    transport_recovery = by_name.get('physical-qualification-089-l3d1-transport-recovery')
++    if transport_recovery:
++        summary = transport_recovery['summary']
++        config = transport_recovery['configs'][0]
++        snaps = summary.get('snapshots', [])
++        by_stage = {snap.get('stage'): snap.get('fnv32') for snap in snaps}
++        lines += [
++            '## Post-transport-comparison recovery',
++            '',
++            '| Repeats | p95 range | Heap integrity | Before/after GRAM | 24 fps |',
++            '| ---: | :---: | --- | :---: |',
++            f"| {transport_recovery['repeated_runs']} × 120 | {config['p95_min_us'] / 1000:.3f}–{config['p95_max_us'] / 1000:.3f} ms | {'pass' if config['heap_integrity_all'] else 'fail'} | `{by_stage.get('before', 'missing')}` / `{by_stage.get('after', 'missing')}` ({'match' if by_stage.get('before') == by_stage.get('after') else 'different'}) | {'PASS' if config['pass_24fps'] else 'MISS'} |",
++            '',
++            'Evidence: [post-transport 1×1 recovery](physical-qualification-089-l3d1-transport-recovery/README.md).',
++            '',
++        ]
++    for cohort_name, title, link_label in (
++            ('physical-qualification-091-l3d1-edge-transport-recovery',
++             'Post-stream4 1×1 recovery', 'post-stream4 1×1 recovery'),
++            ('physical-qualification-095-l3d1-transport-edge-recovery',
++             'Post-minimum-row transport 1×1 recovery', 'post-minimum-row 1×1 recovery'),
++            ('physical-qualification-098-l3d1-stream4-soak-recovery',
++             'Post-ten-minute stream4 1×1 recovery', 'post-ten-minute stream4 1×1 recovery'),
++            ('physical-qualification-100-l3d1-blend-recovery',
++             'Post-stream4 blend 1×1 recovery', 'post-stream4 blend 1×1 recovery')):
++        recovery = by_name.get(cohort_name)
++        if not recovery or not recovery['configs']:
++            continue
++        config = recovery['configs'][0]
++        snaps = recovery['summary'].get('snapshots', [])
++        by_stage = {snap.get('stage'): snap.get('fnv32') for snap in snaps}
++        lines += [
++            f'## {title}',
++            '',
++            '| Repeats | p95 range | Heap integrity | Before/after GRAM | 24 fps |',
++            '| ---: | :---: | :---: | --- | :---: |',
++            f"| {recovery['repeated_runs']} × 120 | {config['p95_min_us'] / 1000:.3f}–{config['p95_max_us'] / 1000:.3f} ms | {'pass' if config['heap_integrity_all'] else 'fail'} | `{by_stage.get('before', 'missing')}` / `{by_stage.get('after', 'missing')}` ({'match' if by_stage.get('before') == by_stage.get('after') else 'different'}) | {'PASS' if config['pass_24fps'] else 'MISS'} |",
++            '',
++            f'Evidence: [{link_label}]({cohort_name}/README.md).',
++            '',
++        ]
++    four_row_soak = by_name.get('physical-qualification-096-l3d1-stream4-10min-soak')
++    if four_row_soak and four_row_soak['configs']:
++        config = four_row_soak['configs'][0]
++        snaps = four_row_soak['summary'].get('snapshots', [])
++        by_stage = {snap.get('stage'): snap.get('fnv32') for snap in snaps}
++        seconds = int(four_row_soak['receipt'].get('preview_seconds_per_configuration', 0))
++        lines += [
++            '## Stream4/PIPE1 sustained operating-point qualification',
++            '',
++            '| Live soak | Repeats | p95 range | Heap integrity | Before/after GRAM | 16 fps |',
++            '| ---: | ---: | ---: | :---: | --- | :---: |',
++            f"| {seconds}s | {four_row_soak['repeated_runs']} × 120 | {config['p95_min_us'] / 1000:.3f}–{config['p95_max_us'] / 1000:.3f} ms | {'pass' if config['heap_integrity_all'] else 'fail'} | `{by_stage.get('before', 'missing')}` / `{by_stage.get('after', 'missing')}` ({'match' if by_stage.get('before') == by_stage.get('after') else 'different'}) | {'PASS' if config['pass_16fps'] else 'MISS'} |",
++            '',
++            'Evidence: [stream4/PIPE1 ten-minute soak](physical-qualification-096-l3d1-stream4-10min-soak/README.md).',
++            '',
++        ]
++    four_row_blends = by_name.get('physical-qualification-099-l3d1-stream4-blend-sweep')
++    if four_row_blends:
++        lines += [
++            '## Blend operators on the four-row stream path',
++            '',
++            'This sweep holds the 3×1 workload and stream4/PIPE1 schedule constant. It compares both the computational cost and native LCD result for every blend operator.',
++            '',
++            '| Blend | Repeats | p95 (ms) | Approx. fps | 16 fps | Frame hash | Before/after GRAM |',
++            '| --- | ---: | ---: | ---: | :---: | --- | --- |',
++        ]
++        for config in sorted(four_row_blends['configs'], key=lambda item: int(item['blend'])):
++            blend = int(config['blend'])
++            rows = [row for row in four_row_blends['summary'].get('results', [])
++                    if int(row['blend']) == blend]
++            hashes = {row['frame_hash'] for row in rows}
++            snaps = [snap for snap in four_row_blends['summary'].get('snapshots', [])
++                     if int(snap.get('params', {}).get('blend', -1)) == blend]
++            by_stage = {snap.get('stage'): snap.get('fnv32') for snap in snaps}
++            gram_match = bool(by_stage.get('before') and by_stage.get('before') == by_stage.get('after'))
++            lines.append(f"| {blend_labels.get(blend, blend)} | {config['repeats']} | {config['p95_max_us'] / 1000:.3f} | {1_000_000 / config['p95_max_us']:.2f} | {'PASS' if config['pass_16fps'] else 'MISS'} | `{next(iter(hashes)) if len(hashes) == 1 else 'unstable'}` | `{by_stage.get('before', 'missing')}` / `{by_stage.get('after', 'missing')}` ({'match' if gram_match else 'different'}) |")
++        lines += [
++            '',
++            'Relative to the matching stream16/PIPE1 blend runs, stream4 adds about 0.16 ms for all four operators. Product and sign-gated meet 16 fps at 59.634 ms; average-sum and absolute-difference do not, at 66.396 ms and 64.454 ms. All four outputs remain distinct and repeatable, with matching before/after GRAM and intact heap checks.',
++            'Evidence: [3×1 four-row blend sweep](physical-qualification-099-l3d1-stream4-blend-sweep/README.md).',
++            '',
++        ]
++    one_hour_four_row = by_name.get('physical-qualification-101-l3d1-stream4-1h-soak')
++    if one_hour_four_row and one_hour_four_row['configs']:
++        config = one_hour_four_row['configs'][0]
++        snaps = one_hour_four_row['summary'].get('snapshots', [])
++        by_stage = {snap.get('stage'): snap.get('fnv32') for snap in snaps}
++        seconds = int(one_hour_four_row['receipt'].get('preview_seconds_per_configuration', 0))
++        lines += [
++            '## Stream4/PIPE1 one-hour endurance at 3×1',
++            '',
++            '| Live soak | Repeats | p95 range | Heap integrity | Before/after GRAM | 16 fps |',
++            '| ---: | ---: | ---: | :---: | --- | :---: |',
++            f"| {seconds // 60} min | {one_hour_four_row['repeated_runs']} × 120 | {config['p95_min_us'] / 1000:.3f}–{config['p95_max_us'] / 1000:.3f} ms | {'pass' if config['heap_integrity_all'] else 'fail'} | `{by_stage.get('before', 'missing')}` / `{by_stage.get('after', 'missing')}` ({'match' if by_stage.get('before') == by_stage.get('after') else 'different'}) | {'PASS' if config['pass_16fps'] else 'MISS'} |",
++            '',
++            'Evidence: [one-hour stream4/PIPE1 endurance cohort](physical-qualification-101-l3d1-stream4-1h-soak/README.md).',
++            '',
++        ]
++    live_tick_path = output.parent / 'live-tick-check-001' / 'receipt.json'
++    if live_tick_path.is_file():
++        live_tick_receipt = json.loads(live_tick_path.read_text(encoding='utf-8'))
++        tick_check = live_tick_receipt.get('tick_check', {})
++        if tick_check:
++            first = tick_check.get('first_status', '')
++            second = tick_check.get('second_status', '')
++            first_fields = dict(part.split('=', 1) for part in first.split(',')[1:] if '=' in part)
++            second_fields = dict(part.split('=', 1) for part in second.split(',')[1:] if '=' in part)
++            lines += [
++                '## Live frame progression after the static-screen observation',
++                '',
++                f"Two read-only PFX status samples {tick_check.get('interval_seconds')} seconds apart showed the renderer active with an unchanged tuple; its tick advanced {tick_check.get('tick_delta')} frames ({first_fields.get('tick', '?')} → {second_fields.get('tick', '?')}). The status check did not stop or parameterize PFX. This confirms that the live render loop continued during the observation window; the visible phase drift can remain subtle within the repeated field texture.",
++                '',
++                'Evidence: [read-only live tick check](live-tick-check-001/receipt.json).',
++                '',
++            ]
+     lines += [
+         '## Animation cadence, phase and saturated modulation',
+         '',
+@@ -910,9 +1145,13 @@ def make_continuation_report(cohorts, output):
+         '',
+     ]
+     live_runs = []
+-    for live_path in sorted(output.parent.glob('physical-qualification-*/live-updates.json')):
++    live_paths = set(output.parent.glob('physical-qualification-*/live-updates.json'))
++    live_paths.update(output.parent.glob('live-*/live-updates.json'))
++    for live_path in sorted(live_paths):
+         try:
+-            live_runs.append((live_path, json.loads(live_path.read_text(encoding='utf-8'))))
++            live = json.loads(live_path.read_text(encoding='utf-8'))
++            if live.get('firmware_sha256') == '41712a10ce51d73f3c014cc52cbf0fabb24af102abfe68b750d396b0001613bb':
++                live_runs.append((live_path, live))
+         except (OSError, json.JSONDecodeError):
+             continue
+     if live_runs:
+@@ -936,6 +1175,8 @@ def make_continuation_report(cohorts, output):
+                                   if cell.startswith('tuple=')), '')
+             final_snapshot = live.get('final_snapshot') or {}
+             final_tuple = final_snapshot.get('context', {}).get('tuple', '')
++            if not final_tuple and updates:
++                final_tuple = (updates[-1].get('settled') or updates[-1].get('after') or {}).get('tuple', '')
+             tuple_returned = bool(initial_tuple and initial_tuple == final_tuple)
+             tick_range = (f'{min(tick_deltas)}–{max(tick_deltas)}' if tick_deltas else 'not measured')
+             set_range = (f'{min(set_latencies):.2f}–{max(set_latencies):.2f}'
+@@ -945,10 +1186,21 @@ def make_continuation_report(cohorts, output):
+             live_receipt = json.loads(receipt_path.read_text(encoding='utf-8')) if receipt_path.is_file() else {}
+             settle_s = live.get('settle_seconds', live_receipt.get('settle_seconds'))
+             tick_label = f'{tick_range} per {settle_s:g} s' if settle_s is not None and tick_deltas else tick_range
+-            lines.append(f"| {live_path.parent.name} | {len(updates)} | {live_params} | {'yes' if active_all else 'no'} | {tick_label} | {set_range} | {'yes' if tuple_returned else 'no'} | `{final_snapshot.get('fnv32', 'missing')}` |")
++            lines.append(f"| {live_path.parent.name} | {len(updates)} | {live_params} | {'yes' if active_all else 'no'} | {tick_label} | {set_range} | {'yes' if tuple_returned else 'no'} | `{final_snapshot.get('fnv32', 'not captured')}` |")
+         lines.append('')
+         for live_path, _ in live_runs:
+-            lines.append(f"Evidence: [{live_path.parent.name}]({live_path.parent.name}/README.md), with ordered acknowledgments, statuses, timing and GRAM evidence.")
++            lines.append(f"Evidence: [{live_path.parent.name}]({live_path.parent.name}/README.md), with ordered acknowledgments, statuses and timing; GRAM captures are linked where the run requested them.")
++        edge_modulation = next(((path, live) for path, live in live_runs
++                                if 'physical-qualification-083-l3d1-live-modulation' in path.parent.name), None)
++        if edge_modulation:
++            edge_path, edge_live = edge_modulation
++            edge_updates = edge_live.get('updates', [])
++            edge_ticks = [int(item.get('settle_tick_delta', 0)) for item in edge_updates]
++            edge_rtts = [float(item['set_round_trip_ms']) for item in edge_updates
++                         if item.get('set_round_trip_ms') is not None]
++            final_snap = edge_live.get('final_snapshot') or {}
++            lines.append(
++                f"The 22-update 3×1 edge-modulation cohort intentionally normalized from its incoming `scale_q8=1024` state to the standard sign-gated 3×1 reference tuple `97bbe2e2` at `scale_q8=512`; therefore its final tuple differs from its initial tuple by design. Every settle advanced {min(edge_ticks)}–{max(edge_ticks)} frames per 0.25 s, SET round trips ranged {min(edge_rtts):.2f}–{max(edge_rtts):.2f} ms, and the final native GRAM hash was `{final_snap.get('fnv32', 'missing')}` with PFX live.")
+         timed_items = [(live_path, item) for live_path, live in live_runs
+                        for item in live.get('updates', [])
+                        if item.get('set_round_trip_ms') is not None]
+@@ -1015,6 +1267,80 @@ def make_continuation_report(cohorts, output):
+                     f"Evidence: [repeated live-transition cohort]({transition_path.parent.name}/README.md).",
+                 ]
+         lines.append('')
++    recent_names = [
++        'physical-qualification-103-equal-harmonics-4x2',
++        'physical-qualification-104-equal-harmonics-8x1-speed8',
++        'physical-qualification-105-equal-work-1x2-speed8',
++        'physical-qualification-106-equal-work-2x1-speed8',
++    ]
++    recent_workloads = [by_name[name] for name in recent_names if name in by_name]
++    if recent_workloads:
++        lines += [
++            '',
++            '## Harmonic distribution and equal-work comparisons',
++            '',
++            'These matched O3/240 MHz runs keep total layer×detail terms constant where noted. LCD hashes below are controller GRAM readbacks; after-only captures are not treated as before/after persistence checks.',
++            '',
++            '| Cohort | Layers×detail | Speed | Repeats | Interval p95 (ms) | FPS from p95 | Frame hash | Heap | GRAM capture |',
++            '| --- | ---: | ---: | ---: | ---: | ---: | --- | :---: | --- |',
++        ]
++        for cohort in recent_workloads:
++            if not cohort['configs']:
++                continue
++            config = cohort['configs'][0]
++            p95 = int(config['p95_max_us'])
++            results = cohort['summary'].get('results', [])
++            hashes = sorted({row['frame_hash'] for row in results})
++            snapshots = cohort['summary'].get('snapshots', [])
++            by_stage = {item.get('stage'): item.get('fnv32') for item in snapshots}
++            if by_stage.get('before') and by_stage.get('after'):
++                gram = f"{by_stage['before']} / {by_stage['after']} ({'match' if by_stage['before'] == by_stage['after'] else 'different'})"
++            elif by_stage.get('after'):
++                gram = f"after-only {by_stage['after']}"
++            else:
++                gram = 'none'
++            lines.append(
++                f"| [{cohort['name']}]({cohort['name']}/README.md) | {config['layers']}×{config['detail']} | {config['speed']} | {config['repeats']} | {p95 / 1000:.3f} | {1_000_000 / p95:.2f} | {'`' + hashes[0] + '`' if len(hashes) == 1 else 'unstable'} | {'pass' if config['heap_integrity_all'] else 'fail'} | {gram} |")
++        lines += [
++            '',
++            'The equal-work 1×2 workload is 0.647 ms faster than 2×1 at speed 8 (48.500 versus 49.147 ms p95); the 4×2 workload is 1.289 ms faster than 8×1 at speed 8 (109.755 versus 111.044 ms maximum p95 across ten repeats). These small differences are directional observations from five or ten repeats, not a broad claim about all parameter combinations.',
++            '',
++            '## Low-work blend sweep follow-up',
++            '',
++            '| Cohort | Layers×detail | Blend | Repeats | Interval p95 (ms) | FPS | 18 fps | Frame hash | GRAM |',
++            '| --- | ---: | --- | ---: | ---: | ---: | :---: | --- | --- |',
++        ]
++        blend_names = {0: 'average-sum', 1: 'product', 2: 'absolute-difference', 3: 'sign-gated'}
++        for name in ('physical-qualification-107-low-work-blend-sweep',
++                     'physical-qualification-108-2x1-blend-sweep'):
++            cohort = by_name.get(name)
++            if not cohort:
++                continue
++            snap_blends = {}
++            for snap in cohort['summary'].get('snapshots', []):
++                params = snap.get('params', {})
++                if 'blend' in params:
++                    snap_blends.setdefault(int(params['blend']), {})[snap.get('stage')] = snap.get('fnv32')
++            for config in cohort['configs']:
++                p95 = int(config['p95_max_us'])
++                blend = int(config['blend'])
++                stages = snap_blends.get(blend, {})
++                if stages.get('before') and stages.get('after'):
++                    gram = f"{stages['before']} / {stages['after']} ({'match' if stages['before'] == stages['after'] else 'different'})"
++                elif stages.get('after'):
++                    gram = f"after-only {stages['after']}"
++                else:
++                    gram = 'none'
++                hashes = sorted({row['frame_hash'] for row in cohort['summary'].get('results', [])
++                                 if int(row['blend']) == blend})
++                frame_hash = '`' + hashes[0] + '`' if len(hashes) == 1 else 'unstable'
++                lines.append(
++                    f"| [{name}]({name}/README.md) | {config['layers']}×{config['detail']} | {blend_names.get(blend, blend)} | {config['repeats']} | {p95 / 1000:.3f} | {1_000_000 / p95:.2f} | {'pass' if p95 * 18 <= 1_000_000 else 'miss'} | {frame_hash} | {gram} |")
++        lines += [
++            '',
++            'Cohorts 107–108 requested after-only GRAM captures. Their deterministic frame hashes and post-run panel hashes are recorded; these are not presented as before/after panel-persistence checks.',
++        ]
++
+     lines += [
+         '## Reproducibility and raw evidence',
+         '',
+diff --git a/experiments/physical-envelope-001/tools/retro_param_sweep.py b/experiments/physical-envelope-001/tools/retro_param_sweep.py
+index ae37463f..0fbb3bd0 100644
+--- a/experiments/physical-envelope-001/tools/retro_param_sweep.py
++++ b/experiments/physical-envelope-001/tools/retro_param_sweep.py
+@@ -334,11 +334,11 @@ class Capture:
+             check_parameter(name, int(initial_params[name]))
+         if initial_params.get('tuple') != param_tuple_hash(initial_params):
+             raise RuntimeError('initial PFX_STATUS tuple hash does not match its fields')
+-        if preserve_live and initial_params.get('active') != '1':
+-            raise RuntimeError('live-update mode requires an already active PFX renderer')
+         self.receipt['initial_pfx_status'] = status
+         self.receipt['initial_params'] = initial_params
+         self.save()
++        if preserve_live and initial_params.get('active') != '1':
++            raise RuntimeError('live-update mode requires an already active PFX renderer')
+ 
+     def until_pending(self, prefix, timeout):
+         deadline = time.monotonic() + timeout
+@@ -437,8 +437,10 @@ class Capture:
+                     self.receipt['end_state'] = 'idle'
+                 except Exception as exc:
+                     self.receipt['shutdown_error'] = str(exc)
+-            elif leave_live:
++            elif leave_live and self.receipt.get('status') == 'complete':
+                 self.receipt['end_state'] = 'live_pfx'
++            elif leave_live and not self.receipt.get('end_state'):
++                self.receipt['end_state'] = 'unchanged_unverified'
+         finally:
+             if self.port:
+                 self.port.close()
